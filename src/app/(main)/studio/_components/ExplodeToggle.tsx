@@ -12,8 +12,8 @@ export default function ExplodeToggle({ isExploded, onToggle }: ExplodeTogglePro
       type="button"
       onClick={onToggle}
       aria-pressed={isExploded}
-      className={`absolute right-3 bottom-3 z-10 flex h-11 items-center gap-2 rounded-xl border px-4 text-[14px] font-semibold backdrop-blur transition ${
-        isExploded ? "border-lilac bg-lilac text-lilac-ink" : "border-line bg-surface/90 text-ink hover:bg-surface-2"
+      className={`absolute right-3 bottom-3 z-10 flex h-8 items-center gap-2 rounded-md border px-4 text-[12.5px] font-semibold backdrop-blur transition ${
+        isExploded ? "border-accent bg-accent text-accent-ink" : "border-line bg-surface/90 text-ink hover:bg-surface-2"
       }`}
     >
       {isExploded ? <Shrink className="size-4" /> : <Expand className="size-4" />}

@@ -14,7 +14,7 @@ type GarmentPartMeshProps = {
   onPick: (piece: PieceId) => void;
 };
 
-const HIGHLIGHT = "#b7a4f5";
+const HIGHLIGHT = "#b8495a";
 const DRAG_TOLERANCE_PX = 5;
 
 /** One clickable fabric part with hover/selected glow, its stitching (sewn) and its seam/cut lines (flat). */

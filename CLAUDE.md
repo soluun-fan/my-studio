@@ -2,16 +2,71 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-Stack (planned): Next.js (App Router) · React · TypeScript · Tailwind · shadcn/ui · zod.
+Uran: a parametric sewing-pattern studio (knit tee) with a 2D pattern canvas and a 3D garment preview.
+
+Stack: Next.js 16 (App Router, Turbopack) · React 19 · TypeScript · Tailwind v4 · zod · three.js via
+@react-three/fiber + drei · lucide-react. shadcn/ui is planned but not installed yet. Next 16 has breaking
+changes: read `node_modules/next/dist/docs/` before using an unfamiliar Next API (see `AGENTS.md`).
 
 ## Commands
 
 ```bash
-npm run dev         # http://localhost:3000
+npm run dev         # http://localhost:3000 (/ = home, /studio = the app)
 npm run lint        # eslint . (fails on any rule break below)
 npm run typecheck   # tsc --noEmit
-npm run build       # production build; run all three before finishing
+npm run build       # production build; run all of these before finishing
+npm test            # Vitest (dress engine)
 ```
+
+The tee studio has no tests yet: its geometry changes are checked by running the TS files directly with Node's type
+stripping (after rewriting `@/` imports to relative `.ts` paths). A canvas change needs a look in the browser.
+
+## How the app fits together
+
+- **Spec → pattern (pure, `src/lib/pattern/`)**: `GarmentSpec` (measurements + fit/neckline/seam allowance)
+  → `calcBodiceBlock` (all drafting numbers, cm) → `draftPattern` → front/back halves (cut on fold, centre fold on
+  x = 0, neck point at y = 0), sleeve (cap top at 0,0; front half +x), neckband. The sleeve cap is fitted to the
+  armhole length; `finishPiece` adds the cut line (`cutPoints`/`cutPath`; fold edges 0, hem 2.5 cm).
+- **Studio state** lives in hooks under `studio/_features/` (`useStudioState`, `usePieceSelection`, ...),
+  composed by `StudioWorkspace`. Piece selection (`PieceId`) is shared by the 2D canvas and the 3D view.
+- **3D is built from the same pattern** (`studio/_features/`, metres, y up, `VIEWER.neckY` = neck point):
+  `garmentProfile` turns the block into torso ellipses whose heights equal pattern heights (height = neckY − y/100).
+  Each 3D piece is a grid over its 2D pattern piece (`buildBodicePiece`, `buildSleevePiece`, `buildNeckbandPiece`
+  → `gridGeometry`). `position` holds the sewn shape; morph target 0 holds the flat pattern shape. `ExplodablePart`
+  drives the explode progress: translation, morph influence, and showing stitches (sewn) or seam/cut lines (flat).
+  The armhole ring (`armholeShape`) is sized so its 3D length equals the 2D armhole. Panels and sleeve caps both
+  end on it, and the sleeve's hang angle comes from the cap height (`sleeveFrame`). The mannequin
+  (`bodyProfile`) depends only on measurements, never on fit.
+- **i18n**: Mongolian is the default. The locale is in the `locale` cookie (`setLocale` server action). Dictionaries
+  live in `src/lib/i18n/{mn,en}/`, typed by `Dictionary` in `src/types/i18n.ts`. Server components use
+  `getLocale`/`getDictionary`; client components use `useDictionary` under `DictionaryProvider`. Add every new UI
+  string to both languages. `constants.ts` holds numbers only, no labels.
+- **Theming**: one pro-CAD palette for every page: colour tokens are CSS variables on `.uran.light` (bright,
+  default) / `.uran` alone (dark graphite) in `src/app/globals.css` (`--app`, `--surface`/`-2`/`-3`, `--ink`, coral `--accent`,
+  `--select`, `--ok`/`--warn`/`--bad`, `--piece-1..5`). Use them (e.g. `bg-accent`, `var(--ink)`) rather than raw
+  colours. One UI font: Inter (`font-sans`, loaded in the root layout). Shared workspace shell (menu bar, tool
+  buttons, window frames, panel sections, status bar) lives in `src/components/workspace/`; theme hook in
+  `src/lib/theme/useTheme.ts`.
+- The 3D canvas is client-only (`next/dynamic`, `ssr: false`). The React compiler lint rule forbids reading refs
+  during render, so use callback-ref state instead.
+
+## Dress Pattern Studio (`/dress`, woven dresses, in progress)
+
+A second product next to the tee studio. **`docs/SPEC.md` is its source of truth**; if a request conflicts with
+it, stop and ask. Drafting comes only from `docs/drafting/` (Aldrich): implement steps exactly as written, cite the
+page in a comment (`// ALD p.16 step 2–3`), keep every `VERIFY` / `TODO(pattern-maker)` marker, never invent
+drafting maths. Work milestone by milestone (SPEC §12). M0 done; M1 in progress: sleeveless waist-seam dress (both blocks, waist
+shaping, p.30/circle/gathered skirts, allowances, validation). Decisions taken where the docs are silent are in
+`docs/decisions.md` (D-n): add to it, never decide silently. Every plan (remaining M1, M2–M7, CLO-derived UI
+ideas, proposed 3D phases) is kept in `docs/roadmap.md`; update it as items land. **Start of a new session: read `docs/handoff.md`
+first** (next: the set-in sleeve); delete it once that is done.
+
+- Engine: `src/lib/dress/` (pure, deterministic, no React, **mm**; cm only at the UI boundary). Types in
+  `src/types/dress.ts`. AI may only ever produce a spec, never geometry.
+- Tests: `npm test` (Vitest + fast-check, `tests/dress/`). Engine changes need tests for the SPEC §8 invariants;
+  run `npm test` with lint/typecheck/build before finishing.
+- Knit/3D rules above apply to the tee studio only; the dress engine refuses knits (SPEC §2.3). Dress 3D is a
+  display-only fit preview (SPEC §4.9, milestone M2b, after M2); it never changes pattern geometry.
 
 ## The team's rules (enforced, not optional)
 

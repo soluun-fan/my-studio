@@ -3,7 +3,7 @@ export const homeText = {
     title: "Uran · Sewing patterns drafted to your body",
     description: "T-shirt sewing patterns fitted to your measurements, with a 3D preview and true-scale printing.",
   },
-  nav: { models: "Models", how: "How it works", newPattern: "New pattern" },
+  nav: { models: "Models", how: "How it works", newPattern: "New pattern", dress: "Dresses (beta)" },
   hero: {
     eyebrow: "Made to measure · printed at true scale",
     titleStart: "Sewing patterns drafted to",
@@ -12,6 +12,14 @@ export const homeText = {
     start: "Start a pattern",
     browse: "Browse models",
     capNote: "Sleeve fits the armhole: +{ease} cm ease",
+    windowTitle: "2D pattern · knit tee",
+  },
+  studios: {
+    title: "Two studios, one workspace",
+    lead: "Both run in the browser with the same panels, shortcuts and validation.",
+    open: "Open",
+    tee: { name: "Tee studio", text: "Knit T-shirts with a live 3D fit preview and a true-scale pattern you can print.", badge: "Stable" },
+    dress: { name: "Dress studio", text: "Woven dresses drafted from the Aldrich blocks, with every seam checked.", badge: "Beta" },
   },
   models: {
     title: "Start from a model",

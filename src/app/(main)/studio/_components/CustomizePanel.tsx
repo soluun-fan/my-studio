@@ -17,7 +17,7 @@ export default function CustomizePanel({ style, fabricHex, onChange, onFabric }:
   return (
     <>
       <PanelSection title={t.garment}>
-        <p className="rounded-xl bg-surface-2 px-4 py-3 text-[15px] font-semibold text-ink">{t.garmentName}</p>
+        <p className="rounded-md bg-surface-2 px-4 py-3 text-[13px] font-semibold text-ink">{t.garmentName}</p>
       </PanelSection>
       <PanelSection title={t.fit}>
         <PillGroup

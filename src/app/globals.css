@@ -3,7 +3,15 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme inline {
-  --font-sans: var(--font-onest), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans: var(--font-inter), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-ink: var(--accent-ink);
+  --color-surface-3: var(--surface-3);
+  --color-select: var(--select);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-bad: var(--bad);
   --color-app: var(--app);
   --color-surface: var(--surface);
   --color-surface-2: var(--surface-2);
@@ -13,59 +21,6 @@
   --color-ink-3: var(--ink-3);
   --color-line: var(--line);
   --color-line-strong: var(--line-strong);
-  --color-lilac: var(--lilac);
-  --color-lilac-soft: var(--lilac-soft);
-  --color-lilac-ink: var(--lilac-ink);
-}
-
-/* Studio palette: light tokens, then dark overrides (dark is the default theme). */
-.studio {
-  --app: #f6faf7;
-  --surface: #ffffff;
-  --surface-2: #edf5f0;
-  --canvas: #e9f2ec;
-  --ink: #142e23;
-  --ink-2: #3f5a4e;
-  --ink-3: #69837a;
-  --line: #d3e2d9;
-  --line-strong: #9fb6a9;
-  --lilac: #b7a4f5;
-  --lilac-soft: #ece6fe;
-  --lilac-ink: #1a1240;
-  --piece-fill: #f3effe;
-  --piece-stroke: #142e23;
-  --seam: #8a80bd;
-  --grain: #6a52c7;
-  --dim: #2f7a52;
-  --dot: #c9dacf;
-  --stage-glow: #ffffff;
-}
-
-.studio.dark {
-  --app: #0f1a15;
-  --surface: #15231c;
-  --surface-2: #1c2e25;
-  --canvas: #12211a;
-  --ink: #f1f7f3;
-  --ink-2: #c3d4ca;
-  --ink-3: #94ab9f;
-  --line: #2f473b;
-  --line-strong: #5f7d6d;
-  --lilac: #c4b5f8;
-  --lilac-soft: #2c2650;
-  --lilac-ink: #1a1240;
-  --piece-fill: #232036;
-  --piece-stroke: #e9f3ed;
-  --seam: #8e86b8;
-  --grain: #c4b5f8;
-  --dim: #7fc4a0;
-  --dot: #1f3329;
-  --stage-glow: #24402f;
-}
-
-body {
-  background: #0f1a15;
-  color: #e9f3ed;
 }
 
 /* 3D stage: soft spotlight behind the dress form. */
@@ -77,4 +32,113 @@ body {
   background-color: var(--canvas);
   background-image: radial-gradient(var(--dot) 1px, transparent 1px);
   background-size: 22px 22px;
+}
+
+/* Uran workspace palette: bright light UI is the default (`.uran.light`); graphite dark is `.uran` alone.
+   One accent (coral) marks selection and primary actions; piece colours are muted so lines stay readable. */
+.uran {
+  color-scheme: dark;
+  --app: #1b1c1f;
+  --surface: #222327;
+  --surface-2: #2b2c31;
+  --surface-3: #34353b;
+  --canvas: #2a2b30;
+  --ink: #e9eaee;
+  --ink-2: #b3b6be;
+  --ink-3: #7d818b;
+  --line: #333539;
+  --line-strong: #4a4d55;
+  --accent: #ff7a59;
+  --accent-soft: #4a2b23;
+  --accent-ink: #1b0f0b;
+  --select: #ffb547;
+  --ok: #5cc98a;
+  --warn: #f2b84b;
+  --bad: #ff6b6b;
+  --piece-fill: #3b3d44;
+  --piece-stroke: #eef0f4;
+  --piece-1: #4c5d78;
+  --piece-2: #5d4c72;
+  --piece-3: #4b6a58;
+  --piece-4: #75603f;
+  --piece-5: #6a4a52;
+  --seam: #ff9b80;
+  --grain: #8cc4ff;
+  --dim: #f2c46b;
+  --mat-line: #33353b;
+  --dot: #34363c;
+  --stage-glow: #3a3c44;
+}
+
+.uran.light {
+  color-scheme: light;
+  --app: #f4f5f7;
+  --surface: #ffffff;
+  --surface-2: #f2f4f7;
+  --surface-3: #e6e9ee;
+  --canvas: #eceef2;
+  --ink: #14161b;
+  --ink-2: #474c56;
+  --ink-3: #8a909b;
+  --line: #e3e6eb;
+  --line-strong: #c9ced6;
+  --accent: #f2542d;
+  --accent-soft: #feeae4;
+  --accent-ink: #ffffff;
+  --select: #1f7aec;
+  --ok: #17924f;
+  --warn: #c27a00;
+  --bad: #d8323c;
+  --piece-fill: #ffffff;
+  --piece-stroke: #1b1e24;
+  --piece-1: #dbe8fb;
+  --piece-2: #eadff9;
+  --piece-3: #d9f1e3;
+  --piece-4: #fbecd2;
+  --piece-5: #fadbe2;
+  --seam: #e0482a;
+  --grain: #1f6fd6;
+  --dim: #a26a00;
+  --mat-line: #dde1e7;
+  --dot: #d3d8df;
+  --stage-glow: #ffffff;
+}
+
+/* Canvas grid: fine squares with a heavier line every 5. */
+.cutting-mat {
+  background-color: var(--canvas);
+  background-image:
+    linear-gradient(var(--mat-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--mat-line) 1px, transparent 1px),
+    linear-gradient(color-mix(in srgb, var(--mat-line) 40%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--mat-line) 40%, transparent) 1px, transparent 1px);
+  background-size: 100px 100px, 100px 100px, 20px 20px, 20px 20px;
+}
+
+/* Canvas layers, switched by PatternLayers (data-hidden is a space-separated list). */
+[data-hidden~="cut"] .layer-cut,
+[data-hidden~="seam"] .layer-seam,
+[data-hidden~="grain"] .layer-grain,
+[data-hidden~="labels"] .layer-labels,
+[data-hidden~="guides"] .layer-guides,
+[data-hidden~="points"] .layer-points {
+  display: none;
+}
+[data-hidden~="colour"] .piece-fill {
+  fill: var(--piece-fill);
+}
+.piece .piece-fill {
+  transition: filter 150ms ease;
+}
+.piece:hover .piece-fill {
+  filter: brightness(0.96) saturate(1.4);
+}
+.piece:hover .piece-edge {
+  stroke: var(--select);
+}
+
+/* Thin, quiet scrollbars inside the workspace panels. */
+.uran * {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
 }

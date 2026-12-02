@@ -10,14 +10,14 @@ export default function ViewerControls({ active, onSelect }: ViewerControlsProps
   const t = useDictionary().studio.viewer;
 
   return (
-    <div className="absolute bottom-3 left-3 z-10 flex items-center gap-1 rounded-xl border border-line bg-surface/90 p-1 backdrop-blur">
+    <div className="absolute bottom-3 left-3 z-10 flex items-center gap-1 rounded-md border border-line bg-surface/90 p-1 backdrop-blur">
       {VIEWS.map((view) => (
         <button
           key={view}
           type="button"
           onClick={() => onSelect(view)}
           aria-pressed={view === active}
-          className={`h-9 rounded-lg px-3.5 text-[14px] font-semibold transition ${
+          className={`h-9 rounded-lg px-3.5 text-[12.5px] font-semibold transition ${
             view === active ? "bg-surface-2 text-ink" : "text-ink-2 hover:text-ink"
           }`}
         >

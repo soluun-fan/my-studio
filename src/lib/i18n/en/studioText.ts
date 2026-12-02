@@ -1,5 +1,17 @@
 export const studioText = {
   header: { back: "Home", light: "Light", dark: "Dark", svg: "SVG", print: "Print", view3d: "3D", viewPattern: "Pattern", viewSplit: "Both" },
+  a11y: { patternPieces: "Sewing pattern pieces: front, back, sleeve and neckband", tabs: "Studio panels", loading: "Loading", viewMode: "View", menu: "Menu" },
+  menus: {
+    project: "Project",
+    view: "View",
+    export: "Export",
+    home: "Back to home",
+    dressStudio: "Open the dress studio",
+    darkTheme: "Dark theme",
+    exportSvg: "Export SVG (1:1)",
+    printPdf: "Print tiled PDF",
+  },
+  status: { pieces: "{count} pieces", capEase: "Sleeve cap ease {ease} cm", fabric: "Fabric {length} cm × {width} cm", units: "cm" },
   tabs: { describe: "Describe", customize: "Style", measure: "Measure", sewing: "Sewing" },
   describe: {
     title: "Describe your garment",

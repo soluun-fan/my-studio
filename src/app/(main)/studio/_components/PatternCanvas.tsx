@@ -50,7 +50,7 @@ export default function PatternCanvas(props: PatternCanvasProps) {
             width={pattern.width * scale}
             height={pattern.height * scale}
             role="img"
-            aria-label="Sewing pattern pieces: front bodice, back bodice and sleeve"
+            aria-label={t.studio.a11y.patternPieces}
             className="mx-auto shrink-0 text-[color:var(--piece-stroke)]"
           >
             {pattern.pieces.map((piece) => (
@@ -70,7 +70,7 @@ export default function PatternCanvas(props: PatternCanvasProps) {
       {message && (
         <p
           aria-live="polite"
-          className="absolute bottom-16 left-1/2 z-10 max-w-[90%] -translate-x-1/2 rounded-2xl bg-lilac px-4 py-2.5 text-center text-[14px] font-semibold text-lilac-ink shadow-lg"
+          className="absolute bottom-16 left-1/2 z-10 max-w-[90%] -translate-x-1/2 rounded-lg bg-accent px-4 py-2.5 text-center text-[12.5px] font-semibold text-accent-ink shadow-lg"
         >
           {t.studio.exportMessages[message]}
         </p>

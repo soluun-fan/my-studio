@@ -8,8 +8,8 @@ type PillGroupProps<T extends string | number> = {
 export default function PillGroup<T extends string | number>({ label, value, options, onChange }: PillGroupProps<T>) {
   return (
     <div>
-      {label && <p className="mb-2 text-[14px] text-ink-2">{label}</p>}
-      <div role="radiogroup" aria-label={label} className="flex flex-wrap gap-2">
+      {label && <p className="mb-1.5 text-[12px] text-ink-3">{label}</p>}
+      <div role="radiogroup" aria-label={label} className="flex flex-wrap gap-1">
         {options.map((option) => {
           const isActive = option.value === value;
           return (
@@ -19,8 +19,8 @@ export default function PillGroup<T extends string | number>({ label, value, opt
               role="radio"
               aria-checked={isActive}
               onClick={() => onChange(option.value)}
-              className={`h-10 rounded-full border px-4 text-[14.5px] font-semibold transition ${
-                isActive ? "border-lilac bg-lilac text-lilac-ink" : "border-line-strong text-ink hover:border-ink-3"
+              className={`h-7 rounded border px-3 text-[12px] font-medium transition ${
+                isActive ? "border-accent bg-accent-soft text-ink" : "border-line bg-surface-2 text-ink-2 hover:border-line-strong hover:text-ink"
               }`}
             >
               {option.label}

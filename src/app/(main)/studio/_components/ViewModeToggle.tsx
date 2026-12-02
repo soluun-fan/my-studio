@@ -5,7 +5,9 @@ import type { ViewMode } from "@/types/garment3d";
 type ViewModeToggleProps = { value: ViewMode; onChange: (mode: ViewMode) => void };
 
 export default function ViewModeToggle({ value, onChange }: ViewModeToggleProps) {
-  const t = useDictionary().studio.header;
+  const studio = useDictionary().studio;
+  const t = studio.header;
+  const a11yLabel = studio.a11y.viewMode;
   const modes = [
     { mode: "3d" as const, label: t.view3d, icon: Box },
     { mode: "pattern" as const, label: t.viewPattern, icon: Shapes },
@@ -13,7 +15,7 @@ export default function ViewModeToggle({ value, onChange }: ViewModeToggleProps)
   ];
 
   return (
-    <div role="radiogroup" aria-label="View" className="flex rounded-full border border-line-strong p-0.5">
+    <div role="radiogroup" aria-label={a11yLabel} className="flex h-7 items-center rounded-md border border-line bg-surface p-0.5">
       {modes.map(({ mode, label, icon: Icon }) => (
         <button
           key={mode}
@@ -21,11 +23,11 @@ export default function ViewModeToggle({ value, onChange }: ViewModeToggleProps)
           role="radio"
           aria-checked={mode === value}
           onClick={() => onChange(mode)}
-          className={`flex h-8 items-center gap-1.5 rounded-full px-3 text-[14px] font-semibold transition ${
-            mode === value ? "bg-surface-2 text-ink" : "text-ink-2 hover:text-ink"
+          className={`flex h-6 items-center gap-1.5 rounded px-3 text-[12px] font-medium transition ${
+            mode === value ? "bg-surface-3 text-ink shadow-sm" : "text-ink-2 hover:text-ink"
           } ${mode === "split" ? "hidden lg:flex" : ""}`}
         >
-          <Icon className="size-4" aria-hidden />
+          <Icon className="size-3.5" aria-hidden />
           <span className="hidden sm:inline">{label}</span>
         </button>
       ))}

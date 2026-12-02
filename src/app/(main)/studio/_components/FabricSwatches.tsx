@@ -19,7 +19,7 @@ export default function FabricSwatches({ value, onChange, hint }: FabricSwatches
               title={color.name}
               style={{ backgroundColor: color.hex }}
               className={`flex size-9 items-center justify-center rounded-full border transition ${
-                isActive ? "border-lilac ring-2 ring-lilac ring-offset-2 ring-offset-surface" : "border-line-strong"
+                isActive ? "border-accent ring-2 ring-accent ring-offset-2 ring-offset-surface" : "border-line-strong"
               }`}
             >
               {isActive && <Check className="size-4 text-black/60" />}

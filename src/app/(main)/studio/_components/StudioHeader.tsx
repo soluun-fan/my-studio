@@ -1,9 +1,15 @@
+"use client";
+
 import Link from "next/link";
-import { ArrowLeft, Download, Moon, Printer, Sun } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { Download, Moon, Printer, Scissors, Sun } from "lucide-react";
 import LanguageSwitch from "@/components/i18n/LanguageSwitch";
+import MenuBar from "@/components/workspace/MenuBar";
+import ToolButton from "@/components/workspace/ToolButton";
 import { useDictionary } from "@/lib/i18n/useDictionary";
 import type { ViewMode } from "@/types/garment3d";
 import type { Locale } from "@/types/i18n";
+import type { MenuSpec } from "@/types/workspace";
 import ViewModeToggle from "./ViewModeToggle";
 
 type StudioHeaderProps = {
@@ -17,46 +23,49 @@ type StudioHeaderProps = {
   onPrint: () => void;
 };
 
-const outlineButton =
-  "flex h-9 items-center gap-1.5 rounded-full border border-line-strong px-3 text-[14px] font-semibold text-ink transition hover:bg-surface-2";
-
+/** Tee studio menu bar: Project / View / Export menus, the 3D · Pattern · Both switch, export buttons. */
 export default function StudioHeader(props: StudioHeaderProps) {
-  const t = useDictionary().studio.header;
+  const router = useRouter();
+  const studio = useDictionary().studio;
+  const t = studio.header;
+  const m = studio.menus;
+  const menus: MenuSpec[] = [
+    { label: m.project, items: [{ label: m.home, onSelect: () => router.push("/") }, { label: m.dressStudio, onSelect: () => router.push("/dress") }] },
+    {
+      label: m.view,
+      items: [
+        { label: t.view3d, checked: props.viewMode === "3d", onSelect: () => props.onViewMode("3d") },
+        { label: t.viewPattern, checked: props.viewMode === "pattern", onSelect: () => props.onViewMode("pattern") },
+        { label: t.viewSplit, checked: props.viewMode === "split", onSelect: () => props.onViewMode("split") },
+        { label: m.darkTheme, checked: props.isDark, separatorBefore: true, onSelect: props.onToggleTheme },
+      ],
+    },
+    { label: m.export, items: [{ label: m.exportSvg, onSelect: props.onDownloadSvg }, { label: m.printPdf, onSelect: props.onPrint }] },
+  ];
 
-  return (
-    <header className="flex shrink-0 flex-wrap items-center justify-between gap-x-3 gap-y-2 border-b border-line bg-app px-3 py-2 sm:px-4">
-      <div className="flex min-w-0 items-center gap-3">
-        <Link href="/" className="flex items-center gap-1.5 rounded-full px-2 py-1 text-[14px] font-semibold text-ink-2 hover:text-ink">
-          <ArrowLeft className="size-4" />
-          <span className="hidden sm:inline">{t.back}</span>
-        </Link>
-        <h1 className="truncate text-[18px] font-semibold text-ink">{props.title}</h1>
-      </div>
-      <div className="flex flex-wrap items-center gap-2">
-        <ViewModeToggle value={props.viewMode} onChange={props.onViewMode} />
-        <LanguageSwitch locale={props.locale} />
-        <button
-          type="button"
-          onClick={props.onToggleTheme}
-          className={outlineButton}
-          aria-label={props.isDark ? t.light : t.dark}
-          title={props.isDark ? t.light : t.dark}
-        >
-          {props.isDark ? <Sun className="size-4" /> : <Moon className="size-4" />}
-        </button>
-        <button type="button" onClick={props.onDownloadSvg} className={outlineButton}>
-          <Download className="size-4" />
-          {t.svg}
-        </button>
-        <button
-          type="button"
-          onClick={props.onPrint}
-          className="flex h-9 items-center gap-1.5 rounded-full bg-lilac px-4 text-[14px] font-semibold text-lilac-ink transition hover:brightness-105"
-        >
-          <Printer className="size-4" />
-          {t.print}
-        </button>
-      </div>
-    </header>
+  const brand = (
+    <Link href="/" className="mr-2 flex min-w-0 items-center gap-1.5 rounded px-1.5 py-1 hover:bg-surface-2">
+      <Scissors className="size-4 shrink-0 text-accent" aria-hidden />
+      <span className="text-[13px] font-semibold tracking-tight">Uran</span>
+      <span className="hidden truncate text-[12px] text-ink-3 xl:inline">· {props.title}</span>
+    </Link>
   );
+
+  const right = (
+    <>
+      <ToolButton label={props.isDark ? t.light : t.dark} onClick={props.onToggleTheme}>
+        {props.isDark ? <Sun className="size-4" aria-hidden /> : <Moon className="size-4" aria-hidden />}
+      </ToolButton>
+      <ToolButton label={t.svg} onClick={props.onDownloadSvg}>
+        <Download className="size-4" aria-hidden />
+      </ToolButton>
+      <button type="button" onClick={props.onPrint} className="flex h-7 items-center gap-1.5 rounded-md bg-accent px-3 text-[12px] font-semibold text-accent-ink hover:brightness-110">
+        <Printer className="size-3.5" aria-hidden />
+        {t.print}
+      </button>
+      <LanguageSwitch locale={props.locale} />
+    </>
+  );
+
+  return <MenuBar brand={brand} menus={menus} label={studio.a11y.menu} center={<ViewModeToggle value={props.viewMode} onChange={props.onViewMode} />} right={right} />;
 }

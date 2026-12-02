@@ -4,9 +4,9 @@ import { useDictionary } from "@/lib/i18n/useDictionary";
 
 type CanvasLegendProps = { showDimensions: boolean; onToggleDimensions: () => void };
 
-const pillBase = "flex h-10 items-center gap-2 rounded-xl border px-3.5 text-[14px] font-semibold backdrop-blur transition";
+const pillBase = "flex h-8 items-center gap-2 rounded-md border px-3.5 text-[12.5px] font-semibold backdrop-blur transition";
 const pill = `${pillBase} border-line bg-surface/90 text-ink hover:bg-surface-2`;
-const pillActive = `${pillBase} border-lilac bg-lilac text-lilac-ink`;
+const pillActive = `${pillBase} border-accent bg-accent text-accent-ink`;
 
 export default function CanvasLegend({ showDimensions, onToggleDimensions }: CanvasLegendProps) {
   const [isOpen, setIsOpen] = useState(false);
@@ -22,7 +22,7 @@ export default function CanvasLegend({ showDimensions, onToggleDimensions }: Can
     <div className="absolute bottom-3 left-3 z-10 flex items-end gap-2">
       <div className="relative">
         {isOpen && (
-          <ul className="absolute bottom-12 left-0 w-64 space-y-2.5 rounded-xl border border-line bg-surface p-4 text-[14px] text-ink-2 shadow-lg">
+          <ul className="absolute bottom-12 left-0 w-64 space-y-2.5 rounded-md border border-line bg-surface p-4 text-[12.5px] text-ink-2 shadow-lg">
             {items.map((item) => (
               <li key={item.label} className="flex items-center gap-3">
                 <span className={`w-8 shrink-0 ${item.line}`} />

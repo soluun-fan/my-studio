@@ -1,3 +1,4 @@
+import type { dressText } from "@/lib/i18n/en/dressText";
 import type { homeText } from "@/lib/i18n/en/homeText";
 import type { patternText } from "@/lib/i18n/en/patternText";
 import type { sewingText } from "@/lib/i18n/en/sewingText";
@@ -10,4 +11,5 @@ export type Dictionary = {
   studio: typeof studioText;
   sewing: typeof sewingText;
   pattern: typeof patternText;
+  dress: typeof dressText;
 };

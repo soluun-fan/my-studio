@@ -7,29 +7,30 @@ type HomeNavProps = { text: Dictionary["home"]["nav"]; locale: Locale };
 
 export default function HomeNav({ text, locale }: HomeNavProps) {
   return (
-    <header className="sticky top-0 z-20 border-b border-line bg-app/90 backdrop-blur">
-      <div className="mx-auto flex h-16 max-w-[1180px] items-center justify-between gap-3 px-4 sm:px-8">
+    <header className="sticky top-0 z-20 border-b border-ink/15 bg-app/90 backdrop-blur">
+      <div className="mx-auto flex h-12 max-w-[1280px] items-center justify-between gap-3 px-4 sm:px-8">
         <div className="flex items-center gap-6">
           <Link href="/" className="flex items-center gap-2.5">
-            <span className="flex size-9 items-center justify-center rounded-xl bg-lilac text-lilac-ink">
-              <Scissors className="size-[18px]" aria-hidden />
-            </span>
-            <span className="text-[20px] font-bold tracking-tight">Uran</span>
+            <Scissors className="size-4 text-accent" aria-hidden />
+            <span className="text-[15px] font-semibold tracking-tight">Uran</span>
           </Link>
-          <nav className="hidden items-center gap-1 text-[15px] font-semibold text-ink-2 md:flex">
+          <nav className="hidden items-center gap-0.5 text-[13px] text-ink-2 md:flex">
             <a href="#models" className="rounded-lg px-3 py-2 hover:bg-surface hover:text-ink">
               {text.models}
             </a>
             <a href="#how" className="rounded-lg px-3 py-2 hover:bg-surface hover:text-ink">
               {text.how}
             </a>
+            <Link href="/dress" className="rounded-lg px-3 py-2 hover:bg-surface hover:text-ink">
+              {text.dress}
+            </Link>
           </nav>
         </div>
         <div className="flex items-center gap-2">
           <LanguageSwitch locale={locale} />
           <Link
             href="/studio"
-            className="flex h-10 items-center gap-1.5 rounded-full bg-lilac px-4 text-[15px] font-semibold text-lilac-ink transition hover:brightness-105"
+            className="flex h-8 items-center gap-1.5 rounded-md bg-accent px-3 text-[13px] font-semibold text-accent-ink transition hover:brightness-110"
           >
             <Plus className="size-4" />
             <span className="hidden sm:inline">{text.newPattern}</span>

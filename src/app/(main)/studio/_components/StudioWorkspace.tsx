@@ -8,12 +8,13 @@ import { usePatternExport } from "../_features/usePatternExport";
 import { usePieceSelection } from "../_features/usePieceSelection";
 import { usePromptAnalyzer } from "../_features/usePromptAnalyzer";
 import { useStudioState } from "../_features/useStudioState";
-import { useTheme } from "../_features/useTheme";
+import { useTheme } from "@/lib/theme/useTheme";
 import { useViewMode } from "../_features/useViewMode";
 import GarmentPanel from "./GarmentPanel";
 import PatternCanvas from "./PatternCanvas";
 import StudioHeader from "./StudioHeader";
 import StudioSidebar from "./StudioSidebar";
+import StudioStatusBar from "./StudioStatusBar";
 
 type StudioWorkspaceProps = { initialSpec: GarmentSpec; initialPrompt: string; locale: Locale };
 
@@ -29,7 +30,7 @@ export default function StudioWorkspace({ initialSpec, initialPrompt, locale }: 
   const selection = usePieceSelection();
 
   return (
-    <div className={`studio ${theme.isDark ? "dark" : ""} flex min-h-screen flex-col bg-app font-sans text-ink lg:h-screen`}>
+    <div className={`uran ${theme.isDark ? "" : "light"} flex min-h-screen flex-col bg-app font-sans text-ink lg:h-screen lg:overflow-hidden`}>
       <StudioHeader
         title={garmentTitle(studio.spec, t.studio.title)}
         locale={locale}
@@ -40,7 +41,7 @@ export default function StudioWorkspace({ initialSpec, initialPrompt, locale }: 
         onDownloadSvg={exporter.saveSvg}
         onPrint={exporter.savePdf}
       />
-      <div className="flex flex-1 flex-col-reverse lg:grid lg:min-h-0 lg:grid-cols-[360px_minmax(0,1fr)]">
+      <div className="flex flex-1 flex-col-reverse lg:grid lg:min-h-0 lg:grid-cols-[320px_minmax(0,1fr)]">
         <StudioSidebar
           spec={studio.spec}
           steps={studio.steps}
@@ -64,6 +65,7 @@ export default function StudioWorkspace({ initialSpec, initialPrompt, locale }: 
           />
         </div>
       </div>
+      <StudioStatusBar pattern={studio.pattern} yardage={studio.yardage} />
     </div>
   );
 }

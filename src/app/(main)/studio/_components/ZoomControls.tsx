@@ -16,7 +16,7 @@ export default function ZoomControls({ zoom, canZoomIn, canZoomOut, onZoomIn, on
   const t = useDictionary().studio.canvas;
 
   return (
-    <div className="absolute right-3 bottom-3 z-10 flex items-center gap-0.5 rounded-xl border border-line bg-surface/90 p-0.5 backdrop-blur">
+    <div className="absolute right-3 bottom-3 z-10 flex items-center gap-0.5 rounded-md border border-line bg-surface/90 p-0.5 backdrop-blur">
       <button type="button" className={button} onClick={onZoomOut} disabled={!canZoomOut} aria-label={t.zoomOut} title={t.zoomOut}>
         <Minus className="size-4" />
       </button>

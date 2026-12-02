@@ -40,11 +40,11 @@ export default function GarmentPanel({ spec, pattern, fabricHex, selection }: Ga
         />
       </div>
       <div className="pointer-events-none absolute top-3 right-3 left-3 z-10 flex flex-col items-center gap-2">
-        <p className="rounded-xl border border-line bg-surface/85 px-3 py-1.5 text-center text-[13px] text-ink-2 backdrop-blur">
+        <p className="rounded-md border border-line bg-surface/85 px-3 py-1.5 text-center text-[13px] text-ink-2 backdrop-blur">
           {t.studio.viewer.hint}
         </p>
         {selection.selectedPiece && (
-          <p className="rounded-full bg-lilac px-3 py-1 text-[13px] font-semibold text-lilac-ink">
+          <p className="rounded-full bg-accent px-3 py-1 text-[13px] font-semibold text-accent-ink">
             {t.studio.viewer.selected} {t.pattern.pieces[selection.selectedPiece]}
           </p>
         )}

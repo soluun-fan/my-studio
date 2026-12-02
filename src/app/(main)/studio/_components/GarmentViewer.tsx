@@ -39,7 +39,7 @@ export default function GarmentViewer(props: GarmentViewerProps) {
       camera={{ position: cameraPosition("front", centerY), fov: VIEWER.fov, near: 0.05, far: 20 }}
       gl={{ antialias: true, preserveDrawingBuffer: false }}
     >
-      <hemisphereLight args={["#ffffff", "#2c3b33", 0.9]} />
+      <hemisphereLight args={["#ffffff", "#3b2f29", 0.9]} />
       <directionalLight
         position={[1.6, 3, 2.4]}
         intensity={2.2}
@@ -47,7 +47,7 @@ export default function GarmentViewer(props: GarmentViewerProps) {
         shadow-mapSize={[1024, 1024]}
         shadow-bias={-0.0004}
       />
-      <directionalLight position={[-2.2, 2, -1.8]} intensity={0.9} color="#d9d0ff" />
+      <directionalLight position={[-2.2, 2, -1.8]} intensity={0.9} color="#ffe4d2" />
       <directionalLight position={[-1.5, 1, 2.5]} intensity={0.45} />
 
       <MannequinModel profile={body.profile} torso={body.torso} />

@@ -13,10 +13,10 @@ const TABS = [
 type SidebarTabsProps = { active: SidebarTab; onSelect: (tab: SidebarTab) => void };
 
 export default function SidebarTabs({ active, onSelect }: SidebarTabsProps) {
-  const t = useDictionary().studio.tabs;
+  const { tabs: t, a11y } = useDictionary().studio;
 
   return (
-    <nav role="tablist" aria-label="Studio" className="grid shrink-0 grid-cols-4 border-b border-line">
+    <nav role="tablist" aria-label={a11y.tabs} className="grid shrink-0 grid-cols-4 border-b border-line">
       {TABS.map(({ id, icon: Icon }) => {
         const isActive = id === active;
         return (
@@ -26,11 +26,11 @@ export default function SidebarTabs({ active, onSelect }: SidebarTabsProps) {
             role="tab"
             aria-selected={isActive}
             onClick={() => onSelect(id)}
-            className={`flex flex-col items-center gap-1 border-b-2 py-3 text-[13.5px] font-semibold transition ${
-              isActive ? "border-lilac text-ink" : "border-transparent text-ink-3 hover:text-ink-2"
+            className={`flex h-8 items-center justify-center gap-1.5 border-b-2 text-[12px] font-medium transition ${
+              isActive ? "border-accent text-ink" : "border-transparent text-ink-3 hover:text-ink-2"
             }`}
           >
-            <Icon className="size-[18px]" aria-hidden />
+            <Icon className="size-3.5" aria-hidden />
             {t[id]}
           </button>
         );

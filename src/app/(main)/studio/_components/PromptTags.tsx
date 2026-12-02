@@ -15,10 +15,10 @@ export default function PromptTags({ tags }: { tags: PromptTag[] }) {
 
   return (
     <div>
-      <p className="mb-2 text-[13.5px] text-ink-3">{describe.found}</p>
+      <p className="mb-2 text-[12px] text-ink-3">{describe.found}</p>
       <ul className="flex flex-wrap gap-1.5">
         {tags.map((tag) => (
-          <li key={tag.field} className="rounded-full bg-lilac-soft px-3 py-1 text-[13px] font-semibold text-ink">
+          <li key={tag.field} className="rounded-full bg-accent-soft px-3 py-1 text-[13px] font-semibold text-ink">
             {describeTag(tag)}
           </li>
         ))}

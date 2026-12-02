@@ -4,6 +4,7 @@ import { getLocale } from "@/lib/i18n/getLocale";
 import HomeFooter from "./_components/HomeFooter";
 import HomeHero from "./_components/HomeHero";
 import HomeNav from "./_components/HomeNav";
+import HomeStudios from "./_components/HomeStudios";
 import HowItWorks from "./_components/HowItWorks";
 import ModelGrid from "./_components/ModelGrid";
 
@@ -17,10 +18,11 @@ export default async function HomePage() {
   const t = getDictionary(locale);
 
   return (
-    <div className="studio dark min-h-screen bg-app font-sans text-ink">
+    <div className="uran light min-h-screen bg-app font-sans text-ink">
       <HomeNav text={t.home.nav} locale={locale} />
       <main>
         <HomeHero text={t.home.hero} patternText={t.pattern} />
+        <HomeStudios text={t.home.studios} />
         <ModelGrid text={t.home.models} presets={t.studio.presets} patternText={t.pattern} />
         <HowItWorks text={t.home.how} />
       </main>
