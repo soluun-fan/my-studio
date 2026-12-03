@@ -14,7 +14,7 @@ import { usePanelWidth } from "../_features/usePanelWidth";
 import { useViewport } from "../_features/useViewport";
 import { useWorkspaceSelection } from "../_features/useWorkspaceSelection";
 import { useWorkspaceShortcuts } from "../_features/useWorkspaceShortcuts";
-import DressMenuBar from "./DressMenuBar";
+import { PanelLeft, PanelRight } from "lucide-react";
 import DressStatusBar from "./DressStatusBar";
 import DressToolStrip from "./DressToolStrip";
 import InspectorPanel from "./InspectorPanel";
@@ -25,6 +25,7 @@ import PieceContextMenu from "./PieceContextMenu";
 
 type DressWorkspaceProps = {
   text: Dictionary["dress"];
+  profileLabel?: string;
   locale: Locale;
   modes: ModeOption[];
   currentMode: string;
@@ -51,13 +52,15 @@ export default function DressWorkspace(props: DressWorkspaceProps) {
   const { text, pieces, layers } = props;
   const w = text.workspace;
   const theme = useTheme();
+  const [showDesign, setShowDesign] = useState<boolean | null>(null);
+  const [showInspector, setShowInspector] = useState<boolean | null>(null);
   const [tool, setTool] = useState<WorkspaceTool>("select");
   const selection = useWorkspaceSelection();
   const layerVisibility = useLayerVisibility();
   const viewport = useViewport(props.sheetSize, tool);
   const contextMenu = useContextMenu();
-  const leftPanel = usePanelWidth(256, "left");
-  const rightPanel = usePanelWidth(300, "right");
+  const leftPanel = usePanelWidth(288, "left");
+  const rightPanel = usePanelWidth(272, "right");
 
   const focusPiece = (pieceId: string) => {
     const piece = pieces.find((candidate) => candidate.id === pieceId);
@@ -82,26 +85,19 @@ export default function DressWorkspace(props: DressWorkspaceProps) {
   });
 
   return (
-    <div className={`uran ${theme.isDark ? "" : "light"} flex h-screen flex-col overflow-hidden bg-app font-sans text-ink`}>
-      <DressMenuBar
-        text={w}
-        locale={props.locale}
-        modes={props.modes}
-        currentMode={props.currentMode}
-        isDark={theme.isDark}
-        actions={{ ...viewActions, clearSelection: () => selection.selectPiece(null), showAll: selection.showAllPieces }}
-      />
+    <div className={`uran ${theme.isDark ? "" : "light"} flex h-full flex-col overflow-hidden bg-app font-sans text-ink`}>
       <DressToolStrip text={w.tools} tool={tool} isDark={theme.isDark} onTool={setTool} actions={viewActions} />
-      <div className="flex min-h-0 flex-1">
-        <aside style={{ width: leftPanel.width }} className="relative hidden shrink-0 overflow-y-auto border-r border-line bg-surface md:block">
-          <p className="flex h-8 items-center border-b border-line px-3 text-[11px] font-semibold tracking-[0.08em] text-ink uppercase">{w.panels.design}</p>
+      <div className="flex items-center gap-2 border-b border-line bg-surface px-3 py-1.5 text-xs text-ink-2">
+        <button aria-label={w.panels.design} aria-pressed={showDesign ?? false} onClick={() => setShowDesign((v) => !v)} className="flex items-center gap-2 rounded p-1.5 hover:bg-surface-2"><PanelLeft className="size-4" />{w.panels.design}</button>
+        <span className="flex-1 truncate">{w.properties.hoverHint}</span>
+        <button aria-label={w.panels.properties} onClick={() => setShowInspector((v) => !v)} className="rounded p-1.5 hover:bg-surface-2"><PanelRight className="size-4" /></button>
+      </div>
+      <div className="relative flex min-h-0 flex-1">
+        <aside style={{ width: leftPanel.width }} className={`${showDesign === null ? "hidden md:block" : showDesign ? "block" : "hidden"} absolute inset-y-0 left-0 z-20 max-w-[85vw] shrink-0 overflow-y-auto border-r border-line bg-surface md:relative md:z-auto`}>
           {props.designPanel}
           <PanelResizer edge="right" label={w.panels.design} onPointerDown={leftPanel.startResize} />
         </aside>
         <main className="flex min-w-0 flex-1 gap-px bg-line">
-          <WindowFrame title={w.windows.flat} className="hidden w-[28%] max-w-96 min-w-56 xl:flex">
-            {props.flat}
-          </WindowFrame>
           <WindowFrame title={props.sheetTitle} className="flex-1" actions={<span className="text-[11px] text-ink-3 tabular-nums">{Math.round(viewport.view.zoom * 100)} %</span>}>
             <PatternViewport
               onContainer={viewport.setContainer}
@@ -122,6 +118,7 @@ export default function DressWorkspace(props: DressWorkspaceProps) {
           </WindowFrame>
         </main>
         <InspectorPanel
+          visible={showInspector}
           width={rightPanel.width}
           onResize={rightPanel.startResize}
           pieces={pieces}
@@ -132,7 +129,7 @@ export default function DressWorkspace(props: DressWorkspaceProps) {
           text={w}
         />
       </div>
-      <DressStatusBar status={props.status} pieceCount={pieces.length} zoom={viewport.view.zoom} text={w.status} />
+      <DressStatusBar status={props.status} pieceCount={pieces.length} zoom={viewport.view.zoom} text={{ ...w.status, profile: props.profileLabel ?? w.status.profile }} />
       <PieceContextMenu menu={contextMenu.menu} text={w.context} onFocus={focusPiece} onHide={selection.togglePieceHidden} onShowAll={selection.showAllPieces} />
     </div>
   );

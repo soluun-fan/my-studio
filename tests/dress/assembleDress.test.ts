@@ -25,7 +25,7 @@ describe("dress assembly: every SPEC §8 error check passes across the module ma
     for (const fit of FITS)
       for (const skirt of SKIRTS)
         for (const closure of CLOSURES) {
-          const design: DressDesign = { fabric: "medium_woven", fit, sleeve: "sleeveless", skirt, length: "knee", closure };
+          const design: DressDesign = { garment: "dress", fabric: "medium_woven", fit, sleeve: "sleeveless", skirt, length: "knee", closure };
           expect(failedErrors(design, profile), `${fit} ${skirt} ${closure}`).toEqual([]);
         }
   });
@@ -35,6 +35,7 @@ describe("dress assembly: every SPEC §8 error check passes across the module ma
     const large = ALD_CHART_PROFILES_CM.size24;
     const keys = Object.keys(small) as (keyof ChartMeasurements)[];
     const design = fc.record({
+      garment: fc.constant("dress" as const),
       fabric: fc.constantFrom(...FABRICS),
       fit: fc.constantFrom(...FITS),
       sleeve: fc.constant("sleeveless" as const),
@@ -58,7 +59,7 @@ describe("dress assembly behaviour", () => {
   const profile = measurementsCmToMm(ALD_CHART_PROFILES_CM.size12);
 
   it("refuses a design it cannot draft instead of guessing", () => {
-    const result = assembleDress({ fabric: "medium_woven", fit: "fitted", sleeve: "short", skirt: "straight", length: "knee", closure: "center_back_zip" }, profile);
+    const result = assembleDress({ fabric: "medium_woven", fit: "fitted", sleeve: "puff", skirt: "straight", length: "knee", closure: "center_back_zip" }, profile);
     expect(result).toEqual({ status: "unsupported", reasons: ["sleeve"] });
   });
 

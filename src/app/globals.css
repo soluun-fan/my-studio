@@ -76,10 +76,10 @@
   --surface: #ffffff;
   --surface-2: #f2f4f7;
   --surface-3: #e6e9ee;
-  --canvas: #eceef2;
+  --canvas: #f1f3f6;
   --ink: #14161b;
   --ink-2: #474c56;
-  --ink-3: #8a909b;
+  --ink-3: #68717f;
   --line: #e3e6eb;
   --line-strong: #c9ced6;
   --accent: #f2542d;
@@ -142,3 +142,11 @@
   scrollbar-width: thin;
   scrollbar-color: var(--line-strong) transparent;
 }
+
+/* Keyboard access stays visible across every workspace surface. */
+.uran :is(button, a, input, select, summary):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.uran button:not(:disabled), .uran summary { cursor: pointer; }
+.uran button:disabled { cursor: not-allowed; }
