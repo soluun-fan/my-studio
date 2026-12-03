@@ -1,5 +1,5 @@
 import type { DressDesign } from "@/types/dressPattern";
-import DressFlatSketch from "./DressFlatSketch";
+import DressFlatSketch from "@/components/garment/GarmentFlat";
 
 type FlatWindowContentProps = { design: DressDesign; label: string; note: string };
 

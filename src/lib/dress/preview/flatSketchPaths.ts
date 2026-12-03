@@ -8,7 +8,7 @@ const HEM_Y = { mini: 148, knee: 170, midi: 194, ankle: 220, floor: 232 } as con
 const FLARE = { straight: 0.05, gathered: 0.35, half_circle: 0.45, full_circle: 0.75 } as const;
 const FOLDS = { straight: 0, gathered: 7, half_circle: 4, full_circle: 6 } as const;
 
-export type FlatSketch = { bodice: string; skirt: string; waistSeam: string; folds: string[]; viewBox: string };
+export type FlatSketch = { bodice: string; sleeves: string; skirt: string; waistSeam: string; folds: string[]; viewBox: string };
 
 /**
  * A fashion "flat" (front view) drawn from the design choices. Illustration only: it is not pattern
@@ -63,13 +63,18 @@ export function flatSketchPaths(design: DressDesign): FlatSketch {
     return `M ${topX} ${startY} L ${bottomX} ${hemY + hemSag * (1 - 4 * t * t) - 1}`;
   });
 
+  const sleeveLength = { sleeveless: 0, short: 20, elbow: 40, three_quarter: 60, long: 80 }[design.sleeve];
+  const sleeves = sleeveLength ? [-1, 1].map((sign) => {
+    const x = (n: number) => CX + sign * n;
+    return `M ${x(23)} 24 Q ${x(33)} 23 ${x(36)} 36 L ${x(36 + sleeveLength * 0.25)} ${40 + sleeveLength} L ${x(25 + sleeveLength * 0.25)} ${43 + sleeveLength} L ${x(26)} 58 Q ${x(16)} 44 ${x(23)} 24 Z`;
+  }).join(" ") : "";
   const halfView = Math.max(hem + 8, 40);
 
   return {
-    bodice,
+    bodice, sleeves,
     skirt,
     waistSeam: `M ${side(-1)} ${WAIST_Y} L ${side(1)} ${WAIST_Y}`,
     folds,
-    viewBox: `${CX - halfView} 12 ${2 * halfView} ${hemY + 6}`,
+    viewBox: `${CX - Math.max(halfView, 68)} ${design.garment === "skirt" ? 80 : 12} ${2 * Math.max(halfView, 68)} ${hemY + 6 - (design.garment === "skirt" ? 68 : 0)}`,
   };
 }

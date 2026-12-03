@@ -21,7 +21,7 @@ export function draftShapedBodice(
   const sleeveless = design.sleeve === "sleeveless";
   const parts = sleeveless ? applySleeveless(blockParts) : blockParts;
   const sideWaistX = blockParts.backSideScye.x;
-  const shaping = waistShapingAmounts(design.fit, sleeveless, blockParts.cfWaist.x - blockParts.cbWaist.x, waist);
+  const shaping = waistShapingAmounts(design.fit, sleeveless, blockParts.cfWaist.x - blockParts.cbWaist.x, waist, true);
   const sideEdge = design.closure === "side_zip" ? "zip" : "seam";
 
   const back = shapeBodiceBack({
