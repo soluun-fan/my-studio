@@ -22,7 +22,7 @@ const distanceToPolyline = (p: Point, line: Point[]) =>
 describe("side seam notches (D-18)", () => {
   it.each(SKIRTS)("%s skirt: 4 notches, paired by distance, cut into the allowance", (skirt) => {
     for (const profile of Object.values(ALD_CHART_PROFILES_CM)) {
-      const design: DressDesign = { fabric: "medium_woven", fit: "fitted", sleeve: "sleeveless", skirt, length: "knee", closure: "side_zip" };
+      const design: DressDesign = { garment: "dress", fabric: "medium_woven", fit: "fitted", sleeve: "sleeveless", skirt, length: "knee", closure: "side_zip" };
       const result = assembleDress(design, measurementsCmToMm(profile));
       if (result.status !== "ok") throw new Error("unsupported");
       const { notches, pieces } = result.pattern;

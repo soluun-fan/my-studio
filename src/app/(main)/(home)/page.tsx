@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getDictionary } from "@/lib/i18n/getDictionary";
 import { getLocale } from "@/lib/i18n/getLocale";
+import PatternLibrary from "./_components/PatternLibrary";
 import FeatureGrid from "./_components/FeatureGrid";
 import HomeCta from "./_components/HomeCta";
 import HomeFaq from "./_components/HomeFaq";
@@ -14,8 +15,7 @@ import ModelGrid from "./_components/ModelGrid";
 import PhotoToPattern from "./_components/PhotoToPattern";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const { meta } = getDictionary(await getLocale()).home;
-  return { title: meta.title, description: meta.description };
+  return getDictionary(await getLocale()).home.meta;
 }
 
 export default async function HomePage() {
@@ -33,6 +33,7 @@ export default async function HomePage() {
         <ModelGrid text={t.home.models} presets={t.studio.presets} patternText={t.pattern} />
         <HowItWorks text={t.home.how} />
         <HomeStudios text={t.home.studios} />
+        <PatternLibrary embedded text={t.workbench} locale={locale} />
         <HomeFaq text={t.home.faq} />
         <HomeCta text={t.home.cta} />
       </main>

@@ -6,6 +6,7 @@ import type { DressDesign } from "@/types/dressPattern";
 import type { Dictionary, Locale } from "@/types/i18n";
 import { blockSheetLayout } from "../_features/blockSheetLayout";
 import { blockWorkspacePieces } from "../_features/blockWorkspacePieces";
+import { getProfileLabel } from "../_features/getProfileLabel";
 import { keyDraftSteps } from "../_features/keyDraftSteps";
 import BlockSvg from "./BlockSvg";
 import DraftStepsTable from "./DraftStepsTable";
@@ -27,6 +28,7 @@ type BlockWorkspaceProps = {
 
 /** Block mode: the nett Aldrich bodice block with construction points, its checks and the drafting reference. */
 export default function BlockWorkspace({ design, measurementsCm, text, ...shell }: BlockWorkspaceProps) {
+  const profileLabel = getProfileLabel(measurementsCm, text.pattern.label);
   const block = draftBodiceBlock(design.fit, measurementsCmToMm(measurementsCm));
   const layout = blockSheetLayout(block);
   const validation = validateBlock(block);
@@ -36,6 +38,7 @@ export default function BlockWorkspace({ design, measurementsCm, text, ...shell 
     <DressWorkspace
       {...shell}
       text={text}
+      profileLabel={profileLabel}
       currentMode="block"
       sheetTitle={`${text.workspace.windows.block} · ${text.sheet.blocks[block.blockId].title}`}
       layers={["colour", "cut", "grain", "labels", "guides", "points"]}

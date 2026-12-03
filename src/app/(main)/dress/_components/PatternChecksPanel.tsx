@@ -32,6 +32,7 @@ export default function PatternChecksPanel({ checks, text, pieceNames }: Pattern
         {fillTemplate(text.summary, { passed: passedCount, total: errors.length })}
         {warnings.length > 0 && ` · ${fillTemplate(text.warnings, { count: warnings.length })}`}
       </p>
+      <details open={sorted.some((c) => !c.passed)}><summary className="mb-2 cursor-pointer text-xs text-ink-2">{text.title}</summary>
       <ul className="flex flex-col gap-1.5 overflow-auto pr-1">
         {sorted.map((check, index) => (
           <li key={`${check.check}-${check.subject}-${index}`} className="flex items-start gap-2 text-[12px]">
@@ -50,7 +51,7 @@ export default function PatternChecksPanel({ checks, text, pieceNames }: Pattern
             </span>
           </li>
         ))}
-      </ul>
+      </ul></details>
     </section>
   );
 }
