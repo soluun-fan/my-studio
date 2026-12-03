@@ -6,24 +6,28 @@ import type { Dictionary, Locale } from "@/types/i18n";
 type HomeNavProps = { text: Dictionary["home"]["nav"]; locale: Locale };
 
 export default function HomeNav({ text, locale }: HomeNavProps) {
+  const links = [
+    { href: "#models", label: text.models },
+    { href: "#features", label: text.features },
+    { href: "#how", label: text.how },
+    { href: "#faq", label: text.faq },
+    { href: "/dress", label: text.dress },
+  ];
+
   return (
-    <header className="sticky top-0 z-20 border-b border-ink/15 bg-app/90 backdrop-blur">
-      <div className="mx-auto flex h-12 max-w-[1280px] items-center justify-between gap-3 px-4 sm:px-8">
+    <header className="sticky top-0 z-20 border-b border-line bg-app/80 backdrop-blur-md">
+      <div className="mx-auto flex h-14 max-w-[1280px] items-center justify-between gap-3 px-4 sm:px-8">
         <div className="flex items-center gap-6">
           <Link href="/" className="flex items-center gap-2.5">
             <Scissors className="size-4 text-accent" aria-hidden />
             <span className="text-[15px] font-semibold tracking-tight">Uran</span>
           </Link>
-          <nav className="hidden items-center gap-0.5 text-[13px] text-ink-2 md:flex">
-            <a href="#models" className="rounded-lg px-3 py-2 hover:bg-surface hover:text-ink">
-              {text.models}
-            </a>
-            <a href="#how" className="rounded-lg px-3 py-2 hover:bg-surface hover:text-ink">
-              {text.how}
-            </a>
-            <Link href="/dress" className="rounded-lg px-3 py-2 hover:bg-surface hover:text-ink">
-              {text.dress}
-            </Link>
+          <nav className="hidden items-center gap-0.5 text-[13px] text-ink-2 lg:flex">
+            {links.map((link) => (
+              <Link key={link.href} href={link.href} className="rounded-lg px-3 py-2 transition hover:bg-surface hover:text-ink">
+                {link.label}
+              </Link>
+            ))}
           </nav>
         </div>
         <div className="flex items-center gap-2">
