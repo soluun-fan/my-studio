@@ -17,7 +17,6 @@ export default function HomeFooter({ text }: { text: Dictionary["home"]["footer"
       links: [
         { href: "#features", label: text.features },
         { href: "#how", label: text.how },
-        { href: "#faq", label: text.faq },
       ],
     },
   ];

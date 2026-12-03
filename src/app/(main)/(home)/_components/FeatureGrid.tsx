@@ -1,18 +1,16 @@
 import type { Dictionary } from "@/types/i18n";
-import ChatBubbleIcon from "./illustrations/ChatBubbleIcon";
 import DressFormIcon from "./illustrations/DressFormIcon";
 import EnvelopeIcon from "./illustrations/EnvelopeIcon";
 import PatternPaperIcon from "./illustrations/PatternPaperIcon";
 import StitchBadgeIcon from "./illustrations/StitchBadgeIcon";
 import Sticker from "./illustrations/Sticker";
-import TapeMeasureIcon from "./illustrations/TapeMeasureIcon";
 import TornEdge from "./illustrations/TornEdge";
 import WashiTape from "./illustrations/WashiTape";
 import SectionHeading from "./SectionHeading";
 
 /** One illustration per feature, in the same order as `home.features.items`. */
-const ICONS = [DressFormIcon, TapeMeasureIcon, ChatBubbleIcon, PatternPaperIcon, StitchBadgeIcon, EnvelopeIcon];
-const TILTS = ["-rotate-1", "rotate-[0.8deg]", "-rotate-[0.5deg]", "rotate-[0.6deg]", "-rotate-[1.2deg]", "rotate-[0.4deg]"];
+const ICONS = [DressFormIcon, PatternPaperIcon, StitchBadgeIcon, EnvelopeIcon];
+const TILTS = ["-rotate-1", "rotate-[0.8deg]", "-rotate-[0.5deg]", "rotate-[0.6deg]"];
 const TAPES = ["coral", "blue", "green"] as const;
 
 /** Gingham tablecloth with torn edges; each feature is a paper note taped onto it. */
@@ -34,7 +32,7 @@ export default function FeatureGrid({ text }: { text: Dictionary["home"]["featur
           <SectionHeading eyebrow={text.eyebrow} title={text.title} lead={text.lead} align="center" />
         </div>
 
-        <ul className="mt-14 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3" role="list">
+        <ul className="mt-14 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-4" role="list">
           {text.items.map((item, index) => {
             const Icon = ICONS[index] ?? DressFormIcon;
             return (
