@@ -5,7 +5,7 @@ import { draftPattern } from "@/lib/pattern/draftPattern";
 import type { Dictionary } from "@/types/i18n";
 import type { GarmentSpec, MeasurementKey, StyleOptions } from "@/types/pattern";
 import { buildSewingSteps } from "./buildSewingSteps";
-import { estimateYardage } from "./estimateYardage";
+import { estimateYardage } from "@/lib/pattern/estimateYardage";
 
 /** Garment spec plus everything derived from it (pattern, steps, yardage), recalculated live. */
 export function useStudioState(initialSpec: GarmentSpec, stepText: Dictionary["sewing"]["steps"]) {
