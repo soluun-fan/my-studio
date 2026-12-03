@@ -77,8 +77,9 @@ export const dressText: Dictionary["dress"] = {
     closure: "Түгжээ",
     fabric: "Даавуу",
     sleeve: "Ханцуй",
-    sleeveNote: "Одоогоор ханцуйгүй: оёмол ханцуй дараагийн модуль.",
+    sleeveNote: "Суулгадаг ханцуйг хосоор зурах ба тэнцвэрийн тэмдэглэгээг тааруулж суганы захад суллаж оёно.",
     options: {
+      sleeve: { sleeveless: "Ханцуйгүй", short: "Богино", elbow: "Тохой хүртэл", three_quarter: "¾ урт", long: "Урт" },
       fit: { fitted: "Биед таарсан", semi_fitted: "Хагас чөлөөтэй", relaxed: "Чөлөөтэй" },
       skirt: { straight: "Шулуун", half_circle: "Хагас дугуй", full_circle: "Бүтэн дугуй", gathered: "Хуниастай" },
       length: { mini: "Мини", knee: "Өвдөг", midi: "Миди", ankle: "Шагай", floor: "Шал" },
@@ -88,11 +89,11 @@ export const dressText: Dictionary["dress"] = {
   },
   pattern: {
     title: "Хээний хэсгүүд",
-    lead: "Ханцуйгүй, бэлхүүсээр оёдолтой даашинз. Бүтэн шугам = огтлох шугам, тасархай шугам = оёх шугам.",
-    pieces: { bodice_back: "Ар цээж", bodice_front: "Урд цээж", skirt_back: "Ар банзал", skirt_front: "Урд банзал" },
+    lead: "Бэлхүүсээр оёдолтой даашинз. Бүтэн шугам = огтлох шугам, тасархай шугам = оёх шугам.",
+    pieces: { sleeve: "Суулгадаг ханцуй", waistband: "Бүс · уртааш нугална", bodice_back: "Ар цээж", bodice_front: "Урд цээж", skirt_back: "Ар банзал", skirt_front: "Урд банзал" },
     cutQty: "{qty} ширхэг огтлох",
     onFold: "нугалаас дээр",
-    label: { size: "Размер ALD 12", allowance: "Оёдлын нэмэгдэлтэй", fabric: "Үндсэн даавуу" },
+    label: { size: "Өөрийн хэмжээс", sampleProfile: "ALD 12 жишиг хэмжээтэй таарна", customProfile: "Өөрийн хэмжээс", allowance: "Оёдлын нэмэгдэлтэй", fabric: "Үндсэн даавуу" },
     unsupportedTitle: "Үүнийг одоогоор найдвартай зурж чадахгүй байна",
   },
   checks: {
@@ -108,10 +109,11 @@ export const dressText: Dictionary["dress"] = {
       grainline: "Утасны чиглэл хэсэг дотор",
       notch_pair: "Тэмдэг хостойгоо таарна (±1 мм)",
       hip_ease: "Ташааны чөлөө 5 см-ээс багагүй",
-      fabric_width: "150 см өргөн даавуунд багтана",
+      sleeve_cap_ease: "Ханцуйн толгойн сул 20 мм (±1 мм)", bicep_ease: "Бугалганы сул 3 см-ээс багагүй",
+      fabric_width: "150 см өргөн даавуунд багтана", sleeve_wrist_opening: "Урт ханцуйны зах бугуйн хэмжээнд таарна",
     },
     subjects: { skirt: "Банзал" },
-    edges: { neck: "хүзүүвч", shoulder: "мөр", armhole: "суга", side: "хажуу оёдол", waist: "бэлхүүс", cb: "АТ", cf: "УТ", hem: "энгэр" },
+    edges: { cap_back: "арын толгой", cap_front: "урд толгой", front_underarm: "урд доод оёдол", back_underarm: "арын доод оёдол", facing: "бүсний дотор", zip_right: "цахилгааны үзүүр", zip_left: "цахилгааны үзүүр", quarter_0: "арын дөрөвний нэг", quarter_1: "урд дөрөвний нэг", quarter_2: "урд дөрөвний нэг", quarter_3: "арын дөрөвний нэг", neck: "хүзүүвч", shoulder: "мөр", armhole: "суга", side: "хажуу оёдол", waist: "бэлхүүс", cb: "АТ", cf: "УТ", hem: "энгэр" },
   },
   validation: {
     unitMm: "мм",
@@ -122,16 +124,14 @@ export const dressText: Dictionary["dress"] = {
     checks: { closed_outline: "Хүрээ битүү", dart_legs: "Вытачкийн хоёр тал тэнцүү (±0.5 мм)" },
   },
   steps: {
-    unitMm: "мм",
-    title: "Гол зураглалын алхмууд",
+    unitMm: "мм", title: "Гол зураглалын алхмууд",
     lead: "Ижил размерын гар зурагтай харьцуулна уу (±2 мм).",
     step: "Алхам",
     length: "Урт",
   },
   measurements: {
     title: "Суурь хээний хэмжээс",
-    unit: "см",
-    names: {
+    unit: "см", names: {
       bust: "Цээжний тойрог",
       chest: "Урд цээжний өргөн",
       backWidth: "Нурууны өргөн",

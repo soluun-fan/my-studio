@@ -17,6 +17,7 @@ export function waistShapingAmounts(
   sleeveless: boolean,
   halfWidth: number,
   waist: number,
+  matchMeasuredWaist = false,
 ): WaistShaping {
   // Never tighter than the fitted target waist/2 + 3 cm (6 cm total ease, ALD p.29).
   const classicTotal = halfWidth - (waist / 2 + cm(3));
@@ -31,8 +32,9 @@ export function waistShapingAmounts(
     return { backDart: 0, backSide: classicTotal / 2, frontSide: classicTotal / 2, frontDart: 0 };
   }
 
-  // DECISION(D-12) TODO(pattern-maker): sleeveless = classic total × 9/12 in the p.28 proportions.
-  const total = sleeveless ? (classicTotal * 9) / 12 : classicTotal;
+  // D-22 supersedes D-12: keep the measurement target; p.28 supplies proportions, not a 25% loss of shaping.
+  // TODO(pattern-maker): verify the finished curved waist and balance in a toile.
+  const total = sleeveless && !matchMeasuredWaist ? (classicTotal * 9) / 12 : classicTotal;
   const split = sleeveless ? SLEEVELESS : CLASSIC;
   const shaping = {
     backDart: total * split.backDart,

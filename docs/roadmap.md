@@ -18,7 +18,7 @@ by milestone; M2b comes right after M2). `docs/SPEC.md` stays the source of trut
 
 ## M1 — Engine v1 (in progress)
 
-1. Set-in sleeve (ALD p.24): cap fitted to the armhole, sleeve lengths, puff sleeve.
+1. Set-in sleeve (ALD p.24): ✅ plain set-in sleeve and short/elbow/three-quarter/long lengths; puff sleeve still later.
 2. Necklines: scoop, V, square, boat; facings for each.
 3. Dart transfer and princess seams.
 4. Notches on every seam pair. **Started:** side-seam notches (D-18) drawn on the cut line and checked as pairs;

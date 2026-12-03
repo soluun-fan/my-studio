@@ -8,6 +8,7 @@ import ObjectBrowser from "./ObjectBrowser";
 import PropertyEditor from "./PropertyEditor";
 
 type InspectorPanelProps = {
+  visible?: boolean | null;
   width: number;
   onResize: (event: React.PointerEvent) => void;
   pieces: WorkspacePiece[];
@@ -26,10 +27,10 @@ type InspectorPanelProps = {
 };
 
 /** Right panel: object browser, property editor of the selection, validation and (block view) reference tables. */
-export default function InspectorPanel({ width, onResize, pieces, selection, onFocusPiece, validation, reference, text }: InspectorPanelProps) {
+export default function InspectorPanel({ visible, width, onResize, pieces, selection, onFocusPiece, validation, reference, text }: InspectorPanelProps) {
   const selectedPiece = pieces.find((piece) => piece.id === selection.selectedPieceId) ?? null;
   return (
-    <aside style={{ width }} className="relative hidden shrink-0 overflow-y-auto border-l border-line bg-surface lg:block">
+    <aside style={{ width }} className={`${(visible === null || visible === undefined) ? "hidden lg:block" : visible ? "block" : "hidden"} absolute inset-y-0 right-0 z-20 max-w-[85vw] shrink-0 overflow-y-auto border-l border-line bg-surface lg:relative lg:z-auto`}>
       <PanelResizer edge="left" label={text.panels.properties} onPointerDown={onResize} />
       <PanelSection title={text.panels.objects} meta={pieces.length}>
         <ObjectBrowser
