@@ -16,7 +16,7 @@ import { sleeveDims } from "./sleeveDims";
 import { sleeveFrame } from "./sleeveFrame";
 import { sleeveRing } from "./sleeveRing";
 
-import type { GarmentPart } from "./useGarmentGeometry";
+import type { GarmentPart } from "@/types/garment3d";
 
 const HALF = Math.PI / 2;
 const ringAround = (count: number) => Array.from({ length: count + 1 }, (_, i) => (i / count) * Math.PI * 2);
@@ -42,6 +42,7 @@ export function buildGarmentGeometry(spec: GarmentSpec, pattern: DraftedPattern,
       key: piece.id,
       pieceId: piece.id,
       geometry: gridGeometry(geometryGrids),
+      grids: geometryGrids,
       offset: [0, 0, isBack ? -EXPLODE.back : EXPLODE.front],
       stitches: isBack ? hemStitches(HALF, HALF * 3) : hemStitches(-HALF, HALF),
       patternLines: lines,
@@ -59,7 +60,7 @@ export function buildGarmentGeometry(spec: GarmentSpec, pattern: DraftedPattern,
     const hem = ringAround(64).map((phi) => sleeveRing(frame, frame.length - 0.018, dims.hemRadius * 1.006, phi));
     const offsetX = side * EXPLODE.sleeveLateral + hang.direction.x * EXPLODE.sleeveAlong;
     const offsetY = hang.direction.y * EXPLODE.sleeveAlong;
-    return [{ key: `sleeve-${side}`, pieceId: "sleeve", geometry: gridGeometry([built.grid]), offset: [offsetX, offsetY, 0], stitches: [hem], patternLines: built.lines, finish: "fabric", clothGrid: built.grid }];
+    return [{ key: `sleeve-${side}`, pieceId: "sleeve", geometry: gridGeometry([built.grid]), offset: [offsetX, offsetY, 0], stitches: [hem], patternLines: built.lines, finish: "fabric", grids: [built.grid] }];
   });
 
   // Neckline loop from centre back, round the left (+x) side through centre front, back to centre back.
@@ -68,10 +69,9 @@ export function buildGarmentGeometry(spec: GarmentSpec, pattern: DraftedPattern,
   const bandLength = bandPiece.outline[0].to.x / 100;
   const flatCentre = new Vector3(0, profile.neckY + 0.01, profile.neck.b + 0.05);
   const band = buildNeckbandPiece(seamLoop, bandLength, NECKBAND_FINISHED_CM / 100, flatCentre, profile.neck);
-  const collar: GarmentPart = { key: "neckband", pieceId: "neckband", geometry: gridGeometry([band.grid]), offset: [0, EXPLODE.collarLift, 0], stitches: [], patternLines: band.lines, finish: "band" };
+  const collar: GarmentPart = { key: "neckband", pieceId: "neckband", geometry: gridGeometry([band.grid]), offset: [0, EXPLODE.collarLift, 0], stitches: [], patternLines: band.lines, finish: "band", grids: [band.grid] };
 
   collar.geometry.userData.neckSeam = band.grid.wrapped[0];
   const parts = [...bodice, ...sleeves, collar];
-  parts.forEach(part => { part.geometry.userData.sewnStitches = part.stitches.map(line => line.map(point => point.clone())); });
   return { profile, parts };
 }

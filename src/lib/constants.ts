@@ -95,3 +95,15 @@ export const FABRIC_TEXTURE_PX = 1024;
  * of a flatter upper back, the shoulder blades round the back of the shoulders, the seat sits behind the hip line.
  */
 export const BODY_FRONT_SHARE = { hem: 0.92, waist: 1.04, chest: 1.12, shoulder: 0.96 };
+
+/** Drape mesh spacing (m): CLO's "particle distance". Finer gives smaller folds and costs more time. */
+export const DRAPE_PARTICLE_DISTANCE = 0.015;
+/** Depth (m) of the turned-up hem: two plies of fabric up to here. */
+export const HEM_TURN = 0.025;
+/** Drape solver: substep length (s) and how long the cloth is simulated before it is left at rest. */
+export const DRAPE_SUBSTEP = 1 / 480;
+export const DRAPE_SECONDS = 2.5;
+/** First part of the drape, in which pieces are eased from their arrangement to pattern size ("sewing"); not shown. */
+export const DRAPE_SEWING_SECONDS = 0.4;
+/** Most wall-clock time (ms) the drape may take per frame, so the page stays responsive while it settles. */
+export const DRAPE_FRAME_BUDGET_MS = 10;
