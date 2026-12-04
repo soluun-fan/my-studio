@@ -2,6 +2,7 @@ import { VIEWER } from "@/lib/constants";
 import type { TorsoProfile } from "@/types/garment3d";
 import type { BodiceBlock, Measurements } from "@/types/pattern";
 import { ellipseFromGirth } from "./ellipseFromGirth";
+import { shoulderRound } from "./shoulderRound";
 
 /** Knit stretches over the body: the 3D garment is never drawn tighter than body + this (cm). */
 const MIN_CLEARANCE_CM = 2;
@@ -27,5 +28,6 @@ export function garmentProfile(block: BodiceBlock, body: Measurements): TorsoPro
     chest,
     shoulder: { a: (block.neckWidth + shoulderRun) / 100, b: chest.b * 0.8 },
     neck: { a: block.neckWidth / 100, b: (block.neckWidth / 100) * 0.95 },
+    shoulderRound: shoulderRound(neckY - block.shoulderDrop / 100, neckY - block.armholeDepth / 100),
   };
 }
