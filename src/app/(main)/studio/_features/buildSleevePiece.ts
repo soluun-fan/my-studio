@@ -3,10 +3,11 @@ import { flattenOutline } from "@/lib/pattern/flattenOutline";
 import { pointAtLength } from "@/lib/pattern/pointAtLength";
 import { polylineLength } from "@/lib/pattern/polylineLength";
 import { sampleCubic } from "@/lib/pattern/sampleCubic";
-import type { ArmholeShape, PatternLine, PieceGrid, SleeveDims, TorsoProfile } from "@/types/garment3d";
+import type { ArmholeShape, ArmRig, PatternLine, PieceGrid, SleeveDims, TorsoProfile } from "@/types/garment3d";
 import type { PatternPiece, Point } from "@/types/pattern";
 import { armholePhiAtShare } from "./armholePhiAtShare";
 import { armholeRingPoint } from "./armholeRingPoint";
+import { clearOfArm } from "./clearOfArm";
 import type { SleeveFrame } from "./sleeveFrame";
 import { sleeveRing } from "./sleeveRing";
 
@@ -15,6 +16,8 @@ const ROWS = 48;
 /** Along the arm (m, past the armpit) where the cap has become the round sleeve. */
 const CAP_JOIN = 0.04;
 const LINE_LIFT = 0.002;
+/** Gap (m) between a posed arm and the sewn sleeve before the cloth settles onto it. */
+const ARM_CLEARANCE = 0.006;
 
 const lerp2 = (from: Point, to: Point, t: number): Point => ({ x: from.x + (to.x - from.x) * t, y: from.y + (to.y - from.y) * t });
 const bezier = (p0: Vector3, p1: Vector3, p2: Vector3, p3: Vector3, t: number) => {
@@ -26,7 +29,8 @@ const bezier = (p0: Vector3, p1: Vector3, p2: Vector3, p3: Vector3, t: number) =
  * Sleeve meshed from its 2D pattern: columns run from the back underarm, over the cap top, to the front
  * underarm; each column is a straight line from the cap curve down to the hem. Sewn, the cap edge lies on
  * the 3D armhole (front cap half on the front armhole, back on back, eased in by length), rounds over into
- * the sleeve and tapers to the hem along the arm axis. Flat, it is the pattern laid along that arm.
+ * the sleeve and tapers to the hem along the arm axis. Flat, it is the pattern laid along `flatFrame` (the empty
+ * sleeve's hang), so the exploded piece stays flat even when the sewn sleeve follows a posed arm.
  */
 export function buildSleevePiece(
   piece: PatternPiece,
@@ -35,6 +39,8 @@ export function buildSleevePiece(
   frame: SleeveFrame,
   dims: SleeveDims,
   side: 1 | -1,
+  flatFrame: SleeveFrame = frame,
+  arm?: ArmRig,
 ) {
   const [backCap, frontCap, toFrontHem, toBackHem] = piece.outline;
   if (backCap.kind !== "cubic" || frontCap.kind !== "cubic") return null;
@@ -72,12 +78,13 @@ export function buildSleevePiece(
   // Flat: cap top at the shoulder tip, pattern length down the arm, front half toward the body side.
   const tip = new Vector3(side * profile.shoulder.a, profile.shoulderY, 0);
   const toFlat = (point: Point, lift = 0) =>
-    tip.clone().addScaledVector(frame.direction, point.y / 100).addScaledVector(frame.up, -point.x / 100).setZ(lift);
+    tip.clone().addScaledVector(flatFrame.direction, point.y / 100).addScaledVector(flatFrame.up, -point.x / 100).setZ(lift);
 
   const grid: PieceGrid = { wrapped: [], flat: [], uv: [], flip: side === -1 };
   for (let row = 0; row <= ROWS; row++) {
     const t = (row / ROWS) ** 1.3;
-    grid.wrapped.push(columns.map(({ pointAt }) => pointAt(t)));
+    // On a posed arm the cap is lifted over the deltoid (the root row stays sewn to the armhole).
+    grid.wrapped.push(columns.map(({ pointAt }) => (arm && row > 0 ? clearOfArm(pointAt(t), arm, ARM_CLEARANCE) : pointAt(t))));
     const patternRow = columns.map(({ cap, hem }) => lerp2(cap, hem, t));
     grid.flat.push(patternRow.map((point) => toFlat(point)));
     grid.uv.push(patternRow.map((point): [number, number] => [point.x / 100, -point.y / 100]));

@@ -1,31 +1,31 @@
-import type { TorsoProfile } from "@/types/garment3d";
+import type { ArmRig, MannequinDisplay, TorsoProfile } from "@/types/garment3d";
 import type { BufferGeometry } from "three";
+import MannequinArms from "./MannequinArms";
 
-type MannequinModelProps = { profile: TorsoProfile; torso: BufferGeometry };
+type MannequinModelProps = { profile: TorsoProfile; torso: BufferGeometry; display: MannequinDisplay; arms: ArmRig[] };
 
 const LINEN = "#d8d3c8";
 const WOOD = "#6e4b30";
 const METAL = "#2b2b2b";
 
-/** Dress form: body torso, neck with a wooden cap, pole and round base. */
-export default function MannequinModel({ profile, torso }: MannequinModelProps) {
+/** Dress form: one lofted body (torso, rounded shoulders, neck), optional posed arms, wooden neck cap, pole and base. */
+export default function MannequinModel({ profile, torso, display, arms }: MannequinModelProps) {
+  if (display === "none") return null;
   const bottomY = profile.hemY;
+  const neckTop = profile.neckTopY ?? profile.neckY;
 
   return (
     <group>
       <mesh geometry={torso} castShadow receiveShadow>
         <meshStandardMaterial color={LINEN} roughness={0.95} />
       </mesh>
+      {display === "full" && <MannequinArms rigs={arms} />}
       <mesh position={[0, bottomY, 0]} scale={[profile.hem.a, 1, profile.hem.b]}>
         <cylinderGeometry args={[1, 1, 0.012, 48]} />
         <meshStandardMaterial color={WOOD} roughness={0.6} />
       </mesh>
-      <mesh position={[0, profile.neckY + 0.045, 0]} castShadow>
-        <cylinderGeometry args={[profile.neck.a * 0.9, profile.neck.a, 0.09, 40]} />
-        <meshStandardMaterial color={LINEN} roughness={0.95} />
-      </mesh>
-      <mesh position={[0, profile.neckY + 0.1, 0]} castShadow>
-        <cylinderGeometry args={[profile.neck.a * 0.62, profile.neck.a * 0.92, 0.025, 40]} />
+      <mesh position={[0, neckTop + 0.009, 0]} scale={[1, 1, profile.neck.b / profile.neck.a]} castShadow>
+        <cylinderGeometry args={[profile.neck.a * 0.86, profile.neck.a * 1.01, 0.018, 48]} />
         <meshStandardMaterial color={WOOD} roughness={0.5} />
       </mesh>
       <mesh position={[0, bottomY / 2, 0]} castShadow>

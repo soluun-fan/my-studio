@@ -1,3 +1,5 @@
+import type { FabricId } from "@/types/fabric";
+import type { MannequinDisplay, MannequinPose } from "@/types/garment3d";
 import { useState } from "react";
 import type { GarmentSpec, MeasurementKey, PromptTag, SewingStep, StyleOptions, YardageEstimate } from "@/types/pattern";
 import CustomizePanel from "./CustomizePanel";
@@ -11,6 +13,9 @@ type StudioSidebarProps = {
   steps: SewingStep[];
   yardage: YardageEstimate;
   fabricHex: string;
+  material: FabricId;
+  mannequinDisplay: MannequinDisplay;
+  mannequinPose: MannequinPose;
   analyzer: {
     prompt: string;
     tags: PromptTag[];
@@ -22,6 +27,9 @@ type StudioSidebarProps = {
   onMeasurement: (key: MeasurementKey, value: number) => void;
   onStyle: <K extends keyof StyleOptions>(key: K, value: StyleOptions[K]) => void;
   onFabric: (hex: string) => void;
+  onMaterial: (value: FabricId) => void;
+  onMannequinDisplay: (value: MannequinDisplay) => void;
+  onMannequinPose: (value: MannequinPose) => void;
 };
 
 export default function StudioSidebar(props: StudioSidebarProps) {
@@ -43,7 +51,7 @@ export default function StudioSidebar(props: StudioSidebarProps) {
           />
         )}
         {tab === "customize" && (
-          <CustomizePanel style={spec.style} fabricHex={props.fabricHex} onChange={props.onStyle} onFabric={props.onFabric} />
+          <CustomizePanel material={props.material} onMaterial={props.onMaterial} mannequinDisplay={props.mannequinDisplay} mannequinPose={props.mannequinPose} onMannequinDisplay={props.onMannequinDisplay} onMannequinPose={props.onMannequinPose} style={spec.style} fabricHex={props.fabricHex} onChange={props.onStyle} onFabric={props.onFabric} />
         )}
         {tab === "measure" && <MeasurePanel measurements={spec.measurements} onChange={props.onMeasurement} />}
         {tab === "sewing" && <SewingPanel steps={props.steps} yardage={props.yardage} />}
