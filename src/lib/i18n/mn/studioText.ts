@@ -13,7 +13,7 @@ export const studioText: Dictionary["studio"] = {
     exportSvg: "SVG гаргах (1:1)",
     printPdf: "Хуудаслан PDF хэвлэх",
   },
-  status: { pieces: "{count} хэсэг", capEase: "Ханцуйн толгойн чөлөө {ease} см", fabric: "Даавуу {length} см × {width} см", units: "см" },
+  status: { pieces: "{count} хэсэг", capEase: "Ханцуйн толгойн чөлөө {ease} см", bandShare: "Зах {length} см = хүзүүний {share}%", seamsMatch: "Урд, арын оёдол тэнцүү", seamsDiffer: "Урд, арын оёдол {gap} см зөрүүтэй", fabric: "Даавуу {length} см × {width} см", units: "см" },
   tabs: { describe: "Тайлбар", customize: "Загвар", measure: "Хэмжээ", sewing: "Оёх" },
   describe: {
     title: "Хувцсаа тайлбарлах",

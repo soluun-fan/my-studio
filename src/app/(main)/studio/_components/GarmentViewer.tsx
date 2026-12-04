@@ -47,7 +47,8 @@ export default function GarmentViewer(props: GarmentViewerProps) {
       camera={{ position: cameraPosition("front", centerY), fov: VIEWER.fov, near: 0.008, far: 20 }}
       gl={{ antialias: true, preserveDrawingBuffer: false }}
     >
-      <hemisphereLight args={["#ffffff", "#3b2f29", 0.65]} />
+      {/* Neutral lights only: a tinted one dyes the side it reaches, so the back read tan beside a grey front. */}
+      <hemisphereLight args={["#ffffff", "#4a4a4a", 0.65]} />
       <Environment resolution={128} frames={1} environmentIntensity={0.35}>
         <Lightformer position={[-3, 3, 3]} scale={[3, 4, 1]} intensity={2} target={[0, 1, 0]} />
         <Lightformer position={[3, 2, -2]} scale={[2, 3, 1]} intensity={1.5} target={[0, 1, 0]} />
@@ -66,7 +67,7 @@ export default function GarmentViewer(props: GarmentViewerProps) {
         shadow-normalBias={0.0015}
         shadow-bias={-0.00015}
       />
-      <directionalLight position={[-2.2, 2, -1.8]} intensity={0.9} color="#ffe4d2" />
+      <directionalLight position={[-2.2, 2, -1.8]} intensity={0.9} />
       <directionalLight position={[-1.5, 1, 2.5]} intensity={0.45} />
 
       <MannequinModel display={props.mannequinDisplay} arms={arms} profile={body.profile} torso={body.torso} />

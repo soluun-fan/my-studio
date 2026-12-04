@@ -1,5 +1,3 @@
-const RELAXATION = 0.5;
-
 /**
  * One XPBD step of a bending hinge, flat at rest (dihedral angle 0): triangles (a, b, c) and (b, a, d) share edge ab.
  * Angle gradients follow Bridson et al. 2003 ("Simulation of clothing with folds and wrinkles").
@@ -36,9 +34,8 @@ export function solveHinge(p: Float64Array, w: Float64Array, a: number, b: numbe
   let denominator = alpha;
   for (let k = 0; k < 4; k++) denominator += ws[k] * (ux[k] * ux[k] + uy[k] * uy[k] + uz[k] * uz[k]);
   if (denominator < 1e-20) return;
-  // With this angle sign the gradients point toward opening the hinge: step along them to flatten it. Only half the
-  // linearised step is taken: a full step overshoots stiff hinges in tight creases (the underarm) and makes them buzz.
-  const lambda = (RELAXATION * angle) / denominator;
+  // With this angle sign the gradients point toward opening the hinge: step along them to flatten it.
+  const lambda = angle / denominator;
   for (let k = 0; k < 4; k++) {
     p[ids[k]] += ws[k] * ux[k] * lambda;
     p[ids[k] + 1] += ws[k] * uy[k] * lambda;

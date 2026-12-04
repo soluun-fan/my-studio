@@ -18,7 +18,7 @@ function weightsIn(panel: MeshedPanel, t: number, x: number, y: number): [number
 
 /**
  * Hem topstitching (a twin-needle cover stitch): straight rows `above` metres up from the piece's hem edge (the
- * largest pattern y), across the whole piece, each point glued to the triangle it falls in so it moves with the cloth.
+ * largest pattern y), across the whole piece, each point glued to the piece triangle it falls in so it moves with the cloth.
  */
 export function hemStitchBindings(panel: MeshedPanel, above: number[]): StitchBinding[] {
   const hemY = Math.max(...panel.points.map((point) => point.y));
@@ -32,16 +32,16 @@ export function hemStitchBindings(panel: MeshedPanel, above: number[]): StitchBi
       }
     }
     const from = Math.min(...crossings) + INSET, to = Math.max(...crossings) - INSET;
-    const particles: number[] = [], weights: number[] = [];
+    const corners: number[] = [], weights: number[] = [];
     for (let i = 0; i <= POINTS; i++) {
       const x = from + ((to - from) * i) / POINTS;
       for (let t = 0; t < panel.triangles.length / 3; t++) {
         const found = weightsIn(panel, t, x, y);
         if (!found) continue;
-        for (let k = 0; k < 3; k++) { particles.push(panel.particleOf[panel.triangles[t * 3 + k]]); weights.push(found[k]); }
+        for (let k = 0; k < 3; k++) { corners.push(panel.triangles[t * 3 + k]); weights.push(found[k]); }
         break;
       }
     }
-    return { line: Array.from({ length: weights.length / 3 }, () => new Vector3()), particles: Uint32Array.from(particles), weights: Float64Array.from(weights) };
+    return { line: Array.from({ length: weights.length / 3 }, () => new Vector3()), corners: Uint32Array.from(corners), weights: Float64Array.from(weights) };
   });
 }

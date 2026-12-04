@@ -81,6 +81,10 @@ export type DraftedPattern = {
   armholeLength: number;
   sleeveCapLength: number;
   necklineLength: number;
+  /** Rib neckband length before it is stretched into the neckline (cm). */
+  neckbandLength: number;
+  /** Largest length difference (cm) between front and back seams sewn together (shoulders, sides). */
+  seamMismatch: number;
 };
 
 export type SewingStep = { title: string; detail: string };

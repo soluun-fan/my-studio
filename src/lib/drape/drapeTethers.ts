@@ -8,6 +8,11 @@ const ANCHOR_BAND = 0.05;
  * the garment by its distance through the flat cloth (shortest path over the pattern's triangle edges, across welded
  * seams). The tie only acts when taut, so weight below can never pull the cloth longer than the pattern allows, however
  * slowly the solver's constraints carry the load from the shoulders down.
+ *
+ * While the garment is sewn, the reach eases from `start`, the length of that same path in the arranged garment (not
+ * the straight line to the anchor, which cuts through the chest). A straight-line start was shorter than the cloth
+ * around the bust could reach: the ties jerked the falling front up, the squeezed front bowed out, and friction and
+ * bending kept it bowed forward of the chest.
  */
 export function drapeTethers(mesh: DrapeMesh): DrapeTethers {
   const { triangles, corners, positions } = mesh;
@@ -24,6 +29,7 @@ export function drapeTethers(mesh: DrapeMesh): DrapeTethers {
   let top = -Infinity;
   for (let v = 0; v < count; v++) top = Math.max(top, positions[v * 3 + 1]);
   const anchor = new Uint32Array(count).map((_, v) => v);
+  const via = new Int32Array(count).fill(-1);
   const rest = new Float64Array(count).fill(Infinity);
   const queue: number[] = [];
   for (let v = 0; v < count; v++) {
@@ -41,10 +47,20 @@ export function drapeTethers(mesh: DrapeMesh): DrapeTethers {
       if (rest[v] + length >= rest[next] - 1e-12) continue;
       rest[next] = rest[v] + length;
       anchor[next] = anchor[v];
+      via[next] = v;
       if (!isQueued[next]) { isQueued[next] = 1; queue.push(next); }
     }
   }
-  const start = Float64Array.from(anchor, (a, v) => Math.hypot(
-    positions[v * 3] - positions[a * 3], positions[v * 3 + 1] - positions[a * 3 + 1], positions[v * 3 + 2] - positions[a * 3 + 2]));
+  // Each path's arranged length, following it back to its anchor (memoised; paths are a few dozen edges).
+  const start = new Float64Array(count).fill(-1);
+  const arranged = (v: number): number => {
+    if (start[v] >= 0) return start[v];
+    const from = via[v];
+    const step = from < 0 ? 0 : Math.hypot(positions[v * 3] - positions[from * 3], positions[v * 3 + 1] - positions[from * 3 + 1],
+      positions[v * 3 + 2] - positions[from * 3 + 2]);
+    start[v] = from < 0 ? 0 : arranged(from) + step;
+    return start[v];
+  };
+  for (let v = 0; v < count; v++) arranged(v);
   return { anchor, rest: rest.map((value) => (Number.isFinite(value) ? value : 0)), start };
 }

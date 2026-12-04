@@ -1,5 +1,16 @@
 import type { DrapeHinges, DrapeMesh } from "@/types/drape";
 
+/**
+ * Stiffness per unit rigidity × |e|² / (A₁ + A₂), calibrated on the cantilever test that defines the presets' bending
+ * lengths (Peirce; ASTM D1388: a strip twice its bending length droops 41.5°). The textbook 6 (discrete shells) made a
+ * bent sheet store 5.5–10× the smooth sheet's energy on our mesh, so cloth was several times too stiff and its loose
+ * tube below the chest rounded out and pushed the front forward. 1.9 gives 42–50° at the solver's substep for bending
+ * lengths of 1–6 cm (tests/drape).
+ */
+const BEND_SCALE = 1.9;
+/** Largest |e|² / (A₁ + A₂) a hinge may use (a pair of equilateral triangles gives 1.15, a square's diagonal 2). */
+const MAX_SHAPE = 3;
+
 /** Corner (x, y) of triangle t in the flat pattern. */
 const corner = (corners: Float64Array, t: number, k: number) => [corners[t * 6 + k * 2], corners[t * 6 + k * 2 + 1]];
 const area = (corners: Float64Array, t: number) => {
@@ -9,7 +20,7 @@ const area = (corners: Float64Array, t: number) => {
 
 /**
  * Every edge shared by two triangles becomes a bending hinge, flat at rest. Its compliance follows discrete shells
- * (Grinspun et al. 2003): stiffness 6·B·|e|² / (A₁ + A₂) for bending rigidity B (N·m), so it does not depend on how
+ * (Grinspun et al. 2003): stiffness ∝ B·|e|² / (A₁ + A₂) for bending rigidity B (N·m), so it does not depend on how
  * fine the mesh is. `rigidity(a, b)` gives B along the edge (more plies are stiffer).
  */
 export function drapeHinges(mesh: DrapeMesh, rigidity: (a: number, b: number) => number): DrapeHinges {
@@ -24,7 +35,10 @@ export function drapeHinges(mesh: DrapeMesh, rigidity: (a: number, b: number) =>
       const length = Math.hypot(bx - ax, by - ay);
       const other = firstSide.get(key);
       if (!other) { firstSide.set(key, { t, opposite, length }); continue; }
-      const stiffness = (6 * rigidity(a, b) * length * other.length) / (area(corners, t) + area(corners, other.t) || 1e-12);
+      // |e|² / (A₁ + A₂) is 1–2 on a sound mesh; a thin triangle would make it, and the hinge, explode (and its normal
+      // is too ill-defined to read a bend from), so it is capped.
+      const shape = Math.min(MAX_SHAPE, (length * other.length) / (area(corners, t) + area(corners, other.t) || 1e-12));
+      const stiffness = BEND_SCALE * rigidity(a, b) * shape;
       hinges.a.push(a); hinges.b.push(b); hinges.c.push(other.opposite); hinges.d.push(opposite);
       hinges.compliance.push(1 / Math.max(stiffness, 1e-12));
     }
