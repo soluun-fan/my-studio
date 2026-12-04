@@ -1,15 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { Vector3 } from "three";
 import { DEFAULT_SPEC } from "@/lib/constants";
-import { stepCloth } from "@/lib/cloth/stepCloth";
-import { updateClothSurfaces } from "@/lib/cloth/updateClothSurfaces";
 import { draftPattern } from "@/lib/pattern/draftPattern";
 import { bodyProfile } from "@/app/(main)/studio/_features/bodyProfile";
 import { buildGarmentGeometry } from "@/app/(main)/studio/_features/buildGarmentGeometry";
-import { createGarmentCloth } from "@/app/(main)/studio/_features/createGarmentCloth";
 import { mannequinArmRig } from "@/app/(main)/studio/_features/mannequinArmRig";
 import { sleeveHangFrames } from "@/app/(main)/studio/_features/sleeveHangFrames";
-import { ellipseDepth } from "@/app/(main)/studio/_features/ellipseDepth";
 import { torsoEllipseAt } from "@/app/(main)/studio/_features/torsoEllipseAt";
 import { viewerCameraPose } from "@/app/(main)/studio/_features/viewerCameraPose";
 
@@ -25,26 +20,6 @@ describe("integrated shoulder form", () => {
     expect(Math.abs(above.b - at.b)).toBeLessThan(0.001);
     expect(profile.shoulder.a).toBeGreaterThan(profile.neck.a);
   });
-
-  it("keeps simulated sleeve cloth outside the single torso surface", () => {
-    const garment = buildGarmentGeometry(DEFAULT_SPEC, draftPattern(DEFAULT_SPEC));
-    const body = bodyProfile(DEFAULT_SPEC.measurements, garment.profile.hemY - 0.12);
-    const cloth = createGarmentCloth(garment.parts, garment.profile);
-    for (let step = 0; step < 360; step++) stepCloth(cloth.state, body);
-    updateClothSurfaces(cloth.state, cloth.surfaces, body);
-    for (const surface of cloth.surfaces.filter(surface => surface.isSleeve)) {
-      const positions = surface.geometry.getAttribute("position");
-      for (let i = surface.supportVertexCount; i < positions.count; i++) {
-        const point = new Vector3().fromBufferAttribute(positions, i);
-        if (point.y >= body.hemY && point.y <= body.neckY) {
-          const ellipse = torsoEllipseAt(body, point.y);
-          const surfaceDistance = Math.hypot(point.x / ellipse.a, point.z / ellipseDepth(ellipse, point.z));
-          expect(surfaceDistance).toBeGreaterThanOrEqual(1 - 0.001);
-        }
-      }
-    }
-    garment.parts.forEach(part => part.geometry.dispose());
-  }, 20000);
 });
 
 describe("fabric detail camera", () => {

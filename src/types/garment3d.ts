@@ -1,4 +1,5 @@
-import type { Vector3 } from "three";
+import type { BufferGeometry, Vector3 } from "three";
+import type { PieceId } from "./pattern";
 
 /**
  * Torso cross-section: a = half width, b = half depth. `front` (default 1) skews the depth between the two halves:
@@ -59,3 +60,19 @@ export type PieceGrid = { wrapped: Vector3[][]; flat: Vector3[][]; uv: [number, 
 
 /** Pattern outline drawn on a flat (exploded) piece: dashed seam line or solid cut line. */
 export type PatternLine = { points: Vector3[]; isCut: boolean };
+
+/** One piece of the 3D garment as drawn: sewn shape in `position`, the flat 2D pattern in morph target 0. */
+export type GarmentPart = {
+  key: string;
+  pieceId: PieceId;
+  geometry: BufferGeometry;
+  /** Where the part moves to (m) in the exploded view, while it unfolds flat. */
+  offset: [number, number, number];
+  /** Topstitching, shown while sewn. */
+  stitches: Vector3[][];
+  /** Seam and cut lines of the pattern, shown on the flat piece. */
+  patternLines: PatternLine[];
+  finish: "fabric" | "band";
+  /** The piece's arrangement grids: where each pattern point starts around the body, and lies flat. */
+  grids?: PieceGrid[];
+};

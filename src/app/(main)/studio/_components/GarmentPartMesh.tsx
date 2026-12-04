@@ -5,7 +5,7 @@ import type { ThreeEvent } from "@react-three/fiber";
 import { useEffect, useState } from "react";
 import { Color, DoubleSide } from "three";
 import type { PieceId } from "@/types/pattern";
-import type { GarmentPart } from "../_features/useGarmentGeometry";
+import type { GarmentPart } from "@/types/garment3d";
 import ClothStitch from "./ClothStitch";
 
 type GarmentPartMeshProps = {

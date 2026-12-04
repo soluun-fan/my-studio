@@ -79,6 +79,12 @@ arranged around the body, sewn by seam constraints, XPBD with substeps, body dis
 Anny-based avatar. Steps R0 (CPU/GPU spike) → R1 (sewn tee) → R2 (self-collision, anisotropy, bending) → R3 (avatar) →
 R4 (speed, fit maps) → R5 (dress studio, needs a SPEC change). Full research and plan: `docs/research/garment-simulation.md`.
 
+- **R0/R1 landed (2026-12-04):** CPU XPBD drape replaces the cage (`src/lib/drape/`). Flat rest lengths, welded seams,
+  sewing ramp, dihedral bending from the presets, normal-direction collision with Coulomb friction, rib neckband
+  softer than the body, top-down strain limit with shock propagation (cloth no longer sags like elastic). Tests in
+  `tests/drape/`. Known limits: the ellipse form is a single ring at the shoulder yoke, so the yoke stretches up to
+  ~20% until the avatar (R3); the front rides up over the bust (pattern lengths are flat). Still to do: R2 onward.
+
 ## Other ideas kept for later
 
 - Tee studio: adopt the dress studio's layer switches, piece colours and stats strip.

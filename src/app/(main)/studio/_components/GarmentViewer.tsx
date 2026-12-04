@@ -10,7 +10,7 @@ import { VIEWER } from "@/lib/constants";
 import type { CameraView, MannequinDisplay, MannequinPose } from "@/types/garment3d";
 import type { DraftedPattern, GarmentSpec, PieceId } from "@/types/pattern";
 import { cameraPosition } from "../_features/cameraPosition";
-import { useGarmentGeometry } from "../_features/useGarmentGeometry";
+import { useTeeDrape } from "../_features/useTeeDrape";
 import { useMannequinArms } from "../_features/useMannequinArms";
 import { useMannequinGeometry } from "../_features/useMannequinGeometry";
 import CameraRig from "./CameraRig";
@@ -34,7 +34,7 @@ type GarmentViewerProps = {
 export default function GarmentViewer(props: GarmentViewerProps) {
   const { spec, pattern, fabricHex, material, view, viewRequest } = props;
   const arms = useMannequinArms(spec, pattern, props.mannequinDisplay, props.mannequinPose);
-  const garment = useGarmentGeometry(spec, pattern, arms);
+  const garment = useTeeDrape(spec, pattern, arms);
   const body = useMannequinGeometry(spec.measurements, garment.profile.hemY);
   const controls = useRef<ComponentRef<typeof OrbitControls>>(null);
   const centerY = (garment.profile.neckY + garment.profile.hemY) / 2;

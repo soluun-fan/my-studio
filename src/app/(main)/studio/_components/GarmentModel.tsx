@@ -1,15 +1,15 @@
 import type { FabricId } from "@/types/fabric";
 import type { PieceId } from "@/types/pattern";
 import type { ArmRig, TorsoProfile } from "@/types/garment3d";
-import { useClothSimulation } from "../_features/useClothSimulation";
-import type { useGarmentGeometry } from "../_features/useGarmentGeometry";
+import { useDrapeSimulation } from "../_features/useDrapeSimulation";
+import type { useTeeDrape } from "../_features/useTeeDrape";
 import { FABRIC_PRESETS } from "@/lib/cloth/fabricPresets";
 import { useFabricTextures } from "../_features/useFabricTextures";
 import ExplodablePart from "./ExplodablePart";
 import GarmentPartMesh from "./GarmentPartMesh";
 
 type GarmentModelProps = {
-  garment: ReturnType<typeof useGarmentGeometry>;
+  garment: ReturnType<typeof useTeeDrape>;
   body: TorsoProfile;
   arms: ArmRig[];
   fabricHex: string;
@@ -23,7 +23,7 @@ type GarmentModelProps = {
 export default function GarmentModel({ garment, body, arms, fabricHex, material, isInspecting, isExploded, selectedPiece, onPick }: GarmentModelProps) {
   const cloth = useFabricTextures(FABRIC_PRESETS[material].weave, fabricHex);
   const rib = useFabricTextures("rib", fabricHex);
-  const simulation = useClothSimulation(garment, body, arms, material, isExploded);
+  const simulation = useDrapeSimulation(garment, body, arms, material, isExploded);
 
   return (
     <group>
