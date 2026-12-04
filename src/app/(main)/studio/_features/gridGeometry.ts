@@ -39,6 +39,7 @@ export function gridGeometry(grids: PieceGrid[]): BufferGeometry {
 
   const geometry = new BufferGeometry();
   geometry.setAttribute("position", new Float32BufferAttribute(wrapped, 3));
+  geometry.userData.sewnPositions = new Float32Array(wrapped);
   geometry.setAttribute("uv", new Float32BufferAttribute(uvs, 2));
   geometry.setIndex(indices);
   geometry.computeVertexNormals();

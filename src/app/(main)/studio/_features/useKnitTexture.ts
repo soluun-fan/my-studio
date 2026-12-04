@@ -1,12 +1,16 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import type { CanvasTexture } from "three";
+import { useEffect, useMemo } from "react";
+import type { FabricId, FabricTextures } from "@/types/fabric";
 import { createKnitTexture } from "./createKnitTexture";
 
-/** Jersey bump texture, created once in the browser. */
-export function useKnitTexture(): CanvasTexture | null {
-  const [texture] = useState(() => (typeof document === "undefined" ? null : createKnitTexture()));
-  useEffect(() => () => texture?.dispose(), [texture]);
-  return texture;
+/** Share the same fabric-scale height, colour, and roughness textures across all garment pieces. */
+export function useKnitTexture(material: FabricId = "jersey", rib = false): FabricTextures {
+  const textures = useMemo(() => ({
+    height: typeof document === "undefined" ? null : createKnitTexture(material, rib, "height"),
+    color: typeof document === "undefined" ? null : createKnitTexture(material, rib, "color"),
+    roughness: typeof document === "undefined" ? null : createKnitTexture(material, rib, "roughness"),
+  }), [material, rib]);
+  useEffect(() => () => Object.values(textures).forEach(texture => texture?.dispose()), [textures]);
+  return textures;
 }
