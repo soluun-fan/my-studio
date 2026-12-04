@@ -1,6 +1,6 @@
 "use client";
 
-import { Hand, Maximize, Minus, Moon, MousePointer2, Plus, Redo2, Ruler, Scan, Sun, Triangle, Undo2 } from "lucide-react";
+import { Hand, Maximize, Minus, Moon, MousePointer2, Plus, Scan, Sun } from "lucide-react";
 import ToolButton from "@/components/workspace/ToolButton";
 import ToolDivider from "@/components/workspace/ToolDivider";
 import type { WorkspaceTool } from "@/types/dressWorkspace";
@@ -38,19 +38,6 @@ export default function DressToolStrip({ text, tool, isDark, onTool, actions }: 
         <Scan className="size-4" aria-hidden />
       </ToolButton>
       <ToolDivider />
-      <ToolButton label={text.measure} disabled>
-        <Ruler className="size-4" aria-hidden />
-      </ToolButton>
-      <ToolButton label={text.notch} disabled>
-        <Triangle className="size-4" aria-hidden />
-      </ToolButton>
-      <ToolDivider />
-      <ToolButton label={text.undo} shortcut="⌘Z" disabled>
-        <Undo2 className="size-4" aria-hidden />
-      </ToolButton>
-      <ToolButton label={text.redo} shortcut="⇧⌘Z" disabled>
-        <Redo2 className="size-4" aria-hidden />
-      </ToolButton>
       <span className="flex-1" />
       <ToolButton label={text.theme} shortcut="T" onClick={actions.toggleTheme}>
         {isDark ? <Sun className="size-4" aria-hidden /> : <Moon className="size-4" aria-hidden />}

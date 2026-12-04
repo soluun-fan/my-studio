@@ -12,7 +12,7 @@ export type EdgeKind = "seam" | "enclosed" | "armhole" | "hem" | "fold" | "zip" 
 /** One edge segment of a nett seam line. Segments sharing an `edgeId` form one sewn edge. */
 export type PatternSegment = OutlineSegment & { edge: EdgeKind; edgeId?: string };
 
-export type DressPieceId = "bodice_back" | "bodice_front" | "skirt_back" | "skirt_front";
+export type DressPieceId = "bodice_back" | "bodice_front" | "skirt_back" | "skirt_front" | "sleeve" | "waistband";
 
 export type DressPiece = {
   id: DressPieceId;
@@ -40,6 +40,8 @@ export type Notch = {
   edgeId: string;
   partnerEdgeId: string;
   distance_mm: number;
+  intendedEase_mm?: number;
+  count?: 1 | 2;
   at: Point;
   normal: Point;
   allowance_mm: number;
@@ -55,6 +57,9 @@ export type PatternCheck =
   | "grainline"
   | "notch_pair"
   | "hip_ease"
+  | "sleeve_cap_ease"
+  | "bicep_ease"
+  | "sleeve_wrist_opening"
   | "fabric_width";
 
 export type PatternCheckResult = {

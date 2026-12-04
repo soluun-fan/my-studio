@@ -1,4 +1,5 @@
 import { isSimplePolygon } from "@/lib/dress/geometry/isSimplePolygon";
+import { containsPolyline } from "@/lib/dress/geometry/containsPolyline";
 import { pointInPolygon } from "@/lib/dress/geometry/pointInPolygon";
 import { polygonArea } from "@/lib/dress/geometry/polygonArea";
 import { flattenOutline } from "@/lib/pattern/flattenOutline";
@@ -16,7 +17,7 @@ const DART_LEG_TOLERANCE_MM = 0.5;
 export function checkPiece(piece: DressPiece): PatternCheckResult[] {
   const seamPolygon = flattenOutline(piece.start, piece.outline).points;
   const cutValid =
-    isSimplePolygon(piece.cutLine) && polygonArea(piece.cutLine) >= polygonArea(seamPolygon) - 1e-6;
+    isSimplePolygon(piece.cutLine) && polygonArea(piece.cutLine) >= polygonArea(seamPolygon) - 1e-6 && containsPolyline(piece.cutLine, seamPolygon);
   const grainInside =
     pointInPolygon(piece.grainline.from, seamPolygon) && pointInPolygon(piece.grainline.to, seamPolygon);
   const results: PatternCheckResult[] = [

@@ -17,7 +17,7 @@ export function layoutPieces(pieces: DressPiece[]): {
   height: number;
   testSquare: { at: Point; size: number };
 } {
-  const rows = [pieces.filter((p) => p.id.startsWith("bodice")), pieces.filter((p) => p.id.startsWith("skirt"))];
+  const rows = [pieces.filter((p) => p.id.startsWith("bodice") || p.id === "sleeve"), pieces.filter((p) => p.id.startsWith("skirt")), pieces.filter((p) => p.id === "waistband")].filter((row) => row.length);
   const placed: PlacedPiece[] = [];
   let top = GAP_MM;
   let width = 0;

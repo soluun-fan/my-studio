@@ -6,7 +6,7 @@ const NOTCH_TOLERANCE_MM = 1;
 export function checkNotchPairs(notches: Notch[]): PatternCheckResult[] {
   return notches.map((notch) => {
     const partners = notches.filter((other) => other.edgeId === notch.partnerEdgeId && other.partnerEdgeId === notch.edgeId);
-    const closest = Math.min(...partners.map((other) => Math.abs(other.distance_mm - notch.distance_mm)));
+    const closest = Math.min(...partners.map((other) => Math.abs(notch.distance_mm - other.distance_mm - (notch.intendedEase_mm ?? 0))));
     return {
       check: "notch_pair",
       severity: "error",

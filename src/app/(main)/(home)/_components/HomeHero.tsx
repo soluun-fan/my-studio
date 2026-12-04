@@ -1,54 +1,62 @@
 import Link from "next/link";
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { DEFAULT_SPEC } from "@/lib/constants";
-import { fillTemplate } from "@/lib/i18n/fillTemplate";
-import { draftPattern } from "@/lib/pattern/draftPattern";
 import type { Dictionary } from "@/types/i18n";
-import WindowFrame from "@/components/workspace/WindowFrame";
-import PatternThumbnail from "./PatternThumbnail";
+import { heroStats } from "../_features/heroStats";
+import HeroStats from "./HeroStats";
+import Squiggle from "./illustrations/Squiggle";
+import HeroVisual from "./HeroVisual";
 
-type HomeHeroProps = { text: Dictionary["home"]["hero"]; patternText: Dictionary["pattern"] };
+type HomeHeroProps = {
+  text: Dictionary["home"]["hero"];
+  measurementLabels: Dictionary["studio"]["measurements"];
+  patternText: Dictionary["pattern"];
+};
 
-export default function HomeHero({ text, patternText }: HomeHeroProps) {
-  const pattern = draftPattern(DEFAULT_SPEC);
-  const capEase = pattern.sleeveCapLength - pattern.armholeLength;
+export default function HomeHero({ text, measurementLabels, patternText }: HomeHeroProps) {
+  const stats = heroStats(DEFAULT_SPEC);
 
   return (
-    <section className="mx-auto grid max-w-[1280px] items-center gap-12 px-4 pt-14 pb-16 sm:px-8 lg:grid-cols-[0.9fr_1.1fr] lg:pt-20">
-      <div>
-        <span className="inline-flex items-center gap-2 rounded-md border border-line bg-surface px-2.5 py-1 text-[11.5px] font-medium text-ink-2">
-          <span className="size-1.5 rounded-full bg-accent" />
-          {text.eyebrow}
-        </span>
-        <h1 className="mt-5 text-[44px] leading-[1.05] font-semibold tracking-[-0.03em] sm:text-[60px]">
-          {text.titleStart} <span className="text-accent">{text.titleAccent}</span>
-        </h1>
-        <p className="mt-5 max-w-[34rem] text-[16px] leading-relaxed text-ink-2">{text.lead}</p>
-        <div className="mt-8 flex flex-wrap gap-2.5">
-          <Link href="/studio" className="flex h-10 items-center gap-2 rounded-md bg-accent px-5 text-[14px] font-semibold text-accent-ink transition hover:brightness-110">
-            {text.start}
-            <ArrowRight className="size-4" />
-          </Link>
-          <a href="#models" className="flex h-10 items-center rounded-md border border-line-strong px-5 text-[14px] font-medium text-ink transition hover:bg-surface-2">
-            {text.browse}
-          </a>
-        </div>
-      </div>
-
-      <div className="overflow-hidden rounded-lg border border-line-strong shadow-[0_30px_70px_-30px_rgba(16,24,40,0.28)]">
-        <WindowFrame
-          title={text.windowTitle}
-          footer={
-            <span className="flex items-center gap-1.5 text-ok">
-              <Check className="size-3.5" />
-              {fillTemplate(text.capNote, { ease: capEase.toFixed(1) })}
+    <section className="relative isolate overflow-hidden">
+      <div
+        aria-hidden
+        className="cutting-mat absolute inset-0 -z-20 opacity-70 [mask-image:radial-gradient(ellipse_80%_70%_at_70%_30%,black,transparent_75%)]"
+      />
+      <div className="mx-auto grid max-w-[1280px] items-center gap-16 px-4 pt-14 pb-24 sm:px-8 lg:grid-cols-[0.9fr_1.1fr] lg:pt-24 lg:pb-32">
+        <div>
+          <span className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1 text-[12px] font-medium text-ink-2 shadow-sm">
+            <span className="relative flex size-2">
+              <span className="absolute inline-flex size-full animate-ping rounded-full bg-accent/60 motion-reduce:hidden" />
+              <span className="relative inline-flex size-2 rounded-full bg-accent" />
             </span>
-          }
-        >
-          <div className="cutting-mat aspect-[4/3] p-6">
-            <PatternThumbnail spec={DEFAULT_SPEC} label={text.start} labels={patternText} />
+            {text.eyebrow}
+          </span>
+          <h1 className="mt-6 text-[44px] leading-[1.02] font-semibold tracking-[-0.035em] text-balance sm:text-[64px]">
+            {text.titleStart} <span className="relative inline-block text-accent">
+              {text.titleAccent}
+              <Squiggle className="absolute -bottom-3 left-0 h-4 w-full" />
+            </span>
+          </h1>
+          <p className="mt-6 max-w-[34rem] text-[17px] leading-relaxed text-pretty text-ink-2">{text.lead}</p>
+          <div className="mt-9 flex flex-wrap gap-3">
+            <Link
+              href="/studio"
+              className="group flex h-11 items-center gap-2 rounded-md bg-accent px-6 text-[14.5px] font-semibold text-accent-ink shadow-[0_10px_24px_-10px_var(--accent)] transition hover:brightness-110"
+            >
+              {text.start}
+              <ArrowRight className="size-4 transition group-hover:translate-x-0.5" />
+            </Link>
+            <a
+              href="#models"
+              className="flex h-11 items-center rounded-md border border-line-strong bg-surface px-6 text-[14.5px] font-medium text-ink transition hover:bg-surface-2"
+            >
+              {text.browse}
+            </a>
           </div>
-        </WindowFrame>
+          <HeroStats stats={stats} text={text} />
+        </div>
+
+        <HeroVisual spec={DEFAULT_SPEC} capEaseCm={stats.capEaseCm} text={text} measurementLabels={measurementLabels} patternText={patternText} />
       </div>
     </section>
   );
