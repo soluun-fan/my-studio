@@ -3,14 +3,15 @@ import type { ClothLimb } from "@/types/cloth";
 import type { DrapeState } from "@/types/drape";
 import type { TorsoProfile } from "@/types/garment3d";
 import { DRAPE_SEWING_SECONDS } from "@/lib/constants";
+import { solveGrain } from "./solveGrain";
 import { solveHinge } from "./solveHinge";
 
 const GRAVITY = 9.81;
 /** Coulomb friction against the smooth form and against the arm (cotton grips skin harder). */
 const BODY_FRICTION = 0.35;
 const ARM_FRICTION = 0.6;
-/** In the strain limit a vertical edge's upper end moves this share of what its mass alone would give it. */
-const UPPER_WEIGHT = 0.5;
+/** Stretch-limit sweeps per substep: cheap, and they carry the shoulders' hold further down the cloth each substep. */
+const LIMIT_SWEEPS = 2;
 
 /** Static/kinetic friction on one contact: the push-out depth limits how far the point may slide this substep. */
 function rub(p: Float64Array, q: Float64Array, i: number, bx: number, by: number, bz: number, friction: number) {
@@ -28,11 +29,12 @@ function rub(p: Float64Array, q: Float64Array, i: number, bx: number, by: number
 
 /**
  * One XPBD substep with a single constraint pass (Macklin et al. 2019, "Small Steps"): many short substeps converge
- * better than many iterations of one long step. Edges hold their flat length, hinges resist bending, then each point is
+ * better than many iterations of one long step. Triangles hold their flat shape (stretch stiff, shear and
+ * compression soft), hinges resist bending, then each point is
  * pushed out of the form and its arms with friction.
  */
 export function stepDrape(state: DrapeState, body: TorsoProfile, limbs: ClothLimb[], dt: number) {
-  const { positions: p, previous: q, inverseMass: w, edgeA, edgeB, edgeRest, edgeStart, edgeCompliance, edgeLimit, limitOrder, hinges } = state;
+  const { positions: p, previous: q, inverseMass: w, hinges } = state;
   // Smoothstep from the arranged lengths to the pattern's: no edge snaps, so nothing is flung or tangled.
   const sewn = Math.min(1, state.elapsed / DRAPE_SEWING_SECONDS);
   const toFlat = sewn * sewn * (3 - 2 * sewn);
@@ -49,38 +51,26 @@ export function stepDrape(state: DrapeState, body: TorsoProfile, limbs: ClothLim
     p[i + 1] -= GRAVITY * dt * dt;
   }
   const inverseStep = 1 / (dt * dt);
-  // One fixed sweep order: flipping it every substep sets up a period-2 oscillation that the velocity estimate pumps.
-  for (let e = 0; e < edgeA.length; e++) {
-    const a = edgeA[e] * 3, b = edgeB[e] * 3;
-    const dx = p[a] - p[b], dy = p[a + 1] - p[b + 1], dz = p[a + 2] - p[b + 2];
-    const length = Math.sqrt(dx * dx + dy * dy + dz * dz);
-    const total = w[edgeA[e]] + w[edgeB[e]] + edgeCompliance[e] * inverseStep;
-    if (length < 1e-12 || total === 0) continue;
-    const rest = edgeStart[e] + (edgeRest[e] - edgeStart[e]) * toFlat;
-    const scale = -(length - rest) / total / length;
-    const wa = w[edgeA[e]] * scale, wb = w[edgeB[e]] * scale;
-    p[a] += dx * wa; p[a + 1] += dy * wa; p[a + 2] += dz * wa;
-    p[b] -= dx * wb; p[b + 1] -= dy * wb; p[b + 2] -= dz * wb;
+  const { grain } = state;
+  const triangleCount = grain.triangles.length / 3;
+  for (let t = 0; t < triangleCount; t++) solveGrain(p, w, grain, t, toFlat, inverseStep, false);
+  // Stretch limit (Provot 1995) along each grain, swept from the top down.
+  for (let sweep = 0; sweep < LIMIT_SWEEPS; sweep++) {
+    for (let k = 0; k < triangleCount; k++) solveGrain(p, w, grain, grain.limitOrder[k], toFlat, inverseStep, true);
   }
-  // Strain limit (Provot 1995), swept from the top down with the upper end of each edge weighted heavier (shock
-  // propagation, Guendelman et al. 2003), so one sweep carries the hold of the shoulders down to the hem: a plain
-  // Gauss–Seidel pass leaves the cloth sagging under its own weight like rubber.
-  for (let k = 0; k < limitOrder.length; k++) {
-    const e = limitOrder[k];
-    const a = edgeA[e] * 3, b = edgeB[e] * 3;
-    const dx = p[a] - p[b], dy = p[a + 1] - p[b + 1], dz = p[a + 2] - p[b + 2];
-    const length = Math.sqrt(dx * dx + dy * dy + dz * dz);
-    const longest = (edgeStart[e] + (edgeRest[e] - edgeStart[e]) * toFlat) * edgeLimit[e];
-    if (length <= longest) continue;
-    // Shock propagation: the upper end (A) counts as heavier, by more the steeper the edge.
-    const shareA = w[edgeA[e]] * (1 - (1 - UPPER_WEIGHT) * Math.min(1, Math.abs(dy) / length));
-    const shareB = w[edgeB[e]];
-    const total = shareA + shareB;
-    if (total === 0) continue;
-    const scale = -(length - longest) / total / length;
-    const wa = shareA * scale, wb = shareB * scale;
-    p[a] += dx * wa; p[a + 1] += dy * wa; p[a + 2] += dz * wa;
-    p[b] -= dx * wb; p[b + 1] -= dy * wb; p[b + 2] -= dz * wb;
+  // Long range attachments: no particle may hang farther from the top than the flat cloth reaches (taut only).
+  const { anchor, rest, start } = state.tethers;
+  const slack = state.fabric.warpLimit;
+  for (let v = 0; v < count; v++) {
+    const a = anchor[v];
+    if (a === v || w[v] === 0) continue;
+    const reach = (start[v] > rest[v] ? start[v] + (rest[v] - start[v]) * toFlat : rest[v]) * slack;
+    const i = v * 3, j = a * 3;
+    const dx = p[i] - p[j], dy = p[i + 1] - p[j + 1], dz = p[i + 2] - p[j + 2];
+    const distance = Math.sqrt(dx * dx + dy * dy + dz * dz);
+    if (distance <= reach) continue;
+    const pull = (distance - reach) / distance;
+    p[i] -= dx * pull; p[i + 1] -= dy * pull; p[i + 2] -= dz * pull;
   }
   for (let h = 0; h < hinges.a.length; h++) {
     solveHinge(p, w, hinges.a[h], hinges.b[h], hinges.c[h], hinges.d[h], hinges.compliance[h] * inverseStep);

@@ -84,6 +84,9 @@ R4 (speed, fit maps) → R5 (dress studio, needs a SPEC change). Full research a
   softer than the body, top-down strain limit with shock propagation (cloth no longer sags like elastic). Tests in
   `tests/drape/`. Known limits: the ellipse form is a single ring at the shoulder yoke, so the yoke stretches up to
   ~20% until the avatar (R3); the front rides up over the bust (pattern lengths are flat). Still to do: R2 onward.
+- **Fabric realism (2026-12-05):** strain-based triangles (weft/warp/shear), soft compression, KES-based stiffness and
+  bending per fabric, tethers against sag, grain-aligned mesh, seam allowance plies, fold shading and fibre sheen.
+  See `docs/research/garment-simulation.md` §7. Next: Web Worker so 5–10 mm particle distance is affordable.
 
 ## Other ideas kept for later
 

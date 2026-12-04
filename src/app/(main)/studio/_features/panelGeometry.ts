@@ -21,6 +21,8 @@ export function panelGeometry(panel: MeshedPanel, particles: Float64Array, flat:
   const geometry = new BufferGeometry();
   geometry.setAttribute("position", new Float32BufferAttribute(positions, 3));
   geometry.setAttribute("uv", new Float32BufferAttribute(uvs.flat(), 2));
+  // Fold shading (white = unshaded) until the drape writes it.
+  geometry.setAttribute("color", new Float32BufferAttribute(new Float32Array(positions.length).fill(1), 3));
   geometry.setIndex(Array.from(panel.triangles));
   geometry.computeVertexNormals();
   geometry.morphAttributes.position = [flatGeometry.getAttribute("position")];

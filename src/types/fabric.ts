@@ -17,12 +17,20 @@ export type FabricPreset = {
   gsm: number;
   /** Peirce cantilever bending length (cm): how far a strip overhangs before drooping; stiffer cloth, longer. */
   bendingLengthCm: number;
-  /** XPBD compliances (m/N-like solver units): along the grain, on the bias, and across two edges (bending). */
-  stretch: number;
-  shear: number;
+  /**
+   * In-plane stiffness (N/m: force per metre of width per unit strain) across the grain (weft, knit courses), along
+   * it (warp, knit wales), and in shear (per radian of shear angle). Cloth shears far more easily than it stretches.
+   */
+  weftStiffness: number;
+  warpStiffness: number;
+  shearStiffness: number;
+  /** Lock-up stretch along each grain (×): knits run soft up to it, wovens barely give before the yarns go straight. */
+  weftLimit: number;
+  warpLimit: number;
+  /** Legacy XPBD bending compliance, ∝ 1 / (weight × bending length³). */
   bend: number;
+  /** Air drag and internal friction (1/s). */
   damping: number;
-  maxStretch: number;
   roughness: number;
   sheen: number;
   sheenRoughness: number;

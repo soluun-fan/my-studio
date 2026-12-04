@@ -100,9 +100,13 @@ export const BODY_FRONT_SHARE = { hem: 0.92, waist: 1.04, chest: 1.12, shoulder:
 export const DRAPE_PARTICLE_DISTANCE = 0.015;
 /** Depth (m) of the turned-up hem: two plies of fabric up to here. */
 export const HEM_TURN = 0.025;
-/** Drape solver: substep length (s) and how long the cloth is simulated before it is left at rest. */
-export const DRAPE_SUBSTEP = 1 / 480;
-export const DRAPE_SECONDS = 2.5;
+/**
+ * Drape solver: substep length (s) and how long the cloth is simulated before it is left at rest. One constraint pass
+ * per substep (XPBD "small steps"): at 720 Hz the shoulders' hold reaches the hem, so the cloth does not stretch past
+ * its lock-up anywhere; every fabric has settled by about 1.6 s.
+ */
+export const DRAPE_SUBSTEP = 1 / 720;
+export const DRAPE_SECONDS = 2;
 /** First part of the drape, in which pieces are eased from their arrangement to pattern size ("sewing"); not shown. */
 export const DRAPE_SEWING_SECONDS = 0.4;
 /** Most wall-clock time (ms) the drape may take per frame, so the page stays responsive while it settles. */
