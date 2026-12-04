@@ -1,18 +1,29 @@
+import type { FabricId } from "@/types/fabric";
 import { useDictionary } from "@/lib/i18n/useDictionary";
+import type { MannequinDisplay, MannequinPose } from "@/types/garment3d";
 import type { StyleOptions } from "@/types/pattern";
+import FabricSelector from "./FabricSelector";
 import FabricSwatches from "./FabricSwatches";
+import MannequinDisplayControls from "./MannequinDisplayControls";
 import PanelSection from "./PanelSection";
 import PillGroup from "./PillGroup";
 
 type CustomizePanelProps = {
   style: StyleOptions;
   fabricHex: string;
+  material: FabricId;
+  mannequinDisplay: MannequinDisplay;
+  mannequinPose: MannequinPose;
   onChange: <K extends keyof StyleOptions>(key: K, value: StyleOptions[K]) => void;
   onFabric: (hex: string) => void;
+  onMaterial: (value: FabricId) => void;
+  onMannequinDisplay: (value: MannequinDisplay) => void;
+  onMannequinPose: (value: MannequinPose) => void;
 };
 
-export default function CustomizePanel({ style, fabricHex, onChange, onFabric }: CustomizePanelProps) {
+export default function CustomizePanel({ style, fabricHex, material, mannequinDisplay, mannequinPose, onMannequinDisplay, onMannequinPose, onMaterial, onChange, onFabric }: CustomizePanelProps) {
   const { customize: t, fitNames, necklineNames, measure } = useDictionary().studio;
+  const { material: materialText, mannequin: mannequinText } = useDictionary().studio;
 
   return (
     <>
@@ -43,8 +54,14 @@ export default function CustomizePanel({ style, fabricHex, onChange, onFabric }:
           ]}
         />
       </PanelSection>
+      <PanelSection title={materialText.label}>
+        <FabricSelector value={material} onChange={onMaterial} />
+      </PanelSection>
       <PanelSection title={t.fabric}>
         <FabricSwatches value={fabricHex} onChange={onFabric} hint={t.fabricHint} />
+      </PanelSection>
+      <PanelSection title={mannequinText.label}>
+        <MannequinDisplayControls display={mannequinDisplay} pose={mannequinPose} onDisplay={onMannequinDisplay} onPose={onMannequinPose} />
       </PanelSection>
     </>
   );

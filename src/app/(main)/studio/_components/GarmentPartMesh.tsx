@@ -1,16 +1,21 @@
+import { FABRIC_PRESETS } from "@/lib/cloth/fabricPresets";
+import type { FabricId, FabricTextures } from "@/types/fabric";
 import { Line } from "@react-three/drei";
 import type { ThreeEvent } from "@react-three/fiber";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Color, DoubleSide } from "three";
-import type { CanvasTexture } from "three";
 import type { PieceId } from "@/types/pattern";
 import type { GarmentPart } from "../_features/useGarmentGeometry";
+import ClothStitch from "./ClothStitch";
 
 type GarmentPartMeshProps = {
   part: GarmentPart;
   fabricHex: string;
-  knit: CanvasTexture | null;
+  material: FabricId;
+  knit: FabricTextures;
+  simulation: { revision: number };
   isSelected: boolean;
+  isInspecting: boolean;
   onPick: (piece: PieceId) => void;
 };
 
@@ -18,14 +23,20 @@ const HIGHLIGHT = "#b8495a";
 const DRAG_TOLERANCE_PX = 5;
 
 /** One clickable fabric part with hover/selected glow, its stitching (sewn) and its seam/cut lines (flat). */
-export default function GarmentPartMesh({ part, fabricHex, knit, isSelected, onPick }: GarmentPartMeshProps) {
+export default function GarmentPartMesh({ part, fabricHex, material, knit, simulation, isInspecting, isSelected, onPick }: GarmentPartMeshProps) {
+  const fabric = FABRIC_PRESETS[material];
   const [isHovered, setIsHovered] = useState(false);
   const base = part.finish === "band" ? new Color(fabricHex).multiplyScalar(0.9).getStyle() : fabricHex;
   const stitch = new Color(fabricHex).multiplyScalar(0.72).getStyle();
-  const glow = isSelected ? 0.32 : isHovered ? 0.14 : 0;
+  const glow = isInspecting ? 0 : isSelected ? 0.32 : isHovered ? 0.14 : 0;
+  useEffect(() => {
+    if (isInspecting) document.body.style.cursor = "";
+    return () => { document.body.style.cursor = ""; };
+  }, [isInspecting]);
 
   const pick = (event: ThreeEvent<MouseEvent>) => {
     event.stopPropagation();
+    if (isInspecting) return;
     // A drag (orbiting the camera) is not a click.
     if (event.delta > DRAG_TOLERANCE_PX) return;
     onPick(part.pieceId);
@@ -34,20 +45,25 @@ export default function GarmentPartMesh({ part, fabricHex, knit, isSelected, onP
   const hover = (isOver: boolean) => (event: ThreeEvent<PointerEvent>) => {
     event.stopPropagation();
     setIsHovered(isOver);
-    document.body.style.cursor = isOver ? "pointer" : "";
+    document.body.style.cursor = isOver && !isInspecting ? "pointer" : "";
   };
 
   return (
     <group>
-      <mesh geometry={part.geometry} castShadow receiveShadow onClick={pick} onPointerOver={hover(true)} onPointerOut={hover(false)}>
+      <mesh geometry={part.geometry} onUpdate={(mesh) => mesh.updateMorphTargets()} castShadow receiveShadow onClick={pick} onPointerOver={hover(true)} onPointerOut={hover(false)}>
         <meshPhysicalMaterial
           color={base}
-          roughness={0.88}
-          sheen={0.7}
-          sheenRoughness={0.75}
-          sheenColor="#ffffff"
-          bumpMap={part.finish === "fabric" ? (knit ?? undefined) : undefined}
-          bumpScale={0.6}
+          roughness={fabric.roughness}
+          metalness={0}
+          sheen={fabric.sheen}
+          sheenRoughness={fabric.sheenRoughness}
+          sheenColor={fabricHex}
+          specularIntensity={fabric.specular}
+          map={knit.color ?? undefined}
+          roughnessMap={knit.roughness ?? undefined}
+          bumpMap={knit.height ?? undefined}
+          anisotropy={material === "satin" ? 0.45 : material === "silk" ? 0.2 : 0}
+          bumpScale={part.finish === "band" ? 0.0003 : fabric.bump}
           emissive={HIGHLIGHT}
           emissiveIntensity={glow}
           side={DoubleSide}
@@ -55,7 +71,7 @@ export default function GarmentPartMesh({ part, fabricHex, knit, isSelected, onP
       </mesh>
       <group userData={{ showWhen: "sewn" }}>
         {part.stitches.map((points, index) => (
-          <Line key={index} points={points} color={stitch} lineWidth={1.2} dashed dashSize={0.006} gapSize={0.004} />
+          <ClothStitch key={index} points={points} color={stitch} simulation={simulation} />
         ))}
       </group>
       <group userData={{ showWhen: "flat" }} visible={false}>

@@ -1,14 +1,17 @@
 "use client";
 
-import { ContactShadows, OrbitControls } from "@react-three/drei";
+import type { FabricId } from "@/types/fabric";
+
+import { ContactShadows, Environment, Lightformer, OrbitControls } from "@react-three/drei";
 import { Canvas } from "@react-three/fiber";
 import { useRef } from "react";
 import type { ComponentRef } from "react";
 import { VIEWER } from "@/lib/constants";
-import type { CameraView } from "@/types/garment3d";
+import type { CameraView, MannequinDisplay, MannequinPose } from "@/types/garment3d";
 import type { DraftedPattern, GarmentSpec, PieceId } from "@/types/pattern";
 import { cameraPosition } from "../_features/cameraPosition";
 import { useGarmentGeometry } from "../_features/useGarmentGeometry";
+import { useMannequinArms } from "../_features/useMannequinArms";
 import { useMannequinGeometry } from "../_features/useMannequinGeometry";
 import CameraRig from "./CameraRig";
 import GarmentModel from "./GarmentModel";
@@ -18,6 +21,9 @@ type GarmentViewerProps = {
   spec: GarmentSpec;
   pattern: DraftedPattern;
   fabricHex: string;
+  material: FabricId;
+  mannequinDisplay: MannequinDisplay;
+  mannequinPose: MannequinPose;
   view: CameraView;
   viewRequest: number;
   isExploded: boolean;
@@ -26,33 +32,50 @@ type GarmentViewerProps = {
 };
 
 export default function GarmentViewer(props: GarmentViewerProps) {
-  const { spec, pattern, fabricHex, view, viewRequest } = props;
-  const garment = useGarmentGeometry(spec, pattern);
+  const { spec, pattern, fabricHex, material, view, viewRequest } = props;
+  const arms = useMannequinArms(spec.measurements, props.mannequinDisplay, props.mannequinPose);
+  const garment = useGarmentGeometry(spec, pattern, arms);
   const body = useMannequinGeometry(spec.measurements, garment.profile.hemY);
   const controls = useRef<ComponentRef<typeof OrbitControls>>(null);
   const centerY = (garment.profile.neckY + garment.profile.hemY) / 2;
+  const isDetail = view === "detail" && !props.isExploded;
 
   return (
     <Canvas
       shadows
       dpr={[1, 2]}
-      camera={{ position: cameraPosition("front", centerY), fov: VIEWER.fov, near: 0.05, far: 20 }}
+      camera={{ position: cameraPosition("front", centerY), fov: VIEWER.fov, near: 0.008, far: 20 }}
       gl={{ antialias: true, preserveDrawingBuffer: false }}
     >
-      <hemisphereLight args={["#ffffff", "#3b2f29", 0.9]} />
+      <hemisphereLight args={["#ffffff", "#3b2f29", 0.65]} />
+      <Environment resolution={128} frames={1} environmentIntensity={0.35}>
+        <Lightformer position={[-3, 3, 3]} scale={[3, 4, 1]} intensity={2} target={[0, 1, 0]} />
+        <Lightformer position={[3, 2, -2]} scale={[2, 3, 1]} intensity={1.5} target={[0, 1, 0]} />
+      </Environment>
       <directionalLight
         position={[1.6, 3, 2.4]}
-        intensity={2.2}
+        intensity={1.8}
         castShadow
-        shadow-mapSize={[1024, 1024]}
-        shadow-bias={-0.0004}
+        shadow-mapSize={[2048, 2048]}
+        shadow-camera-left={-1.4}
+        shadow-camera-right={1.4}
+        shadow-camera-top={1.4}
+        shadow-camera-bottom={-1.4}
+        shadow-camera-near={0.1}
+        shadow-camera-far={8}
+        shadow-normalBias={0.0015}
+        shadow-bias={-0.00015}
       />
       <directionalLight position={[-2.2, 2, -1.8]} intensity={0.9} color="#ffe4d2" />
       <directionalLight position={[-1.5, 1, 2.5]} intensity={0.45} />
 
-      <MannequinModel profile={body.profile} torso={body.torso} />
+      <MannequinModel display={props.mannequinDisplay} arms={arms} profile={body.profile} torso={body.torso} />
       <GarmentModel
         garment={garment}
+        body={body.profile}
+        arms={arms}
+        material={material}
+        isInspecting={isDetail}
         fabricHex={fabricHex}
         isExploded={props.isExploded}
         selectedPiece={props.selectedPiece}
@@ -65,12 +88,14 @@ export default function GarmentViewer(props: GarmentViewerProps) {
         makeDefault
         target={[0, centerY, 0]}
         enablePan={false}
-        minDistance={1.1}
+        minDistance={isDetail ? 0.12 : 0.45}
         maxDistance={5.5}
-        minPolarAngle={0.35}
-        maxPolarAngle={Math.PI / 2 + 0.05}
+        minPolarAngle={isDetail ? 1.1 : 0.35}
+        maxPolarAngle={isDetail ? 1.8 : Math.PI / 2 + 0.05}
+        minAzimuthAngle={isDetail ? -0.65 : -Infinity}
+        maxAzimuthAngle={isDetail ? 0.65 : Infinity}
       />
-      <CameraRig view={view} request={viewRequest} centerY={centerY} isExploded={props.isExploded} controls={controls} />
+      <CameraRig view={view} request={viewRequest} profile={garment.profile} isExploded={props.isExploded} controls={controls} />
     </Canvas>
   );
 }
