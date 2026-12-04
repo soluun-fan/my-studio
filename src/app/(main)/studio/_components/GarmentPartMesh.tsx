@@ -12,7 +12,7 @@ type GarmentPartMeshProps = {
   part: GarmentPart;
   fabricHex: string;
   material: FabricId;
-  knit: FabricTextures;
+  textures: FabricTextures;
   simulation: { revision: number };
   isSelected: boolean;
   isInspecting: boolean;
@@ -23,11 +23,14 @@ const HIGHLIGHT = "#b8495a";
 const DRAG_TOLERANCE_PX = 5;
 
 /** One clickable fabric part with hover/selected glow, its stitching (sewn) and its seam/cut lines (flat). */
-export default function GarmentPartMesh({ part, fabricHex, material, knit, simulation, isInspecting, isSelected, onPick }: GarmentPartMeshProps) {
+export default function GarmentPartMesh({ part, fabricHex, material, textures, simulation, isInspecting, isSelected, onPick }: GarmentPartMeshProps) {
   const fabric = FABRIC_PRESETS[material];
   const [isHovered, setIsHovered] = useState(false);
-  const base = part.finish === "band" ? new Color(fabricHex).multiplyScalar(0.9).getStyle() : fabricHex;
+  // The colour map carries the dye (and denim's white weft); without it, fall back to the plain colour.
+  const base = textures.color ? "#ffffff" : fabricHex;
   const stitch = new Color(fabricHex).multiplyScalar(0.72).getStyle();
+  // Threads are drawn unlit, so they are dyed darker than the cloth to sit tone-on-tone on its shaded surface.
+  const thread = new Color(fabricHex).multiplyScalar(0.5).getStyle();
   const glow = isInspecting ? 0 : isSelected ? 0.32 : isHovered ? 0.14 : 0;
   useEffect(() => {
     if (isInspecting) document.body.style.cursor = "";
@@ -59,10 +62,10 @@ export default function GarmentPartMesh({ part, fabricHex, material, knit, simul
           sheenRoughness={fabric.sheenRoughness}
           sheenColor={fabricHex}
           specularIntensity={fabric.specular}
-          map={knit.color ?? undefined}
-          roughnessMap={knit.roughness ?? undefined}
-          bumpMap={knit.height ?? undefined}
-          anisotropy={material === "satin" ? 0.45 : material === "silk" ? 0.2 : 0}
+          map={textures.color ?? undefined}
+          roughnessMap={textures.roughness ?? undefined}
+          bumpMap={textures.height ?? undefined}
+          anisotropy={fabric.anisotropy}
           bumpScale={part.finish === "band" ? 0.0003 : fabric.bump}
           emissive={HIGHLIGHT}
           emissiveIntensity={glow}
@@ -71,7 +74,7 @@ export default function GarmentPartMesh({ part, fabricHex, material, knit, simul
       </mesh>
       <group userData={{ showWhen: "sewn" }}>
         {part.stitches.map((points, index) => (
-          <ClothStitch key={index} points={points} color={stitch} simulation={simulation} />
+          <ClothStitch key={index} points={points} color={thread} simulation={simulation} />
         ))}
       </group>
       <group userData={{ showWhen: "flat" }} visible={false}>

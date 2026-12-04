@@ -3,7 +3,8 @@ import type { Ellipse, TorsoProfile } from "@/types/garment3d";
 const clamp01 = (t: number) => Math.min(1, Math.max(0, t));
 const smooth = (t: number) => t * t * (3 - 2 * t);
 const lerp = (from: number, to: number, t: number) => from + (to - from) * t;
-const mix = (from: Ellipse, to: Ellipse, t: number): Ellipse => ({ a: lerp(from.a, to.a, t), b: lerp(from.b, to.b, t) });
+const frontOf = (ellipse: Ellipse) => ellipse.front ?? 1;
+const mix = (from: Ellipse, to: Ellipse, t: number): Ellipse => ({ a: lerp(from.a, to.a, t), b: lerp(from.b, to.b, t), front: lerp(frontOf(from), frontOf(to), t) });
 /** Neck fillet radius (m): the shoulder slope curves up into the neck instead of meeting it at a corner. */
 const NECK_ROUND = 0.018;
 
@@ -42,7 +43,10 @@ export function torsoEllipseAt(p: TorsoProfile, y: number): Ellipse {
   if (y <= p.waistY) return mix(p.hem, p.waist, smooth(clamp01((y - p.hemY) / (p.waistY - p.hemY))));
   if (y <= p.armpitY) return mix(p.waist, p.chest, smooth(clamp01((y - p.waistY) / (p.armpitY - p.waistY))));
   const a = upperHalfWidth(p, y, p.armpitY);
-  if (y <= p.shoulderY) return { a, b: lerp(p.chest.b, p.shoulder.b, smooth(clamp01((y - p.armpitY) / (p.shoulderY - p.armpitY)))) };
-  const b = lerp(p.shoulder.b, p.neck.b, smooth(clamp01((y - p.shoulderY) / (p.neckY - p.shoulderY))));
-  return { a, b };
+  if (y <= p.shoulderY) {
+    const t = smooth(clamp01((y - p.armpitY) / (p.shoulderY - p.armpitY)));
+    return { a, b: lerp(p.chest.b, p.shoulder.b, t), front: lerp(frontOf(p.chest), frontOf(p.shoulder), t) };
+  }
+  const t = smooth(clamp01((y - p.shoulderY) / (p.neckY - p.shoulderY)));
+  return { a, b: lerp(p.shoulder.b, p.neck.b, t), front: lerp(frontOf(p.shoulder), frontOf(p.neck), t) };
 }

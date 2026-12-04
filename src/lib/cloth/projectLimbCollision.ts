@@ -1,6 +1,6 @@
 import type { ClothLimb } from "@/types/cloth";
 
-const CLEARANCE = 0.004;
+const CLEARANCE = 0.006;
 
 /**
  * Pushes a cloth point out of the mannequin's limbs (tapered capsules). Sleeve cloth surrounds the arm, so it is

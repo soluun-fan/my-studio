@@ -16,5 +16,5 @@ export default function ClothStitch({ points, color, simulation }: ClothStitchPr
     line.current.computeLineDistances();
     revision.current = simulation.revision;
   });
-  return <Line ref={line} points={points} color={color} lineWidth={0.8} dashed dashSize={0.0025} gapSize={0.002} />;
+  return <Line ref={line} points={points} color={color} lineWidth={0.6} dashed dashSize={0.003} gapSize={0.0015} />;
 }

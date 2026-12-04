@@ -9,6 +9,7 @@ import { advanceGarmentCloth } from "@/app/(main)/studio/_features/advanceGarmen
 import { bodyProfile } from "@/app/(main)/studio/_features/bodyProfile";
 import { buildGarmentGeometry } from "@/app/(main)/studio/_features/buildGarmentGeometry";
 import { createGarmentCloth } from "@/app/(main)/studio/_features/createGarmentCloth";
+import { ellipseDepth } from "@/app/(main)/studio/_features/ellipseDepth";
 import { torsoEllipseAt } from "@/app/(main)/studio/_features/torsoEllipseAt";
 
 const setup = (material: FabricId = "jersey") => {
@@ -29,7 +30,7 @@ describe("fabric previews", () => {
         const y = p.getY(i);
         if (y < body.hemY || y >= body.shoulderY) continue;
         const ellipse = torsoEllipseAt(body, y);
-        expect(Math.hypot(p.getX(i) / ellipse.a, p.getZ(i) / ellipse.b)).toBeGreaterThan(1);
+        expect(Math.hypot(p.getX(i) / ellipse.a, p.getZ(i) / ellipseDepth(ellipse, p.getZ(i)))).toBeGreaterThan(1);
       }
     }
     garment.parts.forEach(part => part.geometry.dispose());

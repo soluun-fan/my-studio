@@ -8,8 +8,12 @@ import type { ClothBinding, ClothLimb, ClothPatch, ClothSurface } from "@/types/
 import type { ArmRig, TorsoProfile } from "@/types/garment3d";
 import type { GarmentPart } from "./useGarmentGeometry";
 import { torsoPoint } from "./torsoPoint";
+import { ellipseDepth } from "./ellipseDepth";
 import { torsoEllipseAt } from "./torsoEllipseAt";
 import { torsoRowYs } from "./torsoRowYs";
+import { armSegments } from "./armSegments";
+import { pinNeckline } from "./pinNeckline";
+import { tileNoise } from "./tileNoise";
 
 const BODY_ROWS = 48;
 const BODY_COLUMNS = 72;
@@ -17,20 +21,16 @@ const BODY_COLUMNS = 72;
 const SLEEVE_ROWS = 24;
 const SLEEVE_COLUMNS = 32;
 
-/** Arm segments as tapered capsules (shoulder ball to elbow, elbow to wrist, wrist to knuckles). */
-const limbsOf = (arms: ArmRig[], besideBodyY: number): ClothLimb[] => arms.flatMap(({ joint, elbow, wrist, hand, radii }) => [
-  [joint, elbow, radii.deltoid, radii.elbow], [elbow, wrist, radii.elbow, radii.wrist], [wrist, hand, radii.wrist, radii.wrist * 0.8],
-].map(([a, b, ra, rb]) => {
-  const [from, to] = [a as Vector3, b as Vector3];
-  return { ax: from.x, ay: from.y, az: from.z, bx: to.x, by: to.y, bz: to.z, ra: ra as number, rb: rb as number, besideBodyY };
-}));
+/** The mannequin arms as tapered capsules matching the drawn limbs. */
+const limbsOf = (arms: ArmRig[], besideBodyY: number): ClothLimb[] => arms.flatMap(armSegments).map(({ from, to, startRadius, endRadius }) => (
+  { ax: from.x, ay: from.y, az: from.z, bx: to.x, by: to.y, bz: to.z, ra: startRadius, rb: endRadius, besideBodyY }));
 
 /**
  * Simulation cages transfer displacement to the detailed meshes without altering their flat patterns. The body cage
  * runs from the neckline (held, like the neckband holds a real tee) over the shoulders to the hem, rows spaced along
  * the surface, so the garment hangs from the whole shoulder line and slides nowhere it would not in life.
  */
-export function createGarmentCloth(parts: GarmentPart[], profile: TorsoProfile, material: FabricId = "jersey", arms: ArmRig[] = []) {
+export function createGarmentCloth(parts: GarmentPart[], profile: TorsoProfile, material: FabricId = "jersey", arms: ArmRig[] = [], body?: TorsoProfile) {
   const points: Vector3[] = [];
   const patches: ClothPatch[] = [];
   const surfaces: ClothSurface[] = [];
@@ -50,7 +50,7 @@ export function createGarmentCloth(parts: GarmentPart[], profile: TorsoProfile, 
   };
   const bodyBinding = (point: Vector3) => {
     const ellipse = torsoEllipseAt(profile, point.y);
-    return gridBinding(bodyPatch, rowAt(point.y), Math.atan2(point.x / ellipse.a, point.z / ellipse.b) / (2 * Math.PI) * bodyPatch.columns);
+    return gridBinding(bodyPatch, rowAt(point.y), Math.atan2(point.x / ellipse.a, point.z / ellipseDepth(ellipse, point.z)) / (2 * Math.PI) * bodyPatch.columns);
   };
 
   for (const part of parts) {
@@ -96,14 +96,18 @@ export function createGarmentCloth(parts: GarmentPart[], profile: TorsoProfile, 
   state.bodyPatch = bodyPatch;
   state.sleevePatches = patches.slice(1);
   state.limbs = limbsOf(arms, profile.armpitY);
-  // Break perfect rotational symmetry by <1 mm; gravity and constraints determine the final folds.
+  const neckSeam = parts.find(part => part.finish === "band")?.geometry.userData.neckSeam as Vector3[] | undefined;
+  if (neckSeam) pinNeckline(state, bodyPatch, rowYs, neckSeam, profile, body);
+  // Irregular few-millimetre nudges (no mirror symmetry): real cloth never hangs perfectly even, and these seed
+  // where the folds form, so the front, back and the two sides each fold in their own way.
   for (let vertex = 0; vertex < state.inverseMass.length; vertex++) {
     if (!state.inverseMass[vertex]) continue;
     const i = vertex * 3;
     const angle = Math.atan2(state.rest[i], state.rest[i + 2]);
-    const seed = 0.0008 * Math.sin(angle * 9 + state.rest[i + 1] * 11);
-    state.positions[i] += Math.sin(angle) * seed;
-    state.positions[i + 2] += Math.cos(angle) * seed;
+    const turn = (angle / (2 * Math.PI) + 1) * 16;
+    const nudge = 0.003 * (tileNoise(turn, state.rest[i + 1] * 30, 16, 1000, 5) - 0.5);
+    state.positions[i] += Math.sin(angle) * nudge;
+    state.positions[i + 2] += Math.cos(angle) * nudge;
   }
   state.previous.set(state.positions);
   return { state, surfaces, elapsed: 0, accumulator: 0, revision: 0 };

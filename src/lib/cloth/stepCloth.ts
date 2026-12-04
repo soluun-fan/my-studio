@@ -1,8 +1,10 @@
 import type { ClothState } from "@/types/cloth";
 import type { TorsoProfile } from "@/types/garment3d";
-import { projectBodyCollision } from "./projectBodyCollision";
 import { createClothCollider } from "./createClothCollider";
-import { projectLimbCollision } from "./projectLimbCollision";
+import { collideWithForm } from "./collideWithForm";
+
+const BODY_FRICTION = 0.16;
+const ARM_FRICTION = 0.5;
 
 /** One fixed XPBD substep; callers accumulate elapsed time and never pass a variable timestep. */
 export function stepCloth(state: ClothState, body: TorsoProfile, dt = 1 / 120) {
@@ -46,15 +48,14 @@ export function stepCloth(state: ClothState, body: TorsoProfile, dt = 1 / 120) {
       if (mass[vertex] === 0) continue;
       const i = vertex * 3;
       // Bodice settles on the body last (it lies between arm and body); sleeves settle on the arm last (they wrap it).
-      const isBodice = vertex < bodyVertices;
-      let hit = isBodice && limbs.length > 0 && projectLimbCollision(p, i, limbs, true);
-      hit = projectBodyCollision(p, i, body) || hit;
-      if (!isBodice && limbs.length > 0) hit = projectLimbCollision(p, i, limbs, false) || hit;
-      if (hit) {
-        // Contact friction dissipates motion instead of allowing the fabric to slide forever.
-        previous[i] += (p[i] - previous[i]) * 0.16;
-        previous[i + 1] += (p[i + 1] - previous[i + 1]) * 0.16;
-        previous[i + 2] += (p[i + 2] - previous[i + 2]) * 0.16;
+      const { onBody, onArm } = collideWithForm(p, i, body, limbs, vertex < bodyVertices);
+      if (onBody || onArm) {
+        // Contact friction dissipates motion instead of letting the fabric slide forever. Cotton grips skin more
+        // than the smooth form, so a sleeve stays on a sloping arm instead of sliding off its shoulder.
+        const friction = onArm ? ARM_FRICTION : BODY_FRICTION;
+        previous[i] += (p[i] - previous[i]) * friction;
+        previous[i + 1] += (p[i + 1] - previous[i + 1]) * friction;
+        previous[i + 2] += (p[i + 2] - previous[i + 2]) * friction;
       }
     }
     // An empty sleeve can fall against the bodice; a posed arm holds its sleeve up, and the only place the two layers
