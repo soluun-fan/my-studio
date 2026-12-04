@@ -1,5 +1,6 @@
 import type { Vector3 } from "three";
 import type { TorsoProfile } from "@/types/garment3d";
+import { ellipseDepth } from "./ellipseDepth";
 import { torsoEllipseAt } from "./torsoEllipseAt";
 
 const SAMPLES = 16;
@@ -16,9 +17,9 @@ export function armClearsTorso(profile: TorsoProfile, from: Vector3, to: Vector3
     const y = from.y + (to.y - from.y) * t;
     const z = from.z + (to.z - from.z) * t;
     if (y < profile.hemY || y > profile.shoulderY) continue;
-    const { a, b } = torsoEllipseAt(profile, y);
+    const ellipse = torsoEllipseAt(profile, y);
     const margin = radius + gap;
-    if ((x / (a + margin)) ** 2 + (z / (b + margin)) ** 2 < 1) return false;
+    if ((x / (ellipse.a + margin)) ** 2 + (z / (ellipseDepth(ellipse, z) + margin)) ** 2 < 1) return false;
   }
   return true;
 }

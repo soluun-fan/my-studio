@@ -1,4 +1,4 @@
-import { BufferGeometry, CatmullRomCurve3, Float32BufferAttribute, Vector3 } from "three";
+import { BufferGeometry, CurvePath, Float32BufferAttribute, LineCurve3, QuadraticBezierCurve3, Vector3 } from "three";
 import type { ArmRig } from "@/types/garment3d";
 
 const RINGS = 72;
@@ -22,11 +22,18 @@ function radiusAt(rig: ArmRig, share: number, elbowShare: number) {
 }
 
 /**
- * One continuous arm surface swept along a smooth curve through shoulder joint, elbow and wrist, with a round
+ * One continuous arm surface swept along the bones (shoulder joint → elbow → wrist, rounded at the elbow), with a round
  * deltoid cap at the top (it overlaps the torso's rounded shoulder) and a closed wrist end under the hand.
  */
 export function buildArmGeometry(rig: ArmRig): BufferGeometry {
-  const curve = new CatmullRomCurve3([rig.joint, rig.elbow, rig.wrist], false, "centripetal");
+  // Straight bones with a short rounded bend at the elbow, so the drawn arm matches its collision capsules.
+  const bend = Math.min(0.03, rig.joint.distanceTo(rig.elbow) * 0.1, rig.elbow.distanceTo(rig.wrist) * 0.1);
+  const intoElbow = rig.elbow.clone().addScaledVector(rig.elbow.clone().sub(rig.joint).normalize(), -bend);
+  const outOfElbow = rig.elbow.clone().addScaledVector(rig.wrist.clone().sub(rig.elbow).normalize(), bend);
+  const curve = new CurvePath<Vector3>();
+  curve.add(new LineCurve3(rig.joint, intoElbow));
+  curve.add(new QuadraticBezierCurve3(intoElbow, rig.elbow, outOfElbow));
+  curve.add(new LineCurve3(outOfElbow, rig.wrist));
   const upper = rig.joint.distanceTo(rig.elbow);
   const elbowShare = upper / (upper + rig.elbow.distanceTo(rig.wrist));
   const frames = curve.computeFrenetFrames(RINGS, false);

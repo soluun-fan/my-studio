@@ -7,11 +7,12 @@ import { FABRIC_PRESETS } from "./fabricPresets";
  * A lightweight jersey preview, using the assembled surface as its rest metric.
  * Stretch/shear and compliant two-edge bending follow XPBD (Macklin et al., 2016):
  * https://matthias-research.github.io/pages/publications/XPBD.pdf
- * These are visual tuning values with unit particle masses, not measured textile data.
+ * Particle mass scales with the fabric's weight (g/m², relative to 160 g/m² jersey) and bending compliance comes
+ * from its weight and cantilever bending length (see fabricPresets); stretch and shear remain visual tuning values.
  */
 export function createClothState(points: Vector3[], patches: ClothPatch[], fabric: FabricPreset = FABRIC_PRESETS.jersey): ClothState {
   const rest = new Float64Array(points.flatMap((point) => point.toArray()));
-  const inverseMass = new Float64Array(points.length).fill(180 / fabric.density);
+  const inverseMass = new Float64Array(points.length).fill(160 / fabric.gsm);
   const constraints: ClothConstraint[] = [];
   const add = (a: number, b: number, compliance: number, unilateral = false, length?: number) => {
     const distance = length ?? points[a].distanceTo(points[b]);

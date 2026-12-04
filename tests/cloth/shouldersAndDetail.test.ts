@@ -8,6 +8,8 @@ import { bodyProfile } from "@/app/(main)/studio/_features/bodyProfile";
 import { buildGarmentGeometry } from "@/app/(main)/studio/_features/buildGarmentGeometry";
 import { createGarmentCloth } from "@/app/(main)/studio/_features/createGarmentCloth";
 import { mannequinArmRig } from "@/app/(main)/studio/_features/mannequinArmRig";
+import { sleeveHangFrames } from "@/app/(main)/studio/_features/sleeveHangFrames";
+import { ellipseDepth } from "@/app/(main)/studio/_features/ellipseDepth";
 import { torsoEllipseAt } from "@/app/(main)/studio/_features/torsoEllipseAt";
 import { viewerCameraPose } from "@/app/(main)/studio/_features/viewerCameraPose";
 
@@ -36,7 +38,7 @@ describe("integrated shoulder form", () => {
         const point = new Vector3().fromBufferAttribute(positions, i);
         if (point.y >= body.hemY && point.y <= body.neckY) {
           const ellipse = torsoEllipseAt(body, point.y);
-          const surfaceDistance = Math.hypot(point.x / ellipse.a, point.z / ellipse.b);
+          const surfaceDistance = Math.hypot(point.x / ellipse.a, point.z / ellipseDepth(ellipse, point.z));
           expect(surfaceDistance).toBeGreaterThanOrEqual(1 - 0.001);
         }
       }
@@ -65,9 +67,10 @@ describe("fabric detail camera", () => {
 describe("mannequin arm poses", () => {
   it("keeps arms symmetric at rest and provides distinct hip and crossed poses", () => {
     const profile = bodyProfile(DEFAULT_SPEC.measurements, 0.6);
-    const relaxed = mannequinArmRig(profile, "relaxed");
-    const hips = mannequinArmRig(profile, "hands_on_hips");
-    const crossed = mannequinArmRig(profile, "crossed");
+    const hang = sleeveHangFrames(DEFAULT_SPEC, draftPattern(DEFAULT_SPEC));
+    const relaxed = mannequinArmRig(profile, "relaxed", hang);
+    const hips = mannequinArmRig(profile, "hands_on_hips", hang);
+    const crossed = mannequinArmRig(profile, "crossed", hang);
     expect(relaxed[0].wrist.x).toBeCloseTo(-relaxed[1].wrist.x, 9);
     expect(relaxed[0].hand.y).toBeCloseTo(relaxed[1].hand.y, 9);
     expect(hips[0].wrist.x).not.toBeCloseTo(relaxed[0].wrist.x, 3);

@@ -1,9 +1,8 @@
 import type { ClothBinding, ClothState, ClothSurface } from "@/types/cloth";
 import type { TorsoProfile } from "@/types/garment3d";
-import { projectBodyCollision } from "./projectBodyCollision";
 import { smoothClothNormals } from "./smoothClothNormals";
 import { createClothCollider } from "./createClothCollider";
-import { projectLimbCollision } from "./projectLimbCollision";
+import { collideWithForm } from "./collideWithForm";
 
 /** Update sewn geometry and thread positions only; morph targets remain the true-scale flat patterns. */
 export function updateClothSurfaces(state: ClothState, surfaces: ClothSurface[], body: TorsoProfile) {
@@ -28,10 +27,8 @@ export function updateClothSurfaces(state: ClothState, surfaces: ClothSurface[],
       // The detailed mesh can cross a convex body between cage particles; resolve that final gap too.
       const array = position.array as Float32Array;
       const limbs = state.limbs ?? [];
-      if (!surface.isSleeve && limbs.length) projectLimbCollision(array, i, limbs, true);
-      projectBodyCollision(array, i, body);
+      collideWithForm(array, i, body, limbs, !surface.isSleeve);
       if (surface.isSleeve && vertex >= surface.supportVertexCount && !limbs.length) collideCloth(array, i);
-      if (surface.isSleeve && limbs.length) projectLimbCollision(array, i, limbs, false);
     }
     position.needsUpdate = true;
     surface.geometry.computeVertexNormals();

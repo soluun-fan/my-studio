@@ -1,6 +1,10 @@
 import type { Vector3 } from "three";
 
-export type Ellipse = { a: number; b: number };
+/**
+ * Torso cross-section: a = half width, b = half depth. `front` (default 1) skews the depth between the two halves:
+ * the front half reaches b × front, the back half b × (2 − front), so the chest can stand forward of a flatter back.
+ */
+export type Ellipse = { a: number; b: number; front?: number };
 export type MannequinDisplay = "shoulders" | "full" | "none";
 export type MannequinPose = "relaxed" | "hands_on_hips" | "crossed";
 

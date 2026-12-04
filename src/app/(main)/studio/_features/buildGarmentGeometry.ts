@@ -67,9 +67,10 @@ export function buildGarmentGeometry(spec: GarmentSpec, pattern: DraftedPattern,
   const seamLoop = [...neck(backPiece, 1), ...neck(frontPiece, 1).reverse(), ...neck(frontPiece, -1), ...neck(backPiece, -1).reverse()];
   const bandLength = bandPiece.outline[0].to.x / 100;
   const flatCentre = new Vector3(0, profile.neckY + 0.01, profile.neck.b + 0.05);
-  const band = buildNeckbandPiece(seamLoop, bandLength, NECKBAND_FINISHED_CM / 100, flatCentre);
+  const band = buildNeckbandPiece(seamLoop, bandLength, NECKBAND_FINISHED_CM / 100, flatCentre, profile.neck);
   const collar: GarmentPart = { key: "neckband", pieceId: "neckband", geometry: gridGeometry([band.grid]), offset: [0, EXPLODE.collarLift, 0], stitches: [], patternLines: band.lines, finish: "band" };
 
+  collar.geometry.userData.neckSeam = band.grid.wrapped[0];
   const parts = [...bodice, ...sleeves, collar];
   parts.forEach(part => { part.geometry.userData.sewnStitches = part.stitches.map(line => line.map(point => point.clone())); });
   return { profile, parts };

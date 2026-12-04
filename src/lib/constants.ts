@@ -84,3 +84,14 @@ export const DRESS_DEMO_PROFILE_CM: ChartMeasurements = {
   topArm: 28.5, wrist: 16, napeToWaist: 41, frontShoulderToWaist: 41, armscyeDepth: 21, waistToHip: 20.6,
   waistToKnee: 58.5, waistToFloor: 104, sleeveLength: 58.5,
 };
+
+/** Side of the square fabric texture tile (mm); every yarn pitch and noise scale divides it so the tile repeats seamlessly. */
+export const FABRIC_TILE_MM = 64;
+/** Fabric texture resolution (px per tile side): 16 px per mm, enough to draw single yarns in the close-up view. */
+export const FABRIC_TEXTURE_PX = 1024;
+
+/**
+ * Dress-form front/back skew per level (front depth ÷ half depth; the back gets the rest): the chest stands forward
+ * of a flatter upper back, the shoulder blades round the back of the shoulders, the seat sits behind the hip line.
+ */
+export const BODY_FRONT_SHARE = { hem: 0.92, waist: 1.04, chest: 1.12, shoulder: 0.96 };

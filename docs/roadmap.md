@@ -72,6 +72,13 @@ Auth, dashboard, clients, revision history, mobile passes (bottom sheets), Mongo
   constraints from `SeamPair`s, fabric presets for light / medium / heavy (stretch, shear, bending, buckling),
   then strain and fit maps. Only after the dress family passes physical muslin tests (SPEC §14).
 
+## Tee studio — real drape (added 2026-12-04)
+
+Replace the sewn-tube cage with a CLO-style drape: flat pieces meshed at a particle distance with flat rest lengths,
+arranged around the body, sewn by seam constraints, XPBD with substeps, body distance field, self-collision, then an
+Anny-based avatar. Steps R0 (CPU/GPU spike) → R1 (sewn tee) → R2 (self-collision, anisotropy, bending) → R3 (avatar) →
+R4 (speed, fit maps) → R5 (dress studio, needs a SPEC change). Full research and plan: `docs/research/garment-simulation.md`.
+
 ## Other ideas kept for later
 
 - Tee studio: adopt the dress studio's layer switches, piece colours and stats strip.

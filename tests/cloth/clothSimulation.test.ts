@@ -9,6 +9,7 @@ import { draftPattern } from "@/lib/pattern/draftPattern";
 import { bodyProfile } from "@/app/(main)/studio/_features/bodyProfile";
 import { buildGarmentGeometry } from "@/app/(main)/studio/_features/buildGarmentGeometry";
 import { createGarmentCloth } from "@/app/(main)/studio/_features/createGarmentCloth";
+import { ellipseDepth } from "@/app/(main)/studio/_features/ellipseDepth";
 import { torsoEllipseAt } from "@/app/(main)/studio/_features/torsoEllipseAt";
 
 const body = bodyProfile(DEFAULT_SPEC.measurements, 0.6);
@@ -18,7 +19,7 @@ describe("cloth physics", () => {
     for (const y of [body.hemY, body.waistY, body.armpitY, body.shoulderY]) {
       const p = new Float64Array([0, y, 0]);
       expect(projectBodyCollision(p, 0, body)).toBe(true);
-      expect(p[2]).toBeCloseTo(torsoEllipseAt(body, y).b + 0.003, 8);
+      expect(p[2]).toBeCloseTo(ellipseDepth(torsoEllipseAt(body, y), 1) + 0.003, 8);
       expect(p[1]).toBe(y);
     }
     const outside = new Float64Array([1, body.waistY, 1]);
@@ -60,7 +61,7 @@ describe.each(STYLE_PRESETS)("$slug garment", ({ spec }) => {
         const y = positions[i + 1];
         if (y >= form.hemY && y <= form.neckY) {
           const ellipse = torsoEllipseAt(form, y);
-          expect(Math.hypot(positions[i] / ellipse.a, positions[i + 2] / ellipse.b)).toBeGreaterThanOrEqual(1);
+          expect(Math.hypot(positions[i] / ellipse.a, positions[i + 2] / ellipseDepth(ellipse, positions[i + 2]))).toBeGreaterThanOrEqual(1);
         }
       }
     }

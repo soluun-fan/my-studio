@@ -33,7 +33,7 @@ type GarmentViewerProps = {
 
 export default function GarmentViewer(props: GarmentViewerProps) {
   const { spec, pattern, fabricHex, material, view, viewRequest } = props;
-  const arms = useMannequinArms(spec.measurements, props.mannequinDisplay, props.mannequinPose);
+  const arms = useMannequinArms(spec, pattern, props.mannequinDisplay, props.mannequinPose);
   const garment = useGarmentGeometry(spec, pattern, arms);
   const body = useMannequinGeometry(spec.measurements, garment.profile.hemY);
   const controls = useRef<ComponentRef<typeof OrbitControls>>(null);
