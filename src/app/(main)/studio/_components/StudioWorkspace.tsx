@@ -1,4 +1,6 @@
-import { useCallback } from "react";
+import { useCallback, useState } from "react";
+import type { FabricId } from "@/types/fabric";
+import type { MannequinDisplay, MannequinPose } from "@/types/garment3d";
 import { useDictionary } from "@/lib/i18n/useDictionary";
 import type { Locale } from "@/types/i18n";
 import type { GarmentSpec } from "@/types/pattern";
@@ -32,6 +34,9 @@ export default function StudioWorkspace({ initialSpec, initialPrompt, restoreSav
   const theme = useTheme();
   const { viewMode, setViewMode } = useViewMode();
   const fabric = useFabricColor();
+  const [material, setMaterial] = useState<FabricId>("jersey");
+  const [mannequinDisplay, setMannequinDisplay] = useState<MannequinDisplay>("shoulders");
+  const [mannequinPose, setMannequinPose] = useState<MannequinPose>("relaxed");
   const selection = usePieceSelection();
   const { setSpec } = studio;
   const { setFabricHex } = fabric;
@@ -63,6 +68,12 @@ export default function StudioWorkspace({ initialSpec, initialPrompt, restoreSav
           spec={studio.spec}
           steps={studio.steps}
           yardage={studio.yardage}
+          material={material}
+          mannequinDisplay={mannequinDisplay}
+          mannequinPose={mannequinPose}
+          onMaterial={setMaterial}
+          onMannequinDisplay={setMannequinDisplay}
+          onMannequinPose={setMannequinPose}
           fabricHex={fabric.fabricHex}
           analyzer={analyzer}
           onMeasurement={studio.setMeasurement}
@@ -70,7 +81,7 @@ export default function StudioWorkspace({ initialSpec, initialPrompt, restoreSav
           onFabric={fabric.setFabricHex}
         />
         <div className="relative flex flex-col lg:min-h-0 lg:flex-row lg:divide-x lg:divide-line">
-          {viewMode !== "pattern" && <GarmentPanel spec={studio.spec} pattern={studio.pattern} fabricHex={fabric.fabricHex} selection={selection} />}
+          {viewMode !== "pattern" && <GarmentPanel mannequinDisplay={mannequinDisplay} mannequinPose={mannequinPose} material={material} spec={studio.spec} pattern={studio.pattern} fabricHex={fabric.fabricHex} selection={selection} />}
           <PatternCanvas
             pattern={studio.pattern}
             svgRef={exporter.svgRef}

@@ -1,15 +1,17 @@
 "use client";
 
+import type { FabricId } from "@/types/fabric";
+
 import { ContactShadows, Environment, Lightformer, OrbitControls } from "@react-three/drei";
 import { Canvas } from "@react-three/fiber";
-import { useMemo, useRef } from "react";
+import { useRef } from "react";
 import type { ComponentRef } from "react";
 import { VIEWER } from "@/lib/constants";
-import type { CameraView } from "@/types/garment3d";
+import type { CameraView, MannequinDisplay, MannequinPose } from "@/types/garment3d";
 import type { DraftedPattern, GarmentSpec, PieceId } from "@/types/pattern";
 import { cameraPosition } from "../_features/cameraPosition";
-import { useArmGeometry } from "../_features/useArmGeometry";
 import { useGarmentGeometry } from "../_features/useGarmentGeometry";
+import { useMannequinArms } from "../_features/useMannequinArms";
 import { useMannequinGeometry } from "../_features/useMannequinGeometry";
 import CameraRig from "./CameraRig";
 import GarmentModel from "./GarmentModel";
@@ -19,6 +21,9 @@ type GarmentViewerProps = {
   spec: GarmentSpec;
   pattern: DraftedPattern;
   fabricHex: string;
+  material: FabricId;
+  mannequinDisplay: MannequinDisplay;
+  mannequinPose: MannequinPose;
   view: CameraView;
   viewRequest: number;
   isExploded: boolean;
@@ -27,20 +32,20 @@ type GarmentViewerProps = {
 };
 
 export default function GarmentViewer(props: GarmentViewerProps) {
-  const { spec, pattern, fabricHex, view, viewRequest } = props;
-  const garment = useGarmentGeometry(spec, pattern);
+  const { spec, pattern, fabricHex, material, view, viewRequest } = props;
+  const arms = useMannequinArms(spec.measurements, props.mannequinDisplay, props.mannequinPose);
+  const garment = useGarmentGeometry(spec, pattern, arms);
   const body = useMannequinGeometry(spec.measurements, garment.profile.hemY);
-  const garmentGeometries = useMemo(() => garment.parts.map((part) => part.geometry), [garment]);
-  const arms = useArmGeometry(body.profile, garment.profile, pattern, spec.measurements, garmentGeometries);
   const controls = useRef<ComponentRef<typeof OrbitControls>>(null);
   // Frame the whole dress form, from the finial down to the tripod feet on the floor.
   const centerY = (garment.profile.neckY + 0.15) / 2;
+  const isDetail = view === "detail" && !props.isExploded;
 
   return (
     <Canvas
       shadows="percentage"
       dpr={[1, 2]}
-      camera={{ position: cameraPosition("front", centerY), fov: VIEWER.fov, near: 0.05, far: 20 }}
+      camera={{ position: cameraPosition("front", centerY), fov: VIEWER.fov, near: 0.008, far: 20 }}
       gl={{ antialias: true, preserveDrawingBuffer: false }}
     >
       {/* Soft studio fill baked into a local environment map (no download): wraps light round folds, gives fabric sheen. */}
@@ -70,9 +75,13 @@ export default function GarmentViewer(props: GarmentViewerProps) {
       {/* Rim: behind and above, warm, outlines shoulders and sleeves against the dark backdrop. */}
       <directionalLight position={[-1.2, 2.8, -2.6]} intensity={1.1} color="#ffe2c8" />
 
-      <MannequinModel profile={body.profile} torso={body.torso} tapes={body.tapes} arms={arms} />
+      <MannequinModel profile={body.profile} torso={body.torso} tapes={body.tapes} display={props.mannequinDisplay} arms={arms} />
       <GarmentModel
         garment={garment}
+        body={body.profile}
+        arms={arms}
+        material={material}
+        isInspecting={isDetail}
         fabricHex={fabricHex}
         isExploded={props.isExploded}
         selectedPiece={props.selectedPiece}
@@ -85,12 +94,14 @@ export default function GarmentViewer(props: GarmentViewerProps) {
         makeDefault
         target={[0, centerY, 0]}
         enablePan={false}
-        minDistance={1.1}
+        minDistance={isDetail ? 0.12 : 0.45}
         maxDistance={5.5}
-        minPolarAngle={0.35}
-        maxPolarAngle={Math.PI / 2 + 0.05}
+        minPolarAngle={isDetail ? 1.1 : 0.35}
+        maxPolarAngle={isDetail ? 1.8 : Math.PI / 2 + 0.05}
+        minAzimuthAngle={isDetail ? -0.65 : -Infinity}
+        maxAzimuthAngle={isDetail ? 0.65 : Infinity}
       />
-      <CameraRig view={view} request={viewRequest} centerY={centerY} isExploded={props.isExploded} controls={controls} />
+      <CameraRig view={view} request={viewRequest} profile={garment.profile} isExploded={props.isExploded} controls={controls} />
     </Canvas>
   );
 }

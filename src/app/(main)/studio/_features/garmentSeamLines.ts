@@ -1,7 +1,6 @@
 import { Vector3 } from "three";
 import type { ArmholeShape, PieceGrid, TorsoProfile } from "@/types/garment3d";
 import { armholeRingPoint } from "./armholeRingPoint";
-import { drapePoint } from "./drapePoint";
 import { torsoPoint } from "./torsoPoint";
 
 /** Seam lines sit this far off the fabric (m) so they never z-fight with it. */
@@ -11,7 +10,7 @@ const lifted = (point: Vector3, outward: Vector3) => point.clone().addScaledVect
 const radial = (point: Vector3) => new Vector3(point.x, 0, point.z).normalize();
 
 /**
- * The tee's real seams as thin lines on the sewn garment: side seams (underarm → hem, on the draped surface),
+ * The tee's real seams as thin lines on the sewn garment: side seams (underarm → hem),
  * shoulder seams (top edge of the front panel), armhole seams (one per sleeve) and the neckband seam.
  */
 export function garmentSeamLines(
@@ -19,13 +18,11 @@ export function garmentSeamLines(
   armhole: ArmholeShape,
   frontGrids: PieceGrid[],
   neckLoop: Vector3[],
-  foldDepth: number,
 ) {
   const sideSeams = ([1, -1] as const).map((side) =>
     Array.from({ length: 41 }, (_, i) => {
       const y = profile.armpitY + ((profile.hemY + 0.004 - profile.armpitY) * i) / 40;
-      const base = new Vector3(...torsoPoint(profile, (side * Math.PI) / 2, y));
-      const { point } = drapePoint(base, profile, foldDepth, 0);
+      const point = new Vector3(...torsoPoint(profile, (side * Math.PI) / 2, y));
       return lifted(point, radial(point));
     }),
   );

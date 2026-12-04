@@ -73,30 +73,10 @@ export const FABRIC_COLORS = [
 export const EXPLODE = { front: 0.3, back: 0.3, collarLift: 0.16, sleeveLateral: 0.3, sleeveAlong: 0.05 };
 
 /**
- * Dress form colours (3D preview): oatmeal linen torso, grey fabric arms, brown style tapes, wooden caps,
+ * Dress form colours (3D preview): oatmeal linen torso and arms, brown style tapes, wooden caps,
  * black stand with brass fittings.
  */
-export const MANNEQUIN = { linen: "#d3cbbd", arm: "#b7bcc2", tape: "#7a5638", wood: "#6b4529", metal: "#1a1a1c", brass: "#c9a14f" };
-
-/**
- * Display-only drape on the sewn 3D tee (m): soft vertical folds that grow from the underarm to the hem. They only
- * push the fabric outward (never into the form) and never move pattern geometry. `shade` darkens fold valleys.
- */
-export const DRAPE = { foldDepth: { slim: 0.004, regular: 0.01, oversized: 0.016 } as Record<Fit, number>, shade: 0.32 };
-
-/**
- * Dress form arm (m): upper arm (shoulder joint → elbow) and forearm (elbow → wrist) lengths, upper-arm girth as a
- * share of the chest, how far a bare forearm hangs out from vertical (degrees), and each segment's taper:
- * [share of the segment length, radius as a share of the upper-arm radius].
- */
-export const MANNEQUIN_ARM = {
-  upperLength: 0.3,
-  forearmLength: 0.27,
-  girthShare: 0.31,
-  forearmHangDeg: 12,
-  upperTaper: [[0, 0.05], [0.05, 0.45], [0.2, 0.78], [0.42, 0.88], [0.7, 0.82], [1, 0.73]] as [number, number][],
-  forearmTaper: [[0, 0.73], [0.15, 0.75], [0.9, 0.54], [1, 0.5]] as [number, number][],
-};
+export const MANNEQUIN = { linen: "#d3cbbd", tape: "#7a5638", wood: "#6b4529", metal: "#1a1a1c", brass: "#c9a14f" };
 
 /** Tee studio autosave: browser storage key (bump the version when the saved shape changes) and the pause before saving. */
 export const SAVED_DESIGN = { storageKey: "uran.studio.design.v1", delayMs: 600 };
