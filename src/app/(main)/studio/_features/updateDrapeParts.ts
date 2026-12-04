@@ -1,11 +1,12 @@
 import type { BufferAttribute } from "three";
 import type { MeshedPanel, StitchBinding } from "@/types/drape";
 import type { GarmentPart } from "@/types/garment3d";
+import { foldShade } from "./foldShade";
 
 /** Threads float this far (m) off the cloth so they never sink into it. */
 const THREAD_LIFT = 0.0007;
 
-/** Copies the cloth particles into each piece's render mesh and moves its threads with it. */
+/** Copies the cloth particles into each piece's render mesh, shades its folds, and moves its threads with it. */
 export function updateDrapeParts(positions: Float64Array, parts: GarmentPart[], panels: MeshedPanel[], stitches: StitchBinding[][]) {
   parts.forEach((part, k) => {
     const attribute = part.geometry.getAttribute("position") as BufferAttribute;
@@ -14,6 +15,7 @@ export function updateDrapeParts(positions: Float64Array, parts: GarmentPart[], 
     });
     attribute.needsUpdate = true;
     part.geometry.computeVertexNormals();
+    foldShade(part.geometry);
     part.geometry.computeBoundingSphere();
     for (const { line, particles, weights } of stitches[k]) {
       line.forEach((point, i) => {

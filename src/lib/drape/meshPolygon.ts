@@ -23,6 +23,9 @@ const distanceToEdges = (polygon: Point[], x: number, y: number) => {
   return best;
 };
 
+/** Share of the spacing a lattice point may move: enough to pick diagonals at random, not to bend the grid lines. */
+const JITTER = 0.08;
+
 /** Deterministic jitter in [-0.5, 0.5) per lattice node. */
 const jitter = (i: number, j: number, salt: number) => {
   const h = Math.imul(i * 73856093 ^ j * 19349663 ^ salt, 2654435761) >>> 0;
@@ -31,18 +34,19 @@ const jitter = (i: number, j: number, salt: number) => {
 
 /**
  * Triangle mesh of a flat pattern piece. `boundary` is the piece's outline, already sampled (closed, not repeated);
- * those points come first in the result, in order, so seams can refer to them. Inside, points sit on a slightly
- * jittered triangular lattice `spacing` apart: an irregular mesh has no grid lines for folds to follow.
+ * those points come first in the result, in order, so seams can refer to them. Inside, points sit on a square lattice
+ * `spacing` apart, aligned with the grain (x weft, y warp) like Marvelous Designer's quad mesh: hanging cloth folds
+ * along the warp, and a triangle mesh can only fold cleanly along its own edges (a triangular lattice has no vertical
+ * ones, so its folds lock). The slight jitter randomises which diagonal each square gets, so no direction is favoured.
  */
 export function meshPolygon(boundary: Point[], spacing: number): { points: Point[]; triangles: Uint32Array } {
   const points = boundary.slice();
   const xs = boundary.map((p) => p.x), ys = boundary.map((p) => p.y);
   const [minX, maxX, minY, maxY] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
-  const rowStep = (spacing * Math.sqrt(3)) / 2;
-  for (let j = 0; minY + j * rowStep < maxY; j++) {
+  for (let j = 0; minY + j * spacing < maxY; j++) {
     for (let i = 0; minX + i * spacing < maxX + spacing; i++) {
-      const x = minX + (i + (j % 2) * 0.5 + 0.3 * jitter(i, j, 1)) * spacing;
-      const y = minY + (j + 0.3 * jitter(i, j, 2)) * rowStep;
+      const x = minX + (i + JITTER * jitter(i, j, 1)) * spacing;
+      const y = minY + (j + JITTER * jitter(i, j, 2)) * spacing;
       if (isInside(boundary, x, y) && distanceToEdges(boundary, x, y) > 0.6 * spacing) points.push({ x, y });
     }
   }

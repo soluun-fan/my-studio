@@ -55,6 +55,8 @@ export function buildTeeDrape(spec: GarmentSpec, pattern: DraftedPattern, arms: 
   });
   for (let particle = 0; particle < particleCount; particle++) {
     for (let axis = 0; axis < 3; axis++) positions[particle * 3 + axis] /= shared[particle] || 1;
+    // Sewn seams carry their pressed allowances: an extra ply along the stitch line.
+    if (shared[particle] > 1) layers[particle] = Math.max(layers[particle], 2);
   }
   // Wind every piece the same way, outward: the front panel's triangles must face +z (away from the body).
   orientPanels(panels, (panel) => {

@@ -31,6 +31,8 @@ export default function GarmentPartMesh({ part, fabricHex, material, textures, s
   const stitch = new Color(fabricHex).multiplyScalar(0.72).getStyle();
   // Threads are drawn unlit, so they are dyed darker than the cloth to sit tone-on-tone on its shaded surface.
   const thread = new Color(fabricHex).multiplyScalar(0.5).getStyle();
+  // Fibres scatter a paler, softer version of the dye at grazing angles (the rim of a fold), not a mirror highlight.
+  const sheenTint = new Color(fabricHex).lerp(new Color("#ffffff"), 0.3).getStyle();
   const glow = isInspecting ? 0 : isSelected ? 0.32 : isHovered ? 0.14 : 0;
   useEffect(() => {
     if (isInspecting) document.body.style.cursor = "";
@@ -60,7 +62,7 @@ export default function GarmentPartMesh({ part, fabricHex, material, textures, s
           metalness={0}
           sheen={fabric.sheen}
           sheenRoughness={fabric.sheenRoughness}
-          sheenColor={fabricHex}
+          sheenColor={sheenTint}
           specularIntensity={fabric.specular}
           map={textures.color ?? undefined}
           roughnessMap={textures.roughness ?? undefined}
@@ -70,6 +72,7 @@ export default function GarmentPartMesh({ part, fabricHex, material, textures, s
           emissive={HIGHLIGHT}
           emissiveIntensity={glow}
           side={DoubleSide}
+          vertexColors
         />
       </mesh>
       <group userData={{ showWhen: "sewn" }}>

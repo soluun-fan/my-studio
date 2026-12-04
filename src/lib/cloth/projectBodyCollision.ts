@@ -33,7 +33,7 @@ export function projectBodyCollision(positions: Float64Array | Float32Array, i: 
   const db = (ellipseDepth(above, z) - ellipseDepth(below, z)) / (2 * SLOPE_STEP);
   let nx = qx / (a * a), nz = qz / (b * b);
   let ny = -((qx * qx * da) / a ** 3 + (qz * qz * db) / b ** 3);
-  const length = Math.hypot(nx, ny, nz) || 1;
+  const length = Math.sqrt(nx * nx + ny * ny + nz * nz) || 1;
   nx /= length; ny /= length; nz /= length;
   const distance = (x - qx) * nx + (z - qz) * nz;
   if (distance >= CLEARANCE) return false;

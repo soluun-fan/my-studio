@@ -24,22 +24,35 @@ export type DrapeMesh = {
 /** A hinge: two triangles sharing the edge (a, b), with opposite corners c and d. */
 export type DrapeHinges = { a: Uint32Array; b: Uint32Array; c: Uint32Array; d: Uint32Array; compliance: Float64Array };
 
+/**
+ * In-plane constraints, one set per triangle (strain based dynamics, Müller et al. 2014): stretch across the grain
+ * (u = pattern x: weft, knit courses), along it (v = pattern y: warp, wales) and shear between the two, each with its
+ * own stiffness, so cloth can shear onto a curved body while hardly stretching.
+ */
+export type GrainConstraints = {
+  triangles: Uint32Array;
+  /** Inverse of each triangle's flat edge matrix [p1 − p0, p2 − p0] (2 × 2, row major, four per triangle). */
+  restInverse: Float64Array;
+  /** Compliance (m/N) of the weft, warp and shear constraints, three per triangle. */
+  compliance: Float64Array;
+  /** Weft stretch, warp stretch and shear in the starting arrangement: sewing eases these to 1, 1 and 0. */
+  start: Float64Array;
+  /** Longest weft and warp stretch (×), two per triangle. */
+  limit: Float64Array;
+  /** Triangles from the top of the garment down: the order the stretch limit sweeps in. */
+  limitOrder: Uint32Array;
+};
+
+/** Each particle's tie to the top of the garment: its anchor particle, path length through the flat cloth, and start. */
+export type DrapeTethers = { anchor: Uint32Array; rest: Float64Array; start: Float64Array };
+
 export type DrapeState = {
   positions: Float64Array;
   previous: Float64Array;
   inverseMass: Float64Array;
   isBodice: Uint8Array;
-  /** Distance constraints (triangle edges) at their flat lengths; `edgeA` is the end that started higher. */
-  edgeA: Uint32Array;
-  edgeB: Uint32Array;
-  edgeRest: Float64Array;
-  /** Edge lengths in the starting arrangement: rest lengths ease from these to the flat ones while the garment is sewn. */
-  edgeStart: Float64Array;
-  edgeCompliance: Float64Array;
-  /** Longest each edge may get, as a multiple of its rest length (the fabric's limit; the rib's is higher). */
-  edgeLimit: Float64Array;
-  /** Edges from the top of the garment down (by their higher end at the start): the order the strain limit sweeps in. */
-  limitOrder: Uint32Array;
+  grain: GrainConstraints;
+  tethers: DrapeTethers;
   hinges: DrapeHinges;
   fabric: FabricPreset;
   /** Simulated seconds so far. */

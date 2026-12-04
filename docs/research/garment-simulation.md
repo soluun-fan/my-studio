@@ -85,6 +85,39 @@ target becomes the flat mesh itself), the stitch display and the arm poses.
 - **Avatar pipeline.** Baking Anny needs Python once, offline. Check the asset licence files before shipping.
 - **Size of the work.** R0–R2 is a rewrite of `src/lib/cloth/`. Until R1 lands, the current preview stays as the fallback.
 
+## 7. Why the first drape looked like plastic or elastic (2026-12-05)
+
+The R1 drape had the right pipeline but the wrong material model. What real cloth does, and what changed:
+
+| Real fabric | First drape | Now |
+| --- | --- | --- |
+| Stretches very little under its own weight: wovens a few % at 500 gf/cm (KES EMT 3–10%), knits more but only under real force. | One constraint pass per substep could not carry the weight from the shoulders: 5–7% sag at the top, like rubber. | Substeps at 720 Hz, two stretch-limit sweeps, and long-range attachments (each point no farther from the top than the flat cloth reaches). A hanging 70 cm poplin sheet ends 0.2% longer. |
+| Shears one to two orders of magnitude more easily than it stretches (KES G 0.3–1.2 gf/cm·deg ≈ 170–670 N/m per rad). That is how a flat piece wraps a curved body. | Triangle edges mixed shear with stretch, and the edge strain limit locked the diagonals, so the cloth acted like paper and tented. | Strain-based triangles (Müller et al. 2014): weft, warp and shear separately, with stiffness per fabric. The limit applies along the grains only. |
+| Buckles at almost no compressive load (Choi & Ko 2002). Wrinkles come from that. | Edges resisted squashing as hard as stretching. | Compression is 50× softer than tension. |
+| Knits are soft at first, then lock (a J-shaped curve); courses are much softer than wales; 1×1 rib is softest. | Same stiffness everywhere. | Low knit stiffness up to a lock-up limit per grain (jersey courses 25%, wales 8%; rib 50%). |
+| Bending sets the fold size: stiffer cloth makes bigger folds (Cerda & Mahadevan). | Jersey and denim were stiffer than measured. | Bending lengths put G = weight × length³ inside KES-FB2 ranges (knits 0.002–0.05, shirtings 0.04–0.1, heavy denim about 1 gf·cm²/cm). |
+| Folds follow the grain; a triangle mesh folds cleanly only along its own edges. | Triangular lattice with no vertical edges, so hanging folds zigzagged and locked. | Grain-aligned square lattice with random diagonals, like Marvelous Designer's quad mesh. |
+| Seams carry pressed allowances: an extra ply that stiffens the seam line (sewing-analysis patents; Rodríguez & Cirio, "True seams"). | Seam hinges were made 20× softer. | Seam particles count two plies: heavier and stiffer, so the seam reads as a slight ridge. |
+| Looks matte. Fibres scatter a soft, paler rim at grazing angles; there is little mirror highlight except on satin and filament silk. Fold valleys are darker. | Specular highlights, dye-coloured sheen, no darkening in folds. | Low specular for cotton, linen and wool. Sheen tinted 30% toward white. Per-vertex fold shading from the drape (valleys darken to 60%). |
+
+Still limited by particle distance: at 15 mm the shortest ripple is about 5–6 cm, so fine wrinkles need 5–10 mm, which
+needs the Web Worker or WebGPU (R4). The ellipse form still makes the shoulder yoke tight (R3).
+
+Further sources: [Strain Based Dynamics (Müller et al. 2014)](https://matthias-research.github.io/pages/publications/strainBasedDynamics.pdf),
+[Stable but responsive cloth (Choi & Ko 2002)](https://history.siggraph.org/?p=118450),
+[Data-driven elastic models for cloth (Wang, O'Brien, Ramamoorthi 2011)](https://wanghmin.github.io/publication/wang-2011-dde),
+[Kawabata evaluation system (Cotton Inc.)](https://www.cotton.org/beltwide/proceedings/getPDF.cfm?year=2002&paper=N012.pdf),
+[KES overview](https://www.sciencedirect.com/topics/engineering/kawabata-evaluation-system),
+[Knit mechanics: J-shaped response (arXiv 2307.12360)](https://arxiv.org/html/2307.12360v3),
+[Geometry and elasticity of a knitted fabric (Poincloux et al.)](https://arxiv.org/pdf/1801.08355),
+[Production friendly microfacet sheen BRDF (Conty & Kulla 2017)](https://blog.selfshadow.com/publications/s2017-shading-course/imageworks/s2017_pbs_imageworks_sheen.pdf),
+[KHR_materials_sheen](https://wallabyway.github.io/Khronos-glTF-repo-GHPages-test/extensions/2.0/Khronos/KHR_materials_sheen),
+[Perception of cloth appearance (Cornell)](https://www.cs.cornell.edu/~kb/publications/HVEI12InvitedAbstract.pdf),
+[True seams (Rodríguez & Cirio)](https://history.siggraph.org/?p=117836),
+[Pixar: simulation vs render meshes for seams](https://research.pixar.com/docs/2022.SiggraphTalks.WG.pdf),
+[Simulation of clothing with folds and wrinkles (Bridson et al. 2003)](https://graphics.stanford.edu/papers/cloth2003/),
+[Long range attachments (Kim, Chentanez, Müller 2012)](https://matthias-research.github.io/pages/publications/sca2012cloth.pdf).
+
 ## Sources
 
 - [CLO: Particle Distance Setting](https://support.clo3d.com/hc/en-us/articles/115000414447-Particle-Distance-Setting) and

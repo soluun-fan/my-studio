@@ -1,0 +1,51 @@
+import type { DrapeMesh, GrainConstraints } from "@/types/drape";
+import type { FabricPreset } from "@/types/fabric";
+import { grainStrain } from "./grainStrain";
+
+/**
+ * 1×1 rib (the neckband) is far softer across its courses than any body fabric, and runs up to about 50% before it
+ * locks: it is sewn on stretched about 18% (85% of the neckline) and takes that stretch itself.
+ */
+const RIB_WEFT_STIFFNESS = 15;
+const RIB_WEFT_LIMIT = 1.5;
+
+/**
+ * Builds the per-triangle grain constraints from the flat pattern. Compliance is 1 / (stiffness × area × plies), the
+ * XPBD form of an energy ½·k·A·C², so the cloth behaves the same at any particle distance.
+ */
+export function grainConstraints(mesh: DrapeMesh, fabric: FabricPreset): GrainConstraints {
+  const { triangles, corners, layers, isRib, positions } = mesh;
+  const count = triangles.length / 3;
+  const restInverse = new Float64Array(count * 4);
+  const compliance = new Float64Array(count * 3);
+  const start = new Float64Array(count * 3);
+  const limit = new Float64Array(count * 2);
+  const top = new Float64Array(count);
+  for (let t = 0; t < count; t++) {
+    const [i0, i1, i2] = [triangles[t * 3], triangles[t * 3 + 1], triangles[t * 3 + 2]];
+    const ax = corners[t * 6 + 2] - corners[t * 6], ay = corners[t * 6 + 3] - corners[t * 6 + 1];
+    const bx = corners[t * 6 + 4] - corners[t * 6], by = corners[t * 6 + 5] - corners[t * 6 + 1];
+    const determinant = ax * by - bx * ay;
+    // A sliver with no area (the mesher can leave one on a straight boundary) carries no strain: leave it inert.
+    if (Math.abs(determinant) < 1e-12) {
+      compliance.set([1e30, 1e30, 1e30], t * 3);
+      start.set([1, 1, 0], t * 3);
+      limit.set([1e3, 1e3], t * 2);
+      top[t] = positions[i0 * 3 + 1];
+      continue;
+    }
+    restInverse.set([by / determinant, -bx / determinant, -ay / determinant, ax / determinant], t * 4);
+    const area = Math.abs(determinant) / 2;
+    const plies = (layers[i0] + layers[i1] + layers[i2]) / 3;
+    const rib = isRib[i0] && isRib[i1] && isRib[i2];
+    const weft = rib ? RIB_WEFT_STIFFNESS : fabric.weftStiffness;
+    compliance.set([weft, fabric.warpStiffness, fabric.shearStiffness].map((k) => 1 / (k * area * plies)), t * 3);
+    start.set(grainStrain(positions, i0, i1, i2, restInverse, t * 4), t * 3);
+    limit.set([rib ? RIB_WEFT_LIMIT : fabric.weftLimit, fabric.warpLimit], t * 2);
+    top[t] = Math.max(positions[i0 * 3 + 1], positions[i1 * 3 + 1], positions[i2 * 3 + 1]);
+  }
+  return {
+    triangles, restInverse, compliance, start, limit,
+    limitOrder: Uint32Array.from({ length: count }, (_, t) => t).sort((a, b) => top[b] - top[a]),
+  };
+}
