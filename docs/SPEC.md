@@ -167,6 +167,16 @@ validation is). It is a fourth canvas tab, **[3D]**, next to Flat / Pattern / La
 - **Honesty:** labelled "fit preview"; no drape folds. Unsupported designs show no 3D.
 - **Phase B (not v1):** real drape (WebGPU position-based cloth, fabric presets, strain/fit maps) only after the
   dress family passes physical muslin tests (§14).
+- **Tee studio exception (owner request, 2026-12-04):** `/studio` may show an experimental drape preview with
+  cotton jersey, poplin, linen, denim, wool, silk, and polyester satin presets. A bounded CPU cloth solve uses
+  the assembled surface as its rest metric, a smoothly lofted shoulder-to-neck body surface,
+  stretch/shear/bend constraints, body collision, and sleeve-over-bodice collision. It preserves the original
+  flat-pattern geometry. Settings are illustrative, not measured fabric calibration; general cloth
+  self-collision and validated fit prediction remain out of scope.
+  The mannequin uses an integrated shoulder-to-neck torso loft and can show shoulders only, full arms and hands
+  (relaxed, hands-on-hips, or crossed), or garment only. Woven material previews do not convert the knit tee's
+  sewing pattern into a woven pattern. This exception does not change the dress engine's Phase B acceptance
+  requirements.
 - Client-only rendering (three.js via @react-three/fiber, as in the tee studio); it must not slow the 2D regenerate
   budget (§12 M2: under 300 ms).
 

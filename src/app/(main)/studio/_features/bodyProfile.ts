@@ -3,8 +3,11 @@ import { calcBodiceBlock } from "@/lib/pattern/calcBodiceBlock";
 import type { TorsoProfile } from "@/types/garment3d";
 import type { Measurements } from "@/types/pattern";
 import { ellipseFromGirth } from "./ellipseFromGirth";
+import { shoulderRound } from "./shoulderRound";
 
 const CLEARANCE = 0.006;
+/** Height (m) of the form's neck above the neck point, below its wooden cap. */
+const NECK_COLUMN = 0.075;
 
 /**
  * Dress-form torso from body measurements only (never from the chosen fit), so changing
@@ -19,7 +22,7 @@ export function bodyProfile(measurements: Measurements, bottomY: number): TorsoP
   const armpitY = neckY - natural.armholeDepth / 100;
   const waistY = armpitY - (measurements.chest * 0.2) / 100;
 
-  return {
+  const profile: TorsoProfile = {
     hemY: Math.min(bottomY, waistY - 0.12),
     waistY,
     armpitY,
@@ -28,8 +31,11 @@ export function bodyProfile(measurements: Measurements, bottomY: number): TorsoP
     hem: ellipseFromGirth(measurements.hip, CLEARANCE),
     waist: ellipseFromGirth(measurements.waist, CLEARANCE),
     chest,
-    shoulder: { a: (natural.neckWidth + shoulderRun) / 100 - 0.014, b: chest.b * 0.8 - 0.004 },
+    shoulder: { a: (natural.neckWidth + shoulderRun) / 100 - 0.014, b: chest.b * 0.9 - 0.002 },
     // Form neck scales with the body so the collar never cuts into it on small sizes.
     neck: { a: (natural.neckWidth / 100) * 0.76, b: (natural.neckWidth / 100) * 0.72 },
+    shoulderRound: shoulderRound(neckY - natural.shoulderDrop / 100, armpitY),
+    neckTopY: neckY + NECK_COLUMN,
   };
+  return profile;
 }
