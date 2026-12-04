@@ -1,8 +1,8 @@
 import type { Dictionary } from "@/types/i18n";
 
 export const studioText: Dictionary["studio"] = {
-  header: { back: "Нүүр", light: "Цайвар", dark: "Бараан", svg: "SVG", print: "Хэвлэх", view3d: "3D", viewPattern: "Хээ", viewSplit: "Хоёулаа" },
-  a11y: { patternPieces: "Оёдлын хээний хэсгүүд: урд, ар, ханцуй, зах", tabs: "Студийн самбарууд", loading: "Ачаалж байна", viewMode: "Харагдац", menu: "Цэс" },
+  header: { back: "Нүүр", light: "Цайвар", dark: "Бараан", svg: "SVG", print: "Хэвлэх", view3d: "3D", viewPattern: "Эсгүүр", viewSplit: "Хоёулаа" },
+  a11y: { patternPieces: "Оёдлын эсгүүрийн хэсгүүд: урд, ар, ханцуй, зах", tabs: "Студийн самбарууд", loading: "Ачаалж байна", viewMode: "Харагдац", menu: "Цэс" },
   menus: {
     project: "Төсөл",
     view: "Харах",

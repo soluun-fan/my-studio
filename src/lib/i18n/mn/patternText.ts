@@ -17,7 +17,7 @@ export const patternText: Dictionary["pattern"] = {
     bandWidth: "{value} см",
   },
   print: {
-    title: "Оёдлын хээ – A4 хуудас",
+    title: "Оёдлын эсгүүр – A4 хуудас",
     intro: "100% / Actual size-аар хэвлэнэ («fit to page» биш). Файл болгох бол «Save as PDF» сонгоно. Шалгах дөрвөлжин яг 5 см эсэхийг шалгаад, хуудас бүрийн нэг захыг хайчилж, тасархай давхцлын дагуу наана.",
     square: "5 × 5 см шалгах дөрвөлжин",
     map: "Хуудасны зураг ({columns} × {rows} хуудас):",
