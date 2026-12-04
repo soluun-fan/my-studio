@@ -6,6 +6,7 @@ type SearchParams = { [key: string]: string | string[] | undefined };
 
 /** The design in the URL; any missing or unknown value falls back to a sensible default. */
 const designParams = z.object({
+  garment: dressDesignSchema.shape.garment.catch("dress"),
   fabric: dressDesignSchema.shape.fabric.catch("medium_woven"),
   fit: dressDesignSchema.shape.fit.catch("fitted"),
   sleeve: dressDesignSchema.shape.sleeve.catch("sleeveless"),

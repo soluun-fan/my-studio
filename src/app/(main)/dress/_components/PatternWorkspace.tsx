@@ -1,5 +1,5 @@
 import type { ChartMeasurements } from "@/types/dress";
-import type { DressDesign } from "@/types/dressPattern";
+import type { AssembleResult, DressDesign } from "@/types/dressPattern";
 import type { Dictionary, Locale } from "@/types/i18n";
 import { assembleDress } from "@/lib/dress/assemble/assembleDress";
 import { measurementsCmToMm } from "@/lib/dress/measurements/measurementsCmToMm";
@@ -13,9 +13,11 @@ import PatternChecksPanel from "./PatternChecksPanel";
 import PatternSvg from "./PatternSvg";
 import UnsupportedNotice from "./UnsupportedNotice";
 import VerifyNote from "./VerifyNote";
+import { getProfileLabel } from "../_features/getProfileLabel";
 
 type PatternWorkspaceProps = {
   design: DressDesign;
+  result?: AssembleResult;
   measurementsCm: ChartMeasurements;
   text: Dictionary["dress"];
   locale: Locale;
@@ -25,14 +27,16 @@ type PatternWorkspaceProps = {
 };
 
 /** Pattern mode: the assembled dress (all pieces with allowances), its seam data and SPEC §8 checks. */
-export default function PatternWorkspace({ design, measurementsCm, text, ...shell }: PatternWorkspaceProps) {
-  const result = assembleDress(design, measurementsCmToMm(measurementsCm));
+export default function PatternWorkspace({ design, measurementsCm, text, result: suppliedResult, ...shell }: PatternWorkspaceProps) {
+  const result = suppliedResult ?? assembleDress(design, measurementsCmToMm(measurementsCm));
+  const profileLabel = getProfileLabel(measurementsCm, text.pattern.label);
   const common = { ...shell, text, currentMode: "pattern", sheetTitle: text.workspace.windows.pattern, layers: ["colour", "cut", "seam", "grain", "labels"] as const };
 
   if (result.status !== "ok") {
     return (
       <DressWorkspace
         {...common}
+        profileLabel={profileLabel}
         layers={[...common.layers]}
         sheet={<UnsupportedNotice title={text.pattern.unsupportedTitle} reasons={result.reasons} />}
         sheetSize={{ width_mm: 200, height_mm: 120 }}
@@ -48,8 +52,9 @@ export default function PatternWorkspace({ design, measurementsCm, text, ...shel
   return (
     <DressWorkspace
       {...common}
+      profileLabel={profileLabel}
       layers={[...common.layers]}
-      sheet={<PatternSvg pattern={result.pattern} text={text} altPieceNames={getDictionary(shell.locale === "mn" ? "en" : "mn").dress.pattern.pieces} />}
+      sheet={<PatternSvg pattern={result.pattern} text={{ ...text, pattern: { ...text.pattern, label: { ...text.pattern.label, size: profileLabel } } }} altPieceNames={getDictionary(shell.locale === "mn" ? "en" : "mn").dress.pattern.pieces} />}
       sheetSize={{ width_mm: layout.width, height_mm: layout.height }}
       pieces={patternWorkspacePieces(result.pattern, layout.placed, result.checks, text)}
       status={stats}
