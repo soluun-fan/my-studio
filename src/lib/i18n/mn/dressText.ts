@@ -2,18 +2,18 @@ import type { Dictionary } from "@/types/i18n";
 
 export const dressText: Dictionary["dress"] = {
   meta: {
-    title: "Даашинзны хээний студи · Uran",
-    description: "Aldrich-ийн биед таарсан цээжний суурь хээ, хэмжээгээр зурж, бодит хэмжээгээр харуулна.",
+    title: "Даашинзны эсгүүрийн студи · Uran",
+    description: "Aldrich-ийн биед таарсан цээжний суурь эсгүүр, хэмжээгээр зурж, бодит хэмжээгээр харуулна.",
   },
-  header: { home: "Нүүр", title: "Даашинзны хээний студи", badge: "M1 · хөдөлгүүрийн туршилт" },
+  header: { home: "Нүүр", title: "Даашинзны эсгүүрийн студи", badge: "M1 · хөдөлгүүрийн туршилт" },
   sheet: {
     blocks: {
-      "bodice.close": { title: "Биед таарсан цээжний суурь хээ", source: "Aldrich, Metric Pattern Cutting for Women's Wear, 5-р хэвлэл, х.16" },
-      "bodice.easy": { title: "Сул тохируулгатай цээжний суурь хээ", source: "Aldrich, Metric Pattern Cutting for Women's Wear, 5-р хэвлэл, х.18" },
+      "bodice.close": { title: "Биед таарсан цээжний суурь эсгүүр", source: "Aldrich, Metric Pattern Cutting for Women's Wear, 5-р хэвлэл, х.16" },
+      "bodice.easy": { title: "Сул тохируулгатай цээжний суурь эсгүүр", source: "Aldrich, Metric Pattern Cutting for Women's Wear, 5-р хэвлэл, х.18" },
     },
     profile: "Хэмжээ: ALD 12-р размер, high-street хүснэгт (х.12)",
     scaleNote: "1:1 харьцаагаар мм-ээр зурсан. 100%-иар хэвлэхэд туршилтын дөрвөлжин яг 10 см байна.",
-    nett: "Цэвэр суурь хээ: оёдлын нэмэгдэлгүй",
+    nett: "Цэвэр суурь эсгүүр: оёдлын нэмэгдэлгүй",
     testSquare: "10 см",
     scale: { fit: "Дэлгэцэнд багтаах", true: "1:1 хэвлэх хэмжээ" },
     grain: "УТАС",
@@ -40,9 +40,9 @@ export const dressText: Dictionary["dress"] = {
       printPdf: "PDF хэвлэх (M3)",
       exportSvg: "SVG гаргах (M3)",
     },
-    modes: { pattern: "Хээ", block: "Суурь хээ", fit3d: "3D", layout: "Байрлуулалт", soon: "{milestone}-д нэмэгдэнэ" },
+    modes: { pattern: "Эсгүүр", block: "Суурь эсгүүр", fit3d: "3D", layout: "Байрлуулалт", soon: "{milestone}-д нэмэгдэнэ" },
     tools: { select: "Сонгох", pan: "Гүйлгэх", fit: "Цонхонд багтаах", zoomIn: "Томруулах", zoomOut: "Жижигрүүлэх", actualSize: "Бодит хэмжээ", measure: "Хэмжих (M5)", notch: "Тэмдэг (M5)", undo: "Буцаах", redo: "Дахин хийх", theme: "Горим" },
-    windows: { flat: "Хавтгай зураг · урд", pattern: "2D хээ", block: "2D суурь хээ" },
+    windows: { flat: "Хавтгай зураг · урд", pattern: "2D эсгүүр", block: "2D суурь эсгүүр" },
     panels: { design: "Загвар", objects: "Хэсгүүд", properties: "Шинж чанар", validation: "Шалгалт", reference: "Лавлагаа" },
     layersLabel: "Давхарга",
     layers: { colour: "Хэсгийн өнгө", cut: "Огтлох шугам", seam: "Оёх шугам", grain: "Утасны чиглэл", labels: "Нэр", guides: "Туслах шугам", points: "Зургийн цэг" },
@@ -66,10 +66,10 @@ export const dressText: Dictionary["dress"] = {
     context: { focus: "Хэсэг рүү томруулах", hide: "Хэсгийг нуух", select: "Сонгох", showAll: "Бүх хэсгийг харуулах" },
     status: { checks: "{passed}/{total} шалгалт", warnings: "{count} анхааруулга", pieces: "{count} хэсэг", seams: "{matched}/{total} оёдол таарсан", zoom: "Томрол", units: "мм", profile: "Хэмжээ: ALD 12-р размер" },
     sketchLabel: "Сонгосон даашинзны урд талын хавтгай зураг",
-    flatNote: "Загварын сонголтоос зурсан; зөвхөн дүрслэл, хээний геометр биш.",
+    flatNote: "Загварын сонголтоос зурсан; зөвхөн дүрслэл, эсгүүрийн геометр биш.",
     unsupported: "Энэ загварт зурах зүйл алга.",
   },
-  views: { pattern: "Хээ", block: "Суурь хээ" },
+  views: { pattern: "Эсгүүр", block: "Суурь эсгүүр" },
   design: {
     fit: "Тохируулга",
     skirt: "Банзал",
@@ -88,7 +88,7 @@ export const dressText: Dictionary["dress"] = {
     },
   },
   pattern: {
-    title: "Хээний хэсгүүд",
+    title: "Эсгүүрийн хэсгүүд",
     lead: "Бэлхүүсээр оёдолтой даашинз. Бүтэн шугам = огтлох шугам, тасархай шугам = оёх шугам.",
     pieces: { sleeve: "Суулгадаг ханцуй", waistband: "Бүс · уртааш нугална", bodice_back: "Ар цээж", bodice_front: "Урд цээж", skirt_back: "Ар банзал", skirt_front: "Урд банзал" },
     cutQty: "{qty} ширхэг огтлох",
@@ -98,7 +98,7 @@ export const dressText: Dictionary["dress"] = {
   },
   checks: {
     unitMm: "мм",
-    title: "Хээний шалгалт",
+    title: "Эсгүүрийн шалгалт",
     summary: "{total} шалгалтаас {passed} нь тэнцсэн",
     warnings: "{count} анхааруулга",
     names: {
@@ -130,7 +130,7 @@ export const dressText: Dictionary["dress"] = {
     length: "Урт",
   },
   measurements: {
-    title: "Суурь хээний хэмжээс",
+    title: "Суурь эсгүүрийн хэмжээс",
     unit: "см", names: {
       bust: "Цээжний тойрог",
       chest: "Урд цээжний өргөн",
@@ -144,7 +144,7 @@ export const dressText: Dictionary["dress"] = {
     },
   },
   verify: {
-    title: "Хээ зүйчийн баталгаа хүлээгдэж байна",
+    title: "Эсгүүрчний баталгаа хүлээгдэж байна",
     text: "Хөдөлгүүрт VERIFY гэж тэмдэглэсэн алхмууд нь номын бидний ойлголт. Бодит хувцсанд хэрэглэхээс өмнө ALD х.16, х.18-ын зурагтай тулгаж шалгана уу.",
   },
 };
