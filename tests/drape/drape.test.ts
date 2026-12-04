@@ -82,6 +82,14 @@ describe("tee drape", () => {
     const meanDepth = (particles: Set<number>) => [...particles].reduce((sum, v) => sum + Math.abs(p[v * 3 + 2]), 0) / particles.size;
     expect(Math.abs(meanDepth(particlesOf("front")) - meanDepth(particlesOf("back")))).toBeGreaterThan(0.002);
   });
+
+  it("falls straight from the bust: the front hem does not bow out ahead of the chest", () => {
+    // Ties measured straight through the chest once jerked the falling front up while it was sewn; it bowed out and
+    // stayed 7 cm ahead of the bust. Knit hangs from the bust point: its hem stays no further forward than the chest.
+    const front = drape.panels.find((panel) => panel.key === "front")!;
+    const centreHem = front.points.reduce((best, point, i) => (Math.abs(point.x) < 0.008 && point.y > best.y ? { y: point.y, v: front.particleOf[i] } : best), { y: -Infinity, v: -1 });
+    expect(p[centreHem.v * 3 + 2]).toBeLessThan(body.chest.b * (body.chest.front ?? 1) + 0.01);
+  });
 });
 
 describe.each(Object.keys(FABRIC_PRESETS) as FabricId[])("%s drape", (fabric) => {

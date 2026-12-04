@@ -7,13 +7,17 @@ import { meshPolygon } from "@/lib/drape/meshPolygon";
 import { stepDrape } from "@/lib/drape/stepDrape";
 import { bodyProfile } from "@/app/(main)/studio/_features/bodyProfile";
 import type { FabricId } from "@/types/fabric";
+import { rectangleOutline } from "./rectangleOutline";
 
-/** A width × height sheet hanging in the x–y plane well above the form (which it never touches). */
-function sheet(fabric: FabricId, width: number, height: number) {
-  const { points, triangles } = meshPolygon([{ x: 0, y: 0 }, { x: width, y: 0 }, { x: width, y: height }, { x: 0, y: height }], 0.015);
+/**
+ * A width × height sheet well above the form (which it never touches), its outline sampled like a pattern piece's.
+ * `place` maps a flat point to where it starts; by default the sheet hangs flat in the x–y plane.
+ */
+function sheet(fabric: FabricId, width: number, height: number, place = (x: number, y: number) => [x, 10 - y, 0]) {
+  const { points, triangles } = meshPolygon(rectangleOutline(0, 0, width, height, 0.015), 0.015);
   const count = points.length;
   const positions = new Float64Array(count * 3);
-  points.forEach((point, i) => positions.set([point.x, 10 - point.y, 0], i * 3));
+  points.forEach((point, i) => positions.set(place(point.x, point.y), i * 3));
   const corners = new Float64Array(triangles.length * 2);
   triangles.forEach((id, k) => corners.set([points[id].x, points[id].y], k * 2));
   const flags = () => new Uint8Array(count);
@@ -28,14 +32,14 @@ const run = (state: ReturnType<typeof sheet>["state"], seconds: number) => {
 };
 
 describe("fabric behaviour", () => {
-  it.each([["poplin", 0.006], ["silk", 0.01], ["jersey", 0.05]] as [FabricId, number][])(
-    "%s hanging from its top edge keeps its length (no rubbery sag)", (fabric, allowance) => {
+  it.each(["poplin", "silk", "jersey"] as FabricId[])(
+    "%s hanging from its top edge stretches no further than its lock-up limit (no rubbery sag)", (fabric) => {
       const { state, points } = sheet(fabric, 0.4, 0.7);
       points.forEach((point, i) => { if (point.y < 1e-6) state.inverseMass[i] = 0; });
       run(state, 2);
       let lowest = Infinity;
       for (let i = 0; i < points.length; i++) lowest = Math.min(lowest, state.positions[i * 3 + 1]);
-      expect(10 - lowest).toBeLessThan(0.7 * (1 + allowance));
+      expect(10 - lowest).toBeLessThan(0.7 * FABRIC_PRESETS[fabric].warpLimit);
     }, 60000);
 
   it("buckles out of plane when pushed together instead of squashing like rubber", () => {
@@ -56,5 +60,18 @@ describe("fabric behaviour", () => {
     // spacing the ripples cannot get short enough to take all of it (finer particle distance can).
     expect(weft / (triangles.length / 3)).toBeGreaterThan(0.93);
     expect(bulge).toBeGreaterThan(0.007);
+  }, 60000);
+
+  it.each(["jersey", "poplin"] as FabricId[])("%s hung from a curved rail keeps its curve all the way down", (fabric) => {
+    // Gravity holds every warp thread plumb, so a sheet hung from a curved rail stays curved (a cylinder). Bending only
+    // lets it open a little at the free hem; if bending outweighed gravity the hem would flatten (or bow) instead.
+    const radius = 0.2, width = 0.5;
+    const { state, points } = sheet(fabric, width, 0.5, (x, y) => [radius * Math.sin(x / radius), 10 - y, radius * Math.cos(x / radius)]);
+    points.forEach((point, i) => { if (point.y < 1e-6) state.inverseMass[i] = 0; });
+    run(state, 2);
+    const hem = points.flatMap((point, i) => (point.y > 0.5 - 0.008 ? [state.positions[i * 3 + 2]] : []));
+    const depth = (values: number[]) => Math.max(...values) - Math.min(...values);
+    const railDepth = radius * (1 - Math.cos(width / 2 / radius));
+    expect(depth(hem)).toBeGreaterThan(railDepth * 0.85);
   }, 60000);
 });

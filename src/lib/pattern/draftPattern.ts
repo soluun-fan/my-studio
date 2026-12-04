@@ -9,6 +9,7 @@ import { finishPiece } from "./finishPiece";
 import { flattenOutline } from "./flattenOutline";
 import { necklineSeamLength } from "./necklineSeamLength";
 import { polylineLength } from "./polylineLength";
+import { seamMismatch } from "./seamMismatch";
 
 /**
  * Drafts all pieces and lays them out on the canvas (cm): front, back and sleeve in a row,
@@ -52,5 +53,7 @@ export function draftPattern(spec: GarmentSpec): DraftedPattern {
     armholeLength: armholeLength(block, "front") + armholeLength(block, "back"),
     sleeveCapLength: polylineLength(flattenOutline(sleeve.start, sleeve.outline.slice(0, 2)).points),
     necklineLength,
+    neckbandLength: neckband.dimensions.find((dimension) => dimension.kind === "bandLength")?.value ?? 0,
+    seamMismatch: seamMismatch(front, back),
   };
 }

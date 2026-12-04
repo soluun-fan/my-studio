@@ -43,7 +43,7 @@ export type GrainConstraints = {
   limitOrder: Uint32Array;
 };
 
-/** Each particle's tie to the top of the garment: its anchor particle, path length through the flat cloth, and start. */
+/** Each particle's tie to the top of the garment: its anchor particle, path length through the flat cloth, and that path's length as arranged. */
 export type DrapeTethers = { anchor: Uint32Array; rest: Float64Array; start: Float64Array };
 
 export type DrapeState = {
@@ -68,5 +68,5 @@ export type SeamLink = { a: [string, string]; b: [string, string] };
 /** A meshed flat piece: its points (m, pattern coordinates), triangles over them, and the cloth particle of each point. */
 export type MeshedPanel = { key: string; points: { x: number; y: number }[]; triangles: Uint32Array; particleOf: Uint32Array };
 
-/** A thread line glued to the cloth: each point is a weighted mix of three particles (its triangle's corners). */
-export type StitchBinding = { line: import("three").Vector3[]; particles: Uint32Array; weights: Float64Array };
+/** A thread line glued to the cloth: each point is a weighted mix of three vertices of its piece (its triangle's corners). */
+export type StitchBinding = { line: import("three").Vector3[]; corners: Uint32Array; weights: Float64Array };

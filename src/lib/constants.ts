@@ -18,6 +18,12 @@ export const CAP_HEIGHT_RATIO: Record<Fit, number> = { slim: 0.62, regular: 0.54
 /** Extra cap length over the armhole, in cm (knit tees need very little). */
 export const CAP_EASE: Record<Fit, number> = { slim: 1, regular: 0.8, oversized: 0.4 };
 
+/** Fit checks: sleeve cap ease (cm) that still sets in smoothly, the rib neckband as a share of the neckline it is
+ * stretched into, and how far (cm) seams sewn together may differ. */
+export const CAP_EASE_OK_CM = { min: 0, max: 2 };
+export const NECKBAND_SHARE_OK = { min: 0.85, max: 0.9 };
+export const SEAM_MATCH_TOLERANCE_CM = 0.2;
+
 export const DEFAULT_SPEC: GarmentSpec = {
   measurements: { chest: 96, waist: 82, hip: 98, length: 70, sleeve: 22 },
   style: { fit: "regular", neckline: "crew", seamAllowance: 1 },

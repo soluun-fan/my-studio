@@ -23,6 +23,8 @@ const distanceToEdges = (polygon: Point[], x: number, y: number) => {
   return best;
 };
 
+/** Twice the area (× spacing²) below which a triangle of three outline points is a rounding sliver. */
+const SLIVER = 0.02;
 /** Share of the spacing a lattice point may move: enough to pick diagonals at random, not to bend the grid lines. */
 const JITTER = 0.08;
 
@@ -56,9 +58,12 @@ export function meshPolygon(boundary: Point[], spacing: number): { points: Point
   const kept: number[] = [];
   const t = delaunay.triangles;
   for (let k = 0; k < t.length; k += 3) {
-    const cx = (points[t[k]].x + points[t[k + 1]].x + points[t[k + 2]].x) / 3;
-    const cy = (points[t[k]].y + points[t[k + 1]].y + points[t[k + 2]].y) / 3;
-    if (isInside(boundary, cx, cy)) kept.push(t[k], t[k + 1], t[k + 2]);
+    const [a, b, c] = [points[t[k]], points[t[k + 1]], points[t[k + 2]]];
+    // Three nearly collinear outline points can close a sliver of no area along a straight edge (rounding makes the
+    // hull a hair concave there). It is not cloth: its two outline edges each keep the interior triangle beside them.
+    const isOutlineSliver = t[k] < boundary.length && t[k + 1] < boundary.length && t[k + 2] < boundary.length
+      && Math.abs((b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x)) < SLIVER * spacing * spacing;
+    if (!isOutlineSliver && isInside(boundary, (a.x + b.x + c.x) / 3, (a.y + b.y + c.y) / 3)) kept.push(t[k], t[k + 1], t[k + 2]);
   }
   return { points, triangles: Uint32Array.from(kept) };
 }

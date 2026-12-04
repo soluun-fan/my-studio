@@ -17,18 +17,30 @@ export function updateDrapeParts(positions: Float64Array, parts: GarmentPart[], 
     part.geometry.computeVertexNormals();
     foldShade(part.geometry);
     part.geometry.computeBoundingSphere();
-    for (const { line, particles, weights } of stitches[k]) {
+    const normal = part.geometry.getAttribute("normal") as BufferAttribute;
+    // Which face of the piece is its outside: the one its normals mostly turn away from its own centre (a sleeve wraps
+    // its tube, a body panel its arc around the torso).
+    const centre = part.geometry.boundingSphere?.center;
+    let facing = 0;
+    for (let v = 0; v < normal.count; v++) {
+      facing += normal.getX(v) * (attribute.getX(v) - (centre?.x ?? 0)) + normal.getY(v) * (attribute.getY(v) - (centre?.y ?? 0))
+        + normal.getZ(v) * (attribute.getZ(v) - (centre?.z ?? 0));
+    }
+    const side = facing < 0 ? -1 : 1;
+    for (const { line, corners, weights } of stitches[k]) {
       line.forEach((point, i) => {
+        let nx = 0, ny = 0, nz = 0;
         point.set(0, 0, 0);
         for (let c = 0; c < 3; c++) {
-          const id = particles[i * 3 + c] * 3;
-          point.x += positions[id] * weights[i * 3 + c];
-          point.y += positions[id + 1] * weights[i * 3 + c];
-          point.z += positions[id + 2] * weights[i * 3 + c];
+          const corner = corners[i * 3 + c], weight = weights[i * 3 + c];
+          point.x += attribute.getX(corner) * weight; point.y += attribute.getY(corner) * weight; point.z += attribute.getZ(corner) * weight;
+          nx += normal.getX(corner) * weight; ny += normal.getY(corner) * weight; nz += normal.getZ(corner) * weight;
         }
-        const radial = Math.hypot(point.x, point.z) || 1;
-        point.x += (point.x / radial) * THREAD_LIFT;
-        point.z += (point.z / radial) * THREAD_LIFT;
+        // Lift along the cloth's own normal on the outside face: a fixed radial lift sank the thread into the cloth
+        // wherever a fold or the bowed hem faced sideways.
+        const length = Math.hypot(nx, ny, nz) || 1;
+        const lift = (THREAD_LIFT * side) / length;
+        point.x += nx * lift; point.y += ny * lift; point.z += nz * lift;
       });
     }
   });
