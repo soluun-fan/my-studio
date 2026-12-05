@@ -1,4 +1,5 @@
-import type { BodiceBlock, Notch, PieceDraft, Point } from "@/types/pattern";
+import { FRONT_BUST_LENGTH_CM } from "@/lib/constants";
+import type { BodiceBlock, Notch, OutlineSegment, PieceDraft, Point } from "@/types/pattern";
 import { armholeCurve } from "./armholeCurve";
 import { pointAtLength } from "./pointAtLength";
 import { sampleCubic } from "./sampleCubic";
@@ -12,7 +13,12 @@ export function draftBodice(block: BodiceBlock, side: "front" | "back", isVNeck:
   const centreNeck: Point = { x: 0, y: neckDepth };
   const waist: Point = { x: block.waistHalf, y: block.waistLevel };
   const hem: Point = { x: block.hemHalf, y: block.length };
-  const centreHem: Point = { x: 0, y: block.length };
+  // The front's bust room: its hem drops toward centre front, square to the side seam and to the fold.
+  const drop = isFront ? FRONT_BUST_LENGTH_CM : 0;
+  const centreHem: Point = { x: 0, y: block.length + drop };
+  const hemSegment: OutlineSegment = drop > 0
+    ? { kind: "cubic", c1: { x: block.hemHalf * 0.62, y: block.length }, c2: { x: block.hemHalf * 0.3, y: block.length + drop }, to: centreHem, isHem: true }
+    : { kind: "line", to: centreHem, isHem: true };
 
   const neckSegment =
     isFront && isVNeck
@@ -45,7 +51,7 @@ export function draftBodice(block: BodiceBlock, side: "front" | "back", isVNeck:
       { kind: "cubic", c1, c2, to: underarm },
       { kind: "line", to: waist },
       { kind: "line", to: hem },
-      { kind: "line", to: centreHem, isHem: true },
+      hemSegment,
       { kind: "line", to: centreNeck, onFold: true },
     ],
     notches,
@@ -53,7 +59,7 @@ export function draftBodice(block: BodiceBlock, side: "front" | "back", isVNeck:
     labelAt: { x: narrowest * 0.4, y: block.armholeDepth + (block.length - block.armholeDepth) * 0.35 },
     dimensions: [
       { from: { x: 0, y: underarm.y }, to: underarm, kind: "quarterChest", value: block.chestHalf, offset: 0 },
-      { from: { x: 0, y: 0 }, to: centreHem, kind: "length", value: block.length, offset: -3 },
+      { from: { x: 0, y: 0 }, to: centreHem, kind: "length", value: block.length + drop, offset: -3 },
       { from: neckPoint, to: tip, kind: "shoulder", value: block.shoulderLength, offset: 1.6 },
     ],
   };
