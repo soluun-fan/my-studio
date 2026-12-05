@@ -87,7 +87,9 @@ export function buildTeeDrape(spec: GarmentSpec, pattern: DraftedPattern, arms: 
   const parts: GarmentPart[] = panels.map((panel, k) => ({
     key: panel.key,
     pieceId: located[k].part.pieceId,
-    geometry: panelGeometry(panel, positions, located[k].flat, located[k].uvs),
+    // The back is seen from behind: its texture runs mirrored so the cloth's face reads the same way (denim's twill
+    // rising to the right) on both sides of the garment.
+    geometry: panelGeometry(panel, positions, located[k].flat, panel.key === "back" ? located[k].uvs.map(([u, v]): [number, number] => [-u, v]) : located[k].uvs),
     offset: located[k].part.offset,
     stitches: stitches[k].map((binding) => binding.line),
     patternLines: located[k].part.patternLines,

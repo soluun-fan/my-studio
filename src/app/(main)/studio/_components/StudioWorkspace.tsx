@@ -1,12 +1,11 @@
 import { useState } from "react";
-import type { FabricId } from "@/types/fabric";
 import type { MannequinDisplay, MannequinPose } from "@/types/garment3d";
 import { useDictionary } from "@/lib/i18n/useDictionary";
 import type { Locale } from "@/types/i18n";
 import type { GarmentSpec } from "@/types/pattern";
 import { garmentTitle } from "../_features/garmentTitle";
 import { useCanvasView } from "../_features/useCanvasView";
-import { useFabricColor } from "../_features/useFabricColor";
+import { useFabricChoice } from "../_features/useFabricChoice";
 import { usePatternExport } from "../_features/usePatternExport";
 import { usePieceSelection } from "../_features/usePieceSelection";
 import { usePromptAnalyzer } from "../_features/usePromptAnalyzer";
@@ -29,8 +28,8 @@ export default function StudioWorkspace({ initialSpec, initialPrompt, locale }: 
   const exporter = usePatternExport(studio.pattern, t.pattern.print);
   const theme = useTheme();
   const { viewMode, setViewMode } = useViewMode();
-  const fabric = useFabricColor();
-  const [material, setMaterial] = useState<FabricId>("jersey");
+  const fabric = useFabricChoice();
+  const { material, setMaterial } = fabric;
   const [mannequinDisplay, setMannequinDisplay] = useState<MannequinDisplay>("shoulders");
   const [mannequinPose, setMannequinPose] = useState<MannequinPose>("relaxed");
   const selection = usePieceSelection();
@@ -68,6 +67,7 @@ export default function StudioWorkspace({ initialSpec, initialPrompt, locale }: 
           {viewMode !== "pattern" && <GarmentPanel mannequinDisplay={mannequinDisplay} mannequinPose={mannequinPose} material={material} spec={studio.spec} pattern={studio.pattern} fabricHex={fabric.fabricHex} selection={selection} />}
           <PatternCanvas
             pattern={studio.pattern}
+            material={material}
             svgRef={exporter.svgRef}
             message={exporter.message}
             isHidden={viewMode === "3d"}
@@ -77,7 +77,7 @@ export default function StudioWorkspace({ initialSpec, initialPrompt, locale }: 
           />
         </div>
       </div>
-      <StudioStatusBar pattern={studio.pattern} yardage={studio.yardage} />
+      <StudioStatusBar pattern={studio.pattern} yardage={studio.yardage} material={material} />
     </div>
   );
 }
