@@ -1,3 +1,4 @@
+import { GARMENT_HIGHLIGHT_HEX } from "@/lib/constants";
 import { FABRIC_PRESETS } from "@/lib/cloth/fabricPresets";
 import type { FabricId, FabricTextures } from "@/types/fabric";
 import { Line } from "@react-three/drei";
@@ -19,7 +20,6 @@ type GarmentPartMeshProps = {
   onPick: (piece: PieceId) => void;
 };
 
-const HIGHLIGHT = "#b8495a";
 const DRAG_TOLERANCE_PX = 5;
 
 /** One clickable fabric part with hover/selected glow, its seam lines and stitching (sewn) and its seam/cut lines (flat). */
@@ -66,7 +66,7 @@ export default function GarmentPartMesh({ part, fabricHex, material, knit, simul
           bumpMap={knit.height ?? undefined}
           anisotropy={material === "satin" ? 0.45 : material === "silk" ? 0.2 : 0}
           bumpScale={part.finish === "band" ? 0.0003 : fabric.bump}
-          emissive={HIGHLIGHT}
+          emissive={GARMENT_HIGHLIGHT_HEX}
           emissiveIntensity={glow}
           side={DoubleSide}
         />

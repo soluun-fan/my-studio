@@ -37,7 +37,7 @@ export default function GarmentPanel({ spec, pattern, fabricHex, material, manne
   };
 
   return (
-    <section aria-label="3D" className="stage relative min-h-[60vh] min-w-0 flex-1 lg:min-h-0">
+    <section aria-label={t.studio.viewer.stageLabel} className="stage relative min-h-[60vh] min-w-0 flex-1 lg:min-h-0">
       <div className="absolute inset-0">
         <GarmentViewer
           spec={spec}

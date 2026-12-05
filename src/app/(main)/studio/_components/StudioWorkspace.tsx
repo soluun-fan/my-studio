@@ -6,6 +6,7 @@ import type { Locale } from "@/types/i18n";
 import type { GarmentSpec } from "@/types/pattern";
 import { garmentTitle } from "../_features/garmentTitle";
 import { pieceDetails } from "../_features/pieceDetails";
+import { useBodyProfile } from "../_features/useBodyProfile";
 import type { SavedDesign } from "../_features/savedDesignSchema";
 import { useDesignAutosave } from "../_features/useDesignAutosave";
 import { useCanvasView } from "../_features/useCanvasView";
@@ -17,6 +18,7 @@ import { useStudioState } from "../_features/useStudioState";
 import { useTheme } from "@/lib/theme/useTheme";
 import { useViewMode } from "../_features/useViewMode";
 import GarmentPanel from "./GarmentPanel";
+import MeasureDialog from "./MeasureDialog";
 import PatternCanvas from "./PatternCanvas";
 import PieceDetailPanel from "./PieceDetailPanel";
 import StudioHeader from "./StudioHeader";
@@ -49,52 +51,69 @@ export default function StudioWorkspace({ initialSpec, initialPrompt, restoreSav
   );
   const saveStatus = useDesignAutosave({ spec: studio.spec, fabricHex: fabric.fabricHex, shouldRestore: restoreSaved, onRestore: restoreDesign });
   const details = pieceDetails(studio.pattern, selection.selectedPiece);
+  const body = useBodyProfile();
 
   return (
     <div className={`uran ${theme.isDark ? "" : "light"} flex min-h-screen flex-col bg-app font-sans text-ink lg:h-screen lg:overflow-hidden`}>
-      <StudioHeader
-        title={garmentTitle(studio.spec, t.studio.title)}
-        locale={locale}
-        isDark={theme.isDark}
-        saveStatus={saveStatus}
-        viewMode={viewMode}
-        onViewMode={setViewMode}
-        onToggleTheme={theme.toggleTheme}
-        onDownloadSvg={exporter.saveSvg}
-        onPrint={exporter.savePdf}
-      />
-      <div className="flex flex-1 flex-col-reverse lg:grid lg:min-h-0 lg:grid-cols-[320px_minmax(0,1fr)]">
-        <StudioSidebar
-          spec={studio.spec}
-          steps={studio.steps}
-          yardage={studio.yardage}
-          material={material}
-          mannequinDisplay={mannequinDisplay}
-          mannequinPose={mannequinPose}
-          onMaterial={setMaterial}
-          onMannequinDisplay={setMannequinDisplay}
-          onMannequinPose={setMannequinPose}
-          fabricHex={fabric.fabricHex}
-          analyzer={analyzer}
-          onMeasurement={studio.setMeasurement}
-          onStyle={studio.setStyle}
-          onFabric={fabric.setFabricHex}
+      {/* While the measurement dialog is open, the studio behind it is out of reach for Tab and screen readers. */}
+      <div inert={body.isDialogOpen} className="contents">
+        <StudioHeader
+          title={garmentTitle(studio.spec, t.studio.title)}
+          locale={locale}
+          isDark={theme.isDark}
+          saveStatus={saveStatus}
+          viewMode={viewMode}
+          onViewMode={setViewMode}
+          onToggleTheme={theme.toggleTheme}
+          onDownloadSvg={exporter.saveSvg}
+          onPrint={exporter.savePdf}
         />
-        <div className="relative flex flex-col lg:min-h-0 lg:flex-row lg:divide-x lg:divide-line">
-          {viewMode !== "pattern" && <GarmentPanel mannequinDisplay={mannequinDisplay} mannequinPose={mannequinPose} material={material} spec={studio.spec} pattern={studio.pattern} fabricHex={fabric.fabricHex} selection={selection} />}
-          <PatternCanvas
-            pattern={studio.pattern}
-            svgRef={exporter.svgRef}
-            message={exporter.message}
-            isHidden={viewMode === "3d"}
-            view={canvasView}
-            selectedPiece={selection.selectedPiece}
-            onSelectPiece={selection.selectPiece}
+        <div className="flex flex-1 flex-col-reverse lg:grid lg:min-h-0 lg:grid-cols-[320px_minmax(0,1fr)]">
+          <StudioSidebar
+            spec={studio.spec}
+            steps={studio.steps}
+            yardage={studio.yardage}
+            material={material}
+            mannequinDisplay={mannequinDisplay}
+            mannequinPose={mannequinPose}
+            onMaterial={setMaterial}
+            onMannequinDisplay={setMannequinDisplay}
+            onMannequinPose={setMannequinPose}
+            fabricHex={fabric.fabricHex}
+            analyzer={analyzer}
+            wearer={body.profile?.wearer ?? null}
+            onMeasurement={studio.setMeasurement}
+            onOpenMeasureDialog={body.openDialog}
+            onStyle={studio.setStyle}
+            onFabric={fabric.setFabricHex}
           />
-          {details && <PieceDetailPanel details={details} onClose={() => selection.selectPiece(null)} />}
+          <div className="relative flex flex-col lg:min-h-0 lg:flex-row lg:divide-x lg:divide-line">
+            {viewMode !== "pattern" && <GarmentPanel mannequinDisplay={mannequinDisplay} mannequinPose={mannequinPose} material={material} spec={studio.spec} pattern={studio.pattern} fabricHex={fabric.fabricHex} selection={selection} />}
+            <PatternCanvas
+              pattern={studio.pattern}
+              svgRef={exporter.svgRef}
+              message={exporter.message}
+              isHidden={viewMode === "3d"}
+              view={canvasView}
+              selectedPiece={selection.selectedPiece}
+              onSelectPiece={selection.selectPiece}
+            />
+            {details && <PieceDetailPanel details={details} onClose={() => selection.selectPiece(null)} />}
+          </div>
         </div>
+        <StudioStatusBar pattern={studio.pattern} yardage={studio.yardage} />
       </div>
-      <StudioStatusBar pattern={studio.pattern} yardage={studio.yardage} />
+      {body.isDialogOpen && (
+        <MeasureDialog
+          profile={body.profile}
+          measurements={studio.spec.measurements}
+          onFinish={({ profile, measurements }) => {
+            setSpec((current) => ({ ...current, measurements }));
+            body.save(profile);
+          }}
+          onSkip={body.skip}
+        />
+      )}
     </div>
   );
 }

@@ -21,6 +21,12 @@
   --color-ink-3: var(--ink-3);
   --color-line: var(--line);
   --color-line-strong: var(--line-strong);
+  --shadow-paper: 0 16px 30px -14px color-mix(in srgb, var(--shadow-ink) 35%, transparent);
+  --shadow-paper-deep: 0 16px 30px -14px color-mix(in srgb, var(--shadow-ink) 45%, transparent);
+  --shadow-card: 0 14px 30px -16px color-mix(in srgb, var(--shadow-ink) 40%, transparent);
+  --shadow-float: 0 18px 40px -18px color-mix(in srgb, var(--shadow-ink) 35%, transparent);
+  --shadow-hero: 0 40px 80px -32px color-mix(in srgb, var(--shadow-ink) 35%, transparent);
+  --drop-shadow-tape: 0 6px 8px color-mix(in srgb, var(--shadow-ink) 15%, transparent);
 }
 
 /* 3D stage: soft spotlight behind the dress form, on a green-graphite (dark) or pale sage (light) backdrop. */
@@ -38,6 +44,7 @@
    One accent (coral) marks selection and primary actions; piece colours are muted so lines stay readable. */
 .uran {
   color-scheme: dark;
+  --shadow-ink: rgb(16 24 40);
   --app: #1b1c1f;
   --surface: #222327;
   --surface-2: #2b2c31;
