@@ -6,6 +6,7 @@ import type { ArmRig } from "@/types/garment3d";
 import type { DraftedPattern, GarmentSpec, PieceId } from "@/types/pattern";
 import { buildGarmentGeometry } from "./buildGarmentGeometry";
 import { createGridLocator } from "./createGridLocator";
+import { hemEdgeY } from "./hemEdgeY";
 import { hemStitchBindings } from "./hemStitchBindings";
 import { panelGeometry } from "./panelGeometry";
 import { teeEdgeCurves } from "./teeEdgeCurves";
@@ -39,14 +40,14 @@ export function buildTeeDrape(spec: GarmentSpec, pattern: DraftedPattern, arms: 
     const locate = createGridLocator(part.grids);
     const isBand = panel.key === "neckband";
     const uvs = panel.points.map((point): [number, number] => (isBand ? [point.x, point.y] : [point.x, -point.y]));
-    const hemY = Math.max(...panel.points.map((point) => point.y));
+    const hem = hemEdgeY(panel);
     const spots = uvs.map(([u, v]) => locate(u, v));
     panel.particleOf.forEach((particle, local) => {
       positions[particle * 3] += spots[local].wrapped.x;
       positions[particle * 3 + 1] += spots[local].wrapped.y;
       positions[particle * 3 + 2] += spots[local].wrapped.z;
       shared[particle]++;
-      const plies = isBand || panel.points[local].y > hemY - HEM_TURN ? 2 : 1;
+      const plies = isBand || panel.points[local].y > hem(panel.points[local].x) - HEM_TURN ? 2 : 1;
       layers[particle] = Math.max(layers[particle], plies);
       if (panel.key === "front" || panel.key === "back") isBodice[particle] = 1;
       if (isBand) isRib[particle] = 1;

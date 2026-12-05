@@ -1,8 +1,9 @@
 import { Vector3 } from "three";
 import type { MeshedPanel, StitchBinding } from "@/types/drape";
+import { hemEdgeY } from "./hemEdgeY";
 
 const POINTS = 120;
-/** Stitching stops this far (m) short of the side seams. */
+/** Stitching starts this far (m) in from the piece's widest points. */
 const INSET = 0.003;
 
 /** Corner weights of (x, y) in a flat triangle, or null when it lies outside. */
@@ -17,24 +18,21 @@ function weightsIn(panel: MeshedPanel, t: number, x: number, y: number): [number
 }
 
 /**
- * Hem topstitching (a twin-needle cover stitch): straight rows `above` metres up from the piece's hem edge (the
- * largest pattern y), across the whole piece, each point glued to the piece triangle it falls in so it moves with the cloth.
+ * Hem topstitching (a twin-needle cover stitch): rows `above` metres up from the piece's hem edge, following it (a
+ * curved front hem too) across the whole piece, each point glued to the piece triangle it falls in so it moves with the
+ * cloth. Rows at one fixed height cut across a curved hem and only showed where they still crossed the cloth.
  */
 export function hemStitchBindings(panel: MeshedPanel, above: number[]): StitchBinding[] {
-  const hemY = Math.max(...panel.points.map((point) => point.y));
+  const hem = hemEdgeY(panel);
+  const xs = panel.points.map((point) => point.x);
+  const [left, right] = [Math.min(...xs), Math.max(...xs)];
+  // Sampled edge to edge; points that fall outside the cloth (past the side seams) are left out.
+  const from = left + INSET, to = right - INSET;
   return above.map((distance) => {
-    const y = hemY - distance;
-    const crossings: number[] = [];
-    for (let t = 0; t < panel.triangles.length / 3; t++) {
-      for (let k = 0; k < 3; k++) {
-        const a = panel.points[panel.triangles[t * 3 + k]], b = panel.points[panel.triangles[t * 3 + ((k + 1) % 3)]];
-        if (a.y > y !== b.y > y) crossings.push(a.x + ((y - a.y) * (b.x - a.x)) / (b.y - a.y));
-      }
-    }
-    const from = Math.min(...crossings) + INSET, to = Math.max(...crossings) - INSET;
     const corners: number[] = [], weights: number[] = [];
     for (let i = 0; i <= POINTS; i++) {
       const x = from + ((to - from) * i) / POINTS;
+      const y = hem(x) - distance;
       for (let t = 0; t < panel.triangles.length / 3; t++) {
         const found = weightsIn(panel, t, x, y);
         if (!found) continue;

@@ -15,6 +15,13 @@ export const FIT_EASE: Record<Fit, number> = { slim: 6, regular: 12, oversized: 
 /** Sleeve cap height as a share of the average armhole depth. */
 export const CAP_HEIGHT_RATIO: Record<Fit, number> = { slim: 0.62, regular: 0.54, oversized: 0.4 };
 
+/**
+ * Bust room (cm): the front is this much longer than the back at centre front, its hem curving down from the side seams
+ * (which stay the same length as the back's). The front travels over the bust, so cut the same length as the back it
+ * rides up and stands out ("balance"); a dartless knit tee takes the extra in its hem curve.
+ */
+export const FRONT_BUST_LENGTH_CM = 2;
+
 /** Extra cap length over the armhole, in cm (knit tees need very little). */
 export const CAP_EASE: Record<Fit, number> = { slim: 1, regular: 0.8, oversized: 0.4 };
 
@@ -99,6 +106,7 @@ export const FABRIC_TEXTURE_PX = 1024;
 /**
  * Dress-form front/back skew per level (front depth ÷ half depth; the back gets the rest): the chest stands forward
  * of a flatter upper back, the shoulder blades round the back of the shoulders, the seat sits behind the hip line.
+ * `shoulder` sets only the back there: the front at shoulder height is the collarbones (bodyProfile).
  */
 export const BODY_FRONT_SHARE = { hem: 0.92, waist: 1.04, chest: 1.12, shoulder: 0.96 };
 
