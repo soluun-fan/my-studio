@@ -33,7 +33,7 @@ export default function StudioHeader(props: StudioHeaderProps) {
   const t = studio.header;
   const m = studio.menus;
   const menus: MenuSpec[] = [
-    { label: m.project, items: [{ label: m.home, onSelect: () => router.push("/") }, { label: m.dressStudio, onSelect: () => router.push("/dress") }] },
+    { label: m.project, items: [{ label: m.home, onSelect: () => router.push("/") }] },
     {
       label: m.view,
       items: [
@@ -49,7 +49,7 @@ export default function StudioHeader(props: StudioHeaderProps) {
   const brand = (
     <Link href="/" className="mr-2 flex min-w-0 items-center gap-1.5 rounded px-1.5 py-1 hover:bg-surface-2">
       <Scissors className="size-4 shrink-0 text-accent" aria-hidden />
-      <span className="text-[13px] font-semibold tracking-tight">Uran</span>
+      <span className="sr-only text-[13px] font-semibold tracking-tight sm:not-sr-only">Uran</span>
       <span className="hidden truncate text-[12px] text-ink-3 xl:inline">· {props.title}</span>
     </Link>
   );
@@ -60,12 +60,14 @@ export default function StudioHeader(props: StudioHeaderProps) {
       <ToolButton label={props.isDark ? t.light : t.dark} onClick={props.onToggleTheme}>
         {props.isDark ? <Sun className="size-4" aria-hidden /> : <Moon className="size-4" aria-hidden />}
       </ToolButton>
-      <ToolButton label={t.svg} onClick={props.onDownloadSvg}>
-        <Download className="size-4" aria-hidden />
-      </ToolButton>
-      <button type="button" onClick={props.onPrint} className="flex h-7 items-center gap-1.5 rounded-md bg-accent px-3 text-[12px] font-semibold text-accent-ink hover:brightness-110">
+      <span className="hidden sm:flex">
+        <ToolButton label={t.svg} onClick={props.onDownloadSvg}>
+          <Download className="size-4" aria-hidden />
+        </ToolButton>
+      </span>
+      <button type="button" onClick={props.onPrint} aria-label={t.print} className="flex h-7 items-center gap-1.5 rounded-md bg-accent px-3 text-[12px] font-semibold text-accent-ink hover:brightness-110">
         <Printer className="size-3.5" aria-hidden />
-        {t.print}
+        <span className="hidden sm:inline">{t.print}</span>
       </button>
       <LanguageSwitch locale={props.locale} />
     </>

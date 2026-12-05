@@ -1,0 +1,27 @@
+/** Text of the studio's "who is it for, then measure" dialog. Kept short: the figure does the explaining. */
+export const wizardText = {
+  title: "Your measurements",
+  stepOf: "Step {step} of {count}",
+  close: "Close",
+  back: "Back",
+  next: "Next",
+  done: "Show my pattern",
+  skip: "Skip",
+  reopen: "Who it's for & measurements",
+  unit: "cm",
+  invalid: "{min}–{max} cm",
+  wearer: { title: "Who is it for?", woman: "Woman", man: "Man" },
+  body: { title: "Measure round the body" },
+  lengths: { title: "Lengths", tip: "Tip: measure a tee that fits you well." },
+  fields: {
+    bust: { label: "Bust", where: "Round the fullest part of the bust" },
+    chest: { label: "Chest", where: "Under the arms, round the widest part" },
+    waistWoman: { label: "Waist", where: "Round the narrowest part" },
+    waistMan: { label: "Waist", where: "Round the body at the belly button" },
+    hip: { label: "Hip", where: "Round the fullest part of the hips" },
+    seat: { label: "Seat", where: "Round the fullest part of the seat" },
+    length: { label: "Tee length", where: "From the side of the neck down to the hem" },
+    sleeveShort: { label: "Sleeve", where: "From the shoulder tip to the sleeve end" },
+    sleeveLong: { label: "Sleeve", where: "From the shoulder tip to the wrist" },
+  },
+};

@@ -15,10 +15,11 @@ npm run dev         # http://localhost:3000 (/ = home, /studio = the app)
 npm run lint        # eslint . (fails on any rule break below)
 npm run typecheck   # tsc --noEmit
 npm run build       # production build; run all of these before finishing
-npm test            # Vitest (dress engine)
+npm test            # Vitest (cloth simulation), tests/**/*.test.ts, `@` alias set in vitest.config.mts
+npx vitest run tests/cloth/materials.test.ts   # one file;  add -t "name" for one test
 ```
 
-The tee studio has no tests yet: its geometry changes are checked by running the TS files directly with Node's type
+Pattern and 3D geometry changes (outside `tests/cloth/`) are checked by running the TS files directly with Node's type
 stripping (after rewriting `@/` imports to relative `.ts` paths). A canvas change needs a look in the browser.
 
 ## How the app fits together
@@ -55,24 +56,6 @@ stripping (after rewriting `@/` imports to relative `.ts` paths). A canvas chang
   `src/lib/theme/useTheme.ts`.
 - The 3D canvas is client-only (`next/dynamic`, `ssr: false`). The React compiler lint rule forbids reading refs
   during render, so use callback-ref state instead.
-
-## Dress Pattern Studio (`/dress`, woven dresses, in progress)
-
-A second product next to the tee studio. **`docs/SPEC.md` is its source of truth**; if a request conflicts with
-it, stop and ask. Drafting comes only from `docs/drafting/` (Aldrich): implement steps exactly as written, cite the
-page in a comment (`// ALD p.16 step 2–3`), keep every `VERIFY` / `TODO(pattern-maker)` marker, never invent
-drafting maths. Work milestone by milestone (SPEC §12). M0 done; M1 in progress: sleeveless waist-seam dress (both blocks, waist
-shaping, p.30/circle/gathered skirts, allowances, validation). Decisions taken where the docs are silent are in
-`docs/decisions.md` (D-n): add to it, never decide silently. Every plan (remaining M1, M2–M7, CLO-derived UI
-ideas, proposed 3D phases) is kept in `docs/roadmap.md`; update it as items land. **Start of a new session: read `docs/handoff.md`
-first** (next: the set-in sleeve); delete it once that is done.
-
-- Engine: `src/lib/dress/` (pure, deterministic, no React, **mm**; cm only at the UI boundary). Types in
-  `src/types/dress.ts`. AI may only ever produce a spec, never geometry.
-- Tests: `npm test` (Vitest + fast-check, `tests/dress/`). Engine changes need tests for the SPEC §8 invariants;
-  run `npm test` with lint/typecheck/build before finishing.
-- Knit/3D rules above apply to the tee studio only; the dress engine refuses knits (SPEC §2.3). Dress 3D is a
-  display-only fit preview (SPEC §4.9, milestone M2b, after M2); it never changes pattern geometry.
 
 ## The team's rules (enforced, not optional)
 

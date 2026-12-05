@@ -98,3 +98,13 @@ export type PresetSlug = "relaxed-crew-tee" | "slim-v-neck" | "oversized-long-sl
 
 /** Text (label, description, prompt) lives in the dictionaries under studio.presets[slug]. */
 export type StylePreset = { slug: PresetSlug; spec: GarmentSpec };
+
+/** Who the tee is for: decides which body measurements the studio asks for and where they are taken. */
+export type Wearer = "woman" | "man";
+
+/** Saved answer from the measurement dialog. `wearer` is null when the dialog was skipped. */
+export type BodyProfile = { wearer: Wearer | null };
+
+/** One question in the measurement dialog; `id` picks its label and "where to measure" text. */
+export type WizardFieldId = "bust" | "chest" | "waistWoman" | "waistMan" | "hip" | "seat" | "length" | "sleeveShort" | "sleeveLong";
+export type WizardField = { id: WizardFieldId; key: MeasurementKey; min: number; max: number };
