@@ -1,6 +1,6 @@
 import { FABRIC_PRESETS } from "@/lib/cloth/fabricPresets";
 import type { FabricId, FabricTextures } from "@/types/fabric";
-import { Line } from "@react-three/drei";
+import { Line, Outlines } from "@react-three/drei";
 import type { ThreeEvent } from "@react-three/fiber";
 import { useEffect, useState } from "react";
 import { Color, DoubleSide } from "three";
@@ -19,10 +19,12 @@ type GarmentPartMeshProps = {
   onPick: (piece: PieceId) => void;
 };
 
-const HIGHLIGHT = "#b8495a";
+/** Outline colours: the accent coral for the selected piece, a neutral ink for hover. The cloth keeps its own colour. */
+const SELECTED_OUTLINE = "#f2542d";
+const HOVER_OUTLINE = "#3a3a3a";
 const DRAG_TOLERANCE_PX = 5;
 
-/** One clickable fabric part with hover/selected glow, its stitching (sewn) and its seam/cut lines (flat). */
+/** One clickable fabric part with a hover/selected outline, its stitching (sewn) and its seam/cut lines (flat). */
 export default function GarmentPartMesh({ part, fabricHex, material, textures, simulation, isInspecting, isSelected, onPick }: GarmentPartMeshProps) {
   const fabric = FABRIC_PRESETS[material];
   const [isHovered, setIsHovered] = useState(false);
@@ -33,7 +35,8 @@ export default function GarmentPartMesh({ part, fabricHex, material, textures, s
   const thread = new Color(fabricHex).multiplyScalar(0.5).getStyle();
   // Fibres scatter a paler, softer version of the dye at grazing angles (the rim of a fold), not a mirror highlight.
   const sheenTint = new Color(fabricHex).lerp(new Color("#ffffff"), 0.3).getStyle();
-  const glow = isInspecting ? 0 : isSelected ? 0.32 : isHovered ? 0.14 : 0;
+  // An outline, not a tint: tinting the whole piece hid the fabric colour it is meant to show.
+  const outline = isInspecting ? null : isSelected ? { color: SELECTED_OUTLINE, px: 3 } : isHovered ? { color: HOVER_OUTLINE, px: 2 } : null;
   useEffect(() => {
     if (isInspecting) document.body.style.cursor = "";
     return () => { document.body.style.cursor = ""; };
@@ -69,11 +72,11 @@ export default function GarmentPartMesh({ part, fabricHex, material, textures, s
           bumpMap={textures.height ?? undefined}
           anisotropy={fabric.anisotropy}
           bumpScale={part.finish === "band" ? 0.0003 : fabric.bump}
-          emissive={HIGHLIGHT}
-          emissiveIntensity={glow}
           side={DoubleSide}
           vertexColors
         />
+        {/* angle 0 shares the live geometry, so the outline follows the simulation. */}
+        {outline && <Outlines angle={0} screenspace thickness={outline.px} color={outline.color} />}
       </mesh>
       <group userData={{ showWhen: "sewn" }}>
         {part.stitches.map((points, index) => (

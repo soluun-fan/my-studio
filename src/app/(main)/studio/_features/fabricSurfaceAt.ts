@@ -63,34 +63,36 @@ function poplin(u: number, v: number): FabricSurface {
 }
 
 /**
- * 3/1 right-hand twill (denim): each indigo warp yarn floats over three picks and under one, stepping one yarn per
- * pick, which draws the diagonal. The undyed weft shows where the warp dips and between warp yarns; ring-dyed warp
- * yarns differ in shade and pale along slubs, and the cloth fades in long vertical streaks.
+ * 3/1 right-hand twill (denim): each indigo warp yarn floats over three picks and under one, the tie-down stepping one
+ * yarn per pick, so float after float lines up into continuous diagonal ridges rising to the right at about 60°
+ * (warp-faced: about 1.8 warp ends per pick). The ridge is drawn as one smooth band across the warp yarns rather than
+ * yarn by yarn, which broke it into separate dashes like a basket weave. The undyed weft shows as pale flecks in the
+ * valley between ridges (where it passes over), and ring-dyed warp pales along slubs and on worn crests.
  */
 function twill(u: number, v: number): FabricSurface {
-  // Warp-faced: more warp ends than picks per cm, so the twill line runs steeply and the warp hides most of the weft.
-  const warpPitch = 0.5;
-  const pickPitch = 0.8;
+  // Both pitches divide the tile evenly (128 ends, 72 picks), so the weave has no seam where tiles meet.
+  const warpPitch = FABRIC_TILE_MM / 128;
+  const pickPitch = FABRIC_TILE_MM / 72;
   const warp = Math.floor(u / warpPitch);
-  const pick = Math.floor(v / pickPitch);
   const across = frac(u / warpPitch);
-  const down = frac(v / pickPitch);
-  const step = (((warp + pick) % 4) + 4) % 4;
+  // Position along the 4-pick repeat, constant along a twill line (v grows down the cloth, so the line rises rightward).
+  const phase = frac((u / warpPitch + v / pickPitch) / 4);
+  // Float: one smooth arch over three picks; tie-down: the quarter where the warp dips under and the weft shows.
+  const float = phase < 0.25 ? 0 : Math.sin((Math.PI * (phase - 0.25)) / 0.75) ** 0.6;
+  const tie = Math.exp(-((((phase < 0.6 ? phase : phase - 1) - 0.12) / 0.09) ** 2));
+  const yarn = yarnProfile(across - 0.5, 0.5);
   const dye = yarnRandom(warp, warpPitch, 42) - 0.5;
-  const fade = noise(u, v, 4, 32, 43) - 0.5;
-  const speck = noise(u, v, 0.5, 0.25, 44);
-  if (step === 0) {
-    // The pick passes over this end: a small pale knot, half hidden by the neighbouring floats.
-    const knot = yarnProfile(across - 0.5, 0.42) * yarnProfile(down - 0.5, 0.45);
-    return { height: 0.3 * knot, tone: 0.75 + 0.2 * knot, weft: 0.55 * knot, rough: 1 };
-  }
-  const profile = yarnProfile(across - 0.5, 0.48);
-  const arch = Math.sin((Math.PI * (step - 1 + down)) / 3) ** 0.5;
   const slub = smoothstep(0.62, 0.9, tileNoise(warp, v / 4, FABRIC_TILE_MM / warpPitch, FABRIC_TILE_MM / 4, 41));
-  // Ring dyeing leaves the yarn core white: worn crests and slubs show it as pale specks.
-  const core = smoothstep(0.7, 0.95, speck) * profile * 0.35 + 0.25 * slub * profile;
-  const tone = (0.8 + 0.2 * profile) * (1 + 0.2 * dye + 0.22 * fade);
-  return { height: profile * (0.6 + 0.4 * arch), tone, weft: Math.min(1, 0.12 * (1 - profile) + core), rough: 0.9 + 0.1 * (1 - profile) };
+  // Soft, irregular streaks along the warp at two widths (one even width repeated with the tile read as bands). Every
+  // noise scale divides the tile, or the noise would not wrap and each tile edge would show as a seam.
+  const streak = 0.05 * (noise(u, v, 2, 16, 43) - 0.5) + 0.06 * (noise(u, v, 8, 32, 45) - 0.5);
+  const speck = smoothstep(0.8, 0.97, noise(u, v, 0.25, 0.5, 44));
+  const height = (0.25 + 0.75 * float) * (0.78 + 0.22 * yarn);
+  const tone = (0.82 + 0.18 * height) * (1 + 0.14 * dye + streak);
+  // Weft dashes in the tie-down valley (one per warp end, so the line is broken only where the ends part), and the white
+  // core showing on a few worn crests and along slubs.
+  const weft = Math.min(1, 0.8 * tie * yarnProfile(across - 0.5, 0.46) + 0.06 * (1 - yarn) + 0.25 * speck * float + 0.15 * slub * float);
+  return { height: clamp01(height), tone, weft, rough: 0.9 + 0.1 * (1 - height) };
 }
 
 /** Wool flannel: a brushed nap hides the weave; fuzzy height and a mottled heather of lighter and darker fibres. */

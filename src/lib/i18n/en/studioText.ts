@@ -11,7 +11,7 @@ export const studioText = {
     exportSvg: "Export SVG (1:1)",
     printPdf: "Print tiled PDF",
   },
-  status: { pieces: "{count} pieces", capEase: "Sleeve cap ease {ease} cm", bandShare: "Neckband {length} cm = {share}% of neckline", seamsMatch: "Front and back seams match", seamsDiffer: "Front and back seams differ by {gap} cm", fabric: "Fabric {length} cm × {width} cm", units: "cm" },
+  status: { pieces: "{count} pieces", capEase: "Sleeve cap ease {ease} cm", capEaseWoven: "Sleeve cap ease {ease} cm (woven needs {min}–{max} cm)", neckTooSmall: "Neck opening {opening} cm < head {head} cm: needs a placket or zip", neckFits: "Neck opening {opening} cm ≥ head {head} cm", bandShare: "Neckband {length} cm = {share}% of neckline", seamsMatch: "Front and back seams match", seamsDiffer: "Front and back seams differ by {gap} cm", fabric: "Fabric {length} cm × {width} cm", units: "cm" },
   tabs: { describe: "Describe", customize: "Style", measure: "Measure", sewing: "Sewing" },
   describe: {
     title: "Describe your garment",

@@ -28,6 +28,13 @@ export const CAP_EASE: Record<Fit, number> = { slim: 1, regular: 0.8, oversized:
 /** Fit checks: sleeve cap ease (cm) that still sets in smoothly, the rib neckband as a share of the neckline it is
  * stretched into, and how far (cm) seams sewn together may differ. */
 export const CAP_EASE_OK_CM = { min: 0, max: 2 };
+/** Woven sleeves need more cap ease than knits, eased into the armhole since the cloth cannot stretch over the shoulder. */
+export const CAP_EASE_WOVEN_OK_CM = { min: 1.5, max: 3 };
+/**
+ * Head circumference (cm) a pull-on neck opening must pass over: adult heads run about 54–60. Rib stretches over it;
+ * a woven opening must be at least this big, or have a placket or zip.
+ */
+export const HEAD_GIRTH_CM = 57;
 export const NECKBAND_SHARE_OK = { min: 0.85, max: 0.9 };
 export const SEAM_MATCH_TOLERANCE_CM = 0.2;
 
@@ -72,6 +79,7 @@ export const A4_MM = { width: 210, height: 297, margin: 10, overlap: 10 };
 /** 3D preview: neck point height on the dress form (m); allowed sleeve hang angle from vertical (set by the cap height). */
 export const VIEWER = { neckY: 1.45, sleeveAngleMinDeg: 40, sleeveAngleMaxDeg: 75, cameraDistance: 3.1, fov: 30 };
 
+/** Swatch colours. `DENIM_HEX` (Indigo) is what choosing denim switches to unless a colour was picked by hand. */
 export const FABRIC_COLORS = [
   { name: "Oat", hex: "#e6dac2" },
   { name: "White", hex: "#f2f1ec" },
@@ -79,8 +87,11 @@ export const FABRIC_COLORS = [
   { name: "Lilac", hex: "#c4b5f8" },
   { name: "Terracotta", hex: "#c46a4e" },
   { name: "Navy", hex: "#283552" },
+  { name: "Indigo", hex: "#2f4a72" },
   { name: "Black", hex: "#232323" },
 ];
+
+export const DENIM_HEX = "#2f4a72";
 
 /** Exploded view distances (m), travelled while each piece unfolds flat. Front/back along the chest axis, sleeves out to the side and down their arm, collar up. */
 export const EXPLODE = { front: 0.3, back: 0.3, collarLift: 0.16, sleeveLateral: 0.3, sleeveAlong: 0.05 };
