@@ -51,7 +51,14 @@ export type FabricColor = { name: string; hex: string };
  * A pattern piece meshed as a row-by-column grid. `wrapped` is the piece sewn onto the body,
  * `flat` the same vertices laid out as the flat 2D pattern (true scale); `uv` in metres of fabric.
  */
-export type PieceGrid = { wrapped: Vector3[][]; flat: Vector3[][]; uv: [number, number][][]; flip: boolean };
+export type PieceGrid = {
+  wrapped: Vector3[][];
+  flat: Vector3[][];
+  uv: [number, number][][];
+  flip: boolean;
+  /** Optional per-vertex brightness (0–1) of the sewn shape, e.g. darker fold valleys; 1 when missing. */
+  shade?: number[][];
+};
 
 /** Pattern outline drawn on a flat (exploded) piece: dashed seam line or solid cut line. */
 export type PatternLine = { points: Vector3[]; isCut: boolean };

@@ -86,7 +86,8 @@ export function createGarmentCloth(parts: GarmentPart[], profile: TorsoProfile, 
       geometry: part.geometry, bindings, rest,
       isSleeve: !!part.clothGrid,
       supportVertexCount: part.clothGrid?.wrapped[0].length ?? 0,
-      stitches: part.stitches, stitchRest,
+      // Seam lines ride the cloth like stitches (`sewnStitches` holds both, stitches first).
+      stitches: [...part.stitches, ...part.seams], stitchRest,
       stitchBindings: stitchRest.map(line => line.map(point => part.clothGrid
         ? nearestBinding(point, points, patch) : bodyBinding(point))),
     });

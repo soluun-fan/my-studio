@@ -38,12 +38,6 @@ export default function HomeCta({ text }: { text: Dictionary["home"]["cta"] }) {
             {text.primary}
             <ArrowRight className="size-4 transition group-hover:translate-x-0.5" />
           </Link>
-          <Link
-            href="/dress"
-            className="flex h-11 items-center rounded-md border border-line-strong px-6 text-[14.5px] font-medium text-ink transition hover:bg-surface-2"
-          >
-            {text.secondary}
-          </Link>
         </div>
       </div>
     </section>

@@ -13,8 +13,10 @@ export type GarmentPart = {
   geometry: BufferGeometry;
   /** Where the part moves to (m) in the exploded view, while it unfolds flat. */
   offset: [number, number, number];
-  /** Topstitching, shown while sewn. */
+  /** Topstitching (dashed), shown while sewn. */
   stitches: Vector3[][];
+  /** Seam lines (thin, solid), shown while sewn; they follow the cloth like the stitches. */
+  seams: Vector3[][];
   /** Seam and cut lines of the pattern, shown on the flat piece. */
   patternLines: PatternLine[];
   finish: "fabric" | "band";

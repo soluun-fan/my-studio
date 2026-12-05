@@ -4,7 +4,7 @@ type StickerProps = { className?: string; children: React.ReactNode };
 export default function Sticker({ className = "", children }: StickerProps) {
   return (
     <span
-      className={`inline-block [filter:drop-shadow(2.5px_0_0_white)_drop-shadow(-2.5px_0_0_white)_drop-shadow(0_2.5px_0_white)_drop-shadow(0_-2.5px_0_white)_drop-shadow(0_10px_12px_rgb(16_24_40/0.18))] ${className}`}
+      className={`inline-block [filter:drop-shadow(2.5px_0_0_white)_drop-shadow(-2.5px_0_0_white)_drop-shadow(0_2.5px_0_white)_drop-shadow(0_-2.5px_0_white)_drop-shadow(0_10px_12px_color-mix(in_srgb,var(--shadow-ink)_18%,transparent))] ${className}`}
     >
       {children}
     </span>

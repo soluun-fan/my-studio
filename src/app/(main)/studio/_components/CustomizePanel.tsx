@@ -58,7 +58,7 @@ export default function CustomizePanel({ style, fabricHex, material, mannequinDi
         <FabricSelector value={material} onChange={onMaterial} />
       </PanelSection>
       <PanelSection title={t.fabric}>
-        <FabricSwatches value={fabricHex} onChange={onFabric} hint={t.fabricHint} />
+        <FabricSwatches value={fabricHex} onChange={onFabric} hint={t.fabricHint} names={t.fabricColors} />
       </PanelSection>
       <PanelSection title={mannequinText.label}>
         <MannequinDisplayControls display={mannequinDisplay} pose={mannequinPose} onDisplay={onMannequinDisplay} onPose={onMannequinPose} />

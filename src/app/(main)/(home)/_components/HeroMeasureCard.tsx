@@ -13,7 +13,7 @@ type HeroMeasureCardProps = {
 /** Floating card beside the hero pattern: the measurements the sample tee was drafted from. */
 export default function HeroMeasureCard({ measurements, labels, title, unit }: HeroMeasureCardProps) {
   return (
-    <div className="w-[220px] rounded-lg border border-line bg-surface/95 p-3.5 shadow-[0_18px_40px_-18px_rgba(16,24,40,0.35)] backdrop-blur">
+    <div className="w-[220px] rounded-lg border border-line bg-surface/95 p-3.5 shadow-float backdrop-blur">
       <p className="flex items-center gap-1.5 text-[11px] font-semibold tracking-[0.08em] text-ink-2 uppercase">
         <Ruler className="size-3.5 text-accent" aria-hidden />
         {title}

@@ -4,11 +4,13 @@ import type { PieceGrid } from "@/types/garment3d";
 /**
  * Joins pattern grids into one mesh. `position` holds the garment as sewn; morph target 0 holds the
  * flat pattern, so the exploded view can unfold each piece into its 2D shape (influence 0 → 1).
+ * `color` carries each grid's optional shade (soft fold shadows), white where a grid has none.
  */
 export function gridGeometry(grids: PieceGrid[]): BufferGeometry {
   const wrapped: number[] = [];
   const flat: number[] = [];
   const uvs: number[] = [];
+  const colors: number[] = [];
   const indices: number[] = [];
 
   for (const grid of grids) {
@@ -20,6 +22,8 @@ export function gridGeometry(grids: PieceGrid[]): BufferGeometry {
         wrapped.push(point.x, point.y, point.z);
         flat.push(flatPoint.x, flatPoint.y, flatPoint.z);
         uvs.push(...grid.uv[rowIndex][column]);
+        const shade = grid.shade?.[rowIndex]?.[column] ?? 1;
+        colors.push(shade, shade, shade);
       }),
     );
     for (let row = 0; row < grid.wrapped.length - 1; row++) {
@@ -41,6 +45,7 @@ export function gridGeometry(grids: PieceGrid[]): BufferGeometry {
   geometry.setAttribute("position", new Float32BufferAttribute(wrapped, 3));
   geometry.userData.sewnPositions = new Float32Array(wrapped);
   geometry.setAttribute("uv", new Float32BufferAttribute(uvs, 2));
+  geometry.setAttribute("color", new Float32BufferAttribute(colors, 3));
   geometry.setIndex(indices);
   geometry.computeVertexNormals();
   geometry.morphAttributes.position = [flatGeometry.getAttribute("position")];

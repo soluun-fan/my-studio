@@ -5,7 +5,7 @@ const TICKS = Array.from({ length: 201 }, (_, index) => index);
 export default function RulerStrip() {
   return (
     <div aria-hidden className="relative z-10 -my-2 flex justify-center overflow-hidden py-4">
-      <svg width={TICKS.length * TICK_GAP} height={44} className="shrink-0 -rotate-[0.8deg] drop-shadow-[0_6px_8px_rgb(16_24_40/0.15)]">
+      <svg width={TICKS.length * TICK_GAP} height={44} className="shrink-0 -rotate-[0.8deg] drop-shadow-tape">
         <rect x={1} y={1} width={TICKS.length * TICK_GAP - 2} height={42} className="fill-[var(--piece-4)] stroke-ink" strokeWidth={1.5} />
         {TICKS.map((tick) => (
           <line
