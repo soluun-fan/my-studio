@@ -1,9 +1,10 @@
 import { Check } from "lucide-react";
 import { FABRIC_COLORS } from "@/lib/constants";
+import type { Dictionary } from "@/types/i18n";
 
-type FabricSwatchesProps = { value: string; onChange: (hex: string) => void; hint: string };
+type FabricSwatchesProps = { value: string; onChange: (hex: string) => void; hint: string; names: Dictionary["studio"]["customize"]["fabricColors"] };
 
-export default function FabricSwatches({ value, onChange, hint }: FabricSwatchesProps) {
+export default function FabricSwatches({ value, onChange, hint, names }: FabricSwatchesProps) {
   return (
     <div>
       <div className="flex flex-wrap gap-2.5">
@@ -14,9 +15,9 @@ export default function FabricSwatches({ value, onChange, hint }: FabricSwatches
               key={color.hex}
               type="button"
               onClick={() => onChange(color.hex)}
-              aria-label={color.name}
+              aria-label={names[color.id]}
               aria-pressed={isActive}
-              title={color.name}
+              title={names[color.id]}
               style={{ backgroundColor: color.hex }}
               className={`flex size-9 items-center justify-center rounded-full border transition ${
                 isActive ? "border-accent ring-2 ring-accent ring-offset-2 ring-offset-surface" : "border-line-strong"

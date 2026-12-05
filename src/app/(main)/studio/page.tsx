@@ -21,6 +21,7 @@ export default async function StudioPage({ searchParams }: StudioPageProps) {
     <PatternStudio
       initialSpec={preset?.spec ?? DEFAULT_SPEC}
       initialPrompt={preset ? dictionary.studio.presets[preset.slug].prompt : ""}
+      restoreSaved={!preset}
       dictionary={dictionary}
       locale={locale}
     />

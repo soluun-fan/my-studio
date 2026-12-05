@@ -21,11 +21,17 @@
   --color-ink-3: var(--ink-3);
   --color-line: var(--line);
   --color-line-strong: var(--line-strong);
+  --shadow-paper: 0 16px 30px -14px color-mix(in srgb, var(--shadow-ink) 35%, transparent);
+  --shadow-paper-deep: 0 16px 30px -14px color-mix(in srgb, var(--shadow-ink) 45%, transparent);
+  --shadow-card: 0 14px 30px -16px color-mix(in srgb, var(--shadow-ink) 40%, transparent);
+  --shadow-float: 0 18px 40px -18px color-mix(in srgb, var(--shadow-ink) 35%, transparent);
+  --shadow-hero: 0 40px 80px -32px color-mix(in srgb, var(--shadow-ink) 35%, transparent);
+  --drop-shadow-tape: 0 6px 8px color-mix(in srgb, var(--shadow-ink) 15%, transparent);
 }
 
-/* 3D stage: soft spotlight behind the dress form. */
+/* 3D stage: soft spotlight behind the dress form, on a green-graphite (dark) or pale sage (light) backdrop. */
 .stage {
-  background: radial-gradient(ellipse at 50% 35%, var(--stage-glow) 0%, var(--canvas) 70%);
+  background: radial-gradient(ellipse at 50% 30%, var(--stage-glow) 0%, var(--stage-base) 75%);
 }
 
 .dot-grid {
@@ -38,6 +44,7 @@
    One accent (coral) marks selection and primary actions; piece colours are muted so lines stay readable. */
 .uran {
   color-scheme: dark;
+  --shadow-ink: rgb(16 24 40);
   --app: #1b1c1f;
   --surface: #222327;
   --surface-2: #2b2c31;
@@ -67,7 +74,8 @@
   --dim: #f2c46b;
   --mat-line: #33353b;
   --dot: #34363c;
-  --stage-glow: #3a3c44;
+  --stage-glow: #2d3d35;
+  --stage-base: #111915;
 }
 
 .uran.light {
@@ -102,6 +110,7 @@
   --mat-line: #dde1e7;
   --dot: #d3d8df;
   --stage-glow: #ffffff;
+  --stage-base: #dbe2dd;
 }
 
 /* Canvas grid: fine squares with a heavier line every 5. */

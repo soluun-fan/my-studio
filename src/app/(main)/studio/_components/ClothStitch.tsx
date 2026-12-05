@@ -4,10 +4,10 @@ import { useRef } from "react";
 import type { ComponentRef } from "react";
 import type { Vector3 } from "three";
 
-type ClothStitchProps = { points: Vector3[]; color: string; simulation: { revision: number } };
+type ClothStitchProps = { points: Vector3[]; color: string; simulation: { revision: number }; isSeam?: boolean };
 
-/** Keep the rendered thread on its deformed fabric without React updates every frame. */
-export default function ClothStitch({ points, color, simulation }: ClothStitchProps) {
+/** Keep the rendered thread (dashed stitch, or a thin solid seam) on its deformed fabric without React updates every frame. */
+export default function ClothStitch({ points, color, simulation, isSeam = false }: ClothStitchProps) {
   const line = useRef<ComponentRef<typeof Line>>(null);
   const revision = useRef(-1);
   useFrame(() => {
@@ -16,5 +16,6 @@ export default function ClothStitch({ points, color, simulation }: ClothStitchPr
     line.current.computeLineDistances();
     revision.current = simulation.revision;
   });
+  if (isSeam) return <Line ref={line} points={points} color={color} lineWidth={0.9} transparent opacity={0.75} />;
   return <Line ref={line} points={points} color={color} lineWidth={0.8} dashed dashSize={0.0025} gapSize={0.002} />;
 }

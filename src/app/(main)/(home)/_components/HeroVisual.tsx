@@ -26,7 +26,7 @@ export default function HeroVisual({ spec, capEaseCm, text, measurementLabels, p
       <div aria-hidden className="absolute -inset-6 -z-10 rounded-[28px] bg-accent/10 blur-3xl" />
       <WashiTape tone="blue" className="-top-2 left-0 -rotate-[28deg] lg:left-2" />
       <WashiTape tone="green" className="-right-6 -bottom-1 -rotate-[24deg]" />
-      <div className="overflow-hidden rounded-xl border border-line-strong shadow-[0_40px_80px_-32px_rgba(16,24,40,0.35)]">
+      <div className="overflow-hidden rounded-xl border border-line-strong shadow-hero">
         <WindowFrame
           title={text.windowTitle}
           footer={

@@ -3,15 +3,27 @@
 import type { MenuSpec } from "@/types/workspace";
 import MenuDropdown from "./MenuDropdown";
 
-type MenuBarProps = { brand: React.ReactNode; menus: MenuSpec[]; label: string; center?: React.ReactNode; right?: React.ReactNode };
+type MenuBarProps = {
+  brand: React.ReactNode;
+  menus: MenuSpec[];
+  label: string;
+  center?: React.ReactNode;
+  right?: React.ReactNode;
+};
 
-/** Top application bar: brand, text menus, a centre slot (mode switch) and a right slot (language, theme). */
-export default function MenuBar({ brand, menus, label, center, right }: MenuBarProps) {
+/** Top application bar: brand, text menus (from md up; narrow screens use the buttons in the bar instead), a centre slot (mode switch) and a right slot (language, theme). */
+export default function MenuBar({
+  brand,
+  menus,
+  label,
+  center,
+  right,
+}: MenuBarProps) {
   return (
-    <header className="grid h-10 shrink-0 grid-cols-[1fr_auto_1fr] items-center gap-3 border-b border-line bg-app px-2">
+    <header className="flex h-10 shrink-0 items-center justify-between gap-2 border-b border-line bg-app px-2 md:grid md:grid-cols-[1fr_auto_1fr] md:gap-3">
       <div className="flex min-w-0 items-center gap-1">
         {brand}
-        <nav className="flex items-center" aria-label={label}>
+        <nav className="hidden items-center md:flex" aria-label={label}>
           {menus.map((menu) => (
             <MenuDropdown key={menu.label} menu={menu} />
           ))}

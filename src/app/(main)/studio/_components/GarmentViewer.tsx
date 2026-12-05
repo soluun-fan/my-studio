@@ -37,39 +37,45 @@ export default function GarmentViewer(props: GarmentViewerProps) {
   const garment = useGarmentGeometry(spec, pattern, arms);
   const body = useMannequinGeometry(spec.measurements, garment.profile.hemY);
   const controls = useRef<ComponentRef<typeof OrbitControls>>(null);
-  const centerY = (garment.profile.neckY + garment.profile.hemY) / 2;
+  // Frame the whole dress form, from the finial down to the tripod feet on the floor.
+  const centerY = (garment.profile.neckY + 0.15) / 2;
   const isDetail = view === "detail" && !props.isExploded;
 
   return (
     <Canvas
-      shadows
+      shadows="percentage"
       dpr={[1, 2]}
       camera={{ position: cameraPosition("front", centerY), fov: VIEWER.fov, near: 0.008, far: 20 }}
       gl={{ antialias: true, preserveDrawingBuffer: false }}
     >
-      <hemisphereLight args={["#ffffff", "#3b2f29", 0.65]} />
-      <Environment resolution={128} frames={1} environmentIntensity={0.35}>
-        <Lightformer position={[-3, 3, 3]} scale={[3, 4, 1]} intensity={2} target={[0, 1, 0]} />
-        <Lightformer position={[3, 2, -2]} scale={[2, 3, 1]} intensity={1.5} target={[0, 1, 0]} />
+      {/* Soft studio fill baked into a local environment map (no download): wraps light round folds, gives fabric sheen. */}
+      <Environment resolution={256} frames={1}>
+        <Lightformer form="rect" intensity={0.8} position={[0.5, 2.6, 3]} scale={[3, 2, 1]} />
+        <Lightformer form="rect" intensity={0.3} position={[-3, 1.6, 0.8]} scale={[2.5, 2, 1]} />
+        <Lightformer form="rect" intensity={0.5} color="#ffe8d6" position={[3, 1.4, -1.5]} scale={[2.5, 2, 1]} />
+        <Lightformer form="ring" intensity={0.3} position={[0, 3.5, -2.5]} scale={2} />
       </Environment>
+      <hemisphereLight args={["#ffffff", "#1f2b25", 0.15]} />
+      {/* 3-point lighting. Key: high front-right, casts the soft self-shadows (folds, arms on the form, sleeves). */}
       <directionalLight
-        position={[1.6, 3, 2.4]}
-        intensity={1.8}
+        position={[2.2, 3.2, 2.2]}
+        intensity={2.6}
         castShadow
         shadow-mapSize={[2048, 2048]}
-        shadow-camera-left={-1.4}
-        shadow-camera-right={1.4}
-        shadow-camera-top={1.4}
-        shadow-camera-bottom={-1.4}
-        shadow-camera-near={0.1}
-        shadow-camera-far={8}
-        shadow-normalBias={0.0015}
-        shadow-bias={-0.00015}
+        shadow-camera-left={-1.1}
+        shadow-camera-right={1.1}
+        shadow-camera-top={1.9}
+        shadow-camera-bottom={-0.2}
+        shadow-bias={-0.0002}
+        shadow-normalBias={0.012}
+        shadow-radius={6}
       />
-      <directionalLight position={[-2.2, 2, -1.8]} intensity={0.9} color="#ffe4d2" />
-      <directionalLight position={[-1.5, 1, 2.5]} intensity={0.45} />
+      {/* Fill: low front-left, soft and shadowless, lifts the shadow side without flattening it. */}
+      <directionalLight position={[-2.4, 1.4, 2]} intensity={0.35} color="#e8eef8" />
+      {/* Rim: behind and above, warm, outlines shoulders and sleeves against the dark backdrop. */}
+      <directionalLight position={[-1.2, 2.8, -2.6]} intensity={1.1} color="#ffe2c8" />
 
-      <MannequinModel display={props.mannequinDisplay} arms={arms} profile={body.profile} torso={body.torso} />
+      <MannequinModel profile={body.profile} torso={body.torso} tapes={body.tapes} display={props.mannequinDisplay} arms={arms} />
       <GarmentModel
         garment={garment}
         body={body.profile}
@@ -81,7 +87,7 @@ export default function GarmentViewer(props: GarmentViewerProps) {
         selectedPiece={props.selectedPiece}
         onPick={props.onPick}
       />
-      <ContactShadows position={[0, 0.001, 0]} opacity={0.55} scale={2.4} blur={2.6} far={1.8} />
+      <ContactShadows position={[0, 0.001, 0]} opacity={0.6} scale={2.6} blur={2.4} far={1.8} />
 
       <OrbitControls
         ref={controls}
