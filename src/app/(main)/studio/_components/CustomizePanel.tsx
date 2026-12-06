@@ -1,6 +1,6 @@
 import type { FabricId } from "@/types/fabric";
 import { useDictionary } from "@/lib/i18n/useDictionary";
-import type { MannequinDisplay, MannequinPose } from "@/types/garment3d";
+import type { MannequinSettings } from "@/types/garment3d";
 import type { StyleOptions } from "@/types/pattern";
 import FabricSelector from "./FabricSelector";
 import FabricSwatches from "./FabricSwatches";
@@ -12,16 +12,14 @@ type CustomizePanelProps = {
   style: StyleOptions;
   fabricHex: string;
   material: FabricId;
-  mannequinDisplay: MannequinDisplay;
-  mannequinPose: MannequinPose;
+  mannequin: MannequinSettings;
   onChange: <K extends keyof StyleOptions>(key: K, value: StyleOptions[K]) => void;
   onFabric: (hex: string) => void;
   onMaterial: (value: FabricId) => void;
-  onMannequinDisplay: (value: MannequinDisplay) => void;
-  onMannequinPose: (value: MannequinPose) => void;
+  onMannequin: (change: Partial<MannequinSettings>) => void;
 };
 
-export default function CustomizePanel({ style, fabricHex, material, mannequinDisplay, mannequinPose, onMannequinDisplay, onMannequinPose, onMaterial, onChange, onFabric }: CustomizePanelProps) {
+export default function CustomizePanel({ style, fabricHex, material, mannequin, onMannequin, onMaterial, onChange, onFabric }: CustomizePanelProps) {
   const { customize: t, fitNames, necklineNames, measure } = useDictionary().studio;
   const { material: materialText, mannequin: mannequinText } = useDictionary().studio;
 
@@ -61,7 +59,7 @@ export default function CustomizePanel({ style, fabricHex, material, mannequinDi
         <FabricSwatches value={fabricHex} onChange={onFabric} hint={t.fabricHint} />
       </PanelSection>
       <PanelSection title={mannequinText.label}>
-        <MannequinDisplayControls display={mannequinDisplay} pose={mannequinPose} onDisplay={onMannequinDisplay} onPose={onMannequinPose} />
+        <MannequinDisplayControls mannequin={mannequin} onChange={onMannequin} />
       </PanelSection>
     </>
   );

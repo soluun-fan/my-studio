@@ -17,11 +17,12 @@ const girthOf = ({ a, b }: { a: number; b: number }) => Math.PI * (3 * (a + b) -
  * Body-scaled mannequin arms. Each hangs from a ball joint tucked inside the rounded shoulder cap (so the deltoid
  * grows out of the shoulder instead of meeting it at a seam). Proportions are adult averages (upper arm girth ≈ 27%
  * of chest girth, upper arm ≈ 32% and forearm ≈ 26% of chest girth in length). Posed arms keep a clear gap from
- * the torso; `hang` is how the garment's empty sleeves hang (see sleeveHangFrames).
+ * the torso; `hang` is how the garment's empty sleeves hang (see sleeveHangFrames). `thickness` scales the limbs' girth
+ * (the female figure's arms are slimmer for the same chest).
  */
-export function mannequinArmRig(profile: TorsoProfile, pose: MannequinPose, hang: SleeveFrame[]): ArmRig[] {
+export function mannequinArmRig(profile: TorsoProfile, pose: MannequinPose, hang: SleeveFrame[], thickness = 1): ArmRig[] {
   const girth = girthOf(profile.chest);
-  const bicep = (girth * 0.27) / (2 * Math.PI);
+  const bicep = (girth * 0.27 * thickness) / (2 * Math.PI);
   const radii = { deltoid: bicep * 1.12, bicep, elbow: bicep * 0.74, forearm: bicep * 0.82, wrist: bicep * 0.56 };
   const upper = girth * 0.32;
   const lower = girth * 0.26;

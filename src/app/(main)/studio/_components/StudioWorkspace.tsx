@@ -1,11 +1,10 @@
-import { useState } from "react";
-import type { MannequinDisplay, MannequinPose } from "@/types/garment3d";
 import { useDictionary } from "@/lib/i18n/useDictionary";
 import type { Locale } from "@/types/i18n";
 import type { GarmentSpec } from "@/types/pattern";
 import { garmentTitle } from "../_features/garmentTitle";
 import { useCanvasView } from "../_features/useCanvasView";
 import { useFabricChoice } from "../_features/useFabricChoice";
+import { useMannequinSettings } from "../_features/useMannequinSettings";
 import { usePatternExport } from "../_features/usePatternExport";
 import { usePieceSelection } from "../_features/usePieceSelection";
 import { usePromptAnalyzer } from "../_features/usePromptAnalyzer";
@@ -30,8 +29,7 @@ export default function StudioWorkspace({ initialSpec, initialPrompt, locale }: 
   const { viewMode, setViewMode } = useViewMode();
   const fabric = useFabricChoice();
   const { material, setMaterial } = fabric;
-  const [mannequinDisplay, setMannequinDisplay] = useState<MannequinDisplay>("shoulders");
-  const [mannequinPose, setMannequinPose] = useState<MannequinPose>("relaxed");
+  const { mannequin, changeMannequin } = useMannequinSettings();
   const selection = usePieceSelection();
 
   return (
@@ -52,11 +50,9 @@ export default function StudioWorkspace({ initialSpec, initialPrompt, locale }: 
           steps={studio.steps}
           yardage={studio.yardage}
           material={material}
-          mannequinDisplay={mannequinDisplay}
-          mannequinPose={mannequinPose}
+          mannequin={mannequin}
           onMaterial={setMaterial}
-          onMannequinDisplay={setMannequinDisplay}
-          onMannequinPose={setMannequinPose}
+          onMannequin={changeMannequin}
           fabricHex={fabric.fabricHex}
           analyzer={analyzer}
           onMeasurement={studio.setMeasurement}
@@ -64,7 +60,7 @@ export default function StudioWorkspace({ initialSpec, initialPrompt, locale }: 
           onFabric={fabric.setFabricHex}
         />
         <div className="flex flex-col lg:min-h-0 lg:flex-row lg:divide-x lg:divide-line">
-          {viewMode !== "pattern" && <GarmentPanel mannequinDisplay={mannequinDisplay} mannequinPose={mannequinPose} material={material} spec={studio.spec} pattern={studio.pattern} fabricHex={fabric.fabricHex} selection={selection} />}
+          {viewMode !== "pattern" && <GarmentPanel mannequin={mannequin} material={material} spec={studio.spec} pattern={studio.pattern} fabricHex={fabric.fabricHex} selection={selection} />}
           <PatternCanvas
             pattern={studio.pattern}
             material={material}

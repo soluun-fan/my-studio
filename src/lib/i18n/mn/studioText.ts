@@ -46,6 +46,13 @@ export const studioText: Dictionary["studio"] = {
   },
   mannequin: {
     label: "Манекен",
+    kind: "Төрөл",
+    dressForm: "Оёдлын манекен",
+    anatomy: "Хүний бие (анатоми)",
+    gender: "Биеийн хэлбэр",
+    female: "Эмэгтэй",
+    male: "Эрэгтэй",
+    wholeBody: "Бүтэн бие",
     display: "Харагдах хэсэг",
     shouldersOnly: "Зөвхөн мөр",
     fullArms: "Бүтэн гар, алга",
