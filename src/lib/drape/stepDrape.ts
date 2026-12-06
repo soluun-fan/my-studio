@@ -4,6 +4,7 @@ import type { DrapeState } from "@/types/drape";
 import type { TorsoProfile } from "@/types/garment3d";
 import { DRAPE_SEWING_SECONDS } from "@/lib/constants";
 import { solveGrain } from "./solveGrain";
+import { selfCollide } from "./selfCollide";
 import { solveHinge } from "./solveHinge";
 
 const GRAVITY = 9.81;
@@ -12,6 +13,8 @@ const BODY_FRICTION = 0.35;
 const ARM_FRICTION = 0.6;
 /** Stretch-limit sweeps per substep: cheap, and they carry the shoulders' hold further down the cloth each substep. */
 const LIMIT_SWEEPS = 2;
+/** Cloth-on-cloth contact runs every few substeps: cloth moves well under a millimetre in that time. */
+const CONTACT_EVERY = 4;
 
 /** Static/kinetic friction on one contact: the push-out depth limits how far the point may slide this substep. */
 function rub(p: Float64Array, q: Float64Array, i: number, bx: number, by: number, bz: number, friction: number) {
@@ -75,6 +78,7 @@ export function stepDrape(state: DrapeState, body: TorsoProfile, limbs: ClothLim
   for (let h = 0; h < hinges.a.length; h++) {
     solveHinge(p, w, hinges.a[h], hinges.b[h], hinges.c[h], hinges.d[h], hinges.compliance[h] * inverseStep);
   }
+  if (Math.round(state.elapsed / dt) % CONTACT_EVERY === 0) selfCollide(state);
   for (let v = 0; v < count; v++) {
     if (w[v] === 0) continue;
     const i = v * 3;

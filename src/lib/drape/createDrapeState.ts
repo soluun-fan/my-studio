@@ -3,8 +3,14 @@ import type { FabricPreset } from "@/types/fabric";
 import { drapeHinges } from "./drapeHinges";
 import { drapeTethers } from "./drapeTethers";
 import { grainConstraints } from "./grainConstraints";
+import { meshRings } from "./meshRings";
 
 const GRAVITY = 9.81;
+/** Cloth keeps this far off other cloth (about two fabric thicknesses) and never meets cloth within two edges of it. */
+const CONTACT_DISTANCE = 0.004;
+const CONTACT_RINGS = 2;
+const CONTACT_CELL = 0.02;
+const HASH_SIZE = 1 << 15;
 
 /**
  * Drape state from a mesh and a fabric. Mass comes from each triangle's flat area × fabric weight × plies; each
@@ -27,6 +33,11 @@ export function createDrapeState(mesh: DrapeMesh, fabric: FabricPreset): DrapeSt
   const rigidity = (fabric.gsm / 1000) * GRAVITY * (fabric.bendingLengthCm / 100) ** 3;
   const plies = (a: number, b: number) => (layers[a] + layers[b]) / 2;
   const inverseMass = mass.map((m) => (m > 0 ? 1 / m : 0));
+  const rings = meshRings(triangles, count, CONTACT_RINGS);
+  const contact = {
+    ringStart: rings.start, ringList: rings.list, distance: CONTACT_DISTANCE, cellSize: CONTACT_CELL,
+    cellStart: new Uint32Array(HASH_SIZE + 1), entries: new Uint32Array(triangles.length * 4), mark: new Int32Array(count).fill(-1),
+  };
   return {
     positions: mesh.positions.slice(),
     previous: mesh.positions.slice(),
@@ -35,6 +46,7 @@ export function createDrapeState(mesh: DrapeMesh, fabric: FabricPreset): DrapeSt
     grain: grainConstraints(mesh, fabric),
     tethers: drapeTethers(mesh),
     hinges: drapeHinges(mesh, (a, b) => rigidity * plies(a, b) ** 2),
+    contact,
     fabric,
     elapsed: 0,
   };
