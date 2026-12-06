@@ -64,15 +64,15 @@ function poplin(u: number, v: number): FabricSurface {
 
 /**
  * 3/1 right-hand twill (denim): each indigo warp yarn floats over three picks and under one, the tie-down stepping one
- * yarn per pick, so float after float lines up into continuous diagonal ridges rising to the right at about 60°
- * (warp-faced: about 1.8 warp ends per pick). The ridge is drawn as one smooth band across the warp yarns rather than
+ * yarn per pick, so float after float lines up into continuous diagonal ridges rising to the right. Thread counts are
+ * denim's usual 25 ends × 15 picks per cm (63 × 38 per inch), which sets the twill line at atan(25 / 15) ≈ 59°. The ridge is drawn as one smooth band across the warp yarns rather than
  * yarn by yarn, which broke it into separate dashes like a basket weave. The undyed weft shows as pale flecks in the
  * valley between ridges (where it passes over), and ring-dyed warp pales along slubs and on worn crests.
  */
 function twill(u: number, v: number): FabricSurface {
-  // Both pitches divide the tile evenly (128 ends, 72 picks), so the weave has no seam where tiles meet.
-  const warpPitch = FABRIC_TILE_MM / 128;
-  const pickPitch = FABRIC_TILE_MM / 72;
+  // Both pitches divide the tile evenly (160 ends, 96 picks), so the weave has no seam where tiles meet.
+  const warpPitch = FABRIC_TILE_MM / 160;
+  const pickPitch = FABRIC_TILE_MM / 96;
   const warp = Math.floor(u / warpPitch);
   const across = frac(u / warpPitch);
   // Position along the 4-pick repeat, constant along a twill line (v grows down the cloth, so the line rises rightward).
