@@ -94,6 +94,11 @@ R4 (speed, fit maps) → R5 (dress studio, needs a SPEC change). Full research a
   (no dart): real, and the case for a bust dart option. Later: contact shading where cloth meets the form (CLO-style
   "buckling stiffness" was tried and did not help here).
 
+- **R3 avatar started (2026-12-06):** body and garment become separate (size chart or custom body; garment drafted for
+  its own size), realistic CC0 MakeHuman body fitted to measurements, professional dress form derived from it, distance
+  field collision. Baked body files in `public/body/` (`scripts/body/bakeBody.mjs`), loader and tape measure in
+  `src/lib/body/`. Research and decisions still open: `docs/research/body-and-dress-form.md`.
+
 ## Other ideas kept for later
 
 - Tee studio: adopt the dress studio's layer switches, piece colours and stats strip.
