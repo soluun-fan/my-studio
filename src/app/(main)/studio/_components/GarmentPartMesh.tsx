@@ -22,6 +22,9 @@ type GarmentPartMeshProps = {
 /** Outline colours: the accent coral for the selected piece, a neutral ink for hover. The cloth keeps its own colour. */
 const SELECTED_OUTLINE = "#f2542d";
 const HOVER_OUTLINE = "#3a3a3a";
+/** Outline shells (m), thinner than the drape's 4 mm cloth-to-cloth gap so they never poke through neighbouring cloth. */
+const SELECTED_WIDTH = 0.0028;
+const HOVER_WIDTH = 0.0018;
 const DRAG_TOLERANCE_PX = 5;
 
 /** One clickable fabric part with a hover/selected outline, its stitching (sewn) and its seam/cut lines (flat). */
@@ -36,7 +39,7 @@ export default function GarmentPartMesh({ part, fabricHex, material, textures, s
   // Fibres scatter a paler, softer version of the dye at grazing angles (the rim of a fold), not a mirror highlight.
   const sheenTint = new Color(fabricHex).lerp(new Color("#ffffff"), 0.3).getStyle();
   // An outline, not a tint: tinting the whole piece hid the fabric colour it is meant to show.
-  const outline = isInspecting ? null : isSelected ? { color: SELECTED_OUTLINE, metres: 0.004 } : isHovered ? { color: HOVER_OUTLINE, metres: 0.0025 } : null;
+  const outline = isInspecting ? null : isSelected ? { color: SELECTED_OUTLINE, metres: SELECTED_WIDTH } : isHovered ? { color: HOVER_OUTLINE, metres: HOVER_WIDTH } : null;
   useEffect(() => {
     if (isInspecting) document.body.style.cursor = "";
     return () => { document.body.style.cursor = ""; };

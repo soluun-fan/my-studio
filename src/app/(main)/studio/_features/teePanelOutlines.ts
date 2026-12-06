@@ -24,7 +24,7 @@ function loop(key: string, parts: LoopPart[]): PanelOutline {
 
 /**
  * Outlines of every tee piece, sampled about `spacing` metres apart, with seams sampled identically on both sides
- * (the longer side sets the count, so eased edges gather evenly). `curves` come from `teeEdgeCurves` (cm); the
+ * (the longer side sets the count, so eased edges gather evenly between notches). `curves` come from `teeEdgeCurves` (cm); the
  * neckband is `bandLength` × `bandWidth` metres and its long edge is sewn round the neckline from centre back.
  */
 export function teePanelOutlines(curves: Record<string, Point[]>, bandLength: number, bandWidth: number, spacing: number) {
@@ -33,7 +33,9 @@ export function teePanelOutlines(curves: Record<string, Point[]>, bandLength: nu
   const pairs: [string, string][] = [];
   for (const side of [1, -1]) {
     pairs.push([`front.shoulder${side}`, `back.shoulder${side}`], [`front.side${side}`, `back.side${side}`]);
-    pairs.push([`front.armhole${side}`, "sleeve.capFront"], [`back.armhole${side}`, "sleeve.capBack"]);
+    for (const part of ["Top", "Low"]) {
+      pairs.push([`front.armhole${part}${side}`, `sleeve.capFront${part}`], [`back.armhole${part}${side}`, `sleeve.capBack${part}`]);
+    }
   }
   const shared: Record<string, number> = {};
   for (const [a, b] of pairs) shared[a] = shared[b] = Math.max(shared[a] ?? 0, count(a, b));
@@ -41,11 +43,15 @@ export function teePanelOutlines(curves: Record<string, Point[]>, bandLength: nu
   const edge = (name: string, reverse = false): LoopPart => ({ name, points: sampled(name, shared[name] ?? count(name)), reverse });
 
   const panels: PanelOutline[] = (["front", "back"] as const).map((id) => loop(id, [
-    edge(`${id}.neck1`), edge(`${id}.shoulder1`), edge(`${id}.armhole1`), edge(`${id}.side1`), edge(`${id}.hem`),
-    edge(`${id}.side-1`, true), edge(`${id}.armhole-1`, true), edge(`${id}.shoulder-1`, true), edge(`${id}.neck-1`, true),
+    edge(`${id}.neck1`), edge(`${id}.shoulder1`), edge(`${id}.armholeTop1`), edge(`${id}.armholeLow1`), edge(`${id}.side1`),
+    edge(`${id}.hem`), edge(`${id}.side-1`, true), edge(`${id}.armholeLow-1`, true), edge(`${id}.armholeTop-1`, true),
+    edge(`${id}.shoulder-1`, true), edge(`${id}.neck-1`, true),
   ]));
   for (const side of [1, -1]) {
-    panels.push(loop(`sleeve-${side}`, [edge("sleeve.capBack", true), edge("sleeve.capFront"), edge("sleeve.underFront"), edge("sleeve.hem"), edge("sleeve.underBack", true)]));
+    panels.push(loop(`sleeve-${side}`, [
+      edge("sleeve.capBackLow", true), edge("sleeve.capBackTop", true), edge("sleeve.capFrontTop"), edge("sleeve.capFrontLow"),
+      edge("sleeve.underFront"), edge("sleeve.hem"), edge("sleeve.underBack", true),
+    ]));
   }
 
   // Neckband: its long edge runs round the neckline from centre back via the left side (+x), shorter than the neckline.
@@ -73,8 +79,10 @@ export function teePanelOutlines(curves: Record<string, Point[]>, bandLength: nu
     const sleeve = `sleeve-${side}`;
     seams.push({ a: ["front", `front.shoulder${side}`], b: ["back", `back.shoulder${side}`] });
     seams.push({ a: ["front", `front.side${side}`], b: ["back", `back.side${side}`] });
-    seams.push({ a: ["front", `front.armhole${side}`], b: [sleeve, "sleeve.capFront"] });
-    seams.push({ a: ["back", `back.armhole${side}`], b: [sleeve, "sleeve.capBack"] });
+    for (const part of ["Top", "Low"]) {
+      seams.push({ a: ["front", `front.armhole${part}${side}`], b: [sleeve, `sleeve.capFront${part}`] });
+      seams.push({ a: ["back", `back.armhole${part}${side}`], b: [sleeve, `sleeve.capBack${part}`] });
+    }
     seams.push({ a: [sleeve, "sleeve.underFront"], b: [sleeve, "sleeve.underBack"] });
   }
   neck.forEach((name, k) => seams.push({ a: ["neckband", `band.${k}`], b: [panelOf(name) ?? "", name] }));
