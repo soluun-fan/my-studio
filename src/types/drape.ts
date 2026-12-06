@@ -46,6 +46,24 @@ export type GrainConstraints = {
 /** Each particle's tie to the top of the garment: its anchor particle, path length through the flat cloth, and that path's length as arranged. */
 export type DrapeTethers = { anchor: Uint32Array; rest: Float64Array; start: Float64Array };
 
+/**
+ * Cloth-on-cloth contact: each particle's mesh neighbourhood (`ringStart`/`ringList`, never tested: it touches the
+ * particle through the cloth) and the spatial hash of triangles, rebuilt every substep in these reused buffers.
+ */
+export type SelfContact = {
+  ringStart: Uint32Array;
+  ringList: Uint32Array;
+  /** Closest a point may come to another part of the cloth (m): about two fabric thicknesses. */
+  distance: number;
+  cellSize: number;
+  /** Start of each hash bucket in `entries` (table size + 1). */
+  cellStart: Uint32Array;
+  /** Triangle offsets (3 × triangle index) sorted by bucket; grows when needed. */
+  entries: Uint32Array;
+  /** Scratch: the particle whose neighbourhood each particle was last marked in. */
+  mark: Int32Array;
+};
+
 export type DrapeState = {
   positions: Float64Array;
   previous: Float64Array;
@@ -54,6 +72,7 @@ export type DrapeState = {
   grain: GrainConstraints;
   tethers: DrapeTethers;
   hinges: DrapeHinges;
+  contact: SelfContact;
   fabric: FabricPreset;
   /** Simulated seconds so far. */
   elapsed: number;
