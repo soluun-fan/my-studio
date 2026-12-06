@@ -1,7 +1,7 @@
 import type { FabricId } from "@/types/fabric";
 import dynamic from "next/dynamic";
 import { useDictionary } from "@/lib/i18n/useDictionary";
-import type { MannequinDisplay, MannequinPose } from "@/types/garment3d";
+import type { MannequinSettings } from "@/types/garment3d";
 import type { DraftedPattern, GarmentSpec, PieceId } from "@/types/pattern";
 import { useCameraView } from "../_features/useCameraView";
 import ExplodeToggle from "./ExplodeToggle";
@@ -17,8 +17,7 @@ type GarmentPanelProps = {
   pattern: DraftedPattern;
   fabricHex: string;
   material: FabricId;
-  mannequinDisplay: MannequinDisplay;
-  mannequinPose: MannequinPose;
+  mannequin: MannequinSettings;
   selection: {
     selectedPiece: PieceId | null;
     isExploded: boolean;
@@ -27,7 +26,7 @@ type GarmentPanelProps = {
   };
 };
 
-export default function GarmentPanel({ spec, pattern, fabricHex, material, mannequinDisplay, mannequinPose, selection }: GarmentPanelProps) {
+export default function GarmentPanel({ spec, pattern, fabricHex, material, mannequin, selection }: GarmentPanelProps) {
   const t = useDictionary();
   const camera = useCameraView();
   const isDetail = camera.view === "detail" && !selection.isExploded;
@@ -43,8 +42,7 @@ export default function GarmentPanel({ spec, pattern, fabricHex, material, manne
           spec={spec}
           pattern={pattern}
           material={material}
-          mannequinDisplay={mannequinDisplay}
-          mannequinPose={mannequinPose}
+          mannequin={mannequin}
           fabricHex={fabricHex}
           view={camera.view}
           viewRequest={camera.request}

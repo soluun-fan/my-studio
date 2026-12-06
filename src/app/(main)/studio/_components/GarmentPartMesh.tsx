@@ -36,7 +36,7 @@ export default function GarmentPartMesh({ part, fabricHex, material, textures, s
   // Fibres scatter a paler, softer version of the dye at grazing angles (the rim of a fold), not a mirror highlight.
   const sheenTint = new Color(fabricHex).lerp(new Color("#ffffff"), 0.3).getStyle();
   // An outline, not a tint: tinting the whole piece hid the fabric colour it is meant to show.
-  const outline = isInspecting ? null : isSelected ? { color: SELECTED_OUTLINE, px: 3 } : isHovered ? { color: HOVER_OUTLINE, px: 2 } : null;
+  const outline = isInspecting ? null : isSelected ? { color: SELECTED_OUTLINE, metres: 0.004 } : isHovered ? { color: HOVER_OUTLINE, metres: 0.0025 } : null;
   useEffect(() => {
     if (isInspecting) document.body.style.cursor = "";
     return () => { document.body.style.cursor = ""; };
@@ -75,8 +75,10 @@ export default function GarmentPartMesh({ part, fabricHex, material, textures, s
           side={DoubleSide}
           vertexColors
         />
-        {/* angle 0 shares the live geometry, so the outline follows the simulation. */}
-        {outline && <Outlines angle={0} screenspace thickness={outline.px} color={outline.color} />}
+        {/* angle 0 shares the live geometry, so the outline follows the simulation. Thickness is along the surface normal
+            (world space), so the shell lies behind the cloth's inside: a screen-space shell stays at the cloth's own depth
+            and showed through the inside of the shirt (neck, sleeves, hem) as dark patches. */}
+        {outline && <Outlines angle={0} thickness={outline.metres} color={outline.color} />}
       </mesh>
       <group userData={{ showWhen: "sewn" }}>
         {part.stitches.map((points, index) => (

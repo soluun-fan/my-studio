@@ -30,10 +30,7 @@ export const CAP_EASE: Record<Fit, number> = { slim: 1, regular: 0.8, oversized:
 export const CAP_EASE_OK_CM = { min: 0, max: 2 };
 /** Woven sleeves need more cap ease than knits, eased into the armhole since the cloth cannot stretch over the shoulder. */
 export const CAP_EASE_WOVEN_OK_CM = { min: 1.5, max: 3 };
-/**
- * Head circumference (cm) a pull-on neck opening must pass over: adult heads run about 54–60. Rib stretches over it;
- * a woven opening must be at least this big, or have a placket or zip.
- */
+/** Head girth (cm, adults 54–60) a pull-on woven neck must pass over; rib stretches over it. */
 export const HEAD_GIRTH_CM = 57;
 export const NECKBAND_SHARE_OK = { min: 0.85, max: 0.9 };
 export const SEAM_MATCH_TOLERANCE_CM = 0.2;
@@ -79,7 +76,6 @@ export const A4_MM = { width: 210, height: 297, margin: 10, overlap: 10 };
 /** 3D preview: neck point height on the dress form (m); allowed sleeve hang angle from vertical (set by the cap height). */
 export const VIEWER = { neckY: 1.45, sleeveAngleMinDeg: 40, sleeveAngleMaxDeg: 75, cameraDistance: 3.1, fov: 30 };
 
-/** Swatch colours. `DENIM_HEX` (Indigo) is what choosing denim switches to unless a colour was picked by hand. */
 export const FABRIC_COLORS = [
   { name: "Oat", hex: "#e6dac2" },
   { name: "White", hex: "#f2f1ec" },
@@ -91,6 +87,7 @@ export const FABRIC_COLORS = [
   { name: "Black", hex: "#232323" },
 ];
 
+/** Indigo: what choosing denim switches to unless a colour was picked by hand. */
 export const DENIM_HEX = "#2f4a72";
 
 /** Exploded view distances (m), travelled while each piece unfolds flat. Front/back along the chest axis, sleeves out to the side and down their arm, collar up. */
@@ -120,6 +117,19 @@ export const FABRIC_TEXTURE_PX = 1024;
  * `shoulder` sets only the back there: the front at shoulder height is the collarbones (bodyProfile).
  */
 export const BODY_FRONT_SHARE = { hem: 0.92, waist: 1.04, chest: 1.12, shoulder: 0.96 };
+
+/**
+ * Figure proportions by gender, relative to the original (male) form. Female: narrower shoulders, slimmer neck and arms,
+ * a bust whose fullest points stand `bust` m ahead of the centre front (at 96 cm), `bustDrop` below the underarm and
+ * `bustApart` from the centre line. `pecs` (male body), `blades` (shoulder blades, bodies only: a form's back is smooth).
+ */
+export const FIGURE = {
+  female: { shoulderWidth: 0.94, neck: 0.9, arm: 0.9, chestFront: 0.96, bust: 0.026, bustDrop: 0.035, bustApart: 0.095, pecs: 0, blades: 0.005 },
+  male: { shoulderWidth: 1, neck: 1, arm: 1, chestFront: BODY_FRONT_SHARE.chest, bust: 0, bustDrop: 0.03, bustApart: 0.1, pecs: 0.007, blades: 0.006 },
+};
+
+/** Body heights as shares of the neck point's height (≈ 82% of stature); neck column and head height in m. */
+export const BODY_PROPORTION = { crotch: 0.573, knee: 0.348, ankle: 0.049, neck: 0.085, head: 0.23 };
 
 /** Drape mesh spacing (m): CLO's "particle distance". Finer gives smaller folds and costs more time. */
 export const DRAPE_PARTICLE_DISTANCE = 0.015;

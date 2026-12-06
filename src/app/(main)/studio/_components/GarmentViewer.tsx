@@ -7,7 +7,7 @@ import { Canvas } from "@react-three/fiber";
 import { useRef } from "react";
 import type { ComponentRef } from "react";
 import { VIEWER } from "@/lib/constants";
-import type { CameraView, MannequinDisplay, MannequinPose } from "@/types/garment3d";
+import type { CameraView, MannequinSettings } from "@/types/garment3d";
 import type { DraftedPattern, GarmentSpec, PieceId } from "@/types/pattern";
 import { cameraPosition } from "../_features/cameraPosition";
 import { useTeeDrape } from "../_features/useTeeDrape";
@@ -22,8 +22,7 @@ type GarmentViewerProps = {
   pattern: DraftedPattern;
   fabricHex: string;
   material: FabricId;
-  mannequinDisplay: MannequinDisplay;
-  mannequinPose: MannequinPose;
+  mannequin: MannequinSettings;
   view: CameraView;
   viewRequest: number;
   isExploded: boolean;
@@ -33,9 +32,9 @@ type GarmentViewerProps = {
 
 export default function GarmentViewer(props: GarmentViewerProps) {
   const { spec, pattern, fabricHex, material, view, viewRequest } = props;
-  const arms = useMannequinArms(spec, pattern, props.mannequinDisplay, props.mannequinPose);
+  const arms = useMannequinArms(spec, pattern, props.mannequin);
   const garment = useTeeDrape(spec, pattern, arms);
-  const body = useMannequinGeometry(spec.measurements, garment.profile.hemY);
+  const body = useMannequinGeometry(spec.measurements, garment.profile.hemY, props.mannequin);
   const controls = useRef<ComponentRef<typeof OrbitControls>>(null);
   const centerY = (garment.profile.neckY + garment.profile.hemY) / 2;
   const isDetail = view === "detail" && !props.isExploded;
@@ -73,7 +72,7 @@ export default function GarmentViewer(props: GarmentViewerProps) {
       <directionalLight position={[1.8, 1.4, -2.4]} intensity={0.7} />
       <directionalLight position={[-1.5, 1, 2.5]} intensity={0.45} />
 
-      <MannequinModel display={props.mannequinDisplay} arms={arms} profile={body.profile} torso={body.torso} />
+      <MannequinModel figure={props.mannequin} display={props.mannequin.display} arms={arms} profile={body.profile} torso={body.torso} />
       <GarmentModel
         garment={garment}
         body={body.profile}
