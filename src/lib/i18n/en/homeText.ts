@@ -13,8 +13,6 @@ export const homeText = {
     browse: "Browse models",
     capNote: "Sleeve fits the armhole: +{ease} cm ease",
     windowTitle: "2D pattern · knit tee",
-    statsNote: "Calculated live from the sample tee’s pattern",
-    stats: { pieces: "pattern pieces", armhole: "armhole, cm", fabric: "fabric, m" },
     measureTitle: "Your measurements",
     unit: "cm",
     badge3d: "3D preview",
