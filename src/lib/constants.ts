@@ -1,4 +1,3 @@
-import type { ChartMeasurements } from "@/types/dress";
 import type { Fit, GarmentSpec, MeasurementKey, StylePreset } from "@/types/pattern";
 
 export const MEASUREMENT_FIELDS: { key: MeasurementKey; min: number; max: number }[] = [
@@ -77,15 +76,15 @@ export const A4_MM = { width: 210, height: 297, margin: 10, overlap: 10 };
 export const VIEWER = { neckY: 1.45, sleeveAngleMinDeg: 40, sleeveAngleMaxDeg: 75, cameraDistance: 3.1, fov: 30 };
 
 export const FABRIC_COLORS = [
-  { name: "Oat", hex: "#e6dac2" },
-  { name: "White", hex: "#f2f1ec" },
-  { name: "Sage", hex: "#9db89e" },
-  { name: "Lilac", hex: "#c4b5f8" },
-  { name: "Terracotta", hex: "#c46a4e" },
-  { name: "Navy", hex: "#283552" },
-  { name: "Indigo", hex: "#2f4a72" },
-  { name: "Black", hex: "#232323" },
-];
+  { id: "oat", hex: "#e6dac2" },
+  { id: "white", hex: "#f2f1ec" },
+  { id: "sage", hex: "#9db89e" },
+  { id: "lilac", hex: "#c4b5f8" },
+  { id: "terracotta", hex: "#c46a4e" },
+  { id: "navy", hex: "#283552" },
+  { id: "indigo", hex: "#2f4a72" },
+  { id: "black", hex: "#232323" },
+] as const;
 
 /** Indigo: what choosing denim switches to unless a colour was picked by hand. */
 export const DENIM_HEX = "#2f4a72";
@@ -93,18 +92,17 @@ export const DENIM_HEX = "#2f4a72";
 /** Exploded view distances (m), travelled while each piece unfolds flat. Front/back along the chest axis, sleeves out to the side and down their arm, collar up. */
 export const EXPLODE = { front: 0.3, back: 0.3, collarLift: 0.16, sleeveLateral: 0.3, sleeveAlong: 0.05 };
 
+/** Tee studio body answer (who the tee is for) in browser storage; kept apart from the design. */
+export const BODY_PROFILE = { storageKey: "uran.studio.body.v1" };
+
+/** Sleeve length (cm) from which the tee counts as long-sleeved (title, sleeve measuring hint). */
+export const LONG_SLEEVE_MIN_CM = 40;
+
+/** Tee studio autosave: browser storage key (bump the version when the saved shape changes) and the pause before saving. */
+export const SAVED_DESIGN = { storageKey: "uran.studio.design.v1", delayMs: 600 };
+
 /** Finished rib neckband width (cm); the cut band is twice this, folded. Shared by the 2D draft and the 3D collar. */
 export const NECKBAND_FINISHED_CM = 2.5;
-
-/**
- * Dress studio demo profile until saved profiles exist (M2): ALD's own worked example, high-street chart p.12,
- * size 12 (docs/drafting/measurements.md §2, fixture ALD_12_HS). In cm, as printed in the book.
- */
-export const DRESS_DEMO_PROFILE_CM: ChartMeasurements = {
-  bust: 88, waist: 68, hips: 94, backWidth: 34.4, chest: 32.4, shoulder: 12.25, neck: 37, dart: 7,
-  topArm: 28.5, wrist: 16, napeToWaist: 41, frontShoulderToWaist: 41, armscyeDepth: 21, waistToHip: 20.6,
-  waistToKnee: 58.5, waistToFloor: 104, sleeveLength: 58.5,
-};
 
 /** Side of the square fabric texture tile (mm); every yarn pitch and noise scale divides it so the tile repeats seamlessly. */
 export const FABRIC_TILE_MM = 64;
@@ -144,3 +142,6 @@ export const DRAPE_SUBSTEP = 1 / 720;
 export const DRAPE_SECONDS = 2;
 /** First part of the drape, in which pieces are eased from their arrangement to pattern size ("sewing"); not shown. */
 export const DRAPE_SEWING_SECONDS = 0.4;
+
+/** Longest tee description a `/studio?prompt=` link may carry. */
+export const STUDIO_PROMPT_MAX_CHARS = 500;

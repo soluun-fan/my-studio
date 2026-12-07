@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { DRESS_DEMO_PROFILE_CM } from "@/lib/constants";
+import { DRESS_DEMO_PROFILE_CM } from "@/lib/dress/measurements/dressDemoProfile";
 import { profileSchema } from "@/lib/dress/schema/profileSchema";
 import type { ChartMeasurements } from "@/types/dress";
 import type { Dictionary } from "@/types/i18n";

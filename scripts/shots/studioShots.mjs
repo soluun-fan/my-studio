@@ -20,17 +20,20 @@ await mkdir(folder, { recursive: true });
 const browser = await chromium.launch({ channel: "chromium", args: ["--use-angle=metal", "--enable-gpu", "--ignore-gpu-blocklist"] });
 const context = await browser.newContext({ viewport: { width: 1180, height: 860 } });
 await context.addCookies([{ name: "locale", value: "en", url: base }]);
+// A browser that has already answered "who is it for", so the first-visit dialog does not cover the studio.
+await context.addInitScript(() => window.localStorage.setItem("uran.studio.body.v1", JSON.stringify({ wearer: null })));
 const page = await context.newPage();
 await page.goto(`${base}/studio`);
 await page.getByRole("radio", { name: "3D", exact: true }).click();
-const stage = page.locator('section[aria-label="3D"]');
+await page.getByRole("tab", { name: "Style", exact: true }).click();
+const stage = page.locator('section[aria-label="3D preview"]');
 await stage.locator("canvas").waitFor();
 
 /** The stage says when the garment on screen is the one asked for. SETTLE_MS is for versions that do not say. */
 const settled = async () => {
   await page.waitForTimeout(150);
   if (process.env.SETTLE_MS) return page.waitForTimeout(Number(process.env.SETTLE_MS));
-  await page.locator('section[aria-label="3D"][aria-busy="false"]').waitFor({ timeout: LONGEST_DRAPE });
+  await page.locator('section[aria-label="3D preview"][aria-busy="false"]').waitFor({ timeout: LONGEST_DRAPE });
 };
 
 for (const { name, kind, gender } of MANNEQUINS) {

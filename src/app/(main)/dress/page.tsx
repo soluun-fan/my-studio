@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { DRESS_DEMO_PROFILE_CM } from "@/lib/constants";
+import { DRESS_DEMO_PROFILE_CM } from "@/lib/dress/measurements/dressDemoProfile";
 import { getDictionary } from "@/lib/i18n/getDictionary";
 import { getLocale } from "@/lib/i18n/getLocale";
 import { templates } from "@/lib/garment/templates";

@@ -43,6 +43,11 @@ stripping (after rewriting `@/` imports to relative `.ts` paths). A canvas chang
   (worker thread) → `drapeTee` → `settleDrape`. The browser gets finished pieces (`DrapedGarment`); `useDrapedTee` keeps the
   last garment and its mannequin on screen until the next is ready, so undraped cloth is never shown. Fabric textures are
   drawn in a browser worker (`fabricWorker`). Same request = same cloth, bit for bit: keep it deterministic.
+- **Autosave**: the tee design (spec + fabric colour picked by hand) is kept in browser storage (`useDesignAutosave`, checked
+  with `savedDesignSchema` on load); a `?model=`, `?fit=…` or `?prompt=` link wins over the saved design. Who the tee is for
+  is kept apart (`useBodyProfile`); with nothing saved, the measurement dialog opens by itself.
+- **Photo reading**: `/api/analyse-tee-photo` (`src/lib/ai/`) asks Claude for style choices only, never geometry. It needs
+  `ANTHROPIC_API_KEY`; without it the home page shows a friendly message.
 - **i18n**: Mongolian is the default. The locale is in the `locale` cookie (`setLocale` server action). Dictionaries
   live in `src/lib/i18n/{mn,en}/`, typed by `Dictionary` in `src/types/i18n.ts`. Server components use
   `getLocale`/`getDictionary`; client components use `useDictionary` under `DictionaryProvider`. Add every new UI

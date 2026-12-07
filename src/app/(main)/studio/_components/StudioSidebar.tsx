@@ -1,7 +1,7 @@
 import type { FabricId } from "@/types/fabric";
 import type { MannequinSettings } from "@/types/garment3d";
 import { useState } from "react";
-import type { GarmentSpec, MeasurementKey, PromptTag, SewingStep, StyleOptions, YardageEstimate } from "@/types/pattern";
+import type { GarmentSpec, MeasurementKey, PromptTag, SewingStep, StyleOptions, Wearer, YardageEstimate } from "@/types/pattern";
 import CustomizePanel from "./CustomizePanel";
 import MeasurePanel from "./MeasurePanel";
 import PromptAnalyzer from "./PromptAnalyzer";
@@ -23,7 +23,9 @@ type StudioSidebarProps = {
     analyze: () => void;
     applyPreset: (spec: GarmentSpec, prompt: string) => void;
   };
+  wearer: Wearer | null;
   onMeasurement: (key: MeasurementKey, value: number) => void;
+  onOpenMeasureDialog: () => void;
   onStyle: <K extends keyof StyleOptions>(key: K, value: StyleOptions[K]) => void;
   onFabric: (hex: string) => void;
   onMaterial: (value: FabricId) => void;
@@ -32,7 +34,7 @@ type StudioSidebarProps = {
 
 export default function StudioSidebar(props: StudioSidebarProps) {
   const { spec, analyzer } = props;
-  const [tab, setTab] = useState<SidebarTab>("customize");
+  const [tab, setTab] = useState<SidebarTab>("measure");
 
   return (
     <aside className="flex flex-col border-line bg-surface lg:min-h-0 lg:border-r">
@@ -51,7 +53,7 @@ export default function StudioSidebar(props: StudioSidebarProps) {
         {tab === "customize" && (
           <CustomizePanel material={props.material} onMaterial={props.onMaterial} mannequin={props.mannequin} onMannequin={props.onMannequin} style={spec.style} fabricHex={props.fabricHex} onChange={props.onStyle} onFabric={props.onFabric} />
         )}
-        {tab === "measure" && <MeasurePanel measurements={spec.measurements} onChange={props.onMeasurement} />}
+        {tab === "measure" && <MeasurePanel measurements={spec.measurements} wearer={props.wearer} onChange={props.onMeasurement} onOpenDialog={props.onOpenMeasureDialog} />}
         {tab === "sewing" && <SewingPanel steps={props.steps} yardage={props.yardage} />}
       </div>
     </aside>
