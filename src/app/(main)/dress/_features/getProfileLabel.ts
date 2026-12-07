@@ -1,4 +1,4 @@
-import { DRESS_DEMO_PROFILE_CM } from "@/lib/constants";
+import { DRESS_DEMO_PROFILE_CM } from "@/lib/dress/measurements/dressDemoProfile";
 import type { ChartMeasurements } from "@/types/dress";
 
 type Labels = { sampleProfile: string; customProfile: string };

@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { draftCloseBodice } from "@/lib/dress/blocks/closeBodice/draftCloseBodice";
 import { distance } from "@/lib/dress/geometry/distance";
 import { measurementsCmToMm } from "@/lib/dress/measurements/measurementsCmToMm";
-import { DRESS_DEMO_PROFILE_CM } from "@/lib/constants";
+import { DRESS_DEMO_PROFILE_CM } from "@/lib/dress/measurements/dressDemoProfile";
 import { waistShapingAmounts } from "@/lib/dress/modules/bodice/waistShapingAmounts";
 
 // docs/drafting/bodice-block.md §5: golden values for ALD_12_HS, ±0.5 mm on straight steps.

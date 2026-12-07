@@ -1,0 +1,30 @@
+/** Home page "photo → pattern" card: upload a tee photo, a link or a description and open the drafted pattern. */
+export const photoText = {
+  tabs: { photo: "Photo", link: "Image link", describe: "Describe" },
+  drop: "Drop a photo or a screenshot here",
+  dropHint: "or click to choose · JPG, PNG or WebP · you can also paste (Ctrl/Cmd + V)",
+  remove: "Remove photo",
+  linkLabel: "Link to an image of the tee",
+  linkPlaceholder: "https://…/tee.jpg",
+  linkHint: "Use a direct link to the picture (right-click the image → Copy image address).",
+  describeLabel: "Describe the tee",
+  describePlaceholder: "e.g. oversized long-sleeve crew neck, cropped",
+  submit: "Make my pattern",
+  reading: "Reading your tee…",
+  opening: "Opening your pattern…",
+  examples: "Try an example:",
+  note: "Uran’s AI reads the cut (fit, neckline, sleeve and length) from your picture, then drafts the knit tee pattern from your measurements. Your picture is only used to make your pattern and is not stored.",
+  notTee:
+    "This doesn’t look like a knit T-shirt. Uran drafts knit tees for now, so the pattern will be the closest tee.",
+  openAnyway: "Open the closest tee",
+  errors: {
+    decode: "This file can’t be opened as a picture. Try a JPG or PNG.",
+    not_configured: "The AI isn’t set up on this server yet. Try a model below instead.",
+    bad_image: "We couldn’t read that picture. Try another photo or link.",
+    bad_request: "Add a photo, a link or a description first.",
+    busy: "The AI is busy right now. Please try again in a minute.",
+    refused: "The AI couldn’t read this picture. Try a photo of just the tee.",
+    unreadable: "The AI couldn’t read this picture. Try a clearer photo.",
+    failed: "Something went wrong. Please try again.",
+  },
+};

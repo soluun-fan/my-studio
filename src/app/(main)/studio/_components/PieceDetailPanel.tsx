@@ -1,0 +1,59 @@
+import { X } from "lucide-react";
+import { fillTemplate } from "@/lib/i18n/fillTemplate";
+import { useDictionary } from "@/lib/i18n/useDictionary";
+import type { PieceDetails } from "../_features/pieceDetails";
+
+type PieceDetailPanelProps = { details: PieceDetails; onClose: () => void };
+
+/** Card for the piece selected in 2D or 3D: how to cut it, its size, fabric used, measurements and matching seams. */
+export default function PieceDetailPanel({ details, onClose }: PieceDetailPanelProps) {
+  const dictionary = useDictionary();
+  const t = dictionary.studio.detail;
+  const labels = dictionary.pattern;
+  const { piece, seams } = details;
+  const rows = [
+    { label: t.cut, value: labels.cut[piece.cut] },
+    { label: t.size, value: fillTemplate(t.sizeValue, { width: details.widthCm.toFixed(1), height: details.heightCm.toFixed(1) }) },
+    { label: t.fabric, value: fillTemplate(t.fabricValue, { area: details.fabricM2.toFixed(2) }) },
+  ];
+  const seamText =
+    seams.kind === "neckline"
+      ? fillTemplate(t.neckline, { length: seams.length.toFixed(1) })
+      : fillTemplate(dictionary.studio.canvas.fitNote, { armhole: seams.armhole.toFixed(1), cap: seams.cap.toFixed(1) });
+
+  return (
+    <aside
+      aria-label={t.title}
+      className="absolute top-14 left-3 z-20 w-64 max-w-[calc(100%-1.5rem)] rounded-md border border-line bg-surface/95 text-[12.5px] text-ink shadow-lg backdrop-blur"
+    >
+      <header className="flex items-center justify-between gap-2 border-b border-line px-3 py-2">
+        <div className="min-w-0">
+          <p className="text-[11px] text-ink-3">{t.title}</p>
+          <h2 className="truncate text-[13px] font-semibold tracking-wide">{labels.pieces[piece.id]}</h2>
+        </div>
+        <button type="button" onClick={onClose} aria-label={t.close} title={t.close} className="flex size-7 items-center justify-center rounded text-ink-2 hover:bg-surface-2 hover:text-ink">
+          <X className="size-4" aria-hidden />
+        </button>
+      </header>
+      <dl className="space-y-1.5 px-3 py-2.5">
+        {rows.map((row) => (
+          <div key={row.label} className="flex justify-between gap-3">
+            <dt className="text-ink-3">{row.label}</dt>
+            <dd className="text-right font-medium">{row.value}</dd>
+          </div>
+        ))}
+      </dl>
+      <p className="border-t border-line px-3 py-2 text-[11.5px] text-ink-2">{fillTemplate(labels.allowance, { sa: piece.allowance })}</p>
+      <section className="border-t border-line px-3 py-2.5">
+        <h3 className="mb-1.5 text-[11px] font-semibold text-ink-3 uppercase">{t.measurements}</h3>
+        <ul className="space-y-1">
+          {details.dimensions.map((dimension) => (
+            <li key={dimension.kind}>{fillTemplate(labels.dims[dimension.kind], { value: dimension.value.toFixed(1) })}</li>
+          ))}
+        </ul>
+        <h3 className="mt-2.5 mb-1 text-[11px] font-semibold text-ink-3 uppercase">{t.seams}</h3>
+        <p className="text-ink-2">{seamText}</p>
+      </section>
+    </aside>
+  );
+}

@@ -12,6 +12,7 @@
     "shots": "node scripts/shots/studioShots.mjs"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.17.0",
     "@kninnug/constrainautor": "^4.1.0",
     "@react-three/drei": "^10.7.9",
     "@react-three/fiber": "^9.8.2",
@@ -20,6 +21,7 @@
     "next": "16.4.6",
     "react": "19.3.0",
     "react-dom": "19.3.0",
+    "server-only": "^0.0.1",
     "three": "^0.187.0",
     "zod": "^4.6.7"
   },

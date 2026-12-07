@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { draftEasyBodice } from "@/lib/dress/blocks/easyBodice/draftEasyBodice";
 import { distance } from "@/lib/dress/geometry/distance";
 import { measurementsCmToMm } from "@/lib/dress/measurements/measurementsCmToMm";
-import { DRESS_DEMO_PROFILE_CM } from "@/lib/constants";
+import { DRESS_DEMO_PROFILE_CM } from "@/lib/dress/measurements/dressDemoProfile";
 
 // docs/drafting/bodice-block.md §2 formulas worked for ALD_12_HS (the book gives no golden list for p.18).
 const TOLERANCE_MM = 0.5;

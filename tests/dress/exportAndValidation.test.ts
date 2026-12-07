@@ -7,7 +7,7 @@ import { edgeLength } from "@/lib/dress/pattern/edgeLength";
 import { templates } from "@/lib/garment/templates";
 import { getDictionary } from "@/lib/i18n/getDictionary";
 import { projectSchema } from "@/lib/projects/projectSchema";
-import { DRESS_DEMO_PROFILE_CM } from "@/lib/constants";
+import { DRESS_DEMO_PROFILE_CM } from "@/lib/dress/measurements/dressDemoProfile";
 import { exportPatternSvg } from "@/app/(main)/dress/_features/exportPatternSvg";
 import { buildPatternPrint } from "@/app/(main)/dress/_features/buildPatternPrint";
 import { getProfileLabel } from "@/app/(main)/dress/_features/getProfileLabel";
