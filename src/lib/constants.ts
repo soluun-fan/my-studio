@@ -92,3 +92,25 @@ export const SAVED_DESIGN = { storageKey: "uran.studio.design.v1", delayMs: 600 
 /** Finished rib neckband width (cm); the cut band is twice this, folded. Shared by the 2D draft and the 3D collar. */
 export const NECKBAND_FINISHED_CM = 2.5;
 
+
+/** AI photo reading. The model reads a photo into style choices only; it never produces geometry. */
+export const AI_SETTINGS = {
+  model: "claude-opus-5-5",
+  effort: "medium",
+  maxOutputTokens: 4096,
+  /** Claude's per-image limit; the browser downscales first, so real uploads stay far below it. */
+  maxImageBytes: 5_000_000,
+  imageTypes: ["image/jpeg", "image/png", "image/webp", "image/gif"],
+  /** Long edge the browser downscales photos to (Claude resizes anything larger anyway). */
+  photoLongEdgePx: 1568,
+  maxUrlChars: 2000,
+} as const;
+
+/** Tee photo reading: centimetres for the named lengths the AI returns (same values as the text prompt). */
+export const TEE_PHOTO_LENGTHS_CM = {
+  sleeve: { short: 22, three_quarter: 42, long: 60 },
+  body: { cropped: 52, longline: 84 },
+} as const;
+
+/** Longest tee description a `/studio?prompt=` link may carry. */
+export const STUDIO_PROMPT_MAX_CHARS = 500;

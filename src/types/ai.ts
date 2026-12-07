@@ -1,0 +1,9 @@
+import type { z } from "zod";
+import type { teePhotoReadingSchema } from "@/lib/ai/schema/teePhotoReadingSchema";
+
+export type TeePhotoReading = z.infer<typeof teePhotoReadingSchema>;
+
+/** Error codes the AI routes return; the UI turns them into friendly, translated messages. */
+export type AiErrorCode = "not_configured" | "bad_image" | "bad_request" | "busy" | "refused" | "unreadable" | "failed";
+
+export type AiResult<Data> = { ok: true; data: Data } | { ok: false; code: AiErrorCode | "cancelled" };
