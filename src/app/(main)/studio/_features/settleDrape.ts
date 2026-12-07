@@ -9,6 +9,7 @@ import { armPlateLimb } from "./armPlateLimb";
 import { buildTeeDrape } from "./buildTeeDrape";
 import { mannequinRigs } from "./mannequinRigs";
 import { mannequinTorso } from "./mannequinTorso";
+import { sleeveSupport } from "./sleeveSupport";
 
 /**
  * Drafts the tee, sews it round the mannequin and lets the cloth fall until it rests. Takes seconds of pure computation
@@ -22,7 +23,9 @@ export function settleDrape({ spec, fabric, mannequin }: DrapeRequest) {
   const { armpitY, hemY } = tee.profile;
   const body = mannequinTorso(spec.measurements, hemY, mannequin);
   const limbs = [...armLimbs(arms, armpitY), ...plates.map((plate) => armPlateLimb(plate, armpitY))];
+  const isBareTorso = mannequin.kind === "form" && mannequin.display === "torso";
+  const caps = isBareTorso ? mannequinRigs(spec, pattern, { ...mannequin, display: "shoulders" }).plates.map((cap) => armPlateLimb(cap, armpitY)) : [];
   const state = createDrapeState(tee.mesh, FABRIC_PRESETS[fabric]);
-  while (state.elapsed < DRAPE_SECONDS) stepDrape(state, body, limbs, DRAPE_SUBSTEP);
+  while (state.elapsed < DRAPE_SECONDS) stepDrape(state, body, isBareTorso ? sleeveSupport(caps, state.elapsed) : limbs, DRAPE_SUBSTEP);
   return { tee, body, positions: state.positions };
 }

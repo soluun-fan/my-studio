@@ -24,7 +24,7 @@ export const drapeRequestSchema: z.ZodType<DrapeRequest> = z.object({
   mannequin: z.object({
     kind: z.enum(["form", "body"]),
     gender: z.enum(["female", "male"]),
-    display: z.enum(["shoulders", "full", "none"]),
+    display: z.enum(["torso", "shoulders", "full", "none"]),
     pose: z.enum(["relaxed", "hands_on_hips", "crossed"]),
   }),
 });

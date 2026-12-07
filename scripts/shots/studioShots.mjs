@@ -7,8 +7,9 @@ import { chromium } from "playwright";
 const [label = "latest", base = "http://localhost:3000"] = process.argv.slice(2);
 const FABRICS = ["jersey", "poplin", "linen", "denim", "wool", "silk", "satin"];
 const MANNEQUINS = [
-  { name: "form", kind: "form", gender: "male" },
-  { name: "body", kind: "body", gender: "female" },
+  { name: "form", kind: "form", gender: "male", display: "shoulders" },
+  { name: "torso", kind: "form", gender: "male", display: "torso" },
+  { name: "body", kind: "body", gender: "female", display: "full" },
 ];
 const VIEWS = ["Front", "Side", "Back"];
 /** Time (ms) for the camera to glide to a view, and the longest a drape may take. */
@@ -36,9 +37,10 @@ const settled = async () => {
   await page.locator('section[aria-label="3D preview"][aria-busy="false"]').waitFor({ timeout: LONGEST_DRAPE });
 };
 
-for (const { name, kind, gender } of MANNEQUINS) {
+for (const { name, kind, gender, display } of MANNEQUINS) {
   await page.locator('select[id$="-kind"]').selectOption(kind);
   await page.locator('select[id$="-gender"]').selectOption(gender);
+  await page.locator('select[id$="-display"]').selectOption(display);
   const files = [];
   for (const fabric of FABRICS) {
     await page.getByLabel("Material", { exact: true }).selectOption(fabric);
