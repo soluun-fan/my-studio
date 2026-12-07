@@ -1,16 +1,14 @@
 import type { Dictionary } from "@/types/i18n";
-import ChatBubbleIcon from "./illustrations/ChatBubbleIcon";
 import DressFormIcon from "./illustrations/DressFormIcon";
 import EnvelopeIcon from "./illustrations/EnvelopeIcon";
 import PatternPaperIcon from "./illustrations/PatternPaperIcon";
 import Sticker from "./illustrations/Sticker";
-import TapeMeasureIcon from "./illustrations/TapeMeasureIcon";
 import TornEdge from "./illustrations/TornEdge";
 import WashiTape from "./illustrations/WashiTape";
 import SectionHeading from "./SectionHeading";
 
 /** One illustration per feature, in the same order as `home.features.items`. */
-const ICONS = [DressFormIcon, TapeMeasureIcon, ChatBubbleIcon, PatternPaperIcon, EnvelopeIcon];
+const ICONS = [DressFormIcon, PatternPaperIcon, EnvelopeIcon];
 const TILTS = ["-rotate-1", "rotate-[0.8deg]", "-rotate-[0.5deg]", "rotate-[0.6deg]", "-rotate-[1.2deg]", "rotate-[0.4deg]"];
 const TAPES = ["coral", "blue", "green"] as const;
 

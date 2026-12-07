@@ -54,7 +54,16 @@ export default function PhotoDropArea({ previewUrl, onFile, onRemove, text }: Ph
       <ImagePlus aria-hidden className="mb-1 size-9 text-accent" />
       <span className="text-[15.5px] font-semibold text-ink">{text.drop}</span>
       <span className="max-w-sm text-[12.5px] leading-relaxed text-ink-3">{text.dropHint}</span>
-      <input type="file" accept="image/*" className="sr-only" onChange={(event) => pick(event.target.files)} />
+      <input
+        type="file"
+        accept="image/*"
+        className="sr-only"
+        onChange={(event) => {
+          pick(event.currentTarget.files);
+          // Let the user retry the same file after a decode error.
+          event.currentTarget.value = "";
+        }}
+      />
     </label>
   );
 }
