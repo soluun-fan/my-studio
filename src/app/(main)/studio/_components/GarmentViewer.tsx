@@ -11,6 +11,7 @@ import type { CameraView, MannequinSettings } from "@/types/garment3d";
 import type { DraftedPattern, GarmentSpec, PieceId } from "@/types/pattern";
 import { cameraPosition } from "../_features/cameraPosition";
 import { useTeeDrape } from "../_features/useTeeDrape";
+import { useArmPlates } from "../_features/useArmPlates";
 import { useMannequinArms } from "../_features/useMannequinArms";
 import { useMannequinGeometry } from "../_features/useMannequinGeometry";
 import CameraRig from "./CameraRig";
@@ -33,6 +34,7 @@ type GarmentViewerProps = {
 export default function GarmentViewer(props: GarmentViewerProps) {
   const { spec, pattern, fabricHex, material, view, viewRequest } = props;
   const arms = useMannequinArms(spec, pattern, props.mannequin);
+  const plates = useArmPlates(spec, pattern, props.mannequin);
   const garment = useTeeDrape(spec, pattern, arms);
   const body = useMannequinGeometry(spec.measurements, garment.profile.hemY, props.mannequin);
   const controls = useRef<ComponentRef<typeof OrbitControls>>(null);
@@ -72,11 +74,12 @@ export default function GarmentViewer(props: GarmentViewerProps) {
       <directionalLight position={[1.8, 1.4, -2.4]} intensity={0.7} />
       <directionalLight position={[-1.5, 1, 2.5]} intensity={0.45} />
 
-      <MannequinModel figure={props.mannequin} display={props.mannequin.display} arms={arms} profile={body.profile} torso={body.torso} />
+      <MannequinModel figure={props.mannequin} display={props.mannequin.display} arms={arms} plates={plates} profile={body.profile} torso={body.torso} />
       <GarmentModel
         garment={garment}
         body={body.profile}
         arms={arms}
+        plates={plates}
         material={material}
         isInspecting={isDetail}
         fabricHex={fabricHex}

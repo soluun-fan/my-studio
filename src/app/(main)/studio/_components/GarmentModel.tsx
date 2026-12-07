@@ -12,6 +12,7 @@ type GarmentModelProps = {
   garment: ReturnType<typeof useTeeDrape>;
   body: TorsoProfile;
   arms: ArmRig[];
+  plates: ArmRig[];
   fabricHex: string;
   material: FabricId;
   isInspecting: boolean;
@@ -20,10 +21,10 @@ type GarmentModelProps = {
   onPick: (piece: PieceId) => void;
 };
 
-export default function GarmentModel({ garment, body, arms, fabricHex, material, isInspecting, isExploded, selectedPiece, onPick }: GarmentModelProps) {
+export default function GarmentModel({ garment, body, arms, plates, fabricHex, material, isInspecting, isExploded, selectedPiece, onPick }: GarmentModelProps) {
   const cloth = useFabricTextures(FABRIC_PRESETS[material].weave, fabricHex);
   const rib = useFabricTextures("rib", fabricHex);
-  const simulation = useDrapeSimulation(garment, body, arms, material, isExploded);
+  const simulation = useDrapeSimulation(garment, body, arms, plates, material, isExploded);
 
   return (
     <group>
