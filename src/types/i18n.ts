@@ -1,4 +1,5 @@
 import type { homeText } from "@/lib/i18n/en/homeText";
+import type { photoText } from "@/lib/i18n/en/photoText";
 import type { patternText } from "@/lib/i18n/en/patternText";
 import type { sewingText } from "@/lib/i18n/en/sewingText";
 import type { studioText } from "@/lib/i18n/en/studioText";
@@ -12,4 +13,5 @@ export type Dictionary = {
   sewing: typeof sewingText;
   pattern: typeof patternText;
   wizard: typeof wizardText;
+  photo: typeof photoText;
 };
