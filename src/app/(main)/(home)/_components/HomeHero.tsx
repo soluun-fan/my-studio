@@ -3,7 +3,6 @@ import { ArrowRight } from "lucide-react";
 import { DEFAULT_SPEC, STYLE_PRESETS } from "@/lib/constants";
 import type { Dictionary } from "@/types/i18n";
 import { heroStats } from "../_features/heroStats";
-import HeroStats from "./HeroStats";
 import Squiggle from "./illustrations/Squiggle";
 import HeroVisual from "./HeroVisual";
 import PhotoPatternCard from "./PhotoPatternCard";
@@ -54,7 +53,6 @@ export default function HomeHero({ text, measurementLabels, patternText, photoTe
               {text.browse}
             </a>
           </div>
-          <HeroStats stats={stats} text={text} />
         </div>
 
         <HeroVisual spec={DEFAULT_SPEC} capEaseCm={stats.capEaseCm} text={text} measurementLabels={measurementLabels} patternText={patternText} />
