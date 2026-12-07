@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { DEFAULT_SPEC, STYLE_PRESETS } from "@/lib/constants";
 import { draftPattern } from "@/lib/pattern/draftPattern";
 import { buildTeeDrape } from "@/app/(main)/studio/_features/buildTeeDrape";
+import { drapedPartGeometry } from "@/app/(main)/studio/_features/drapedPartGeometry";
 import { drapeTee } from "@/app/(main)/studio/_features/drapeTee";
 import { mannequinRigs } from "@/app/(main)/studio/_features/mannequinRigs";
 import type { DrapeRequest } from "@/types/drape";
@@ -61,5 +62,11 @@ describe("the garment sent to the browser", () => {
       expect([...part.position, ...part.flat, ...part.uv, ...part.stitches.flat()].every(Number.isFinite)).toBe(true);
       expect(part.stitches.length > 0).toBe(part.key !== "neckband");
     }
+  }, 120000);
+});
+
+describe("shadows are cast, never painted on the cloth (2026-12-07: crease marks stayed on the pieces laid flat)", () => {
+  it("no piece carries its own light and dark", () => {
+    for (const part of drapeTee(REQUESTS[0][1]).parts) expect(drapedPartGeometry(part).hasAttribute("color")).toBe(false);
   }, 120000);
 });
