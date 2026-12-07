@@ -92,7 +92,8 @@ export const studioText: Dictionary["studio"] = {
     selected: "Сонгосон:",
     explode: "Хэсгүүдийг салгах",
     assemble: "Нийлүүлэх",
-    note: "3D нь ойролцоо харагдац юм.", front: "Урд", side: "Хажуу", back: "Ар", reset: "Буцаах", loading: "3D ачаалж байна…" },
+    fitting: "Хувцсыг өмсгөж байна…", fittingFailed: "Хувцсыг өмсгөж чадсангүй.", retry: "Дахин оролдох",
+    front: "Урд", side: "Хажуу", back: "Ар", reset: "Буцаах" },
   exportMessages: {
     svgDone: "SVG бодит хэмжээгээр татагдлаа (1 нэгж = 1 см).",
     svgError: "SVG үүсгэж чадсангүй. Дахин оролдоно уу.",

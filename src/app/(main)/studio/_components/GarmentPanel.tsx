@@ -4,7 +4,9 @@ import { useDictionary } from "@/lib/i18n/useDictionary";
 import type { MannequinSettings } from "@/types/garment3d";
 import type { DraftedPattern, GarmentSpec, PieceId } from "@/types/pattern";
 import { useCameraView } from "../_features/useCameraView";
+import { useDrapedTee } from "../_features/useDrapedTee";
 import ExplodeToggle from "./ExplodeToggle";
+import FittingStatus from "./FittingStatus";
 import ViewerControls from "./ViewerControls";
 import ViewerLoading from "./ViewerLoading";
 import FabricDetailToggle from "./FabricDetailToggle";
@@ -29,6 +31,7 @@ type GarmentPanelProps = {
 export default function GarmentPanel({ spec, pattern, fabricHex, material, mannequin, selection }: GarmentPanelProps) {
   const t = useDictionary();
   const camera = useCameraView();
+  const { scene, isFitting, hasFailed, retry } = useDrapedTee(spec, pattern, material, mannequin);
   const isDetail = camera.view === "detail" && !selection.isExploded;
   const toggleDetail = () => {
     if (selection.isExploded) selection.toggleExploded();
@@ -36,13 +39,11 @@ export default function GarmentPanel({ spec, pattern, fabricHex, material, manne
   };
 
   return (
-    <section aria-label="3D" className="stage relative min-h-[60vh] min-w-0 flex-1 lg:min-h-0">
+    <section aria-label="3D" aria-busy={isFitting} className="stage relative min-h-[60vh] min-w-0 flex-1 lg:min-h-0">
       <div className="absolute inset-0">
         <GarmentViewer
-          spec={spec}
-          pattern={pattern}
+          scene={scene}
           material={material}
-          mannequin={mannequin}
           fabricHex={fabricHex}
           view={camera.view}
           viewRequest={camera.request}
@@ -60,6 +61,7 @@ export default function GarmentPanel({ spec, pattern, fabricHex, material, manne
             {t.studio.viewer.selected} {t.pattern.pieces[selection.selectedPiece]}
           </p>
         )}
+        <FittingStatus isFitting={isFitting} hasFailed={hasFailed} onRetry={retry} />
       </div>
       <ViewerControls active={camera.view} onSelect={camera.showView} />
       <FabricDetailToggle active={isDetail} onToggle={toggleDetail} />

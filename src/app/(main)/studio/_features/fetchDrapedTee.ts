@@ -1,0 +1,8 @@
+import type { DrapedGarment, DrapeRequest } from "@/types/drape";
+
+/** Asks the server for the draped tee. Throws when it could not be draped, or when `signal` cancels it. */
+export async function fetchDrapedTee(request: DrapeRequest, signal: AbortSignal): Promise<DrapedGarment> {
+  const response = await fetch("/studio/drape", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(request), signal });
+  if (!response.ok) throw new Error(`Drape request failed (${response.status})`);
+  return response.json();
+}

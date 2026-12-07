@@ -1,21 +1,18 @@
 import type { BufferAttribute } from "three";
 import type { MeshedPanel, StitchBinding } from "@/types/drape";
 import type { GarmentPart } from "@/types/garment3d";
-import { foldShade } from "./foldShade";
 
 /** Threads float this far (m) off the cloth so they never sink into it. */
 const THREAD_LIFT = 0.0007;
 
-/** Copies the cloth particles into each piece's render mesh, shades its folds, and moves its threads with it. */
+/** Copies the settled cloth particles into each piece's mesh and lays its threads on it. */
 export function updateDrapeParts(positions: Float64Array, parts: GarmentPart[], panels: MeshedPanel[], stitches: StitchBinding[][]) {
   parts.forEach((part, k) => {
     const attribute = part.geometry.getAttribute("position") as BufferAttribute;
     panels[k].particleOf.forEach((particle, local) => {
       attribute.setXYZ(local, positions[particle * 3], positions[particle * 3 + 1], positions[particle * 3 + 2]);
     });
-    attribute.needsUpdate = true;
     part.geometry.computeVertexNormals();
-    foldShade(part.geometry);
     part.geometry.computeBoundingSphere();
     const normal = part.geometry.getAttribute("normal") as BufferAttribute;
     // Which face of the piece is its outside: the one its normals mostly turn away from its own centre (a sleeve wraps

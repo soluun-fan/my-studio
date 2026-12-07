@@ -1,0 +1,70 @@
+import { availableParallelism } from "node:os";
+import type { Worker } from "node:worker_threads";
+import type { DrapeRequest } from "@/types/drape";
+
+/** Workers at most, leaving the machine a couple of cores for everything else. */
+const MOST_WORKERS = 4;
+/** An idle worker is kept this long (ms): a warm one drapes faster, but holds memory. */
+const IDLE_MS = 60_000;
+/** A drape takes seconds; a worker silent for this long (ms) is stuck and is replaced. */
+const STUCK_MS = 60_000;
+
+/** A few server threads that drape garments, started when needed and closed after a minute without work. */
+export class DrapeWorkerPool {
+  readonly size = Math.max(2, Math.min(MOST_WORKERS, availableParallelism() - 2));
+  private readonly idle: { worker: Worker; timer: NodeJS.Timeout }[] = [];
+  private busy = 0;
+
+  constructor(private readonly startWorker: () => Worker) {}
+
+  get free() {
+    return this.size - this.busy;
+  }
+
+  /** Drapes one request on a free worker. Call only while `free` is above zero. */
+  async drape(request: DrapeRequest): Promise<string> {
+    const worker = this.take();
+    this.busy++;
+    // Only our own listeners are removed afterwards: the worker keeps its built-in ones, without which it goes deaf.
+    const done = new AbortController();
+    try {
+      const garment = await new Promise<string>((resolve, reject) => {
+        const onExit = () => reject(new Error("The drape worker stopped"));
+        const timer = setTimeout(() => reject(new Error("The drape worker is stuck")), STUCK_MS);
+        worker.once("message", resolve).once("error", reject).once("exit", onExit);
+        done.signal.addEventListener("abort", () => {
+          clearTimeout(timer);
+          worker.off("message", resolve).off("error", reject).off("exit", onExit);
+        });
+        worker.postMessage(request);
+      });
+      done.abort();
+      this.rest(worker);
+      return garment;
+    } catch (error) {
+      done.abort();
+      void worker.terminate();
+      throw error;
+    } finally {
+      this.busy--;
+    }
+  }
+
+  private take(): Worker {
+    const rested = this.idle.pop();
+    if (!rested) return this.startWorker();
+    clearTimeout(rested.timer);
+    rested.worker.ref();
+    return rested.worker;
+  }
+
+  private rest(worker: Worker) {
+    worker.unref();
+    const timer = setTimeout(() => {
+      this.idle.splice(this.idle.findIndex((rested) => rested.worker === worker), 1);
+      void worker.terminate();
+    }, IDLE_MS);
+    timer.unref();
+    this.idle.push({ worker, timer });
+  }
+}

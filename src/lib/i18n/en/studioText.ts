@@ -90,7 +90,8 @@ export const studioText = {
     selected: "Selected:",
     explode: "Separate pieces",
     assemble: "Put together",
-    note: "3D is a preview, not an exact fit.", front: "Front", side: "Side", back: "Back", reset: "Reset view", loading: "Loading 3D…" },
+    fitting: "Fitting the garment…", fittingFailed: "Could not fit the garment.", retry: "Try again",
+    front: "Front", side: "Side", back: "Back", reset: "Reset view" },
   exportMessages: {
     svgDone: "SVG downloaded at true scale (1 unit = 1 cm).",
     svgError: "Could not create the SVG. Try again.",

@@ -36,7 +36,8 @@ export function createDrapeState(mesh: DrapeMesh, fabric: FabricPreset): DrapeSt
   const rings = meshRings(triangles, count, CONTACT_RINGS);
   const contact = {
     ringStart: rings.start, ringList: rings.list, distance: CONTACT_DISTANCE, cellSize: CONTACT_CELL,
-    cellStart: new Uint32Array(HASH_SIZE + 1), entries: new Uint32Array(triangles.length * 4), mark: new Int32Array(count).fill(-1),
+    cellStart: new Uint32Array(HASH_SIZE + 1), entries: new Uint32Array(triangles.length * 4),
+    boxes: new Int32Array(triangles.length * 2), mark: new Int32Array(count).fill(-1),
   };
   return {
     positions: mesh.positions.slice(),

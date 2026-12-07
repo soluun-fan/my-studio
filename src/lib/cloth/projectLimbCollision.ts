@@ -1,6 +1,8 @@
 import type { ClothLimb } from "@/types/cloth";
 
 const CLEARANCE = 0.006;
+/** Rounding slack on the squared quick reject: points this clearly outside need no exact distance. */
+const SURELY = 1 + 1e-9;
 
 /**
  * Pushes a cloth point out of the mannequin's limbs (tapered capsules). Sleeve cloth surrounds the arm, so it is
@@ -15,8 +17,9 @@ export function projectLimbCollision(points: Float64Array | Float32Array, i: num
     const t = Math.min(1, Math.max(0, ((points[i] - limb.ax) * ex + (points[i + 1] - limb.ay) * ey + (points[i + 2] - limb.az) * ez) / lengthSq));
     const cx = limb.ax + ex * t, cy = limb.ay + ey * t, cz = limb.az + ez * t;
     let nx = points[i] - cx, ny = points[i + 1] - cy, nz = points[i + 2] - cz;
-    const distance = Math.hypot(nx, ny, nz);
     const radius = limb.ra + (limb.rb - limb.ra) * t + CLEARANCE;
+    if (nx * nx + ny * ny + nz * nz > radius * radius * SURELY) continue;
+    const distance = Math.hypot(nx, ny, nz);
     if (distance >= radius) continue;
     if (distance < 1e-9) { nx = -cx; ny = 0; nz = -cz; }
     if (isBodice && points[i + 1] < limb.besideBodyY) {

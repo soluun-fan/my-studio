@@ -5,6 +5,8 @@ import { hemEdgeY } from "./hemEdgeY";
 const POINTS = 120;
 /** Stitching starts this far (m) in from the piece's widest points. */
 const INSET = 0.003;
+/** Half width (m) over which the edge's slope is read. */
+const REACH = 0.001;
 
 /** Corner weights of (x, y) in a flat triangle, or null when it lies outside. */
 function weightsIn(panel: MeshedPanel, t: number, x: number, y: number): [number, number, number] | null {
@@ -28,10 +30,14 @@ export function hemStitchBindings(panel: MeshedPanel, above: number[]): StitchBi
   const [left, right] = [Math.min(...xs), Math.max(...xs)];
   // Sampled edge to edge; points that fall outside the cloth (past the side seams) are left out.
   const from = left + INSET, to = right - INSET;
+  // Where the piece is wider than its hem, the lowest edge past the hem's corner is the side seam: it climbs steeply, and
+  // stitching must not follow it up.
+  const isOnHem = (x: number) => Math.abs(hem(x + REACH) - hem(x - REACH)) < 2 * REACH;
   return above.map((distance) => {
     const corners: number[] = [], weights: number[] = [];
     for (let i = 0; i <= POINTS; i++) {
       const x = from + ((to - from) * i) / POINTS;
+      if (!isOnHem(x)) continue;
       const y = hem(x) - distance;
       for (let t = 0; t < panel.triangles.length / 3; t++) {
         const found = weightsIn(panel, t, x, y);

@@ -94,6 +94,11 @@ R4 (speed, fit maps) → R5 (dress studio, needs a SPEC change). Full research a
   (no dart): real, and the case for a bust dart option. Later: contact shading where cloth meets the form (CLO-style
   "buckling stiffness" was tried and did not help here).
 
+- **Drape moved to the server (2026-12-07):** worker threads drape the tee and remember it; the page only draws the
+  finished garment (no boxy tube while it settles, no freeze when a fabric is chosen). Solver about a third faster with
+  bit-identical results. Next for speed: a new size still takes 4–7 s (WebAssembly or GPU solver). Fabrics, colours and
+  size limits are still constants in code: move them to a database once one is chosen.
+
 - **R3 avatar started (2026-12-06):** body and garment become separate (size chart or custom body; garment drafted for
   its own size), realistic CC0 MakeHuman body fitted to measurements, professional dress form derived from it, distance
   field collision. Baked body files in `public/body/` (`scripts/body/bakeBody.mjs`), loader and tape measure in

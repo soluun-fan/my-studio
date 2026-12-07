@@ -71,7 +71,6 @@ export function buildGarmentGeometry(spec: GarmentSpec, pattern: DraftedPattern,
   const band = buildNeckbandPiece(seamLoop, bandLength, NECKBAND_FINISHED_CM / 100, flatCentre, profile.neck);
   const collar: GarmentPart = { key: "neckband", pieceId: "neckband", geometry: gridGeometry([band.grid]), offset: [0, EXPLODE.collarLift, 0], stitches: [], patternLines: band.lines, finish: "band", grids: [band.grid] };
 
-  collar.geometry.userData.neckSeam = band.grid.wrapped[0];
   const parts = [...bodice, ...sleeves, collar];
   return { profile, parts };
 }
