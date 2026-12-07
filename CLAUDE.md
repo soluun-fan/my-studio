@@ -15,7 +15,8 @@ npm run dev         # http://localhost:3000 (/ = home, /studio = the app)
 npm run lint        # eslint . (fails on any rule break below)
 npm run typecheck   # tsc --noEmit
 npm run build       # production build; run all of these before finishing
-npm test            # Vitest (dress engine)
+npm test            # Vitest (dress engine, tee drape)
+npm run shots -- <label> [url]   # tee screenshots into shots/<label>/ (app must be running)
 ```
 
 The tee studio has no tests yet: its geometry changes are checked by running the TS files directly with Node's type
@@ -37,6 +38,11 @@ stripping (after rewriting `@/` imports to relative `.ts` paths). A canvas chang
   The armhole ring (`armholeShape`) is sized so its 3D length equals the 2D armhole. Panels and sleeve caps both
   end on it, and the sleeve's hang angle comes from the cap height (`sleeveFrame`). The mannequin
   (`bodyProfile`) depends only on measurements, never on fit.
+- **The drape runs on the server, never in the page** (`studio/drape/route.ts`, POST, zod-checked): `getDrapedTee` (memory
+  of finished garments, one drape per request, the other fabrics draped ahead) → `DrapeWorkerPool` → `drapeWorker`
+  (worker thread) → `drapeTee` → `settleDrape`. The browser gets finished pieces (`DrapedGarment`); `useDrapedTee` keeps the
+  last garment and its mannequin on screen until the next is ready, so undraped cloth is never shown. Fabric textures are
+  drawn in a browser worker (`fabricWorker`). Same request = same cloth, bit for bit: keep it deterministic.
 - **i18n**: Mongolian is the default. The locale is in the `locale` cookie (`setLocale` server action). Dictionaries
   live in `src/lib/i18n/{mn,en}/`, typed by `Dictionary` in `src/types/i18n.ts`. Server components use
   `getLocale`/`getDictionary`; client components use `useDictionary` under `DictionaryProvider`. Add every new UI
@@ -49,6 +55,15 @@ stripping (after rewriting `@/` imports to relative `.ts` paths). A canvas chang
   `src/lib/theme/useTheme.ts`.
 - The 3D canvas is client-only (`next/dynamic`, `ssr: false`). The React compiler lint rule forbids reading refs
   during render, so use callback-ref state instead.
+
+## Tee 3D changes: no regressions (owner rule, 2026-12-07)
+
+Any change to the drape, mannequin, fabrics or lighting must not undo an earlier agreed fix.
+1. Every agreed visual fix gets an automated check in `tests/drape/scorecard.test.ts` when it lands (e.g. collar at the
+   neck base, sleeves hang, no cloth through cloth, hem balance, cloth settles on the form). Never weaken a check to
+   make a change pass; if a check must change, ask the owner.
+2. Before reporting, run `npm run shots` (Playwright screenshots of the whole matrix: fabrics × form/body × views)
+   for before and after, look at every image, and report what got worse as well as what got better.
 
 ## Dress Pattern Studio (`/dress`, woven dresses, in progress)
 

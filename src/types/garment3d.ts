@@ -66,8 +66,6 @@ export type ViewMode = "3d" | "pattern" | "split";
 
 export type CameraView = "front" | "side" | "back" | "detail";
 
-export type FabricColor = { name: string; hex: string };
-
 /**
  * A pattern piece meshed as a row-by-column grid. `wrapped` is the piece sewn onto the body,
  * `flat` the same vertices laid out as the flat 2D pattern (true scale); `uv` in metres of fabric.

@@ -31,7 +31,7 @@ export function projectBodyCollision(positions: Float64Array | Float32Array, i: 
   if (scaled > FAR + reach) return false;
   if (body.relief) {
     const theta = Math.atan2(x / a, z / b);
-    if (reliefAt(body, theta, y) > RELIEF_MIN) return pushOffRelief(positions, i, body, theta, CLEARANCE);
+    if (reliefAt(body, theta, y) > RELIEF_MIN) return pushOffRelief(positions, i, body, ellipse, theta, CLEARANCE);
   }
   if (scaled < 1e-9) {
     positions[i + 2] = b + CLEARANCE;

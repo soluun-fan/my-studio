@@ -1,4 +1,22 @@
-import type { FabricPreset } from "./fabric";
+import type { FabricId, FabricPreset } from "./fabric";
+import type { GarmentPart, MannequinSettings } from "./garment3d";
+import type { GarmentSpec } from "./pattern";
+
+/** One garment to drape: everything its shape on the mannequin depends on (colour does not). */
+export type DrapeRequest = { spec: GarmentSpec; fabric: FabricId; mannequin: MannequinSettings };
+
+/** A draped piece as sent to the browser: plain number lists (x, y, z in metres; uv in metres of fabric). */
+export type DrapedPart = Pick<GarmentPart, "key" | "pieceId" | "finish" | "offset"> & {
+  position: number[];
+  /** The same points laid flat as the pattern piece, for the separated view. */
+  flat: number[];
+  uv: number[];
+  index: number[];
+  stitches: number[][];
+  patternLines: { points: number[]; isCut: boolean }[];
+};
+
+export type DrapedGarment = { parts: DrapedPart[] };
 
 /**
  * A garment ready to drape: particles (one per mesh point, welded across seams), triangles over them, and the flat
@@ -60,6 +78,8 @@ export type SelfContact = {
   cellStart: Uint32Array;
   /** Triangle offsets (3 × triangle index) sorted by bucket; grows when needed. */
   entries: Uint32Array;
+  /** Scratch: the grid cells each triangle covers (lowest x, y, z then highest; six per triangle). */
+  boxes: Int32Array;
   /** Scratch: the particle whose neighbourhood each particle was last marked in. */
   mark: Int32Array;
 };

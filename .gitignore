@@ -7,3 +7,6 @@
 !.env.example
 *.tsbuildinfo
 next-env.d.ts
+
+# studio screenshots (npm run shots)
+/shots

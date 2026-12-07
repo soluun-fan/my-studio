@@ -144,5 +144,3 @@ export const DRAPE_SUBSTEP = 1 / 720;
 export const DRAPE_SECONDS = 2;
 /** First part of the drape, in which pieces are eased from their arrangement to pattern size ("sewing"); not shown. */
 export const DRAPE_SEWING_SECONDS = 0.4;
-/** Most wall-clock time (ms) the drape may take per frame, so the page stays responsive while it settles. */
-export const DRAPE_FRAME_BUDGET_MS = 10;

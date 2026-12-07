@@ -1,0 +1,59 @@
+// Screenshots of the tee studio's whole matrix (fabrics × mannequins × views) for before/after comparison.
+//   npm run shots -- <label> [baseUrl]     needs the app running; writes shots/<label>/ and one sheet per mannequin
+import { mkdir, readFile, writeFile } from "node:fs/promises";
+import path from "node:path";
+import { chromium } from "playwright";
+
+const [label = "latest", base = "http://localhost:3000"] = process.argv.slice(2);
+const FABRICS = ["jersey", "poplin", "linen", "denim", "wool", "silk", "satin"];
+const MANNEQUINS = [
+  { name: "form", kind: "form", gender: "male" },
+  { name: "body", kind: "body", gender: "female" },
+];
+const VIEWS = ["Front", "Side", "Back"];
+/** Time (ms) for the camera to glide to a view, and the longest a drape may take. */
+const GLIDE = 1500;
+const LONGEST_DRAPE = 90_000;
+
+const folder = path.resolve("shots", label);
+await mkdir(folder, { recursive: true });
+const browser = await chromium.launch({ channel: "chromium", args: ["--use-angle=metal", "--enable-gpu", "--ignore-gpu-blocklist"] });
+const context = await browser.newContext({ viewport: { width: 1180, height: 860 } });
+await context.addCookies([{ name: "locale", value: "en", url: base }]);
+const page = await context.newPage();
+await page.goto(`${base}/studio`);
+await page.getByRole("radio", { name: "3D", exact: true }).click();
+const stage = page.locator('section[aria-label="3D"]');
+await stage.locator("canvas").waitFor();
+
+/** The stage says when the garment on screen is the one asked for. SETTLE_MS is for versions that do not say. */
+const settled = async () => {
+  await page.waitForTimeout(150);
+  if (process.env.SETTLE_MS) return page.waitForTimeout(Number(process.env.SETTLE_MS));
+  await page.locator('section[aria-label="3D"][aria-busy="false"]').waitFor({ timeout: LONGEST_DRAPE });
+};
+
+for (const { name, kind, gender } of MANNEQUINS) {
+  await page.locator('select[id$="-kind"]').selectOption(kind);
+  await page.locator('select[id$="-gender"]').selectOption(gender);
+  const files = [];
+  for (const fabric of FABRICS) {
+    await page.getByLabel("Material", { exact: true }).selectOption(fabric);
+    await settled();
+    for (const view of VIEWS) {
+      await stage.getByRole("button", { name: view, exact: true }).click();
+      await page.waitForTimeout(GLIDE);
+      const file = `${name}-${fabric}-${view.toLowerCase()}.png`;
+      await stage.screenshot({ path: path.join(folder, file) });
+      files.push(file);
+    }
+  }
+  const images = await Promise.all(files.map(async (file) => `<figure><img src="data:image/png;base64,${(await readFile(path.join(folder, file))).toString("base64")}"><figcaption>${file}</figcaption></figure>`));
+  const sheet = await context.newPage();
+  await sheet.setViewportSize({ width: 1890, height: 800 });
+  await sheet.setContent(`<style>body{margin:0;display:grid;grid-template-columns:repeat(6,1fr);font:12px sans-serif}figure{margin:2px}img{width:100%}</style>${images.join("")}`);
+  await sheet.screenshot({ path: path.join(folder, `sheet-${name}.png`), fullPage: true });
+  await sheet.close();
+}
+await writeFile(path.join(folder, "taken.txt"), `${base}\n${new Date().toISOString()}\n`);
+await browser.close();

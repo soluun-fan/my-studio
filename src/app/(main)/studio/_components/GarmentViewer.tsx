@@ -4,26 +4,28 @@ import type { FabricId } from "@/types/fabric";
 
 import { ContactShadows, Environment, Lightformer, OrbitControls } from "@react-three/drei";
 import { Canvas } from "@react-three/fiber";
-import { useRef } from "react";
+import { useMemo, useRef } from "react";
 import type { ComponentRef } from "react";
+import { FABRIC_PRESETS } from "@/lib/cloth/fabricPresets";
 import { VIEWER } from "@/lib/constants";
+import { calcBodiceBlock } from "@/lib/pattern/calcBodiceBlock";
+import type { DrapedGarment } from "@/types/drape";
 import type { CameraView, MannequinSettings } from "@/types/garment3d";
 import type { DraftedPattern, GarmentSpec, PieceId } from "@/types/pattern";
 import { cameraPosition } from "../_features/cameraPosition";
-import { useTeeDrape } from "../_features/useTeeDrape";
-import { useArmPlates } from "../_features/useArmPlates";
-import { useMannequinArms } from "../_features/useMannequinArms";
+import { garmentProfile } from "../_features/garmentProfile";
+import { useFabricTextures } from "../_features/useFabricTextures";
 import { useMannequinGeometry } from "../_features/useMannequinGeometry";
+import { useMannequinRigs } from "../_features/useMannequinRigs";
 import CameraRig from "./CameraRig";
 import GarmentModel from "./GarmentModel";
 import MannequinModel from "./MannequinModel";
 
 type GarmentViewerProps = {
-  spec: GarmentSpec;
-  pattern: DraftedPattern;
+  /** The garment to draw and the body it was draped on; no garment until the first one is ready. */
+  scene: { spec: GarmentSpec; pattern: DraftedPattern; mannequin: MannequinSettings; garment: DrapedGarment | null };
   fabricHex: string;
   material: FabricId;
-  mannequin: MannequinSettings;
   view: CameraView;
   viewRequest: number;
   isExploded: boolean;
@@ -32,13 +34,16 @@ type GarmentViewerProps = {
 };
 
 export default function GarmentViewer(props: GarmentViewerProps) {
-  const { spec, pattern, fabricHex, material, view, viewRequest } = props;
-  const arms = useMannequinArms(spec, pattern, props.mannequin);
-  const plates = useArmPlates(spec, pattern, props.mannequin);
-  const garment = useTeeDrape(spec, pattern, arms);
-  const body = useMannequinGeometry(spec.measurements, garment.profile.hemY, props.mannequin);
+  const { scene, fabricHex, material, view, viewRequest } = props;
+  const { spec, pattern, mannequin, garment } = scene;
+  const { arms, plates } = useMannequinRigs(spec, pattern, mannequin);
+  const profile = useMemo(() => garmentProfile(calcBodiceBlock(spec), spec.measurements), [spec]);
+  const body = useMannequinGeometry(spec.measurements, profile.hemY, mannequin);
+  // Drawn while the server drapes the first garment, not after it.
+  const cloth = useFabricTextures(FABRIC_PRESETS[material].weave, fabricHex);
+  const rib = useFabricTextures("rib", fabricHex);
   const controls = useRef<ComponentRef<typeof OrbitControls>>(null);
-  const centerY = (garment.profile.neckY + garment.profile.hemY) / 2;
+  const centerY = (profile.neckY + profile.hemY) / 2;
   const isDetail = view === "detail" && !props.isExploded;
 
   return (
@@ -74,19 +79,18 @@ export default function GarmentViewer(props: GarmentViewerProps) {
       <directionalLight position={[1.8, 1.4, -2.4]} intensity={0.7} />
       <directionalLight position={[-1.5, 1, 2.5]} intensity={0.45} />
 
-      <MannequinModel figure={props.mannequin} display={props.mannequin.display} arms={arms} plates={plates} profile={body.profile} torso={body.torso} />
-      <GarmentModel
-        garment={garment}
-        body={body.profile}
-        arms={arms}
-        plates={plates}
-        material={material}
-        isInspecting={isDetail}
-        fabricHex={fabricHex}
-        isExploded={props.isExploded}
-        selectedPiece={props.selectedPiece}
-        onPick={props.onPick}
-      />
+      <MannequinModel figure={mannequin} display={mannequin.display} arms={arms} plates={plates} profile={body.profile} torso={body.torso} />
+      {garment && cloth && rib && (
+        <GarmentModel
+          garment={garment}
+          cloth={cloth}
+          rib={rib}
+          isInspecting={isDetail}
+          isExploded={props.isExploded}
+          selectedPiece={props.selectedPiece}
+          onPick={props.onPick}
+        />
+      )}
       <ContactShadows position={[0, 0.001, 0]} opacity={0.55} scale={2.4} blur={2.6} far={1.8} />
 
       <OrbitControls
@@ -101,7 +105,7 @@ export default function GarmentViewer(props: GarmentViewerProps) {
         minAzimuthAngle={isDetail ? -0.65 : -Infinity}
         maxAzimuthAngle={isDetail ? 0.65 : Infinity}
       />
-      <CameraRig view={view} request={viewRequest} profile={garment.profile} isExploded={props.isExploded} controls={controls} />
+      <CameraRig view={view} request={viewRequest} profile={profile} isExploded={props.isExploded} controls={controls} />
     </Canvas>
   );
 }

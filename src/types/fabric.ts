@@ -1,4 +1,4 @@
-import type { CanvasTexture } from "three";
+import type { Texture } from "three";
 
 export type FabricId = "jersey" | "poplin" | "linen" | "denim" | "wool" | "silk" | "satin";
 
@@ -27,8 +27,6 @@ export type FabricPreset = {
   /** Lock-up stretch along each grain (×): knits run soft up to it, wovens barely give before the yarns go straight. */
   weftLimit: number;
   warpLimit: number;
-  /** Legacy XPBD bending compliance, ∝ 1 / (weight × bending length³). */
-  bend: number;
   /** Air drag and internal friction (1/s). */
   damping: number;
   roughness: number;
@@ -40,4 +38,8 @@ export type FabricPreset = {
   bump: number;
 };
 
-export type FabricTextures = { height: CanvasTexture | null; color: CanvasTexture | null; roughness: CanvasTexture | null };
+/** A fabric's maps as RGBA pixels, FABRIC_TEXTURE_PX square. */
+export type FabricPixels = Record<"color" | "height" | "roughness", Uint8ClampedArray<ArrayBuffer>>;
+
+/** A fabric's maps ready to render, and the weave and dye they show. */
+export type FabricTextures = Record<"color" | "height" | "roughness", Texture> & { weave: FabricWeave; hex: string };

@@ -27,18 +27,19 @@ export function solveHinge(p: Float64Array, w: Float64Array, a: number, b: numbe
   const tcb = (cbx * ex + cby * ey + cbz * ez) / (edge * edge), tdb = (dbx * ex + dby * ey + dbz * ez) / (edge * edge);
   const tca = (cax * ex + cay * ey + caz * ez) / (edge * edge), tda = (dax * ex + day * ey + daz * ez) / (edge * edge);
   const ga1 = tcb * g1, ga2 = tdb * g2, gb1 = -tca * g1, gb2 = -tda * g2;
-  const ux = [ga1 * n1x + ga2 * n2x, gb1 * n1x + gb2 * n2x, g1 * n1x, g2 * n2x];
-  const uy = [ga1 * n1y + ga2 * n2y, gb1 * n1y + gb2 * n2y, g1 * n1y, g2 * n2y];
-  const uz = [ga1 * n1z + ga2 * n2z, gb1 * n1z + gb2 * n2z, g1 * n1z, g2 * n2z];
-  const ids = [ia, ib, ic, id], ws = [w[a], w[b], w[c], w[d]];
-  let denominator = alpha;
-  for (let k = 0; k < 4; k++) denominator += ws[k] * (ux[k] * ux[k] + uy[k] * uy[k] + uz[k] * uz[k]);
+  const ax = ga1 * n1x + ga2 * n2x, ay = ga1 * n1y + ga2 * n2y, az = ga1 * n1z + ga2 * n2z;
+  const bx = gb1 * n1x + gb2 * n2x, by = gb1 * n1y + gb2 * n2y, bz = gb1 * n1z + gb2 * n2z;
+  const cx = g1 * n1x, cy = g1 * n1y, cz = g1 * n1z;
+  const dx = g2 * n2x, dy = g2 * n2y, dz = g2 * n2z;
+  const wa = w[a], wb = w[b], wc = w[c], wd = w[d];
+  // Written out per corner: this runs ten million times a drape, and small arrays here cost more than the maths.
+  const denominator = alpha + wa * (ax * ax + ay * ay + az * az) + wb * (bx * bx + by * by + bz * bz)
+    + wc * (cx * cx + cy * cy + cz * cz) + wd * (dx * dx + dy * dy + dz * dz);
   if (denominator < 1e-20) return;
   // With this angle sign the gradients point toward opening the hinge: step along them to flatten it.
   const lambda = angle / denominator;
-  for (let k = 0; k < 4; k++) {
-    p[ids[k]] += ws[k] * ux[k] * lambda;
-    p[ids[k] + 1] += ws[k] * uy[k] * lambda;
-    p[ids[k] + 2] += ws[k] * uz[k] * lambda;
-  }
+  p[ia] += wa * ax * lambda; p[ia + 1] += wa * ay * lambda; p[ia + 2] += wa * az * lambda;
+  p[ib] += wb * bx * lambda; p[ib + 1] += wb * by * lambda; p[ib + 2] += wb * bz * lambda;
+  p[ic] += wc * cx * lambda; p[ic + 1] += wc * cy * lambda; p[ic + 2] += wc * cz * lambda;
+  p[id] += wd * dx * lambda; p[id + 1] += wd * dy * lambda; p[id + 2] += wd * dz * lambda;
 }

@@ -1,5 +1,6 @@
-import type { TorsoProfile } from "@/types/garment3d";
+import type { Ellipse, TorsoProfile } from "@/types/garment3d";
 import { torsoPoint } from "@/app/(main)/studio/_features/torsoPoint";
+import { torsoPointOn } from "@/app/(main)/studio/_features/torsoPointOn";
 
 const ANGLE_STEP = 0.01;
 const HEIGHT_STEP = 0.002;
@@ -11,21 +12,21 @@ const REFINE = 3;
  * sideways as well, so the angle read from the point's position is only a first guess: it is refined to the nearest
  * surface point round the body at the point's height. The point is then measured along that surface's true normal (from
  * its tangents) and pushed out to `clearance` if closer. The cross-section's normal would push sideways off the top of
- * the bust, walking cloth down it.
+ * the bust, walking cloth down it. `ellipse` is the body's cross-section at the point's height.
  */
-export function pushOffRelief(positions: Float64Array | Float32Array, i: number, body: TorsoProfile, guess: number, clearance: number): boolean {
+export function pushOffRelief(positions: Float64Array | Float32Array, i: number, body: TorsoProfile, ellipse: Ellipse, guess: number, clearance: number): boolean {
   const x = positions[i], y = positions[i + 1], z = positions[i + 2];
   let theta = guess;
-  let surface = torsoPoint(body, theta, y), around = [0, 0, 0];
+  let surface = torsoPointOn(body, ellipse, theta, y), around = [0, 0, 0];
   for (let step = 0; step <= REFINE; step++) {
-    const [ax, , az] = torsoPoint(body, theta + ANGLE_STEP, y);
-    const [bx, , bz] = torsoPoint(body, theta - ANGLE_STEP, y);
+    const [ax, , az] = torsoPointOn(body, ellipse, theta + ANGLE_STEP, y);
+    const [bx, , bz] = torsoPointOn(body, ellipse, theta - ANGLE_STEP, y);
     around = [ax - bx, 0, az - bz];
     if (step === REFINE) break;
     const squared = around[0] ** 2 + around[2] ** 2;
     if (squared < 1e-14) break;
     theta += (2 * ANGLE_STEP * ((x - surface[0]) * around[0] + (z - surface[2]) * around[2])) / squared;
-    surface = torsoPoint(body, theta, y);
+    surface = torsoPointOn(body, ellipse, theta, y);
   }
   const [sx, sy, sz] = surface;
   const [ux, uy, uz] = torsoPoint(body, theta, y + HEIGHT_STEP);

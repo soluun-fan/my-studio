@@ -1,22 +1,32 @@
 import { describe, expect, it } from "vitest";
 import { FABRIC_TILE_MM } from "@/lib/constants";
 import { FABRIC_PRESETS } from "@/lib/cloth/fabricPresets";
-import type { FabricWeave } from "@/types/fabric";
+import { createDrapeState } from "@/lib/drape/createDrapeState";
+import type { DrapeMesh } from "@/types/drape";
+import type { FabricId, FabricWeave } from "@/types/fabric";
 import { fabricSurfaceAt } from "@/app/(main)/studio/_features/fabricSurfaceAt";
 import { tileNoise } from "@/app/(main)/studio/_features/tileNoise";
 
 const WEAVES: FabricWeave[] = ["knit", "rib", "poplin", "linen", "twill", "flannel", "silk", "satin"];
 
+/** Two triangles sharing an edge: the smallest cloth that bends. */
+const HINGE: DrapeMesh = {
+  positions: Float64Array.from([0, 0, 0, 0.01, 0, 0, 0.005, 0.01, 0, 0.005, -0.01, 0]),
+  triangles: Uint32Array.from([0, 1, 2, 1, 0, 3]),
+  corners: Float64Array.from([0, 0, 0.01, 0, 0.005, 0.01, 0.01, 0, 0, 0, 0.005, -0.01]),
+  layers: new Float64Array(4).fill(1), isBodice: new Uint8Array(4), isSeam: new Uint8Array(4), isRib: new Uint8Array(4),
+};
+
 describe("fabric physics", () => {
   it("bends more easily the lighter and limper the cloth (compliance ∝ 1 / (weight × bending length³))", () => {
-    const bend = (id: keyof typeof FABRIC_PRESETS) => FABRIC_PRESETS[id].bend;
-    expect(bend("jersey")).toBeCloseTo(8e-4, 10);
+    const bend = (id: FabricId) => createDrapeState(HINGE, FABRIC_PRESETS[id]).hinges.compliance[0];
+    expect(bend("jersey")).toBeGreaterThan(0);
     expect(bend("silk")).toBeGreaterThan(bend("satin"));
     expect(bend("satin")).toBeGreaterThan(bend("jersey"));
     expect(bend("jersey")).toBeGreaterThan(bend("poplin"));
     expect(bend("linen")).toBeGreaterThan(bend("denim"));
-    const { gsm, bendingLengthCm } = FABRIC_PRESETS.denim;
-    expect(bend("denim") * gsm * bendingLengthCm ** 3).toBeCloseTo(bend("silk") * FABRIC_PRESETS.silk.gsm * FABRIC_PRESETS.silk.bendingLengthCm ** 3, 10);
+    const rigidity = (id: FabricId) => FABRIC_PRESETS[id].gsm * FABRIC_PRESETS[id].bendingLengthCm ** 3;
+    expect((bend("denim") * rigidity("denim")) / (bend("silk") * rigidity("silk"))).toBeCloseTo(1, 10);
   });
 });
 

@@ -24,6 +24,12 @@ export function solveGrain(p: Float64Array, w: Float64Array, grain: GrainConstra
   const vx = e1x * d01 + e2x * d11, vy = e1y * d01 + e2y * d11, vz = e1z * d01 + e2z * d11;
   const lu = Math.sqrt(ux * ux + uy * uy + uz * uz) || 1e-12, lv = Math.sqrt(vx * vx + vy * vy + vz * vz) || 1e-12;
 
+  if (isLimit) {
+    // Most triangles are inside their lock-up stretch: leave before any of the work below.
+    const weft = start[t * 3] + (1 - start[t * 3]) * toFlat, warp = start[t * 3 + 1] + (1 - start[t * 3 + 1]) * toFlat;
+    if (lu - weft * limit[t * 2] <= 0 && lv - warp * limit[t * 2 + 1] <= 0) return;
+  }
+
   for (let axis = 0; axis < 2; axis++) {
     const length = axis === 0 ? lu : lv;
     const target = start[t * 3 + axis] + (1 - start[t * 3 + axis]) * toFlat;
