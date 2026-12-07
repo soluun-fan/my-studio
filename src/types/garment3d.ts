@@ -6,7 +6,8 @@ import type { PieceId } from "./pattern";
  * the front half reaches b × front, the back half b × (2 − front), so the chest can stand forward of a flatter back.
  */
 export type Ellipse = { a: number; b: number; front?: number };
-export type MannequinDisplay = "shoulders" | "full" | "none";
+/** What is shown: a dress form's bare `torso`, with arm caps (`shoulders`) or with arms (`full`); or the garment alone (`none`). */
+export type MannequinDisplay = "torso" | "shoulders" | "full" | "none";
 export type MannequinPose = "relaxed" | "hands_on_hips" | "crossed";
 /** A tailor's dress form on a stand, or an anatomical body (head, arms and legs). */
 export type MannequinKind = "form" | "body";

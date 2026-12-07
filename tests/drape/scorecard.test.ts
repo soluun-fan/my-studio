@@ -5,7 +5,9 @@ import { buildTeeDrape } from "@/app/(main)/studio/_features/buildTeeDrape";
 import { drapedPartGeometry } from "@/app/(main)/studio/_features/drapedPartGeometry";
 import { drapeTee } from "@/app/(main)/studio/_features/drapeTee";
 import { mannequinRigs } from "@/app/(main)/studio/_features/mannequinRigs";
+import { settleDrape } from "@/app/(main)/studio/_features/settleDrape";
 import type { DrapeRequest } from "@/types/drape";
+import { underarmCrossings } from "./underarmCrossings";
 
 // Agreed visual fixes, one check each (CLAUDE.md, "Tee 3D changes: no regressions"). Never weaken one without the owner.
 
@@ -68,5 +70,19 @@ describe("the garment sent to the browser", () => {
 describe("shadows are cast, never painted on the cloth (2026-12-07: crease marks stayed on the pieces laid flat)", () => {
   it("no piece carries its own light and dark", () => {
     for (const part of drapeTee(REQUESTS[0][1]).parts) expect(drapedPartGeometry(part).hasAttribute("color")).toBe(false);
+  }, 120000);
+});
+
+describe("the dress form can be shown without its shoulder caps (2026-12-07: they look like no human shoulder)", () => {
+  const bare: DrapeRequest["mannequin"] = { kind: "form", gender: "male", display: "torso", pose: "relaxed" };
+
+  it("has nothing left in the armholes", () => {
+    expect(mannequinRigs(DEFAULT_SPEC, draftPattern(DEFAULT_SPEC), bare)).toEqual({ arms: [], plates: [] });
+  });
+
+  // Limp cloth used to crumple through itself under the arm without the caps: 25 places in jersey, 5 in silk, 20 in satin.
+  it.each([["jersey", 5], ["silk", 0], ["satin", 0]] as const)("%s does not crumple under the arm", (fabric, most) => {
+    const { tee, positions } = settleDrape({ spec: DEFAULT_SPEC, fabric, mannequin: bare });
+    expect(underarmCrossings(positions, tee.mesh!.triangles, tee.profile.armpitY)).toBeLessThanOrEqual(most);
   }, 120000);
 });
