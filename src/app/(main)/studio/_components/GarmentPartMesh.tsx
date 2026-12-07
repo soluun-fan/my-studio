@@ -70,7 +70,6 @@ export default function GarmentPartMesh({ part, fabric, textures, isInspecting, 
           anisotropy={fabric.anisotropy}
           bumpScale={part.finish === "band" ? 0.0003 : fabric.bump}
           side={DoubleSide}
-          vertexColors
         />
         {/* angle 0 shares the piece's own geometry. Thickness is along the surface normal
             (world space), so the shell lies behind the cloth's inside: a screen-space shell stays at the cloth's own depth

@@ -59,6 +59,7 @@ export default function GarmentViewer(props: GarmentViewerProps) {
         <Lightformer position={[-3, 3, 3]} scale={[3, 4, 1]} intensity={2} target={[0, 1, 0]} />
         <Lightformer position={[3, 2, -2]} scale={[3, 4, 1]} intensity={2} target={[0, 1, 0]} />
       </Environment>
+      {/* Bias ≈ 4 mm: the inside of a piece faces away from its normal, so normalBias pushes it into its own shadow there. */}
       <directionalLight
         position={[1.6, 3, 2.4]}
         intensity={1.8}
@@ -71,7 +72,7 @@ export default function GarmentViewer(props: GarmentViewerProps) {
         shadow-camera-near={0.1}
         shadow-camera-far={8}
         shadow-normalBias={0.0015}
-        shadow-bias={-0.00015}
+        shadow-bias={-0.0005}
       />
       {/* The back gets as much light as the front (back key + rim fill): with less it read darker and browner than
           the same cloth in front. */}

@@ -94,6 +94,8 @@ R4 (speed, fit maps) → R5 (dress studio, needs a SPEC change). Full research a
   (no dart): real, and the case for a bust dart option. Later: contact shading where cloth meets the form (CLO-style
   "buckling stiffness" was tried and did not help here).
 
+- **No painted shading (2026-12-07):** fold shading is gone (its crease marks stayed on pieces laid flat); folds are shaded by
+  the lights only, and pieces laid flat receive no shadows.
 - **Drape moved to the server (2026-12-07):** worker threads drape the tee and remember it; the page only draws the
   finished garment (no boxy tube while it settles, no freeze when a fabric is chosen). Solver about a third faster with
   bit-identical results. Next for speed: a new size still takes 4–7 s (WebAssembly or GPU solver). Fabrics, colours and
