@@ -15,8 +15,6 @@ export const homeText: Dictionary["home"] = {
     browse: "Загварууд үзэх",
     capNote: "Ханцуй суганы нүхэнд таарч байна: +{ease} см чөлөө",
     windowTitle: "2D эсгүүр · сүлжмэл подволк",
-    statsNote: "Жишээ подволкны эсгүүрээс шууд тооцоолсон тоо",
-    stats: { pieces: "эсгүүрийн хэсэг", armhole: "суга, см", fabric: "даавуу, м" },
     measureTitle: "Таны хэмжээ",
     unit: "см",
     badge3d: "3D харагдац",
