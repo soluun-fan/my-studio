@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
-import { DEFAULT_SPEC } from "@/lib/constants";
+import { DEFAULT_SPEC, STUDIO_PROMPT_MAX_CHARS } from "@/lib/constants";
 import { getDictionary } from "@/lib/i18n/getDictionary";
 import { getLocale } from "@/lib/i18n/getLocale";
 import PatternStudio from "./_components/PatternStudio";
 import { findPreset } from "./_features/findPreset";
+import { parsePrompt } from "./_features/parsePrompt";
+import { readSpecParams } from "./_features/readSpecParams";
 
 export const metadata: Metadata = {
   title: "Uran Studio",
@@ -12,16 +14,20 @@ export const metadata: Metadata = {
 
 type StudioPageProps = { searchParams: Promise<{ [key: string]: string | string[] | undefined }> };
 
+/** `?model=` opens a preset; `?fit=…` (photo reading) or `?prompt=…` (description) opens that tee instead of the saved one. */
 export default async function StudioPage({ searchParams }: StudioPageProps) {
   const locale = await getLocale();
   const dictionary = getDictionary(locale);
-  const preset = findPreset((await searchParams).model);
+  const params = await searchParams;
+  const preset = findPreset(params.model);
+  const prompt = typeof params.prompt === "string" ? params.prompt.trim().slice(0, STUDIO_PROMPT_MAX_CHARS) : "";
+  const linkedSpec = readSpecParams(params) ?? (prompt ? parsePrompt(prompt, DEFAULT_SPEC).spec : undefined);
 
   return (
     <PatternStudio
-      initialSpec={preset?.spec ?? DEFAULT_SPEC}
-      initialPrompt={preset ? dictionary.studio.presets[preset.slug].prompt : ""}
-      restoreSaved={!preset}
+      initialSpec={preset?.spec ?? linkedSpec ?? DEFAULT_SPEC}
+      initialPrompt={preset ? dictionary.studio.presets[preset.slug].prompt : prompt}
+      restoreSaved={!preset && !linkedSpec}
       dictionary={dictionary}
       locale={locale}
     />

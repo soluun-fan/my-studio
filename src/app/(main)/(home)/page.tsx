@@ -23,7 +23,7 @@ export default async function HomePage() {
     <div className="uran light min-h-screen bg-app font-sans text-ink">
       <HomeNav text={t.home.nav} locale={locale} />
       <main>
-        <HomeHero text={t.home.hero} measurementLabels={t.studio.measurements} patternText={t.pattern} />
+        <HomeHero text={t.home.hero} measurementLabels={t.studio.measurements} patternText={t.pattern} photoText={t.photo} presetText={t.studio.presets} />
         <RulerStrip />
         <FeatureGrid text={t.home.features} />
         <ModelGrid text={t.home.models} studioText={t.studio} />

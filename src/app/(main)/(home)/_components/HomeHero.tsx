@@ -1,20 +1,24 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { DEFAULT_SPEC } from "@/lib/constants";
+import { DEFAULT_SPEC, STYLE_PRESETS } from "@/lib/constants";
 import type { Dictionary } from "@/types/i18n";
 import { heroStats } from "../_features/heroStats";
 import HeroStats from "./HeroStats";
 import Squiggle from "./illustrations/Squiggle";
 import HeroVisual from "./HeroVisual";
+import PhotoPatternCard from "./PhotoPatternCard";
 
 type HomeHeroProps = {
   text: Dictionary["home"]["hero"];
   measurementLabels: Dictionary["studio"]["measurements"];
   patternText: Dictionary["pattern"];
+  photoText: Dictionary["photo"];
+  presetText: Dictionary["studio"]["presets"];
 };
 
-export default function HomeHero({ text, measurementLabels, patternText }: HomeHeroProps) {
+export default function HomeHero({ text, measurementLabels, patternText, photoText, presetText }: HomeHeroProps) {
   const stats = heroStats(DEFAULT_SPEC);
+  const examples = STYLE_PRESETS.map((preset) => ({ href: `/studio?model=${preset.slug}`, label: presetText[preset.slug].label }));
 
   return (
     <section className="relative isolate overflow-hidden">
@@ -38,18 +42,15 @@ export default function HomeHero({ text, measurementLabels, patternText }: HomeH
             </span>
           </h1>
           <p className="mt-6 max-w-[34rem] text-[17px] leading-relaxed text-pretty text-ink-2">{text.lead}</p>
-          <div className="mt-9 flex flex-wrap gap-3">
-            <Link
-              href="/studio"
-              className="group flex h-11 items-center gap-2 rounded-md bg-accent px-6 text-[14.5px] font-semibold text-accent-ink shadow-[0_10px_24px_-10px_var(--accent)] transition hover:brightness-110"
-            >
+          <div className="mt-8">
+            <PhotoPatternCard text={photoText} examples={examples} />
+          </div>
+          <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-[14px] font-medium">
+            <Link href="/studio" className="group inline-flex items-center gap-1.5 text-ink hover:text-accent">
               {text.start}
               <ArrowRight className="size-4 transition group-hover:translate-x-0.5" />
             </Link>
-            <a
-              href="#models"
-              className="flex h-11 items-center rounded-md border border-line-strong bg-surface px-6 text-[14.5px] font-medium text-ink transition hover:bg-surface-2"
-            >
+            <a href="#models" className="text-ink-2 hover:text-ink">
               {text.browse}
             </a>
           </div>
