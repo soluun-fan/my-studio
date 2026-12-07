@@ -1,10 +1,11 @@
 import type { ArmRig, Figure, MannequinDisplay, TorsoProfile } from "@/types/garment3d";
 import type { BufferGeometry } from "three";
 import { useMannequinBody } from "../_features/useMannequinBody";
+import ArmPlates from "./ArmPlates";
 import MannequinArms from "./MannequinArms";
 import MannequinBody from "./MannequinBody";
 
-type MannequinModelProps = { profile: TorsoProfile; torso: BufferGeometry; figure: Figure; display: MannequinDisplay; arms: ArmRig[] };
+type MannequinModelProps = { profile: TorsoProfile; torso: BufferGeometry; figure: Figure; display: MannequinDisplay; arms: ArmRig[]; plates: ArmRig[] };
 
 const LINEN = "#d8d3c8";
 /** A neutral, matte skin-like finish for the anatomical body. */
@@ -13,10 +14,10 @@ const WOOD = "#6e4b30";
 const METAL = "#2b2b2b";
 
 /**
- * The mannequin: a dress form (one lofted linen body, optional posed arms, wooden neck cap, pole and base) or an
+ * The mannequin: a dress form (one lofted linen body, posed arms or arm plates, wooden neck cap, pole and base) or an
  * anatomical body (torso, arms, legs and head in a skin-like finish, standing on the floor).
  */
-export default function MannequinModel({ profile, torso, figure, display, arms }: MannequinModelProps) {
+export default function MannequinModel({ profile, torso, figure, display, arms, plates }: MannequinModelProps) {
   const body = useMannequinBody(profile, figure);
   if (display === "none") return null;
   const isBody = figure.kind === "body";
@@ -30,6 +31,7 @@ export default function MannequinModel({ profile, torso, figure, display, arms }
         <meshStandardMaterial color={finish.color} roughness={finish.roughness} />
       </mesh>
       {arms.length > 0 && <MannequinArms rigs={arms} color={finish.color} roughness={finish.roughness} />}
+      {plates.length > 0 && <ArmPlates plates={plates} color={LINEN} />}
       {isBody ? <MannequinBody legs={body.legs} parts={body.parts} color={SKIN} /> : <>
         <mesh position={[0, bottomY, 0]} scale={[profile.hem.a, 1, profile.hem.b]}>
           <cylinderGeometry args={[1, 1, 0.012, 48]} />
