@@ -10,7 +10,7 @@ import TeeIcon from "./illustrations/TeeIcon";
 export default function HomeCta({ text }: { text: Dictionary["home"]["cta"] }) {
   return (
     <section className="mx-auto max-w-[1280px] px-4 py-10 sm:px-8">
-      <div className="uran relative isolate overflow-hidden rounded-2xl bg-app px-8 py-14 text-ink sm:px-14 sm:py-16">
+      <div className="uran relative isolate overflow-hidden rounded-2xl bg-app px-8 py-14 text-ink sm:px-14 sm:py-20">
         <div
           aria-hidden
           className="cutting-mat absolute inset-0 -z-10 opacity-60 [mask-image:radial-gradient(ellipse_60%_90%_at_100%_50%,black,transparent_70%)]"
@@ -28,9 +28,7 @@ export default function HomeCta({ text }: { text: Dictionary["home"]["cta"] }) {
             <TapeMeasureIcon className="size-24" />
           </Sticker>
         </div>
-        <h2 className="max-w-[32rem] text-[32px] leading-tight font-semibold tracking-[-0.025em] text-balance sm:text-[40px]">{text.title}</h2>
-        <p className="mt-3 max-w-[32rem] text-[16px] text-ink-2">{text.text}</p>
-        <div className="mt-8 flex flex-wrap gap-3">
+        <div className="flex flex-wrap gap-3">
           <Link
             href="/studio"
             className="group flex h-11 items-center gap-2 rounded-md bg-accent px-6 text-[14.5px] font-semibold text-accent-ink transition hover:brightness-110"

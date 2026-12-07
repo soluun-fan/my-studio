@@ -25,8 +25,6 @@ export const homeText = {
     lead: "Every line is calculated from your numbers. Nothing is scaled from a standard size.",
     items: [
       { title: "Live 3D fit preview", text: "The garment is built from the very same pieces you print, so what you see is what you cut." },
-      { title: "Sleeve matched to armhole", text: "The sleeve cap is measured against the armhole and fitted with the right ease every time." },
-      { title: "Describe it in words", text: "Type “oversized long-sleeve crew” and the studio sets the fit, neckline and sleeve for you." },
       { title: "True-scale printing", text: "Tiled A4 pages with overlaps and a 5 cm test square, so you can check scale before cutting." },
       { title: "Free export", text: "Download a 1:1 SVG for a plotter or a print shop. No account, no watermark." },
     ],
@@ -56,8 +54,6 @@ export const homeText = {
     ],
   },
   cta: {
-    title: "Ready to cut your first tee?",
-    text: "Drafting a pattern to your size takes about a minute.",
     primary: "Open the studio",
   },
   footer: {
