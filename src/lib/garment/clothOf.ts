@@ -3,6 +3,8 @@ import type { GarmentDesign, GarmentPiece } from "@/types/garment";
 import { HEM_TURN } from "@/lib/constants";
 import type { Point } from "@/types/pattern";
 import type { CutGarment } from "./cutGarment";
+import type { BandStay } from "@/types/construction";
+import { constructionOf } from "./constructionOf";
 
 const distanceTo = (line: Point[], { x, y }: Point) => line.reduce((best, b, i) => {
   if (i === 0) return best;
@@ -16,11 +18,13 @@ const distanceTo = (line: Point[], { x, y }: Point) => line.reduce((best, b, i) 
  * each seam joined into one (halfway between them). Turned-up hems, bands and seams carry extra plies. Pieces not `isUsed`
  * keep their points but have no cloth.
  */
-export function clothOf({ pieces }: GarmentDesign, cut: CutGarment, loose: Float64Array, isSewn: boolean, isUsed: (piece: GarmentPiece) => boolean = () => true): DrapeMesh {
+export function clothOf(design: GarmentDesign, cut: CutGarment, loose: Float64Array, isSewn: boolean, isUsed: (piece: GarmentPiece) => boolean = () => true): DrapeMesh {
+  const { pieces } = design;
   const count = isSewn ? cut.sewnCount : cut.looseCount;
   const positions = new Float64Array(count * 3), shared = new Float64Array(count), layers = new Float64Array(count).fill(1);
   const isBodice = new Uint8Array(count), isRib = new Uint8Array(count), isElastic = new Uint8Array(count);
   const triangles: number[] = [], corners: number[] = [];
+  const stays: (BandStay | undefined)[] = [];
   pieces.forEach((piece, k) => {
     const panel = cut.panels[k];
     const particle = (local: number) => (isSewn ? panel.particleOf[local] : cut.first[k] + local);
@@ -36,12 +40,22 @@ export function clothOf({ pieces }: GarmentDesign, cut: CutGarment, loose: Float
       if (piece.pieceId === "neckband") isRib[v] = 1;
       if (piece.elasticLength) isElastic[v] = 1;
     });
-    if (isUsed(piece)) for (const local of panel.triangles) { triangles.push(particle(local)); corners.push(panel.points[local].x * gather, panel.points[local].y); }
+    if (isUsed(piece)) {
+      for (const local of panel.triangles) { triangles.push(particle(local)); corners.push(panel.points[local].x * gather, panel.points[local].y); }
+      for (let t = 0; t < panel.triangles.length / 3; t++) stays.push(piece.stay);
+    }
   });
   for (let v = 0; v < count; v++) {
     for (let axis = 0; axis < 3; axis++) positions[v * 3 + axis] /= shared[v] || 1;
     // Sewn seams carry their pressed allowances: an extra ply along the stitch line.
     if (shared[v] > 1) layers[v] = Math.max(layers[v], 2);
   }
-  return { positions, triangles: Uint32Array.from(triangles), corners: Float64Array.from(corners), layers, isBodice, isRib, isElastic, isSeam: Uint8Array.from(shared, (points) => (points > 1 ? 1 : 0)) };
+  const construction = constructionOf(design, cut, isSewn, isUsed);
+  return {
+    positions, triangles: Uint32Array.from(triangles), corners: Float64Array.from(corners), layers, isBodice, isRib, isElastic,
+    isSeam: Uint8Array.from(shared, (points) => (points > 1 ? 1 : 0)),
+    stitches: isSewn && construction.stitches.a.length ? construction.stitches : undefined,
+    folds: construction.folds.length ? construction.folds : undefined,
+    stays: pieces.some((piece) => piece.stay) ? stays : undefined,
+  };
 }

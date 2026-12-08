@@ -30,17 +30,19 @@ export type SewingWatcher = (positions: Float64Array, elapsed: number) => void;
  * A garment cut out, laid round the mannequin and drawn together by threads along its seams, the mannequin's arms held out.
  * `loose` is where its points end up. Always sewn in plain jersey: the cloth it is meant in only matters once it hangs.
  */
-export function sewOnMannequin(spec: GarmentSpec, wearer: MannequinRequest, watch?: SewingWatcher) {
+export function sewOnMannequin(spec: GarmentSpec, wearer: MannequinRequest, watch?: SewingWatcher, construction?: "ruffle") {
   const { mannequin, field, trunk } = clothFormOf(wearer);
   const spread = mannequin.arms.map(spreadArm);
-  const design = designGarment(spec, draftPattern(spec), { ...mannequin, arms: spread });
+  const design = designGarment(spec, draftPattern(spec), { ...mannequin, arms: spread }, construction);
   const cut = cutGarment(design, DRAPE_PARTICLE_DISTANCE);
   const arranged = arrangePieces(design, cut, { ...mannequin, arms: spread });
   faceOutward(cut, arranged);
   let loose = arranged, sewnFor = 0;
-  for (const { adds, uses, seconds, isArmless } of SEWING_STEPS) {
-    if (!design.pieces.some((piece) => adds.includes(piece.placement.round))) continue;
-    const sewing = sewGarment(design, cut, loose, "jersey", seconds, (piece) => uses.includes(piece.placement.round));
+  const stages = design.sewing ?? SEWING_STEPS.filter(({ adds }) => design.pieces.some((piece) => adds.includes(piece.placement.round)))
+    .map(({ uses, seconds }) => ({ pieces: design.pieces.filter((piece) => uses.includes(piece.placement.round)).map((piece) => piece.key), seconds }));
+  for (const { pieces, seconds } of stages) {
+    const isArmless = !design.pieces.some((piece) => pieces.includes(piece.key) && piece.placement.round.startsWith("arm"));
+    const sewing = sewGarment(design, cut, loose, "jersey", seconds, (piece) => pieces.includes(piece.key));
     const form = { field: trunk, limbs: isArmless ? [] : armLimbs(spread, design.underarmY, "full"), holdsSleeves: true };
     while (sewing.elapsed < seconds + HELD_SECONDS) {
       watch?.(sewing.positions, sewnFor + sewing.elapsed);

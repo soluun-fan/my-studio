@@ -6,6 +6,7 @@ import { elasticGrip } from "./elasticGrip";
 import { grainConstraints } from "./grainConstraints";
 import { meshEdges } from "./meshEdges";
 import { meshRings } from "./meshRings";
+import { stayLengths } from "./stayLengths";
 
 const GRAVITY = 9.81;
 /** Cloth keeps this far off other cloth (about two fabric thicknesses) and never meets cloth within two edges of it. */
@@ -35,7 +36,7 @@ export function createDrapeState(mesh: DrapeMesh, fabric: FabricPreset, threads?
   const rigidity = (fabric.gsm / 1000) * GRAVITY * (fabric.bendingLengthCm / 100) ** 3;
   const plies = (a: number, b: number) => (layers[a] + layers[b]) / 2;
   const inverseMass = mass.map((m) => (m > 0 ? 1 / m : 0));
-  const rings = meshRings(triangles, count, CONTACT_RINGS, threads);
+  const rings = meshRings(triangles, count, CONTACT_RINGS, threads ?? mesh.stitches);
   const contact = {
     ringStart: rings.start, ringList: rings.list, ringNearest: rings.nearest, distance: CONTACT_DISTANCE, cellSize: CONTACT_CELL,
     cellStart: new Uint32Array(HASH_SIZE + 1), entries: new Uint32Array(triangles.length * 4),
@@ -56,6 +57,8 @@ export function createDrapeState(mesh: DrapeMesh, fabric: FabricPreset, threads?
     contact,
     fabric,
     threads: null,
+    stitches: mesh.stitches ? { ...mesh.stitches, start: new Float64Array(mesh.stitches.a.length), reach: new Float64Array(mesh.stitches.a.length), seconds: 1 } : undefined,
+    stays: stayLengths(mesh),
     weight: 1,
     elapsed: 0,
   };

@@ -1,4 +1,5 @@
 import type { PieceId, Point } from "./pattern";
+import type { BandStay, GarmentDart, GarmentFold } from "./construction";
 
 /** One side of a flat piece (m, pattern coordinates, y down), in the direction it is sewn. */
 export type PieceEdge = { name: string; points: Point[]; /** The outline walks this edge backwards. */ isBackwards?: boolean };
@@ -23,6 +24,11 @@ export type GarmentPiece = {
   hems: string[];
   /** Length (m) an elastic or rib holds the piece to along x; its own width when absent. */
   elasticLength?: number;
+  /** Internal stitch lines; the cloth between them folds into the dart intake. */
+  darts?: GarmentDart[];
+  folds?: GarmentFold[];
+  /** A nonelastic stay, independent of the fabric chosen for the rest of the garment. */
+  stay?: BandStay;
   /** Seam and cut line drawn on the piece when it lies flat (m). */
   lines: { points: Point[]; isCut: boolean }[];
 };
@@ -36,4 +42,6 @@ export type GarmentDesign = {
   seams: GarmentSeam[];
   /** Below this height (world m) trunk cloth belongs between the arms and the body. */
   underarmY: number;
+  /** Optional assembly order, with cumulative piece keys. Other garments use the trunk-then-sleeves sequence. */
+  sewing?: { pieces: string[]; seconds: number }[];
 };

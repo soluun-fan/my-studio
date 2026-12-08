@@ -7,11 +7,11 @@ const REMEMBERED = 3;
 const ready = new Map<string, ReturnType<typeof sewOnMannequin>>();
 
 /** The garment sewn on its mannequin, made once and remembered for the next fabric. */
-export function sewnGarmentOf(spec: GarmentSpec, wearer: MannequinRequest): ReturnType<typeof sewOnMannequin> {
-  const key = JSON.stringify([spec, wearer]);
+export function sewnGarmentOf(spec: GarmentSpec, wearer: MannequinRequest, construction?: "ruffle"): ReturnType<typeof sewOnMannequin> {
+  const key = JSON.stringify([spec, wearer, construction]);
   const known = ready.get(key);
   if (known) return known;
-  const sewn = sewOnMannequin(spec, wearer);
+  const sewn = sewOnMannequin(spec, wearer, undefined, construction);
   for (const oldest of ready.keys()) { if (ready.size < REMEMBERED) break; ready.delete(oldest); }
   ready.set(key, sewn);
   return sewn;

@@ -3,7 +3,7 @@
  * Angle gradients follow Bridson et al. 2003 ("Simulation of clothing with folds and wrinkles").
  * `alpha` is the compliance divided by the substep squared.
  */
-export function solveHinge(p: Float64Array, w: Float64Array, a: number, b: number, c: number, d: number, alpha: number) {
+export function solveHinge(p: Float64Array, w: Float64Array, a: number, b: number, c: number, d: number, alpha: number, restAngle = 0) {
   const ia = a * 3, ib = b * 3, ic = c * 3, id = d * 3;
   const ex = p[ib] - p[ia], ey = p[ib + 1] - p[ia + 1], ez = p[ib + 2] - p[ia + 2];
   const edge = Math.sqrt(ex * ex + ey * ey + ez * ez);
@@ -37,7 +37,10 @@ export function solveHinge(p: Float64Array, w: Float64Array, a: number, b: numbe
     + wc * (cx * cx + cy * cy + cz * cz) + wd * (dx * dx + dy * dy + dz * dz);
   if (denominator < 1e-20) return;
   // With this angle sign the gradients point toward opening the hinge: step along them to flatten it.
-  const lambda = angle / denominator;
+  // The normal-pair angle above has the opposite sign to folding the far corner towards the cloth face.
+  const difference = angle + restAngle;
+  const error = restAngle === 0 ? angle : Math.atan2(Math.sin(difference), Math.cos(difference));
+  const lambda = error / denominator;
   p[ia] += wa * ax * lambda; p[ia + 1] += wa * ay * lambda; p[ia + 2] += wa * az * lambda;
   p[ib] += wb * bx * lambda; p[ib + 1] += wb * by * lambda; p[ib + 2] += wb * bz * lambda;
   p[ic] += wc * cx * lambda; p[ic + 1] += wc * cy * lambda; p[ic + 2] += wc * cz * lambda;

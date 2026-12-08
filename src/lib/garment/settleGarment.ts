@@ -19,9 +19,9 @@ const POSING_SECONDS = 0.8;
  * until it rests, the arms moving into their pose inside it. Takes seconds of pure computation; the same request always gives
  * the same cloth.
  */
-export function settleGarment({ spec, fabric, mannequin: settings }: DrapeRequest, watch?: (positions: Float64Array, elapsed: number) => void) {
+export function settleGarment({ spec, fabric, mannequin: settings, construction }: DrapeRequest, watch?: (positions: Float64Array, elapsed: number) => void) {
   const wearer = wearerOf(spec, settings);
-  const { mannequin, field, trunk, spread, design, cut, arranged, loose } = sewnGarmentOf(spec, wearer);
+  const { mannequin, field, trunk, spread, design, cut, arranged, loose } = sewnGarmentOf(spec, wearer, construction);
   const mesh = clothOf(design, cut, loose, true);
   const state = createDrapeState(mesh, FABRIC_PRESETS[fabric]);
   const { kind, display } = wearer.mannequin;
