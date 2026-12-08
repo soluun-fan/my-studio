@@ -85,6 +85,19 @@ The owner: physics and shadows of earlier versions were in part better. Side by 
 - **Light:** `StudioLights` turns with the viewer, one raking main light; `DepthShading` adds shade in folds from the picture's depth (three.js `GTAOPass`), never
   on the cloth, and is off for pieces laid flat and the tightness map. Satin is rougher (0.22 → 0.4): its highlight was a hard line. 60 fps, live cloth included.
 
+### The look of the studio (2026-12-09)
+
+- **Colour:** `NeutralToneMapping` instead of the default filmic one, which greyed every dye; lights raised to match, so cloth shows its swatch's colour.
+- **Framing:** the camera keeps its distance and zooms (`viewerCameraPose` returns a field of view) until the garment fills the picture, whatever its shape.
+- **Seams, hems, edges:** `pieceTrim` gives every point its distance from and along the nearest seam and hem; `drawClothDetail` (shader) turns that into relief that
+  only the light shows: seam groove, allowance, hem step, stitch rows, puckers. Free edges get a 1.8 mm lip (`clothGeometry`). Finished and live cloth alike.
+- **Facets:** `roundedParts` splits each triangle in four on the cloth's curve, for drawing only. Simulated points stay put.
+- **Patterns:** `printShareAt` draws them into the fabric tile yarn by yarn, so a repeat must divide 64 mm. They follow grain and drape. Saved with the design.
+- **Form:** below the hips and up the neck it goes on as an even, soft column (`evenColumn`, `formBase`). The old stripes and ragged creases came from drawing the cut's uneven
+  points on down, and from padding that stopped 1 cm below the hip. This is also the surface cloth falls on.
+- **Waiting:** other fabrics are draped ahead one at a time; three at once made the garment a visitor waits for take two thirds longer.
+- Checks: `tests/garment/clothLook.test.ts`.
+
 ### Edge contact (stage 4, 2026-12-09)
 
 - **Cause of the satin trousers' crossings (23 → 0):** contact was off for cloth within two mesh edges of itself, which is the strip beside the crotch seam, and

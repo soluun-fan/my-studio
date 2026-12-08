@@ -6,6 +6,8 @@ import { OutputPass } from "three/examples/jsm/postprocessing/OutputPass.js";
 /** How far (m) a surface looks round itself for what shades it: about the depth of a garment's folds. */
 const REACH = { radius: 0.07, distanceExponent: 1.4, thickness: 0.06, distanceFallOff: 1, scale: 1.25, samples: 16 };
 const SMOOTHING = { lumaPhi: 10, depthPhi: 2, normalPhi: 3, radius: 6, radiusExponent: 1.5, rings: 2, samples: 12 };
+/** The deepest this shade gets (1 = black): light bounces about even in a narrow gap, such as between neck and neckband. */
+const DEEPEST = 0.8;
 /** Edge smoothing of the picture the shading is worked out from. */
 const SAMPLES = 4;
 
@@ -20,6 +22,7 @@ export function createDepthShading(gl: WebGLRenderer, scene: Scene, camera: Pers
   shade.setGBuffer(drawn.depthTexture!, undefined);
   shade.updateGtaoMaterial(REACH);
   shade.updatePdMaterial(SMOOTHING);
+  shade.blendIntensity = DEEPEST;
   const output = new OutputPass();
   output.renderToScreen = true;
   // The backdrop shows through the canvas. Where an edge half covers it, the colour must be brightened for the screen before it is thinned out, or the edge glows white.

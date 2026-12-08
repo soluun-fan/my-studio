@@ -45,7 +45,7 @@ The engine has automated tests in `tests/drape`, `tests/garment` and `tests/clot
 - **Cloth on cloth:** `settleContact` (points on triangles, edges on edges, taking turns with the body) looks only at what `near` lists.
   Edges are held only once the cloth has been free of crossings (`startFirmContact`); earlier, they lock a tangle in place.
 - **Tightness map:** `clothTightness` shows stretch across the grain only (round the body), never along it: see `docs/handoff-3d.md`.
-- **Autosave**: the tee design (spec + fabric colour picked by hand) is kept in browser storage (`useDesignAutosave`, checked
+- **Autosave**: the tee design (spec + fabric colours and pattern picked by hand) is kept in browser storage (`useDesignAutosave`, checked
   with `savedDesignSchema` on load); a `?model=`, `?fit=…` or `?prompt=` link wins over the saved design. Who the tee is for
   is kept apart (`useBodyProfile`); with nothing saved, the measurement dialog opens by itself.
 - **Photo reading**: `/api/analyse-tee-photo` (`src/lib/ai/`) asks Claude for style choices only, never geometry. It needs

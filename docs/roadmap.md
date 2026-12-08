@@ -126,5 +126,6 @@ R4 (speed, fit maps) → R5 (dress studio, needs a SPEC change). Full research a
 - Tightness map: where the cloth is stretched round the body, on finished and live cloth.
 - Cloth hangs at its true length and falls into folds; studio light that turns with the viewer; shade in folds worked out from depth.
 - Done 2026-12-09: edge-against-edge contact (satin trousers, short sleeves with crossed arms, live cloth).
+- Done 2026-12-09: the look of the studio (true colours, framing, seams and hems in relief, cloth edges, seven patterns, own colour, smooth dress form).
 - Next, in this order: long sleeves in the crook of a bent elbow, finer cloth for the final look, pattern edits on live cloth, layers.
 - Trousers pucker at the crotch on the female body: the drafted rise (26.5 cm) is about 8 cm shorter than that body. Needs a drafting source, not physics.

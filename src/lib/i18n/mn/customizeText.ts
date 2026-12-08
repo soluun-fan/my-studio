@@ -1,0 +1,17 @@
+import type { Dictionary } from "@/types/i18n";
+
+export const customizeText: Dictionary["studio"]["customize"] = {
+  garment: "Хувцас",
+  garmentName: "Сүлжмэл подволк",
+  kinds: { tee: "Подволк", dress: "Даашинз", skirt: "Юбка", pants: "Өмд" },
+  fit: "Тохирц",
+  neckline: "Зах",
+  seamAllowance: "Оёдлын нэмэгдэл",
+  fabric: "Даавууны өнгө",
+  fabricHint: "Зөвхөн 3D харагдацад нөлөөлнө.",
+  fabricColors: { oat: "Овъёос", white: "Цагаан", sage: "Саарал ногоон", lilac: "Голт бор", terracotta: "Тоосгон улаан", navy: "Хар хөх", indigo: "Индиго", black: "Хар", red: "Улаан", mustard: "Гичийн шар", forest: "Ойн ногоон" },
+  ownColor: "Өөрийн өнгө сонгох",
+  print: "Хээ",
+  printColor: "Хээний өнгө",
+  prints: { plain: "Хээгүй", stripes: "Судалтай", pinstripe: "Нарийн судал", gingham: "Жижиг дөрвөлжин", tartan: "Шотланд дөрвөлжин", dots: "Цэгтэй", meander: "Алхан хээ" },
+};

@@ -14,6 +14,7 @@ import { ClothHand } from "./ClothHand";
 import { layOutGarment } from "./layOutGarment";
 import { liveView } from "./liveView";
 import { panelUv } from "./panelUv";
+import { pieceTrim } from "./pieceTrim";
 import { prepareFall } from "./prepareFall";
 import { seamOfThreads } from "./seamOfThreads";
 import { sewingSteps } from "./sewingSteps";
@@ -53,7 +54,7 @@ export class LiveCloth {
     this.sewing = sewingSteps(this.laid);
     this.loose = arranged;
     this.parts = design.pieces.map(({ key, pieceId, finish }, k) => ({
-      key, pieceId, finish, first: cut.first[k], count: cut.panels[k].points.length, index: Array.from(cut.panels[k].triangles), uv: panelUv(cut.panels[k]),
+      key, pieceId, finish, first: cut.first[k], count: cut.panels[k].points.length, index: Array.from(cut.panels[k].triangles), uv: panelUv(cut.panels[k]), trim: pieceTrim(design, cut, k),
     }));
     this.threads = { ...cut.threads, seam: seamOfThreads(design, cut) };
   }

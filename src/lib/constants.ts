@@ -84,6 +84,9 @@ export const FABRIC_COLORS = [
   { id: "navy", hex: "#283552" },
   { id: "indigo", hex: "#2f4a72" },
   { id: "black", hex: "#232323" },
+  { id: "red", hex: "#b3262e" },
+  { id: "mustard", hex: "#d9a13b" },
+  { id: "forest", hex: "#2f5443" },
 ] as const;
 
 /** Indigo: what choosing denim switches to unless a colour was picked by hand. */
@@ -115,6 +118,8 @@ export const DRAPE_PARTICLE_DISTANCE = 0.015;
 export const LONGEST_FORM_CM = 75;
 /** Depth (m) of the turned-up hem: two plies of fabric up to here. */
 export const HEM_TURN = 0.025;
+/** Rows of topstitching (m in from the hem edge): a twin needle, close to where the turned-up cloth ends. */
+export const HEM_ROWS = [0.016, 0.022];
 /**
  * Drape solver: substep length (s) and how long the cloth is simulated before it is left at rest. One constraint pass
  * per substep (XPBD "small steps"): at 720 Hz the shoulders' hold reaches the hem, so the cloth does not stretch past
