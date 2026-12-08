@@ -5,6 +5,8 @@ import type { DraftedPattern } from "@/types/pattern";
 /** Floating note: armhole vs sleeve-cap length, so the user can see the sleeve fits. */
 export default function FitNote({ pattern }: { pattern: DraftedPattern }) {
   const t = useDictionary().studio.canvas;
+  // Garments without a sleeve have no cap to compare with the armhole.
+  if (pattern.sleeveCapLength === 0) return null;
   const capEase = pattern.sleeveCapLength - pattern.armholeLength;
   const isMatched = capEase >= 0 && capEase <= 2;
   const ease = `${capEase >= 0 ? "+" : ""}${capEase.toFixed(1)}`;

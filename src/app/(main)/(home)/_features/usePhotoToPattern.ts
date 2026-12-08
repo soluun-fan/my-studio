@@ -4,23 +4,22 @@ import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
 import { DEFAULT_SPEC } from "@/lib/constants";
 import { studioSpecHref } from "@/lib/pattern/studioSpecHref";
-import { teeReadingToSpec } from "@/lib/pattern/teeReadingToSpec";
+import { readingToSpec } from "@/lib/pattern/readingToSpec";
 import { postAiRequest } from "@/lib/photo/postAiRequest";
 import { usePhotoFile } from "@/lib/photo/usePhotoFile";
 import type { AiErrorCode, TeePhotoReading } from "@/types/ai";
 
-export type PhotoTab = "photo" | "link" | "describe";
+export type PhotoTab = "photo" | "describe";
 type Status = "idle" | "reading" | "opening";
 
 /**
- * Home "photo → pattern" card: a photo, an image link or a description goes in; the AI reads the tee and the
- * studio opens with that pattern. A picture that is not a knit tee stops with a link to the closest tee.
+ * Home "photo → pattern" card: a photo or a description goes in; the AI reads the tee and the studio opens with
+ * that pattern. A picture that is not a knit tee stops with a link to the closest tee.
  */
 export function usePhotoToPattern() {
   const router = useRouter();
   const photo = usePhotoFile();
   const [tab, setTab] = useState<PhotoTab>("photo");
-  const [link, setLink] = useState("");
   const [description, setDescription] = useState("");
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState<AiErrorCode | "decode" | null>(null);
@@ -55,8 +54,8 @@ export function usePhotoToPattern() {
       if (result.code !== "cancelled") setError(result.code);
       return;
     }
-    const href = studioSpecHref(teeReadingToSpec(result.data.reading, DEFAULT_SPEC));
-    if (result.data.reading.isKnitTee) return open(href);
+    const href = studioSpecHref(readingToSpec(result.data.reading, DEFAULT_SPEC));
+    if (result.data.reading.garment !== "other") return open(href);
     setStatus("idle");
     setClosestTeeHref(href);
   };
@@ -70,9 +69,8 @@ export function usePhotoToPattern() {
       return;
     }
     const form = new FormData();
-    if (tab === "photo" && photo.photo) form.append("photo", photo.photo.blob, "photo.jpg");
-    else if (tab === "link" && link.trim()) form.append("photoUrl", link.trim());
-    else return setError("bad_request");
+    if (!photo.photo) return setError("bad_request");
+    form.append("photo", photo.photo.blob, "photo.jpg");
     await readPicture(form);
   };
 
@@ -88,6 +86,6 @@ export function usePhotoToPattern() {
 
   return {
     tab, switchTab, previewUrl: photo.photo?.previewUrl ?? null, choose, removePhoto,
-    link, setLink, description, setDescription, status, error, closestTeeHref, submit,
+    description, setDescription, status, error, closestTeeHref, submit,
   };
 }

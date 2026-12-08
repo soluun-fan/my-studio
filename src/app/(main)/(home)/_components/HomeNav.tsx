@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { Plus, Scissors } from "lucide-react";
+import { Plus } from "lucide-react";
+import BrandLogo from "@/components/layout/BrandLogo";
 import LanguageSwitch from "@/components/i18n/LanguageSwitch";
 import type { Dictionary, Locale } from "@/types/i18n";
 
@@ -18,7 +19,7 @@ export default function HomeNav({ text, locale }: HomeNavProps) {
       <div className="mx-auto flex h-14 max-w-[1280px] items-center justify-between gap-3 px-4 sm:px-8">
         <div className="flex items-center gap-6">
           <Link href="/" className="flex items-center gap-2.5">
-            <Scissors className="size-4 text-accent" aria-hidden />
+            <BrandLogo className="size-8" />
             <span className="text-[15px] font-semibold tracking-tight">Uran</span>
           </Link>
           <nav className="hidden items-center gap-0.5 text-[13px] text-ink-2 lg:flex">
