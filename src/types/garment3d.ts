@@ -1,8 +1,6 @@
 import type { BufferGeometry, Vector3 } from "three";
 import type { PieceId } from "./pattern";
 
-/** Torso cross-section: a = half width, b = half depth. */
-export type Ellipse = { a: number; b: number };
 /** What is shown: a dress form's bare `torso`, with its upper arms (`shoulders`) or whole arms (`full`); or the garment alone (`none`). */
 export type MannequinDisplay = "torso" | "shoulders" | "full" | "none";
 export type MannequinPose = "relaxed" | "hands_on_hips" | "crossed";
@@ -14,22 +12,6 @@ export type Figure = { kind: MannequinKind; gender: MannequinGender };
 /** Everything the user picks about the mannequin. */
 export type MannequinSettings = Figure & { display: MannequinDisplay; pose: MannequinPose };
 
-/** The garment's torso as it is first arranged (metres, y up). Each level is an ellipse: a = half width, b = half depth. */
-export type TorsoProfile = {
-  hemY: number;
-  waistY: number;
-  armpitY: number;
-  shoulderY: number;
-  neckY: number;
-  hem: Ellipse;
-  waist: Ellipse;
-  chest: Ellipse;
-  shoulder: Ellipse;
-  neck: Ellipse;
-  /** Radius (m) of the rounded shoulder cap, where the side of the body turns onto the shoulder slope. */
-  shoulderRound: number;
-};
-
 /** One mannequin arm (m): ball joint inside the shoulder, elbow, wrist, knuckles, and limb radii. */
 export type ArmRig = {
   side: 1 | -1;
@@ -40,24 +22,12 @@ export type ArmRig = {
   radii: { deltoid: number; bicep: number; elbow: number; forearm: number; wrist: number };
 };
 
-/** Sleeve sizes from the 2D draft (m): bicep and hem as radii, cap-top-to-hem length, cap height. */
-export type SleeveDims = { topRadius: number; hemRadius: number; length: number; capHeight: number };
-
-/**
- * Armhole on the torso surface, centred on the side seam: an ellipse in (angle, height) space.
- * halfAngle is how far (radians) it reaches toward front/back; halfHeight spans shoulder tip to underarm.
- */
-export type ArmholeShape = { midY: number; halfHeight: number; halfAngle: number };
+/** Heights (world m) the camera needs: the garment's top and bottom, and the patch its fabric close-up shows. */
+export type ViewerFrame = { topY: number; bottomY: number; detailY: number };
 
 export type ViewMode = "3d" | "pattern" | "split";
 
 export type CameraView = "front" | "side" | "back" | "detail";
-
-/**
- * A pattern piece meshed as a row-by-column grid. `wrapped` is the piece sewn onto the body,
- * `flat` the same vertices laid out as the flat 2D pattern (true scale); `uv` in metres of fabric.
- */
-export type PieceGrid = { wrapped: Vector3[][]; flat: Vector3[][]; uv: [number, number][][]; flip: boolean };
 
 /** Pattern outline drawn on a flat (exploded) piece: dashed seam line or solid cut line. */
 export type PatternLine = { points: Vector3[]; isCut: boolean };
@@ -74,6 +44,4 @@ export type GarmentPart = {
   /** Seam and cut lines of the pattern, shown on the flat piece. */
   patternLines: PatternLine[];
   finish: "fabric" | "band";
-  /** The piece's arrangement grids: where each pattern point starts around the body, and lies flat. */
-  grids?: PieceGrid[];
 };

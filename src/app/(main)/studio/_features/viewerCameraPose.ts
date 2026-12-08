@@ -1,22 +1,17 @@
 import { Vector3 } from "three";
 import { VIEWER } from "@/lib/constants";
-import type { CameraView, TorsoProfile } from "@/types/garment3d";
+import type { CameraView, ViewerFrame } from "@/types/garment3d";
 import { cameraPosition } from "./cameraPosition";
-import { torsoEllipseAt } from "./torsoEllipseAt";
 
-/** Fabric detail frames a roughly 12 cm patch on the chest using the same world-scale material. */
-export function viewerCameraPose(view: CameraView, profile: TorsoProfile, isExploded: boolean) {
-  const centerY = (profile.neckY + profile.hemY) / 2;
-  if (view === "detail" && !isExploded) {
-    const y = profile.armpitY - Math.min(0.06, (profile.armpitY - profile.waistY) * 0.3);
-    const { a, b } = torsoEllipseAt(profile, y);
-    const x = a * 0.22;
-    const z = b * Math.sqrt(1 - (x / a) ** 2) + 0.008;
-    const target = new Vector3(x, y, z);
-    return { target, position: target.clone().add(new Vector3(0.025, 0.025, 0.24)) };
-  }
-  const target = new Vector3(0, centerY, 0);
-  const position = new Vector3(...cameraPosition(view === "detail" ? "front" : view, centerY));
-  position.sub(target).setLength(VIEWER.cameraDistance * (isExploded ? 1.45 : 1)).add(target);
+/** A garment up to this tall (m) fits the usual view; the camera steps back for a longer one. */
+const USUAL_HEIGHT = 0.9;
+
+/** Where the camera goes for a view. The fabric close-up frames a roughly 12 cm patch round `detail`, on the cloth itself. */
+export function viewerCameraPose(view: CameraView, { topY, bottomY }: ViewerFrame, isExploded: boolean, detail: Vector3 | null) {
+  if (view === "detail" && !isExploded && detail) return { target: detail.clone(), position: detail.clone().add(new Vector3(0.025, 0.025, 0.24)) };
+  const target = new Vector3(0, (topY + bottomY) / 2, 0);
+  const position = new Vector3(...cameraPosition(view === "detail" ? "front" : view, target.y));
+  const stepBack = Math.max(1, (topY - bottomY) / USUAL_HEIGHT);
+  position.sub(target).setLength(VIEWER.cameraDistance * stepBack * (isExploded ? 1.45 : 1)).add(target);
   return { target, position };
 }

@@ -4,7 +4,7 @@ import { useDictionary } from "@/lib/i18n/useDictionary";
 import type { MannequinSettings } from "@/types/garment3d";
 import type { GarmentSpec, PieceId } from "@/types/pattern";
 import { useCameraView } from "../_features/useCameraView";
-import { useDrapedTee } from "../_features/useDrapedTee";
+import { useDrapedGarment } from "../_features/useDrapedGarment";
 import ExplodeToggle from "./ExplodeToggle";
 import FittingStatus from "./FittingStatus";
 import ViewerControls from "./ViewerControls";
@@ -30,7 +30,7 @@ type GarmentPanelProps = {
 export default function GarmentPanel({ spec, fabricHex, material, mannequin, selection }: GarmentPanelProps) {
   const t = useDictionary();
   const camera = useCameraView();
-  const { scene, isFitting, hasFailed, retry } = useDrapedTee(spec, material, mannequin);
+  const { scene, isFitting, hasFailed, retry } = useDrapedGarment(spec, material, mannequin);
   const isDetail = camera.view === "detail" && !selection.isExploded;
   const toggleDetail = () => {
     if (selection.isExploded) selection.toggleExploded();

@@ -72,8 +72,8 @@ export const CM_PER_YARD = 91.44;
 
 export const A4_MM = { width: 210, height: 297, margin: 10, overlap: 10 };
 
-/** 3D preview: neck point height on the dress form (m); allowed sleeve hang angle from vertical (set by the cap height). */
-export const VIEWER = { neckY: 1.45, sleeveAngleMinDeg: 40, sleeveAngleMaxDeg: 75, cameraDistance: 3.1, fov: 30 };
+/** 3D preview: neck point height on the dress form (m), camera distance (m) and field of view (degrees). */
+export const VIEWER = { neckY: 1.45, cameraDistance: 3.1, fov: 30 };
 
 export const FABRIC_COLORS = [
   { id: "oat", hex: "#e6dac2" },
@@ -89,8 +89,8 @@ export const FABRIC_COLORS = [
 /** Indigo: what choosing denim switches to unless a colour was picked by hand. */
 export const DENIM_HEX = "#2f4a72";
 
-/** Exploded view distances (m), travelled while each piece unfolds flat. Front/back along the chest axis, sleeves out to the side and down their arm, collar up. */
-export const EXPLODE = { front: 0.3, back: 0.3, collarLift: 0.16, sleeveLateral: 0.3, sleeveAlong: 0.05 };
+/** Exploded view distances (m), travelled while each piece unfolds flat. Front/back along the chest axis, sleeves out to the side from `sleeveIn`, bands up. */
+export const EXPLODE = { front: 0.3, back: 0.3, collarLift: 0.16, sleeveIn: 0.02, sleeveLateral: 0.3 };
 
 /** Tee studio body answer (who the tee is for) in browser storage; kept apart from the design. */
 export const BODY_PROFILE = { storageKey: "uran.studio.body.v1" };

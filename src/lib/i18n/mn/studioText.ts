@@ -51,6 +51,7 @@ export const studioText: Dictionary["studio"] = {
     kind: "Төрөл",
     dressForm: "Оёдлын манекен",
     anatomy: "Хүний бие (анатоми)",
+    needsLegs: "Өмдийг бүтэн бие дээр өмсүүлнэ: оёдлын манекен хөлгүй.",
     gender: "Биеийн хэлбэр",
     female: "Эмэгтэй",
     male: "Эрэгтэй",

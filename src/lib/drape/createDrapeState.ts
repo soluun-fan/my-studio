@@ -1,8 +1,10 @@
-import type { DrapeMesh, DrapeState } from "@/types/drape";
+import type { DrapeMesh, DrapeState, SeamThreads } from "@/types/drape";
 import type { FabricPreset } from "@/types/fabric";
 import { drapeHinges } from "./drapeHinges";
 import { drapeTethers } from "./drapeTethers";
+import { elasticGrip } from "./elasticGrip";
 import { grainConstraints } from "./grainConstraints";
+import { meshEdges } from "./meshEdges";
 import { meshRings } from "./meshRings";
 
 const GRAVITY = 9.81;
@@ -18,7 +20,7 @@ const HASH_SIZE = 1 << 15;
  * G = weight × bending length³ (N·m), so stiff denim and limp silk drape in proportion. Extra plies (hems, the folded
  * band, seam allowances) are heavier and bend stiffer (two loose plies ≈ 4×), which is what makes seams and hems read.
  */
-export function createDrapeState(mesh: DrapeMesh, fabric: FabricPreset): DrapeState {
+export function createDrapeState(mesh: DrapeMesh, fabric: FabricPreset, threads?: SeamThreads): DrapeState {
   const { triangles, corners, layers } = mesh;
   const count = mesh.positions.length / 3;
   const mass = new Float64Array(count);
@@ -33,22 +35,28 @@ export function createDrapeState(mesh: DrapeMesh, fabric: FabricPreset): DrapeSt
   const rigidity = (fabric.gsm / 1000) * GRAVITY * (fabric.bendingLengthCm / 100) ** 3;
   const plies = (a: number, b: number) => (layers[a] + layers[b]) / 2;
   const inverseMass = mass.map((m) => (m > 0 ? 1 / m : 0));
-  const rings = meshRings(triangles, count, CONTACT_RINGS);
+  const rings = meshRings(triangles, count, CONTACT_RINGS, threads);
   const contact = {
-    ringStart: rings.start, ringList: rings.list, distance: CONTACT_DISTANCE, cellSize: CONTACT_CELL,
+    ringStart: rings.start, ringList: rings.list, ringNearest: rings.nearest, distance: CONTACT_DISTANCE, cellSize: CONTACT_CELL,
     cellStart: new Uint32Array(HASH_SIZE + 1), entries: new Uint32Array(triangles.length * 4),
     boxes: new Int32Array(triangles.length * 2), mark: new Int32Array(count).fill(-1),
+    edges: meshEdges(triangles), tangled: new Uint8Array(count), isTangled: true, planes: new Float64Array((triangles.length / 3) * 4),
   };
+  const grain = grainConstraints(mesh, fabric);
   return {
     positions: mesh.positions.slice(),
     previous: mesh.positions.slice(),
+    moved: new Float64Array(count * 3),
     inverseMass,
     isBodice: mesh.isBodice,
-    grain: grainConstraints(mesh, fabric),
+    grain,
+    grip: elasticGrip(mesh, grain, inverseMass),
     tethers: drapeTethers(mesh),
     hinges: drapeHinges(mesh, (a, b) => rigidity * plies(a, b) ** 2),
     contact,
     fabric,
+    threads: null,
+    weight: 1,
     elapsed: 0,
   };
 }
