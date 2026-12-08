@@ -3,11 +3,11 @@ import type { DistanceField } from "@/types/mannequin";
 /** How far off the body's surface cloth rests (m): its own thickness and the air under it. */
 const CLEARANCE = 0.005;
 
-/**
- * Moves the cloth point at offset i out of the body, straight along the shortest way to its surface, until it is the
- * cloth's clearance away. True when it touched. The distance and its slope are blended from the grid points around it.
- */
-export function pushOffBody(points: Float64Array, i: number, { origin, size, cell, values }: DistanceField): boolean {
+/** Distance to the body at the last point looked up, and its slope there (per grid cell). Reused, so looking up makes no garbage. */
+const found = { distance: 0, gx: 0, gy: 0, gz: 0 };
+
+/** Looks up a point, blending the grid points around it. False outside the grid. */
+function lookUp(points: Float64Array, i: number, { origin, size, cell, values }: DistanceField): boolean {
   const x = (points[i] - origin[0]) / cell, y = (points[i + 1] - origin[1]) / cell, z = (points[i + 2] - origin[2]) / cell;
   const nx = size[0], ny = size[1];
   if (!(x >= 0 && y >= 0 && z >= 0 && x < nx - 1 && y < ny - 1 && z < size[2] - 1)) return false;
@@ -18,16 +18,27 @@ export function pushOffBody(points: Float64Array, i: number, { origin, size, cel
   const e = values[at + in_], f = values[at + in_ + 1], g = values[at + in_ + up], h = values[at + in_ + up + 1];
   const ab = a + (b - a) * fx, cd = c + (d - c) * fx, ef = e + (f - e) * fx, gh = g + (h - g) * fx;
   const low = ab + (cd - ab) * fy, high = ef + (gh - ef) * fy;
-  const distance = low + (high - low) * fz;
-  if (distance >= CLEARANCE) return false;
-  const gx = ((b - a) * (1 - fy) + (d - c) * fy) * (1 - fz) + ((f - e) * (1 - fy) + (h - g) * fy) * fz;
-  const gy = (cd - ab) * (1 - fz) + (gh - ef) * fz;
-  const gz = high - low;
+  found.distance = low + (high - low) * fz;
+  found.gx = ((b - a) * (1 - fy) + (d - c) * fy) * (1 - fz) + ((f - e) * (1 - fy) + (h - g) * fy) * fz;
+  found.gy = (cd - ab) * (1 - fz) + (gh - ef) * fz;
+  found.gz = high - low;
+  return true;
+}
+
+/**
+ * Moves the cloth point at offset i out of the body until it is the cloth's clearance away. True when it touched. It leaves
+ * straight off the surface it lay on (`before`, its last resting place): taut cloth is drawn millimetres into the body each
+ * substep, and in an armpit the shortest way out from there is now one side, now the other.
+ */
+export function pushOffBody(points: Float64Array, i: number, field: DistanceField, before = points): boolean {
+  if (!lookUp(points, i, field) || found.distance >= CLEARANCE) return false;
+  const depth = CLEARANCE - found.distance;
+  let { gx, gy, gz } = found;
+  if (before !== points && lookUp(before, i, field) && found.distance > 0 && found.distance < 2 * CLEARANCE) ({ gx, gy, gz } = found);
   const length = Math.sqrt(gx * gx + gy * gy + gz * gz);
   if (length < 1e-9) return false;
-  const push = (CLEARANCE - distance) / length;
-  points[i] += gx * push;
-  points[i + 1] += gy * push;
-  points[i + 2] += gz * push;
+  points[i] += (gx * depth) / length;
+  points[i + 1] += (gy * depth) / length;
+  points[i + 2] += (gz * depth) / length;
   return true;
 }

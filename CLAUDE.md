@@ -24,6 +24,8 @@ stripping (after rewriting `@/` imports to relative `.ts` paths). A canvas chang
 
 ## How the app fits together
 
+**3D work in progress: read `docs/handoff-3d.md` first.** The drape and 3D-building notes below still describe the deleted tee-only code.
+
 - **Spec → pattern (pure, `src/lib/pattern/`)**: `GarmentSpec` (measurements + fit/neckline/seam allowance)
   → `calcBodiceBlock` (all drafting numbers, cm) → `draftPattern` → front/back halves (cut on fold, centre fold on
   x = 0, neck point at y = 0), sleeve (cap top at 0,0; front half +x), neckband. The sleeve cap is fitted to the

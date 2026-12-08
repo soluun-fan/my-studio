@@ -8,13 +8,12 @@ import { useMemo, useRef } from "react";
 import type { ComponentRef } from "react";
 import { FABRIC_PRESETS } from "@/lib/cloth/fabricPresets";
 import { VIEWER } from "@/lib/constants";
-import { calcBodiceBlock } from "@/lib/pattern/calcBodiceBlock";
 import type { DrapedGarment } from "@/types/drape";
 import type { CameraView, MannequinSettings } from "@/types/garment3d";
 import type { MannequinMesh } from "@/types/mannequin";
 import type { GarmentSpec, PieceId } from "@/types/pattern";
 import { cameraPosition } from "../_features/cameraPosition";
-import { garmentProfile } from "../_features/garmentProfile";
+import { garmentFrame } from "../_features/garmentFrame";
 import { useFabricTextures } from "../_features/useFabricTextures";
 import CameraRig from "./CameraRig";
 import GarmentModel from "./GarmentModel";
@@ -35,12 +34,12 @@ type GarmentViewerProps = {
 export default function GarmentViewer(props: GarmentViewerProps) {
   const { scene, fabricHex, material, view, viewRequest } = props;
   const { spec, mannequin, body, garment } = scene;
-  const profile = useMemo(() => garmentProfile(calcBodiceBlock(spec), spec.measurements), [spec]);
+  const frame = useMemo(() => garmentFrame(spec), [spec]);
   // Drawn while the server drapes the first garment, not after it.
   const cloth = useFabricTextures(FABRIC_PRESETS[material].weave, fabricHex);
   const rib = useFabricTextures("rib", fabricHex);
   const controls = useRef<ComponentRef<typeof OrbitControls>>(null);
-  const centerY = (profile.neckY + profile.hemY) / 2;
+  const centerY = (frame.topY + frame.bottomY) / 2;
   const isDetail = view === "detail" && !props.isExploded;
 
   return (
@@ -103,7 +102,7 @@ export default function GarmentViewer(props: GarmentViewerProps) {
         minAzimuthAngle={isDetail ? -0.65 : -Infinity}
         maxAzimuthAngle={isDetail ? 0.65 : Infinity}
       />
-      <CameraRig view={view} request={viewRequest} profile={profile} isExploded={props.isExploded} controls={controls} />
+      <CameraRig view={view} request={viewRequest} frame={frame} garment={garment} isExploded={props.isExploded} controls={controls} />
     </Canvas>
   );
 }

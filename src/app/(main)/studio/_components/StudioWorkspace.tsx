@@ -34,9 +34,7 @@ export default function StudioWorkspace({ initialSpec, initialPrompt, restoreSav
   const canvasView = useCanvasView();
   const exporter = usePatternExport(studio.pattern, t.pattern.print);
   const theme = useTheme();
-  const { viewMode: chosenViewMode, setViewMode } = useViewMode();
-  const has3d = garmentKind(studio.spec) === "tee";
-  const viewMode = has3d ? chosenViewMode : "pattern";
+  const { viewMode, setViewMode } = useViewMode();
   const fabric = useFabricChoice();
   const { material, setMaterial } = fabric;
   const { mannequin, changeMannequin } = useMannequinSettings();
@@ -63,7 +61,6 @@ export default function StudioWorkspace({ initialSpec, initialPrompt, restoreSav
           locale={locale}
           isDark={theme.isDark}
           saveStatus={saveStatus}
-          has3d={has3d}
           viewMode={viewMode}
           onViewMode={setViewMode}
           onToggleTheme={theme.toggleTheme}

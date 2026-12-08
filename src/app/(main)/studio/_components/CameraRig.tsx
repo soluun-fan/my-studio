@@ -1,26 +1,31 @@
 import { useFrame, useThree } from "@react-three/fiber";
 import { useEffect, useRef } from "react";
 import type { Vector3 } from "three";
-import type { CameraView, TorsoProfile } from "@/types/garment3d";
+import type { DrapedGarment } from "@/types/drape";
+import type { CameraView, ViewerFrame } from "@/types/garment3d";
+import { detailPoint } from "../_features/detailPoint";
 import { viewerCameraPose } from "../_features/viewerCameraPose";
 
 type OrbitTarget = { target: Vector3; update: () => void };
 type CameraRigProps = {
   view: CameraView;
   request: number;
-  profile: TorsoProfile;
+  frame: ViewerFrame;
+  garment: DrapedGarment | null;
   isExploded: boolean;
   controls: React.RefObject<OrbitTarget | null>;
 };
 
 /** Glide both the camera and its orbit centre to a garment view or a fabric surface close-up. */
-export default function CameraRig({ view, request, profile, isExploded, controls }: CameraRigProps) {
+export default function CameraRig({ view, request, frame, garment, isExploded, controls }: CameraRigProps) {
   const camera = useThree((state) => state.camera);
   const goal = useRef<ReturnType<typeof viewerCameraPose> | null>(null);
 
+  // Only the close-up follows the cloth; the other views stay put when a new garment arrives.
+  const closeUp = view === "detail" && !isExploded ? garment : null;
   useEffect(() => {
-    goal.current = viewerCameraPose(view, profile, isExploded);
-  }, [view, request, profile, isExploded]);
+    goal.current = viewerCameraPose(view, frame, isExploded, detailPoint(closeUp, frame.detailY));
+  }, [view, request, frame, isExploded, closeUp]);
 
   useFrame((_, delta) => {
     const destination = goal.current;

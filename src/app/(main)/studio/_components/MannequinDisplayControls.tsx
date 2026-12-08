@@ -2,31 +2,32 @@ import { useId } from "react";
 import { useDictionary } from "@/lib/i18n/useDictionary";
 import type { MannequinDisplay, MannequinGender, MannequinKind, MannequinPose, MannequinSettings } from "@/types/garment3d";
 
-type MannequinDisplayControlsProps = { mannequin: MannequinSettings; onChange: (change: Partial<MannequinSettings>) => void };
+type MannequinDisplayControlsProps = { /** Trousers only go on a whole body, whatever was picked. */ needsLegs: boolean; mannequin: MannequinSettings; onChange: (change: Partial<MannequinSettings>) => void };
 
 const select = "w-full rounded-md border border-line-strong bg-surface-2 px-3 py-2 text-[13px] text-ink outline-none focus-visible:ring-2 focus-visible:ring-accent";
 const label = "block text-[12px] text-ink-2";
 
 /** Mannequin type (dress form or anatomical body), its figure, what is shown and the arm pose. */
-export default function MannequinDisplayControls({ mannequin, onChange }: MannequinDisplayControlsProps) {
+export default function MannequinDisplayControls({ needsLegs, mannequin, onChange }: MannequinDisplayControlsProps) {
   const id = useId();
   const text = useDictionary().studio.mannequin;
-  const isBody = mannequin.kind === "body";
+  const isBody = needsLegs || mannequin.kind === "body";
   const hasArms = isBody ? mannequin.display !== "none" : mannequin.display === "full";
   return (
     <div className="space-y-3">
       <label htmlFor={`${id}-kind`} className={label}>{text.kind}</label>
-      <select id={`${id}-kind`} value={mannequin.kind} onChange={(event) => onChange({ kind: event.target.value as MannequinKind })} className={select}>
+      <select id={`${id}-kind`} value={isBody ? "body" : "form"} disabled={needsLegs} onChange={(event) => onChange({ kind: event.target.value as MannequinKind })} className={`${select} disabled:opacity-60`}>
         <option value="form">{text.dressForm}</option>
         <option value="body">{text.anatomy}</option>
       </select>
+      {needsLegs && <p className="text-[12px] text-ink-3">{text.needsLegs}</p>}
       <label htmlFor={`${id}-gender`} className={label}>{text.gender}</label>
       <select id={`${id}-gender`} value={mannequin.gender} onChange={(event) => onChange({ gender: event.target.value as MannequinGender })} className={select}>
         <option value="female">{text.female}</option>
         <option value="male">{text.male}</option>
       </select>
       <label htmlFor={`${id}-display`} className={label}>{text.display}</label>
-      <select id={`${id}-display`} value={mannequin.display} onChange={(event) => onChange({ display: event.target.value as MannequinDisplay })} className={select}>
+      <select id={`${id}-display`} value={isBody && mannequin.display !== "none" ? "full" : mannequin.display} onChange={(event) => onChange({ display: event.target.value as MannequinDisplay })} className={select}>
         {isBody ? <option value="full">{text.wholeBody}</option> : <>
           <option value="shoulders">{text.withUpperArms}</option>
           <option value="torso">{text.torsoOnly}</option>

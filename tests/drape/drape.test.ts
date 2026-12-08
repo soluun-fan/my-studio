@@ -1,15 +1,17 @@
 import { describe, expect, it } from "vitest";
-import { DEFAULT_SPEC, DRAPE_SUBSTEP } from "@/lib/constants";
+import { DEFAULT_SPEC, DRAPE_SUBSTEP, VIEWER } from "@/lib/constants";
 import { FABRIC_PRESETS } from "@/lib/cloth/fabricPresets";
 import { pushOffBody } from "@/lib/cloth/pushOffBody";
 import { grainStrain } from "@/lib/drape/grainStrain";
-import { settleDrape } from "@/app/(main)/studio/_features/settleDrape";
+import { settleGarment } from "@/lib/garment/settleGarment";
+import { calcBodiceBlock } from "@/lib/pattern/calcBodiceBlock";
 import type { FabricId } from "@/types/fabric";
 
-const settle = (fabric: FabricId) => settleDrape({ spec: DEFAULT_SPEC, fabric, mannequin: { kind: "form", gender: "male", display: "shoulders", pose: "relaxed" } });
+const settle = (fabric: FabricId) => settleGarment({ spec: DEFAULT_SPEC, fabric, mannequin: { kind: "form", gender: "male", display: "shoulders", pose: "relaxed" } });
 
 describe("tee drape", () => {
-  const { tee: drape, mannequin: { surface, landmarks }, field, state, positions: p } = settle("jersey");
+  const block = calcBodiceBlock(DEFAULT_SPEC);
+  const { cut: drape, mannequin: { surface, landmarks }, field, state, positions: p } = settle("jersey");
   const particlesOf = (key: string) => new Set(drape.panels.find((panel) => panel.key === key)?.particleOf ?? []);
   const band = particlesOf("neckband");
 
@@ -34,7 +36,7 @@ describe("tee drape", () => {
     // Across the yoke the cloth carries the garment's whole weight over the shoulders, so it stretches more there;
     // everywhere below it the grain limits must hold.
     const { triangles, restInverse } = state.grain;
-    const yoke = drape.profile.shoulderY - 0.03;
+    const yoke = VIEWER.neckY - block.shoulderDrop / 100 - 0.03;
     const { weftLimit, warpLimit } = FABRIC_PRESETS.jersey;
     const wefts: number[] = [], warps: number[] = [];
     let weftYoke = 0;
@@ -59,7 +61,7 @@ describe("tee drape", () => {
     // Jersey stretches 1–3% under its own weight, so a 70 cm body may hang up to 2 cm below its drafted hem.
     let lowest = Infinity;
     for (let v = 0; v < p.length / 3; v++) lowest = Math.min(lowest, p[v * 3 + 1]);
-    expect(lowest).toBeGreaterThan(drape.profile.hemY - 0.02);
+    expect(lowest).toBeGreaterThan(VIEWER.neckY - block.length / 100 - 0.02);
     expect(lowest).toBeLessThan(landmarks.waistY - 0.15);
   });
 

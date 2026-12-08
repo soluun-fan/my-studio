@@ -20,8 +20,6 @@ type StudioHeaderProps = {
   locale: Locale;
   isDark: boolean;
   saveStatus: Status;
-  /** Only the tee has a 3D preview; other garments show the flat pattern alone. */
-  has3d: boolean;
   viewMode: ViewMode;
   onViewMode: (mode: ViewMode) => void;
   onToggleTheme: () => void;
@@ -40,14 +38,10 @@ export default function StudioHeader(props: StudioHeaderProps) {
     {
       label: m.view,
       items: [
-        ...(props.has3d
-          ? [
-              { label: t.view3d, checked: props.viewMode === "3d", onSelect: () => props.onViewMode("3d") },
-              { label: t.viewPattern, checked: props.viewMode === "pattern", onSelect: () => props.onViewMode("pattern") },
-              { label: t.viewSplit, checked: props.viewMode === "split", onSelect: () => props.onViewMode("split") },
-            ]
-          : []),
-        { label: m.darkTheme, checked: props.isDark, separatorBefore: props.has3d, onSelect: props.onToggleTheme },
+        { label: t.view3d, checked: props.viewMode === "3d", onSelect: () => props.onViewMode("3d") },
+        { label: t.viewPattern, checked: props.viewMode === "pattern", onSelect: () => props.onViewMode("pattern") },
+        { label: t.viewSplit, checked: props.viewMode === "split", onSelect: () => props.onViewMode("split") },
+        { label: m.darkTheme, checked: props.isDark, separatorBefore: true, onSelect: props.onToggleTheme },
       ],
     },
     { label: m.export, items: [{ label: m.exportSvg, onSelect: props.onDownloadSvg }, { label: m.printPdf, onSelect: props.onPrint }] },
@@ -80,5 +74,5 @@ export default function StudioHeader(props: StudioHeaderProps) {
     </>
   );
 
-  return <MenuBar brand={brand} menus={menus} label={studio.a11y.menu} center={props.has3d ? <ViewModeToggle value={props.viewMode} onChange={props.onViewMode} /> : null} right={right} />;
+  return <MenuBar brand={brand} menus={menus} label={studio.a11y.menu} center={<ViewModeToggle value={props.viewMode} onChange={props.onViewMode} />} right={right} />;
 }

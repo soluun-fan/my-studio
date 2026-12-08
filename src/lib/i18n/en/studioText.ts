@@ -49,6 +49,7 @@ export const studioText = {
     kind: "Type",
     dressForm: "Dress form",
     anatomy: "Body (anatomy)",
+    needsLegs: "Trousers are fitted on a whole body: a dress form has no legs.",
     gender: "Figure",
     female: "Female",
     male: "Male",
