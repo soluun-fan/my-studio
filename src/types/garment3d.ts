@@ -1,12 +1,9 @@
 import type { BufferGeometry, Vector3 } from "three";
 import type { PieceId } from "./pattern";
 
-/**
- * Torso cross-section: a = half width, b = half depth. `front` (default 1) skews the depth between the two halves:
- * the front half reaches b × front, the back half b × (2 − front), so the chest can stand forward of a flatter back.
- */
-export type Ellipse = { a: number; b: number; front?: number };
-/** What is shown: a dress form's bare `torso`, with arm caps (`shoulders`) or with arms (`full`); or the garment alone (`none`). */
+/** Torso cross-section: a = half width, b = half depth. */
+export type Ellipse = { a: number; b: number };
+/** What is shown: a dress form's bare `torso`, with its upper arms (`shoulders`) or whole arms (`full`); or the garment alone (`none`). */
 export type MannequinDisplay = "torso" | "shoulders" | "full" | "none";
 export type MannequinPose = "relaxed" | "hands_on_hips" | "crossed";
 /** A tailor's dress form on a stand, or an anatomical body (head, arms and legs). */
@@ -17,14 +14,7 @@ export type Figure = { kind: MannequinKind; gender: MannequinGender };
 /** Everything the user picks about the mannequin. */
 export type MannequinSettings = Figure & { display: MannequinDisplay; pose: MannequinPose };
 
-/**
- * A smooth outward bump on the torso surface (bust, chest muscle, shoulder blade): `height` (m) at angle `theta`
- * (0 = front, +PI/2 = the body's left) and height `y`, fading over `spread` radians around the body and over `up` /
- * `down` metres above and below (a breast slopes gently above its fullest point and rounds off below it).
- */
-export type Relief = { theta: number; y: number; height: number; spread: number; up: number; down: number };
-
-/** Torso cross-sections (metres, y up). Each level is an ellipse: a = half width, b = half depth. */
+/** The garment's torso as it is first arranged (metres, y up). Each level is an ellipse: a = half width, b = half depth. */
 export type TorsoProfile = {
   hemY: number;
   waistY: number;
@@ -38,10 +28,6 @@ export type TorsoProfile = {
   neck: Ellipse;
   /** Radius (m) of the rounded shoulder cap, where the side of the body turns onto the shoulder slope. */
   shoulderRound: number;
-  /** Dress form only: the neck column continues up to here, blended into the shoulder slope. */
-  neckTopY?: number;
-  /** Anatomy on top of the cross-sections (the mannequin only; garment profiles have none). */
-  relief?: Relief[];
 };
 
 /** One mannequin arm (m): ball joint inside the shoulder, elbow, wrist, knuckles, and limb radii. */

@@ -1,7 +1,6 @@
 import { collideWithForm } from "@/lib/cloth/collideWithForm";
-import type { ClothLimb } from "@/types/cloth";
+import type { ClothForm } from "@/types/cloth";
 import type { DrapeState } from "@/types/drape";
-import type { TorsoProfile } from "@/types/garment3d";
 import { DRAPE_SEWING_SECONDS } from "@/lib/constants";
 import { solveGrain } from "./solveGrain";
 import { selfCollide } from "./selfCollide";
@@ -16,7 +15,7 @@ const LIMIT_SWEEPS = 2;
 /** Cloth-on-cloth contact runs every few substeps: cloth moves well under a millimetre in that time. */
 const CONTACT_EVERY = 4;
 
-/** Static/kinetic friction on one contact: the push-out depth limits how far the point may slide this substep. */
+/** One contact without bounce and with static/kinetic friction: the push-out depth limits how far the point may slide this substep. */
 function rub(p: Float64Array, q: Float64Array, i: number, bx: number, by: number, bz: number, friction: number) {
   const nx = p[i] - bx, ny = p[i + 1] - by, nz = p[i + 2] - bz;
   const depth = Math.sqrt(nx * nx + ny * ny + nz * nz);
@@ -28,6 +27,9 @@ function rub(p: Float64Array, q: Float64Array, i: number, bx: number, by: number
   const keep = slide < friction * depth ? 1 : (friction * depth) / slide;
   // Undo the slide itself (Macklin et al. 2014), not only its velocity: otherwise the cloth creeps over the form.
   p[i] -= tx * keep; p[i + 1] -= ty * keep; p[i + 2] -= tz * keep;
+  if (along <= 0) return;
+  // Cloth does not bounce: being pushed out moves the point but gives it no speed away from the form.
+  q[i] += (along * nx) / depth; q[i + 1] += (along * ny) / depth; q[i + 2] += (along * nz) / depth;
 }
 
 /**
@@ -36,7 +38,7 @@ function rub(p: Float64Array, q: Float64Array, i: number, bx: number, by: number
  * compression soft), hinges resist bending, then each point is
  * pushed out of the form and its arms with friction.
  */
-export function stepDrape(state: DrapeState, body: TorsoProfile, limbs: ClothLimb[], dt: number) {
+export function stepDrape(state: DrapeState, form: ClothForm, dt: number) {
   const { positions: p, previous: q, inverseMass: w, hinges } = state;
   // Smoothstep from the arranged lengths to the pattern's: no edge snaps, so nothing is flung or tangled.
   const sewn = Math.min(1, state.elapsed / DRAPE_SEWING_SECONDS);
@@ -83,7 +85,7 @@ export function stepDrape(state: DrapeState, body: TorsoProfile, limbs: ClothLim
     if (w[v] === 0) continue;
     const i = v * 3;
     const bx = p[i], by = p[i + 1], bz = p[i + 2];
-    const { onBody, onArm } = collideWithForm(p, i, body, limbs, state.isBodice[v] === 1);
+    const { onBody, onArm } = collideWithForm(p, i, form, state.isBodice[v] === 1);
     if (onBody || onArm) rub(p, q, i, bx, by, bz, onArm ? ARM_FRICTION : BODY_FRICTION);
   }
   state.elapsed += dt;

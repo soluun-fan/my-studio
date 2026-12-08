@@ -4,12 +4,14 @@ import { useEffect, useState } from "react";
 import type { DrapedGarment } from "@/types/drape";
 import type { FabricId } from "@/types/fabric";
 import type { MannequinSettings } from "@/types/garment3d";
-import type { DraftedPattern, GarmentSpec } from "@/types/pattern";
+import type { MannequinMesh } from "@/types/mannequin";
+import type { GarmentSpec } from "@/types/pattern";
 import { fetchDrapedTee } from "./fetchDrapedTee";
+import { fetchMannequin } from "./fetchMannequin";
 
 /** What the garment is draped from: the draft, its cloth and the mannequin it is put on. */
-type Fitting = { spec: GarmentSpec; pattern: DraftedPattern; fabric: FabricId; mannequin: MannequinSettings };
-type Shown = Fitting & { garment: DrapedGarment };
+type Fitting = { spec: GarmentSpec; fabric: FabricId; mannequin: MannequinSettings };
+type Shown = Fitting & { body: MannequinMesh; garment: DrapedGarment | null };
 
 /** Wait (ms) for a dragged slider to rest before asking for a new drape. */
 const PAUSE = 180;
@@ -17,9 +19,9 @@ const PAUSE = 180;
 /**
  * The tee draped by the server. `scene` is what to draw: the garment last finished together with the body it was draped
  * on, kept until the next one is ready, so cloth is never seen undraped or on a body it was not fitted to. Before the
- * first garment arrives the scene is the bare mannequin (`garment` null).
+ * first garment arrives the scene is the bare mannequin (`garment` null), and before that nothing (`body` null).
  */
-export function useDrapedTee(spec: GarmentSpec, pattern: DraftedPattern, fabric: FabricId, mannequin: MannequinSettings) {
+export function useDrapedTee(spec: GarmentSpec, fabric: FabricId, mannequin: MannequinSettings) {
   const [shown, setShown] = useState<Shown | null>(null);
   const [failed, setFailed] = useState<Fitting | null>(null);
   const [attempt, setAttempt] = useState(0);
@@ -27,21 +29,29 @@ export function useDrapedTee(spec: GarmentSpec, pattern: DraftedPattern, fabric:
 
   useEffect(() => {
     const controller = new AbortController();
-    const fitting = { spec, pattern, fabric, mannequin };
+    const { signal } = controller;
+    const fitting = { spec, fabric, mannequin };
     const timer = setTimeout(async () => {
       try {
-        const garment = await fetchDrapedTee({ spec, fabric, mannequin }, controller.signal);
-        if (controller.signal.aborted) return;
-        setShown({ ...fitting, garment });
+        const coming = fetchDrapedTee({ spec, fabric, mannequin }, signal);
+        // Handled below; a failed mannequin must not leave this one unheard.
+        coming.catch(() => undefined);
+        const body = await fetchMannequin({ measurements: spec.measurements, mannequin });
+        if (signal.aborted) return;
+        setShown((current) => (current?.garment ? current : { ...fitting, body, garment: null }));
+        const garment = await coming;
+        if (signal.aborted) return;
+        setShown({ ...fitting, body, garment });
         setFailed(null);
       } catch {
-        if (!controller.signal.aborted) setFailed(fitting);
+        if (!signal.aborted) setFailed(fitting);
       }
     }, PAUSE);
     return () => { clearTimeout(timer); controller.abort(); };
-  }, [spec, pattern, fabric, mannequin, attempt]);
+  }, [spec, fabric, mannequin, attempt]);
 
   const hasFailed = isAsked(failed);
   const retry = () => { setFailed(null); setAttempt((count) => count + 1); };
-  return { scene: shown ?? { spec, pattern, mannequin, garment: null }, isFitting: !isAsked(shown) && !hasFailed, hasFailed, retry };
+  const isFitting = !(isAsked(shown) && shown?.garment) && !hasFailed;
+  return { scene: shown ?? { spec, mannequin, body: null, garment: null }, isFitting, hasFailed, retry };
 }

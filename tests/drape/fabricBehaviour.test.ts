@@ -1,16 +1,15 @@
 import { describe, expect, it } from "vitest";
-import { DEFAULT_SPEC, DRAPE_SUBSTEP } from "@/lib/constants";
+import { DRAPE_SUBSTEP } from "@/lib/constants";
 import { FABRIC_PRESETS } from "@/lib/cloth/fabricPresets";
 import { createDrapeState } from "@/lib/drape/createDrapeState";
 import { grainStrain } from "@/lib/drape/grainStrain";
 import { meshPolygon } from "@/lib/drape/meshPolygon";
 import { stepDrape } from "@/lib/drape/stepDrape";
-import { bodyProfile } from "@/app/(main)/studio/_features/bodyProfile";
 import type { FabricId } from "@/types/fabric";
 import { rectangleOutline } from "./rectangleOutline";
 
 /**
- * A width × height sheet well above the form (which it never touches), its outline sampled like a pattern piece's.
+ * A width × height sheet hanging free of any mannequin, its outline sampled like a pattern piece's.
  * `place` maps a flat point to where it starts; by default the sheet hangs flat in the x–y plane.
  */
 function sheet(fabric: FabricId, width: number, height: number, place = (x: number, y: number) => [x, 10 - y, 0]) {
@@ -26,9 +25,9 @@ function sheet(fabric: FabricId, width: number, height: number, place = (x: numb
   state.elapsed = 1; // already sewn: no ramp
   return { state, points };
 }
-const body = bodyProfile(DEFAULT_SPEC.measurements, 0.6);
+const nothing = { field: null, limbs: [], holdsSleeves: false };
 const run = (state: ReturnType<typeof sheet>["state"], seconds: number) => {
-  for (let s = 0; s < Math.round(seconds / DRAPE_SUBSTEP); s++) stepDrape(state, body, [], DRAPE_SUBSTEP);
+  for (let s = 0; s < Math.round(seconds / DRAPE_SUBSTEP); s++) stepDrape(state, nothing, DRAPE_SUBSTEP);
 };
 
 describe("fabric behaviour", () => {

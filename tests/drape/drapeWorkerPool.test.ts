@@ -12,16 +12,16 @@ const request = (fabric: DrapeRequest["fabric"]): DrapeRequest => ({ spec: DEFAU
 describe("drape worker pool", () => {
   it("uses the same thread again for garment after garment", async () => {
     let started = 0;
-    const pool = new DrapeWorkerPool(() => { started++; return new Worker(ECHO, { eval: true }); });
-    for (const fabric of ["jersey", "silk", "denim", "linen"] as const) expect(await pool.drape(request(fabric))).toBe(fabric);
+    const pool = new DrapeWorkerPool<DrapeRequest>(() => { started++; return new Worker(ECHO, { eval: true }); });
+    for (const fabric of ["jersey", "silk", "denim", "linen"] as const) expect(await pool.run(request(fabric))).toBe(fabric);
     expect(started).toBe(1);
     expect(pool.free).toBe(pool.size);
   });
 
   it("replaces a thread that broke", async () => {
-    const pool = new DrapeWorkerPool(() => new Worker(ECHO, { eval: true }));
-    await expect(pool.drape(request("wool"))).rejects.toThrow("torn");
+    const pool = new DrapeWorkerPool<DrapeRequest>(() => new Worker(ECHO, { eval: true }));
+    await expect(pool.run(request("wool"))).rejects.toThrow("torn");
     expect(pool.free).toBe(pool.size);
-    expect(await pool.drape(request("silk"))).toBe("silk");
+    expect(await pool.run(request("silk"))).toBe("silk");
   });
 });

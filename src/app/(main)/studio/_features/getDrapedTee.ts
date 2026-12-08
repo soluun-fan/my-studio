@@ -14,7 +14,7 @@ type Order = { request: DrapeRequest; waiting: number; isStarted: boolean; garme
 const MOST_REMEMBERED = 96;
 const LONGEST_QUEUE = 24;
 
-const pool = new DrapeWorkerPool(() => new Worker(new URL("./drapeWorker.ts", import.meta.url)));
+const pool = new DrapeWorkerPool<DrapeRequest>(() => new Worker(new URL("./drapeWorker.ts", import.meta.url)));
 const orders = new Map<string, Order>();
 const queued = () => [...orders].filter(([, order]) => !order.isStarted);
 
@@ -42,7 +42,7 @@ function placeOrder(request: DrapeRequest): Order {
   const fail = (error: unknown) => { orders.delete(key); reject(error); };
   const order: Order = {
     request, waiting: 0, isStarted: false, garment: promise,
-    start: () => { order.isStarted = true; void pool.drape(request).then(resolve, fail).finally(startNext); },
+    start: () => { order.isStarted = true; void pool.run(request).then(resolve, fail).finally(startNext); },
     cancel: () => fail(new Error("No longer wanted")),
   };
   // A garment draped ahead has nobody listening; its failure must not bring the server down.

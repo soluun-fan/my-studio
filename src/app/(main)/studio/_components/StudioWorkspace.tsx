@@ -89,7 +89,7 @@ export default function StudioWorkspace({ initialSpec, initialPrompt, restoreSav
             onFabric={fabric.setFabricHex}
           />
           <div className="relative flex flex-col lg:min-h-0 lg:flex-row lg:divide-x lg:divide-line">
-            {viewMode !== "pattern" && <GarmentPanel mannequin={mannequin} material={material} spec={studio.spec} pattern={studio.pattern} fabricHex={fabric.fabricHex} selection={selection} />}
+            {viewMode !== "pattern" && <GarmentPanel mannequin={mannequin} material={material} spec={studio.spec} fabricHex={fabric.fabricHex} selection={selection} />}
             <PatternCanvas
               pattern={studio.pattern}
               material={material}

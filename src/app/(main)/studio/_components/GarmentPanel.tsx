@@ -2,7 +2,7 @@ import type { FabricId } from "@/types/fabric";
 import dynamic from "next/dynamic";
 import { useDictionary } from "@/lib/i18n/useDictionary";
 import type { MannequinSettings } from "@/types/garment3d";
-import type { DraftedPattern, GarmentSpec, PieceId } from "@/types/pattern";
+import type { GarmentSpec, PieceId } from "@/types/pattern";
 import { useCameraView } from "../_features/useCameraView";
 import { useDrapedTee } from "../_features/useDrapedTee";
 import ExplodeToggle from "./ExplodeToggle";
@@ -16,7 +16,6 @@ const GarmentViewer = dynamic(() => import("./GarmentViewer"), { ssr: false, loa
 
 type GarmentPanelProps = {
   spec: GarmentSpec;
-  pattern: DraftedPattern;
   fabricHex: string;
   material: FabricId;
   mannequin: MannequinSettings;
@@ -28,10 +27,10 @@ type GarmentPanelProps = {
   };
 };
 
-export default function GarmentPanel({ spec, pattern, fabricHex, material, mannequin, selection }: GarmentPanelProps) {
+export default function GarmentPanel({ spec, fabricHex, material, mannequin, selection }: GarmentPanelProps) {
   const t = useDictionary();
   const camera = useCameraView();
-  const { scene, isFitting, hasFailed, retry } = useDrapedTee(spec, pattern, material, mannequin);
+  const { scene, isFitting, hasFailed, retry } = useDrapedTee(spec, material, mannequin);
   const isDetail = camera.view === "detail" && !selection.isExploded;
   const toggleDetail = () => {
     if (selection.isExploded) selection.toggleExploded();
