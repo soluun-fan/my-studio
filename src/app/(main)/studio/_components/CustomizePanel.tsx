@@ -1,7 +1,8 @@
 import type { FabricId } from "@/types/fabric";
 import { useDictionary } from "@/lib/i18n/useDictionary";
 import type { MannequinDisplay, MannequinPose } from "@/types/garment3d";
-import type { StyleOptions } from "@/types/pattern";
+import { GARMENT_KINDS } from "@/lib/constants";
+import type { GarmentKind, StyleOptions } from "@/types/pattern";
 import FabricSelector from "./FabricSelector";
 import FabricSwatches from "./FabricSwatches";
 import MannequinDisplayControls from "./MannequinDisplayControls";
@@ -9,6 +10,8 @@ import PanelSection from "./PanelSection";
 import PillGroup from "./PillGroup";
 
 type CustomizePanelProps = {
+  kind: GarmentKind;
+  onKind: (value: GarmentKind) => void;
   style: StyleOptions;
   fabricHex: string;
   material: FabricId;
@@ -21,14 +24,14 @@ type CustomizePanelProps = {
   onMannequinPose: (value: MannequinPose) => void;
 };
 
-export default function CustomizePanel({ style, fabricHex, material, mannequinDisplay, mannequinPose, onMannequinDisplay, onMannequinPose, onMaterial, onChange, onFabric }: CustomizePanelProps) {
+export default function CustomizePanel({ kind, onKind, style, fabricHex, material, mannequinDisplay, mannequinPose, onMannequinDisplay, onMannequinPose, onMaterial, onChange, onFabric }: CustomizePanelProps) {
   const { customize: t, fitNames, necklineNames, measure } = useDictionary().studio;
   const { material: materialText, mannequin: mannequinText } = useDictionary().studio;
 
   return (
     <>
       <PanelSection title={t.garment}>
-        <p className="rounded-md bg-surface-2 px-4 py-3 text-[13px] font-semibold text-ink">{t.garmentName}</p>
+        <PillGroup value={kind} onChange={onKind} options={GARMENT_KINDS.map((value) => ({ value, label: t.kinds[value] }))} />
       </PanelSection>
       <PanelSection title={t.fit}>
         <PillGroup
@@ -37,13 +40,15 @@ export default function CustomizePanel({ style, fabricHex, material, mannequinDi
           options={(["slim", "regular", "oversized"] as const).map((fit) => ({ value: fit, label: fitNames[fit] }))}
         />
       </PanelSection>
-      <PanelSection title={t.neckline}>
-        <PillGroup
-          value={style.neckline}
-          onChange={(value) => onChange("neckline", value)}
-          options={(["crew", "vneck"] as const).map((neck) => ({ value: neck, label: necklineNames[neck] }))}
-        />
-      </PanelSection>
+      {(kind === "tee" || kind === "dress") && (
+        <PanelSection title={t.neckline}>
+          <PillGroup
+            value={style.neckline}
+            onChange={(value) => onChange("neckline", value)}
+            options={(["crew", "vneck"] as const).map((neck) => ({ value: neck, label: necklineNames[neck] }))}
+          />
+        </PanelSection>
+      )}
       <PanelSection title={t.seamAllowance}>
         <PillGroup
           value={style.seamAllowance}

@@ -1,14 +1,15 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { applyGarmentKind } from "@/lib/pattern/applyGarmentKind";
 import { draftPattern } from "@/lib/pattern/draftPattern";
 import type { Dictionary } from "@/types/i18n";
-import type { GarmentSpec, MeasurementKey, StyleOptions } from "@/types/pattern";
+import type { GarmentKind, GarmentSpec, MeasurementKey, StyleOptions } from "@/types/pattern";
 import { buildSewingSteps } from "./buildSewingSteps";
 import { estimateYardage } from "@/lib/pattern/estimateYardage";
 
 /** Garment spec plus everything derived from it (pattern, steps, yardage), recalculated live. */
-export function useStudioState(initialSpec: GarmentSpec, stepText: Dictionary["sewing"]["steps"]) {
+export function useStudioState(initialSpec: GarmentSpec, stepText: Dictionary["sewing"]) {
   const [spec, setSpec] = useState<GarmentSpec>(initialSpec);
 
   const pattern = useMemo(() => draftPattern(spec), [spec]);
@@ -18,8 +19,10 @@ export function useStudioState(initialSpec: GarmentSpec, stepText: Dictionary["s
   const setMeasurement = (key: MeasurementKey, value: number) =>
     setSpec((prev) => ({ ...prev, measurements: { ...prev.measurements, [key]: value } }));
 
+  const setKind = (kind: GarmentKind) => setSpec((prev) => applyGarmentKind(prev, kind));
+
   const setStyle = <K extends keyof StyleOptions>(key: K, value: StyleOptions[K]) =>
     setSpec((prev) => ({ ...prev, style: { ...prev.style, [key]: value } }));
 
-  return { spec, pattern, steps, yardage, setSpec, setMeasurement, setStyle };
+  return { spec, pattern, steps, yardage, setSpec, setKind, setMeasurement, setStyle };
 }

@@ -17,10 +17,12 @@ export default function StudioStatusBar({ pattern, yardage }: StudioStatusBarPro
         <Layers className="size-3.5" aria-hidden />
         {fillTemplate(t.pieces, { count: pattern.pieces.length })}
       </span>
-      <span className={`flex items-center gap-1.5 ${isEaseOk ? "text-ok" : "text-warn"}`}>
-        {isEaseOk ? <CircleCheck className="size-3.5" aria-hidden /> : <TriangleAlert className="size-3.5" aria-hidden />}
-        {fillTemplate(t.capEase, { ease: `${ease >= 0 ? "+" : ""}${ease.toFixed(1)}` })}
-      </span>
+      {pattern.sleeveCapLength > 0 && (
+        <span className={`flex items-center gap-1.5 ${isEaseOk ? "text-ok" : "text-warn"}`}>
+          {isEaseOk ? <CircleCheck className="size-3.5" aria-hidden /> : <TriangleAlert className="size-3.5" aria-hidden />}
+          {fillTemplate(t.capEase, { ease: `${ease >= 0 ? "+" : ""}${ease.toFixed(1)}` })}
+        </span>
+      )}
       <span className="flex items-center gap-1.5">
         <Ruler className="size-3.5" aria-hidden />
         {fillTemplate(t.fabric, { length: Math.ceil(yardage.lengthCm), width: yardage.fabricWidthCm })}

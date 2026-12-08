@@ -24,6 +24,7 @@ export const studioText = {
   customize: {
     garment: "Garment",
     garmentName: "Knit T-shirt",
+    kinds: { tee: "T-shirt", dress: "Dress", skirt: "Skirt", pants: "Trousers" },
     fit: "Fit",
     neckline: "Neckline",
     seamAllowance: "Seam allowance",
@@ -61,6 +62,7 @@ export const studioText = {
     fit: { slim: "Slim", regular: "Relaxed", oversized: "Oversized" },
     neck: { crew: "crew-neck", vneck: "V-neck" },
     garment: { short: "tee", long: "long-sleeve tee" },
+    kind: { dress: "dress", skirt: "skirt", pants: "trousers" },
   },
   tags: { fit: "Fit", neckline: "Neckline", sleeve: "Sleeve", length: "Length", knit: "Knit jersey" },
   canvas: {

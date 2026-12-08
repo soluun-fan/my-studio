@@ -1,4 +1,4 @@
-import type { Fit, GarmentSpec, MeasurementKey, StylePreset } from "@/types/pattern";
+import type { Fit, GarmentKind, GarmentSpec, MeasurementKey, StylePreset } from "@/types/pattern";
 
 export const MEASUREMENT_FIELDS: { key: MeasurementKey; min: number; max: number }[] = [
   { key: "chest", min: 70, max: 150 },
@@ -93,17 +93,13 @@ export const SAVED_DESIGN = { storageKey: "uran.studio.design.v1", delayMs: 600 
 export const NECKBAND_FINISHED_CM = 2.5;
 
 
-/** AI photo reading. The model reads a photo into style choices only; it never produces geometry. */
+/** Photo reading limits. The vision model chooses style values; pattern geometry stays in our drafting code. */
 export const AI_SETTINGS = {
-  model: "claude-opus-5-5",
-  effort: "medium",
-  maxOutputTokens: 4096,
-  /** Claude's per-image limit; the browser downscales first, so real uploads stay far below it. */
+  /** The browser downscales first, so real uploads stay far below this limit. */
   maxImageBytes: 5_000_000,
   imageTypes: ["image/jpeg", "image/png", "image/webp", "image/gif"],
-  /** Long edge the browser downscales photos to (Claude resizes anything larger anyway). */
+  /** Long edge the browser downscales photos to before sending them to the private vision backend. */
   photoLongEdgePx: 1568,
-  maxUrlChars: 2000,
 } as const;
 
 /** Tee photo reading: centimetres for the named lengths the AI returns (same values as the text prompt). */
@@ -114,3 +110,38 @@ export const TEE_PHOTO_LENGTHS_CM = {
 
 /** Longest tee description a `/studio?prompt=` link may carry. */
 export const STUDIO_PROMPT_MAX_CHARS = 500;
+
+/** Garments the studio can draft, in the order of the picker. */
+export const GARMENT_KINDS = ["tee", "dress", "skirt", "pants"] as const satisfies readonly GarmentKind[];
+
+/** Sliders each garment needs, with the range each allows (the length range differs a lot between garments). */
+export const KIND_MEASUREMENT_FIELDS: Record<GarmentKind, { key: MeasurementKey; min: number; max: number }[]> = {
+  tee: MEASUREMENT_FIELDS,
+  dress: [
+    { key: "chest", min: 70, max: 150 },
+    { key: "waist", min: 55, max: 140 },
+    { key: "hip", min: 75, max: 155 },
+    { key: "length", min: 80, max: 140 },
+  ],
+  skirt: [
+    { key: "waist", min: 55, max: 140 },
+    { key: "hip", min: 75, max: 155 },
+    { key: "length", min: 30, max: 100 },
+  ],
+  pants: [
+    { key: "waist", min: 55, max: 140 },
+    { key: "hip", min: 75, max: 155 },
+    { key: "length", min: 40, max: 115 },
+  ],
+};
+
+/** Length (cm) a garment starts with when picked, and what the photo reading's short / medium / long mean for it. */
+export const KIND_DEFAULT_LENGTH_CM: Record<GarmentKind, number> = { tee: 70, dress: 100, skirt: 60, pants: 100 };
+export const KIND_PHOTO_LENGTHS_CM = {
+  dress: { short: 85, medium: 105, long: 130 },
+  skirt: { short: 42, medium: 60, long: 90 },
+  pants: { short: 45, medium: 75, long: 105 },
+} as const;
+
+/** Finished waistband height (cm) of the skirt and pants; the cut band is twice this, folded. */
+export const WAISTBAND_FINISHED_CM = 4;

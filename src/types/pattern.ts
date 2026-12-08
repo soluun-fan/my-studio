@@ -1,3 +1,5 @@
+/** What the studio drafts. A spec without `kind` is a tee. */
+export type GarmentKind = "tee" | "dress" | "skirt" | "pants";
 export type Fit = "slim" | "regular" | "oversized";
 export type Neckline = "crew" | "vneck";
 export type SeamAllowance = 1 | 1.5;
@@ -13,6 +15,7 @@ export type StyleOptions = {
 };
 
 export type GarmentSpec = {
+  kind?: GarmentKind;
   measurements: Measurements;
   style: StyleOptions;
 };
@@ -26,12 +29,12 @@ export type OutlineSegment =
 
 export type Notch = { at: Point; angle: number; count: 1 | 2 };
 
-export type DimensionKind = "quarterChest" | "length" | "shoulder" | "bicep" | "cap" | "bandLength" | "bandWidth";
+export type DimensionKind = "quarterChest" | "length" | "shoulder" | "bicep" | "cap" | "bandLength" | "bandWidth" | "quarterHip" | "legWidth";
 
 export type Dimension = { from: Point; to: Point; kind: DimensionKind; value: number; offset: number };
 
 /** Pattern pieces, shared by the 2D pattern and the 3D garment (both sleeves map to "sleeve"). */
-export type PieceId = "front" | "back" | "sleeve" | "neckband";
+export type PieceId = "front" | "back" | "sleeve" | "neckband" | "skirtFront" | "skirtBack" | "pantsFront" | "pantsBack" | "waistband";
 
 export type PieceDraft = {
   id: PieceId;
