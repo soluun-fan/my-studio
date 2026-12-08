@@ -65,6 +65,23 @@ under the arm (`ARM_HANG` 37); fading the body's push where the distance field's
    - A Simulate button replays arranged → threads → sewn → falling, then stays live. Dragging holds the nearest points to the pointer,
      with orbiting off. Stopping returns to the server's garment. Text in Mongolian and English.
 
+## Findings, stage 1a session (2026-12-08): the 3 failing tests, traced, nothing fixed yet
+
+Traced with a copy of `stepDrape` that logged one point after each step. Code changes were all reverted: none proved its cause.
+
+- **Hand and hip (female, worst point 906, 1.85 m/s):** not the arm's push (`projectLimbCollision` did nothing there). The point shuffles 4–5 mm
+  *along* the surface every substep. `pushOffBody` moves it a fixed `depth` along the slope at `before`, which is tilted from the slope where it
+  now is, so it does not land on the offset surface (distance afterwards 1.6–3.9 mm, not 5), and the stretch limit draws it back. A limit cycle.
+- A swept push (find where the way from `before` to the new spot crosses the clearance, stop there, slide on along the surface, project out) removed
+  it: **both hands-on-hips checks passed**. But it broke satin, silk, wool, poplin or denim "stays finite and comes to rest" (0.7–1.1 m/s, which fabrics
+  varies) and made the satin trousers worse (47–52 crossings). Two or three extra projections for creases only moved which fabric fails.
+- **Satin armpit (male form, point 2011, ~1.1 m/s):** stretch limit draws the point 3–4 mm in each substep, the body pushes it back: a period-3 cycle of
+  about 1.5 mm. The cloth there is stretched tight across the arm/torso crease. The cause is probably that the sewn armhole is shorter than the
+  body's path at the underarm, not the push-off. Not yet checked: `grainStrain` at that point.
+- The "fastest point" checks are the maximum over 3651 points, so any one limit cycle decides them. Which fabric fails changes with every small edit:
+  tuning `pushOffBody` further will not settle this. Next: measure strain at points 906 and 2011, and give contact points a rule that removes cycles
+  (for example no stretch-limit pull against a point that the body is pushing back) and test that on all five groups together.
+
 ## The owner's working rules, beyond `CLAUDE.md`
 
 - No undirected tuning: tie each change to a stage and a target frame.

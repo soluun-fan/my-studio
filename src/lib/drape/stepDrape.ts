@@ -49,7 +49,7 @@ function rub(p: Float64Array, q: Float64Array, i: number, bx: number, by: number
  * pushed out of the form and its arms with friction.
  */
 export function stepDrape(state: DrapeState, form: ClothForm, dt: number) {
-  const { positions: p, previous: q, moved, inverseMass: w, hinges } = state;
+  const { positions: p, previous: q, moved, inverseMass: w, limitMass, hinges } = state;
   // Smoothstep from the arranged lengths to the pattern's: no edge snaps, so nothing is flung or tangled.
   const sewn = Math.min(1, state.elapsed / DRAPE_SEWING_SECONDS);
   const toFlat = sewn * sewn * (3 - 2 * sewn);
@@ -77,7 +77,7 @@ export function stepDrape(state: DrapeState, form: ClothForm, dt: number) {
   for (let t = 0; t < triangleCount; t++) solveGrain(p, w, grain, t, toFlat, inverseStep, false);
   // Stretch limit (Provot 1995) along each grain, swept from the top down.
   for (let sweep = 0; sweep < LIMIT_SWEEPS; sweep++) {
-    for (let k = 0; k < triangleCount; k++) solveGrain(p, w, grain, grain.limitOrder[k], toFlat, inverseStep, true);
+    for (let k = 0; k < triangleCount; k++) solveGrain(p, limitMass, grain, grain.limitOrder[k], toFlat, inverseStep, true);
   }
   if (state.threads) pullThreads(p, w, state.threads, state.elapsed + dt);
   if (state.stitches) pullThreads(p, w, state.stitches, state.elapsed + dt);
@@ -110,6 +110,7 @@ export function stepDrape(state: DrapeState, form: ClothForm, dt: number) {
     const i = v * 3;
     const bx = p[i], by = p[i + 1], bz = p[i + 2];
     const { onBody, onArm } = collideWithForm(p, i, form, state.isBodice[v] === 1, q);
+    limitMass[v] = onBody || onArm ? 0 : w[v];
     if (onBody || onArm) rub(p, q, i, bx, by, bz, (onArm ? ARM_FRICTION : BODY_FRICTION) * state.grip[v]);
   }
   solveConstructionStitches(state, form, dt);
