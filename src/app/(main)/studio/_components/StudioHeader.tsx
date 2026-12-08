@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Download, Moon, Printer, Scissors, Sun } from "lucide-react";
+import { Download, Moon, Printer, Sun } from "lucide-react";
+import BrandLogo from "@/components/layout/BrandLogo";
 import LanguageSwitch from "@/components/i18n/LanguageSwitch";
 import MenuBar from "@/components/workspace/MenuBar";
 import ToolButton from "@/components/workspace/ToolButton";
@@ -19,6 +20,8 @@ type StudioHeaderProps = {
   locale: Locale;
   isDark: boolean;
   saveStatus: Status;
+  /** Only the tee has a 3D preview; other garments show the flat pattern alone. */
+  has3d: boolean;
   viewMode: ViewMode;
   onViewMode: (mode: ViewMode) => void;
   onToggleTheme: () => void;
@@ -37,10 +40,14 @@ export default function StudioHeader(props: StudioHeaderProps) {
     {
       label: m.view,
       items: [
-        { label: t.view3d, checked: props.viewMode === "3d", onSelect: () => props.onViewMode("3d") },
-        { label: t.viewPattern, checked: props.viewMode === "pattern", onSelect: () => props.onViewMode("pattern") },
-        { label: t.viewSplit, checked: props.viewMode === "split", onSelect: () => props.onViewMode("split") },
-        { label: m.darkTheme, checked: props.isDark, separatorBefore: true, onSelect: props.onToggleTheme },
+        ...(props.has3d
+          ? [
+              { label: t.view3d, checked: props.viewMode === "3d", onSelect: () => props.onViewMode("3d") },
+              { label: t.viewPattern, checked: props.viewMode === "pattern", onSelect: () => props.onViewMode("pattern") },
+              { label: t.viewSplit, checked: props.viewMode === "split", onSelect: () => props.onViewMode("split") },
+            ]
+          : []),
+        { label: m.darkTheme, checked: props.isDark, separatorBefore: props.has3d, onSelect: props.onToggleTheme },
       ],
     },
     { label: m.export, items: [{ label: m.exportSvg, onSelect: props.onDownloadSvg }, { label: m.printPdf, onSelect: props.onPrint }] },
@@ -48,7 +55,7 @@ export default function StudioHeader(props: StudioHeaderProps) {
 
   const brand = (
     <Link href="/" className="mr-2 flex min-w-0 items-center gap-1.5 rounded px-1.5 py-1 hover:bg-surface-2">
-      <Scissors className="size-4 shrink-0 text-accent" aria-hidden />
+      <BrandLogo className="size-6" />
       <span className="sr-only text-[13px] font-semibold tracking-tight sm:not-sr-only">Uran</span>
       <span className="hidden truncate text-[12px] text-ink-3 xl:inline">· {props.title}</span>
     </Link>
@@ -73,5 +80,5 @@ export default function StudioHeader(props: StudioHeaderProps) {
     </>
   );
 
-  return <MenuBar brand={brand} menus={menus} label={studio.a11y.menu} center={<ViewModeToggle value={props.viewMode} onChange={props.onViewMode} />} right={right} />;
+  return <MenuBar brand={brand} menus={menus} label={studio.a11y.menu} center={props.has3d ? <ViewModeToggle value={props.viewMode} onChange={props.onViewMode} /> : null} right={right} />;
 }

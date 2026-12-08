@@ -1,18 +1,19 @@
 import { UserRoundPen } from "lucide-react";
-import { MEASUREMENT_FIELDS } from "@/lib/constants";
+import { KIND_MEASUREMENT_FIELDS } from "@/lib/constants";
 import { useDictionary } from "@/lib/i18n/useDictionary";
-import type { MeasurementKey, Measurements, Wearer } from "@/types/pattern";
+import type { GarmentKind, MeasurementKey, Measurements, Wearer } from "@/types/pattern";
 import MeasurementSlider from "./MeasurementSlider";
 import PanelSection from "./PanelSection";
 
 type MeasurePanelProps = {
+  kind: GarmentKind;
   measurements: Measurements;
   wearer: Wearer | null;
   onChange: (key: MeasurementKey, value: number) => void;
   onOpenDialog: () => void;
 };
 
-export default function MeasurePanel({ measurements, wearer, onChange, onOpenDialog }: MeasurePanelProps) {
+export default function MeasurePanel({ kind, measurements, wearer, onChange, onOpenDialog }: MeasurePanelProps) {
   const dictionary = useDictionary();
   const { measure: t, measurements: labels } = dictionary.studio;
 
@@ -22,7 +23,7 @@ export default function MeasurePanel({ measurements, wearer, onChange, onOpenDia
         <UserRoundPen className="size-4 text-accent" aria-hidden />
         {dictionary.wizard.reopen}
       </button>
-      {MEASUREMENT_FIELDS.map((field) => (
+      {KIND_MEASUREMENT_FIELDS[kind].map((field) => (
         <MeasurementSlider
           key={field.key}
           id={`measure-${field.key}`}

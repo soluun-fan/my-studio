@@ -17,9 +17,11 @@ export default function PieceDetailPanel({ details, onClose }: PieceDetailPanelP
     { label: t.fabric, value: fillTemplate(t.fabricValue, { area: details.fabricM2.toFixed(2) }) },
   ];
   const seamText =
-    seams.kind === "neckline"
-      ? fillTemplate(t.neckline, { length: seams.length.toFixed(1) })
-      : fillTemplate(dictionary.studio.canvas.fitNote, { armhole: seams.armhole.toFixed(1), cap: seams.cap.toFixed(1) });
+    seams.kind === "none"
+      ? null
+      : seams.kind === "neckline"
+        ? fillTemplate(t.neckline, { length: seams.length.toFixed(1) })
+        : fillTemplate(dictionary.studio.canvas.fitNote, { armhole: seams.armhole.toFixed(1), cap: seams.cap.toFixed(1) });
 
   return (
     <aside
@@ -51,8 +53,12 @@ export default function PieceDetailPanel({ details, onClose }: PieceDetailPanelP
             <li key={dimension.kind}>{fillTemplate(labels.dims[dimension.kind], { value: dimension.value.toFixed(1) })}</li>
           ))}
         </ul>
-        <h3 className="mt-2.5 mb-1 text-[11px] font-semibold text-ink-3 uppercase">{t.seams}</h3>
-        <p className="text-ink-2">{seamText}</p>
+        {seamText && (
+          <>
+            <h3 className="mt-2.5 mb-1 text-[11px] font-semibold text-ink-3 uppercase">{t.seams}</h3>
+            <p className="text-ink-2">{seamText}</p>
+          </>
+        )}
       </section>
     </aside>
   );

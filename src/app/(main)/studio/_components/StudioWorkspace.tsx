@@ -3,6 +3,7 @@ import type { FabricId } from "@/types/fabric";
 import type { MannequinDisplay, MannequinPose } from "@/types/garment3d";
 import { useDictionary } from "@/lib/i18n/useDictionary";
 import type { Locale } from "@/types/i18n";
+import { garmentKind } from "@/lib/pattern/garmentKind";
 import type { GarmentSpec } from "@/types/pattern";
 import { garmentTitle } from "../_features/garmentTitle";
 import { pieceDetails } from "../_features/pieceDetails";
@@ -29,12 +30,14 @@ type StudioWorkspaceProps = { initialSpec: GarmentSpec; initialPrompt: string; r
 
 export default function StudioWorkspace({ initialSpec, initialPrompt, restoreSaved, locale }: StudioWorkspaceProps) {
   const t = useDictionary();
-  const studio = useStudioState(initialSpec, t.sewing.steps);
+  const studio = useStudioState(initialSpec, t.sewing);
   const analyzer = usePromptAnalyzer(studio.spec, studio.setSpec, initialPrompt);
   const canvasView = useCanvasView();
   const exporter = usePatternExport(studio.pattern, t.pattern.print);
   const theme = useTheme();
-  const { viewMode, setViewMode } = useViewMode();
+  const { viewMode: chosenViewMode, setViewMode } = useViewMode();
+  const has3d = garmentKind(studio.spec) === "tee";
+  const viewMode = has3d ? chosenViewMode : "pattern";
   const fabric = useFabricColor();
   const [material, setMaterial] = useState<FabricId>("jersey");
   const [mannequinDisplay, setMannequinDisplay] = useState<MannequinDisplay>("shoulders");
@@ -62,6 +65,7 @@ export default function StudioWorkspace({ initialSpec, initialPrompt, restoreSav
           locale={locale}
           isDark={theme.isDark}
           saveStatus={saveStatus}
+          has3d={has3d}
           viewMode={viewMode}
           onViewMode={setViewMode}
           onToggleTheme={theme.toggleTheme}
@@ -82,6 +86,7 @@ export default function StudioWorkspace({ initialSpec, initialPrompt, restoreSav
             fabricHex={fabric.fabricHex}
             analyzer={analyzer}
             wearer={body.profile?.wearer ?? null}
+            onKind={studio.setKind}
             onMeasurement={studio.setMeasurement}
             onOpenMeasureDialog={body.openDialog}
             onStyle={studio.setStyle}
@@ -108,7 +113,8 @@ export default function StudioWorkspace({ initialSpec, initialPrompt, restoreSav
           profile={body.profile}
           measurements={studio.spec.measurements}
           onFinish={({ profile, measurements }) => {
-            setSpec((current) => ({ ...current, measurements }));
+            // The wizard asks for a tee length; other garments keep their own.
+            setSpec((current) => ({ ...current, measurements: garmentKind(current) === "tee" ? measurements : { ...measurements, length: current.measurements.length } }));
             body.save(profile);
           }}
           onSkip={body.skip}

@@ -1,5 +1,5 @@
 export const patternText = {
-  pieces: { front: "FRONT", back: "BACK", sleeve: "SLEEVE", neckband: "NECKBAND" },
+  pieces: { front: "FRONT", back: "BACK", sleeve: "SLEEVE", neckband: "NECKBAND", skirtFront: "SKIRT FRONT", skirtBack: "SKIRT BACK", pantsFront: "TROUSER FRONT", pantsBack: "TROUSER BACK", waistband: "WAISTBAND" },
   cut: { fold: "CUT 1 ON FOLD", pair: "CUT 2 (MIRRORED)", single: "CUT 1 · RIB" },
   allowance: "Seam {sa} cm included · Hem 2.5 cm",
   placeOnFold: "PLACE ON FOLD",
@@ -13,6 +13,8 @@ export const patternText = {
     cap: "Cap {value} cm",
     bandLength: "Band {value} cm",
     bandWidth: "{value} cm",
+    quarterHip: "¼ hip {value} cm",
+    legWidth: "Leg opening {value} cm",
   },
   print: {
     title: "Sewing pattern – A4 pages",

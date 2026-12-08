@@ -1,4 +1,4 @@
-import { ImagePlus, Link2, PenLine } from "lucide-react";
+import { ImagePlus, PenLine } from "lucide-react";
 import type { Dictionary } from "@/types/i18n";
 import type { PhotoTab } from "../_features/usePhotoToPattern";
 
@@ -6,14 +6,13 @@ type PhotoTabsProps = { tab: PhotoTab; onChange: (tab: PhotoTab) => void; text: 
 
 const TABS = [
   { id: "photo", Icon: ImagePlus },
-  { id: "link", Icon: Link2 },
   { id: "describe", Icon: PenLine },
 ] as const;
 
-/** Segmented switch between the three ways to start: photo, image link, description. */
+/** Segmented switch between an uploaded photo and a written tee description. */
 export default function PhotoTabs({ tab, onChange, text }: PhotoTabsProps) {
   return (
-    <div role="tablist" className="grid grid-cols-3 gap-1 rounded-xl border border-line bg-surface-2 p-1">
+    <div role="tablist" className="grid grid-cols-2 gap-1 rounded-xl border border-line bg-surface-2 p-1">
       {TABS.map(({ id, Icon }) => (
         <button
           key={id}
