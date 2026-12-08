@@ -109,26 +109,6 @@ export const FABRIC_TILE_MM = 64;
 /** Fabric texture resolution (px per tile side): 16 px per mm, enough to draw single yarns in the close-up view. */
 export const FABRIC_TEXTURE_PX = 1024;
 
-/**
- * Dress-form front/back skew per level (front depth ÷ half depth; the back gets the rest): the chest stands forward
- * of a flatter upper back, the shoulder blades round the back of the shoulders, the seat sits behind the hip line.
- * `shoulder` sets only the back there: the front at shoulder height is the collarbones (bodyProfile).
- */
-export const BODY_FRONT_SHARE = { hem: 0.92, waist: 1.04, chest: 1.12, shoulder: 0.96 };
-
-/**
- * Figure proportions by gender, relative to the original (male) form. Female: narrower shoulders, slimmer neck and arms,
- * a bust whose fullest points stand `bust` m ahead of the centre front (at 96 cm), `bustDrop` below the underarm and
- * `bustApart` from the centre line. `pecs` (male body), `blades` (shoulder blades, bodies only: a form's back is smooth).
- */
-export const FIGURE = {
-  female: { shoulderWidth: 0.94, neck: 0.9, arm: 0.9, chestFront: 0.96, bust: 0.026, bustDrop: 0.035, bustApart: 0.095, pecs: 0, blades: 0.005 },
-  male: { shoulderWidth: 1, neck: 1, arm: 1, chestFront: BODY_FRONT_SHARE.chest, bust: 0, bustDrop: 0.03, bustApart: 0.1, pecs: 0.007, blades: 0.006 },
-};
-
-/** Body heights as shares of the neck point's height (≈ 82% of stature); neck column and head height in m. */
-export const BODY_PROPORTION = { crotch: 0.573, knee: 0.348, ankle: 0.049, neck: 0.085, head: 0.23 };
-
 /** Drape mesh spacing (m): CLO's "particle distance". Finer gives smaller folds and costs more time. */
 export const DRAPE_PARTICLE_DISTANCE = 0.015;
 /** Depth (m) of the turned-up hem: two plies of fabric up to here. */

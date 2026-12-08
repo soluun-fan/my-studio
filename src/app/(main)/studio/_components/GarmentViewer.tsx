@@ -11,19 +11,18 @@ import { VIEWER } from "@/lib/constants";
 import { calcBodiceBlock } from "@/lib/pattern/calcBodiceBlock";
 import type { DrapedGarment } from "@/types/drape";
 import type { CameraView, MannequinSettings } from "@/types/garment3d";
-import type { DraftedPattern, GarmentSpec, PieceId } from "@/types/pattern";
+import type { MannequinMesh } from "@/types/mannequin";
+import type { GarmentSpec, PieceId } from "@/types/pattern";
 import { cameraPosition } from "../_features/cameraPosition";
 import { garmentProfile } from "../_features/garmentProfile";
 import { useFabricTextures } from "../_features/useFabricTextures";
-import { useMannequinGeometry } from "../_features/useMannequinGeometry";
-import { useMannequinRigs } from "../_features/useMannequinRigs";
 import CameraRig from "./CameraRig";
 import GarmentModel from "./GarmentModel";
 import MannequinModel from "./MannequinModel";
 
 type GarmentViewerProps = {
-  /** The garment to draw and the body it was draped on; no garment until the first one is ready. */
-  scene: { spec: GarmentSpec; pattern: DraftedPattern; mannequin: MannequinSettings; garment: DrapedGarment | null };
+  /** The garment to draw and the mannequin it was draped on; null until the first ones are ready. */
+  scene: { spec: GarmentSpec; mannequin: MannequinSettings; body: MannequinMesh | null; garment: DrapedGarment | null };
   fabricHex: string;
   material: FabricId;
   view: CameraView;
@@ -35,10 +34,8 @@ type GarmentViewerProps = {
 
 export default function GarmentViewer(props: GarmentViewerProps) {
   const { scene, fabricHex, material, view, viewRequest } = props;
-  const { spec, pattern, mannequin, garment } = scene;
-  const { arms, plates } = useMannequinRigs(spec, pattern, mannequin);
+  const { spec, mannequin, body, garment } = scene;
   const profile = useMemo(() => garmentProfile(calcBodiceBlock(spec), spec.measurements), [spec]);
-  const body = useMannequinGeometry(spec.measurements, profile.hemY, mannequin);
   // Drawn while the server drapes the first garment, not after it.
   const cloth = useFabricTextures(FABRIC_PRESETS[material].weave, fabricHex);
   const rib = useFabricTextures("rib", fabricHex);
@@ -80,7 +77,7 @@ export default function GarmentViewer(props: GarmentViewerProps) {
       <directionalLight position={[1.8, 1.4, -2.4]} intensity={0.7} />
       <directionalLight position={[-1.5, 1, 2.5]} intensity={0.45} />
 
-      <MannequinModel figure={mannequin} display={mannequin.display} arms={arms} plates={plates} profile={body.profile} torso={body.torso} />
+      {body && mannequin.display !== "none" && <MannequinModel mesh={body} />}
       {garment && cloth && rib && (
         <GarmentModel
           garment={garment}

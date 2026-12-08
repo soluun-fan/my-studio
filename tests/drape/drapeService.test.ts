@@ -11,7 +11,7 @@ vi.mock("@/app/(main)/studio/_features/DrapeWorkerPool", () => ({
   DrapeWorkerPool: class {
     private busy = 0;
     get free() { return SIZE - this.busy; }
-    drape(request: DrapeRequest) {
+    run(request: DrapeRequest) {
       this.busy++;
       return new Promise<string>((resolve, reject) => {
         jobs.push({ request, finish: () => { this.busy--; resolve(`${request.spec.measurements.chest}-${request.fabric}`); }, fail: () => { this.busy--; reject(new Error("stopped")); } });

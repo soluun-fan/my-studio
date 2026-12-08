@@ -7,7 +7,7 @@ const GONE_BY = 0.9;
 
 /**
  * What holds the sleeves open while the tee is put on a bare torso, like the dresser's hand inside each sleeve: the
- * shoulder caps the form does not have, thinning to nothing as the cloth settles. Without it a limp sleeve falls shut at
+ * upper arms the form does not have, thinning to nothing as the cloth settles. Without it a limp sleeve falls shut at
  * once and its underarm folds through itself.
  */
 export function sleeveSupport(caps: ClothLimb[], elapsed: number): ClothLimb[] {

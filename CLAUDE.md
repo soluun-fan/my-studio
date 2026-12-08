@@ -36,8 +36,11 @@ stripping (after rewriting `@/` imports to relative `.ts` paths). A canvas chang
   → `gridGeometry`). `position` holds the sewn shape; morph target 0 holds the flat pattern shape. `ExplodablePart`
   drives the explode progress: translation, morph influence, and showing stitches (sewn) or seam/cut lines (flat).
   The armhole ring (`armholeShape`) is sized so its 3D length equals the 2D armhole. Panels and sleeve caps both
-  end on it, and the sleeve's hang angle comes from the cap height (`sleeveFrame`). The mannequin
-  (`bodyProfile`) depends only on measurements, never on fit.
+  end on it, and the sleeve's hang angle comes from the cap height (`sleeveFrame`).
+- **The mannequin is a human body** (`src/lib/mannequin/`, server only, from the CC0 body in `public/body/`):
+  `buildMannequin` fits it to chest/waist/hip, smooths and pads it, poses its arms and, for a dress form, cuts it at neck,
+  hips and arms. It never depends on fit. The same closed surface is drawn (`studio/mannequin/route.ts`) and draped on
+  (`clothFormOf` → `distanceField` → `pushOffBody`): never give the cloth a different shape from the one on screen.
 - **The drape runs on the server, never in the page** (`studio/drape/route.ts`, POST, zod-checked): `getDrapedTee` (memory
   of finished garments, one drape per request, the other fabrics draped ahead) → `DrapeWorkerPool` → `drapeWorker`
   (worker thread) → `drapeTee` → `settleDrape`. The browser gets finished pieces (`DrapedGarment`); `useDrapedTee` keeps the

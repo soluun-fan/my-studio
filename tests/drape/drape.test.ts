@@ -1,32 +1,17 @@
 import { describe, expect, it } from "vitest";
-import { DEFAULT_SPEC, DRAPE_SECONDS, DRAPE_SUBSTEP } from "@/lib/constants";
+import { DEFAULT_SPEC, DRAPE_SUBSTEP } from "@/lib/constants";
 import { FABRIC_PRESETS } from "@/lib/cloth/fabricPresets";
-import { createDrapeState } from "@/lib/drape/createDrapeState";
+import { pushOffBody } from "@/lib/cloth/pushOffBody";
 import { grainStrain } from "@/lib/drape/grainStrain";
-import { stepDrape } from "@/lib/drape/stepDrape";
-import { draftPattern } from "@/lib/pattern/draftPattern";
-import { bodyProfile } from "@/app/(main)/studio/_features/bodyProfile";
-import { buildTeeDrape } from "@/app/(main)/studio/_features/buildTeeDrape";
-import { ellipseDepth } from "@/app/(main)/studio/_features/ellipseDepth";
-import { torsoEllipseAt } from "@/app/(main)/studio/_features/torsoEllipseAt";
+import { settleDrape } from "@/app/(main)/studio/_features/settleDrape";
 import type { FabricId } from "@/types/fabric";
 
-const drape = buildTeeDrape(DEFAULT_SPEC, draftPattern(DEFAULT_SPEC));
-const body = bodyProfile(DEFAULT_SPEC.measurements, drape.profile.hemY - 0.12);
-const mesh = drape.mesh!;
-const particlesOf = (key: string) => new Set(drape.panels.find((panel) => panel.key === key)?.particleOf ?? []);
-const band = particlesOf("neckband");
-
-function settle(fabric: FabricId) {
-  const state = createDrapeState(mesh, FABRIC_PRESETS[fabric]);
-  const steps = Math.round(DRAPE_SECONDS / DRAPE_SUBSTEP);
-  for (let step = 0; step < steps; step++) stepDrape(state, body, [], DRAPE_SUBSTEP);
-  return state;
-}
+const settle = (fabric: FabricId) => settleDrape({ spec: DEFAULT_SPEC, fabric, mannequin: { kind: "form", gender: "male", display: "shoulders", pose: "relaxed" } });
 
 describe("tee drape", () => {
-  const state = settle("jersey");
-  const p = state.positions;
+  const { tee: drape, mannequin: { surface, landmarks }, field, state, positions: p } = settle("jersey");
+  const particlesOf = (key: string) => new Set(drape.panels.find((panel) => panel.key === key)?.particleOf ?? []);
+  const band = particlesOf("neckband");
 
   it("welds every seam: pieces share particles where they are sewn", () => {
     expect(drape.panels.length).toBe(5);
@@ -37,19 +22,19 @@ describe("tee drape", () => {
   });
 
   it("leaves no particle inside the form", () => {
+    // Cloth rests 5 mm off the surface: a point that would have to move further than that to get clear is inside.
     for (let v = 0; v < p.length / 3; v++) {
-      const y = p[v * 3 + 1];
-      if (y < body.hemY || y > (body.neckTopY ?? body.neckY)) continue;
-      const ellipse = torsoEllipseAt(body, y);
-      expect(Math.hypot(p[v * 3] / ellipse.a, p[v * 3 + 2] / ellipseDepth(ellipse, p[v * 3 + 2]))).toBeGreaterThan(0.99);
+      const moved = p.slice(v * 3, v * 3 + 3);
+      pushOffBody(moved, 0, field);
+      expect(Math.hypot(moved[0] - p[v * 3], moved[1] - p[v * 3 + 1], moved[2] - p[v * 3 + 2])).toBeLessThan(0.0055);
     }
   });
 
   it("keeps the cloth within its stretch limit along both grains below the shoulder yoke", () => {
-    // Across the yoke the ring of cloth wraps the form's widest section (a single ellipse with no separate arms), so it
-    // stretches more there until the avatar replaces the ellipses; everywhere below it the grain limits must hold.
+    // Across the yoke the cloth carries the garment's whole weight over the shoulders, so it stretches more there;
+    // everywhere below it the grain limits must hold.
     const { triangles, restInverse } = state.grain;
-    const yoke = body.shoulderY - 0.03;
+    const yoke = drape.profile.shoulderY - 0.03;
     const { weftLimit, warpLimit } = FABRIC_PRESETS.jersey;
     const wefts: number[] = [], warps: number[] = [];
     let weftYoke = 0;
@@ -75,7 +60,7 @@ describe("tee drape", () => {
     let lowest = Infinity;
     for (let v = 0; v < p.length / 3; v++) lowest = Math.min(lowest, p[v * 3 + 1]);
     expect(lowest).toBeGreaterThan(drape.profile.hemY - 0.02);
-    expect(lowest).toBeLessThan(body.waistY - 0.15);
+    expect(lowest).toBeLessThan(landmarks.waistY - 0.15);
   });
 
   it("drapes the front and back differently", () => {
@@ -88,13 +73,14 @@ describe("tee drape", () => {
     // stayed 7 cm ahead of the bust. Knit hangs from the bust point: its hem stays no further forward than the chest.
     const front = drape.panels.find((panel) => panel.key === "front")!;
     const centreHem = front.points.reduce((best, point, i) => (Math.abs(point.x) < 0.008 && point.y > best.y ? { y: point.y, v: front.particleOf[i] } : best), { y: -Infinity, v: -1 });
-    expect(p[centreHem.v * 3 + 2]).toBeLessThan(body.chest.b * (body.chest.front ?? 1) + 0.01);
+    const chest = surface.positions.reduce((most, z, i) => (i % 3 === 2 && Math.abs(surface.positions[i - 1] - landmarks.bustY) < 0.05 ? Math.max(most, z) : most), 0);
+    expect(p[centreHem.v * 3 + 2]).toBeLessThan(chest + 0.01);
   });
 });
 
 describe.each(Object.keys(FABRIC_PRESETS) as FabricId[])("%s drape", (fabric) => {
   it("stays finite and comes to rest", () => {
-    const state = settle(fabric);
+    const { state } = settle(fabric);
     let fastest = 0;
     for (let i = 0; i < state.positions.length; i++) {
       expect(Number.isFinite(state.positions[i])).toBe(true);

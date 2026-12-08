@@ -28,7 +28,7 @@ export default function MannequinDisplayControls({ mannequin, onChange }: Manneq
       <label htmlFor={`${id}-display`} className={label}>{text.display}</label>
       <select id={`${id}-display`} value={mannequin.display} onChange={(event) => onChange({ display: event.target.value as MannequinDisplay })} className={select}>
         {isBody ? <option value="full">{text.wholeBody}</option> : <>
-          <option value="shoulders">{text.withShoulderCaps}</option>
+          <option value="shoulders">{text.withUpperArms}</option>
           <option value="torso">{text.torsoOnly}</option>
           <option value="full">{text.fullArms}</option>
         </>}

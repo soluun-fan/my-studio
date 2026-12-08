@@ -1,6 +1,5 @@
 import { availableParallelism } from "node:os";
 import type { Worker } from "node:worker_threads";
-import type { DrapeRequest } from "@/types/drape";
 
 /** Workers at most, leaving the machine a couple of cores for everything else. */
 const MOST_WORKERS = 4;
@@ -9,8 +8,8 @@ const IDLE_MS = 60_000;
 /** A drape takes seconds; a worker silent for this long (ms) is stuck and is replaced. */
 const STUCK_MS = 60_000;
 
-/** A few server threads that drape garments, started when needed and closed after a minute without work. */
-export class DrapeWorkerPool {
+/** A few server threads that drape garments (or make mannequins), started when needed and closed after a minute without work. */
+export class DrapeWorkerPool<Request> {
   readonly size = Math.max(2, Math.min(MOST_WORKERS, availableParallelism() - 2));
   private readonly idle: { worker: Worker; timer: NodeJS.Timeout }[] = [];
   private busy = 0;
@@ -21,14 +20,14 @@ export class DrapeWorkerPool {
     return this.size - this.busy;
   }
 
-  /** Drapes one request on a free worker. Call only while `free` is above zero. */
-  async drape(request: DrapeRequest): Promise<string> {
+  /** Runs one request on a free worker, which answers in JSON. Call only while `free` is above zero. */
+  async run(request: Request): Promise<string> {
     const worker = this.take();
     this.busy++;
     // Only our own listeners are removed afterwards: the worker keeps its built-in ones, without which it goes deaf.
     const done = new AbortController();
     try {
-      const garment = await new Promise<string>((resolve, reject) => {
+      const answer = await new Promise<string>((resolve, reject) => {
         const onExit = () => reject(new Error("The drape worker stopped"));
         const timer = setTimeout(() => reject(new Error("The drape worker is stuck")), STUCK_MS);
         worker.once("message", resolve).once("error", reject).once("exit", onExit);
@@ -40,7 +39,7 @@ export class DrapeWorkerPool {
       });
       done.abort();
       this.rest(worker);
-      return garment;
+      return answer;
     } catch (error) {
       done.abort();
       void worker.terminate();

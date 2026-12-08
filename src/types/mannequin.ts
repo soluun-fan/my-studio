@@ -1,0 +1,34 @@
+import type { Vector3 } from "three";
+import type { BodyLandmarks, BodyModel, BodyRegion } from "./body";
+import type { ArmRig, MannequinSettings } from "./garment3d";
+import type { Measurements } from "./pattern";
+
+/** Everything a mannequin's shape depends on: the body's measurements (and the garment's length, for a form's bottom). */
+export type MannequinRequest = { measurements: Measurements; mannequin: MannequinSettings };
+
+/** A closed triangle surface (metres, y up, facing +z) and the body part each point belongs to. */
+export type Surface = { positions: Float64Array; triangles: Uint32Array; parts: BodyRegion[] };
+
+/** The body model fitted to measurements and stood in the studio: feet on the floor, the side of its neck at the garment's neck point. */
+export type FittedBody = {
+  model: BodyModel;
+  positions: Float64Array;
+  landmarks: BodyLandmarks;
+  /** Centre of a skeleton joint, by the name of the bone that starts there. */
+  joint: (bone: string) => Vector3;
+};
+
+/** A cut-off end (a form's neck or bottom): where its wooden cap goes. */
+export type CutEnd = { x: number; y: number; z: number; halfWidth: number; halfDepth: number };
+
+/** A finished mannequin: the surface that is both drawn and draped on, and its arms' joints for arranging sleeves. */
+export type Mannequin = { surface: Surface; arms: ArmRig[]; landmarks: BodyLandmarks; neckEnd: CutEnd | null; bottomEnd: CutEnd | null };
+
+/** A mannequin as sent to the browser. */
+export type MannequinMesh = { position: number[]; index: number[]; neckEnd: CutEnd | null; bottomEnd: CutEnd | null };
+
+/**
+ * Signed distance (m, negative inside) to a surface on a grid of cubes: what cloth collides with. Outside a thin band
+ * round the surface the value is simply `FAR`.
+ */
+export type DistanceField = { origin: [number, number, number]; size: [number, number, number]; cell: number; values: Float32Array };
