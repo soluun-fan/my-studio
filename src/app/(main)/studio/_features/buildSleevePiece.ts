@@ -8,6 +8,7 @@ import type { PatternPiece, Point } from "@/types/pattern";
 import { armholePhiAtShare } from "./armholePhiAtShare";
 import { armholeRingPoint } from "./armholeRingPoint";
 import { clearOfArm } from "./clearOfArm";
+import { smoothSleeveOnArm } from "./smoothSleeveOnArm";
 import type { SleeveFrame } from "./sleeveFrame";
 import { sleeveRing } from "./sleeveRing";
 
@@ -89,6 +90,8 @@ export function buildSleevePiece(
     grid.flat.push(patternRow.map((point) => toFlat(point)));
     grid.uv.push(patternRow.map((point): [number, number] => [point.x / 100, -point.y / 100]));
   }
+
+  if (arm) smoothSleeveOnArm(grid.wrapped, arm, ARM_CLEARANCE);
 
   const closedLine = (points: Point[]) => [...points, points[0]].map((point) => toFlat(point, LINE_LIFT));
   const lines: PatternLine[] = [

@@ -1,14 +1,15 @@
 import { fillTemplate } from "@/lib/i18n/fillTemplate";
 import { useDictionary } from "@/lib/i18n/useDictionary";
+import type { FabricId } from "@/types/fabric";
 import type { DraftedPattern } from "@/types/pattern";
+import { patternChecks } from "../_features/patternChecks";
 
-/** Floating note: armhole vs sleeve-cap length, so the user can see the sleeve fits. */
-export default function FitNote({ pattern }: { pattern: DraftedPattern }) {
+/** Floating note: armhole vs sleeve-cap length, so the user can see the sleeve fits (judged for the chosen fabric). */
+export default function FitNote({ pattern, material }: { pattern: DraftedPattern; material: FabricId }) {
   const t = useDictionary().studio.canvas;
   // Garments without a sleeve have no cap to compare with the armhole.
   if (pattern.sleeveCapLength === 0) return null;
-  const capEase = pattern.sleeveCapLength - pattern.armholeLength;
-  const isMatched = capEase >= 0 && capEase <= 2;
+  const { capEase, isCapEaseOk: isMatched } = patternChecks(pattern, material);
   const ease = `${capEase >= 0 ? "+" : ""}${capEase.toFixed(1)}`;
 
   return (

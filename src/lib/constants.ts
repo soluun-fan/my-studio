@@ -14,8 +14,25 @@ export const FIT_EASE: Record<Fit, number> = { slim: 6, regular: 12, oversized: 
 /** Sleeve cap height as a share of the average armhole depth. */
 export const CAP_HEIGHT_RATIO: Record<Fit, number> = { slim: 0.62, regular: 0.54, oversized: 0.4 };
 
+/**
+ * Bust room (cm): the front is this much longer than the back at centre front, its hem curving down from the side seams
+ * (which stay the same length as the back's). The front travels over the bust, so cut the same length as the back it
+ * rides up and stands out ("balance"); a dartless knit tee takes the extra in its hem curve.
+ */
+export const FRONT_BUST_LENGTH_CM = 2;
+
 /** Extra cap length over the armhole, in cm (knit tees need very little). */
 export const CAP_EASE: Record<Fit, number> = { slim: 1, regular: 0.8, oversized: 0.4 };
+
+/** Fit checks: sleeve cap ease (cm) that still sets in smoothly, the rib neckband as a share of the neckline it is
+ * stretched into, and how far (cm) seams sewn together may differ. */
+export const CAP_EASE_OK_CM = { min: 0, max: 2 };
+/** Woven sleeves need more cap ease than knits, eased into the armhole since the cloth cannot stretch over the shoulder. */
+export const CAP_EASE_WOVEN_OK_CM = { min: 1.5, max: 3 };
+/** Head girth (cm, adults 54–60) a pull-on woven neck must pass over; rib stretches over it. */
+export const HEAD_GIRTH_CM = 57;
+export const NECKBAND_SHARE_OK = { min: 0.85, max: 0.9 };
+export const SEAM_MATCH_TOLERANCE_CM = 0.2;
 
 export const DEFAULT_SPEC: GarmentSpec = {
   measurements: { chest: 96, waist: 82, hip: 98, length: 70, sleeve: 22 },
@@ -56,7 +73,7 @@ export const CM_PER_YARD = 91.44;
 export const A4_MM = { width: 210, height: 297, margin: 10, overlap: 10 };
 
 /** 3D preview: neck point height on the dress form (m); allowed sleeve hang angle from vertical (set by the cap height). */
-export const VIEWER = { neckY: 1.45, sleeveAngleMinDeg: 40, sleeveAngleMaxDeg: 75, cameraDistance: 3.7, fov: 30 };
+export const VIEWER = { neckY: 1.45, sleeveAngleMinDeg: 40, sleeveAngleMaxDeg: 75, cameraDistance: 3.1, fov: 30 };
 
 export const FABRIC_COLORS = [
   { id: "oat", hex: "#e6dac2" },
@@ -65,20 +82,15 @@ export const FABRIC_COLORS = [
   { id: "lilac", hex: "#c4b5f8" },
   { id: "terracotta", hex: "#c46a4e" },
   { id: "navy", hex: "#283552" },
+  { id: "indigo", hex: "#2f4a72" },
   { id: "black", hex: "#232323" },
 ] as const;
 
+/** Indigo: what choosing denim switches to unless a colour was picked by hand. */
+export const DENIM_HEX = "#2f4a72";
+
 /** Exploded view distances (m), travelled while each piece unfolds flat. Front/back along the chest axis, sleeves out to the side and down their arm, collar up. */
 export const EXPLODE = { front: 0.3, back: 0.3, collarLift: 0.16, sleeveLateral: 0.3, sleeveAlong: 0.05 };
-
-/**
- * Dress form colours (3D preview): oatmeal linen torso and arms, brown style tapes, wooden caps,
- * black stand with brass fittings.
- */
-export const MANNEQUIN = { linen: "#d3cbbd", tape: "#7a5638", wood: "#6b4529", metal: "#1a1a1c", brass: "#c9a14f" };
-
-/** 3D garment: emissive glow colour on a hovered or selected piece. */
-export const GARMENT_HIGHLIGHT_HEX = "#b8495a";
 
 /** Tee studio body answer (who the tee is for) in browser storage; kept apart from the design. */
 export const BODY_PROFILE = { storageKey: "uran.studio.body.v1" };
@@ -92,21 +104,24 @@ export const SAVED_DESIGN = { storageKey: "uran.studio.design.v1", delayMs: 600 
 /** Finished rib neckband width (cm); the cut band is twice this, folded. Shared by the 2D draft and the 3D collar. */
 export const NECKBAND_FINISHED_CM = 2.5;
 
+/** Side of the square fabric texture tile (mm); every yarn pitch and noise scale divides it so the tile repeats seamlessly. */
+export const FABRIC_TILE_MM = 64;
+/** Fabric texture resolution (px per tile side): 16 px per mm, enough to draw single yarns in the close-up view. */
+export const FABRIC_TEXTURE_PX = 1024;
 
-/** Photo reading limits. The vision model chooses style values; pattern geometry stays in our drafting code. */
-export const AI_SETTINGS = {
-  /** The browser downscales first, so real uploads stay far below this limit. */
-  maxImageBytes: 5_000_000,
-  imageTypes: ["image/jpeg", "image/png", "image/webp", "image/gif"],
-  /** Long edge the browser downscales photos to before sending them to the private vision backend. */
-  photoLongEdgePx: 1568,
-} as const;
-
-/** Tee photo reading: centimetres for the named lengths the AI returns (same values as the text prompt). */
-export const TEE_PHOTO_LENGTHS_CM = {
-  sleeve: { short: 22, three_quarter: 42, long: 60 },
-  body: { cropped: 52, longline: 84 },
-} as const;
+/** Drape mesh spacing (m): CLO's "particle distance". Finer gives smaller folds and costs more time. */
+export const DRAPE_PARTICLE_DISTANCE = 0.015;
+/** Depth (m) of the turned-up hem: two plies of fabric up to here. */
+export const HEM_TURN = 0.025;
+/**
+ * Drape solver: substep length (s) and how long the cloth is simulated before it is left at rest. One constraint pass
+ * per substep (XPBD "small steps"): at 720 Hz the shoulders' hold reaches the hem, so the cloth does not stretch past
+ * its lock-up anywhere; every fabric has settled by about 1.6 s.
+ */
+export const DRAPE_SUBSTEP = 1 / 720;
+export const DRAPE_SECONDS = 2;
+/** First part of the drape, in which pieces are eased from their arrangement to pattern size ("sewing"); not shown. */
+export const DRAPE_SEWING_SECONDS = 0.4;
 
 /** Longest tee description a `/studio?prompt=` link may carry. */
 export const STUDIO_PROMPT_MAX_CHARS = 500;
@@ -114,34 +129,8 @@ export const STUDIO_PROMPT_MAX_CHARS = 500;
 /** Garments the studio can draft, in the order of the picker. */
 export const GARMENT_KINDS = ["tee", "dress", "skirt", "pants"] as const satisfies readonly GarmentKind[];
 
-/** Sliders each garment needs, with the range each allows (the length range differs a lot between garments). */
-export const KIND_MEASUREMENT_FIELDS: Record<GarmentKind, { key: MeasurementKey; min: number; max: number }[]> = {
-  tee: MEASUREMENT_FIELDS,
-  dress: [
-    { key: "chest", min: 70, max: 150 },
-    { key: "waist", min: 55, max: 140 },
-    { key: "hip", min: 75, max: 155 },
-    { key: "length", min: 80, max: 140 },
-  ],
-  skirt: [
-    { key: "waist", min: 55, max: 140 },
-    { key: "hip", min: 75, max: 155 },
-    { key: "length", min: 30, max: 100 },
-  ],
-  pants: [
-    { key: "waist", min: 55, max: 140 },
-    { key: "hip", min: 75, max: 155 },
-    { key: "length", min: 40, max: 115 },
-  ],
-};
-
-/** Length (cm) a garment starts with when picked, and what the photo reading's short / medium / long mean for it. */
+/** Length (cm) a garment starts with when picked. */
 export const KIND_DEFAULT_LENGTH_CM: Record<GarmentKind, number> = { tee: 70, dress: 100, skirt: 60, pants: 100 };
-export const KIND_PHOTO_LENGTHS_CM = {
-  dress: { short: 85, medium: 105, long: 130 },
-  skirt: { short: 42, medium: 60, long: 90 },
-  pants: { short: 45, medium: 75, long: 105 },
-} as const;
 
 /** Finished waistband height (cm) of the skirt and pants; the cut band is twice this, folded. */
 export const WAISTBAND_FINISHED_CM = 4;

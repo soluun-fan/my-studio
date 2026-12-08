@@ -1,5 +1,5 @@
 import { UserRoundPen } from "lucide-react";
-import { KIND_MEASUREMENT_FIELDS } from "@/lib/constants";
+import { KIND_MEASUREMENT_FIELDS } from "@/lib/pattern/kindMeasurementFields";
 import { useDictionary } from "@/lib/i18n/useDictionary";
 import type { GarmentKind, MeasurementKey, Measurements, Wearer } from "@/types/pattern";
 import MeasurementSlider from "./MeasurementSlider";

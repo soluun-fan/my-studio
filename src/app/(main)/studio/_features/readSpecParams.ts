@@ -1,5 +1,6 @@
 import { z } from "zod";
-import { DEFAULT_SPEC, GARMENT_KINDS, KIND_MEASUREMENT_FIELDS } from "@/lib/constants";
+import { DEFAULT_SPEC, GARMENT_KINDS } from "@/lib/constants";
+import { KIND_MEASUREMENT_FIELDS } from "@/lib/pattern/kindMeasurementFields";
 import type { GarmentSpec, MeasurementKey } from "@/types/pattern";
 
 const specParamsSchema = z.object({

@@ -36,7 +36,7 @@ export default function StudioHeader(props: StudioHeaderProps) {
   const t = studio.header;
   const m = studio.menus;
   const menus: MenuSpec[] = [
-    { label: m.project, items: [{ label: m.home, onSelect: () => router.push("/") }] },
+    { label: m.project, items: [{ label: m.home, onSelect: () => router.push("/") }, { label: m.dressStudio, onSelect: () => router.push("/dress") }] },
     {
       label: m.view,
       items: [

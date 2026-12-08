@@ -1,0 +1,112 @@
+# Roadmap: every plan we're keeping
+
+Owner decision (2026-12-02): **keep all plans.** Nothing below is dropped. Order follows SPEC §12 (build milestone
+by milestone; M2b comes right after M2). `docs/SPEC.md` stays the source of truth; Phase B 3D still needs a SPEC change before it is built. Sources: SPEC §12, `docs/decisions.md`, `docs/research/clo3d.md`.
+
+## Done
+
+- **M0 — foundations:** schemas, Vitest + fast-check, i18n (mn/en), close and easy bodice blocks at true scale, block
+  validation, `/dress` route.
+- **M1 so far:** sleeveless waist-seam dress: waist shaping, ALD p.30 / half-circle / full-circle / gathered skirts,
+  seam allowances and cut lines, closure (CB / side zip), SPEC §8 pattern checks, unsupported-design refusal,
+  71 tests. Decisions D-1 … D-17 and all VERIFY readings accepted by the owner (muslin sign-off still due).
+- **Pro-CAD workspace (all pages):** graphite theme (dark default, light option), Inter UI font, shared shell
+  (menu bar, tool strip, window frames, panel sections, status bar). Dress studio: design panel, flat window,
+  2D window with pan/zoom (wheel, drag, Space, F/0/+/−), layer bar (keys 1–7), object browser with visibility,
+  property editor with edge lengths and seam partners, edge-hover partner highlight, right-click menu,
+  resizable panels, status bar with live check counts. Tee studio and home moved onto the same shell.
+
+## M1 — Engine v1 (in progress)
+
+1. Set-in sleeve (ALD p.24): ✅ plain set-in sleeve and short/elbow/three-quarter/long lengths; puff sleeve still later.
+2. Necklines: scoop, V, square, boat; facings for each.
+3. Dart transfer and princess seams.
+4. Notches on every seam pair. **Started:** side-seam notches (D-18) drawn on the cut line and checked as pairs;
+   still to do: waist-seam, shoulder and sleeve balance notches.
+5. Front buttons and extension.
+6. One-piece dress (no waist seam).
+7. Needs ALD p.79–130 in `docs/drafting/` first: A-line, six-gore, empire line, dropped waist, facings, linings.
+8. Dart "V bulge" on the cut line (trueing rule 4, D-17 follow-up).
+9. Property tests across the full matrix × 8 profiles; muslins of the block set sewn and signed off.
+
+## M2 — Studio v1
+
+- Template entry, measurement profiles (user's own body, not only the ALD demo).
+- **Flat tab:** front and back technical drawing from the spec (today's sketch is a first step).
+- Pattern tab: hover an edge → its partner seam lights up; seam mismatch drawn red with the mm difference.
+- Inspector for the selected piece or edge: lengths, seam pair, allowance (CLO's property editor, simplified).
+- Design panel with chips **and sliders** (lengths, ease); fabric presets with numbers hidden until Pro.
+- Undo/redo, autosave, regenerate in under 300 ms.
+- Keyboard shortcut per display layer.
+
+## M3 — Print
+
+Tiled A4/Letter and A0 PDFs with test squares and assembly marks; SVG export.
+
+## M4 — Photo → spec + chat edits
+
+Photo upload, analysing screen, review-design screen with confidence, refusal of unsupported designs, chat edits
+with a diff preview, eval set and CI gate (≥ 85 % per-field accuracy; ≥ 90 % correct refusals).
+
+## M5 — Pro mode
+
+Construction lines and points, point/curve editing, dart rotation, slash-and-spread, overrides that survive
+measurement changes; right-click context menu on pieces and edges.
+
+## M6 — Cut & Sew
+
+Layout tab: pieces on fabric 110 / 140 / 150 cm, folded or open, length needed and utilisation (CLO's print-layout
+idea); cut list; sewing steps from the seam graph with highlighted diagrams; progress tracking.
+
+## M7 — Accounts & polish
+
+Auth, dashboard, clients, revision history, mobile passes (bottom sheets), Mongolian glossary review, onboarding.
+
+## M2b — 3D fit preview (added to SPEC §4.9 / §12, 2026-12-02)
+
+- **Phase A = M2b, fit preview (deterministic, low risk):** reuse the tee studio's approach. Each piece becomes a grid
+  over its 2D outline, with a flat and a sewn shape and an "explode" slider between them. Pieces are placed and sewn
+  automatically from piece IDs and `SeamPair`s. Adds piece colours, seam threads, and an **ease map** (garment minus
+  body per zone, legend in cm, tap to read). Label it a preview: no drape folds.
+- **Phase B, real drape (research, still out of v1 scope):** WebGPU position-based cloth solver, mesh at a chosen particle distance, sewing
+  constraints from `SeamPair`s, fabric presets for light / medium / heavy (stretch, shear, bending, buckling),
+  then strain and fit maps. Only after the dress family passes physical muslin tests (SPEC §14).
+
+## Tee studio — real drape (added 2026-12-04)
+
+Replace the sewn-tube cage with a CLO-style drape: flat pieces meshed at a particle distance with flat rest lengths,
+arranged around the body, sewn by seam constraints, XPBD with substeps, body distance field, self-collision, then an
+Anny-based avatar. Steps R0 (CPU/GPU spike) → R1 (sewn tee) → R2 (self-collision, anisotropy, bending) → R3 (avatar) →
+R4 (speed, fit maps) → R5 (dress studio, needs a SPEC change). Full research and plan: `docs/research/garment-simulation.md`.
+
+- **R0/R1 landed (2026-12-04):** CPU XPBD drape replaces the cage (`src/lib/drape/`). Flat rest lengths, welded seams,
+  sewing ramp, dihedral bending from the presets, normal-direction collision with Coulomb friction, rib neckband
+  softer than the body, top-down strain limit with shock propagation (cloth no longer sags like elastic). Tests in
+  `tests/drape/`. Known limits: the ellipse form is a single ring at the shoulder yoke, so the yoke stretches up to
+  ~20% until the avatar (R3); the front rides up over the bust (pattern lengths are flat). Still to do: R2 onward.
+- **Fabric realism (2026-12-05):** strain-based triangles (weft/warp/shear), soft compression, KES-based stiffness and
+  bending per fabric, tethers against sag, grain-aligned mesh, seam allowance plies, fold shading and fibre sheen.
+  See `docs/research/garment-simulation.md` §7. Next: Web Worker so 5–10 mm particle distance is affordable.
+- **Front no longer bows forward (2026-12-05):** tethers now start from the arranged path length, not the straight
+  line through the chest, which had jerked the falling front up into a bow 7 cm ahead of the bust. Bending recalibrated
+  on the cantilever test (BEND_SCALE 1.9); outline slivers dropped. Status bar checks: neckband 85–90% of the
+  neckline, front/back seams match. Threads lift along the cloth normal; neutral lights. Wovens still tent over the bust
+  (no dart): real, and the case for a bust dart option. Later: contact shading where cloth meets the form (CLO-style
+  "buckling stiffness" was tried and did not help here).
+
+- **No painted shading (2026-12-07):** fold shading is gone (its crease marks stayed on pieces laid flat); folds are shaded by
+  the lights only, and pieces laid flat receive no shadows.
+- **Drape moved to the server (2026-12-07):** worker threads drape the tee and remember it; the page only draws the
+  finished garment (no boxy tube while it settles, no freeze when a fabric is chosen). Solver about a third faster with
+  bit-identical results. Next for speed: a new size still takes 4–7 s (WebAssembly or GPU solver). Fabrics, colours and
+  size limits are still constants in code: move them to a database once one is chosen.
+
+- **R3 avatar started (2026-12-06):** body and garment become separate (size chart or custom body; garment drafted for
+  its own size), realistic CC0 MakeHuman body fitted to measurements, professional dress form derived from it, distance
+  field collision. Baked body files in `public/body/` (`scripts/body/bakeBody.mjs`), loader and tape measure in
+  `src/lib/body/`. Research and decisions still open: `docs/research/body-and-dress-form.md`.
+
+## Other ideas kept for later
+
+- Tee studio: adopt the dress studio's layer switches, piece colours and stats strip.
+- Ease map on the 2D flat as well as in 3D.

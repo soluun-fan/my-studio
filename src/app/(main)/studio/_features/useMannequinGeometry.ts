@@ -1,18 +1,18 @@
 "use client";
 
 import { useEffect, useMemo } from "react";
-import type { Measurements } from "@/types/pattern";
-import { bodyProfile } from "./bodyProfile";
-import { buildTorsoGeometry } from "./buildTorsoGeometry";
-import { dressFormTapeLines } from "./dressFormTapeLines";
+import { BufferGeometry, Float32BufferAttribute } from "three";
+import type { MannequinMesh } from "@/types/mannequin";
 
-/** Dress-form torso and its style tapes, sized to the body measurements only; reaches 12 cm below the garment hem. */
-export function useMannequinGeometry(measurements: Measurements, garmentHemY: number) {
-  const body = useMemo(() => {
-    const profile = bodyProfile(measurements, garmentHemY - 0.12);
-    return { profile, torso: buildTorsoGeometry(profile), tapes: dressFormTapeLines(profile) };
-  }, [measurements, garmentHemY]);
-
-  useEffect(() => () => body.torso.dispose(), [body]);
-  return body;
+/** The mannequin's surface as a three.js mesh; disposed when another mannequin replaces it. */
+export function useMannequinGeometry(mesh: MannequinMesh): BufferGeometry {
+  const geometry = useMemo(() => {
+    const built = new BufferGeometry();
+    built.setAttribute("position", new Float32BufferAttribute(mesh.position, 3));
+    built.setIndex(mesh.index);
+    built.computeVertexNormals();
+    return built;
+  }, [mesh]);
+  useEffect(() => () => geometry.dispose(), [geometry]);
+  return geometry;
 }

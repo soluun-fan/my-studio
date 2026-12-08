@@ -1,10 +1,12 @@
 import type { FabricId } from "@/types/fabric";
 import dynamic from "next/dynamic";
 import { useDictionary } from "@/lib/i18n/useDictionary";
-import type { MannequinDisplay, MannequinPose } from "@/types/garment3d";
-import type { DraftedPattern, GarmentSpec, PieceId } from "@/types/pattern";
+import type { MannequinSettings } from "@/types/garment3d";
+import type { GarmentSpec, PieceId } from "@/types/pattern";
 import { useCameraView } from "../_features/useCameraView";
+import { useDrapedTee } from "../_features/useDrapedTee";
 import ExplodeToggle from "./ExplodeToggle";
+import FittingStatus from "./FittingStatus";
 import ViewerControls from "./ViewerControls";
 import ViewerLoading from "./ViewerLoading";
 import FabricDetailToggle from "./FabricDetailToggle";
@@ -14,11 +16,9 @@ const GarmentViewer = dynamic(() => import("./GarmentViewer"), { ssr: false, loa
 
 type GarmentPanelProps = {
   spec: GarmentSpec;
-  pattern: DraftedPattern;
   fabricHex: string;
   material: FabricId;
-  mannequinDisplay: MannequinDisplay;
-  mannequinPose: MannequinPose;
+  mannequin: MannequinSettings;
   selection: {
     selectedPiece: PieceId | null;
     isExploded: boolean;
@@ -27,9 +27,10 @@ type GarmentPanelProps = {
   };
 };
 
-export default function GarmentPanel({ spec, pattern, fabricHex, material, mannequinDisplay, mannequinPose, selection }: GarmentPanelProps) {
+export default function GarmentPanel({ spec, fabricHex, material, mannequin, selection }: GarmentPanelProps) {
   const t = useDictionary();
   const camera = useCameraView();
+  const { scene, isFitting, hasFailed, retry } = useDrapedTee(spec, material, mannequin);
   const isDetail = camera.view === "detail" && !selection.isExploded;
   const toggleDetail = () => {
     if (selection.isExploded) selection.toggleExploded();
@@ -37,14 +38,11 @@ export default function GarmentPanel({ spec, pattern, fabricHex, material, manne
   };
 
   return (
-    <section aria-label={t.studio.viewer.stageLabel} className="stage relative min-h-[60vh] min-w-0 flex-1 lg:min-h-0">
+    <section aria-label={t.studio.viewer.stageLabel} aria-busy={isFitting} className="stage relative min-h-[60vh] min-w-0 flex-1 lg:min-h-0">
       <div className="absolute inset-0">
         <GarmentViewer
-          spec={spec}
-          pattern={pattern}
+          scene={scene}
           material={material}
-          mannequinDisplay={mannequinDisplay}
-          mannequinPose={mannequinPose}
           fabricHex={fabricHex}
           view={camera.view}
           viewRequest={camera.request}
@@ -62,6 +60,7 @@ export default function GarmentPanel({ spec, pattern, fabricHex, material, manne
             {t.studio.viewer.selected} {t.pattern.pieces[selection.selectedPiece]}
           </p>
         )}
+        <FittingStatus isFitting={isFitting} hasFailed={hasFailed} onRetry={retry} />
       </div>
       <ViewerControls active={camera.view} onSelect={camera.showView} />
       <FabricDetailToggle active={isDetail} onToggle={toggleDetail} />

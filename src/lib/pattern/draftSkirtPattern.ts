@@ -16,5 +16,5 @@ export function draftSkirtPattern(spec: GarmentSpec): DraftedPattern {
     finishPiece(draftWaistband(block.topQuarter * 4), allowance),
   ];
   const size = layoutPieces(pieces);
-  return { pieces, ...size, armholeLength: 0, sleeveCapLength: 0, necklineLength: 0 };
+  return { pieces, ...size, armholeLength: 0, sleeveCapLength: 0, necklineLength: 0, neckbandLength: 0, seamMismatch: 0 };
 }

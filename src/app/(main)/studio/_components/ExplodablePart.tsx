@@ -12,6 +12,8 @@ const applyProgress = (node: Object3D, progress: number) => {
   if (node instanceof Mesh && node.geometry.morphAttributes.position) {
     if (!node.morphTargetInfluences?.length) node.updateMorphTargets();
     if (node.morphTargetInfluences) node.morphTargetInfluences[0] = progress;
+    // Laid flat it is a pattern piece to read: the mannequin's shadow across it looks like a stain in the cloth.
+    node.receiveShadow = progress < 0.98;
   }
   if (node.userData.showWhen === "flat") node.visible = progress > 0.98;
   if (node.userData.showWhen === "sewn") node.visible = progress < 0.02;

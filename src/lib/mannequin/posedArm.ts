@@ -1,0 +1,60 @@
+import { Vector3 } from "three";
+import type { ArmRig, MannequinPose } from "@/types/garment3d";
+import { limbClearsBody } from "./limbClearsBody";
+import { solveTwoBoneArm } from "./solveTwoBoneArm";
+
+/** Room (m) kept between arm and body for the garment's side and sleeve to sit in. */
+const GAP = 0.012;
+/** A hand: the room (m) its thumb and fingers take round its middle, and how far its fingertips reach beyond the knuckles (× wrist to knuckles). */
+const HAND_RADIUS = 0.045;
+const FINGERTIPS = 2;
+const degrees = (value: number) => (value * Math.PI) / 180;
+
+/**
+ * Where an arm's joints go in a pose. `rest` gives its shoulder, bone lengths and thickness; `torso` the body's points the
+ * arm must stay clear of. `hang` is how far (degrees) a relaxed arm stands away from hanging straight down.
+ */
+export function posedArm(rest: ArmRig, torso: Vector3[], waistY: number, pose: MannequinPose, hang: number): ArmRig {
+  const { side, joint, radii } = rest;
+  const upper = joint.distanceTo(rest.elbow), lower = rest.elbow.distanceTo(rest.wrist), hand = rest.wrist.distanceTo(rest.hand);
+  const rigOf = (elbow: Vector3, wrist: Vector3, pointing: Vector3): ArmRig =>
+    ({ side, joint, elbow, wrist, hand: wrist.clone().addScaledVector(pointing.normalize(), hand), radii });
+  const isClear = ({ elbow, wrist, hand: knuckles }: ArmRig) =>
+    limbClearsBody(torso, joint, elbow, radii.bicep, GAP, 0.5) && limbClearsBody(torso, elbow, wrist, radii.forearm, GAP)
+    && limbClearsBody(torso, wrist, wrist.clone().lerp(knuckles, FINGERTIPS), HAND_RADIUS, GAP);
+
+  if (pose === "hands_on_hips") {
+    // The wrist rests on the side of the waist, elbow out and a little back.
+    const beside = torso.filter((point) => Math.abs(point.y - waistY) < 0.02);
+    const waistX = Math.max(...beside.map((point) => Math.abs(point.x)));
+    for (let push = 0; ; push++) {
+      const target = new Vector3(side * (waistX + radii.wrist + GAP + push * 0.006), waistY - 0.03, 0.03);
+      const { elbow, wrist } = solveTwoBoneArm(joint, target, upper, lower, new Vector3(side, 0, -0.45));
+      const rig = rigOf(elbow, wrist, new Vector3(-side * 0.15, -0.75, 0.6));
+      if (isClear(rig) || push === 20) return rig;
+    }
+  }
+
+  if (pose === "crossed") {
+    // Upper arms forward, forearms across the front at two heights (the left one in front), opening until clear.
+    for (let abduction = 12; ; abduction++) {
+      const flexion = degrees(32 + (abduction - 12) * 0.4);
+      const along = new Vector3(side * Math.sin(degrees(abduction)), -Math.cos(degrees(abduction)) * Math.cos(flexion), Math.sin(flexion)).normalize();
+      const elbow = joint.clone().addScaledVector(along, upper);
+      const forearm = new Vector3(-side * 0.93, side > 0 ? 0.22 : 0.04, side > 0 ? 0.3 : 0.2).normalize();
+      const wrist = elbow.clone().addScaledVector(forearm, lower);
+      const rig = rigOf(elbow, wrist, forearm);
+      if (isClear(rig) || abduction === 50) return rig;
+    }
+  }
+
+  // Relaxed: hanging a little away from the body, the forearm softly bent, swinging forward and back towards it.
+  for (let angle = hang; ; angle++) {
+    const along = new Vector3(side * Math.sin(degrees(angle)), -Math.cos(degrees(angle)), 0);
+    const elbow = joint.clone().addScaledVector(along, upper);
+    const forearm = along.clone().add(new Vector3(-side * 0.16, 0, 0.2)).normalize();
+    const wrist = elbow.clone().addScaledVector(forearm, lower);
+    const rig = rigOf(elbow, wrist, forearm);
+    if (isClear(rig) || angle >= 45) return rig;
+  }
+}

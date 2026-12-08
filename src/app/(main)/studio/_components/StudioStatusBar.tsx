@@ -1,16 +1,26 @@
-import { CircleCheck, Layers, Ruler, TriangleAlert } from "lucide-react";
+import { Layers, Ruler } from "lucide-react";
 import StatusBar from "@/components/workspace/StatusBar";
 import { useDictionary } from "@/lib/i18n/useDictionary";
 import { fillTemplate } from "@/lib/i18n/fillTemplate";
+import { HEAD_GIRTH_CM } from "@/lib/constants";
+import type { FabricId } from "@/types/fabric";
 import type { DraftedPattern, YardageEstimate } from "@/types/pattern";
+import { patternChecks } from "../_features/patternChecks";
+import StatusCheck from "./StatusCheck";
 
-type StudioStatusBarProps = { pattern: DraftedPattern; yardage: YardageEstimate };
+type StudioStatusBarProps = { pattern: DraftedPattern; yardage: YardageEstimate; material: FabricId };
 
-/** Tee studio status: piece count, sleeve cap ease (green inside the drafting target) and fabric needed. */
-export default function StudioStatusBar({ pattern, yardage }: StudioStatusBarProps) {
+/**
+ * Studio status: piece count, the fit checks for the chosen fabric (cap ease; rib band share for knits, neck opening
+ * over the head for wovens; seams that match) and fabric needed.
+ */
+export default function StudioStatusBar({ pattern, yardage, material }: StudioStatusBarProps) {
   const t = useDictionary().studio.status;
-  const ease = pattern.sleeveCapLength - pattern.armholeLength;
-  const isEaseOk = ease >= 0 && ease <= 2;
+  const checks = patternChecks(pattern, material);
+  const ease = `${checks.capEase >= 0 ? "+" : ""}${checks.capEase.toFixed(1)}`;
+  const neck = { opening: checks.neckOpening.toFixed(1), head: HEAD_GIRTH_CM };
+  // Skirts and trousers have no neck, and the seam check compares shoulders and sides: both are for tees and dresses.
+  const hasNeck = pattern.necklineLength > 0;
   return (
     <StatusBar>
       <span className="flex items-center gap-1.5">
@@ -18,10 +28,24 @@ export default function StudioStatusBar({ pattern, yardage }: StudioStatusBarPro
         {fillTemplate(t.pieces, { count: pattern.pieces.length })}
       </span>
       {pattern.sleeveCapLength > 0 && (
-        <span className={`flex items-center gap-1.5 ${isEaseOk ? "text-ok" : "text-warn"}`}>
-          {isEaseOk ? <CircleCheck className="size-3.5" aria-hidden /> : <TriangleAlert className="size-3.5" aria-hidden />}
-          {fillTemplate(t.capEase, { ease: `${ease >= 0 ? "+" : ""}${ease.toFixed(1)}` })}
-        </span>
+        <StatusCheck level={checks.isCapEaseOk ? "ok" : "warn"}>
+          {checks.isKnit ? fillTemplate(t.capEase, { ease }) : fillTemplate(t.capEaseWoven, { ease, ...checks.easeRange })}
+        </StatusCheck>
+      )}
+      {hasNeck && checks.isKnit && (
+        <StatusCheck level={checks.isBandOk ? "ok" : "warn"}>
+          {fillTemplate(t.bandShare, { share: Math.round(checks.bandShare * 100), length: pattern.neckbandLength.toFixed(1) })}
+        </StatusCheck>
+      )}
+      {hasNeck && !checks.isKnit && (
+        <StatusCheck level={checks.isNeckOpeningOk ? "ok" : "bad"}>
+          {fillTemplate(checks.isNeckOpeningOk ? t.neckFits : t.neckTooSmall, neck)}
+        </StatusCheck>
+      )}
+      {hasNeck && (
+        <StatusCheck level={checks.isSeamOk ? "ok" : "warn"}>
+          {checks.isSeamOk ? t.seamsMatch : fillTemplate(t.seamsDiffer, { gap: checks.seamGap.toFixed(1) })}
+        </StatusCheck>
       )}
       <span className="flex items-center gap-1.5">
         <Ruler className="size-3.5" aria-hidden />

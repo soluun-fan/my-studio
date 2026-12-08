@@ -12,6 +12,7 @@ export default function HomeNav({ text, locale }: HomeNavProps) {
     { href: "#features", label: text.features },
     { href: "#how", label: text.how },
     { href: "#faq", label: text.faq },
+    { href: "/dress", label: text.dress },
   ];
 
   return (

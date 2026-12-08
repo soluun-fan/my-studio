@@ -1,4 +1,5 @@
-import { KIND_PHOTO_LENGTHS_CM, TEE_PHOTO_LENGTHS_CM } from "@/lib/constants";
+import { KIND_PHOTO_LENGTHS_CM } from "@/lib/pattern/kindPhotoLengths";
+import { TEE_PHOTO_LENGTHS_CM } from "@/lib/pattern/teePhotoLengths";
 import type { TeePhotoReading } from "@/types/ai";
 import type { GarmentSpec } from "@/types/pattern";
 

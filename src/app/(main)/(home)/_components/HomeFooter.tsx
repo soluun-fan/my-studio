@@ -8,6 +8,7 @@ export default function HomeFooter({ text }: { text: Dictionary["home"]["footer"
       title: text.productTitle,
       links: [
         { href: "/studio", label: text.tee },
+        { href: "/dress", label: text.dress },
         { href: "#models", label: text.models },
       ],
     },

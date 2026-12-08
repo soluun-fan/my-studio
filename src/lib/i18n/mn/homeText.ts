@@ -5,7 +5,7 @@ export const homeText: Dictionary["home"] = {
     title: "Uran · Таны биед тааруулсан оёдлын эсгүүр",
     description: "Таны хэмжээнд тааруулсан подволкны эсгүүр, 3D харагдац, бодит хэмжээгээр хэвлэх.",
   },
-  nav: { models: "Загварууд", features: "Онцлог", how: "Хэрхэн ажилладаг", faq: "Асуулт", newPattern: "Шинэ эсгүүр" },
+  nav: { models: "Загварууд", features: "Онцлог", how: "Хэрхэн ажилладаг", faq: "Асуулт", newPattern: "Шинэ эсгүүр", dress: "Даашинз (бета)" },
   hero: {
     eyebrow: "Таны хэмжээгээр · бодит хэмжээгээр хэвлэнэ",
     titleStart: "Таны биед тааруулсан",
@@ -61,6 +61,7 @@ export const homeText: Dictionary["home"] = {
     productTitle: "Бүтээгдэхүүн",
     learnTitle: "Мэдээлэл",
     tee: "Подволкны студи",
+    dress: "Даашинзны студи (бета)",
     models: "Загварууд",
     features: "Онцлог",
     how: "Хэрхэн ажилладаг",

@@ -7,6 +7,7 @@ import { draftNeckband } from "./draftNeckband";
 import { finishPiece } from "./finishPiece";
 import { layoutPieces } from "./layoutPieces";
 import { necklineSeamLength } from "./necklineSeamLength";
+import { seamMismatch } from "./seamMismatch";
 
 /** Extra width at the hem (cm, per quarter) over the hip: slim is a straight shift, the others swing out as an A-line. */
 const HEM_FLARE_CM: Record<Fit, number> = { slim: 1, regular: 8, oversized: 16 };
@@ -21,7 +22,8 @@ export function draftDressPattern(spec: GarmentSpec): DraftedPattern {
   const front = draftBodice(block, "front", isVNeck);
   const back = draftBodice(block, "back", isVNeck);
   const necklineLength = 2 * (necklineSeamLength(front) + necklineSeamLength(back));
-  const pieces = [front, back, draftNeckband(necklineLength)].map((draft) => finishPiece(draft, allowance));
+  const neckband = draftNeckband(necklineLength);
+  const pieces = [front, back, neckband].map((draft) => finishPiece(draft, allowance));
   const size = layoutPieces(pieces);
 
   return {
@@ -30,5 +32,7 @@ export function draftDressPattern(spec: GarmentSpec): DraftedPattern {
     armholeLength: armholeLength(block, "front") + armholeLength(block, "back"),
     sleeveCapLength: 0,
     necklineLength,
+    neckbandLength: neckband.dimensions.find((dimension) => dimension.kind === "bandLength")?.value ?? 0,
+    seamMismatch: seamMismatch(front, back),
   };
 }
