@@ -6,12 +6,13 @@ import { elasticGrip } from "./elasticGrip";
 import { grainConstraints } from "./grainConstraints";
 import { meshEdges } from "./meshEdges";
 import { meshRings } from "./meshRings";
+import { nearLists } from "./nearLists";
 import { stayLengths } from "./stayLengths";
 
 const GRAVITY = 9.81;
 /** Cloth keeps this far off other cloth (about two fabric thicknesses) and never meets cloth within two edges of it. */
 const CONTACT_DISTANCE = 0.004;
-const CONTACT_RINGS = 2;
+const CONTACT_REACH = 0.012;
 const CONTACT_CELL = 0.02;
 const HASH_SIZE = 1 << 15;
 
@@ -36,12 +37,14 @@ export function createDrapeState(mesh: DrapeMesh, fabric: FabricPreset, threads?
   const rigidity = (fabric.gsm / 1000) * GRAVITY * (fabric.bendingLengthCm / 100) ** 3;
   const plies = (a: number, b: number) => (layers[a] + layers[b]) / 2;
   const inverseMass = mass.map((m) => (m > 0 ? 1 / m : 0));
-  const rings = meshRings(triangles, count, CONTACT_RINGS, threads ?? mesh.stitches);
+  const rings = meshRings(triangles, count, threads ?? mesh.stitches ? 2 : 1, threads ?? mesh.stitches);
+  const edges = meshEdges(triangles);
   const contact = {
-    ringStart: rings.start, ringList: rings.list, ringNearest: rings.nearest, distance: CONTACT_DISTANCE, cellSize: CONTACT_CELL,
+    ringStart: rings.start, ringList: rings.list, ringNearest: rings.nearest, distance: CONTACT_DISTANCE, reach: CONTACT_REACH, cellSize: CONTACT_CELL,
     cellStart: new Uint32Array(HASH_SIZE + 1), entries: new Uint32Array(triangles.length * 4),
     boxes: new Int32Array(triangles.length * 2), mark: new Int32Array(count).fill(-1),
-    edges: meshEdges(triangles), tangled: new Uint8Array(count), isTangled: true, planes: new Float64Array((triangles.length / 3) * 4),
+    near: nearLists(count, edges.a.length, triangles.length / 3),
+    edges, tangled: new Uint8Array(count), touched: new Uint8Array(count), isTangled: true, isFirm: false, planes: new Float64Array((triangles.length / 3) * 4),
   };
   const grain = grainConstraints(mesh, fabric);
   return {

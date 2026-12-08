@@ -19,6 +19,7 @@ const CASES: [GarmentKind, FabricId, string, MannequinSettings][] = [
   ["pants", "satin", "a woman", WOMAN],
   ["dress", "jersey", "a dress form", FORM],
   ["tee", "jersey", "a man", BODY],
+  ["tee", "jersey", "a man with crossed arms", { ...BODY, pose: "crossed" }],
 ];
 
 // The CLO plan, stage 1 (docs/research/clo3d-plan.md): every garment goes through the same code.

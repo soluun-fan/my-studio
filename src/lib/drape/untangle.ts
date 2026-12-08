@@ -1,4 +1,5 @@
-import type { DrapeState, SelfContact } from "@/types/drape";
+import type { SelfContact } from "@/types/contact";
+import type { DrapeState } from "@/types/drape";
 import { cellHash } from "./cellHash";
 
 /** Most (m) two crossing parts are moved apart each time; |G| at which half of it is reached. */

@@ -30,7 +30,7 @@ icons, names or screen design.
 | Sewing | Threads close external seams and internal darts; unequal seams gather; stays hold bands; Simulate shows it happen | Sewing chosen by hand |
 | Placement round the body | Data-driven trunk, ring and arm shells | Interactive placement remains later |
 | Garments | Tee, dress, skirt, trousers and a separate ruffle construction study | General construction editing UI is not built |
-| Cloth against cloth | Points against triangles; crossed arms still tangle | Edges against edges; recovery from tangles; layers |
+| Cloth against cloth | Points against triangles and edges against edges; long sleeves still tangle at a bent elbow | Bent elbows; layers |
 | Fineness | 15 mm | 5–10 mm for ruffles |
 | Live | Simulate button: sews, falls and can be dragged, in a browser worker at about real time | Pattern edits on live cloth; fine mesh |
 | Fit maps | Tightness round the body, on finished and live cloth | Pressure; stretch along the grain (solver too soft there) |

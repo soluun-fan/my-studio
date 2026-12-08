@@ -1,6 +1,6 @@
 # Handoff: 3D garment engine (`/studio`), 2026-12-08
 
-Branch `feat/garment-engine`. **Work in progress: do not merge yet** (three pre-existing regression failures remain). Delete this file once stage 1 is finished and `CLAUDE.md` is up to date.
+Branch `feat/garment-engine`. All checks pass on `feat/live-cloth` since 2026-12-09 (see "Edge contact"); sections below it keep older states. Delete this file once stage 1 is finished and `CLAUDE.md` is up to date.
 
 ## What the owner asked for
 
@@ -12,10 +12,10 @@ appreciate you finish all the steps in full go, since id agree and give you full
 
 | Stage | State |
 | --- | --- |
-| 1. Any garment, one system | Browser checked; three baseline tests still fail |
+| 1. Any garment, one system | Browser checked; all tests pass |
 | 2. Live engine in the browser | Built (see "Live cloth"); pattern edits still sew again from the start |
-| 3. Darts, gathers, pleats, bands | Implemented construction study; stronger ruffle tests pass; release gate still has baseline failures |
-| 4. Layers and fine cloth | Only tangle recovery exists (`src/lib/drape/untangle.ts`) |
+| 3. Darts, gathers, pleats, bands | Implemented construction study; stronger ruffle tests pass |
+| 4. Layers and fine cloth | Edge contact and tangle recovery built; no layers, no finer final mesh |
 | 5. Fit maps, posing by joints | Tightness map built; posing not started |
 | 6. Deel | Not started; needs a trustworthy drafting source |
 
@@ -49,12 +49,12 @@ under the arm (`ARM_HANG` 37); fading the body's push where the distance field's
 
 ## Next steps
 
-1. Fix the two failing tests (see "Checks on this version").
+1. Long sleeves at a bent elbow (see "Edge contact").
 2. Possible speed-up, not built: stop early once the cloth is still (not on the bare torso, whose sleeve support thins until 1.8 s).
 3. Run the app and look at all four garments: sewn, separated, close-up, trousers on the body. Compare trousers with the frames
    "Outfit 1–4 s". Then `npm run shots` before (commit `55413a8`) and after, and look at every image.
 4. Bring `CLAUDE.md`, `docs/roadmap.md` and the plan's status up to date.
-5. Edge-against-edge contact, then finer cloth, pattern edits on live cloth, layers.
+5. Finer cloth, pattern edits on live cloth, layers.
 
 ## Live cloth and tightness map (stage 2 and the first part of stage 5, branch `feat/live-cloth`, 2026-12-08)
 
@@ -85,7 +85,26 @@ The owner: physics and shadows of earlier versions were in part better. Side by 
 - **Light:** `StudioLights` turns with the viewer, one raking main light; `DepthShading` adds shade in folds from the picture's depth (three.js `GTAOPass`), never
   on the cloth, and is off for pieces laid flat and the tightness map. Satin is rougher (0.22 → 0.4): its highlight was a hard line. 60 fps, live cloth included.
 
-### Checks on this version
+### Edge contact (stage 4, 2026-12-09)
+
+- **Cause of the satin trousers' crossings (23 → 0):** contact was off for cloth within two mesh edges of itself, which is the strip beside the crotch seam, and
+  edges were never tested against edges. Both had to change; either alone left 6–7.
+- `settleContact`: three turns of cloth on cloth, then body, for the points just moved. Otherwise the body pushes a layer through and the next substep takes the
+  wrong side for the right one (live trousers 20 → 0).
+- `near` lists (`CellGrid`, `listNearPoints`, `listNearEdges`): only particles that moved 4 mm are looked up again. Live cloth at rest is faster than before
+  (1.8 ms a substep, was 2.2); the first half second of the fall is about twice as slow.
+- **Wedged cloth** (`pushOffBody`, `canWedge`): between hand and hip the push went three ways in turn. A point that cannot be cleared stays, unless pulled over 5 mm in
+  a substep (`SLIPS`; 4 and 6 mm give the same). Without that limit the live ruffle sleeves were drawn into spikes; while sewing it kept seams open, so it is off there.
+- `startFirmContact`: edges and turns start once the cloth is free of crossings. The live ruffle top leaves the sewing tangled, and firm contact locked its sleeves bunched.
+- Crossings, finished: jersey tee with crossed arms 10 → 0, satin tee on the woman with crossed arms 59 → 0. Live: nine of nine garments 0.
+- **Still open:** long sleeves with crossed arms (man, jersey 27 → 23): each sleeve tangles in the crook of its own elbow at 0.4–0.6 s. Bending the arms more slowly
+  (1.2 s) did not help. The live ruffle top still has about 500 crossings inside its gathers, as before. Trousers pucker at the crotch: see the roadmap.
+- The owner agreed (2026-12-09) that "falls straight from the bust" looks across the front hem. The old fault would fail it: 3.4 and 3.8 cm against limits of 2.5 and 2.
+- Tried and dropped: a smaller least step in `calmChatter`; no contact round tangled points.
+
+Lint, typecheck and build pass; all 273 tests pass. 63 tee views, ten other views, live tee, dress, trousers and the ruffle top looked at.
+
+### Checks on the version before edge contact (2026-12-08)
 
 Lint, typecheck and build pass. Tests: 259 of 261. Failing:
 1. `drape.test.ts`, "falls straight from the bust": the jersey tee's centre front hem is 18.6 cm forward, limit 15.4. A fold's crest lies there; the accurate reference

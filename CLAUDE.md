@@ -42,6 +42,8 @@ The engine has automated tests in `tests/drape`, `tests/garment` and `tests/clot
   is the dragging hand. Stopping returns to the server's garment, which stays the one to judge.
 - **Light:** `StudioLights` turns with the viewer; `DepthShading` adds shade in folds from depth, never on the cloth, and not on flat pieces or the map.
 - **Hanging length:** `drapeTethers` removes the solver's false stretch; without it cloth stands off the body instead of folding.
+- **Cloth on cloth:** `settleContact` (points on triangles, edges on edges, taking turns with the body) looks only at what `near` lists.
+  Edges are held only once the cloth has been free of crossings (`startFirmContact`); earlier, they lock a tangle in place.
 - **Tightness map:** `clothTightness` shows stretch across the grain only (round the body), never along it: see `docs/handoff-3d.md`.
 - **Autosave**: the tee design (spec + fabric colour picked by hand) is kept in browser storage (`useDesignAutosave`, checked
   with `savedDesignSchema` on load); a `?model=`, `?fit=…` or `?prompt=` link wins over the saved design. Who the tee is for
