@@ -1,4 +1,5 @@
 import type { FabricId } from "@/types/fabric";
+import Link from "next/link";
 import { useDictionary } from "@/lib/i18n/useDictionary";
 import type { MannequinSettings } from "@/types/garment3d";
 import { GARMENT_KINDS } from "@/lib/constants";
@@ -25,11 +26,13 @@ type CustomizePanelProps = {
 export default function CustomizePanel({ kind, onKind, style, fabricHex, material, mannequin, onMannequin, onMaterial, onChange, onFabric }: CustomizePanelProps) {
   const { customize: t, fitNames, necklineNames, measure } = useDictionary().studio;
   const { material: materialText, mannequin: mannequinText } = useDictionary().studio;
+  const construction = useDictionary().studio.construction;
 
   return (
     <>
       <PanelSection title={t.garment}>
         <PillGroup value={kind} onChange={onKind} options={GARMENT_KINDS.map((value) => ({ value, label: t.kinds[value] }))} />
+        <Link href="/studio?construction=ruffle" className="mt-3 block text-sm text-ink-2 underline">{construction.open}</Link>
       </PanelSection>
       <PanelSection title={t.fit}>
         <PillGroup

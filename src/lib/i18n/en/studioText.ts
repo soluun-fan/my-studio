@@ -1,4 +1,7 @@
+import { constructionText } from "./constructionText";
+
 export const studioText = {
+  construction: constructionText,
   header: { back: "Home", light: "Light", dark: "Dark", svg: "SVG", print: "Print", view3d: "3D", viewPattern: "Pattern", viewSplit: "Both" },
   a11y: { patternPieces: "Sewing pattern pieces: front, back, sleeve and neckband", tabs: "Studio panels", loading: "Loading", viewMode: "View", menu: "Menu" },
   menus: {

@@ -1,9 +1,10 @@
 import type { FabricId, FabricPreset } from "./fabric";
 import type { GarmentPart, MannequinSettings } from "./garment3d";
 import type { GarmentSpec } from "./pattern";
+import type { BandStay, InternalMesh, MeshFold, StayLengths } from "./construction";
 
 /** One garment to drape: everything its shape on the mannequin depends on (colour does not). */
-export type DrapeRequest = { spec: GarmentSpec; fabric: FabricId; mannequin: MannequinSettings };
+export type DrapeRequest = { spec: GarmentSpec; fabric: FabricId; mannequin: MannequinSettings; construction?: "ruffle" };
 
 /** A draped piece as sent to the browser: plain number lists (x, y, z in metres; uv in metres of fabric). */
 export type DrapedPart = Pick<GarmentPart, "key" | "pieceId" | "finish" | "offset"> & {
@@ -39,10 +40,15 @@ export type DrapeMesh = {
   isRib: Uint8Array;
   /** 1 for particles of a band with elastic inside, which holds the garment up by its own pull. */
   isElastic?: Uint8Array;
+  /** Stitches inside a piece remain constraints: welding them would collapse the dart intake. */
+  stitches?: SeamThreads;
+  folds?: MeshFold[];
+  /** Optional per-triangle reinforcement; absent triangles use the selected fabric. */
+  stays?: (BandStay | undefined)[];
 };
 
 /** A hinge: two triangles sharing the edge (a, b), with opposite corners c and d. */
-export type DrapeHinges = { a: Uint32Array; b: Uint32Array; c: Uint32Array; d: Uint32Array; compliance: Float64Array };
+export type DrapeHinges = { a: Uint32Array; b: Uint32Array; c: Uint32Array; d: Uint32Array; compliance: Float64Array; restAngle?: Float64Array };
 
 /**
  * In-plane constraints, one set per triangle (strain based dynamics, Müller et al. 2014): stretch across the grain
@@ -117,6 +123,9 @@ export type DrapeState = {
   fabric: FabricPreset;
   /** Threads still pulling loose pieces together, and how long (m) each was at the start and is now; null once sewn. */
   threads: (SeamThreads & { start: Float64Array; reach: Float64Array; /** How long (s) they take to close. */ seconds: number }) | null;
+  /** Closed internal stitches, retained after exterior seams are welded. */
+  stitches?: DrapeState["threads"];
+  stays?: StayLengths;
   /** Share of gravity that acts. */
   weight: number;
   /** Simulated seconds so far. */
@@ -124,7 +133,7 @@ export type DrapeState = {
 };
 
 /** A flat piece's sampled outline (m, pattern coordinates) and which outline points belong to each named edge. */
-export type PanelOutline = { key: string; boundary: { x: number; y: number }[]; edges: Record<string, number[]> };
+export type PanelOutline = { key: string; boundary: { x: number; y: number }[]; edges: Record<string, number[]>; internal?: InternalMesh };
 
 /** Two edges sewn together point for point, each given as [panel key, edge name] in matching direction. */
 export type SeamLink = { a: [string, string]; b: [string, string] };

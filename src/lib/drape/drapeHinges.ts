@@ -25,6 +25,9 @@ const area = (corners: Float64Array, t: number) => {
  */
 export function drapeHinges(mesh: DrapeMesh, rigidity: (a: number, b: number) => number): DrapeHinges {
   const { triangles, corners } = mesh;
+  const foldKey = (a: number, b: number) => a < b ? `${a},${b}` : `${b},${a}`;
+  const folds = new Map(mesh.folds?.map((fold) => [foldKey(fold.a, fold.b), fold]));
+  const angles: number[] = [];
   const firstSide = new Map<string, { t: number; opposite: number; length: number }>();
   const hinges = { a: [] as number[], b: [] as number[], c: [] as number[], d: [] as number[], compliance: [] as number[] };
   for (let t = 0; t < triangles.length / 3; t++) {
@@ -38,13 +41,16 @@ export function drapeHinges(mesh: DrapeMesh, rigidity: (a: number, b: number) =>
       // |e|² / (A₁ + A₂) is 1–2 on a sound mesh; a thin triangle would make it, and the hinge, explode (and its normal
       // is too ill-defined to read a bend from), so it is capped.
       const shape = Math.min(MAX_SHAPE, (length * other.length) / (area(corners, t) + area(corners, other.t) || 1e-12));
-      const stiffness = BEND_SCALE * rigidity(a, b) * shape;
+      const fold = folds.get(key);
+      const stiffness = BEND_SCALE * (fold?.rigidity ?? rigidity(a, b)) * shape;
       hinges.a.push(a); hinges.b.push(b); hinges.c.push(other.opposite); hinges.d.push(opposite);
       hinges.compliance.push(1 / Math.max(stiffness, 1e-12));
+      angles.push(fold?.angle ?? 0);
     }
   }
   return {
     a: Uint32Array.from(hinges.a), b: Uint32Array.from(hinges.b), c: Uint32Array.from(hinges.c), d: Uint32Array.from(hinges.d),
     compliance: Float64Array.from(hinges.compliance),
+    restAngle: folds.size ? Float64Array.from(angles) : undefined,
   };
 }

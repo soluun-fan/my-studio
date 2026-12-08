@@ -8,6 +8,8 @@ import { pullThreads } from "./pullThreads";
 import { selfCollide } from "./selfCollide";
 import { solveHinge } from "./solveHinge";
 import { untangle } from "./untangle";
+import { solveBandSeams } from "./solveBandSeams";
+import { solveConstructionStitches } from "./solveConstructionStitches";
 
 const GRAVITY = 9.81;
 /** Hardest (m/s²) cloth is ever sped up or slowed down. */
@@ -78,6 +80,7 @@ export function stepDrape(state: DrapeState, form: ClothForm, dt: number) {
     for (let k = 0; k < triangleCount; k++) solveGrain(p, w, grain, grain.limitOrder[k], toFlat, inverseStep, true);
   }
   if (state.threads) pullThreads(p, w, state.threads, state.elapsed + dt);
+  if (state.stitches) pullThreads(p, w, state.stitches, state.elapsed + dt);
   // Long range attachments: no particle may hang farther from the top than the flat cloth reaches (taut only).
   const { anchor, rest, start } = state.tethers;
   const slack = state.fabric.warpLimit;
@@ -93,9 +96,10 @@ export function stepDrape(state: DrapeState, form: ClothForm, dt: number) {
     p[i] -= dx * pull; p[i + 1] -= dy * pull; p[i + 2] -= dz * pull;
   }
   for (let h = 0; h < hinges.a.length; h++) {
-    solveHinge(p, w, hinges.a[h], hinges.b[h], hinges.c[h], hinges.d[h], hinges.compliance[h] * inverseStep);
+    solveHinge(p, w, hinges.a[h], hinges.b[h], hinges.c[h], hinges.d[h], hinges.compliance[h] * inverseStep, (hinges.restAngle?.[h] ?? 0) * toFlat);
   }
   const substep = Math.round(state.elapsed / dt);
+  solveBandSeams(state, dt);
   if (substep % CONTACT_EVERY === 0) {
     hashTriangles(p, grain.triangles, state.contact);
     if (substep % (state.contact.isTangled ? UNTANGLE_EVERY : LOOK_EVERY) === 0) untangle(state);
@@ -108,5 +112,6 @@ export function stepDrape(state: DrapeState, form: ClothForm, dt: number) {
     const { onBody, onArm } = collideWithForm(p, i, form, state.isBodice[v] === 1, q);
     if (onBody || onArm) rub(p, q, i, bx, by, bz, (onArm ? ARM_FRICTION : BODY_FRICTION) * state.grip[v]);
   }
+  solveConstructionStitches(state, form, dt);
   state.elapsed += dt;
 }
