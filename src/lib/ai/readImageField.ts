@@ -1,5 +1,5 @@
 import "server-only";
-import { AI_SETTINGS } from "@/lib/constants";
+import { AI_SETTINGS } from "@/lib/ai/aiSettings";
 import { AiError } from "./AiError";
 
 type ImageType = (typeof AI_SETTINGS.imageTypes)[number];

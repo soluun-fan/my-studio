@@ -1,6 +1,4 @@
-import { useCallback, useState } from "react";
-import type { FabricId } from "@/types/fabric";
-import type { MannequinDisplay, MannequinPose } from "@/types/garment3d";
+import { useCallback } from "react";
 import { useDictionary } from "@/lib/i18n/useDictionary";
 import type { Locale } from "@/types/i18n";
 import { garmentKind } from "@/lib/pattern/garmentKind";
@@ -11,7 +9,8 @@ import { useBodyProfile } from "../_features/useBodyProfile";
 import type { SavedDesign } from "../_features/savedDesignSchema";
 import { useDesignAutosave } from "../_features/useDesignAutosave";
 import { useCanvasView } from "../_features/useCanvasView";
-import { useFabricColor } from "../_features/useFabricColor";
+import { useFabricChoice } from "../_features/useFabricChoice";
+import { useMannequinSettings } from "../_features/useMannequinSettings";
 import { usePatternExport } from "../_features/usePatternExport";
 import { usePieceSelection } from "../_features/usePieceSelection";
 import { usePromptAnalyzer } from "../_features/usePromptAnalyzer";
@@ -38,10 +37,9 @@ export default function StudioWorkspace({ initialSpec, initialPrompt, restoreSav
   const { viewMode: chosenViewMode, setViewMode } = useViewMode();
   const has3d = garmentKind(studio.spec) === "tee";
   const viewMode = has3d ? chosenViewMode : "pattern";
-  const fabric = useFabricColor();
-  const [material, setMaterial] = useState<FabricId>("jersey");
-  const [mannequinDisplay, setMannequinDisplay] = useState<MannequinDisplay>("shoulders");
-  const [mannequinPose, setMannequinPose] = useState<MannequinPose>("relaxed");
+  const fabric = useFabricChoice();
+  const { material, setMaterial } = fabric;
+  const { mannequin, changeMannequin } = useMannequinSettings();
   const selection = usePieceSelection();
   const { setSpec } = studio;
   const { setFabricHex } = fabric;
@@ -52,7 +50,7 @@ export default function StudioWorkspace({ initialSpec, initialPrompt, restoreSav
     },
     [setSpec, setFabricHex],
   );
-  const saveStatus = useDesignAutosave({ spec: studio.spec, fabricHex: fabric.fabricHex, shouldRestore: restoreSaved, onRestore: restoreDesign });
+  const saveStatus = useDesignAutosave({ spec: studio.spec, fabricHex: fabric.pickedHex, shouldRestore: restoreSaved, onRestore: restoreDesign });
   const details = pieceDetails(studio.pattern, selection.selectedPiece);
   const body = useBodyProfile();
 
@@ -78,11 +76,9 @@ export default function StudioWorkspace({ initialSpec, initialPrompt, restoreSav
             steps={studio.steps}
             yardage={studio.yardage}
             material={material}
-            mannequinDisplay={mannequinDisplay}
-            mannequinPose={mannequinPose}
+            mannequin={mannequin}
             onMaterial={setMaterial}
-            onMannequinDisplay={setMannequinDisplay}
-            onMannequinPose={setMannequinPose}
+            onMannequin={changeMannequin}
             fabricHex={fabric.fabricHex}
             analyzer={analyzer}
             wearer={body.profile?.wearer ?? null}
@@ -93,9 +89,10 @@ export default function StudioWorkspace({ initialSpec, initialPrompt, restoreSav
             onFabric={fabric.setFabricHex}
           />
           <div className="relative flex flex-col lg:min-h-0 lg:flex-row lg:divide-x lg:divide-line">
-            {viewMode !== "pattern" && <GarmentPanel mannequinDisplay={mannequinDisplay} mannequinPose={mannequinPose} material={material} spec={studio.spec} pattern={studio.pattern} fabricHex={fabric.fabricHex} selection={selection} />}
+            {viewMode !== "pattern" && <GarmentPanel mannequin={mannequin} material={material} spec={studio.spec} fabricHex={fabric.fabricHex} selection={selection} />}
             <PatternCanvas
               pattern={studio.pattern}
+              material={material}
               svgRef={exporter.svgRef}
               message={exporter.message}
               isHidden={viewMode === "3d"}
@@ -106,7 +103,7 @@ export default function StudioWorkspace({ initialSpec, initialPrompt, restoreSav
             {details && <PieceDetailPanel details={details} onClose={() => selection.selectPiece(null)} />}
           </div>
         </div>
-        <StudioStatusBar pattern={studio.pattern} yardage={studio.yardage} />
+        <StudioStatusBar pattern={studio.pattern} yardage={studio.yardage} material={material} />
       </div>
       {body.isDialogOpen && (
         <MeasureDialog

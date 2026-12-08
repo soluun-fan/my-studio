@@ -15,11 +15,11 @@ npm run dev         # http://localhost:3000 (/ = home, /studio = the app)
 npm run lint        # eslint . (fails on any rule break below)
 npm run typecheck   # tsc --noEmit
 npm run build       # production build; run all of these before finishing
-npm test            # Vitest (cloth simulation), tests/**/*.test.ts, `@` alias set in vitest.config.mts
-npx vitest run tests/cloth/materials.test.ts   # one file;  add -t "name" for one test
+npm test            # Vitest (dress engine, tee drape)
+npm run shots -- <label> [url]   # tee screenshots into shots/<label>/ (app must be running)
 ```
 
-Pattern and 3D geometry changes (outside `tests/cloth/`) are checked by running the TS files directly with Node's type
+The tee studio has no tests yet: its geometry changes are checked by running the TS files directly with Node's type
 stripping (after rewriting `@/` imports to relative `.ts` paths). A canvas change needs a look in the browser.
 
 ## How the app fits together
@@ -36,14 +36,21 @@ stripping (after rewriting `@/` imports to relative `.ts` paths). A canvas chang
   → `gridGeometry`). `position` holds the sewn shape; morph target 0 holds the flat pattern shape. `ExplodablePart`
   drives the explode progress: translation, morph influence, and showing stitches (sewn) or seam/cut lines (flat).
   The armhole ring (`armholeShape`) is sized so its 3D length equals the 2D armhole. Panels and sleeve caps both
-  end on it, and the sleeve's hang angle comes from the cap height (`sleeveFrame`). The mannequin
-  (`bodyProfile`) depends only on measurements, never on fit; its arms (`armPose`) take their size from the body
-  but their pose from the sewn sleeve (aimed through the sleeve hem, forearm bent down when the sleeve is short),
-  and `armFitScale` slims them so no sewn garment vertex lies inside an arm. The torso is sculpted inward only
-  (`dressFormPoint`) and carries style tapes. The sewn tee gets display-only drape folds (`drapePoint`, `DRAPE`):
-  outward only, zero above the underarm (so sleeve/band seams stay closed), never on the flat morph target.
-- **Autosave**: the tee design (spec + fabric colour) is kept in browser storage (`useDesignAutosave`, checked
-  with `savedDesignSchema` on load); a `?model=` preset link wins over the saved design.
+  end on it, and the sleeve's hang angle comes from the cap height (`sleeveFrame`).
+- **The mannequin is a human body** (`src/lib/mannequin/`, server only, from the CC0 body in `public/body/`):
+  `buildMannequin` fits it to chest/waist/hip, smooths and pads it, poses its arms and, for a dress form, cuts it at neck,
+  hips and arms. It never depends on fit. The same closed surface is drawn (`studio/mannequin/route.ts`) and draped on
+  (`clothFormOf` → `distanceField` → `pushOffBody`): never give the cloth a different shape from the one on screen.
+- **The drape runs on the server, never in the page** (`studio/drape/route.ts`, POST, zod-checked): `getDrapedTee` (memory
+  of finished garments, one drape per request, the other fabrics draped ahead) → `DrapeWorkerPool` → `drapeWorker`
+  (worker thread) → `drapeTee` → `settleDrape`. The browser gets finished pieces (`DrapedGarment`); `useDrapedTee` keeps the
+  last garment and its mannequin on screen until the next is ready, so undraped cloth is never shown. Fabric textures are
+  drawn in a browser worker (`fabricWorker`). Same request = same cloth, bit for bit: keep it deterministic.
+- **Autosave**: the tee design (spec + fabric colour picked by hand) is kept in browser storage (`useDesignAutosave`, checked
+  with `savedDesignSchema` on load); a `?model=`, `?fit=…` or `?prompt=` link wins over the saved design. Who the tee is for
+  is kept apart (`useBodyProfile`); with nothing saved, the measurement dialog opens by itself.
+- **Photo reading**: `/api/analyse-tee-photo` (`src/lib/ai/`) asks Claude for style choices only, never geometry. It needs
+  `ANTHROPIC_API_KEY`; without it the home page shows a friendly message.
 - **i18n**: Mongolian is the default. The locale is in the `locale` cookie (`setLocale` server action). Dictionaries
   live in `src/lib/i18n/{mn,en}/`, typed by `Dictionary` in `src/types/i18n.ts`. Server components use
   `getLocale`/`getDictionary`; client components use `useDictionary` under `DictionaryProvider`. Add every new UI
@@ -56,6 +63,33 @@ stripping (after rewriting `@/` imports to relative `.ts` paths). A canvas chang
   `src/lib/theme/useTheme.ts`.
 - The 3D canvas is client-only (`next/dynamic`, `ssr: false`). The React compiler lint rule forbids reading refs
   during render, so use callback-ref state instead.
+
+## Tee 3D changes: no regressions (owner rule, 2026-12-07)
+
+Any change to the drape, mannequin, fabrics or lighting must not undo an earlier agreed fix.
+1. Every agreed visual fix gets an automated check in `tests/drape/scorecard.test.ts` when it lands (e.g. collar at the
+   neck base, sleeves hang, no cloth through cloth, hem balance, cloth settles on the form). Never weaken a check to
+   make a change pass; if a check must change, ask the owner.
+2. Before reporting, run `npm run shots` (Playwright screenshots of the whole matrix: fabrics × form/body × views)
+   for before and after, look at every image, and report what got worse as well as what got better.
+
+## Dress Pattern Studio (`/dress`, woven dresses, in progress)
+
+A second product next to the tee studio. **`docs/SPEC.md` is its source of truth**; if a request conflicts with
+it, stop and ask. Drafting comes only from `docs/drafting/` (Aldrich): implement steps exactly as written, cite the
+page in a comment (`// ALD p.16 step 2–3`), keep every `VERIFY` / `TODO(pattern-maker)` marker, never invent
+drafting maths. Work milestone by milestone (SPEC §12). M0 done; M1 in progress: sleeveless waist-seam dress (both blocks, waist
+shaping, p.30/circle/gathered skirts, allowances, validation). Decisions taken where the docs are silent are in
+`docs/decisions.md` (D-n): add to it, never decide silently. Every plan (remaining M1, M2–M7, CLO-derived UI
+ideas, proposed 3D phases) is kept in `docs/roadmap.md`; update it as items land. **Start of a new session: read `docs/handoff.md`
+first** (next: the set-in sleeve); delete it once that is done.
+
+- Engine: `src/lib/dress/` (pure, deterministic, no React, **mm**; cm only at the UI boundary). Types in
+  `src/types/dress.ts`. AI may only ever produce a spec, never geometry.
+- Tests: `npm test` (Vitest + fast-check, `tests/dress/`). Engine changes need tests for the SPEC §8 invariants;
+  run `npm test` with lint/typecheck/build before finishing.
+- Knit/3D rules above apply to the tee studio only; the dress engine refuses knits (SPEC §2.3). Dress 3D is a
+  display-only fit preview (SPEC §4.9, milestone M2b, after M2); it never changes pattern geometry.
 
 ## The team's rules (enforced, not optional)
 

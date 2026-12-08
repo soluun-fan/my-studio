@@ -1,0 +1,111 @@
+import type { FabricId, FabricPreset } from "./fabric";
+import type { GarmentPart, MannequinSettings } from "./garment3d";
+import type { GarmentSpec } from "./pattern";
+
+/** One garment to drape: everything its shape on the mannequin depends on (colour does not). */
+export type DrapeRequest = { spec: GarmentSpec; fabric: FabricId; mannequin: MannequinSettings };
+
+/** A draped piece as sent to the browser: plain number lists (x, y, z in metres; uv in metres of fabric). */
+export type DrapedPart = Pick<GarmentPart, "key" | "pieceId" | "finish" | "offset"> & {
+  position: number[];
+  /** The same points laid flat as the pattern piece, for the separated view. */
+  flat: number[];
+  uv: number[];
+  index: number[];
+  stitches: number[][];
+  patternLines: { points: number[]; isCut: boolean }[];
+};
+
+export type DrapedGarment = { parts: DrapedPart[] };
+
+/**
+ * A garment ready to drape: particles (one per mesh point, welded across seams), triangles over them, and the flat
+ * pattern shape of every triangle. Lengths are metres.
+ */
+export type DrapeMesh = {
+  /** Start position of each particle (x, y, z). */
+  positions: Float64Array;
+  /** Particle ids, three per triangle. */
+  triangles: Uint32Array;
+  /** Flat pattern coordinates of each triangle's corners (x, y per corner, six per triangle): the cloth's rest shape. */
+  corners: Float64Array;
+  /** Fabric plies at each particle: 2 in turned-up hems and the folded neckband (heavier, stiffer). */
+  layers: Float64Array;
+  /** 1 for particles of the body panels (between arm and body below the underarm), 0 for sleeves. */
+  isBodice: Uint8Array;
+  /** 1 for particles on a seam (shared by two pieces): the cloth folds freely along a seam line. */
+  isSeam: Uint8Array;
+  /** 1 for particles of the rib neckband, which stretches far more easily than the body fabric. */
+  isRib: Uint8Array;
+};
+
+/** A hinge: two triangles sharing the edge (a, b), with opposite corners c and d. */
+export type DrapeHinges = { a: Uint32Array; b: Uint32Array; c: Uint32Array; d: Uint32Array; compliance: Float64Array };
+
+/**
+ * In-plane constraints, one set per triangle (strain based dynamics, Müller et al. 2014): stretch across the grain
+ * (u = pattern x: weft, knit courses), along it (v = pattern y: warp, wales) and shear between the two, each with its
+ * own stiffness, so cloth can shear onto a curved body while hardly stretching.
+ */
+export type GrainConstraints = {
+  triangles: Uint32Array;
+  /** Inverse of each triangle's flat edge matrix [p1 − p0, p2 − p0] (2 × 2, row major, four per triangle). */
+  restInverse: Float64Array;
+  /** Compliance (m/N) of the weft, warp and shear constraints, three per triangle. */
+  compliance: Float64Array;
+  /** Weft stretch, warp stretch and shear in the starting arrangement: sewing eases these to 1, 1 and 0. */
+  start: Float64Array;
+  /** Longest weft and warp stretch (×), two per triangle. */
+  limit: Float64Array;
+  /** Triangles from the top of the garment down: the order the stretch limit sweeps in. */
+  limitOrder: Uint32Array;
+};
+
+/** Each particle's tie to the top of the garment: its anchor particle, path length through the flat cloth, and that path's length as arranged. */
+export type DrapeTethers = { anchor: Uint32Array; rest: Float64Array; start: Float64Array };
+
+/**
+ * Cloth-on-cloth contact: each particle's mesh neighbourhood (`ringStart`/`ringList`, never tested: it touches the
+ * particle through the cloth) and the spatial hash of triangles, rebuilt every substep in these reused buffers.
+ */
+export type SelfContact = {
+  ringStart: Uint32Array;
+  ringList: Uint32Array;
+  /** Closest a point may come to another part of the cloth (m): about two fabric thicknesses. */
+  distance: number;
+  cellSize: number;
+  /** Start of each hash bucket in `entries` (table size + 1). */
+  cellStart: Uint32Array;
+  /** Triangle offsets (3 × triangle index) sorted by bucket; grows when needed. */
+  entries: Uint32Array;
+  /** Scratch: the grid cells each triangle covers (lowest x, y, z then highest; six per triangle). */
+  boxes: Int32Array;
+  /** Scratch: the particle whose neighbourhood each particle was last marked in. */
+  mark: Int32Array;
+};
+
+export type DrapeState = {
+  positions: Float64Array;
+  previous: Float64Array;
+  inverseMass: Float64Array;
+  isBodice: Uint8Array;
+  grain: GrainConstraints;
+  tethers: DrapeTethers;
+  hinges: DrapeHinges;
+  contact: SelfContact;
+  fabric: FabricPreset;
+  /** Simulated seconds so far. */
+  elapsed: number;
+};
+
+/** A flat piece's sampled outline (m, pattern coordinates) and which outline points belong to each named edge. */
+export type PanelOutline = { key: string; boundary: { x: number; y: number }[]; edges: Record<string, number[]> };
+
+/** Two edges sewn together point for point, each given as [panel key, edge name] in matching direction. */
+export type SeamLink = { a: [string, string]; b: [string, string] };
+
+/** A meshed flat piece: its points (m, pattern coordinates), triangles over them, and the cloth particle of each point. */
+export type MeshedPanel = { key: string; points: { x: number; y: number }[]; triangles: Uint32Array; particleOf: Uint32Array };
+
+/** A thread line glued to the cloth: each point is a weighted mix of three vertices of its piece (its triangle's corners). */
+export type StitchBinding = { line: import("three").Vector3[]; corners: Uint32Array; weights: Float64Array };

@@ -1,10 +1,20 @@
-import type { Vector3 } from "three";
+import type { BufferGeometry, Vector3 } from "three";
+import type { PieceId } from "./pattern";
 
+/** Torso cross-section: a = half width, b = half depth. */
 export type Ellipse = { a: number; b: number };
-export type MannequinDisplay = "shoulders" | "full" | "none";
+/** What is shown: a dress form's bare `torso`, with its upper arms (`shoulders`) or whole arms (`full`); or the garment alone (`none`). */
+export type MannequinDisplay = "torso" | "shoulders" | "full" | "none";
 export type MannequinPose = "relaxed" | "hands_on_hips" | "crossed";
+/** A tailor's dress form on a stand, or an anatomical body (head, arms and legs). */
+export type MannequinKind = "form" | "body";
+export type MannequinGender = "female" | "male";
+/** The figure the garment is fitted on: it shapes the body the cloth drapes over. */
+export type Figure = { kind: MannequinKind; gender: MannequinGender };
+/** Everything the user picks about the mannequin. */
+export type MannequinSettings = Figure & { display: MannequinDisplay; pose: MannequinPose };
 
-/** Torso cross-sections (metres, y up). Each level is an ellipse: a = half width, b = half depth. */
+/** The garment's torso as it is first arranged (metres, y up). Each level is an ellipse: a = half width, b = half depth. */
 export type TorsoProfile = {
   hemY: number;
   waistY: number;
@@ -18,8 +28,6 @@ export type TorsoProfile = {
   neck: Ellipse;
   /** Radius (m) of the rounded shoulder cap, where the side of the body turns onto the shoulder slope. */
   shoulderRound: number;
-  /** Dress form only: the neck column continues up to here, blended into the shoulder slope. */
-  neckTopY?: number;
 };
 
 /** One mannequin arm (m): ball joint inside the shoulder, elbow, wrist, knuckles, and limb radii. */
@@ -45,20 +53,27 @@ export type ViewMode = "3d" | "pattern" | "split";
 
 export type CameraView = "front" | "side" | "back" | "detail";
 
-export type FabricColor = { name: string; hex: string };
-
 /**
  * A pattern piece meshed as a row-by-column grid. `wrapped` is the piece sewn onto the body,
  * `flat` the same vertices laid out as the flat 2D pattern (true scale); `uv` in metres of fabric.
  */
-export type PieceGrid = {
-  wrapped: Vector3[][];
-  flat: Vector3[][];
-  uv: [number, number][][];
-  flip: boolean;
-  /** Optional per-vertex brightness (0–1) of the sewn shape, e.g. darker fold valleys; 1 when missing. */
-  shade?: number[][];
-};
+export type PieceGrid = { wrapped: Vector3[][]; flat: Vector3[][]; uv: [number, number][][]; flip: boolean };
 
 /** Pattern outline drawn on a flat (exploded) piece: dashed seam line or solid cut line. */
 export type PatternLine = { points: Vector3[]; isCut: boolean };
+
+/** One piece of the 3D garment as drawn: sewn shape in `position`, the flat 2D pattern in morph target 0. */
+export type GarmentPart = {
+  key: string;
+  pieceId: PieceId;
+  geometry: BufferGeometry;
+  /** Where the part moves to (m) in the exploded view, while it unfolds flat. */
+  offset: [number, number, number];
+  /** Topstitching, shown while sewn. */
+  stitches: Vector3[][];
+  /** Seam and cut lines of the pattern, shown on the flat piece. */
+  patternLines: PatternLine[];
+  finish: "fabric" | "band";
+  /** The piece's arrangement grids: where each pattern point starts around the body, and lies flat. */
+  grids?: PieceGrid[];
+};

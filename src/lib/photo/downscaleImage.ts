@@ -1,4 +1,4 @@
-import { AI_SETTINGS } from "@/lib/constants";
+import { AI_SETTINGS } from "@/lib/ai/aiSettings";
 
 const JPEG_QUALITY = 0.88;
 

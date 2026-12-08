@@ -6,6 +6,7 @@ import type { ExportMessageKey } from "../_features/usePatternExport";
 import { useElementWidth } from "../_features/useElementWidth";
 import { useScrollToPiece } from "../_features/useScrollToPiece";
 import CanvasLegend from "./CanvasLegend";
+import type { FabricId } from "@/types/fabric";
 import FitNote from "./FitNote";
 import PatternPieceSvg from "@/components/pattern/PatternPieceSvg";
 import ScaleBar from "./ScaleBar";
@@ -13,6 +14,7 @@ import ZoomControls from "./ZoomControls";
 
 type PatternCanvasProps = {
   pattern: DraftedPattern;
+  material: FabricId;
   svgRef: RefObject<SVGSVGElement | null>;
   message: ExportMessageKey | null;
   isHidden: boolean;
@@ -41,7 +43,7 @@ export default function PatternCanvas(props: PatternCanvasProps) {
 
   return (
     <section aria-label={t.studio.header.viewPattern} className={`relative min-h-[70vh] min-w-0 flex-1 flex-col lg:min-h-0 ${isHidden ? "hidden" : "flex"}`}>
-      <FitNote pattern={pattern} />
+      <FitNote pattern={pattern} material={props.material} />
       <div ref={setViewport} className="dot-grid flex-1 overflow-auto">
         <div className="flex min-h-full w-max min-w-full items-center px-6 pt-16 pb-20">
           <svg

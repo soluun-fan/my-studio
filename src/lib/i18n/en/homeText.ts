@@ -3,7 +3,7 @@ export const homeText = {
     title: "Uran · Sewing patterns drafted to your body",
     description: "T-shirt sewing patterns fitted to your measurements, with a 3D preview and true-scale printing.",
   },
-  nav: { models: "Models", features: "Features", how: "How it works", faq: "FAQ", newPattern: "New pattern" },
+  nav: { models: "Models", features: "Features", how: "How it works", faq: "FAQ", newPattern: "New pattern", dress: "Dresses (beta)" },
   hero: {
     eyebrow: "Made to measure · printed at true scale",
     titleStart: "Sewing patterns drafted to",
@@ -59,6 +59,7 @@ export const homeText = {
     productTitle: "Product",
     learnTitle: "Learn",
     tee: "Tee studio",
+    dress: "Dress studio (beta)",
     models: "Models",
     features: "Features",
     how: "How it works",

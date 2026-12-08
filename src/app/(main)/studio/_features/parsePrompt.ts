@@ -1,4 +1,4 @@
-import { KIND_MEASUREMENT_FIELDS } from "@/lib/constants";
+import { KIND_MEASUREMENT_FIELDS } from "@/lib/pattern/kindMeasurementFields";
 import { applyGarmentKind } from "@/lib/pattern/applyGarmentKind";
 import { garmentKind } from "@/lib/pattern/garmentKind";
 import type { GarmentSpec, MeasurementKey, PromptTag } from "@/types/pattern";

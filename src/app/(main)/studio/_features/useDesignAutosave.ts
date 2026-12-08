@@ -11,7 +11,8 @@ export type SaveStatus = "idle" | "saved" | "error";
 
 type AutosaveOptions = {
   spec: GarmentSpec;
-  fabricHex: string;
+  /** The colour picked by hand; null while each fabric keeps its own. */
+  fabricHex: string | null;
   /** False when the page opened with a preset (?model=…): the chosen model wins over the saved design. */
   shouldRestore: boolean;
   onRestore: (design: SavedDesign) => void;

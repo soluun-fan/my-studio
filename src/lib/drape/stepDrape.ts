@@ -1,0 +1,92 @@
+import { collideWithForm } from "@/lib/cloth/collideWithForm";
+import type { ClothForm } from "@/types/cloth";
+import type { DrapeState } from "@/types/drape";
+import { DRAPE_SEWING_SECONDS } from "@/lib/constants";
+import { solveGrain } from "./solveGrain";
+import { selfCollide } from "./selfCollide";
+import { solveHinge } from "./solveHinge";
+
+const GRAVITY = 9.81;
+/** Coulomb friction against the smooth form and against the arm (cotton grips skin harder). */
+const BODY_FRICTION = 0.35;
+const ARM_FRICTION = 0.6;
+/** Stretch-limit sweeps per substep: cheap, and they carry the shoulders' hold further down the cloth each substep. */
+const LIMIT_SWEEPS = 2;
+/** Cloth-on-cloth contact runs every few substeps: cloth moves well under a millimetre in that time. */
+const CONTACT_EVERY = 4;
+
+/** One contact without bounce and with static/kinetic friction: the push-out depth limits how far the point may slide this substep. */
+function rub(p: Float64Array, q: Float64Array, i: number, bx: number, by: number, bz: number, friction: number) {
+  const nx = p[i] - bx, ny = p[i + 1] - by, nz = p[i + 2] - bz;
+  const depth = Math.sqrt(nx * nx + ny * ny + nz * nz);
+  if (depth < 1e-12) return;
+  const mx = p[i] - q[i], my = p[i + 1] - q[i + 1], mz = p[i + 2] - q[i + 2];
+  const along = (mx * nx + my * ny + mz * nz) / depth;
+  const tx = mx - (along * nx) / depth, ty = my - (along * ny) / depth, tz = mz - (along * nz) / depth;
+  const slide = Math.sqrt(tx * tx + ty * ty + tz * tz);
+  const keep = slide < friction * depth ? 1 : (friction * depth) / slide;
+  // Undo the slide itself (Macklin et al. 2014), not only its velocity: otherwise the cloth creeps over the form.
+  p[i] -= tx * keep; p[i + 1] -= ty * keep; p[i + 2] -= tz * keep;
+  if (along <= 0) return;
+  // Cloth does not bounce: being pushed out moves the point but gives it no speed away from the form.
+  q[i] += (along * nx) / depth; q[i + 1] += (along * ny) / depth; q[i + 2] += (along * nz) / depth;
+}
+
+/**
+ * One XPBD substep with a single constraint pass (Macklin et al. 2019, "Small Steps"): many short substeps converge
+ * better than many iterations of one long step. Triangles hold their flat shape (stretch stiff, shear and
+ * compression soft), hinges resist bending, then each point is
+ * pushed out of the form and its arms with friction.
+ */
+export function stepDrape(state: DrapeState, form: ClothForm, dt: number) {
+  const { positions: p, previous: q, inverseMass: w, hinges } = state;
+  // Smoothstep from the arranged lengths to the pattern's: no edge snaps, so nothing is flung or tangled.
+  const sewn = Math.min(1, state.elapsed / DRAPE_SEWING_SECONDS);
+  const toFlat = sewn * sewn * (3 - 2 * sewn);
+  const count = w.length;
+  const keep = Math.exp(-state.fabric.damping * dt);
+  for (let v = 0; v < count; v++) {
+    if (w[v] === 0) continue;
+    const i = v * 3;
+    for (let axis = 0; axis < 3; axis++) {
+      const value = p[i + axis];
+      p[i + axis] += (value - q[i + axis]) * keep;
+      q[i + axis] = value;
+    }
+    p[i + 1] -= GRAVITY * dt * dt;
+  }
+  const inverseStep = 1 / (dt * dt);
+  const { grain } = state;
+  const triangleCount = grain.triangles.length / 3;
+  for (let t = 0; t < triangleCount; t++) solveGrain(p, w, grain, t, toFlat, inverseStep, false);
+  // Stretch limit (Provot 1995) along each grain, swept from the top down.
+  for (let sweep = 0; sweep < LIMIT_SWEEPS; sweep++) {
+    for (let k = 0; k < triangleCount; k++) solveGrain(p, w, grain, grain.limitOrder[k], toFlat, inverseStep, true);
+  }
+  // Long range attachments: no particle may hang farther from the top than the flat cloth reaches (taut only).
+  const { anchor, rest, start } = state.tethers;
+  const slack = state.fabric.warpLimit;
+  for (let v = 0; v < count; v++) {
+    const a = anchor[v];
+    if (a === v || w[v] === 0) continue;
+    const reach = (start[v] > rest[v] ? start[v] + (rest[v] - start[v]) * toFlat : rest[v]) * slack;
+    const i = v * 3, j = a * 3;
+    const dx = p[i] - p[j], dy = p[i + 1] - p[j + 1], dz = p[i + 2] - p[j + 2];
+    const distance = Math.sqrt(dx * dx + dy * dy + dz * dz);
+    if (distance <= reach) continue;
+    const pull = (distance - reach) / distance;
+    p[i] -= dx * pull; p[i + 1] -= dy * pull; p[i + 2] -= dz * pull;
+  }
+  for (let h = 0; h < hinges.a.length; h++) {
+    solveHinge(p, w, hinges.a[h], hinges.b[h], hinges.c[h], hinges.d[h], hinges.compliance[h] * inverseStep);
+  }
+  if (Math.round(state.elapsed / dt) % CONTACT_EVERY === 0) selfCollide(state);
+  for (let v = 0; v < count; v++) {
+    if (w[v] === 0) continue;
+    const i = v * 3;
+    const bx = p[i], by = p[i + 1], bz = p[i + 2];
+    const { onBody, onArm } = collideWithForm(p, i, form, state.isBodice[v] === 1);
+    if (onBody || onArm) rub(p, q, i, bx, by, bz, onArm ? ARM_FRICTION : BODY_FRICTION);
+  }
+  state.elapsed += dt;
+}
