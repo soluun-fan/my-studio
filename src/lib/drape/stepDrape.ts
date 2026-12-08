@@ -2,6 +2,7 @@ import { collideWithForm } from "@/lib/cloth/collideWithForm";
 import type { ClothForm } from "@/types/cloth";
 import type { DrapeState } from "@/types/drape";
 import { DRAPE_SEWING_SECONDS } from "@/lib/constants";
+import { calmChatter } from "./calmChatter";
 import { hashTriangles } from "./hashTriangles";
 import { solveGrain } from "./solveGrain";
 import { pullThreads } from "./pullThreads";
@@ -20,6 +21,11 @@ const BODY_FRICTION = 0.35;
 const ARM_FRICTION = 0.6;
 /** Stretch-limit sweeps per substep: cheap, and they carry the shoulders' hold further down the cloth each substep. */
 const LIMIT_SWEEPS = 2;
+/**
+ * Share of a tie's excess taken back each substep. Gravity adds 0.02 mm a substep, so a tenth holds the weight to a fraction of a
+ * millimetre; taken back whole, ties fought the body wherever it stretches the cloth (the armhole) and tore at the triangles beside it.
+ */
+const TIE_FIRMNESS = 0.1;
 /** Cloth-on-cloth contact runs every few substeps: cloth moves well under a millimetre in that time. */
 const CONTACT_EVERY = 2;
 /** Crossings are looked for less often than contact, and less still while there are none. */
@@ -55,6 +61,7 @@ export function stepDrape(state: DrapeState, form: ClothForm, dt: number) {
   const sewn = Math.min(1, state.elapsed / DRAPE_SEWING_SECONDS);
   const toFlat = sewn * sewn * (3 - 2 * sewn);
   const count = w.length;
+  state.chatter.last.set(p);
   const keep = Math.exp(-state.fabric.damping * dt);
   const hardest = HARDEST_PULL * dt * dt;
   const fall = GRAVITY * state.weight * dt * dt;
@@ -86,16 +93,15 @@ export function stepDrape(state: DrapeState, form: ClothForm, dt: number) {
   if (state.stitches) pullThreads(p, w, state.stitches, state.elapsed + dt);
   // Long range attachments: no particle may hang farther from the top than the flat cloth reaches (taut only).
   const { anchor, rest, start } = state.tethers;
-  const slack = state.fabric.warpLimit;
   for (let v = 0; v < count; v++) {
     const a = anchor[v];
     if (a === v || w[v] === 0) continue;
-    const reach = (start[v] > rest[v] ? start[v] + (rest[v] - start[v]) * toFlat : rest[v]) * slack;
+    const reach = start[v] > rest[v] ? start[v] + (rest[v] - start[v]) * toFlat : rest[v];
     const i = v * 3, j = a * 3;
     const dx = p[i] - p[j], dy = p[i + 1] - p[j + 1], dz = p[i + 2] - p[j + 2];
     const distance = Math.sqrt(dx * dx + dy * dy + dz * dz);
     if (distance <= reach) continue;
-    const pull = (distance - reach) / distance;
+    const pull = (TIE_FIRMNESS * (distance - reach)) / distance;
     p[i] -= dx * pull; p[i + 1] -= dy * pull; p[i + 2] -= dz * pull;
   }
   for (let h = 0; h < hinges.a.length; h++) {
@@ -117,5 +123,6 @@ export function stepDrape(state: DrapeState, form: ClothForm, dt: number) {
   }
   solveConstructionStitches(state, form, dt);
   solveBandContact(state, form);
+  calmChatter(state);
   state.elapsed += dt;
 }

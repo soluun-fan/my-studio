@@ -99,6 +99,10 @@ export const studioText = {
     selected: "Selected:",
     explode: "Separate pieces",
     assemble: "Put together",
+    tightness: "Tightness", tightnessLow: "0%", tightnessHigh: "10% or more", tightnessHint: "How far the cloth is stretched round the body. An estimate.",
+    simulate: "Simulate", stopSimulation: "Stop", sewAgain: "Sew again",
+    liveStarting: "Laying out the pieces…", liveSewing: "The threads are pulling the pieces together", liveHint: "Drag the cloth to pull it. Drag beside it to rotate.",
+    liveFailed: "Could not simulate the cloth. Try again.",
     fitting: "Fitting the garment…", fittingFailed: "Could not fit the garment.", retry: "Try again",
     front: "Front", side: "Side", back: "Back", reset: "Reset view" },
   save: {

@@ -12,6 +12,8 @@ export type DrapedPart = Pick<GarmentPart, "key" | "pieceId" | "finish" | "offse
   /** The same points laid flat as the pattern piece, for the separated view. */
   flat: number[];
   uv: number[];
+  /** How tight the cloth is at each point: 0 as cut, 1 stretched round the body by 10% or more. */
+  tightness: number[];
   index: number[];
   stitches: number[][];
   patternLines: { points: number[]; isCut: boolean }[];
@@ -118,6 +120,8 @@ export type DrapeState = {
   /** How many times harder than the cloth's usual friction each particle holds on to the body (elastic bands). */
   grip: Float64Array;
   tethers: DrapeTethers;
+  /** Where each particle was when the substep began, and its mean step lately: as a vector (`drift`) and in length (`pace`). */
+  chatter: { last: Float64Array; drift: Float64Array; pace: Float64Array };
   hinges: DrapeHinges;
   contact: SelfContact;
   fabric: FabricPreset;

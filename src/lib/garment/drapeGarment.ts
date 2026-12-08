@@ -1,3 +1,4 @@
+import { clothTightness } from "@/lib/drape/clothTightness";
 import type { DrapedGarment, DrapeRequest } from "@/types/drape";
 import { drapedParts } from "./drapedParts";
 import { settleGarment } from "./settleGarment";
@@ -8,13 +9,14 @@ const rounded = (values: number[]) => values.map((value) => Math.round(value * S
 
 /** The finished garment, ready to draw: every piece draped at rest, its flat pattern shape, its threads and its pattern lines. */
 export function drapeGarment(request: DrapeRequest): DrapedGarment {
-  const { design, cut, positions } = settleGarment(request);
+  const { design, cut, positions, state } = settleGarment(request);
   return {
-    parts: drapedParts(design, cut, positions).map((part) => ({
+    parts: drapedParts(design, cut, positions, clothTightness(state)).map((part) => ({
       ...part,
       position: rounded(part.position),
       flat: rounded(part.flat),
       uv: rounded(part.uv),
+      tightness: part.tightness.map((value) => Math.round(value * 100) / 100),
       stitches: part.stitches.map(rounded),
       patternLines: part.patternLines.map((line) => ({ ...line, points: rounded(line.points) })),
     })),

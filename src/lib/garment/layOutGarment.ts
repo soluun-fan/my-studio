@@ -1,0 +1,19 @@
+import { draftPattern } from "@/lib/pattern/draftPattern";
+import type { DressingForm } from "@/types/mannequin";
+import type { GarmentSpec } from "@/types/pattern";
+import { arrangePieces } from "./arrangePieces";
+import { cutGarment } from "./cutGarment";
+import { designGarment } from "./designGarment";
+import { faceOutward } from "./faceOutward";
+import { spreadArm } from "./spreadArm";
+
+/** The garment cut out about `spacing` (m) fine and laid round the mannequin, whose arms are held out (`spread`). `arranged` is where its loose points start. */
+export function layOutGarment(spec: GarmentSpec, form: DressingForm, spacing: number, construction?: "ruffle") {
+  const spread = form.mannequin.arms.map(spreadArm);
+  const held = { ...form.mannequin, arms: spread };
+  const design = designGarment(spec, draftPattern(spec), held, construction);
+  const cut = cutGarment(design, spacing);
+  const arranged = arrangePieces(design, cut, held);
+  faceOutward(cut, arranged);
+  return { ...form, spread, design, cut, arranged };
+}

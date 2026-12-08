@@ -1,4 +1,6 @@
 import type { MannequinMesh } from "@/types/mannequin";
+import type { LiveClothLink } from "../_features/LiveClothLink";
+import { useLiveArms } from "../_features/useLiveArms";
 import { useMannequinGeometry } from "../_features/useMannequinGeometry";
 
 const LINEN = { color: "#d8d3c8", roughness: 0.95 };
@@ -7,9 +9,10 @@ const SKIN = { color: "#cfae96", roughness: 0.7 };
 const WOOD = "#6e4b30";
 const METAL = "#2b2b2b";
 
-/** The mannequin: a body standing on the floor, or a linen dress form with a wooden neck cap and base on its stand. */
-export default function MannequinModel({ mesh }: { mesh: MannequinMesh }) {
+/** The mannequin: a body standing on the floor, or a linen dress form with a wooden neck cap and base on its stand. Live cloth moves its arms. */
+export default function MannequinModel({ mesh, live }: { mesh: MannequinMesh; live: LiveClothLink | null }) {
   const geometry = useMannequinGeometry(mesh);
+  useLiveArms(geometry, live);
   const { neckEnd, bottomEnd } = mesh;
   return (
     <group>

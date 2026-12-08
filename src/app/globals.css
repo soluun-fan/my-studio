@@ -159,3 +159,8 @@
 }
 .uran button:not(:disabled), .uran summary { cursor: pointer; }
 .uran button:disabled { cursor: not-allowed; }
+
+/* Key of the tightness map: the same steps as STEPS in studio/_features/tightnessColor.ts. */
+.tightness-ramp {
+  background: linear-gradient(to right, #fbeee8, #f9bfa8, #f2744f, #c2331a, #6e130a);
+}

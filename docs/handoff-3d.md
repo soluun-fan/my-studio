@@ -13,10 +13,10 @@ appreciate you finish all the steps in full go, since id agree and give you full
 | Stage | State |
 | --- | --- |
 | 1. Any garment, one system | Browser checked; three baseline tests still fail |
-| 2. Live engine in the browser | Designed (below), no code |
+| 2. Live engine in the browser | Built (see "Live cloth"); pattern edits still sew again from the start |
 | 3. Darts, gathers, pleats, bands | Implemented construction study; stronger ruffle tests pass; release gate still has baseline failures |
 | 4. Layers and fine cloth | Only tangle recovery exists (`src/lib/drape/untangle.ts`) |
-| 5. Fit maps, posing by joints | Not started |
+| 5. Fit maps, posing by joints | Tightness map built; posing not started |
 | 6. Deel | Not started; needs a trustworthy drafting source |
 
 ## How it works now (the drape and 3D-building parts of `CLAUDE.md` still describe the deleted tee-only code)
@@ -27,7 +27,7 @@ appreciate you finish all the steps in full go, since id agree and give you full
 `clothOf(..., true)` (seams welded) → `settleGarment` (arms move into their pose, cloth falls until 2 s) → `drapedParts` → `drapeGarment`.
 Solver: `src/lib/drape/stepDrape.ts`. Service: `getDrapedGarment` → `drapeWorker`. Browser: `useDrapedGarment`.
 
-## Checks on this commit
+## Checks on commit `2bd3155` (newer ones below)
 
 Lint, typecheck and build pass. Tests: 232 of 235. Failing:
 1. and 2. `scorecard.test.ts`, "cloth between hand and hip lies still" (female and male, hands on hips): 1.8 m/s, limit 0.5. **Caused by the
@@ -49,20 +49,49 @@ under the arm (`ARM_HANG` 37); fading the body's push where the distance field's
 
 ## Next steps
 
-1. Fix the three failing tests at their cause.
+1. Fix the two failing tests (see "Checks on this version").
 2. Possible speed-up, not built: stop early once the cloth is still (not on the bare torso, whose sleeve support thins until 1.8 s).
 3. Run the app and look at all four garments: sewn, separated, close-up, trousers on the body. Compare trousers with the frames
    "Outfit 1–4 s". Then `npm run shots` before (commit `55413a8`) and after, and look at every image.
 4. Bring `CLAUDE.md`, `docs/roadmap.md` and the plan's status up to date.
-5. Stage 2, as designed:
-   - Make `sewOnMannequin` and the falling loop generators that yield each substep and take a ready form and particle spacing. The
-     server runs them to the end; a browser Web Worker runs them in time slices.
-   - Split `clothFormOf` into surfaces (server, reads body files from disk) and distance fields (pure). A new route sends the surfaces,
-     arms and landmarks.
-   - The worker posts the pieces and thread pairs once, then point positions about 30 times a second. Live mesh about 20 mm at 1/360 s;
-     `elasticGrip` must then be given the substep instead of using `DRAPE_SUBSTEP`.
-   - A Simulate button replays arranged → threads → sewn → falling, then stays live. Dragging holds the nearest points to the pointer,
-     with orbiting off. Stopping returns to the server's garment. Text in Mongolian and English.
+5. Edge-against-edge contact, then finer cloth, pattern edits on live cloth, layers.
+
+## Live cloth and tightness map (stage 2 and the first part of stage 5, branch `feat/live-cloth`, 2026-12-08)
+
+- **Simulate** sews the garment on the mannequin while you watch (threads in one colour per seam), lets it fall and keeps it live: drag the
+  cloth, change the fabric, turn the view. Runs in a browser worker on a 20 mm mesh at 1/360 s. Measured: about real time, starts in
+  0.8–1.3 s. Longest page pauses: tee none, trousers 59 ms, dress 82 ms (aim: under 50).
+- The browser gets the mannequin's surfaces from `mannequinWorker` and builds its distance fields with `dressingForm`, the same code as the server.
+- `clearTriangles` (live only) keeps triangle middles off the body, which a coarse mesh would otherwise let through.
+- The dress form's distance field now reaches below garments of `LONGEST_FORM_CM` or longer. So finished long dresses and skirts on the form
+  changed slightly; the other finished garments compared are bit-identical to `591642f`.
+- Live cloth still crosses itself in two of nine garments measured: crossed-arms tee 5 (was 18), satin trousers on the female body 20 (was 38).
+  A substep takes 1.4–3.1 ms; real time needs 2.8, so those trousers run slightly slow.
+- **Tightness map** (`clothTightness`): stretch across the grain only, 0–10%. Stretch along the grain is left out because it is mostly solver error.
+
+### False stretch, folds and light (2026-12-08, evening)
+
+The owner: physics and shadows of earlier versions were in part better. Side by side: 10–20 cm of spare cloth stood off the body like a hoop, 1–2 cm in folds.
+- **Cause:** one solver pass per substep adds about `L·g·dt²/h²` of stretch: 2.9% in jersey, poplin, silk and wool alike on a 70 cm strip (15 mm, 1/720 s),
+  where their own numbers give 0.00–0.22%. Bending, friction, damping, squashing and longer runs hardly changed the folds.
+- **Cure:** ties (`drapeTethers`) as long as the cloth really hangs: `hangingLoad` (weight below ÷ width carrying it), `hangingLength` (stiffness in that
+  direction), paths without zigzags (`flatShortcuts`). They take back a tenth of the excess each substep (`TIE_FIRMNESS`); taken back whole they fought the body at
+  the armhole. Sleeves are not tied: they rest on the arm, and were pinched into a pleat.
+- **Reference:** with substeps four times shorter and no ties the jersey tee hangs 78.5 cm above the floor, its front hem 11 12 14 19 18 13 11 cm forward from
+  side to side. The first version of the ties gave 78.1 cm and 11 13 14 20 17 12 12.
+- **Circling points** (`calmChatter`): the "fastest point" failures were two or three points in the armpit repeating the same three steps for ever. A point that
+  only retraces its steps now takes shorter ones. Both hands-on-hips checks pass.
+- Tried and dropped: carrying each triangle's tension to the next substep (blows up, or trembles when learned slowly).
+- **Light:** `StudioLights` turns with the viewer, one raking main light; `DepthShading` adds shade in folds from the picture's depth (three.js `GTAOPass`), never
+  on the cloth, and is off for pieces laid flat and the tightness map. Satin is rougher (0.22 → 0.4): its highlight was a hard line. 60 fps, live cloth included.
+
+### Checks on this version
+
+Lint, typecheck and build pass. Tests: 259 of 261. Failing:
+1. `drape.test.ts`, "falls straight from the bust": the jersey tee's centre front hem is 18.6 cm forward, limit 15.4. A fold's crest lies there; the accurate reference
+   has it too. **The owner must decide** whether the check should look at the whole front hem instead of its middle point.
+2. `garments.test.ts`, "pants in satin on a woman": 19 crossings (was 21), must be 0. They arise 0.2–0.4 s into the fall, at the fork. Needs edge-against-edge contact (stage 4).
+63 tee views, ten other views, all view modes and the ruffle study looked at. Worse: satin gleams less on the woman's body.
 
 ## Findings, stage 1a session (2026-12-08): the 3 failing tests, traced, nothing fixed yet
 
@@ -87,7 +116,7 @@ Traced with a copy of `stepDrape` that logged one point after each step. Code ch
 - Check 3D changes in real app screenshots before reporting. Plain language.
 - The owner normally runs commits and pushes: hand them over as one copy-paste block, without a Claude co-author line.
 - The CLO frames (`docs/research/images/`, `clo3d-frames.md`) come from other people's videos and are kept out of git. They are only
-  on the owner's computer. `clo3d-engine.md` there is still empty.
+  on the owner's computer. `clo3d-engine.md` there now has text; it supports this approach.
 - The product goal is the deel and other Mongolian garments, so prefer general solutions to tee-only ones.
 - Open question: should the bare torso be the default mannequin? It is `shoulders` now.
 
@@ -113,5 +142,5 @@ Traced with a copy of `stepDrape` that logged one point after each step. Code ch
 
 Limits: fixed female/default-size construction study; not fit validated and not exported as a sewing pattern.
 Folds/pleats are supported as data and tested on cloth fixtures; there is no pleat editing UI or cuff preset.
-Flat and finished shapes are inspectable; live assembly/dragging remains Stage 2. Stages 4–6 were not implemented.
+Flat and finished shapes are inspectable. Stages 4–6 were not implemented in that session.
 The extra band-contact work costs computation; do not describe this as an interactive live solver.

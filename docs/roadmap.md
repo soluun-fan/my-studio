@@ -119,3 +119,10 @@ R4 (speed, fit maps) → R5 (dress studio, needs a SPEC change). Full research a
 - Restored the eight deleted dress test files and two fixtures unchanged. Added stronger ruffle acceptance checks and collision-grid failure tests.
 - Browser regression matrix and validation details: `handoff-3d.md`. Known Stage 1 failures remain a release gate.
 - This does not complete live simulation, layers, fine cloth, fit maps, posing controls or deel research.
+
+## Garment engine — live cloth and tightness map (2026-12-08)
+
+- Simulate button: the garment is sewn, falls and can be dragged in the browser, with the server's solver on a coarser mesh.
+- Tightness map: where the cloth is stretched round the body, on finished and live cloth.
+- Cloth hangs at its true length and falls into folds; studio light that turns with the viewer; shade in folds worked out from depth.
+- Next, in this order: edge-against-edge contact, finer cloth for the final look, pattern edits on live cloth, layers.

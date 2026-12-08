@@ -15,6 +15,7 @@ export function useGarmentParts(garment: DrapedGarment): GarmentPart[] {
     pieceId: part.pieceId,
     finish: part.finish,
     offset: part.offset,
+    tightness: part.tightness,
     geometry: drapedPartGeometry(part),
     stitches: part.stitches.map(toPoints),
     patternLines: part.patternLines.map((line) => ({ points: toPoints(line.points), isCut: line.isCut })),
