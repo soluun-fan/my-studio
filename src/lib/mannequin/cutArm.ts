@@ -8,14 +8,16 @@ import { smoothSurface } from "./smoothSurface";
 
 /** How far (radians) a closed armhole leans under: it faces sideways and a little down, as on a tailor's form. */
 const ARMHOLE_LEAN = 0.2;
-/** Where an upper arm is cut off, as a share of its length, and how far (m) its rounded end goes on. */
-const UPPER_ARM = 0.6;
-const ROUNDED_END = 0.035;
+/**
+ * Where an upper arm is cut off, as a share of its length; its finished end goes on 2.5 cm. It fills a short sleeve to the hem:
+ * past the end of a shorter one (0.6) the sleeve's last 5 cm stood out from the arm and its hem turned up.
+ */
+const UPPER_ARM = 0.8;
 /** Round the armpit (m) the skin left by an arm cut off at the armhole is evened out into the side of the body. */
 const ARMPIT_REACH = 0.07;
 const ARMPIT_SMOOTHING = 30;
 
-/** Takes an arm off a form: at the armhole (the shoulder stays, closed by a flat plate) or halfway down the upper arm. */
+/** Takes an arm off a form: at the armhole (the shoulder stays, closed by a flat plate) or just above the elbow. */
 export function cutArm(surface: Surface, armpitY: number, arm: ArmRig, at: "armhole" | "upperArm"): Surface {
   const { positions, parts } = surface;
   const part = arm.side === 1 ? "armLeft" : "armRight";
@@ -38,5 +40,5 @@ export function cutArm(surface: Surface, armpitY: number, arm: ArmRig, at: "armh
     const near = Float32Array.from(kept.parts, (_, v) => Math.max(0, 1 - point.fromArray(kept.positions, v * 3).distanceTo(armpit) / ARMPIT_REACH));
     smoothSurface(kept.positions, kept.triangles, near, ARMPIT_SMOOTHING, 0);
   }
-  return isArmhole ? closeRim(kept, rim) : roundRim(kept, rim, normal, ROUNDED_END);
+  return isArmhole ? closeRim(kept, rim) : roundRim(kept, rim, normal);
 }

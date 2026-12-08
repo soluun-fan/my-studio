@@ -1,6 +1,7 @@
 import { Color, DoubleSide } from "three";
 import type { FabricPreset, FabricTextures } from "@/types/fabric";
 import { drawClothDetail } from "../_features/drawClothDetail";
+import { drawUnevenDye } from "../_features/drawUnevenDye";
 
 type ClothMaterialProps = { fabric: FabricPreset; textures: FabricTextures; isBand: boolean };
 
@@ -17,7 +18,8 @@ export default function ClothMaterial({ fabric, textures, isBand }: ClothMateria
   const sheenTint = new Color(textures.hex).lerp(new Color("#ffffff"), 0.3).getStyle();
   return (
     <meshPhysicalMaterial
-      onBeforeCompile={drawClothDetail}
+      key={textures.weave}
+      onBeforeCompile={(shader) => { drawClothDetail(shader); drawUnevenDye(shader, textures.weave); }}
       color="#ffffff"
       roughness={fabric.roughness}
       metalness={0}
