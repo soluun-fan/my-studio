@@ -49,6 +49,7 @@ export function createDrapeState(mesh: DrapeMesh, fabric: FabricPreset, threads?
     previous: mesh.positions.slice(),
     moved: new Float64Array(count * 3),
     inverseMass,
+    limitMass: inverseMass.slice(),
     isBodice: mesh.isBodice,
     grain,
     grip: elasticGrip(mesh, grain, inverseMass),
