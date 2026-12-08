@@ -1,0 +1,29 @@
+import type { FabricId } from "./fabric";
+import type { MannequinMesh, MannequinRequest } from "./mannequin";
+import type { GarmentSpec, PieceId } from "./pattern";
+
+/** Everything the browser needs to sew and drape a garment by itself. `relaxed` is the same mannequin with its arms hanging. */
+export type LiveRequest = { spec: GarmentSpec; fabric: FabricId; wearer: MannequinRequest; body: MannequinMesh; relaxed: MannequinMesh; construction?: "ruffle" };
+
+/** One piece of live cloth: which of the streamed points are its own (`first`, `count`) and the triangles over them. */
+export type LivePart = { key: string; pieceId: PieceId; finish: "fabric" | "band"; first: number; count: number; index: number[]; uv: number[] };
+
+/** The sewing threads: point a[i] is drawn to point b[i], and the seam each belongs to. */
+export type LiveThreads = { a: Uint32Array; b: Uint32Array; seam: Uint32Array };
+
+/** `sewing`: threads pull the pieces together. `falling`: the cloth moves. `still`: it rests until it is touched. */
+export type LivePhase = "sewing" | "falling" | "still";
+
+/** A moment of live cloth: every piece's points (x, y, z), how tight the cloth is there (0 … 1), and the mannequin's points when its arms have moved. */
+export type LiveFrame = { phase: LivePhase; positions: Float32Array; tightness: Float32Array; body: Float32Array | null };
+
+/** What the page tells the cloth. Points are indices into a frame's points; places are world metres. */
+export type LiveCommand =
+  | { type: "start"; request: LiveRequest }
+  | { type: "fabric"; fabric: FabricId }
+  | { type: "grab"; point: number }
+  | { type: "drag"; to: [number, number, number] }
+  | { type: "release" };
+
+/** What the cloth tells the page. */
+export type LiveMessage = { type: "ready"; parts: LivePart[]; threads: LiveThreads } | ({ type: "frame" } & LiveFrame) | { type: "failed" };

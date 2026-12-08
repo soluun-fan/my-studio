@@ -2,7 +2,7 @@
 
 import type { FabricId } from "@/types/fabric";
 
-import { ContactShadows, Environment, Lightformer, OrbitControls } from "@react-three/drei";
+import { ContactShadows, OrbitControls } from "@react-three/drei";
 import { Canvas } from "@react-three/fiber";
 import { useMemo, useRef } from "react";
 import type { ComponentRef } from "react";
@@ -14,26 +14,35 @@ import type { MannequinMesh } from "@/types/mannequin";
 import type { GarmentSpec, PieceId } from "@/types/pattern";
 import { cameraPosition } from "../_features/cameraPosition";
 import { garmentFrame } from "../_features/garmentFrame";
+import type { LiveClothLink } from "../_features/LiveClothLink";
 import { useFabricTextures } from "../_features/useFabricTextures";
 import CameraRig from "./CameraRig";
+import DepthShading from "./DepthShading";
 import GarmentModel from "./GarmentModel";
+import LiveGarment from "./LiveGarment";
 import MannequinModel from "./MannequinModel";
+import StudioLights from "./StudioLights";
 
 type GarmentViewerProps = {
   /** The garment to draw and the mannequin it was draped on; null until the first ones are ready. */
   scene: { spec: GarmentSpec; mannequin: MannequinSettings; body: MannequinMesh | null; garment: DrapedGarment | null };
+  /** Live cloth to draw instead of the finished garment, while it is simulated. */
+  live: LiveClothLink | null;
   fabricHex: string;
   material: FabricId;
   view: CameraView;
   viewRequest: number;
   isExploded: boolean;
+  isTightnessShown: boolean;
   selectedPiece: PieceId | null;
   onPick: (piece: PieceId) => void;
 };
 
 export default function GarmentViewer(props: GarmentViewerProps) {
-  const { scene, fabricHex, material, view, viewRequest } = props;
-  const { spec, mannequin, body, garment } = scene;
+  const { scene, live, fabricHex, material, view, viewRequest } = props;
+  const { garment } = scene;
+  const { spec, body } = live?.request ?? scene;
+  const { display } = live?.request.wearer.mannequin ?? scene.mannequin;
   const frame = useMemo(() => garmentFrame(spec), [spec]);
   // Drawn while the server drapes the first garment, not after it.
   const cloth = useFabricTextures(FABRIC_PRESETS[material].weave, fabricHex);
@@ -44,45 +53,24 @@ export default function GarmentViewer(props: GarmentViewerProps) {
 
   return (
     <Canvas
-      shadows
+      shadows="percentage"
       dpr={[1, 2]}
       camera={{ position: cameraPosition("front", centerY), fov: VIEWER.fov, near: 0.008, far: 20 }}
       gl={{ antialias: true, preserveDrawingBuffer: false }}
     >
-      {/* Neutral lights only: a tinted one dyes the side it reaches, so the back read tan beside a grey front. */}
-      <hemisphereLight args={["#ffffff", "#4a4a4a", 0.65]} />
-      <Environment resolution={128} frames={1} environmentIntensity={0.35}>
-        <Lightformer position={[-3, 3, 3]} scale={[3, 4, 1]} intensity={2} target={[0, 1, 0]} />
-        <Lightformer position={[3, 2, -2]} scale={[3, 4, 1]} intensity={2} target={[0, 1, 0]} />
-      </Environment>
-      {/* Bias ≈ 4 mm: the inside of a piece faces away from its normal, so normalBias pushes it into its own shadow there. */}
-      <directionalLight
-        position={[1.6, 3, 2.4]}
-        intensity={1.8}
-        castShadow
-        shadow-mapSize={[2048, 2048]}
-        shadow-camera-left={-1.4}
-        shadow-camera-right={1.4}
-        shadow-camera-top={1.4}
-        shadow-camera-bottom={-1.4}
-        shadow-camera-near={0.1}
-        shadow-camera-far={8}
-        shadow-normalBias={0.0015}
-        shadow-bias={-0.0005}
-      />
-      {/* The back gets as much light as the front (back key + rim fill): with less it read darker and browner than
-          the same cloth in front. */}
-      <directionalLight position={[-2.2, 2, -1.8]} intensity={1.3} />
-      <directionalLight position={[1.8, 1.4, -2.4]} intensity={0.7} />
-      <directionalLight position={[-1.5, 1, 2.5]} intensity={0.45} />
+      <StudioLights />
+      {/* Pieces laid flat and the tightness map must show their own colours only. */}
+      {!props.isExploded && !props.isTightnessShown && <DepthShading />}
 
-      {body && mannequin.display !== "none" && <MannequinModel mesh={body} />}
-      {garment && cloth && rib && (
+      {body && display !== "none" && <MannequinModel key={live ? "live" : "still"} mesh={body} live={live} />}
+      {live && cloth && rib && <LiveGarment link={live} cloth={cloth} rib={rib} isTightnessShown={props.isTightnessShown} />}
+      {!live && garment && cloth && rib && (
         <GarmentModel
           garment={garment}
           cloth={cloth}
           rib={rib}
           isInspecting={isDetail}
+          isTightnessShown={props.isTightnessShown}
           isExploded={props.isExploded}
           selectedPiece={props.selectedPiece}
           onPick={props.onPick}

@@ -44,4 +44,6 @@ export type GarmentPart = {
   /** Seam and cut lines of the pattern, shown on the flat piece. */
   patternLines: PatternLine[];
   finish: "fabric" | "band";
+  /** How tight the cloth is at each point (0 … 1). */
+  tightness: number[];
 };

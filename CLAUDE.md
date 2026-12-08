@@ -36,7 +36,13 @@ The engine has automated tests in `tests/drape`, `tests/garment` and `tests/clot
   That experiment diverged beside the ruffle band. `hashTriangles` now rejects nonfinite or excessively large triangles promptly.
 - **Mannequin:** `buildMannequin` and `clothFormOf` use the same fitted body surface for display and collision.
 - **Server simulation:** `getDrapedGarment` → `DrapeWorkerPool` → `drapeWorker`; the browser receives finished and flat geometry.
-  The separate-pieces view interpolates those shapes; it is not live sewing playback. Browser simulation belongs to Stage 2.
+  The separate-pieces view interpolates those shapes; it is not live sewing playback.
+- **Live cloth (Simulate button):** the same solver in a browser worker, coarser: `useLiveCloth` → `LiveClothLink` → `liveClothWorker` →
+  `LiveCloth`. Server and browser share `layOutGarment`, `sewingSteps` and `prepareFall`: change those, never one side only. `ClothHand`
+  is the dragging hand. Stopping returns to the server's garment, which stays the one to judge.
+- **Light:** `StudioLights` turns with the viewer; `DepthShading` adds shade in folds from depth, never on the cloth, and not on flat pieces or the map.
+- **Hanging length:** `drapeTethers` removes the solver's false stretch; without it cloth stands off the body instead of folding.
+- **Tightness map:** `clothTightness` shows stretch across the grain only (round the body), never along it: see `docs/handoff-3d.md`.
 - **Autosave**: the tee design (spec + fabric colour picked by hand) is kept in browser storage (`useDesignAutosave`, checked
   with `savedDesignSchema` on load); a `?model=`, `?fit=…` or `?prompt=` link wins over the saved design. Who the tee is for
   is kept apart (`useBodyProfile`); with nothing saved, the measurement dialog opens by itself.

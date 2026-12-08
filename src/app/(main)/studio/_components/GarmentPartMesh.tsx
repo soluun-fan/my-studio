@@ -2,9 +2,12 @@ import type { FabricPreset, FabricTextures } from "@/types/fabric";
 import { Line, Outlines } from "@react-three/drei";
 import type { ThreeEvent } from "@react-three/fiber";
 import { useEffect, useState } from "react";
-import { Color, DoubleSide } from "three";
+import { Color } from "three";
 import type { PieceId } from "@/types/pattern";
 import type { GarmentPart } from "@/types/garment3d";
+import { useTightnessColors } from "../_features/useTightnessColors";
+import ClothMaterial from "./ClothMaterial";
+import TightnessMaterial from "./TightnessMaterial";
 
 type GarmentPartMeshProps = {
   part: GarmentPart;
@@ -12,6 +15,7 @@ type GarmentPartMeshProps = {
   textures: FabricTextures;
   isSelected: boolean;
   isInspecting: boolean;
+  isTightnessShown: boolean;
   onPick: (piece: PieceId) => void;
 };
 
@@ -24,14 +28,13 @@ const HOVER_WIDTH = 0.0018;
 const DRAG_TOLERANCE_PX = 5;
 
 /** One clickable fabric part with a hover/selected outline, its stitching (sewn) and its seam/cut lines (flat). */
-export default function GarmentPartMesh({ part, fabric, textures, isInspecting, isSelected, onPick }: GarmentPartMeshProps) {
+export default function GarmentPartMesh({ part, fabric, textures, isInspecting, isTightnessShown, isSelected, onPick }: GarmentPartMeshProps) {
   const [isHovered, setIsHovered] = useState(false);
+  useTightnessColors(part.geometry, part.tightness, isTightnessShown);
   const fabricHex = textures.hex;
   const stitch = new Color(fabricHex).multiplyScalar(0.72).getStyle();
   // Threads are drawn unlit, so they are dyed darker than the cloth to sit tone-on-tone on its shaded surface.
   const thread = new Color(fabricHex).multiplyScalar(0.5).getStyle();
-  // Fibres scatter a paler, softer version of the dye at grazing angles (the rim of a fold), not a mirror highlight.
-  const sheenTint = new Color(fabricHex).lerp(new Color("#ffffff"), 0.3).getStyle();
   // An outline, not a tint: tinting the whole piece hid the fabric colour it is meant to show.
   const outline = isInspecting ? null : isSelected ? { color: SELECTED_OUTLINE, metres: SELECTED_WIDTH } : isHovered ? { color: HOVER_OUTLINE, metres: HOVER_WIDTH } : null;
   useEffect(() => {
@@ -56,21 +59,7 @@ export default function GarmentPartMesh({ part, fabric, textures, isInspecting, 
   return (
     <group>
       <mesh geometry={part.geometry} onUpdate={(mesh) => mesh.updateMorphTargets()} castShadow receiveShadow onClick={pick} onPointerOver={hover(true)} onPointerOut={hover(false)}>
-        <meshPhysicalMaterial
-          color="#ffffff"
-          roughness={fabric.roughness}
-          metalness={0}
-          sheen={fabric.sheen}
-          sheenRoughness={fabric.sheenRoughness}
-          sheenColor={sheenTint}
-          specularIntensity={fabric.specular}
-          map={textures.color}
-          roughnessMap={textures.roughness}
-          bumpMap={textures.height}
-          anisotropy={fabric.anisotropy}
-          bumpScale={part.finish === "band" ? 0.0003 : fabric.bump}
-          side={DoubleSide}
-        />
+        {isTightnessShown ? <TightnessMaterial /> : <ClothMaterial fabric={fabric} textures={textures} isBand={part.finish === "band"} />}
         {/* angle 0 shares the piece's own geometry. Thickness is along the surface normal
             (world space), so the shell lies behind the cloth's inside: a screen-space shell stays at the cloth's own depth
             and showed through the inside of the shirt (neck, sleeves, hem) as dark patches. */}

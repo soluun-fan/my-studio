@@ -100,6 +100,10 @@ export const studioText: Dictionary["studio"] = {
     selected: "Сонгосон:",
     explode: "Хэсгүүдийг салгах",
     assemble: "Нийлүүлэх",
+    tightness: "Чангарал", tightnessLow: "0%", tightnessHigh: "10%-иас дээш", tightnessHint: "Даавуу биеийг тойрон хэр сунасныг харуулна. Ойролцоо тооцоо.",
+    simulate: "Амьдаар оёх", stopSimulation: "Зогсоох", sewAgain: "Дахин оёх",
+    liveStarting: "Хэсгүүдийг байрлуулж байна…", liveSewing: "Утаснууд хэсгүүдийг татаж нийлүүлж байна", liveHint: "Даавууг чирж татна. Хажууд нь чирж эргүүлнэ.",
+    liveFailed: "Даавууг хөдөлгөж чадсангүй. Дахин оролдоно уу.",
     fitting: "Хувцсыг өмсгөж байна…", fittingFailed: "Хувцсыг өмсгөж чадсангүй.", retry: "Дахин оролдох",
     front: "Урд", side: "Хажуу", back: "Ар", reset: "Буцаах" },
   save: {

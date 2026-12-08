@@ -24,11 +24,26 @@ export type CutEnd = { x: number; y: number; z: number; halfWidth: number; halfD
 /** A finished mannequin: the surface that is both drawn and draped on, and its arms' joints for arranging sleeves. */
 export type Mannequin = { surface: Surface; arms: ArmRig[]; landmarks: BodyLandmarks; neckEnd: CutEnd | null; bottomEnd: CutEnd | null };
 
-/** A mannequin as sent to the browser. */
-export type MannequinMesh = { position: number[]; index: number[]; neckEnd: CutEnd | null; bottomEnd: CutEnd | null };
+/** An arm's joints as plain numbers (x, y, z). */
+export type ArmJoints = Pick<ArmRig, "side" | "radii"> & Record<"joint" | "elbow" | "wrist" | "hand", [number, number, number]>;
+
+/** A mannequin as sent to the browser: to draw it, and to dress it there (the body part of each point as an index into `regions`, arms, landmarks). */
+export type MannequinMesh = {
+  position: number[];
+  index: number[];
+  neckEnd: CutEnd | null;
+  bottomEnd: CutEnd | null;
+  regions: BodyRegion[];
+  region: number[];
+  arms: ArmJoints[];
+  landmarks: BodyLandmarks;
+};
 
 /**
  * Signed distance (m, negative inside) to a surface on a grid of cubes: what cloth collides with. Outside a thin band
  * round the surface the value is simply `FAR`.
  */
 export type DistanceField = { origin: [number, number, number]; size: [number, number, number]; cell: number; values: Float32Array };
+
+/** A mannequin ready to be dressed: what cloth falls on (`field`), and the same body with its arms taken off (`trunk`), which trunk pieces meet while they are sewn round it. */
+export type DressingForm = { mannequin: Mannequin; field: DistanceField; trunk: DistanceField };

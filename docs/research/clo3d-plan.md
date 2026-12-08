@@ -27,15 +27,15 @@ icons, names or screen design.
 | Flat pieces are the cloth's true shape | Yes | |
 | Fabric: stretch, shear, bending per grain | Yes, 7 fabrics | Not measured on real cloth |
 | Human body that cloth rests on | Yes (new mannequins) | Poses are presets; cloth is re-draped, not moved along |
-| Sewing | Threads close external seams and internal darts; unequal seams gather; stays hold bands | Live sewing playback remains Stage 2 |
+| Sewing | Threads close external seams and internal darts; unequal seams gather; stays hold bands; Simulate shows it happen | Sewing chosen by hand |
 | Placement round the body | Data-driven trunk, ring and arm shells | Interactive placement remains later |
 | Garments | Tee, dress, skirt, trousers and a separate ruffle construction study | General construction editing UI is not built |
 | Cloth against cloth | Points against triangles; crossed arms still tangle | Edges against edges; recovery from tangles; layers |
 | Fineness | 15 mm | 5–10 mm for ruffles |
-| Live | No: about 4 s on the server, then a still garment | Simulate button, dragging, seeing it sew |
-| Fit maps | No | Strain and pressure colours |
+| Live | Simulate button: sews, falls and can be dragged, in a browser worker at about real time | Pattern edits on live cloth; fine mesh |
+| Fit maps | Tightness round the body, on finished and live cloth | Pressure; stretch along the grain (solver too soft there) |
 
-Garments are now data. Simulation still runs on the server and sends a finished result.
+Garments are now data. The server makes the finished garment; the browser simulates a coarser one on request.
 
 ## 3. Order of work
 
@@ -66,7 +66,7 @@ The ruffle study has real flat pieces and seams. Raised its neckline and sized i
 stay constraints now converge together. Added full-garment checks for the neckline remaining above the bust and both band
 edges retaining length within 2%, in addition to dart closure and the isolated construction fixtures.
 
-The live sewing engine (Stage 2), layers/fine mesh (Stage 4), fit maps/posing (Stage 5) and deel (Stage 6) are unchanged.
+At that point the live sewing engine (Stage 2), layers/fine mesh (Stage 4), fit maps/posing (Stage 5) and deel (Stage 6) were unchanged.
 Validation and remaining baseline failures are recorded in `../handoff-3d.md`; do not treat the whole engine as regression-clean.
 
 Final validation: 11 focused checks pass; full suite 243 pass / 3 unchanged baseline failures. Lint, typecheck and Webpack production build pass. Turbopack is environment-blocked. All 103 regression views inspected, no visible worsening.

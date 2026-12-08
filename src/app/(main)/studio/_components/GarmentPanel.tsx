@@ -1,12 +1,16 @@
 import type { FabricId } from "@/types/fabric";
 import dynamic from "next/dynamic";
+import { useState } from "react";
 import { useDictionary } from "@/lib/i18n/useDictionary";
 import type { MannequinSettings } from "@/types/garment3d";
 import type { GarmentSpec, PieceId } from "@/types/pattern";
 import { useCameraView } from "../_features/useCameraView";
 import { useDrapedGarment } from "../_features/useDrapedGarment";
+import { useLiveCloth } from "../_features/useLiveCloth";
 import ExplodeToggle from "./ExplodeToggle";
 import FittingStatus from "./FittingStatus";
+import SimulateToggle from "./SimulateToggle";
+import TightnessToggle from "./TightnessToggle";
 import ViewerControls from "./ViewerControls";
 import ViewerLoading from "./ViewerLoading";
 import FabricDetailToggle from "./FabricDetailToggle";
@@ -32,40 +36,54 @@ export default function GarmentPanel({ spec, fabricHex, material, mannequin, sel
   const t = useDictionary();
   const camera = useCameraView();
   const { scene, isFitting, hasFailed, retry } = useDrapedGarment(spec, material, mannequin, construction);
+  const live = useLiveCloth(spec, material, mannequin, construction);
+  const [isTightnessShown, setIsTightnessShown] = useState(false);
   const isDetail = camera.view === "detail" && !selection.isExploded;
   const toggleDetail = () => {
     if (selection.isExploded) selection.toggleExploded();
     camera.showView(isDetail ? "front" : "detail");
   };
+  const simulate = () => {
+    if (selection.isExploded) selection.toggleExploded();
+    if (isDetail) camera.showView("front");
+    live.start();
+  };
+  const liveText = live.phase === null ? t.studio.viewer.liveStarting : live.phase === "sewing" ? t.studio.viewer.liveSewing : t.studio.viewer.liveHint;
+  const stillText = isDetail ? `${t.studio.material.names[material]} · ${t.studio.viewer.detailHint}` : t.studio.viewer.hint;
 
   return (
     <section aria-label={t.studio.viewer.stageLabel} aria-busy={isFitting} className="stage relative min-h-[60vh] min-w-0 flex-1 lg:min-h-0">
       <div className="absolute inset-0">
         <GarmentViewer
           scene={scene}
+          live={live.link}
           material={material}
           fabricHex={fabricHex}
           view={camera.view}
           viewRequest={camera.request}
           isExploded={selection.isExploded}
+          isTightnessShown={isTightnessShown}
           selectedPiece={selection.selectedPiece}
           onPick={selection.clickGarmentPiece}
         />
       </div>
       <div className="pointer-events-none absolute top-3 right-3 left-3 z-10 flex flex-col items-center gap-2">
         <p className="rounded-md border border-line bg-surface/85 px-3 py-1.5 text-center text-[13px] text-ink-2 backdrop-blur">
-          {isDetail ? `${t.studio.material.names[material]} · ${t.studio.viewer.detailHint}` : t.studio.viewer.hint}
+          {live.isOn ? liveText : stillText}
         </p>
         {!isDetail && selection.selectedPiece && (
           <p className="rounded-full bg-accent px-3 py-1 text-[13px] font-semibold text-accent-ink">
             {t.studio.viewer.selected} {t.pattern.pieces[selection.selectedPiece]}
           </p>
         )}
-        <FittingStatus isFitting={isFitting} hasFailed={hasFailed} onRetry={retry} />
+        {live.hasFailed && <p role="alert" className="rounded-full border border-line bg-surface/90 px-3 py-1 text-[13px] text-bad">{t.studio.viewer.liveFailed}</p>}
+        {!live.isOn && <FittingStatus isFitting={isFitting} hasFailed={hasFailed} onRetry={retry} />}
       </div>
       <ViewerControls active={camera.view} onSelect={camera.showView} />
-      <FabricDetailToggle active={isDetail} onToggle={toggleDetail} />
-      <ExplodeToggle isExploded={selection.isExploded} onToggle={selection.toggleExploded} />
+      <TightnessToggle isShown={isTightnessShown} onToggle={() => setIsTightnessShown((isShown) => !isShown)} />
+      <SimulateToggle isOn={live.isOn} onStart={simulate} onStop={live.stop} />
+      {!live.isOn && <FabricDetailToggle active={isDetail} onToggle={toggleDetail} />}
+      {!live.isOn && <ExplodeToggle isExploded={selection.isExploded} onToggle={selection.toggleExploded} />}
     </section>
   );
 }
