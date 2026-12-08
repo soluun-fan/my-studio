@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Scissors } from "lucide-react";
+import BrandLogo from "@/components/layout/BrandLogo";
 import type { Dictionary } from "@/types/i18n";
 
 export default function HomeFooter({ text }: { text: Dictionary["home"]["footer"] }) {
@@ -26,7 +26,7 @@ export default function HomeFooter({ text }: { text: Dictionary["home"]["footer"
       <div className="mx-auto grid max-w-[1280px] gap-10 px-4 py-12 sm:px-8 md:grid-cols-[1.5fr_1fr_1fr]">
         <div>
           <Link href="/" className="flex items-center gap-2.5">
-            <Scissors className="size-4 text-accent" aria-hidden />
+            <BrandLogo className="size-8" />
             <span className="text-[15px] font-semibold tracking-tight">Uran</span>
           </Link>
           <p className="mt-3 max-w-[22rem] text-[14px] leading-relaxed text-ink-2">{text.tagline}</p>
