@@ -1,66 +1,15 @@
 import "server-only";
-import { z } from "zod";
 import type { TeePhotoReading } from "@/types/ai";
 import { AiError } from "./AiError";
 import type { EncodedPhoto } from "./readImageField";
+import { readWithClaude } from "./readWithClaude";
+import { readWithOllama } from "./readWithOllama";
 import { teePhotoReadingSchema } from "./schema/teePhotoReadingSchema";
-import { TEE_PHOTO_PROMPT } from "./teePhotoPrompt";
 
-type OllamaChatResponse = { message?: { content?: string }; error?: string };
-
-/** Reads tee style with the vision model hosted by this app's backend, then validates its structured answer. */
+/** Reads garment style from a photo: with Claude when `ANTHROPIC_API_KEY` is set, otherwise with the local Ollama model. */
 export async function analyseTeePhoto(photo: EncodedPhoto, signal?: AbortSignal): Promise<TeePhotoReading> {
-  const baseUrl = process.env.OLLAMA_BASE_URL?.trim() || "http://127.0.0.1:11434";
-  const model = process.env.OLLAMA_VISION_MODEL?.trim() || "qwen3-vl:2b-instruct";
-  let endpoint: URL;
-
-  try {
-    endpoint = new URL("/api/chat", baseUrl);
-    if (endpoint.protocol !== "http:" && endpoint.protocol !== "https:") throw new Error("Unsupported model URL.");
-  } catch {
-    throw new AiError("not_configured", 503);
-  }
-
-  let response: Response;
-  try {
-    response = await fetch(endpoint, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      signal,
-      body: JSON.stringify({
-        model,
-        stream: false,
-        format: z.toJSONSchema(teePhotoReadingSchema),
-        options: { temperature: 0, num_predict: 512, repeat_penalty: 1.3 },
-        messages: [
-          { role: "system", content: TEE_PHOTO_PROMPT },
-          {
-            role: "user",
-            content: "Read this garment.",
-            images: [photo.data],
-          },
-        ],
-      }),
-    });
-  } catch (error) {
-    if (signal?.aborted) throw error;
-    throw new AiError("not_configured", 503);
-  }
-
-  const result = (await response.json().catch(() => null)) as OllamaChatResponse | null;
-  if (!response.ok) {
-    if (response.status === 404 || response.status === 503) throw new AiError("not_configured", 503);
-    if (response.status === 429 || response.status >= 500) throw new AiError("busy", 503);
-    throw new AiError("bad_image", 400);
-  }
-
-  if (typeof result?.message?.content !== "string") throw new AiError("unreadable", 502);
-  let output: unknown;
-  try {
-    output = JSON.parse(result.message.content);
-  } catch {
-    throw new AiError("unreadable", 502);
-  }
+  const apiKey = process.env.ANTHROPIC_API_KEY?.trim();
+  const output = apiKey ? await readWithClaude(photo, apiKey, signal) : await readWithOllama(photo, signal);
 
   const reading = teePhotoReadingSchema.safeParse(output);
   if (!reading.success) throw new AiError("unreadable", 502);
