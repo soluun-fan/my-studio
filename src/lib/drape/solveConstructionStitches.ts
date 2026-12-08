@@ -18,7 +18,7 @@ export function solveConstructionStitches(state: DrapeState, form: ClothForm, dt
       positions[ai + axis] = position;
       positions[bi + axis] = position;
     }
-    collideWithForm(positions, ai, form, isBodice[a] === 1, previous);
+    if (wa && wb) collideWithForm(positions, ai, form, isBodice[a] === 1, previous);
     for (let axis = 0; axis < 3; axis++) positions[bi + axis] = positions[ai + axis];
   }
 }

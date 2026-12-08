@@ -27,15 +27,15 @@ icons, names or screen design.
 | Flat pieces are the cloth's true shape | Yes | |
 | Fabric: stretch, shear, bending per grain | Yes, 7 fabrics | Not measured on real cloth |
 | Human body that cloth rests on | Yes (new mannequins) | Poses are presets; cloth is re-draped, not moved along |
-| Sewing | Seams are joined before the cloth falls | No threads, stages or darts; gathers only as slight ease |
-| Placement round the body | Written for a tee only | Any piece, any body part |
-| Garments | One tee, spread through the code | **Garment as data**: pieces, seams, folds, placement |
+| Sewing | Threads close external seams and internal darts; unequal seams gather; stays hold bands | Live sewing playback remains Stage 2 |
+| Placement round the body | Data-driven trunk, ring and arm shells | Interactive placement remains later |
+| Garments | Tee, dress, skirt, trousers and a separate ruffle construction study | General construction editing UI is not built |
 | Cloth against cloth | Points against triangles; crossed arms still tangle | Edges against edges; recovery from tangles; layers |
 | Fineness | 15 mm | 5–10 mm for ruffles |
 | Live | No: about 4 s on the server, then a still garment | Simulate button, dragging, seeing it sew |
 | Fit maps | No | Strain and pressure colours |
 
-The two gaps that cause most of the others: **the garment is not data**, and **the simulation is not live**.
+Garments are now data. Simulation still runs on the server and sends a finished result.
 
 ## 3. Order of work
 
@@ -58,3 +58,15 @@ checks (`tests/drape/scorecard.test.ts`) still pass.
 - SPEC §2.2 and §4.9 leave real cloth simulation out of the dress studio until muslins are sewn, and say the user never sews
   or arranges by hand. Stages 1–5 belong to `/studio`; using them in `/dress`, or hand sewing, needs a SPEC change.
 - The drape moved to the server on 2026-12-07 because it froze the page. Stage 2 brings it back to the browser, but off the main thread.
+
+## Stage 3 continuation, 2026-12-08
+
+Implemented internal darts with retained intake, opposing signed folds, arc-matched gathered seams and reinforced bands.
+The ruffle study has real flat pieces and seams. Raised its neckline and sized its band from the wearer; body contact and
+stay constraints now converge together. Added full-garment checks for the neckline remaining above the bust and both band
+edges retaining length within 2%, in addition to dart closure and the isolated construction fixtures.
+
+The live sewing engine (Stage 2), layers/fine mesh (Stage 4), fit maps/posing (Stage 5) and deel (Stage 6) are unchanged.
+Validation and remaining baseline failures are recorded in `../handoff-3d.md`; do not treat the whole engine as regression-clean.
+
+Final validation: 11 focused checks pass; full suite 243 pass / 3 unchanged baseline failures. Lint, typecheck and Webpack production build pass. Turbopack is environment-blocked. All 103 regression views inspected, no visible worsening.

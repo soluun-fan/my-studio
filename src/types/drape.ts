@@ -113,8 +113,6 @@ export type DrapeState = {
   /** How each particle moved in the last substep. */
   moved: Float64Array;
   inverseMass: Float64Array;
-  /** `inverseMass`, but 0 for points the body pushed last substep: the stretch limit may not drag those into it. */
-  limitMass: Float64Array;
   isBodice: Uint8Array;
   grain: GrainConstraints;
   /** How many times harder than the cloth's usual friction each particle holds on to the body (elastic bands). */
