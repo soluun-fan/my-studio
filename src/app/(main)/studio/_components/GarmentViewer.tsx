@@ -1,11 +1,12 @@
 "use client";
 
-import type { FabricId } from "@/types/fabric";
+import type { FabricDye, FabricId } from "@/types/fabric";
 
 import { ContactShadows, OrbitControls } from "@react-three/drei";
 import { Canvas } from "@react-three/fiber";
 import { useMemo, useRef } from "react";
 import type { ComponentRef } from "react";
+import { NeutralToneMapping } from "three";
 import { FABRIC_PRESETS } from "@/lib/cloth/fabricPresets";
 import { VIEWER } from "@/lib/constants";
 import type { DrapedGarment } from "@/types/drape";
@@ -21,6 +22,7 @@ import DepthShading from "./DepthShading";
 import GarmentModel from "./GarmentModel";
 import LiveGarment from "./LiveGarment";
 import MannequinModel from "./MannequinModel";
+import StudioFloor from "./StudioFloor";
 import StudioLights from "./StudioLights";
 
 type GarmentViewerProps = {
@@ -28,7 +30,7 @@ type GarmentViewerProps = {
   scene: { spec: GarmentSpec; mannequin: MannequinSettings; body: MannequinMesh | null; garment: DrapedGarment | null };
   /** Live cloth to draw instead of the finished garment, while it is simulated. */
   live: LiveClothLink | null;
-  fabricHex: string;
+  dye: FabricDye;
   material: FabricId;
   view: CameraView;
   viewRequest: number;
@@ -39,14 +41,15 @@ type GarmentViewerProps = {
 };
 
 export default function GarmentViewer(props: GarmentViewerProps) {
-  const { scene, live, fabricHex, material, view, viewRequest } = props;
+  const { scene, live, dye, material, view, viewRequest } = props;
   const { garment } = scene;
   const { spec, body } = live?.request ?? scene;
-  const { display } = live?.request.wearer.mannequin ?? scene.mannequin;
-  const frame = useMemo(() => garmentFrame(spec), [spec]);
+  const { display, kind } = live?.request.wearer.mannequin ?? scene.mannequin;
+  const frame = useMemo(() => garmentFrame(spec, kind), [spec, kind]);
   // Drawn while the server drapes the first garment, not after it.
-  const cloth = useFabricTextures(FABRIC_PRESETS[material].weave, fabricHex);
-  const rib = useFabricTextures("rib", fabricHex);
+  const cloth = useFabricTextures(FABRIC_PRESETS[material].weave, dye);
+  // Bands are knitted plain, in the cloth's colour.
+  const rib = useFabricTextures("rib", { ...dye, print: "plain" });
   const controls = useRef<ComponentRef<typeof OrbitControls>>(null);
   const centerY = (frame.topY + frame.bottomY) / 2;
   const isDetail = view === "detail" && !props.isExploded;
@@ -56,7 +59,7 @@ export default function GarmentViewer(props: GarmentViewerProps) {
       shadows="percentage"
       dpr={[1, 2]}
       camera={{ position: cameraPosition("front", centerY), fov: VIEWER.fov, near: 0.008, far: 20 }}
-      gl={{ antialias: true, preserveDrawingBuffer: false }}
+      gl={{ antialias: true, preserveDrawingBuffer: false, toneMapping: NeutralToneMapping }}
     >
       <StudioLights />
       {/* Pieces laid flat and the tightness map must show their own colours only. */}
@@ -76,6 +79,7 @@ export default function GarmentViewer(props: GarmentViewerProps) {
           onPick={props.onPick}
         />
       )}
+      <StudioFloor />
       <ContactShadows position={[0, 0.001, 0]} opacity={0.55} scale={2.4} blur={2.6} far={1.8} />
 
       <OrbitControls

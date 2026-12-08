@@ -1,4 +1,5 @@
 import { constructionText } from "./constructionText";
+import { customizeText } from "./customizeText";
 
 export const studioText = {
   construction: constructionText,
@@ -25,17 +26,7 @@ export const studioText = {
     found: "Found",
     presets: "Or start from a model",
   },
-  customize: {
-    garment: "Garment",
-    garmentName: "Knit T-shirt",
-    kinds: { tee: "T-shirt", dress: "Dress", skirt: "Skirt", pants: "Trousers" },
-    fit: "Fit",
-    neckline: "Neckline",
-    seamAllowance: "Seam allowance",
-    fabric: "Fabric colour",
-    fabricHint: "Only changes the 3D preview.",
-    fabricColors: { oat: "Oat", white: "White", sage: "Sage", lilac: "Lilac", terracotta: "Terracotta", navy: "Navy", indigo: "Indigo", black: "Black" },
-  },
+  customize: customizeText,
   material: {
     label: "Material",
     hint: "Drape preview only. This sewing pattern is drafted for knits; woven fabrics need a different pattern.",

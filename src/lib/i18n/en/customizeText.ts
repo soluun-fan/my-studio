@@ -1,0 +1,15 @@
+export const customizeText = {
+  garment: "Garment",
+  garmentName: "Knit T-shirt",
+  kinds: { tee: "T-shirt", dress: "Dress", skirt: "Skirt", pants: "Trousers" },
+  fit: "Fit",
+  neckline: "Neckline",
+  seamAllowance: "Seam allowance",
+  fabric: "Fabric colour",
+  fabricHint: "Only changes the 3D preview.",
+  fabricColors: { oat: "Oat", white: "White", sage: "Sage", lilac: "Lilac", terracotta: "Terracotta", navy: "Navy", indigo: "Indigo", black: "Black", red: "Red", mustard: "Mustard", forest: "Forest green" },
+  ownColor: "Choose your own colour",
+  print: "Pattern",
+  printColor: "Pattern colour",
+  prints: { plain: "Plain", stripes: "Stripes", pinstripe: "Pinstripe", gingham: "Gingham", tartan: "Tartan", dots: "Dots", meander: "Alkhan khee" },
+};

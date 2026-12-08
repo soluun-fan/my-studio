@@ -2,6 +2,12 @@ import type { Texture } from "three";
 
 export type FabricId = "jersey" | "poplin" | "linen" | "denim" | "wool" | "silk" | "satin";
 
+/** A cloth's pattern in its second colour. "meander" is the Mongolian alkhan khee (hammer ornament). */
+export type FabricPrint = "plain" | "stripes" | "pinstripe" | "gingham" | "tartan" | "dots" | "meander";
+
+/** A cloth's colours: its dye, its pattern and the pattern's colour (#rrggbb). */
+export type FabricDye = { hex: string; print: FabricPrint; printHex: string };
+
 /** Surface structure drawn into the fabric textures ("rib" is the 1×1 rib knit of the neckband). */
 export type FabricWeave = "knit" | "rib" | "poplin" | "linen" | "twill" | "flannel" | "silk" | "satin";
 

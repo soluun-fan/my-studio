@@ -1,5 +1,6 @@
 import type { Dictionary } from "@/types/i18n";
 import { constructionText } from "./constructionText";
+import { customizeText } from "./customizeText";
 
 export const studioText: Dictionary["studio"] = {
   construction: constructionText,
@@ -26,17 +27,7 @@ export const studioText: Dictionary["studio"] = {
     found: "Танисан",
     presets: "Эсвэл бэлэн загвараас эхлэх",
   },
-  customize: {
-    garment: "Хувцас",
-    garmentName: "Сүлжмэл подволк",
-    kinds: { tee: "Подволк", dress: "Даашинз", skirt: "Юбка", pants: "Өмд" },
-    fit: "Тохирц",
-    neckline: "Зах",
-    seamAllowance: "Оёдлын нэмэгдэл",
-    fabric: "Даавууны өнгө",
-    fabricHint: "Зөвхөн 3D харагдацад нөлөөлнө.",
-    fabricColors: { oat: "Овъёос", white: "Цагаан", sage: "Саарал ногоон", lilac: "Голт бор", terracotta: "Тоосгон улаан", navy: "Хар хөх", indigo: "Индиго", black: "Хар" },
-  },
+  customize: customizeText,
   material: {
     label: "Даавууны төрөл",
     hint: "Зөвхөн унжилтын харагдац. Энэ эсгүүр сүлжмэл даавуунд зориулагдсан; нэхмэл даавуунд өөр эсгүүр хэрэгтэй.",

@@ -3,9 +3,9 @@ import type { LiveClothLink } from "../_features/LiveClothLink";
 import { useLiveArms } from "../_features/useLiveArms";
 import { useMannequinGeometry } from "../_features/useMannequinGeometry";
 
-const LINEN = { color: "#d8d3c8", roughness: 0.95 };
-/** A neutral, matte skin-like finish for the body. */
-const SKIN = { color: "#cfae96", roughness: 0.7 };
+const LINEN = { color: "#e9e4d9", roughness: 0.95 };
+/** A shop mannequin's matte lacquer for the body: pale and neutral, so the eye goes to the garment and every dye shows true beside it. */
+const LACQUER = { color: "#e7e3de", roughness: 0.55 };
 const WOOD = "#6e4b30";
 const METAL = "#2b2b2b";
 
@@ -17,7 +17,7 @@ export default function MannequinModel({ mesh, live }: { mesh: MannequinMesh; li
   return (
     <group>
       <mesh geometry={geometry} castShadow receiveShadow>
-        <meshStandardMaterial {...(bottomEnd ? LINEN : SKIN)} />
+        <meshStandardMaterial {...(bottomEnd ? LINEN : LACQUER)} />
       </mesh>
       {neckEnd && (
         <mesh position={[neckEnd.x, neckEnd.y + 0.009, neckEnd.z]} scale={[neckEnd.halfWidth, 1, neckEnd.halfDepth]} castShadow>

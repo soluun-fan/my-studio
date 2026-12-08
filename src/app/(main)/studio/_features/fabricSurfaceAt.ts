@@ -24,8 +24,8 @@ function knit(u: number, v: number, isRib: boolean): FabricSurface {
   const leg = Math.min(Math.abs(across - 0.5 + spread), Math.abs(across - 0.5 - spread));
   let height = Math.exp(-((leg / 0.12) ** 2)) * (0.65 + 0.35 * Math.sin(Math.PI * down));
   const fleck = noise(u, v, 0.25, 0.5, 11);
-  let tone = 0.84 + 0.16 * height + 0.12 * (fleck - 0.5) + 0.05 * (noise(u, v, 8, 8, 12) - 0.5)
-    + 0.03 * (yarnRandom(Math.floor(v / course), course, 13) - 0.5);
+  let tone = 0.84 + 0.16 * height + 0.12 * (fleck - 0.5) + 0.012 * (noise(u, v, 8, 8, 12) - 0.5)
+    + 0.012 * (yarnRandom(Math.floor(v / course), course, 13) - 0.5);
   if (isRib && column % 2 === 1) { height *= 0.3; tone *= 0.8; }
   return { height, tone, weft: 0, rough: 0.85 + 0.15 * (1 - height) };
 }

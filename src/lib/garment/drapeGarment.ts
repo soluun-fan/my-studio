@@ -17,6 +17,7 @@ export function drapeGarment(request: DrapeRequest): DrapedGarment {
       flat: rounded(part.flat),
       uv: rounded(part.uv),
       tightness: part.tightness.map((value) => Math.round(value * 100) / 100),
+      trim: { ...part.trim, lines: rounded(part.trim.lines) },
       stitches: part.stitches.map(rounded),
       patternLines: part.patternLines.map((line) => ({ ...line, points: rounded(line.points) })),
     })),

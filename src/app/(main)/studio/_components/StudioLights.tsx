@@ -15,9 +15,9 @@ export default function StudioLights() {
   useLightsFollowView(rig);
   return (
     <>
-      <hemisphereLight args={["#ffffff", "#6a6a6a", 0.5]} />
+      <hemisphereLight args={["#ffffff", "#8a8a8a", 0.75]} />
       {/* What shiny cloth mirrors: broad soft boxes. Small ones showed on satin as thin white lines. */}
-      <Environment resolution={256} frames={1} environmentIntensity={0.45}>
+      <Environment resolution={256} frames={1} environmentIntensity={0.6}>
         <Lightformer position={[-4, 3, 3]} scale={[5, 6, 1]} intensity={1.6} target={[0, 1, 0]} />
         <Lightformer position={[5, 1.5, 1]} scale={[3, 6, 1]} intensity={0.7} target={[0, 1, 0]} />
         <Lightformer position={[0, 6, 0]} scale={[6, 6, 1]} intensity={0.8} target={[0, 1, 0]} />
@@ -27,7 +27,7 @@ export default function StudioLights() {
         {/* Bias ≈ 4 mm: the inside of a piece faces away from its normal, so normalBias pushes it into its own shadow there. */}
         <directionalLight
           position={[-2.6, 2.7, 1.9]}
-          intensity={2.5}
+          intensity={3.7}
           castShadow
           shadow-mapSize={[2048, 2048]}
           shadow-radius={5}

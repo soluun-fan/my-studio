@@ -1,4 +1,4 @@
-import type { FabricId } from "@/types/fabric";
+import type { FabricDye, FabricId } from "@/types/fabric";
 import dynamic from "next/dynamic";
 import { useState } from "react";
 import { useDictionary } from "@/lib/i18n/useDictionary";
@@ -20,7 +20,7 @@ const GarmentViewer = dynamic(() => import("./GarmentViewer"), { ssr: false, loa
 
 type GarmentPanelProps = {
   spec: GarmentSpec;
-  fabricHex: string;
+  dye: FabricDye;
   material: FabricId;
   mannequin: MannequinSettings;
   construction?: "ruffle";
@@ -32,7 +32,7 @@ type GarmentPanelProps = {
   };
 };
 
-export default function GarmentPanel({ spec, fabricHex, material, mannequin, selection, construction }: GarmentPanelProps) {
+export default function GarmentPanel({ spec, dye, material, mannequin, selection, construction }: GarmentPanelProps) {
   const t = useDictionary();
   const camera = useCameraView();
   const { scene, isFitting, hasFailed, retry } = useDrapedGarment(spec, material, mannequin, construction);
@@ -58,7 +58,7 @@ export default function GarmentPanel({ spec, fabricHex, material, mannequin, sel
           scene={scene}
           live={live.link}
           material={material}
-          fabricHex={fabricHex}
+          dye={dye}
           view={camera.view}
           viewRequest={camera.request}
           isExploded={selection.isExploded}

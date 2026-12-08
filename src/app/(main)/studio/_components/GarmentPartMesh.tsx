@@ -25,6 +25,8 @@ const HOVER_OUTLINE = "#3a3a3a";
 /** Outline shells (m), thinner than the drape's 4 mm cloth-to-cloth gap so they never poke through neighbouring cloth. */
 const SELECTED_WIDTH = 0.0028;
 const HOVER_WIDTH = 0.0018;
+/** Threads are drawn as if this many depth steps (about 2 mm) nearer, so they do not sink into the rounded cloth. */
+const THREAD_OFFSET = -30;
 const DRAG_TOLERANCE_PX = 5;
 
 /** One clickable fabric part with a hover/selected outline, its stitching (sewn) and its seam/cut lines (flat). */
@@ -67,7 +69,7 @@ export default function GarmentPartMesh({ part, fabric, textures, isInspecting, 
       </mesh>
       <group userData={{ showWhen: "sewn" }}>
         {part.stitches.map((points, index) => (
-          <Line key={index} points={points} color={thread} lineWidth={0.6} dashed dashSize={0.003} gapSize={0.0015} />
+          <Line key={index} points={points} color={thread} lineWidth={0.8} dashed dashSize={0.003} gapSize={0.0012} polygonOffset polygonOffsetUnits={THREAD_OFFSET} />
         ))}
       </group>
       <group userData={{ showWhen: "flat" }} visible={false}>

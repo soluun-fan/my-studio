@@ -2,6 +2,7 @@ import type { SelfContact } from "./contact";
 import type { FabricId, FabricPreset } from "./fabric";
 import type { GarmentPart, MannequinSettings } from "./garment3d";
 import type { GarmentSpec } from "./pattern";
+import type { ClothTrim } from "./trim";
 import type { BandStay, InternalMesh, MeshFold, StayLengths } from "./construction";
 
 /** One garment to drape: everything its shape on the mannequin depends on (colour does not). */
@@ -16,6 +17,7 @@ export type DrapedPart = Pick<GarmentPart, "key" | "pieceId" | "finish" | "offse
   /** How tight the cloth is at each point: 0 as cut, 1 stretched round the body by 10% or more. */
   tightness: number[];
   index: number[];
+  trim: ClothTrim;
   stitches: number[][];
   patternLines: { points: number[]; isCut: boolean }[];
 };

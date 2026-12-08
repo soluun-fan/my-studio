@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { FABRIC_PRINTS } from "@/lib/cloth/fabricPrints";
 import { GARMENT_KINDS } from "@/lib/constants";
 import { KIND_MEASUREMENT_FIELDS } from "@/lib/pattern/kindMeasurementFields";
 import type { MeasurementKey } from "@/types/pattern";
@@ -10,7 +11,9 @@ const measurement = (key: MeasurementKey) => {
   return z.number().min(Math.min(...fields.map((field) => field.min))).max(Math.max(...fields.map((field) => field.max)));
 };
 
-/** What the studio keeps in browser storage: the garment spec and the fabric colour picked by hand (null: each fabric's own colour). */
+const color = z.string().regex(/^#[0-9a-f]{6}$/i).nullable();
+
+/** What the studio keeps in browser storage: the garment spec, the fabric colour picked by hand (null: each fabric's own colour), and the pattern with its colour (designs saved earlier have none). */
 export const savedDesignSchema = z.object({
   spec: z.object({
     kind: z.enum(GARMENT_KINDS).optional(),
@@ -27,7 +30,12 @@ export const savedDesignSchema = z.object({
       seamAllowance: z.union([z.literal(1), z.literal(1.5)]),
     }),
   }),
-  fabricHex: z.string().regex(/^#[0-9a-f]{6}$/i).nullable(),
+  fabricHex: color,
+  print: z.enum(FABRIC_PRINTS).default("plain"),
+  printHex: color.default(null),
 });
 
 export type SavedDesign = z.infer<typeof savedDesignSchema>;
+
+/** The colours and pattern picked by hand. */
+export type PickedDye = Omit<SavedDesign, "spec">;

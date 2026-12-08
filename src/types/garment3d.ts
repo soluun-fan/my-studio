@@ -22,8 +22,11 @@ export type ArmRig = {
   radii: { deltoid: number; bicep: number; elbow: number; forearm: number; wrist: number };
 };
 
-/** Heights (world m) the camera needs: the garment's top and bottom, and the patch its fabric close-up shows. */
-export type ViewerFrame = { topY: number; bottomY: number; detailY: number };
+/**
+ * What the camera needs to frame a garment (world m): the height of its top, its bottom and the patch its fabric close-up
+ * shows, how much of the mannequin above it belongs in the picture, and how wide it is.
+ */
+export type ViewerFrame = { topY: number; bottomY: number; detailY: number; headroom: number; width: number };
 
 export type ViewMode = "3d" | "pattern" | "split";
 

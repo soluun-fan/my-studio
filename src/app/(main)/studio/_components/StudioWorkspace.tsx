@@ -40,15 +40,15 @@ export default function StudioWorkspace({ initialSpec, initialPrompt, restoreSav
   const { mannequin, changeMannequin } = useMannequinSettings();
   const selection = usePieceSelection();
   const { setSpec } = studio;
-  const { setFabricHex } = fabric;
+  const { setPicked } = fabric;
   const restoreDesign = useCallback(
-    (design: SavedDesign) => {
-      setSpec(design.spec);
-      setFabricHex(design.fabricHex);
+    ({ spec, ...picked }: SavedDesign) => {
+      setSpec(spec);
+      setPicked(picked);
     },
-    [setSpec, setFabricHex],
+    [setSpec, setPicked],
   );
-  const saveStatus = useDesignAutosave({ spec: studio.spec, fabricHex: fabric.pickedHex, shouldRestore: restoreSaved, onRestore: restoreDesign });
+  const saveStatus = useDesignAutosave({ spec: studio.spec, picked: fabric.picked, shouldRestore: restoreSaved, onRestore: restoreDesign });
   const details = pieceDetails(studio.pattern, selection.selectedPiece);
   const body = useBodyProfile();
 
@@ -76,17 +76,17 @@ export default function StudioWorkspace({ initialSpec, initialPrompt, restoreSav
             mannequin={mannequin}
             onMaterial={setMaterial}
             onMannequin={changeMannequin}
-            fabricHex={fabric.fabricHex}
+            dye={fabric.dye}
             analyzer={analyzer}
             wearer={body.profile?.wearer ?? null}
             onKind={studio.setKind}
             onMeasurement={studio.setMeasurement}
             onOpenMeasureDialog={body.openDialog}
             onStyle={studio.setStyle}
-            onFabric={fabric.setFabricHex}
+            onDye={fabric.changeDye}
           />
           <div className="relative flex flex-col lg:min-h-0 lg:flex-row lg:divide-x lg:divide-line">
-            {viewMode !== "pattern" && <GarmentPanel mannequin={mannequin} material={material} spec={studio.spec} fabricHex={fabric.fabricHex} selection={selection} />}
+            {viewMode !== "pattern" && <GarmentPanel mannequin={mannequin} material={material} spec={studio.spec} dye={fabric.dye} selection={selection} />}
             <PatternCanvas
               pattern={studio.pattern}
               material={material}
