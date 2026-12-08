@@ -6,7 +6,7 @@ const MOST_WORKERS = 4;
 /** An idle worker is kept this long (ms): a warm one drapes faster, but holds memory. */
 const IDLE_MS = 60_000;
 /** A drape takes seconds; a worker silent for this long (ms) is stuck and is replaced. */
-const STUCK_MS = 60_000;
+const STUCK_MS = 120_000;
 
 /** A few server threads that drape garments (or make mannequins), started when needed and closed after a minute without work. */
 export class DrapeWorkerPool<Request> {

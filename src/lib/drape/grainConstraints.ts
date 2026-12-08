@@ -8,13 +8,16 @@ import { grainStrain } from "./grainStrain";
  */
 const RIB_WEFT_STIFFNESS = 15;
 const RIB_WEFT_LIMIT = 1.5;
+/** Waist elastic pulls about 4 N at a tenth longer (30 mm wide, both plies of the band counted) and stretches far past the hips. */
+const ELASTIC_WEFT_STIFFNESS = 700;
+const ELASTIC_WEFT_LIMIT = 1.8;
 
 /**
  * Builds the per-triangle grain constraints from the flat pattern. Compliance is 1 / (stiffness × area × plies), the
  * XPBD form of an energy ½·k·A·C², so the cloth behaves the same at any particle distance.
  */
 export function grainConstraints(mesh: DrapeMesh, fabric: FabricPreset): GrainConstraints {
-  const { triangles, corners, layers, isRib, positions } = mesh;
+  const { triangles, corners, layers, isRib, isElastic, positions } = mesh;
   const count = triangles.length / 3;
   const restInverse = new Float64Array(count * 4);
   const compliance = new Float64Array(count * 3);
@@ -38,10 +41,13 @@ export function grainConstraints(mesh: DrapeMesh, fabric: FabricPreset): GrainCo
     const area = Math.abs(determinant) / 2;
     const plies = (layers[i0] + layers[i1] + layers[i2]) / 3;
     const rib = isRib[i0] && isRib[i1] && isRib[i2];
-    const weft = rib ? RIB_WEFT_STIFFNESS : fabric.weftStiffness;
+    const elastic = isElastic && isElastic[i0] && isElastic[i1] && isElastic[i2];
+    const weft = elastic ? ELASTIC_WEFT_STIFFNESS : rib ? RIB_WEFT_STIFFNESS : fabric.weftStiffness;
     compliance.set([weft, fabric.warpStiffness, fabric.shearStiffness].map((k) => 1 / (k * area * plies)), t * 3);
     start.set(grainStrain(positions, i0, i1, i2, restInverse, t * 4), t * 3);
-    limit.set([rib ? RIB_WEFT_LIMIT : fabric.weftLimit, fabric.warpLimit], t * 2);
+    // Elastic pulls from the first moment: a band eased in slides down before it grips.
+    if (elastic) start[t * 3] = 1;
+    limit.set([elastic ? ELASTIC_WEFT_LIMIT : rib ? RIB_WEFT_LIMIT : fabric.weftLimit, fabric.warpLimit], t * 2);
     top[t] = Math.max(positions[i0 * 3 + 1], positions[i1 * 3 + 1], positions[i2 * 3 + 1]);
   }
   return {

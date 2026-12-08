@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { FABRIC_PRESETS } from "@/lib/cloth/fabricPresets";
 import { createDrapeState } from "@/lib/drape/createDrapeState";
+import { hashTriangles } from "@/lib/drape/hashTriangles";
 import { meshRings } from "@/lib/drape/meshRings";
 import { selfCollide } from "@/lib/drape/selfCollide";
 import type { DrapeMesh } from "@/types/drape";
@@ -29,6 +30,7 @@ describe("cloth-on-cloth contact", () => {
 
   it("holds cloth that comes too close off the other cloth, on the side it came from", () => {
     const state = createDrapeState(stackedSquares(0.003), FABRIC_PRESETS.jersey);
+    hashTriangles(state.positions, state.grain.triangles, state.contact);
     selfCollide(state);
     const height = (offset: number) => [1, 4, 7, 10].map((k) => state.positions[offset + k]);
     // Corrections are shared with the lower cloth, which tilts a little as each point is handled in turn.
@@ -38,6 +40,7 @@ describe("cloth-on-cloth contact", () => {
   it("pushes a point that passed through this substep back to its own side", () => {
     const state = createDrapeState(stackedSquares(0.003), FABRIC_PRESETS.jersey);
     state.positions[13] = -0.002;
+    hashTriangles(state.positions, state.grain.triangles, state.contact);
     selfCollide(state);
     const below = Math.max(...[1, 4, 7, 10].map((k) => state.positions[k]));
     expect(state.positions[13] - below).toBeGreaterThan(0.001);

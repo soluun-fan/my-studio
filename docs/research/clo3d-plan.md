@@ -1,7 +1,7 @@
 # Replicating CLO 3D: what the frames show, where we stand, what to build in which order
 
-Written 2026-12-08 after the owner's decision to follow CLO closely instead of fixing the tee piecemeal. **Proposal: not
-approved yet.** Sources: the frame sheets in `clo3d-frames.md`, our notes in `clo3d.md` and `garment-simulation.md`.
+Written 2026-12-08 after the owner's decision to follow CLO closely instead of fixing the tee piecemeal. **Approved by
+the owner on 2026-12-08, all stages in one go.** Sources: the frame sheets in `clo3d-frames.md`, our notes in `clo3d.md` and `garment-simulation.md`.
 `clo3d-engine.md` was empty when this was written; the engine choices below must be checked against it.
 
 **What "replicate" means here:** the same way of working and the same cloth behaviour, built by us. Not CLO's code, avatars,

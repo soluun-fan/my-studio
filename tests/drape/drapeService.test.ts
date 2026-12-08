@@ -27,38 +27,38 @@ const stay = () => new AbortController().signal;
 const names = () => jobs.map((job) => `${job.request.spec.measurements.chest}-${job.request.fabric}`);
 
 describe("drape service", () => {
-  let getDrapedTee: typeof import("@/app/(main)/studio/_features/getDrapedTee").getDrapedTee;
+  let getDrapedGarment: typeof import("@/app/(main)/studio/_features/getDrapedGarment").getDrapedGarment;
   beforeEach(async () => {
     jobs.length = 0;
     vi.resetModules();
-    ({ getDrapedTee } = await import("@/app/(main)/studio/_features/getDrapedTee"));
+    ({ getDrapedGarment } = await import("@/app/(main)/studio/_features/getDrapedGarment"));
   });
 
   it("drapes a garment once for everyone who asks, with the form shown or hidden", async () => {
-    const answers = [getDrapedTee(request(90), stay()), getDrapedTee(request(90), stay()), getDrapedTee(request(90, "jersey", "none"), stay())];
+    const answers = [getDrapedGarment(request(90), stay()), getDrapedGarment(request(90), stay()), getDrapedGarment(request(90, "jersey", "none"), stay())];
     expect(names()).toEqual(["90-jersey"]);
     jobs[0].finish();
     expect(await Promise.all(answers)).toEqual(["90-jersey", "90-jersey", "90-jersey"]);
   });
 
   it("then drapes the other fabrics ahead, keeping a worker free, so choosing one is immediate", async () => {
-    const first = getDrapedTee(request(90), stay());
+    const first = getDrapedGarment(request(90), stay());
     jobs[0].finish();
     await first;
     await vi.waitFor(() => expect(jobs.length).toBe(2));
     for (let k = 1; k <= 6; k++) { await vi.waitFor(() => expect(jobs.length).toBe(k + 1)); jobs[k].finish(); }
     expect(new Set(names()).size).toBe(7);
-    expect(await getDrapedTee(request(90, "silk"), stay())).toBe("90-silk");
+    expect(await getDrapedGarment(request(90, "silk"), stay())).toBe("90-silk");
     expect(jobs.length).toBe(7);
   });
 
   it("drops a garment nobody waits for any more, and starts the newest choice first", async () => {
-    void getDrapedTee(request(90), stay());
-    void getDrapedTee(request(91), stay());
+    void getDrapedGarment(request(90), stay());
+    void getDrapedGarment(request(91), stay());
     const left = new AbortController();
-    const dropped = getDrapedTee(request(92), left.signal);
-    void getDrapedTee(request(93), stay());
-    void getDrapedTee(request(94), stay());
+    const dropped = getDrapedGarment(request(92), left.signal);
+    void getDrapedGarment(request(93), stay());
+    void getDrapedGarment(request(94), stay());
     left.abort();
     await expect(dropped).rejects.toThrow();
     jobs[0].finish();
@@ -66,17 +66,17 @@ describe("drape service", () => {
   });
 
   it("forgets a failed drape, so trying again works", async () => {
-    const failed = getDrapedTee(request(90), stay());
+    const failed = getDrapedGarment(request(90), stay());
     jobs[0].fail();
     await expect(failed).rejects.toThrow("stopped");
-    const again = getDrapedTee(request(90), stay());
+    const again = getDrapedGarment(request(90), stay());
     jobs[1].finish();
     expect(await again).toBe("90-jersey");
   });
 
   it("turns visitors away when the queue is full instead of piling up work", async () => {
-    for (let chest = 71; chest < 71 + SIZE + 24; chest++) void getDrapedTee(request(chest), stay());
-    expect(await getDrapedTee(request(120), stay())).toBeNull();
+    for (let chest = 71; chest < 71 + SIZE + 24; chest++) void getDrapedGarment(request(chest), stay());
+    expect(await getDrapedGarment(request(120), stay())).toBeNull();
   });
 
   it("only accepts the studio's own choices", () => {
