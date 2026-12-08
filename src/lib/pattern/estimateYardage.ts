@@ -1,5 +1,6 @@
 import { CM_PER_YARD, FABRIC_WIDTH_CM } from "@/lib/constants";
 import type { DraftedPattern, YardageEstimate } from "@/types/pattern";
+import { packOnFoldedFabric } from "./packOnFoldedFabric";
 
 const SHRINK_AND_SQUARING = 1.1;
 const EXTRA_CM = 10;
@@ -9,6 +10,8 @@ const EXTRA_CM = 10;
  * the sleeve pair goes beside them if it fits, otherwise below. Adds 10% for shrinkage.
  */
 export function estimateYardage(pattern: DraftedPattern): YardageEstimate {
+  const hasSleeve = pattern.pieces.some((piece) => piece.id === "sleeve");
+  if (!hasSleeve) return toEstimate(packOnFoldedFabric(pattern.pieces) * SHRINK_AND_SQUARING + EXTRA_CM);
   const size = (id: string) => {
     const piece = pattern.pieces.find((p) => p.id === id);
     if (!piece) return { width: 0, height: 0 };
@@ -24,7 +27,10 @@ export function estimateYardage(pattern: DraftedPattern): YardageEstimate {
   const sleeveFitsBeside = sleeve.width <= spareWidth && sleeve.height <= bodiceLength;
   const sleeveLength = sleeveFitsBeside ? 0 : sleeve.width <= foldedWidth ? sleeve.height : sleeve.height * 2;
 
-  const lengthCm = (bodiceLength + sleeveLength) * SHRINK_AND_SQUARING + EXTRA_CM;
+  return toEstimate((bodiceLength + sleeveLength) * SHRINK_AND_SQUARING + EXTRA_CM);
+}
+
+function toEstimate(lengthCm: number): YardageEstimate {
   return {
     fabricWidthCm: FABRIC_WIDTH_CM,
     lengthCm,

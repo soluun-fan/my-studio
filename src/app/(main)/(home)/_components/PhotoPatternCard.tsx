@@ -13,7 +13,7 @@ type PhotoPatternCardProps = { text: Dictionary["photo"]; examples: { href: stri
 
 const FIELD = "w-full rounded-xl border border-line-strong bg-surface px-4 text-[14px] text-ink outline-none placeholder:text-ink-3 focus:border-accent";
 
-/** Hero card: drop a tee photo (or a link, or a description) and the AI opens the studio with that pattern. */
+/** Hero card: drop a tee photo or describe it, then open the studio with the drafted pattern. */
 export default function PhotoPatternCard({ text, examples }: PhotoPatternCardProps) {
   const card = usePhotoToPattern();
   const isBusy = card.status !== "idle";
@@ -32,20 +32,6 @@ export default function PhotoPatternCard({ text, examples }: PhotoPatternCardPro
 
       {card.tab === "photo" && (
         <PhotoDropArea previewUrl={card.previewUrl} onFile={card.choose} onRemove={card.removePhoto} text={text} />
-      )}
-      {card.tab === "link" && (
-        <label className="block space-y-2">
-          <span className="text-[13px] font-medium text-ink">{text.linkLabel}</span>
-          <input
-            type="url"
-            inputMode="url"
-            value={card.link}
-            onChange={(event) => card.setLink(event.target.value)}
-            placeholder={text.linkPlaceholder}
-            className={`${FIELD} h-12`}
-          />
-          <span className="block text-[12px] text-ink-3">{text.linkHint}</span>
-        </label>
       )}
       {card.tab === "describe" && (
         <label className="block space-y-2">

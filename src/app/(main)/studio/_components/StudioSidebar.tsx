@@ -1,7 +1,8 @@
 import type { FabricId } from "@/types/fabric";
 import type { MannequinSettings } from "@/types/garment3d";
 import { useState } from "react";
-import type { GarmentSpec, MeasurementKey, PromptTag, SewingStep, StyleOptions, Wearer, YardageEstimate } from "@/types/pattern";
+import { garmentKind } from "@/lib/pattern/garmentKind";
+import type { GarmentKind, GarmentSpec, MeasurementKey, PromptTag, SewingStep, StyleOptions, Wearer, YardageEstimate } from "@/types/pattern";
 import CustomizePanel from "./CustomizePanel";
 import MeasurePanel from "./MeasurePanel";
 import PromptAnalyzer from "./PromptAnalyzer";
@@ -24,6 +25,7 @@ type StudioSidebarProps = {
     applyPreset: (spec: GarmentSpec, prompt: string) => void;
   };
   wearer: Wearer | null;
+  onKind: (kind: GarmentKind) => void;
   onMeasurement: (key: MeasurementKey, value: number) => void;
   onOpenMeasureDialog: () => void;
   onStyle: <K extends keyof StyleOptions>(key: K, value: StyleOptions[K]) => void;
@@ -34,6 +36,7 @@ type StudioSidebarProps = {
 
 export default function StudioSidebar(props: StudioSidebarProps) {
   const { spec, analyzer } = props;
+  const kind = garmentKind(spec);
   const [tab, setTab] = useState<SidebarTab>("measure");
 
   return (
@@ -51,10 +54,10 @@ export default function StudioSidebar(props: StudioSidebarProps) {
           />
         )}
         {tab === "customize" && (
-          <CustomizePanel material={props.material} onMaterial={props.onMaterial} mannequin={props.mannequin} onMannequin={props.onMannequin} style={spec.style} fabricHex={props.fabricHex} onChange={props.onStyle} onFabric={props.onFabric} />
+          <CustomizePanel kind={kind} onKind={props.onKind} material={props.material} onMaterial={props.onMaterial} mannequin={props.mannequin} onMannequin={props.onMannequin} style={spec.style} fabricHex={props.fabricHex} onChange={props.onStyle} onFabric={props.onFabric} />
         )}
-        {tab === "measure" && <MeasurePanel measurements={spec.measurements} wearer={props.wearer} onChange={props.onMeasurement} onOpenDialog={props.onOpenMeasureDialog} />}
-        {tab === "sewing" && <SewingPanel steps={props.steps} yardage={props.yardage} />}
+        {tab === "measure" && <MeasurePanel kind={kind} measurements={spec.measurements} wearer={props.wearer} onChange={props.onMeasurement} onOpenDialog={props.onOpenMeasureDialog} />}
+        {tab === "sewing" && <SewingPanel kind={kind} steps={props.steps} yardage={props.yardage} />}
       </div>
     </aside>
   );

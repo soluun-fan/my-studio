@@ -7,6 +7,8 @@ import { patternChecks } from "../_features/patternChecks";
 /** Floating note: armhole vs sleeve-cap length, so the user can see the sleeve fits (judged for the chosen fabric). */
 export default function FitNote({ pattern, material }: { pattern: DraftedPattern; material: FabricId }) {
   const t = useDictionary().studio.canvas;
+  // Garments without a sleeve have no cap to compare with the armhole.
+  if (pattern.sleeveCapLength === 0) return null;
   const { capEase, isCapEaseOk: isMatched } = patternChecks(pattern, material);
   const ease = `${capEase >= 0 ? "+" : ""}${capEase.toFixed(1)}`;
 

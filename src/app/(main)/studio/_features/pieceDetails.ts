@@ -9,7 +9,7 @@ export type PieceDetails = {
   fabricM2: number;
   dimensions: Dimension[];
   /** Seams this piece is sewn to, for checking the fit (cm). */
-  seams: { kind: "armholeAndCap"; armhole: number; cap: number } | { kind: "neckline"; length: number };
+  seams: { kind: "armholeAndCap"; armhole: number; cap: number } | { kind: "neckline"; length: number } | { kind: "none" };
 };
 
 const shoelaceArea = (points: Point[]) =>
@@ -27,7 +27,9 @@ export function pieceDetails(pattern: DraftedPattern, pieceId: PieceId | null): 
   const seams: PieceDetails["seams"] =
     piece.id === "neckband"
       ? { kind: "neckline", length: pattern.necklineLength }
-      : { kind: "armholeAndCap", armhole: pattern.armholeLength, cap: pattern.sleeveCapLength };
+      : pattern.sleeveCapLength > 0
+        ? { kind: "armholeAndCap", armhole: pattern.armholeLength, cap: pattern.sleeveCapLength }
+        : { kind: "none" };
 
   return {
     piece,
