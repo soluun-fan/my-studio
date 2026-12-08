@@ -90,13 +90,25 @@ The owner: physics and shadows of earlier versions were in part better. Side by 
 - **Colour:** `NeutralToneMapping` instead of the default filmic one, which greyed every dye; lights raised to match, so cloth shows its swatch's colour.
 - **Framing:** the camera keeps its distance and zooms (`viewerCameraPose` returns a field of view) until the garment fills the picture, whatever its shape.
 - **Seams, hems, edges:** `pieceTrim` gives every point its distance from and along the nearest seam and hem; `drawClothDetail` (shader) turns that into relief that
-  only the light shows: seam groove, allowance, hem step, stitch rows, puckers. Free edges get a 1.8 mm lip (`clothGeometry`). Finished and live cloth alike.
+  only the light shows: seam groove, stitch rows, puckers, and on the inside the edges of allowance and hem. Free edges get a 1.8 mm lip (`clothGeometry`). Finished and live cloth alike.
 - **Facets:** `roundedParts` splits each triangle in four on the cloth's curve, for drawing only. Simulated points stay put.
 - **Patterns:** `printShareAt` draws them into the fabric tile yarn by yarn, so a repeat must divide 64 mm. They follow grain and drape. Saved with the design.
 - **Form:** below the hips and up the neck it goes on as an even, soft column (`evenColumn`, `formBase`). The old stripes and ragged creases came from drawing the cut's uneven
   points on down, and from padding that stopped 1 cm below the hip. This is also the surface cloth falls on.
 - **Waiting:** other fabrics are draped ahead one at a time; three at once made the garment a visitor waits for take two thirds longer.
-- Checks: `tests/garment/clothLook.test.ts`.
+- **Hems that looked turned up (owner, 2026-12-09), two causes:** the step of the hem's second ply was drawn on the face (now inside only); and the form's upper arms were
+  full width for only 14.5 cm of a 20 cm sleeve, so its end stood 11–17° further out than the arm (male form). Arms now fill the sleeve (`UPPER_ARM` 0.8, flat end from
+  `roundRim`): 2–4°. The arm ends show below the hems. Letting arms hang lower (`ARM_HANG` 27, 22) gains 2° at most: the arm meets the body.
+  On the bare torso stiff sleeves (denim, linen, poplin) still stand out.
+- **Men's sleeve opening:** 32.3 cm flat against a 35.3 cm arm on the default tee, so the tightness map shows red there, as it did on whole arms.
+- **No grid in linen, wool, denim:** `evenTone` takes patches and streaks out of the 64 mm tile; `drawUnevenDye` puts streaks over the whole garment that do not repeat.
+- Checks: `tests/garment/clothLook.test.ts`, `tests/garment/fabricRepeat.test.ts`, `tests/drape/sleeveHang.test.ts`.
+
+### Finer cloth, tried and not kept (2026-12-09)
+
+The finished drape was cut again at 10 and 7.5 mm (each fine point placed in the coarse flat triangle it lies in) and settled 0.4–0.5 s. No crossings; 10 mm for 0.3 s costs 3–5 s
+more, 7.5 mm 12–18 s. Some tee folds got sharper, but armhole and neckband seams turned ragged, the silk dress clung between the legs and folds showed fine ripples.
+Find out first why seams crumple on the finer mesh (not traced).
 
 ### Edge contact (stage 4, 2026-12-09)
 

@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { drapedPartGeometry } from "@/app/(main)/studio/_features/drapedPartGeometry";
+import { drawClothDetail } from "@/app/(main)/studio/_features/drawClothDetail";
 import { drawFabric } from "@/app/(main)/studio/_features/drawFabric";
 import { garmentFrame } from "@/app/(main)/studio/_features/garmentFrame";
 import { printShareAt } from "@/app/(main)/studio/_features/printShareAt";
@@ -54,6 +55,25 @@ describe("cloth looks sewn (2026-12-09)", () => {
       const border = [...uses].filter(([, count]) => count === 1).flatMap(([edge]) => edge.split("-").map(Number));
       for (const v of border) expect(free.has(key(part.position, v)) || spots.get(key(part.position, v))! > 1).toBe(true);
     }
+  });
+});
+
+describe("hems are turned to the inside (2026-12-09: the fold was drawn on the face, like a cuff turned up)", () => {
+  const shader = { vertexShader: "", fragmentShader: "#include <bumpmap_pars_fragment>" } as Parameters<typeof drawClothDetail>[0];
+  drawClothDetail(shader);
+  // The shader's own arithmetic, read as JavaScript.
+  const code = shader.fragmentShader.slice(shader.fragmentShader.indexOf("float dent("))
+    .replace(/float (\w+)\(([^)]*)\) \{/g, (_, name: string, inputs: string) => `function ${name}(${inputs.replace(/(float|vec2|vec4) /g, "")}) {`).replace(/float (\w+) =/g, "const $1 =");
+  const smoothstep = (from: number, to: number, x: number) => { const t = Math.min(1, Math.max(0, (x - from) / (to - from))); return t * t * (3 - 2 * t); };
+  const mix = (a: number, b: number, share: number) => a + (b - a) * share;
+  const relief = new Function("smoothstep", "mix", "exp", "sin", "max", `${code}; return relief;`)(smoothstep, mix, Math.exp, Math.sin, Math.max) as
+    (trim: { x: number; y: number; z: number; w: number }, wide: number, steady: { x: number; y: number }, inside: number) => number;
+  const height = (hem: number, inside: number) => relief({ x: 0.06, y: 0, z: hem, w: 0 }, 0.0003, { x: 0, y: 0 }, inside);
+
+  it("the end of the turned-up cloth is a step inside the garment and does not show outside", () => {
+    expect(height(0.0235, 1) - height(0.03, 1)).toBeGreaterThan(0.0002);
+    expect(height(0.005, 1) - height(0.03, 1)).toBeGreaterThan(0.0004);
+    for (let hem = 0; hem < 0.05; hem += 0.0005) expect(height(hem, 0)).toBeLessThanOrEqual(height(0.05, 0) + 1e-6);
   });
 });
 
