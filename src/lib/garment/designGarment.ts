@@ -1,0 +1,16 @@
+import { garmentKind } from "@/lib/pattern/garmentKind";
+import type { GarmentDesign } from "@/types/garment";
+import type { Mannequin } from "@/types/mannequin";
+import type { DraftedPattern, GarmentSpec } from "@/types/pattern";
+import { pantsDesign } from "./pantsDesign";
+import { skirtDesign } from "./skirtDesign";
+import { topDesign } from "./topDesign";
+
+/** How the drafted pattern is cut, sewn and put on the mannequin. A new kind of garment needs only a design of its own here. */
+export function designGarment(spec: GarmentSpec, pattern: DraftedPattern, mannequin: Mannequin): GarmentDesign {
+  switch (garmentKind(spec)) {
+    case "skirt": return skirtDesign(spec, pattern, mannequin);
+    case "pants": return pantsDesign(spec, pattern, mannequin);
+    default: return topDesign(pattern, mannequin);
+  }
+}

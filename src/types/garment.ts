@@ -1,0 +1,39 @@
+import type { PieceId, Point } from "./pattern";
+
+/** One side of a flat piece (m, pattern coordinates, y down), in the direction it is sewn. */
+export type PieceEdge = { name: string; points: Point[]; /** The outline walks this edge backwards. */ isBackwards?: boolean };
+
+/** What a piece starts round, like CLO's arrangement shells: one shell round the whole trunk, a ring just round the body at the piece's own height, or an arm. */
+export type BodyPart = "trunk" | "ring" | "armLeft" | "armRight";
+
+/**
+ * Where a flat piece starts: wrapped, without stretching, round a body part. The pattern point `at` sits on the line at
+ * `turn` radians from that part's front (a sleeve's outside), at height `y` (world m; for an arm: m along it from the shoulder).
+ */
+export type Placement = { round: BodyPart; turn: number; at: Point; y: number; /** 1 when pattern x runs towards the body's left (+x) in front, −1 the other way. */ across: 1 | -1 };
+
+/** One cut piece of cloth. Two sleeves are two pieces of the same pattern piece. */
+export type GarmentPiece = {
+  key: string;
+  pieceId: PieceId;
+  edges: PieceEdge[];
+  placement: Placement;
+  finish: "fabric" | "band";
+  /** Edges with a turned-up hem. */
+  hems: string[];
+  /** Length (m) an elastic or rib holds the piece to along x; its own width when absent. */
+  elasticLength?: number;
+  /** Seam and cut line drawn on the piece when it lies flat (m). */
+  lines: { points: Point[]; isCut: boolean }[];
+};
+
+/** Two edges sewn together from start to start. When one is longer it is gathered evenly into the other. */
+export type GarmentSeam = { a: [piece: string, edge: string]; b: [piece: string, edge: string] };
+
+/** A garment as data: what is cut, what is sewn to what, and where each piece starts on the body. */
+export type GarmentDesign = {
+  pieces: GarmentPiece[];
+  seams: GarmentSeam[];
+  /** Below this height (world m) trunk cloth belongs between the arms and the body. */
+  underarmY: number;
+};

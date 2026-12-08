@@ -1,0 +1,47 @@
+import type { DrapeMesh } from "@/types/drape";
+import type { GarmentDesign, GarmentPiece } from "@/types/garment";
+import { HEM_TURN } from "@/lib/constants";
+import type { Point } from "@/types/pattern";
+import type { CutGarment } from "./cutGarment";
+
+const distanceTo = (line: Point[], { x, y }: Point) => line.reduce((best, b, i) => {
+  if (i === 0) return best;
+  const a = line[i - 1], dx = b.x - a.x, dy = b.y - a.y;
+  const t = Math.max(0, Math.min(1, ((x - a.x) * dx + (y - a.y) * dy) / (dx * dx + dy * dy || 1)));
+  return Math.min(best, Math.hypot(x - a.x - dx * t, y - a.y - dy * t));
+}, Infinity);
+
+/**
+ * The garment as cloth to simulate, from where its loose points are: still in separate pieces, or `isSewn`, with the points of
+ * each seam joined into one (halfway between them). Turned-up hems, bands and seams carry extra plies. Pieces not `isUsed`
+ * keep their points but have no cloth.
+ */
+export function clothOf({ pieces }: GarmentDesign, cut: CutGarment, loose: Float64Array, isSewn: boolean, isUsed: (piece: GarmentPiece) => boolean = () => true): DrapeMesh {
+  const count = isSewn ? cut.sewnCount : cut.looseCount;
+  const positions = new Float64Array(count * 3), shared = new Float64Array(count), layers = new Float64Array(count).fill(1);
+  const isBodice = new Uint8Array(count), isRib = new Uint8Array(count), isElastic = new Uint8Array(count);
+  const triangles: number[] = [], corners: number[] = [];
+  pieces.forEach((piece, k) => {
+    const panel = cut.panels[k];
+    const particle = (local: number) => (isSewn ? panel.particleOf[local] : cut.first[k] + local);
+    const hems = piece.edges.filter((edge) => piece.hems.includes(edge.name)).map((edge) => edge.points);
+    const xs = panel.points.map((point) => point.x);
+    const gather = piece.elasticLength ? piece.elasticLength / (Math.max(...xs) - Math.min(...xs)) : 1;
+    panel.points.forEach((point, local) => {
+      const v = particle(local);
+      for (let axis = 0; axis < 3; axis++) positions[v * 3 + axis] += loose[(cut.first[k] + local) * 3 + axis];
+      shared[v]++;
+      if (piece.finish === "band" || hems.some((hem) => distanceTo(hem, point) < HEM_TURN)) layers[v] = 2;
+      if (piece.placement.round === "trunk") isBodice[v] = 1;
+      if (piece.pieceId === "neckband") isRib[v] = 1;
+      if (piece.elasticLength) isElastic[v] = 1;
+    });
+    if (isUsed(piece)) for (const local of panel.triangles) { triangles.push(particle(local)); corners.push(panel.points[local].x * gather, panel.points[local].y); }
+  });
+  for (let v = 0; v < count; v++) {
+    for (let axis = 0; axis < 3; axis++) positions[v * 3 + axis] /= shared[v] || 1;
+    // Sewn seams carry their pressed allowances: an extra ply along the stitch line.
+    if (shared[v] > 1) layers[v] = Math.max(layers[v], 2);
+  }
+  return { positions, triangles: Uint32Array.from(triangles), corners: Float64Array.from(corners), layers, isBodice, isRib, isElastic, isSeam: Uint8Array.from(shared, (points) => (points > 1 ? 1 : 0)) };
+}

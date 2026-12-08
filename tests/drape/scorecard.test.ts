@@ -1,11 +1,14 @@
 import { describe, expect, it } from "vitest";
-import { DEFAULT_SPEC, DRAPE_SUBSTEP, STYLE_PRESETS } from "@/lib/constants";
+import { DEFAULT_SPEC, DRAPE_PARTICLE_DISTANCE, DRAPE_SUBSTEP, STYLE_PRESETS } from "@/lib/constants";
 import { buildMannequin } from "@/lib/mannequin/buildMannequin";
 import { draftPattern } from "@/lib/pattern/draftPattern";
-import { buildTeeDrape } from "@/app/(main)/studio/_features/buildTeeDrape";
+import { cutGarment } from "@/lib/garment/cutGarment";
+import { designGarment } from "@/lib/garment/designGarment";
+import { drapedParts } from "@/lib/garment/drapedParts";
+import { drapeGarment } from "@/lib/garment/drapeGarment";
+import { hemStitches } from "@/lib/garment/hemStitches";
+import { settleGarment } from "@/lib/garment/settleGarment";
 import { drapedPartGeometry } from "@/app/(main)/studio/_features/drapedPartGeometry";
-import { drapeTee } from "@/app/(main)/studio/_features/drapeTee";
-import { settleDrape } from "@/app/(main)/studio/_features/settleDrape";
 import type { DrapeRequest } from "@/types/drape";
 import { surfaceProbe } from "../cloth/surfaceProbe";
 import { underarmCrossings } from "./underarmCrossings";
@@ -19,13 +22,13 @@ const REQUESTS: [string, DrapeRequest][] = [
 
 describe("the first garment anyone sees is already draped (2026-12-07: no boxy tube while it settles)", () => {
   it.each(REQUESTS)("%s", (_, request) => {
-    const pattern = draftPattern(request.spec);
-    const tube = buildTeeDrape(request.spec, pattern, buildMannequin({ measurements: request.spec.measurements, mannequin: request.mannequin }).arms);
-    const { parts } = drapeTee(request);
-    expect(parts.map((part) => part.key)).toEqual(tube.parts.map((part) => part.key));
+    const { design, cut, arranged: loose, positions } = settleGarment(request);
+    const parts = drapedParts(design, cut, positions);
+    expect(parts.map((part) => part.key)).toEqual(design.pieces.map((piece) => piece.key));
     for (const key of ["front", "back"]) {
       const draped = parts.find((part) => part.key === key)!;
-      const arranged = tube.parts.find((part) => part.key === key)!.geometry.getAttribute("position").array;
+      const k = design.pieces.findIndex((piece) => piece.key === key);
+      const arranged = loose.slice(cut.first[k] * 3, (cut.first[k] + cut.panels[k].points.length) * 3);
       let moved = 0;
       for (let i = 0; i < arranged.length; i += 3) {
         moved += Math.hypot(draped.position[i] - arranged[i], draped.position[i + 1] - arranged[i + 1], draped.position[i + 2] - arranged[i + 2]);
@@ -39,16 +42,19 @@ describe("the first garment anyone sees is already draped (2026-12-07: no boxy t
 describe("hem stitching stays on the hem (2026-12-07: it ran up the side seams of a tee wider in the chest than the hem)", () => {
   it.each([96, 104, 130])("chest %i cm", (chest) => {
     const spec = { ...DEFAULT_SPEC, measurements: { ...DEFAULT_SPEC.measurements, chest } };
-    const { panels, stitches } = buildTeeDrape(spec, draftPattern(spec));
-    panels.forEach((panel, k) => {
-      const lowest = Math.max(...panel.points.map((point) => point.y));
-      for (const { line, corners, weights } of stitches[k]) {
-        expect(line.length).toBeGreaterThan(60);
-        line.forEach((_, i) => {
-          const y = [0, 1, 2].reduce((sum, c) => sum + panel.points[corners[i * 3 + c]].y * weights[i * 3 + c], 0);
+    const mannequin = buildMannequin({ measurements: spec.measurements, mannequin: REQUESTS[0][1].mannequin });
+    const design = designGarment(spec, draftPattern(spec), mannequin);
+    const { panels } = cutGarment(design, DRAPE_PARTICLE_DISTANCE);
+    design.pieces.forEach((piece, k) => {
+      const panel = panels[k], lowest = Math.max(...panel.points.map((point) => point.y));
+      for (const hem of piece.edges.filter((edge) => piece.hems.includes(edge.name))) {
+        const { corners, weights } = hemStitches(panel, hem.points, 0.02);
+        expect(weights.length / 3).toBeGreaterThan(60);
+        for (let i = 0; i < weights.length; i += 3) {
+          const y = [0, 1, 2].reduce((sum, c) => sum + panel.points[corners[i + c]].y * weights[i + c], 0);
           // Rows sit up to 2 cm above an edge that itself curves by up to 2 cm (the front's bust room).
           expect(lowest - y).toBeLessThan(0.045);
-        });
+        }
       }
     });
   });
@@ -56,7 +62,7 @@ describe("hem stitching stays on the hem (2026-12-07: it ran up the side seams o
 
 describe("the garment sent to the browser", () => {
   it("is complete: flat shape, texture position, threads and finite numbers for every piece", () => {
-    const { parts } = drapeTee(REQUESTS[0][1]);
+    const { parts } = drapeGarment(REQUESTS[0][1]);
     for (const part of parts) {
       const points = part.position.length / 3;
       expect(part.flat.length / 3).toBe(points);
@@ -70,7 +76,7 @@ describe("the garment sent to the browser", () => {
 
 describe("shadows are cast, never painted on the cloth (2026-12-07: crease marks stayed on the pieces laid flat)", () => {
   it("no piece carries its own light and dark", () => {
-    for (const part of drapeTee(REQUESTS[0][1]).parts) expect(drapedPartGeometry(part).hasAttribute("color")).toBe(false);
+    for (const part of drapeGarment(REQUESTS[0][1]).parts) expect(drapedPartGeometry(part).hasAttribute("color")).toBe(false);
   }, 120000);
 });
 
@@ -90,8 +96,8 @@ describe("the dress form can be shown without its shoulder caps (2026-12-07: the
 
   // Limp cloth used to crumple through itself under the arm without the caps: 25 places in jersey, 5 in silk, 20 in satin.
   it.each([["jersey", 5], ["silk", 0], ["satin", 0]] as const)("%s does not crumple under the arm", (fabric, most) => {
-    const { tee, positions } = settleDrape({ spec: DEFAULT_SPEC, fabric, mannequin: bare });
-    expect(underarmCrossings(positions, tee.mesh!.triangles, tee.profile.armpitY)).toBeLessThanOrEqual(most);
+    const { design, mesh, positions } = settleGarment({ spec: DEFAULT_SPEC, fabric, mannequin: bare });
+    expect(underarmCrossings(positions, mesh.triangles, design.underarmY)).toBeLessThanOrEqual(most);
   }, 120000);
 });
 
@@ -110,12 +116,12 @@ describe("mannequins have human shoulders (2026-12-07: they were square shelves 
   }, 60000);
 
   it.each(["male", "female"] as const)("jersey sleeves on the %s form with upper arms do not fold through themselves", (gender) => {
-    const { tee, positions } = settleDrape({ spec: DEFAULT_SPEC, fabric: "jersey", mannequin: { kind: "form", gender, display: "shoulders", pose: "relaxed" } });
-    expect(underarmCrossings(positions, tee.mesh!.triangles, tee.profile.armpitY)).toBe(0);
+    const { design, mesh, positions } = settleGarment({ spec: DEFAULT_SPEC, fabric: "jersey", mannequin: { kind: "form", gender, display: "shoulders", pose: "relaxed" } });
+    expect(underarmCrossings(positions, mesh.triangles, design.underarmY)).toBe(0);
   }, 120000);
 
   it.each(["male", "female"] as const)("cloth between hand and hip lies still (%s, hands on hips)", (gender) => {
-    const { state } = settleDrape({ spec: DEFAULT_SPEC, fabric: "jersey", mannequin: { kind: "body", gender, display: "full", pose: "hands_on_hips" } });
+    const { state } = settleGarment({ spec: DEFAULT_SPEC, fabric: "jersey", mannequin: { kind: "body", gender, display: "full", pose: "hands_on_hips" } });
     const fastest = state.positions.reduce((most, value, i) => Math.max(most, Math.abs(value - state.previous[i]) / DRAPE_SUBSTEP), 0);
     expect(fastest).toBeLessThan(0.5);
   }, 120000);

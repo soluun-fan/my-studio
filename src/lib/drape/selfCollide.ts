@@ -1,6 +1,5 @@
 import type { DrapeState } from "@/types/drape";
 import { cellHash } from "./cellHash";
-import { hashTriangles } from "./hashTriangles";
 
 /** A point already this far through another part of the cloth is left alone: snapping it across would tangle more. */
 const DEEPEST = 0.012;
@@ -11,17 +10,16 @@ const EDGE_MARGIN = 0.05;
  * Cloth-on-cloth contact (point against triangle, Bridson et al. 2002 as a position constraint): a point closer than
  * the contact distance to a triangle of another part of the cloth is held that far off it, on the side it was on
  * before this substep. The correction is shared with the triangle's corners by inverse mass, so momentum is kept.
- * This keeps a sleeve from passing through the body panel and folds from passing through each other.
+ * Expects the triangles to be hashed already. This keeps a sleeve from passing through the body panel and folds from passing through each other.
  */
 export function selfCollide(state: DrapeState) {
   const { positions: p, previous: q, inverseMass: w, contact } = state;
   const { triangles } = state.grain;
-  hashTriangles(p, triangles, contact);
-  const { ringStart, ringList, distance, cellSize, cellStart, entries, mark } = contact;
+  const { ringStart, ringList, distance, cellSize, cellStart, entries, mark, tangled } = contact;
   const mask = cellStart.length - 2;
   for (let v = 0; v < w.length; v++) {
     const wv = w[v];
-    if (wv === 0) continue;
+    if (wv === 0 || tangled[v]) continue;
     const i = v * 3;
     const bucket = cellHash(Math.floor(p[i] / cellSize), Math.floor(p[i + 1] / cellSize), Math.floor(p[i + 2] / cellSize), mask);
     const first = cellStart[bucket], last = cellStart[bucket + 1];
@@ -31,7 +29,7 @@ export function selfCollide(state: DrapeState) {
     for (let e = first; e < last; e++) {
       const t = entries[e];
       const ia = triangles[t], ib = triangles[t + 1], ic = triangles[t + 2];
-      if (mark[ia] === v || mark[ib] === v || mark[ic] === v) continue;
+      if (mark[ia] === v || mark[ib] === v || mark[ic] === v || tangled[ia] || tangled[ib] || tangled[ic]) continue;
       const a = ia * 3, b = ib * 3, c = ic * 3;
       const e1x = p[b] - p[a], e1y = p[b + 1] - p[a + 1], e1z = p[b + 2] - p[a + 2];
       const e2x = p[c] - p[a], e2y = p[c + 1] - p[a + 1], e2z = p[c + 2] - p[a + 2];

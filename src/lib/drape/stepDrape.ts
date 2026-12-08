@@ -2,18 +2,26 @@ import { collideWithForm } from "@/lib/cloth/collideWithForm";
 import type { ClothForm } from "@/types/cloth";
 import type { DrapeState } from "@/types/drape";
 import { DRAPE_SEWING_SECONDS } from "@/lib/constants";
+import { hashTriangles } from "./hashTriangles";
 import { solveGrain } from "./solveGrain";
+import { pullThreads } from "./pullThreads";
 import { selfCollide } from "./selfCollide";
 import { solveHinge } from "./solveHinge";
+import { untangle } from "./untangle";
 
 const GRAVITY = 9.81;
+/** Hardest (m/s²) cloth is ever sped up or slowed down. */
+const HARDEST_PULL = 150;
 /** Coulomb friction against the smooth form and against the arm (cotton grips skin harder). */
 const BODY_FRICTION = 0.35;
 const ARM_FRICTION = 0.6;
 /** Stretch-limit sweeps per substep: cheap, and they carry the shoulders' hold further down the cloth each substep. */
 const LIMIT_SWEEPS = 2;
 /** Cloth-on-cloth contact runs every few substeps: cloth moves well under a millimetre in that time. */
-const CONTACT_EVERY = 4;
+const CONTACT_EVERY = 2;
+/** Crossings are looked for less often than contact, and less still while there are none. */
+const UNTANGLE_EVERY = 12;
+const LOOK_EVERY = 36;
 
 /** One contact without bounce and with static/kinetic friction: the push-out depth limits how far the point may slide this substep. */
 function rub(p: Float64Array, q: Float64Array, i: number, bx: number, by: number, bz: number, friction: number) {
@@ -39,21 +47,27 @@ function rub(p: Float64Array, q: Float64Array, i: number, bx: number, by: number
  * pushed out of the form and its arms with friction.
  */
 export function stepDrape(state: DrapeState, form: ClothForm, dt: number) {
-  const { positions: p, previous: q, inverseMass: w, hinges } = state;
+  const { positions: p, previous: q, moved, inverseMass: w, hinges } = state;
   // Smoothstep from the arranged lengths to the pattern's: no edge snaps, so nothing is flung or tangled.
   const sewn = Math.min(1, state.elapsed / DRAPE_SEWING_SECONDS);
   const toFlat = sewn * sewn * (3 - 2 * sewn);
   const count = w.length;
   const keep = Math.exp(-state.fabric.damping * dt);
+  const hardest = HARDEST_PULL * dt * dt;
+  const fall = GRAVITY * state.weight * dt * dt;
   for (let v = 0; v < count; v++) {
     if (w[v] === 0) continue;
     const i = v * 3;
-    for (let axis = 0; axis < 3; axis++) {
-      const value = p[i + axis];
-      p[i + axis] += (value - q[i + axis]) * keep;
-      q[i + axis] = value;
-    }
-    p[i + 1] -= GRAVITY * dt * dt;
+    const mx = p[i] - q[i], my = p[i + 1] - q[i + 1], mz = p[i + 2] - q[i + 2];
+    // Cloth never turns back 720 times a second, nor is it jerked at 15 g: a point that is, is caught between two
+    // constraints, and must not carry that on as momentum.
+    const jx = mx - moved[i], jy = my - moved[i + 1], jz = mz - moved[i + 2];
+    const jerk = Math.sqrt(jx * jx + jy * jy + jz * jz);
+    const carried = mx * moved[i] + my * moved[i + 1] + mz * moved[i + 2] < 0 ? 0 : jerk > hardest ? (keep * hardest) / jerk : keep;
+    moved[i] = mx; moved[i + 1] = my; moved[i + 2] = mz;
+    q[i] = p[i]; q[i + 1] = p[i + 1]; q[i + 2] = p[i + 2];
+    p[i] += mx * carried; p[i + 1] += my * carried; p[i + 2] += mz * carried;
+    p[i + 1] -= fall;
   }
   const inverseStep = 1 / (dt * dt);
   const { grain } = state;
@@ -63,6 +77,7 @@ export function stepDrape(state: DrapeState, form: ClothForm, dt: number) {
   for (let sweep = 0; sweep < LIMIT_SWEEPS; sweep++) {
     for (let k = 0; k < triangleCount; k++) solveGrain(p, w, grain, grain.limitOrder[k], toFlat, inverseStep, true);
   }
+  if (state.threads) pullThreads(p, w, state.threads, state.elapsed + dt);
   // Long range attachments: no particle may hang farther from the top than the flat cloth reaches (taut only).
   const { anchor, rest, start } = state.tethers;
   const slack = state.fabric.warpLimit;
@@ -80,13 +95,18 @@ export function stepDrape(state: DrapeState, form: ClothForm, dt: number) {
   for (let h = 0; h < hinges.a.length; h++) {
     solveHinge(p, w, hinges.a[h], hinges.b[h], hinges.c[h], hinges.d[h], hinges.compliance[h] * inverseStep);
   }
-  if (Math.round(state.elapsed / dt) % CONTACT_EVERY === 0) selfCollide(state);
+  const substep = Math.round(state.elapsed / dt);
+  if (substep % CONTACT_EVERY === 0) {
+    hashTriangles(p, grain.triangles, state.contact);
+    if (substep % (state.contact.isTangled ? UNTANGLE_EVERY : LOOK_EVERY) === 0) untangle(state);
+    selfCollide(state);
+  }
   for (let v = 0; v < count; v++) {
     if (w[v] === 0) continue;
     const i = v * 3;
     const bx = p[i], by = p[i + 1], bz = p[i + 2];
-    const { onBody, onArm } = collideWithForm(p, i, form, state.isBodice[v] === 1);
-    if (onBody || onArm) rub(p, q, i, bx, by, bz, onArm ? ARM_FRICTION : BODY_FRICTION);
+    const { onBody, onArm } = collideWithForm(p, i, form, state.isBodice[v] === 1, q);
+    if (onBody || onArm) rub(p, q, i, bx, by, bz, (onArm ? ARM_FRICTION : BODY_FRICTION) * state.grip[v]);
   }
   state.elapsed += dt;
 }
