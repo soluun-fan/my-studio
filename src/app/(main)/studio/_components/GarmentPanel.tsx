@@ -19,6 +19,7 @@ type GarmentPanelProps = {
   fabricHex: string;
   material: FabricId;
   mannequin: MannequinSettings;
+  construction?: "ruffle";
   selection: {
     selectedPiece: PieceId | null;
     isExploded: boolean;
@@ -27,10 +28,10 @@ type GarmentPanelProps = {
   };
 };
 
-export default function GarmentPanel({ spec, fabricHex, material, mannequin, selection }: GarmentPanelProps) {
+export default function GarmentPanel({ spec, fabricHex, material, mannequin, selection, construction }: GarmentPanelProps) {
   const t = useDictionary();
   const camera = useCameraView();
-  const { scene, isFitting, hasFailed, retry } = useDrapedGarment(spec, material, mannequin);
+  const { scene, isFitting, hasFailed, retry } = useDrapedGarment(spec, material, mannequin, construction);
   const isDetail = camera.view === "detail" && !selection.isExploded;
   const toggleDetail = () => {
     if (selection.isExploded) selection.toggleExploded();

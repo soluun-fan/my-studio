@@ -6,7 +6,7 @@ import { meshPolygon } from "./meshPolygon";
  * never pull apart and the cloth bends across them like real sewn fabric.
  */
 export function weldPanels(outlines: PanelOutline[], seams: SeamLink[], spacing: number): { panels: MeshedPanel[]; particleCount: number } {
-  const meshes = outlines.map((outline) => meshPolygon(outline.boundary, spacing));
+  const meshes = outlines.map((outline) => meshPolygon(outline.boundary, spacing, outline.internal));
   const offsets: number[] = [];
   let total = 0;
   for (const mesh of meshes) { offsets.push(total); total += mesh.points.length; }

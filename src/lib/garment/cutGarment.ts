@@ -3,9 +3,10 @@ import type { GarmentDesign } from "@/types/garment";
 import { polylineLength } from "@/lib/pattern/polylineLength";
 import { weldPanels } from "@/lib/drape/weldPanels";
 import { outlineOf } from "./outlineOf";
+import { constructionOutline } from "./constructionOutline";
 
 /** A garment cut out and meshed. `panels` know the particle of each point once sewn; `first` is where a piece's own points start while it is still loose. */
-export type CutGarment = { panels: MeshedPanel[]; first: number[]; looseCount: number; sewnCount: number; threads: SeamThreads; edges: Record<string, number[]>[] };
+export type CutGarment = { panels: MeshedPanel[]; first: number[]; looseCount: number; sewnCount: number; threads: SeamThreads; edges: Record<string, number[]>[]; spacing: number };
 
 /**
  * Meshes every piece about `spacing` (m) fine. Edges sewn together get the same number of points (the longer one decides), so
@@ -24,7 +25,7 @@ export function cutGarment({ pieces, seams }: GarmentDesign, spacing: number): C
       isChanging = true;
     }
   }
-  const outlines = pieces.map((piece) => outlineOf(piece, (edge) => counts.get(`${piece.key}/${edge}`)!));
+  const outlines = pieces.map((piece) => constructionOutline(piece, outlineOf(piece, (edge) => counts.get(`${piece.key}/${edge}`)!), spacing));
   const { panels, particleCount } = weldPanels(outlines, seams, spacing);
   const first: number[] = [];
   let looseCount = 0;
@@ -33,8 +34,13 @@ export function cutGarment({ pieces, seams }: GarmentDesign, spacing: number): C
     const k = outlines.findIndex((outline) => outline.key === key);
     return outlines[k].edges[edge].map((local) => first[k] + local);
   };
+  const darts = pieces.flatMap((piece) => (piece.darts ?? []).map((dart) => ({
+    a: [piece.key, `dart:${dart.name}:a`] as [string, string],
+    b: [piece.key, `dart:${dart.name}:b`] as [string, string],
+  })));
+  const sewnLines = [...seams, ...darts];
   return {
-    panels, first, looseCount, sewnCount: particleCount, edges: outlines.map((outline) => outline.edges),
-    threads: { a: Uint32Array.from(seams.flatMap((seam) => points(seam.a))), b: Uint32Array.from(seams.flatMap((seam) => points(seam.b))) },
+    panels, first, looseCount, sewnCount: particleCount, edges: outlines.map((outline) => outline.edges), spacing,
+    threads: { a: Uint32Array.from(sewnLines.flatMap((seam) => points(seam.a))), b: Uint32Array.from(sewnLines.flatMap((seam) => points(seam.b))) },
   };
 }

@@ -10,4 +10,5 @@ export const drapeRequestSchema: z.ZodType<DrapeRequest> = z.object({
   spec: specSchema,
   fabric: z.enum(Object.keys(FABRIC_PRESETS) as [FabricId, ...FabricId[]]),
   mannequin: mannequinSettingsSchema,
+  construction: z.literal("ruffle").optional(),
 });
