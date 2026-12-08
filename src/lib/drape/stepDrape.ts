@@ -6,8 +6,9 @@ import { calmChatter } from "./calmChatter";
 import { hashTriangles } from "./hashTriangles";
 import { solveGrain } from "./solveGrain";
 import { pullThreads } from "./pullThreads";
-import { selfCollide } from "./selfCollide";
+import { settleContact } from "./settleContact";
 import { solveHinge } from "./solveHinge";
+import { startFirmContact } from "./startFirmContact";
 import { untangle } from "./untangle";
 import { solveBandSeams } from "./solveBandSeams";
 import { solveConstructionStitches } from "./solveConstructionStitches";
@@ -26,9 +27,7 @@ const LIMIT_SWEEPS = 2;
  * millimetre; taken back whole, ties fought the body wherever it stretches the cloth (the armhole) and tore at the triangles beside it.
  */
 const TIE_FIRMNESS = 0.1;
-/** Cloth-on-cloth contact runs every few substeps: cloth moves well under a millimetre in that time. */
-const CONTACT_EVERY = 2;
-/** Crossings are looked for less often than contact, and less still while there are none. */
+/** Crossings are looked for every so many substeps, and less often while there are none. */
 const UNTANGLE_EVERY = 12;
 const LOOK_EVERY = 36;
 
@@ -109,18 +108,19 @@ export function stepDrape(state: DrapeState, form: ClothForm, dt: number) {
   }
   const substep = Math.round(state.elapsed / dt);
   solveBandSeams(state, dt);
-  if (substep % CONTACT_EVERY === 0) {
+  if (substep % (state.contact.isTangled ? UNTANGLE_EVERY : LOOK_EVERY) === 0) {
     hashTriangles(p, grain.triangles, state.contact);
-    if (substep % (state.contact.isTangled ? UNTANGLE_EVERY : LOOK_EVERY) === 0) untangle(state);
-    selfCollide(state);
+    untangle(state);
+    if (!state.threads && !state.contact.isTangled && !state.contact.isFirm) startFirmContact(state.contact);
   }
   for (let v = 0; v < count; v++) {
     if (w[v] === 0) continue;
     const i = v * 3;
     const bx = p[i], by = p[i + 1], bz = p[i + 2];
-    const { onBody, onArm } = collideWithForm(p, i, form, state.isBodice[v] === 1, q);
+    const { onBody, onArm } = collideWithForm(p, i, form, state.isBodice[v] === 1, q, !state.threads);
     if (onBody || onArm) rub(p, q, i, bx, by, bz, (onArm ? ARM_FRICTION : BODY_FRICTION) * state.grip[v]);
   }
+  settleContact(state, form);
   solveConstructionStitches(state, form, dt);
   solveBandContact(state, form);
   calmChatter(state);

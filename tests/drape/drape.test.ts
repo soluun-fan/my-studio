@@ -11,7 +11,7 @@ const settle = (fabric: FabricId) => settleGarment({ spec: DEFAULT_SPEC, fabric,
 
 describe("tee drape", () => {
   const block = calcBodiceBlock(DEFAULT_SPEC);
-  const { cut: drape, mannequin: { surface, landmarks }, field, state, positions: p } = settle("jersey");
+  const { cut: drape, mannequin: { landmarks }, field, state, positions: p } = settle("jersey");
   const particlesOf = (key: string) => new Set(drape.panels.find((panel) => panel.key === key)?.particleOf ?? []);
   const band = particlesOf("neckband");
 
@@ -72,11 +72,21 @@ describe("tee drape", () => {
 
   it("falls straight from the bust: the front hem does not bow out ahead of the chest", () => {
     // Ties measured straight through the chest once jerked the falling front up while it was sewn; it bowed out and
-    // stayed 7 cm ahead of the bust. Knit hangs from the bust point: its hem stays no further forward than the chest.
+    // stayed 7 cm ahead of the bust. Judged across the front (owner, 2026-12-09), not at its middle point alone, where a
+    // fold may lie: that fault put the whole hem 3.4 cm, and its middle half 3.8 cm, ahead of the cloth at the bust.
     const front = drape.panels.find((panel) => panel.key === "front")!;
-    const centreHem = front.points.reduce((best, point, i) => (Math.abs(point.x) < 0.008 && point.y > best.y ? { y: point.y, v: front.particleOf[i] } : best), { y: -Infinity, v: -1 });
-    const chest = surface.positions.reduce((most, z, i) => (i % 3 === 2 && Math.abs(surface.positions[i - 1] - landmarks.bustY) < 0.05 ? Math.max(most, z) : most), 0);
-    expect(p[centreHem.v * 3 + 2]).toBeLessThan(chest + 0.01);
+    const at = (i: number, axis: number) => p[front.particleOf[i] * 3 + axis];
+    const ahead = (halfWidth: number) => {
+      const columns = Array.from({ length: Math.round(halfWidth / 0.0075) + 1 }, (_, k) => k * 0.015 - halfWidth);
+      return columns.reduce((sum, x) => {
+        const column = front.points.flatMap((point, i) => (Math.abs(point.x - x) < 0.012 ? [i] : []));
+        const hem = column.reduce((low, i) => (front.points[i].y > front.points[low].y ? i : low));
+        const bust = column.reduce((near, i) => (Math.abs(at(i, 1) - landmarks.bustY) < Math.abs(at(near, 1) - landmarks.bustY) ? i : near));
+        return sum + at(hem, 2) - at(bust, 2);
+      }, 0) / columns.length;
+    };
+    expect(ahead(0.24)).toBeLessThan(0.025);
+    expect(ahead(0.12)).toBeLessThan(0.02);
   });
 });
 
