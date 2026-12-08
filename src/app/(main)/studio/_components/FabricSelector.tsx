@@ -3,9 +3,9 @@ import { FABRIC_PRESETS } from "@/lib/cloth/fabricPresets";
 import { useDictionary } from "@/lib/i18n/useDictionary";
 import type { FabricId } from "@/types/fabric";
 
-type FabricSelectorProps = { value: FabricId; onChange: (value: FabricId) => void };
+type FabricSelectorProps = { value: FabricId; onChange: (value: FabricId) => void; patternHint?: string };
 
-export default function FabricSelector({ value, onChange }: FabricSelectorProps) {
+export default function FabricSelector({ value, onChange, patternHint }: FabricSelectorProps) {
   const id = useId();
   const t = useDictionary().studio.material;
   return (
@@ -17,7 +17,7 @@ export default function FabricSelector({ value, onChange }: FabricSelectorProps)
         {(Object.keys(FABRIC_PRESETS) as FabricId[]).map(material => <option key={material} value={material}>{t.names[material]}</option>)}
       </select>
       <p id={`${id}-description`} className="text-[12px] leading-relaxed text-ink-2">{t.descriptions[value]}</p>
-      <p className="text-[11px] leading-relaxed text-ink-3">{t.hint}</p>
+      <p className="text-[11px] leading-relaxed text-ink-3">{patternHint ?? t.hint}</p>
     </div>
   );
 }

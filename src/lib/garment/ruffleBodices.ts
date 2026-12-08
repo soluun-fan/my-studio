@@ -4,7 +4,7 @@ import type { GarmentSpec } from "@/types/pattern";
 
 /** Construction-study panels, sized from the wearer; not a replacement for the validated dress drafting rules. */
 export function ruffleBodices(spec: GarmentSpec, mannequin: Mannequin) {
-  const topY = mannequin.arms[0].joint.y - 0.06;
+  const topY = mannequin.arms[0].joint.y + 0.015;
   const height = topY - mannequin.landmarks.waistY;
   const armhole = 0.1;
   const chest = spec.measurements.chest / 200 + 0.02;

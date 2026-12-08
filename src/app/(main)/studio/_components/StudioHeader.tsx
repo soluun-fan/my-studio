@@ -57,6 +57,7 @@ export default function StudioHeader(props: StudioHeaderProps) {
 
   const right = (
     <>
+      <Link href="/studio?construction=ruffle" className="rounded-md border border-line px-2 py-1 text-[12px] text-ink hover:bg-surface-2">{studio.construction.title}</Link>
       <SaveStatus status={props.saveStatus} />
       <ToolButton label={props.isDark ? t.light : t.dark} onClick={props.onToggleTheme}>
         {props.isDark ? <Sun className="size-4" aria-hidden /> : <Moon className="size-4" aria-hidden />}

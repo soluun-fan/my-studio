@@ -1,7 +1,6 @@
 # Handoff: 3D garment engine (`/studio`), 2026-12-08
 
-Branch `feat/garment-engine`. **Work in progress: do not merge into main yet** (3 failing tests, not yet looked at in the
-browser). Delete this file once stage 1 is finished and `CLAUDE.md` is up to date.
+Branch `feat/garment-engine`. **Work in progress: do not merge yet** (three pre-existing regression failures remain). Delete this file once stage 1 is finished and `CLAUDE.md` is up to date.
 
 ## What the owner asked for
 
@@ -13,9 +12,9 @@ appreciate you finish all the steps in full go, since id agree and give you full
 
 | Stage | State |
 | --- | --- |
-| 1. Any garment, one system | Code written; 3 tests fail; app never opened with it |
+| 1. Any garment, one system | Browser checked; three baseline tests still fail |
 | 2. Live engine in the browser | Designed (below), no code |
-| 3. Darts, gathers, pleats, bands | Not started |
+| 3. Darts, gathers, pleats, bands | Implemented construction study; stronger ruffle tests pass; release gate still has baseline failures |
 | 4. Layers and fine cloth | Only tangle recovery exists (`src/lib/drape/untangle.ts`) |
 | 5. Fit maps, posing by joints | Not started |
 | 6. Deel | Not started; needs a trustworthy drafting source |
@@ -91,3 +90,28 @@ Traced with a copy of `stepDrape` that logged one point after each step. Code ch
   on the owner's computer. `clo3d-engine.md` there is still empty.
 - The product goal is the deel and other Mongolian garments, so prefer general solutions to tee-only ones.
 - Open question: should the bare torso be the default mannequin? It is `shoulders` now.
+
+## Stage 3 continuation (2026-12-08)
+
+- Ruffle preview: `/studio?construction=ruffle`, also linked in the studio header and Style panel (English/Mongolian).
+- Fixed the neckline below the bust by raising the bodice top and measuring the band circumference on the wearer.
+- Removed the experimental contact-point mass locking: it made stretch constraints incompatible and exploded ruffle
+  vertices to kilometres within four substeps. Spatial hashing now fails promptly on invalid geometry instead of hanging.
+- Consolidated internal stitch closure; pinned points remain pinned. Darts retain their material and close after contact.
+- Added `solveBandContact`: alternate stay-length and body-contact projections. Both band edges must retain their length
+  within 2% on the wearer. A narrow 15 mm stay supports the real 2:1 gathered strip; no finished geometry is reshaped.
+- Restored all ten deleted files under `tests/dress/` byte-for-byte from HEAD. No existing assertion was weakened.
+- Lint/typecheck pass. Final focused construction/grid run: 11 passed (4 files).
+- Final full run (`npm test -- --maxWorkers=2`): 243 passed, 3 failed, 27 files, 287.27 s.
+  Failures exactly match the pre-Stage-3 baseline: hands-on-hips fastest point male 1.8742639323110133 m/s,
+  female 1.817967130618413 m/s (limit 0.5), and 21 female satin-trouser crossings (limit 0). No new regression.
+- Tee matrix: 63 before/after views, all inspected in contact sheets; no visible regression. See `shots/stage3-before/`
+  and `shots/stage3-after/`. All 40 male/female tee/dress/skirt/trouser views were also inspected against before captures: no visible regression.
+  Final captures: `shots/stage3-garments-after/`, `shots/stage3-ruffle-final/`, `shots/stage3-ruffle-mn/`; browser errors empty.
+  The final band edges measure +1.02% and +0.04% relative to cut length. Fine folds and fit validation remain limitations.
+- Default Turbopack build is blocked by the environment refusing a local worker port; `npm run build -- --webpack` passes.
+
+Limits: fixed female/default-size construction study; not fit validated and not exported as a sewing pattern.
+Folds/pleats are supported as data and tested on cloth fixtures; there is no pleat editing UI or cuff preset.
+Flat and finished shapes are inspectable; live assembly/dragging remains Stage 2. Stages 4–6 were not implemented.
+The extra band-contact work costs computation; do not describe this as an interactive live solver.

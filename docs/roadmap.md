@@ -110,3 +110,12 @@ R4 (speed, fit maps) → R5 (dress studio, needs a SPEC change). Full research a
 
 - Tee studio: adopt the dress studio's layer switches, piece colours and stats strip.
 - Ease map on the 2D flat as well as in 3D.
+
+## Garment engine — Stage 3 (2026-12-08)
+
+- Internal sewn darts retain their cloth; fold lines carry signed bending targets; unequal seam lengths gather evenly.
+- Stayed bands hold fullness. The off-shoulder ruffle study at `/studio?construction=ruffle` uses six real pieces and four darts.
+- Corrected the slipped neckline, closed internal seams after body contact, and resolved band stretching on the wearer.
+- Restored the eight deleted dress test files and two fixtures unchanged. Added stronger ruffle acceptance checks and collision-grid failure tests.
+- Browser regression matrix and validation details: `handoff-3d.md`. Known Stage 1 failures remain a release gate.
+- This does not complete live simulation, layers, fine cloth, fit maps, posing controls or deel research.
