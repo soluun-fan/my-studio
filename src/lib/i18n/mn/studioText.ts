@@ -27,6 +27,7 @@ export const studioText: Dictionary["studio"] = {
   customize: {
     garment: "Хувцас",
     garmentName: "Сүлжмэл подволк",
+    kinds: { tee: "Подволк", dress: "Даашинз", skirt: "Юбка", pants: "Өмд" },
     fit: "Тохирц",
     neckline: "Зах",
     seamAllowance: "Оёдлын нэмэгдэл",
@@ -72,6 +73,7 @@ export const studioText: Dictionary["studio"] = {
     fit: { slim: "Бариу", regular: "Сул", oversized: "Том" },
     neck: { crew: "дугуй захтай", vneck: "V захтай" },
     garment: { short: "подволк", long: "урт ханцуйтай подволк" },
+    kind: { dress: "даашинз", skirt: "юбка", pants: "өмд" },
   },
   tags: { fit: "Тохирц", neckline: "Зах", sleeve: "Ханцуй", length: "Урт", knit: "Сүлжмэл даавуу" },
   canvas: {

@@ -11,7 +11,7 @@ import StatusCheck from "./StatusCheck";
 type StudioStatusBarProps = { pattern: DraftedPattern; yardage: YardageEstimate; material: FabricId };
 
 /**
- * Tee studio status: piece count, the fit checks for the chosen fabric (cap ease; rib band share for knits, neck opening
+ * Studio status: piece count, the fit checks for the chosen fabric (cap ease; rib band share for knits, neck opening
  * over the head for wovens; seams that match) and fabric needed.
  */
 export default function StudioStatusBar({ pattern, yardage, material }: StudioStatusBarProps) {
@@ -19,27 +19,34 @@ export default function StudioStatusBar({ pattern, yardage, material }: StudioSt
   const checks = patternChecks(pattern, material);
   const ease = `${checks.capEase >= 0 ? "+" : ""}${checks.capEase.toFixed(1)}`;
   const neck = { opening: checks.neckOpening.toFixed(1), head: HEAD_GIRTH_CM };
+  // Skirts and trousers have no neck, and the seam check compares shoulders and sides: both are for tees and dresses.
+  const hasNeck = pattern.necklineLength > 0;
   return (
     <StatusBar>
       <span className="flex items-center gap-1.5">
         <Layers className="size-3.5" aria-hidden />
         {fillTemplate(t.pieces, { count: pattern.pieces.length })}
       </span>
-      <StatusCheck level={checks.isCapEaseOk ? "ok" : "warn"}>
-        {checks.isKnit ? fillTemplate(t.capEase, { ease }) : fillTemplate(t.capEaseWoven, { ease, ...checks.easeRange })}
-      </StatusCheck>
-      {checks.isKnit ? (
+      {pattern.sleeveCapLength > 0 && (
+        <StatusCheck level={checks.isCapEaseOk ? "ok" : "warn"}>
+          {checks.isKnit ? fillTemplate(t.capEase, { ease }) : fillTemplate(t.capEaseWoven, { ease, ...checks.easeRange })}
+        </StatusCheck>
+      )}
+      {hasNeck && checks.isKnit && (
         <StatusCheck level={checks.isBandOk ? "ok" : "warn"}>
           {fillTemplate(t.bandShare, { share: Math.round(checks.bandShare * 100), length: pattern.neckbandLength.toFixed(1) })}
         </StatusCheck>
-      ) : (
+      )}
+      {hasNeck && !checks.isKnit && (
         <StatusCheck level={checks.isNeckOpeningOk ? "ok" : "bad"}>
           {fillTemplate(checks.isNeckOpeningOk ? t.neckFits : t.neckTooSmall, neck)}
         </StatusCheck>
       )}
-      <StatusCheck level={checks.isSeamOk ? "ok" : "warn"}>
-        {checks.isSeamOk ? t.seamsMatch : fillTemplate(t.seamsDiffer, { gap: checks.seamGap.toFixed(1) })}
-      </StatusCheck>
+      {hasNeck && (
+        <StatusCheck level={checks.isSeamOk ? "ok" : "warn"}>
+          {checks.isSeamOk ? t.seamsMatch : fillTemplate(t.seamsDiffer, { gap: checks.seamGap.toFixed(1) })}
+        </StatusCheck>
+      )}
       <span className="flex items-center gap-1.5">
         <Ruler className="size-3.5" aria-hidden />
         {fillTemplate(t.fabric, { length: Math.ceil(yardage.lengthCm), width: yardage.fabricWidthCm })}

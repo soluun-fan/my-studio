@@ -1,16 +1,19 @@
 import { z } from "zod";
-import { MEASUREMENT_FIELDS } from "@/lib/constants";
+import { GARMENT_KINDS } from "@/lib/constants";
+import { KIND_MEASUREMENT_FIELDS } from "@/lib/pattern/kindMeasurementFields";
 import type { MeasurementKey } from "@/types/pattern";
 
 /** A measurement inside the same range the sliders allow, so a stale or edited save can never break drafting. */
 const measurement = (key: MeasurementKey) => {
-  const field = MEASUREMENT_FIELDS.find((candidate) => candidate.key === key);
-  return z.number().min(field?.min ?? 0).max(field?.max ?? 0);
+  // Widest range any garment allows for this measurement.
+  const fields = Object.values(KIND_MEASUREMENT_FIELDS).flatMap((list) => list.filter((candidate) => candidate.key === key));
+  return z.number().min(Math.min(...fields.map((field) => field.min))).max(Math.max(...fields.map((field) => field.max)));
 };
 
-/** What the tee studio keeps in browser storage: the garment spec and the fabric colour picked by hand (null: each fabric's own colour). */
+/** What the studio keeps in browser storage: the garment spec and the fabric colour picked by hand (null: each fabric's own colour). */
 export const savedDesignSchema = z.object({
   spec: z.object({
+    kind: z.enum(GARMENT_KINDS).optional(),
     measurements: z.object({
       chest: measurement("chest"),
       waist: measurement("waist"),
