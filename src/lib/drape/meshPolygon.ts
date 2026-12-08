@@ -1,6 +1,9 @@
 import Constrainautor from "@kninnug/constrainautor";
 import Delaunator from "delaunator";
 import type { Point } from "@/types/pattern";
+import type { InternalMesh } from "@/types/construction";
+import { distanceToSegments } from "./distanceToSegments";
+import { splitMeshSegments } from "./splitMeshSegments";
 
 /** Even-odd test: is (x, y) inside the closed polygon? */
 const isInside = (polygon: Point[], x: number, y: number) => {
@@ -41,19 +44,21 @@ const jitter = (i: number, j: number, salt: number) => {
  * along the warp, and a triangle mesh can only fold cleanly along its own edges (a triangular lattice has no vertical
  * ones, so its folds lock). The slight jitter randomises which diagonal each square gets, so no direction is favoured.
  */
-export function meshPolygon(boundary: Point[], spacing: number): { points: Point[]; triangles: Uint32Array } {
-  const points = boundary.slice();
+export function meshPolygon(boundary: Point[], spacing: number, internal?: InternalMesh): { points: Point[]; triangles: Uint32Array } {
+  const points = [...boundary, ...internal?.points ?? []];
+  const boundaryEdges = boundary.map((_, i): [number, number] => [i, (i + 1) % boundary.length]);
+  const edges = internal ? splitMeshSegments(points, [...boundaryEdges, ...internal.segments]) : boundaryEdges;
   const xs = boundary.map((p) => p.x), ys = boundary.map((p) => p.y);
   const [minX, maxX, minY, maxY] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
   for (let j = 0; minY + j * spacing < maxY; j++) {
     for (let i = 0; minX + i * spacing < maxX + spacing; i++) {
       const x = minX + (i + JITTER * jitter(i, j, 1)) * spacing;
       const y = minY + (j + JITTER * jitter(i, j, 2)) * spacing;
-      if (isInside(boundary, x, y) && distanceToEdges(boundary, x, y) > 0.6 * spacing) points.push({ x, y });
+      if (isInside(boundary, x, y) && distanceToEdges(boundary, x, y) > 0.6 * spacing
+        && (!internal || distanceToSegments(points, internal.segments, x, y) > 0.35 * spacing)) points.push({ x, y });
     }
   }
   const delaunay = Delaunator.from(points, (p) => p.x, (p) => p.y);
-  const edges = boundary.map((_, i): [number, number] => [i, (i + 1) % boundary.length]);
   new Constrainautor(delaunay, edges);
   const kept: number[] = [];
   const t = delaunay.triangles;

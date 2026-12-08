@@ -30,6 +30,7 @@ export default async function StudioPage({ searchParams }: StudioPageProps) {
       restoreSaved={!preset && !linkedSpec}
       dictionary={dictionary}
       locale={locale}
+      construction={params.construction === "ruffle" ? "ruffle" : undefined}
     />
   );
 }
