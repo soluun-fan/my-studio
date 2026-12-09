@@ -3,7 +3,7 @@ export const homeText = {
     title: "Uran · Sewing patterns drafted to your body",
     description: "T-shirt sewing patterns fitted to your measurements, with a 3D preview and true-scale printing.",
   },
-  nav: { models: "Models", features: "Features", how: "How it works", faq: "FAQ", newPattern: "New pattern", dress: "Dresses (beta)" },
+  nav: { models: "Models", features: "Features", how: "How it works", newPattern: "New pattern", dress: "Dresses (beta)" },
   hero: {
     eyebrow: "Made to measure · printed at true scale",
     titleStart: "Sewing patterns drafted to",
@@ -41,16 +41,6 @@ export const homeText = {
       { title: "Print and sew", text: "Print at true scale on A4 and follow the step-by-step guide." },
     ],
   },
-  faq: {
-    title: "Questions",
-    lead: "Short answers to what people ask first.",
-    items: [
-      { question: "Do I need an account?", answer: "No. Open the studio, draft your pattern and download it. Nothing to sign up for." },
-      { question: "Which fabrics does the tee studio support?", answer: "Knits such as jersey and interlock. The ease and the neckband length are set for stretch fabric." },
-      { question: "How do I know the print is the right size?", answer: "Every print has a 5 cm test square. Measure it with a ruler before you cut; if it is 5 cm, the scale is right." },
-      { question: "Is the seam allowance included?", answer: "Yes. Choose 1 or 1.5 cm in the studio; the cut line is drawn outside the seam line and the hem gets 2.5 cm." },
-    ],
-  },
   cta: {
     primary: "Open the studio",
   },
@@ -63,7 +53,6 @@ export const homeText = {
     models: "Models",
     features: "Features",
     how: "How it works",
-    faq: "FAQ",
     note: "Uran · prototype",
   },
 };

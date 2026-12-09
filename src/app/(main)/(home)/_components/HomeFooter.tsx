@@ -17,13 +17,12 @@ export default function HomeFooter({ text }: { text: Dictionary["home"]["footer"
       links: [
         { href: "#features", label: text.features },
         { href: "#how", label: text.how },
-        { href: "#faq", label: text.faq },
       ],
     },
   ];
 
   return (
-    <footer className="mt-10 border-t border-line bg-surface">
+    <footer className="glass mt-10 border-x-0 border-b-0">
       <div className="mx-auto grid max-w-[1280px] gap-10 px-4 py-12 sm:px-8 md:grid-cols-[1.5fr_1fr_1fr]">
         <div>
           <Link href="/" className="flex items-center gap-2.5">
