@@ -3,7 +3,6 @@ import { getDictionary } from "@/lib/i18n/getDictionary";
 import { getLocale } from "@/lib/i18n/getLocale";
 import FeatureGrid from "./_components/FeatureGrid";
 import HomeCta from "./_components/HomeCta";
-import HomeFaq from "./_components/HomeFaq";
 import HomeFooter from "./_components/HomeFooter";
 import HomeHero from "./_components/HomeHero";
 import HomeNav from "./_components/HomeNav";
@@ -20,7 +19,7 @@ export default async function HomePage() {
   const t = getDictionary(locale);
 
   return (
-    <div className="uran light min-h-screen bg-app font-sans text-ink">
+    <div className="uran light aura min-h-screen font-sans text-ink">
       <HomeNav text={t.home.nav} locale={locale} />
       <main>
         <HomeHero text={t.home.hero} measurementLabels={t.studio.measurements} patternText={t.pattern} photoText={t.photo} presetText={t.studio.presets} />
@@ -28,7 +27,6 @@ export default async function HomePage() {
         <FeatureGrid text={t.home.features} />
         <ModelGrid text={t.home.models} studioText={t.studio} />
         <HowItWorks text={t.home.how} />
-        <HomeFaq text={t.home.faq} />
         <HomeCta text={t.home.cta} presetText={t.studio.presets} />
       </main>
       <HomeFooter text={t.home.footer} />

@@ -12,7 +12,6 @@ import type { ModeOption } from "./ModeSwitch";
 import PatternChecksPanel from "./PatternChecksPanel";
 import PatternSvg from "./PatternSvg";
 import UnsupportedNotice from "./UnsupportedNotice";
-import VerifyNote from "./VerifyNote";
 import { getProfileLabel } from "../_features/getProfileLabel";
 
 type PatternWorkspaceProps = {
@@ -58,12 +57,7 @@ export default function PatternWorkspace({ design, measurementsCm, text, result:
       sheetSize={{ width_mm: layout.width, height_mm: layout.height }}
       pieces={patternWorkspacePieces(result.pattern, layout.placed, result.checks, text)}
       status={stats}
-      validation={
-        <div className="flex flex-col gap-3">
-          <PatternChecksPanel checks={result.checks} text={text.checks} pieceNames={text.pattern.pieces} />
-          <VerifyNote text={text.verify} />
-        </div>
-      }
+      validation={<PatternChecksPanel checks={result.checks} text={text.checks} pieceNames={text.pattern.pieces} />}
     />
   );
 }

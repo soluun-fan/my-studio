@@ -5,7 +5,7 @@ export const wizardText: Dictionary["wizard"] = {
   stepOf: "{count} алхмын {step}",
   close: "Хаах",
   back: "Буцах",
-  next: "Дараах",
+  next: "Цааш",
   done: "Эсгүүрээ харах",
   skip: "Алгасах",
   reopen: "Хэнд, ямар хэмжээ",

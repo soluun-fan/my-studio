@@ -3,7 +3,7 @@ import { constructionText } from "./constructionText";
 
 export const studioText: Dictionary["studio"] = {
   construction: constructionText,
-  header: { back: "Нүүр", light: "Цайвар", dark: "Бараан", svg: "SVG", print: "Хэвлэх", view3d: "3D", viewPattern: "Эсгүүр", viewSplit: "Хоёулаа" },
+  header: { back: "Нүүр", light: "Цайвар", dark: "Бараан", svg: "SVG татах (1:1)", print: "Хэвлэх", view3d: "3D", viewPattern: "Эсгүүр", viewSplit: "Хоёулаа" },
   a11y: { patternPieces: "Оёдлын эсгүүрийн хэсгүүд: урд, ар, ханцуй, зах", tabs: "Студийн самбарууд", loading: "Ачаалж байна", viewMode: "Харагдац", menu: "Цэс" },
   menus: {
     project: "Төсөл",
@@ -84,7 +84,7 @@ export const studioText: Dictionary["studio"] = {
     ease: "чөлөө {ease} см",
     legend: "Тэмдэглэгээ",
     dimensions: "Хэмжилт",
-    cutLine: "Зүсэх шугам",
+    cutLine: "Хайчлах шугам",
     seamLine: "Оёх шугам",
     grainline: "Утасны чиглэл",
     dimension: "Хэмжилтийн шугам",
@@ -111,7 +111,7 @@ export const studioText: Dictionary["studio"] = {
   detail: {
     title: "Хэсгийн дэлгэрэнгүй",
     close: "Дэлгэрэнгүйг хаах",
-    cut: "Огтлох",
+    cut: "Хайчлах",
     size: "Хэмжээ (дэлгэсэн)",
     sizeValue: "{width} × {height} см",
     fabric: "Даавуу",
