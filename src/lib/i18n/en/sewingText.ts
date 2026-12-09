@@ -1,11 +1,15 @@
 export const sewingText = {
   fabricTitle: "Fabric needed",
   guideTitle: "Sewing steps · {count}",
-  yardage: "{width} cm wide knit, folded in half. About {length} cm incl. 10% for shrinkage. Add ~0.2 m rib for the neckband.",
+  folds: {
+    halfFold: { note: "folded in half lengthwise", step: "Fold it in half lengthwise" },
+    centreFolds: { note: "both selvedges folded to the centre", step: "Fold both selvedges to the centre" },
+  },
+  yardage: "{width} cm wide knit, {fold}. About {length} cm incl. 10% for shrinkage. Add ~0.2 m rib for the neckband.",
   steps: {
     prepare: {
       title: "Prepare and cut",
-      detail: "Wash the fabric first. Fold it in half, put FRONT and BACK on the fold and cut the SLEEVE twice. Snip the notches, no deeper than {sa}.",
+      detail: "Wash the fabric first. {fold}. Put FRONT and BACK on the fold and cut the SLEEVE twice. Snip the notches, no deeper than {sa}.",
     },
     shoulders: {
       title: "Sew the shoulders",
@@ -28,10 +32,10 @@ export const sewingText = {
     sleeveHemLong: { title: "Hem the sleeves", detail: "Turn up 2.5 cm and twin-needle, or add a rib cuff about 80% of the sleeve opening." },
     bodyHem: { title: "Hem the body", detail: "Press up the 2.5 cm hem and twin-needle. Steam lightly so it does not ripple." },
   },
-  yardageWaistband: "{width} cm wide knit, folded in half. About {length} cm incl. 10% for shrinkage. Add ~0.1 m rib and a 2.5 cm elastic for the waistband.",
+  yardageWaistband: "{width} cm wide knit, {fold}. About {length} cm incl. 10% for shrinkage. Add ~0.1 m rib and a 2.5 cm elastic for the waistband.",
   kindSteps: {
     dress: [
-      { title: "Prepare and cut", detail: "Wash the fabric first. Fold it in half and put FRONT and BACK on the fold. Cut the NECKBAND once. Snip the notches, no deeper than {sa}." },
+      { title: "Prepare and cut", detail: "Wash the fabric first. {fold}. Put FRONT and BACK on the fold. Cut the NECKBAND once. Snip the notches, no deeper than {sa}." },
       { title: "Sew the shoulders", detail: "Right sides together, sew front to back at the shoulders with {sa}. Add clear elastic so the seam does not stretch." },
       { title: "Attach the neckband", detail: "Cut the band about 85% of the neckline, sew it into a ring, quarter-mark it and stretch it evenly onto the neckline." },
       { title: "Finish the armholes", detail: "Fold the armhole edge in {sa} and twin-needle it, or bind it with a narrow strip of the same knit." },
@@ -39,7 +43,7 @@ export const sewingText = {
       { title: "Hem the dress", detail: "Press up the 2.5 cm hem and twin-needle. Steam lightly so it does not ripple." },
     ],
     skirt: [
-      { title: "Prepare and cut", detail: "Wash the fabric first. Fold it in half, put FRONT and BACK on the fold and cut the WAISTBAND once. Snip the notches, no deeper than {sa}." },
+      { title: "Prepare and cut", detail: "Wash the fabric first. {fold}. Put FRONT and BACK on the fold and cut the WAISTBAND once. Snip the notches, no deeper than {sa}." },
       { title: "Close the sides", detail: "Right sides together, sew front to back at both sides with {sa}, matching the hip notches." },
       { title: "Make the waistband", detail: "Sew the band into a ring, fold it in half lengthways and quarter-mark it." },
       { title: "Attach the waistband", detail: "Match the quarters to the side seams and centres and stretch the band evenly onto the skirt top. Sew with {sa}." },
@@ -47,7 +51,7 @@ export const sewingText = {
       { title: "Hem the skirt", detail: "Press up the 2.5 cm hem and twin-needle. Steam lightly so it does not ripple." },
     ],
     pants: [
-      { title: "Prepare and cut", detail: "Wash the fabric first. Fold it in half and cut each LEG pattern twice (mirrored). Cut the WAISTBAND once. Snip the notches, no deeper than {sa}." },
+      { title: "Prepare and cut", detail: "Wash the fabric first. {fold}. Cut each LEG pattern twice (mirrored). Cut the WAISTBAND once. Snip the notches, no deeper than {sa}." },
       { title: "Sew the side seams", detail: "Right sides together, sew each front leg to its back leg along the side seam with {sa}, matching the notches." },
       { title: "Sew the inseams", detail: "Sew each inseam from the hem up to the crotch with {sa}." },
       { title: "Join the legs", detail: "Turn one leg right side out and slide it inside the other. Sew the curved crotch seam in one go and sew it again within the seam allowance." },

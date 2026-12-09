@@ -4,6 +4,7 @@ import { polylineLength } from "@/lib/pattern/polylineLength";
 import { weldPanels } from "@/lib/drape/weldPanels";
 import { outlineOf } from "./outlineOf";
 import { constructionOutline } from "./constructionOutline";
+import { markSegments } from "./markSegments";
 
 /** A garment cut out and meshed. `panels` know the particle of each point once sewn; `first` is where a piece's own points start while it is still loose. */
 export type CutGarment = { panels: MeshedPanel[]; first: number[]; looseCount: number; sewnCount: number; threads: SeamThreads; edges: Record<string, number[]>[]; spacing: number };
@@ -14,7 +15,10 @@ export type CutGarment = { panels: MeshedPanel[]; first: number[]; looseCount: n
  */
 export function cutGarment({ pieces, seams }: GarmentDesign, spacing: number): CutGarment {
   const counts = new Map<string, number>();
-  for (const piece of pieces) for (const edge of piece.edges) counts.set(`${piece.key}/${edge.name}`, Math.max(1, Math.ceil(polylineLength(edge.points) / spacing - 1e-6)));
+  for (const piece of pieces) {
+    for (const edge of piece.edges) counts.set(`${piece.key}/${edge.name}`, Math.max(1, Math.ceil(polylineLength(edge.points) / spacing - 1e-6)));
+    for (const mark of piece.marks ?? []) counts.set(`${piece.key}/mark:${mark.name}`, markSegments(mark.points, spacing));
+  }
   // Edges sewn in chains settle on one number after a few rounds.
   for (let isChanging = true; isChanging;) {
     isChanging = false;
