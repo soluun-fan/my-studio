@@ -17,7 +17,9 @@ export const deelText = {
     waistToHip: { label: "Waist to hip", hint: "Usually 23–24 cm" },
     engerWidth: { label: "Front opening width (З–З1)", hint: "11–14.5 cm, wider for a larger bust" },
   },
-  blockTitle: "Body and sleeve, ¼ (cut on two folds)",
+  blockTitle: "Base block: body and sleeve, ¼",
+  blockNote:
+    "This is the base block, not the pieces to cut. Trace the back, the outer front and the inner front from it separately: the back has no opening and takes the back neck; the inner front neck is 1 cm lower. Cutting on two folds needs fabric at least twice the sleeve length wide; on narrower fabric the sleeve is pieced and a gore is added to the skirt. Cuffs, facings, lining and fastenings are not part of this pattern.",
   collarTitle: "Stand collar, ½ (cut on fold)",
   labels: { centreFold: "centre fold", shoulderFold: "shoulder fold", waist: "waist", hip: "hip", collarFold: "fold" },
   legend: {
@@ -40,7 +42,7 @@ export const deelText = {
   download: "Download SVG (1:1)",
   card: {
     label: "Traditional women's deel",
-    description: "Sleeve cut in one with the body, front opening, stand collar. Drafted from your measurements.",
-    chips: ["Woven", "Cut-in-one sleeve", "2 pieces"],
+    description: "Sleeve cut in one with the body, front opening, stand collar. Draws its base block from your measurements.",
+    chips: ["Woven", "Cut-in-one sleeve", "Base block"],
   },
 };
