@@ -130,5 +130,6 @@ R4 (speed, fit maps) → R5 (dress studio, needs a SPEC change). Full research a
 - Done 2026-12-09: hems no longer look turned up, the form's arms fill a short sleeve, no repeating grid in linen, wool and denim.
 - Done 2026-12-09: mannequin looks (sculpted white, shop mannequin with egg head and stand, chrome, natural with face and hair); cloth surface unchanged.
 - Done 2026-12-09: the finished drape is cut again at 10 mm (smaller folds, clean seams); why folds still crumple is in the handoff.
+- Done 2026-12-09: bodies keep human proportions at every size (large sizes made by build, not torso targets; hip and waist read at their anatomical levels).
 - Next, in this order: long sleeves in the crook of a bent elbow, 7.5 mm final cloth and the bending calibration on folds, pattern edits on live cloth, layers.
 - Trousers pucker at the crotch on the female body: the drafted rise (26.5 cm) is about 8 cm shorter than that body. Needs a drafting source, not physics.
