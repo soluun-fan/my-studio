@@ -20,8 +20,8 @@ export type Figure = { kind: MannequinKind; gender: MannequinGender };
  * face, or a person with skin and hair. Cloth falls the same on all of them.
  */
 export type MannequinLook = "shop" | "sculpted" | "chrome" | "natural";
-/** Everything the user picks about the mannequin; a whole body may have its own height (cm), else the studio's usual one. */
-export type MannequinSettings = Figure & { display: MannequinDisplay; pose: MannequinPose; height?: number };
+/** Everything the user picks about the mannequin; a whole body may have its own height and upper-arm girth (cm), else what its size gives. */
+export type MannequinSettings = Figure & { display: MannequinDisplay; pose: MannequinPose; height?: number; upperArm?: number };
 
 /** One mannequin arm (m): ball joint inside the shoulder, elbow, wrist, knuckles, and limb radii. */
 export type ArmRig = {

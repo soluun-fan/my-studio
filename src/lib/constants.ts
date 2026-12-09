@@ -71,7 +71,7 @@ export const A4_MM = { width: 210, height: 297, margin: 10, overlap: 10 };
 /** 3D preview: neck point height on the dress form (m), camera distance (m) and field of view (degrees). */
 export const VIEWER = { neckY: 1.45, cameraDistance: 3.1, fov: 30 };
 /** Heights (cm) a whole body may be given, in steps; without one it is about 170 cm, as tall as the neck point puts it. */
-export const BODY_HEIGHT_CM = { min: 150, max: 195, step: 5 };
+export const BODY_HEIGHT_CM = { min: 150, max: 195, step: 5 }, UPPER_ARM_CM = { min: 22, max: 46, step: 2 };
 /** A turntable film: how long one turn takes (s), frames per second and video bits per second. */
 export const TURNTABLE = { seconds: 6, fps: 30, bitsPerSecond: 8_000_000 };
 /** About how far (cm) the waist lies below the neck point: skirts and trousers are measured from there. */

@@ -9,8 +9,10 @@ const ready = new Map<string, DressingForm>();
 
 /** The mannequin with the distance fields cloth falls on, made once and remembered for the next fabric. */
 export function clothFormOf(request: MannequinRequest): DressingForm {
-  const { measurements: { chest, waist, hip, length }, mannequin: { kind, gender, display, pose, height } } = request;
-  const key = [chest, waist, hip, length, kind, gender, display, pose, height ?? ""].join("|");
+  const { measurements: { chest, waist, hip, length }, mannequin: settings } = request;
+  // Every mannequin setting shapes the body: all of them are in the key (height was once left out, and every height got one body).
+  const key = [chest, waist, hip, length, JSON.stringify(settings)].join("|");
+  const { kind, display, pose } = settings;
   const known = ready.get(key);
   if (known) return known;
   const mannequin = buildMannequin(request);

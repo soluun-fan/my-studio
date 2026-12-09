@@ -49,6 +49,8 @@ export const studioText: Dictionary["studio"] = {
     looks: { sculpted: "Цагаан баримал", shop: "Дэлгүүрийн манекен", chrome: "Хром", natural: "Хүний төрх" },
     height: "Өндөр",
     usualHeight: "Ердийн (170 см)",
+    upperArm: "Дээд гарын тойрог",
+    usualUpperArm: "Биеийн хэмжээгээр",
     gender: "Биеийн хэлбэр",
     female: "Эмэгтэй",
     male: "Эрэгтэй",

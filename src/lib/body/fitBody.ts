@@ -1,11 +1,14 @@
 import type { BodyMeasurements, BodyModel, BodyShape } from "@/types/body";
 import { composeBody } from "./composeBody";
 import { measureBody } from "./measureBody";
+import { measureUpperArm } from "./measureUpperArm";
 import type { BodyTape } from "./measureBody";
 import { shapeWeights } from "./shapeWeights";
 
 /** The measurement targets the fit drives, by the measurement each one changes. */
 const GIRTH_TARGETS = { bust: "torso/measure-bust-circ", waist: "torso/measure-waist-circ", hip: "torso/measure-hips-circ" } as const;
+/** The upper arms' girth, fitted only when a body is given its own. */
+const UPPER_ARM = "arms/measure-upperarm-circ";
 /** Belly volume, used for waists past the waist target's range (a large waist sits mostly in front). */
 const BELLY = "stomach/stomach-pregnant";
 const ROUNDS = 6;
@@ -45,7 +48,7 @@ type Girth = keyof typeof GIRTH_TARGETS;
  * through its own measurement target, by secant steps on the tape-measured result, a few rounds because each control
  * moves the others a little.
  */
-function fitShape(model: BodyModel, wanted: BodyMeasurements, tape: BodyTape, sizeLimit: number) {
+function fitShape(model: BodyModel, wanted: BodyMeasurements, tape: BodyTape, sizeLimit: number, upperArm?: number) {
   const shape: BodyShape = { muscle: 0.5, weight: 0.5, height: 0.5, measures: {} };
   let size = 0.5;
   const measure = () => measureBody(model, composeBody(model, shapeWeights(shape)), tape).measurements;
@@ -74,8 +77,10 @@ function fitShape(model: BodyModel, wanted: BodyMeasurements, tape: BodyTape, si
     if ((shape.measures[GIRTH_TARGETS.waist] ?? 0) >= MEASURE_LIMIT || (shape.measures[BELLY] ?? 0) > 0) {
       solve(() => measure().waist, wanted.waist, () => shape.measures[BELLY] ?? 0, (v) => { shape.measures[BELLY] = v; }, 0, 1);
     }
+    const armNow = () => measureUpperArm(model, composeBody(model, shapeWeights(shape)), tape.arm);
+    if (upperArm) solve(armNow, upperArm, () => shape.measures[UPPER_ARM] ?? 0, (v) => { shape.measures[UPPER_ARM] = v; }, -MEASURE_LIMIT, MEASURE_LIMIT);
     const now = measure();
-    if (girths.every((girth) => Math.abs(now[girth] - wanted[girth]) < TOLERANCE_CM)) break;
+    if (girths.every((girth) => Math.abs(now[girth] - wanted[girth]) < TOLERANCE_CM) && (!upperArm || Math.abs(armNow() - upperArm) < TOLERANCE_CM)) break;
   }
   return { shape, size };
 }
@@ -86,11 +91,11 @@ function fitShape(model: BodyModel, wanted: BodyMeasurements, tape: BodyTape, si
  * measurement target at its limit) is fitted again with size free along the rest of the path, so it is made large by build (arms, neck and legs with it) and not by torso targets alone.
  * The stature left over is closed by scaling heights only, which leaves the girths as they are.
  */
-export function fitBody(model: BodyModel, wanted: BodyMeasurements, tape: BodyTape) {
-  const usual = fitShape(model, wanted, tape, 1);
+export function fitBody(model: BodyModel, wanted: BodyMeasurements, tape: BodyTape, upperArm?: number) {
+  const usual = fitShape(model, wanted, tape, 1, upperArm);
   // Out of range: all the weight there is, the belly, or a measurement target at its limit (where the shape distorts).
-  const outOfRange = usual.size >= 1 || Object.entries(usual.shape.measures).some(([name, value]) => (name === BELLY ? value > 0 : Math.abs(value) >= MEASURE_LIMIT - 1e-6));
-  const { shape } = outOfRange ? fitShape(model, wanted, tape, SIZE_LIMIT) : usual;
+  const outOfRange = usual.size >= 1 || Object.entries(usual.shape.measures).some(([name, value]) => (name === BELLY ? value > 0 : name !== UPPER_ARM && Math.abs(value) >= MEASURE_LIMIT - 1e-6));
+  const { shape } = outOfRange ? fitShape(model, wanted, tape, SIZE_LIMIT, upperArm) : usual;
   const positions = composeBody(model, shapeWeights(shape));
   const { measurements, landmarks } = measureBody(model, positions, tape);
   const stretch = wanted.height / measurements.height;

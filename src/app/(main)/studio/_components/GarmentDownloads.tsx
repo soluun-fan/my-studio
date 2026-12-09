@@ -1,4 +1,4 @@
-import { Box, ImageDown, RotateCw } from "lucide-react";
+import { Box, Download, ImageDown, RotateCw } from "lucide-react";
 import { useState } from "react";
 import { useDictionary } from "@/lib/i18n/useDictionary";
 import { downloadFile } from "@/lib/projects/downloadFile";
@@ -7,13 +7,17 @@ import type { FabricDye } from "@/types/fabric";
 import { garmentFileName } from "../_features/garmentFileName";
 import { garmentGlb } from "../_features/garmentGlb";
 
-type GarmentDownloadsProps = { garment: DrapedGarment; dye: FabricDye; name: string; hasFailed: boolean; isFilming: boolean; onPicture: () => void; onFilm: () => void };
+type GarmentDownloadsProps = { garment: DrapedGarment; dye: FabricDye; name: string; hasFailed: boolean; isFilming: boolean; /** Below the picker of what is worn underneath, which tops have. */ isLow: boolean; onPicture: () => void; onFilm: () => void };
 
-const button = "flex h-8 items-center gap-2 rounded-md border border-line bg-surface/90 px-3 text-[12.5px] font-semibold text-ink backdrop-blur transition hover:bg-surface-2";
+const item = "flex w-full items-start gap-2.5 rounded px-2.5 py-2 text-left hover:bg-surface-2";
 
-/** Saves the garment as a picture of the view (.png), a film of it going once round (turntable), or a 3D file other programs open (.glb). */
-export default function GarmentDownloads({ garment, dye, name, hasFailed, isFilming, onPicture, onFilm }: GarmentDownloadsProps) {
+/**
+ * One "Save" button that opens a short menu, so the garment stays clear: a picture of the view (.png), a film of it going once round
+ * (turntable), or a 3D file other programs open (.glb).
+ */
+export default function GarmentDownloads({ garment, dye, name, hasFailed, isFilming, isLow, onPicture, onFilm }: GarmentDownloadsProps) {
   const t = useDictionary().studio3d.download;
+  const [isOpen, setIsOpen] = useState(false);
   const [hasModelFailed, setHasModelFailed] = useState(false);
   const saveModel = async () => {
     try {
@@ -23,22 +27,30 @@ export default function GarmentDownloads({ garment, dye, name, hasFailed, isFilm
       setHasModelFailed(true);
     }
   };
+  const choices = [
+    { icon: ImageDown, label: t.picture, hint: t.pictureHint, run: onPicture },
+    { icon: RotateCw, label: t.turntable, hint: t.turntableHint, run: onFilm },
+    { icon: Box, label: t.label, hint: t.hint, run: saveModel },
+  ];
   return (
-    <div className="absolute right-3 bottom-[6.25rem] z-10 flex flex-col items-end gap-1">
-      <div className="flex gap-2">
-        <button type="button" onClick={onPicture} title={t.pictureHint} className={button}>
-          <ImageDown className="size-4" aria-hidden />
-          <span className="max-sm:sr-only">{t.picture}</span>
-        </button>
-        <button type="button" onClick={onFilm} disabled={isFilming} title={t.turntableHint} className={`${button} disabled:opacity-60`}>
-          <RotateCw className={`size-4 ${isFilming ? "animate-spin" : ""}`} aria-hidden />
-          <span className="max-sm:sr-only">{isFilming ? t.filming : t.turntable}</span>
-        </button>
-        <button type="button" onClick={saveModel} title={t.hint} className={button}>
-          <Box className="size-4" aria-hidden />
-          <span className="max-sm:sr-only">{t.label}</span>
-        </button>
-      </div>
+    <div className={`absolute ${isLow ? "top-28" : "top-16"} right-3 z-10 flex flex-col items-end gap-1`}>
+      <button type="button" onClick={() => setIsOpen((open) => !open)} aria-expanded={isOpen} disabled={isFilming}
+        className="flex h-9 items-center gap-2 rounded-md border border-line bg-surface/90 px-3 text-[12px] font-semibold text-ink backdrop-blur transition hover:bg-surface-2 disabled:opacity-70">
+        {isFilming ? <RotateCw className="size-4 animate-spin" aria-hidden /> : <Download className="size-4" aria-hidden />}
+        {isFilming ? t.filming : t.save}
+      </button>
+      {isOpen && (
+        <ul className="w-64 rounded-md border border-line bg-surface/95 p-1 text-[12px] shadow-sm backdrop-blur">
+          {choices.map(({ icon: Icon, label, hint, run }) => (
+            <li key={label}>
+              <button type="button" className={item} onClick={() => { setIsOpen(false); run(); }}>
+                <Icon className="mt-0.5 size-4 shrink-0 text-ink-2" aria-hidden />
+                <span><span className="block font-semibold text-ink">{label}</span><span className="block text-ink-3">{hint}</span></span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
       {(hasFailed || hasModelFailed) && <p role="alert" className="rounded-md border border-line bg-surface/90 px-2 py-1 text-[12px] text-bad">{t.failed}</p>}
     </div>
   );

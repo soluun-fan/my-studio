@@ -224,8 +224,16 @@ Items 4–8 of the CLO plan. Tests: `tests/garment/patternEdits.test.ts`, `tests
   was fixed at y = 0, so trousers on a 195 cm body piled up 23 cm above the feet (27 crossings); the collision field assumed the
   waist 42 cm below the neck and is now lowered by however much lower the real waist is (0 for the usual bodies).
   **Open:** trousers longer than the legs pile up on any floor and cross themselves (usual woman, 110 cm: 192 crossings; this is
-  why the 150 cm test cuts them to 85 cm). Not done: more body measurements (the fitter drives only height, bust, waist, hip), the
-  collar on the heaviest bodies, a catwalk.
+  why the 150 cm test cuts them to 85 cm).
+- **Upper-arm girth** (2026-12-10, `measureUpperArm`, `MannequinSettings.upperArm`, 22–46 cm): measured square to the bone half
+  way to the elbow (ISO 8559-1); the fitter drives MakeHuman's `arms/measure-upperarm-circ` to it (it never counts as a body out of
+  range). Usual bodies measure 28 cm (woman) and 31 cm (man), as ANSUR II. The three caches now key on all mannequin settings.
+- **Neck girth: not added.** Three tapes were tried. Level through the neck base: right on usual bodies (38 / 40 cm) but it runs
+  into the raised shoulders of large ones (60–100 cm). The mesh's own neck/torso seam, wrapped taut: 34 cm (woman) and 44 cm (man),
+  so the seam is not at the same place on the two models. It needs landmarks (cervicale, side neck points, jugular notch) and a
+  check against pictures. Found on the way, the cause of the collar sitting high on the heaviest bodies: from 80 to 110 cm bust the
+  body's neck never changes, and past the model's build range it jumps (seam tape 52–67 cm): heavy bodies get very thick necks.
+- Not done: a catwalk (a walking body under live cloth needs the collision fields to move every frame).
 - **Export**: a picture of the view (.png, transparent background, `PictureFrame` reads the canvas in the frame it is drawn), a
   turntable film (6 s, WebM or MP4, `Turntable`), and the draped garment as .glb (pieces named, metres, colour, uv). Not done:
   a cutting-layout drawing (`packOnFoldedFabric` gives a length, not placements) and grading (needs grade rules from a source).

@@ -15,7 +15,8 @@ export const studio3dText = {
     liveStretchOnly: "Live cloth shows stretch only.",
   },
   download: {
-    label: "Download 3D",
+    save: "Save",
+    label: "3D file (.glb)",
     hint: "The draped garment as a .glb file, for Blender and other 3D programs.",
     picture: "Picture",
     pictureHint: "This view of the garment as a .png picture.",
