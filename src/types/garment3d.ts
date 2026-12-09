@@ -9,6 +9,11 @@ export type MannequinKind = "form" | "body";
 export type MannequinGender = "female" | "male";
 /** The figure the garment is fitted on: it shapes the body the cloth drapes over. */
 export type Figure = { kind: MannequinKind; gender: MannequinGender };
+/**
+ * What a whole body looks like: a shop mannequin with a plain egg for a head, a white sculpture or polished metal with a person's own
+ * face, or a person with skin and hair. Cloth falls the same on all of them.
+ */
+export type MannequinLook = "shop" | "sculpted" | "chrome" | "natural";
 /** Everything the user picks about the mannequin. */
 export type MannequinSettings = Figure & { display: MannequinDisplay; pose: MannequinPose };
 

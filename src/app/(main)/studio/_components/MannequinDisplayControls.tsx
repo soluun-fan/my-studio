@@ -1,14 +1,17 @@
 import { useId } from "react";
 import { useDictionary } from "@/lib/i18n/useDictionary";
-import type { MannequinDisplay, MannequinGender, MannequinKind, MannequinPose, MannequinSettings } from "@/types/garment3d";
+import type { MannequinDisplay, MannequinGender, MannequinKind, MannequinLook, MannequinPose, MannequinSettings } from "@/types/garment3d";
+import PillGroup from "./PillGroup";
 
-type MannequinDisplayControlsProps = { /** Trousers only go on a whole body, whatever was picked. */ needsLegs: boolean; mannequin: MannequinSettings; onChange: (change: Partial<MannequinSettings>) => void };
+type MannequinDisplayControlsProps = { /** Trousers only go on a whole body, whatever was picked. */ needsLegs: boolean; mannequin: MannequinSettings; look: MannequinLook; onChange: (change: Partial<MannequinSettings>) => void; onLook: (look: MannequinLook) => void };
+
+const LOOKS: MannequinLook[] = ["sculpted", "shop", "chrome", "natural"];
 
 const select = "w-full rounded-md border border-line-strong bg-surface-2 px-3 py-2 text-[13px] text-ink outline-none focus-visible:ring-2 focus-visible:ring-accent";
 const label = "block text-[12px] text-ink-2";
 
-/** Mannequin type (dress form or anatomical body), its figure, what is shown and the arm pose. */
-export default function MannequinDisplayControls({ needsLegs, mannequin, onChange }: MannequinDisplayControlsProps) {
+/** Mannequin type (dress form or whole body), a body's look, its figure, what is shown and the arm pose. */
+export default function MannequinDisplayControls({ needsLegs, mannequin, look, onChange, onLook }: MannequinDisplayControlsProps) {
   const id = useId();
   const text = useDictionary().studio.mannequin;
   const isBody = needsLegs || mannequin.kind === "body";
@@ -21,6 +24,7 @@ export default function MannequinDisplayControls({ needsLegs, mannequin, onChang
         <option value="body">{text.anatomy}</option>
       </select>
       {needsLegs && <p className="text-[12px] text-ink-3">{text.needsLegs}</p>}
+      {isBody && mannequin.display !== "none" && <PillGroup label={text.look} value={look} onChange={onLook} options={LOOKS.map((value) => ({ value, label: text.looks[value] }))} />}
       <label htmlFor={`${id}-gender`} className={label}>{text.gender}</label>
       <select id={`${id}-gender`} value={mannequin.gender} onChange={(event) => onChange({ gender: event.target.value as MannequinGender })} className={select}>
         <option value="female">{text.female}</option>

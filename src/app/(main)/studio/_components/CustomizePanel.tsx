@@ -1,7 +1,7 @@
 import type { FabricDye, FabricId } from "@/types/fabric";
 import Link from "next/link";
 import { useDictionary } from "@/lib/i18n/useDictionary";
-import type { MannequinSettings } from "@/types/garment3d";
+import type { MannequinLook, MannequinSettings } from "@/types/garment3d";
 import { GARMENT_KINDS } from "@/lib/constants";
 import type { GarmentKind, StyleOptions } from "@/types/pattern";
 import FabricSelector from "./FabricSelector";
@@ -18,13 +18,15 @@ type CustomizePanelProps = {
   dye: FabricDye;
   material: FabricId;
   mannequin: MannequinSettings;
+  look: MannequinLook;
   onChange: <K extends keyof StyleOptions>(key: K, value: StyleOptions[K]) => void;
   onDye: (change: Partial<FabricDye>) => void;
   onMaterial: (value: FabricId) => void;
   onMannequin: (change: Partial<MannequinSettings>) => void;
+  onLook: (look: MannequinLook) => void;
 };
 
-export default function CustomizePanel({ kind, onKind, style, dye, material, mannequin, onMannequin, onMaterial, onChange, onDye }: CustomizePanelProps) {
+export default function CustomizePanel({ kind, onKind, style, dye, material, mannequin, look, onMannequin, onLook, onMaterial, onChange, onDye }: CustomizePanelProps) {
   const { customize: t, fitNames, necklineNames, measure } = useDictionary().studio;
   const { material: materialText, mannequin: mannequinText } = useDictionary().studio;
   const construction = useDictionary().studio.construction;
@@ -78,7 +80,7 @@ export default function CustomizePanel({ kind, onKind, style, dye, material, man
         <p className="mt-2 text-[13px] text-ink-3">{t.fabricHint}</p>
       </PanelSection>
       <PanelSection title={mannequinText.label}>
-        <MannequinDisplayControls needsLegs={kind === "pants"} mannequin={mannequin} onChange={onMannequin} />
+        <MannequinDisplayControls needsLegs={kind === "pants"} mannequin={mannequin} look={look} onChange={onMannequin} onLook={onLook} />
       </PanelSection>
     </>
   );

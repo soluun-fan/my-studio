@@ -162,7 +162,25 @@ Traced with a copy of `stepDrape` that logged one point after each step. Code ch
 - The CLO frames (`docs/research/images/`, `clo3d-frames.md`) come from other people's videos and are kept out of git. They are only
   on the owner's computer. `clo3d-engine.md` there now has text; it supports this approach.
 - The product goal is the deel and other Mongolian garments, so prefer general solutions to tee-only ones.
-- Open question: should the bare torso be the default mannequin? It is `shoulders` now.
+- The default mannequin is now the whole female body in the sculpted look (2026-12-09, after the owner asked for mannequins like real ones and like CLO's avatars).
+
+## Mannequin looks (2026-12-09)
+
+- A whole body can be shown four ways (`MannequinLook`): **sculpted white** (the person's face and combed hair in one white finish, the
+  default), **shop mannequin** (a smooth egg head on a tapered neck, on a steel plate and rod), **chrome**, and **natural** (skin, eyes,
+  brows and lips drawn by the shader, dark hair). The pills appear under "Whole body" only; a dress form stays linen.
+- Heads are only drawn. Cloth falls on exactly the same surface as before: all 36 form/body × gender × display × pose surfaces hash
+  bit-identical to `3d2d95b`. Switching looks never drapes again (`look` is not part of `MannequinSettings`).
+- How: `drawnHeads` keeps the body's face from before it was smoothed (it fades in over 15 mm above the neck cut), lowers the lids
+  (`relaxEyelids`), and builds the egg (`eggHead`). The browser rounds the face with Loop subdivision and combs hair over it
+  (`headHair`: one shell whose strands end exactly on the hairline, `aboveHairline`). Skin under the hair is not drawn.
+- No polygon offset anywhere: the ambient shading reads depth, and slope-scaled offsets showed up as specks on edges. The head is
+  lifted 0.6 mm off the neck where they overlap instead (`liftNeck`).
+- Checks: `tests/body/drawnHeads.test.ts` (no gap at the neck, eyes open but not startled, hair on the skull with a clean line,
+  the egg's neck ends inside it, forms have no head).
+- The "drape worker is stuck" error came from the Mac sleeping: the 2-minute limit was clock time. It now counts only time awake
+  (`DrapeWorkerPool`, tested).
+- Not done: skin tones, poses by joint, hair choices, faces that change with the measurements beyond the body model's own.
 
 ## Stage 3 continuation (2026-12-08)
 
