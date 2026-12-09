@@ -4,14 +4,14 @@ import type { FabricDye, FabricId } from "@/types/fabric";
 
 import { ContactShadows, OrbitControls } from "@react-three/drei";
 import { Canvas } from "@react-three/fiber";
-import { useMemo, useRef } from "react";
+import { useMemo, useRef, useState } from "react";
 import type { ComponentRef } from "react";
 import { NeutralToneMapping } from "three";
 import { FABRIC_PRESETS } from "@/lib/cloth/fabricPresets";
 import { VIEWER } from "@/lib/constants";
 import { wearerOf } from "@/lib/garment/wearerOf";
 import type { DrapedGarment, DrapeRequest } from "@/types/drape";
-import type { CameraView, MannequinLook, MannequinSettings } from "@/types/garment3d";
+import type { CameraView, FitMap, FitReading, MannequinLook, MannequinSettings } from "@/types/garment3d";
 import type { MannequinMesh } from "@/types/mannequin";
 import type { GarmentSpec, PieceId } from "@/types/pattern";
 import { cameraPosition } from "../_features/cameraPosition";
@@ -20,6 +20,8 @@ import type { LiveClothLink } from "../_features/LiveClothLink";
 import { useFabricTextures } from "../_features/useFabricTextures";
 import CameraRig from "./CameraRig";
 import DepthShading from "./DepthShading";
+import PictureFrame from "./PictureFrame";
+import Turntable from "./Turntable";
 import GarmentModel from "./GarmentModel";
 import UnderGarmentModel from "./UnderGarmentModel";
 import LiveGarment from "./LiveGarment";
@@ -38,9 +40,17 @@ type GarmentViewerProps = {
   view: CameraView;
   viewRequest: number;
   isExploded: boolean;
-  isTightnessShown: boolean;
+  /** The fit map shown, if any. Live cloth shows its stretch on any map. */
+  fitMap: FitMap | null;
+  onRead: (reading: FitReading) => void;
   selectedPiece: PieceId | null;
   onPick: (piece: PieceId) => void;
+  /** Asks for a picture each time it goes up; the picture goes to `onPicture`. */
+  pictureAsk: number;
+  onPicture: (picture: Blob | null) => void;
+  /** While on, the camera goes once round the garment and films it; the film goes to `onFilmed`. */
+  isFilming: boolean;
+  onFilmed: (video: Blob | null, type: string) => void;
 };
 
 const lowestY = (position: number[]) => { let low = Infinity; for (let i = 1; i < position.length; i += 3) low = Math.min(low, position[i]); return Math.max(0, low); };
@@ -50,7 +60,7 @@ export default function GarmentViewer(props: GarmentViewerProps) {
   const { garment } = scene;
   const { spec, body } = live?.request ?? scene;
   // With a garment underneath, both are on the mannequin that one needs (trousers need legs), and framed together.
-  const { display, kind, gender, pose } = live?.request.wearer.mannequin ?? (scene.under ? wearerOf(scene.under.spec, scene.mannequin).mannequin : scene.mannequin);
+  const { display, kind, gender, pose, height } = live?.request.wearer.mannequin ?? (scene.under ? wearerOf(scene.under.spec, scene.mannequin).mannequin : scene.mannequin);
   const below = live ? undefined : scene.under?.spec;
   const frame = useMemo(() => {
     const own = garmentFrame(spec, kind);
@@ -64,9 +74,11 @@ export default function GarmentViewer(props: GarmentViewerProps) {
   const rib = useFabricTextures("rib", { ...dye, print: "plain" });
   const controls = useRef<ComponentRef<typeof OrbitControls>>(null);
   const centerY = (frame.topY + frame.bottomY) / 2;
-  // A body mid-stride keeps its hips where they were, so its feet are lifted: the floor goes up to them.
-  const floorY = useMemo(() => (pose === "walking" && kind === "body" && body ? lowestY(body.position) : 0), [pose, kind, body]);
+  // A body mid-stride keeps its hips where they were, so its feet are lifted, and a body of its own height stands where its feet
+  // reach: the floor goes to them.
+  const floorY = useMemo(() => ((pose === "walking" || height) && kind === "body" && body ? lowestY(body.position) : 0), [pose, height, kind, body]);
   const isDetail = view === "detail" && !props.isExploded;
+  const [answered, setAnswered] = useState(0);
 
   return (
     <Canvas
@@ -76,18 +88,21 @@ export default function GarmentViewer(props: GarmentViewerProps) {
       gl={{ antialias: true, preserveDrawingBuffer: false, toneMapping: NeutralToneMapping }}
     >
       <StudioLights />
+      {props.isFilming && <Turntable controls={controls} onDone={props.onFilmed} />}
+      {props.pictureAsk > answered && <PictureFrame isDrawn={!props.isExploded && !props.fitMap} onTaken={(picture) => { setAnswered(props.pictureAsk); props.onPicture(picture); }} />}
       {/* Pieces laid flat and the tightness map must show their own colours only. */}
-      {!props.isExploded && !props.isTightnessShown && <DepthShading />}
+      {!props.isExploded && !props.fitMap && <DepthShading />}
 
       {body && display !== "none" && <MannequinModel key={live ? "live" : "still"} mesh={body} live={live} gender={gender} look={props.look} />}
-      {live && cloth && rib && <LiveGarment link={live} cloth={cloth} rib={rib} isTightnessShown={props.isTightnessShown} />}
+      {live && cloth && rib && <LiveGarment link={live} cloth={cloth} rib={rib} isTightnessShown={props.fitMap !== null} />}
       {!live && garment && cloth && rib && (
         <GarmentModel
           garment={garment}
           cloth={cloth}
           rib={rib}
           isInspecting={isDetail}
-          isTightnessShown={props.isTightnessShown}
+          fitMap={props.fitMap}
+          onRead={props.onRead}
           isExploded={props.isExploded}
           selectedPiece={props.selectedPiece}
           onPick={props.onPick}

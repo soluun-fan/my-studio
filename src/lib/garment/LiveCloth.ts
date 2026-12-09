@@ -10,11 +10,11 @@ import type { DrapeMesh } from "@/types/drape";
 import type { FabricId } from "@/types/fabric";
 import type { ArmRig } from "@/types/garment3d";
 import type { LiveFrame, LivePart, LivePhase, LiveRequest, LiveThreads } from "@/types/live";
+import { carryCloth } from "./carryCloth";
 import { ClothHand } from "./ClothHand";
 import { layOutGarment } from "./layOutGarment";
+import { livePartsOf } from "./livePartsOf";
 import { liveView } from "./liveView";
-import { panelUv } from "./panelUv";
-import { pieceTrim } from "./pieceTrim";
 import { prepareFall } from "./prepareFall";
 import { seamOfThreads } from "./seamOfThreads";
 import { sewingSteps } from "./sewingSteps";
@@ -28,8 +28,11 @@ const CLEAR_EVERY = 2;
 const STILL = 0.0002;
 const LOOK_EVERY = 90;
 const SETTLING = 1.5;
+/** Cloth carried over from an edited pattern starts this late (s) in the fall: the arms are already in their pose. */
+const CARRIED_AT = 1;
 
-/** A garment being sewn and worn while you watch: the server's solver, one substep at a time, with a hand that can pull the cloth. */
+/** A garment sewn and worn while you watch (the server's solver, a substep at a time), with a hand that can pull the cloth.
+ * An edited pattern starts from the cloth before the edit (`carried`) and settles to its new shape. */
 export class LiveCloth {
   static readonly substep = SUBSTEP;
   readonly parts: LivePart[];
@@ -53,10 +56,10 @@ export class LiveCloth {
     const { design, cut, arranged } = this.laid;
     this.sewing = sewingSteps(this.laid);
     this.loose = arranged;
-    this.parts = design.pieces.map(({ key, pieceId, finish }, k) => ({
-      key, pieceId, finish, first: cut.first[k], count: cut.panels[k].points.length, index: Array.from(cut.panels[k].triangles), uv: panelUv(cut.panels[k]), trim: pieceTrim(design, cut, k),
-    }));
+    this.parts = livePartsOf(design, cut);
     this.threads = { ...cut.threads, seam: seamOfThreads(design, cut) };
+    const carried = request.carried && carryCloth(request.carried, this.parts, cut.looseCount);
+    if (carried) this.fallFrom(carried, CARRIED_AT);
   }
 
   /** Moves the cloth on by one substep. */
@@ -65,11 +68,9 @@ export class LiveCloth {
     if (!this.fall) {
       const next = this.sewing.next();
       if (!next.done) { this.loose = next.value.positions; return; }
-      this.fall = prepareFall(this.laid, next.value, this.request.wearer, this.fabric);
-      this.steadyBands(this.fall.mesh);
-      this.phase = "falling";
+      this.fallFrom(next.value, 0);
     }
-    const { state, formAt } = this.fall;
+    const { state, formAt } = this.fall!;
     this.hand?.pull(SUBSTEP);
     const form = formAt(state.elapsed);
     stepDrape(state, form, SUBSTEP);
@@ -97,14 +98,8 @@ export class LiveCloth {
     this.wake();
   }
 
-  drag(to: [number, number, number]): void {
-    if (this.hand) this.hand.to = to;
-  }
-
-  release(): void {
-    this.letGo();
-    this.wake();
-  }
+  drag(to: [number, number, number]): void { if (this.hand) this.hand.to = to; }
+  release(): void { this.letGo(); this.wake(); }
 
   /** The cloth as it is now; the mannequin's points too when its arms have moved since the last frame. */
   frame(): LiveFrame {
@@ -116,6 +111,15 @@ export class LiveCloth {
     const body = hasMoved ? Float32Array.from(mannequin.surface.positions) : null;
     if (body) arms.forEach((arm, k) => bendArm(mannequin.surface, mannequin.arms[k], arm, body));
     return { phase: this.phase, ...view, body };
+  }
+
+  /** Lets the sewn cloth fall from `loose`, `elapsed` (s) into the fall. */
+  private fallFrom(loose: Float64Array, elapsed: number): void {
+    this.loose = loose;
+    this.fall = prepareFall(this.laid, loose, this.request.wearer, this.fabric);
+    this.fall.state.elapsed = elapsed;
+    this.steadyBands(this.fall.mesh);
+    this.phase = "falling";
   }
 
   private steadyBands(mesh: DrapeMesh): void {

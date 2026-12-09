@@ -122,6 +122,8 @@ export function stepDrape(state: DrapeState, form: ClothForm, dt: number) {
     const bx = p[i], by = p[i + 1], bz = p[i + 2];
     const { onBody, onArm } = collideWithForm(p, i, form, state.isBodice[v] === 1, q, !state.threads);
     if (onBody || onArm) rub(p, q, i, bx, by, bz, (onArm ? ARM_FRICTION : BODY_FRICTION) * state.grip[v]);
+    // The body's push and its friction together hold the cloth up.
+    if (state.load) for (let axis = 0; axis < 3; axis++) state.load[i + axis] += p[i + axis] - [bx, by, bz][axis];
   }
   settleContact(state, form);
   solveConstructionStitches(state, form, dt);

@@ -8,7 +8,7 @@ function rounded(part: DrapedPart, normals: Float32Array): DrapedPart {
   const freeEdges: number[] = [];
   for (let e = 0; e < trim.freeEdges.length; e += 2) { const [a, b] = [trim.freeEdges[e], trim.freeEdges[e + 1]]; freeEdges.push(a, middle(a, b), middle(a, b), b); }
   const halfway = (values: number[], size: number) => [...values, ...ends.flatMap(([a, b]) => Array.from({ length: size }, (_, i) => (values[a * size + i] + values[b * size + i]) / 2))];
-  return { ...part, position, index, flat: halfway(part.flat, 3), uv: halfway(part.uv, 2), tightness: halfway(part.tightness, 1), trim: { lines: halfway(trim.lines, 4), freeEdges } };
+  return { ...part, position, index, flat: halfway(part.flat, 3), uv: halfway(part.uv, 2), tightness: halfway(part.tightness, 1), fit: part.fit && { stretch: halfway(part.fit.stretch, 1), limit: halfway(part.fit.limit, 1), pressure: halfway(part.fit.pressure, 1) }, trim: { lines: halfway(trim.lines, 4), freeEdges } };
 }
 
 /** The garment's pieces with the facets of the simulated mesh rounded off. The simulated points stay where they are and seams stay closed. */

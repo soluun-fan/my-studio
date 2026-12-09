@@ -52,8 +52,9 @@ function endOf({ positions }: Surface, rim: number[], y: number): CutEnd {
  * shop mannequin, its arms posed by their skeleton. A body keeps its limbs and gets a plain head; a dress form is cut at
  * the neck, below the hips and, unless it has arms, at the armholes or upper arms. The same surface is drawn and draped on.
  */
-export function buildMannequin({ measurements, mannequin: { kind, gender, display, pose } }: MannequinRequest): Mannequin {
-  const body = fitFigure(measurements, gender);
+export function buildMannequin({ measurements, mannequin: { kind, gender, display, pose, height } }: MannequinRequest): Mannequin {
+  // Only a whole body has feet to stand on: a dress form is as tall as its stand.
+  const body = fitFigure(measurements, gender, kind === "body" ? height : undefined);
   const { model, landmarks } = body;
   const unsmoothed = body.positions.slice();
   const { armpitY, hipY } = landmarks;
@@ -91,7 +92,7 @@ export function buildMannequin({ measurements, mannequin: { kind, gender, displa
   const neck = cutNeck(whole);
   if (kind === "body") {
     const heads = drawnHeads(whole, unsmoothed, neck, ["joint-l-eye", "joint-r-eye"].map((name) => model.joints[name]));
-    return { surface: buildHead(neck.surface, neck.rim, whole, crownY), arms, landmarks, neckEnd: null, bottomEnd: null, heads };
+    return { surface: buildHead(neck.surface, neck.rim, whole, crownY), arms, landmarks, neckEnd: null, bottomEnd: null, heads, floorY: height ? body.landmarks.floorY : 0 };
   }
 
   // The neck goes on up the way it leans, to a level top.
@@ -115,5 +116,5 @@ export function buildMannequin({ measurements, mannequin: { kind, gender, displa
   const { surface, bottomEnd } = formBase(hips.surface, hips.rim, bottomY);
   let form = surface;
   if (!hasArms) for (const arm of arms) form = cutArm(form, armpitY, arm, display === "torso" ? "armhole" : "upperArm");
-  return { surface: form, arms, landmarks, neckEnd, bottomEnd, heads: null };
+  return { surface: form, arms, landmarks, neckEnd, bottomEnd, heads: null, floorY: 0 };
 }

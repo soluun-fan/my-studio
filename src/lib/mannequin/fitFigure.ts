@@ -16,20 +16,21 @@ const SEAM_AT = 0.12;
 
 /**
  * The human body with the given chest, waist and hip, placed where garments are arranged: the spot on its shoulder where
- * a fitted neckline starts is at the pattern's neck point, its shoulder ridge lies in the plane of the shoulder seam (z = 0)
- * and its feet are on the floor. Never depends on the garment's fit.
+ * a fitted neckline starts is at the pattern's neck point and its shoulder ridge lies in the plane of the shoulder seam (z = 0).
+ * Without a height (cm) it is as tall as puts its feet on the floor (y = 0); a body of a given height keeps that height and its
+ * feet go where it puts them, above or below that floor. Never depends on the garment's fit.
  */
-export function fitFigure(measurements: Measurements, gender: MannequinGender): FittedBody {
+export function fitFigure(measurements: Measurements, gender: MannequinGender, height?: number): FittedBody {
   const { model, tape } = loadBodyModel(gender);
-  const wanted = { height: (VIEWER.neckY / NECK_SHARE) * 100, bust: measurements.chest, waist: measurements.waist, hip: measurements.hip };
+  const wanted = { height: height ?? (VIEWER.neckY / NECK_SHARE) * 100, bust: measurements.chest, waist: measurements.waist, hip: measurements.hip };
   const { positions, landmarks } = fitBody(model, wanted, tape);
   const natural = calcBodiceBlock({ measurements, style: { fit: "slim", neckline: "crew", seamAllowance: 1 } });
   const neckY = shoulderTop(model, positions, natural.neckWidth / 100).y;
   const ridgeZ = shoulderTop(model, positions, SEAM_AT).z;
   // The last few millimetres of height are taken by stretching heights only, which leaves every girth as it is.
-  const stretch = VIEWER.neckY / (neckY - landmarks.floorY);
+  const stretch = height ? 1 : VIEWER.neckY / (neckY - landmarks.floorY), floorY = height ? VIEWER.neckY - (neckY - landmarks.floorY) : 0;
   for (let i = 0; i < positions.length; i += 3) {
-    positions[i + 1] = (positions[i + 1] - landmarks.floorY) * stretch;
+    positions[i + 1] = (positions[i + 1] - landmarks.floorY) * stretch + floorY;
     positions[i + 2] -= ridgeZ;
   }
   const joint = (bone: string) => {

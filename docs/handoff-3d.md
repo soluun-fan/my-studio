@@ -200,6 +200,37 @@ Traced with a copy of `stepDrape` that logged one point after each step. Code ch
   (`DrapeWorkerPool`, tested).
 - Not done: skin tones, poses by joint, hair choices, faces that change with the measurements beyond the body model's own.
 
+## Live pattern edits, fit maps, colourways, body height, export (2026-12-09)
+
+Items 4–8 of the CLO plan. Tests: `tests/garment/patternEdits.test.ts`, `tests/drape/fitMaps.test.ts`,
+`tests/garment/colourways.test.ts`, `tests/garment/bodyHeight.test.ts`.
+
+- **Pattern edits on live cloth** (`carryCloth`, `LiveCloth.fallFrom`): with Simulate on, a change to the same garment starts from
+  the cloth as it hangs instead of being sewn again. Each new point is mapped onto the old piece: across by share of its width, down by
+  true distance from the end the piece hangs by (the end higher in 3D), then falls for 1 s. Anchoring at the wrong end gave 152
+  crossings on a sleeve +10 cm; by share of length, 15; by the hanging end, 0. Another garment kind is sewn from the start.
+- **Fit maps** (`grainStretch`, `contactPressure`, `clothPressure`): stretch, share of the fabric's lock-up stretch, and pressure.
+  Summed body pushes gave only ~25% of a tee's weight: the solver is not momentum-conserving (tethers and Provot limits move one
+  end of a pair). So pressure is the membrane law, p = Σ T·κ per grain, checked on a tube within 5% of k·s/R. A click on the cloth
+  reads all three. Measured on the regular tee: pressure p90 97 Pa; slim (chest −8) p90 253 Pa, max 760 Pa.
+  **Open, seen on the limit map:** jersey hangs at 1.3% lengthwise stretch at the median and 5.8% at p90 (72% of its 8% limit),
+  more than real jersey stretches under its own weight; past the limit at the shoulders (to 2.7× on the slim tee). The map shows
+  the solver as it is; not tuned.
+- **Colourways**: up to six per design, kept by autosave (older saves open with one). Colour never changes the drape, so switching
+  is instant. Pockets, buttons, zips need a size and placement on the pattern: waiting for a drafting source.
+- **Body height** (`MannequinSettings.height`, whole body only, 150–195 cm): `fitFigure` fits the height, keeps the neck point
+  where garments are placed and moves the feet; `Mannequin.floorY` is where cloth lies on the floor (0 unless a height is set).
+  Found on the way: three caches (`clothFormOf`, `getMannequin`, `getDrapedGarment`) left height out of their keys; the cloth floor
+  was fixed at y = 0, so trousers on a 195 cm body piled up 23 cm above the feet (27 crossings); the collision field assumed the
+  waist 42 cm below the neck and is now lowered by however much lower the real waist is (0 for the usual bodies).
+  **Open:** trousers longer than the legs pile up on any floor and cross themselves (usual woman, 110 cm: 192 crossings; this is
+  why the 150 cm test cuts them to 85 cm). Not done: more body measurements (the fitter drives only height, bust, waist, hip), the
+  collar on the heaviest bodies, a catwalk.
+- **Export**: a picture of the view (.png, transparent background, `PictureFrame` reads the canvas in the frame it is drawn), a
+  turntable film (6 s, WebM or MP4, `Turntable`), and the draped garment as .glb (pieces named, metres, colour, uv). Not done:
+  a cutting-layout drawing (`packOnFoldedFabric` gives a length, not placements) and grading (needs grade rules from a source).
+- **Speed (GPU solver)**: not started. It is a port of the whole XPBD step to WebGPU; see the roadmap.
+
 ## Poses: A-pose and walking; long sleeves at a bent elbow still open (2026-12-09)
 
 - **New poses** (`MannequinPose`): `a_pose` (arms 45° out) and `walking` (whole body only). `posedArm` now has one hanging-arm

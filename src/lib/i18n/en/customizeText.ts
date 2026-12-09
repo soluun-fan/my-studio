@@ -10,6 +10,11 @@ export const customizeText = {
   fabricColors: { oat: "Oat", white: "White", sage: "Sage", lilac: "Lilac", terracotta: "Terracotta", navy: "Navy", indigo: "Indigo", black: "Black", red: "Red", mustard: "Mustard", forest: "Forest green" },
   ownColor: "Choose your own colour",
   print: "Pattern",
+  colourways: "Colourways",
+  colourwayName: "Colourway {n}",
+  addColourway: "Add a colourway",
+  removeColourway: "Remove this colourway",
+  colourwayHint: "The same garment in other colours: the colour and pattern below change the one shown.",
   printColor: "Pattern colour",
   prints: { plain: "Plain", stripes: "Stripes", pinstripe: "Pinstripe", gingham: "Gingham", tartan: "Tartan", dots: "Dots", meander: "Alkhan khee" },
 };

@@ -1,4 +1,6 @@
 import { clothTightness } from "@/lib/drape/clothTightness";
+import { contactPressure } from "@/lib/drape/contactPressure";
+import { grainStretch } from "@/lib/drape/grainStretch";
 import type { DrapedGarment, DrapedPart, DrapeRequest, WornCloth } from "@/types/drape";
 import type { MannequinRequest } from "@/types/mannequin";
 import { drapedParts } from "./drapedParts";
@@ -18,13 +20,19 @@ const remembered = new Map<string, { parts: DrapedPart[]; worn: WornCloth }>();
 /** The garment draped on its wearer over `worn` (cloth already on it): sewn, let fall on the coarse cloth, then cut finer and settled. */
 function drapeOn(request: DrapeRequest, wearer: MannequinRequest, worn?: WornCloth) {
   const { design, positions: coarse } = settleGarment(request, undefined, worn);
-  const { cut, state } = refineDrape(sewnGarmentOf(request.spec, wearer, request.construction, worn), coarse, wearer, request.fabric);
-  const parts: DrapedPart[] = drapedParts(design, cut, state.positions, clothTightness(state)).map((part) => ({
+  const { cut, state, form } = refineDrape(sewnGarmentOf(request.spec, wearer, request.construction, worn), coarse, wearer, request.fabric);
+  const pressure = contactPressure(state, form), { across, limit } = grainStretch(state);
+  const parts: DrapedPart[] = drapedParts(design, cut, state.positions, clothTightness(state)).map((part, k) => ({
     ...part,
     position: rounded(part.position),
     flat: rounded(part.flat),
     uv: rounded(part.uv),
     tightness: part.tightness.map((value) => Math.round(value * 100) / 100),
+    fit: {
+      stretch: Array.from(cut.panels[k].particleOf, (v) => Math.round(across[v] * 1000) / 1000),
+      limit: Array.from(cut.panels[k].particleOf, (v) => Math.round(limit[v] * 100) / 100),
+      pressure: Array.from(cut.panels[k].particleOf, (v) => Math.round(pressure[v])),
+    },
     trim: { ...part.trim, lines: rounded(part.trim.lines) },
     stitches: part.stitches.map(rounded),
     patternLines: part.patternLines.map((line) => ({ ...line, points: rounded(line.points) })),

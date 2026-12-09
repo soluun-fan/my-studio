@@ -12,6 +12,11 @@ export const customizeText: Dictionary["studio"]["customize"] = {
   fabricColors: { oat: "Овъёос", white: "Цагаан", sage: "Саарал ногоон", lilac: "Голт бор", terracotta: "Тоосгон улаан", navy: "Хар хөх", indigo: "Индиго", black: "Хар", red: "Улаан", mustard: "Гичийн шар", forest: "Ойн ногоон" },
   ownColor: "Өөрийн өнгө сонгох",
   print: "Хээ",
+  colourways: "Өнгөний хувилбарууд",
+  colourwayName: "Өнгөний хувилбар {n}",
+  addColourway: "Өнгөний хувилбар нэмэх",
+  removeColourway: "Энэ хувилбарыг хасах",
+  colourwayHint: "Нэг хувцас өөр өнгөөр: доорх өнгө, хээ нь харагдаж буй хувилбарыг өөрчилнө.",
   printColor: "Хээний өнгө",
   prints: { plain: "Хээгүй", stripes: "Судалтай", pinstripe: "Нарийн судал", gingham: "Жижиг дөрвөлжин", tartan: "Шотланд дөрвөлжин", dots: "Цэгтэй", meander: "Алхан хээ" },
 };

@@ -20,11 +20,18 @@ export type DrapedPart = Pick<GarmentPart, "key" | "pieceId" | "finish" | "offse
   uv: number[];
   /** How tight the cloth is at each point: 0 as cut, 1 stretched round the body by 10% or more. */
   tightness: number[];
+  fit?: ClothFit;
   index: number[];
   trim: ClothTrim;
   stitches: number[][];
   patternLines: { points: number[]; isCut: boolean }[];
 };
+
+/**
+ * How the garment fits at each point, for the fit maps: stretch across the grain (round body, arm or leg; 0.05 is 5%), the larger
+ * stretch of the two grains as a share of what the fabric allows (1 at its limit), and how hard the cloth presses on the body (Pa).
+ */
+export type ClothFit = { stretch: number[]; limit: number[]; pressure: number[] };
 
 /** `under`: the pieces of the garment worn underneath, draped first. */
 export type DrapedGarment = { parts: DrapedPart[]; under?: DrapedPart[] };
@@ -92,6 +99,8 @@ export type SeamThreads = { a: Uint32Array; b: Uint32Array };
 
 export type DrapeState = {
   positions: Float64Array;
+  /** While set, the body's push on each particle is added up here (m, x y z per particle), to read how hard the cloth presses on it. */
+  load?: Float64Array;
   previous: Float64Array;
   /** How each particle moved in the last substep. */
   moved: Float64Array;

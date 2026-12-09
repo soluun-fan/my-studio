@@ -31,8 +31,11 @@ export type DrawnSurface = { position: number[]; index: number[]; shown: number 
  */
 export type MannequinHeads = { bodyIndexCount: number; face: DrawnSurface; egg: DrawnSurface; eyes: { centres: [number, number, number][]; radius: number } };
 
-/** A finished mannequin: the surface that is both drawn and draped on, and its arms' joints for arranging sleeves. */
-export type Mannequin = { surface: Surface; arms: ArmRig[]; landmarks: BodyLandmarks; neckEnd: CutEnd | null; bottomEnd: CutEnd | null; heads: MannequinHeads | null };
+/**
+ * A finished mannequin: the surface that is both drawn and draped on, its arms' joints for arranging sleeves, and the floor (m) cloth
+ * lies on: 0, unless a whole body of its own height stands higher or lower.
+ */
+export type Mannequin = { surface: Surface; arms: ArmRig[]; landmarks: BodyLandmarks; neckEnd: CutEnd | null; bottomEnd: CutEnd | null; heads: MannequinHeads | null; floorY: number };
 
 /** An arm's joints as plain numbers (x, y, z). */
 export type ArmJoints = Pick<ArmRig, "side" | "radii"> & Record<"joint" | "elbow" | "wrist" | "hand", [number, number, number]>;
@@ -48,6 +51,7 @@ export type MannequinMesh = {
   region: number[];
   arms: ArmJoints[];
   landmarks: BodyLandmarks;
+  floorY: number;
 };
 
 /**

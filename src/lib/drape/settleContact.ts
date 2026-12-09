@@ -15,6 +15,11 @@ export function settleContact(state: DrapeState, form: ClothForm) {
   for (let turn = 0; turn < (isFirm ? TURNS : 1); turn++) {
     touched.fill(0);
     selfCollide(state);
-    for (let v = 0; v < touched.length; v++) if (touched[v] && w[v] !== 0) collideWithForm(p, v * 3, form, isBodice[v] === 1);
+    for (let v = 0; v < touched.length; v++) {
+      if (!touched[v] || w[v] === 0) continue;
+      const i = v * 3, was = [p[i], p[i + 1], p[i + 2]];
+      collideWithForm(p, i, form, isBodice[v] === 1);
+      if (state.load) for (let axis = 0; axis < 3; axis++) state.load[i + axis] += p[i + axis] - was[axis];
+    }
   }
 }
