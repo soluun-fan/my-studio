@@ -10,7 +10,8 @@ import { spreadArm } from "./spreadArm";
 /** The garment cut out about `spacing` (m) fine and laid round the mannequin, whose arms are held out (`spread`). `arranged` is where its loose points start. */
 export function layOutGarment(spec: GarmentSpec, form: DressingForm, spacing: number, construction?: "ruffle") {
   const spread = form.mannequin.arms.map(spreadArm);
-  const held = { ...form.mannequin, arms: spread };
+  // A walking body is dressed standing: its legs stride out once the garment is sewn (`prepareFall`).
+  const held = { ...form.mannequin, surface: form.standing ?? form.mannequin.surface, arms: spread };
   const design = designGarment(spec, draftPattern(spec), held, construction);
   const cut = cutGarment(design, spacing);
   const arranged = arrangePieces(design, cut, held);

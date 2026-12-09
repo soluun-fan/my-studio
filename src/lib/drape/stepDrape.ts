@@ -103,13 +103,16 @@ export function stepDrape(state: DrapeState, form: ClothForm, dt: number) {
     const pull = (TIE_FIRMNESS * (distance - reach)) / distance;
     p[i] -= dx * pull; p[i + 1] -= dy * pull; p[i + 2] -= dz * pull;
   }
-  for (let h = 0; h < hinges.a.length; h++) {
-    solveHinge(p, w, hinges.a[h], hinges.b[h], hinges.c[h], hinges.d[h], hinges.compliance[h] * inverseStep, (hinges.restAngle?.[h] ?? 0) * toFlat);
+  const passes = state.bendPasses ?? 1;
+  const held = passes > 1 ? new Float64Array(hinges.a.length) : null;
+  for (let pass = 0; pass < passes; pass++) for (let h = 0; h < hinges.a.length; h++) {
+    const total = solveHinge(p, w, hinges.a[h], hinges.b[h], hinges.c[h], hinges.d[h], hinges.compliance[h] * inverseStep, (hinges.restAngle?.[h] ?? 0) * toFlat, held ? held[h] : 0);
+    if (held) held[h] = total;
   }
   const substep = Math.round(state.elapsed / dt);
   solveBandSeams(state, dt);
   if (substep % (state.contact.isTangled ? UNTANGLE_EVERY : LOOK_EVERY) === 0) {
-    hashTriangles(p, grain.triangles, state.contact);
+    hashTriangles(p, state.contact.triangles, state.contact);
     untangle(state);
     if (!state.threads && !state.contact.isTangled && !state.contact.isFirm) startFirmContact(state.contact);
   }

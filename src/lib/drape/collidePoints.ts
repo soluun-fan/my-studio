@@ -11,8 +11,8 @@ const EDGE_MARGIN = 0.05;
  * before this substep. The correction is shared with the triangle's corners by inverse mass, so momentum is kept.
  * Looks only at the pairs `listNearCloth` found. This keeps a sleeve from passing through the body panel and folds from passing through each other.
  */
-export function collidePoints({ positions: p, previous: q, inverseMass: w, grain: { triangles }, contact }: DrapeState) {
-  const { distance, tangled, touched, near } = contact;
+export function collidePoints({ positions: p, previous: q, inverseMass: w, contact }: DrapeState) {
+  const { distance, tangled, touched, near, triangles } = contact;
   for (let pair = 0; pair < near.pointCount; pair += 2) {
     const v = near.points[pair], t = near.points[pair + 1], i = v * 3, wv = w[v];
     const ia = triangles[t], ib = triangles[t + 1], ic = triangles[t + 2];

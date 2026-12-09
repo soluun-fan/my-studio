@@ -1,18 +1,19 @@
 import { DRAPE_SECONDS, DRAPE_SUBSTEP } from "@/lib/constants";
 import { stepDrape } from "@/lib/drape/stepDrape";
-import type { DrapeRequest } from "@/types/drape";
+import type { DrapeRequest, WornCloth } from "@/types/drape";
 import { prepareFall } from "./prepareFall";
 import { sewnGarmentOf } from "./sewnGarmentOf";
-import { wearerOf } from "./wearerOf";
+import { requestWearer } from "./requestWearer";
 
 /**
  * Makes a garment the way it is made on a mannequin: sewn round it with its arms held out (`sewOnMannequin`), then let fall
  * until it rests, the arms moving into their pose inside it. Takes seconds of pure computation; the same request always gives
  * the same cloth.
  */
-export function settleGarment({ spec, fabric, mannequin: settings, construction }: DrapeRequest, watch?: (positions: Float64Array, elapsed: number) => void) {
-  const wearer = wearerOf(spec, settings);
-  const sewn = sewnGarmentOf(spec, wearer, construction);
+export function settleGarment(request: DrapeRequest, watch?: (positions: Float64Array, elapsed: number) => void, worn?: WornCloth) {
+  const { spec, fabric, construction } = request;
+  const wearer = requestWearer(request);
+  const sewn = sewnGarmentOf(spec, wearer, construction, worn);
   const { mesh, state, form, formAt } = prepareFall(sewn, sewn.loose, wearer, fabric);
   while (state.elapsed < DRAPE_SECONDS) {
     watch?.(state.positions, state.elapsed);

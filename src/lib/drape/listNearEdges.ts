@@ -7,7 +7,7 @@ import { segmentGap } from "./segmentGap";
  * Brings the list of near edges up to date: every pair within `reach` of each other that are not neighbours in the mesh. Only edges
  * with a moved end (`near.moved`) are looked up again; pairs of two others are kept.
  */
-export function listNearEdges({ ringStart, ringList, reach, mark, edges, near }: SelfContact) {
+export function listNearEdges({ ringStart, ringList, reach, mark, edges, near, own }: SelfContact) {
   const { moved, builtAt: p, edgeGrid } = near, edgeCount = edges.a.length;
   const hasMoved = (edge: number) => moved[edges.a[edge]] === 1 || moved[edges.b[edge]] === 1;
   near.edgeCount = keepPairs(near.edges, near.edgeCount, (one, other) => hasMoved(one) || hasMoved(other));
@@ -30,7 +30,8 @@ export function listNearEdges({ ringStart, ringList, reach, mark, edges, near }:
       const other = found[k], ic = edges.a[other], id = edges.b[other];
       // Two moved edges would find each other twice.
       if (mark[ic] === edge || mark[id] === edge || (other < edge && hasMoved(other))) continue;
-      if (segmentGap(p, ia * 3, ib * 3, ic * 3, id * 3) > reach * reach) continue;
+      // Cloth worn underneath is finer than this garment's: its points against this one's triangles, and this one's against its triangles, catch every crossing.
+      if ((ia >= own && ib >= own) || (ic >= own && id >= own) || segmentGap(p, ia * 3, ib * 3, ic * 3, id * 3) > reach * reach) continue;
       near.edges = growList(near.edges, near.edgeCount + 2);
       near.edges[near.edgeCount++] = edge; near.edges[near.edgeCount++] = other;
     }

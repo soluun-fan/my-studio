@@ -3,7 +3,8 @@ import type { PieceId } from "./pattern";
 
 /** What is shown: a dress form's bare `torso`, with its upper arms (`shoulders`) or whole arms (`full`); or the garment alone (`none`). */
 export type MannequinDisplay = "torso" | "shoulders" | "full" | "none";
-export type MannequinPose = "relaxed" | "hands_on_hips" | "crossed";
+/** How the mannequin stands: arms hanging (`relaxed` a little out, `a_pose` well out), on the hips, crossed, or mid-stride. */
+export type MannequinPose = "relaxed" | "a_pose" | "hands_on_hips" | "crossed" | "walking";
 /** A tailor's dress form on a stand, or an anatomical body (head, arms and legs). */
 export type MannequinKind = "form" | "body";
 export type MannequinGender = "female" | "male";

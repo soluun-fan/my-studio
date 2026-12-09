@@ -1,6 +1,6 @@
 import { FABRIC_PRESETS } from "@/lib/cloth/fabricPresets";
 import { createDrapeState } from "@/lib/drape/createDrapeState";
-import type { DrapeState } from "@/types/drape";
+import type { DrapeState, WornCloth } from "@/types/drape";
 import type { FabricId } from "@/types/fabric";
 import type { GarmentDesign, GarmentPiece } from "@/types/garment";
 import type { CutGarment } from "./cutGarment";
@@ -15,8 +15,10 @@ const BAND_HOLD = 50;
  * The loose pieces where their points are now (`loose`), with a thread across every seam, ready to be drawn together by
  * `stepDrape` in `seconds`. Pieces not `isUsed` wait where they are, unsewn.
  */
-export function sewGarment(design: GarmentDesign, cut: CutGarment, loose: Float64Array, fabric: FabricId, seconds: number, isUsed: (piece: GarmentPiece) => boolean): DrapeState {
-  const mesh = clothOf(design, cut, loose, false, isUsed);
+export function sewGarment(
+  design: GarmentDesign, cut: CutGarment, loose: Float64Array, fabric: FabricId, seconds: number, isUsed: (piece: GarmentPiece) => boolean, worn?: WornCloth,
+): DrapeState {
+  const mesh = { ...clothOf(design, cut, loose, false, isUsed), worn };
   const state = createDrapeState(mesh, FABRIC_PRESETS[fabric], cut.threads);
   const inverseMass = state.inverseMass.map((w, v) => (mesh.isElastic?.[v] ? w / BAND_HOLD : w));
   const isSewn = cut.threads.a.map((from, s) => (inverseMass[from] > 0 && inverseMass[cut.threads.b[s]] > 0 ? 1 : 0));

@@ -9,7 +9,7 @@ import { listNearPoints } from "./listNearPoints";
  * until one has moved half the spare room (`reach` − `distance`), it can meet no others. Those that have are looked up again.
  */
 export function selfCollide(state: DrapeState) {
-  const { positions: p, contact, grain: { triangles } } = state, { builtAt, moved } = contact.near;
+  const { positions: p, contact } = state, { builtAt, moved } = contact.near, { triangles } = contact;
   const farthest = ((contact.reach - contact.distance) / 2) ** 2;
   let isStale = false;
   for (let v = 0; v < moved.length; v++) {

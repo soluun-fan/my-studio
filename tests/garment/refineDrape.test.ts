@@ -10,6 +10,8 @@ import { foldedHinges } from "./foldedHinges";
 import { garmentCrossings } from "./garmentCrossings";
 
 // 2026-12-09: the finished drape is cut again at 10 mm. The first try left saw-teeth along every seam: pieces wound apart, read as folded.
+// Later that day, cut at 7.5 mm: silk on the bare torso tangled (1658 crossings, over 90 s) because the hands that hold the sleeves open
+// while the tee falls, gone by its end, came back at full size inside the fallen sleeves.
 
 const female = { kind: "body", gender: "female", display: "full", pose: "relaxed" } as const;
 const REQUESTS: [string, DrapeRequest][] = [
@@ -17,6 +19,7 @@ const REQUESTS: [string, DrapeRequest][] = [
   ["tee on the dress form", { spec: DEFAULT_SPEC, fabric: "jersey", mannequin: { kind: "form", gender: "male", display: "shoulders", pose: "relaxed" } }],
   ["silk dress", { spec: applyGarmentKind(DEFAULT_SPEC, "dress"), fabric: "silk", mannequin: female }],
   ["linen skirt", { spec: applyGarmentKind(DEFAULT_SPEC, "skirt"), fabric: "linen", mannequin: female }],
+  ["silk tee on the bare torso", { spec: DEFAULT_SPEC, fabric: "silk", mannequin: { kind: "form", gender: "male", display: "torso", pose: "relaxed" } }],
   ["denim trousers", { spec: applyGarmentKind(DEFAULT_SPEC, "pants"), fabric: "denim", mannequin: { ...female, gender: "male" } }],
 ];
 

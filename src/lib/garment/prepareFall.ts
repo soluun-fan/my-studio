@@ -13,23 +13,26 @@ import { sleeveSupport } from "./sleeveSupport";
 const POSING_SECONDS = 0.8;
 
 /**
- * A sewn garment ready to fall: its cloth, and what it meets at each moment. The arms move into their pose inside it
- * (`armsAt`); after that it meets the mannequin as it stands (`form`).
+ * A sewn garment ready to fall: its cloth, and what it meets at each moment. The arms (and a walking body's legs) move into
+ * their pose inside it (`armsAt`); after that it meets the mannequin as it stands (`form`).
  */
-export function prepareFall({ mannequin, field, trunk, spread, design, cut }: ReturnType<typeof layOutGarment>, loose: Float64Array, wearer: MannequinRequest, fabric: FabricId) {
-  const mesh = clothOf(design, cut, loose, true);
+export function prepareFall({ mannequin, field, trunk, stride, spread, design, cut, worn }: ReturnType<typeof layOutGarment>, loose: Float64Array, wearer: MannequinRequest, fabric: FabricId) {
+  const mesh = { ...clothOf(design, cut, loose, true), worn };
   const state = createDrapeState(mesh, FABRIC_PRESETS[fabric]);
   const { kind, display, pose } = wearer.mannequin;
   const isBareTorso = kind === "form" && display === "torso";
   const limbs = armLimbs(mannequin.arms, design.underarmY, kind === "body" ? "full" : display === "none" ? "shoulders" : display);
   const form: ClothForm = { field, limbs, holdsSleeves: isBareTorso };
   const posing: ClothForm = { field: pose === "relaxed" ? field : trunk, limbs, holdsSleeves: true };
+  const shareAt = (elapsed: number) => { const t = Math.min(1, elapsed / POSING_SECONDS); return t * t * (3 - 2 * t); };
   const armsAt = (elapsed: number) => {
-    const t = Math.min(1, elapsed / POSING_SECONDS);
-    return t === 1 ? mannequin.arms : mannequin.arms.map((arm, k) => moveArm(spread[k], arm, t * t * (3 - 2 * t)));
+    const share = shareAt(elapsed);
+    return share === 1 ? mannequin.arms : mannequin.arms.map((arm, k) => moveArm(spread[k], arm, share));
   };
   const formAt = (elapsed: number): ClothForm => {
     if (elapsed < POSING_SECONDS) posing.limbs = armLimbs(armsAt(elapsed), design.underarmY, "full");
+    // A stride is taken with the arms, the legs a step at a time.
+    if (elapsed < POSING_SECONDS && stride) posing.field = shareAt(elapsed) === 0 ? trunk : stride[Math.ceil(shareAt(elapsed) * stride.length) - 1];
     else if (isBareTorso) form.limbs = sleeveSupport(limbs, elapsed);
     return elapsed < POSING_SECONDS ? posing : form;
   };

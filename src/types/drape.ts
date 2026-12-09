@@ -6,7 +6,11 @@ import type { ClothTrim } from "./trim";
 import type { BandStay, InternalMesh, MeshFold, StayLengths } from "./construction";
 
 /** One garment to drape: everything its shape on the mannequin depends on (colour does not). */
-export type DrapeRequest = { spec: GarmentSpec; fabric: FabricId; mannequin: MannequinSettings; construction?: "ruffle" };
+/** Garments the 3D preview can put under a top. */
+export type UnderKind = "pants" | "skirt";
+
+/** `under`: a garment worn underneath (trousers under a tee), draped first on the same body; this one goes on over it. */
+export type DrapeRequest = { spec: GarmentSpec; fabric: FabricId; mannequin: MannequinSettings; construction?: "ruffle"; under?: { spec: GarmentSpec; fabric: FabricId } };
 
 /** A draped piece as sent to the browser: plain number lists (x, y, z in metres; uv in metres of fabric). */
 export type DrapedPart = Pick<GarmentPart, "key" | "pieceId" | "finish" | "offset"> & {
@@ -22,7 +26,8 @@ export type DrapedPart = Pick<GarmentPart, "key" | "pieceId" | "finish" | "offse
   patternLines: { points: number[]; isCut: boolean }[];
 };
 
-export type DrapedGarment = { parts: DrapedPart[] };
+/** `under`: the pieces of the garment worn underneath, draped first. */
+export type DrapedGarment = { parts: DrapedPart[]; under?: DrapedPart[] };
 
 /**
  * A garment ready to drape: particles (one per mesh point, welded across seams), triangles over them, and the flat
@@ -50,7 +55,12 @@ export type DrapeMesh = {
   folds?: MeshFold[];
   /** Optional per-triangle reinforcement; absent triangles use the selected fabric. */
   stays?: (BandStay | undefined)[];
+  /** Garments worn underneath, already draped: cloth this one meets but never moves (points, then three ids per triangle). */
+  worn?: WornCloth;
 };
+
+/** Finished cloth of garments worn underneath (m), held still while another garment is put on over it. */
+export type WornCloth = { key: string; positions: Float64Array; triangles: Uint32Array };
 
 /** A hinge: two triangles sharing the edge (a, b), with opposite corners c and d. */
 export type DrapeHinges = { a: Uint32Array; b: Uint32Array; c: Uint32Array; d: Uint32Array; compliance: Float64Array; restAngle?: Float64Array };
@@ -105,6 +115,8 @@ export type DrapeState = {
   weight: number;
   /** Simulated seconds so far. */
   elapsed: number;
+  /** Bending passes per substep (1 when absent): finer cloth needs more for stiff fabric to bend as it should. */
+  bendPasses?: number;
 };
 
 /** A flat piece's sampled outline (m, pattern coordinates) and which outline points belong to each named edge. */
