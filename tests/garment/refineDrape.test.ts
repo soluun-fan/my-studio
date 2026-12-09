@@ -1,0 +1,33 @@
+import { describe, expect, it } from "vitest";
+import { DEFAULT_SPEC } from "@/lib/constants";
+import { refineDrape } from "@/lib/garment/refineDrape";
+import { settleGarment } from "@/lib/garment/settleGarment";
+import { sewnGarmentOf } from "@/lib/garment/sewnGarmentOf";
+import { wearerOf } from "@/lib/garment/wearerOf";
+import { applyGarmentKind } from "@/lib/pattern/applyGarmentKind";
+import type { DrapeRequest } from "@/types/drape";
+import { foldedHinges } from "./foldedHinges";
+import { garmentCrossings } from "./garmentCrossings";
+
+// 2026-12-09: the finished drape is cut again at 10 mm. The first try left saw-teeth along every seam: pieces wound apart, read as folded.
+
+const female = { kind: "body", gender: "female", display: "full", pose: "relaxed" } as const;
+const REQUESTS: [string, DrapeRequest][] = [
+  ["slim V-neck tee in jersey", { spec: { ...DEFAULT_SPEC, style: { ...DEFAULT_SPEC.style, fit: "slim", neckline: "vneck" } }, fabric: "jersey", mannequin: female }],
+  ["tee on the dress form", { spec: DEFAULT_SPEC, fabric: "jersey", mannequin: { kind: "form", gender: "male", display: "shoulders", pose: "relaxed" } }],
+  ["silk dress", { spec: applyGarmentKind(DEFAULT_SPEC, "dress"), fabric: "silk", mannequin: female }],
+  ["linen skirt", { spec: applyGarmentKind(DEFAULT_SPEC, "skirt"), fabric: "linen", mannequin: female }],
+  ["denim trousers", { spec: applyGarmentKind(DEFAULT_SPEC, "pants"), fabric: "denim", mannequin: { ...female, gender: "male" } }],
+];
+
+describe("the finer final cloth", () => {
+  it.each(REQUESTS)("%s: seams lie as smoothly as on the coarse cloth, and no cloth goes through cloth", (_, request) => {
+    const settled = settleGarment(request);
+    const wearer = wearerOf(request.spec, request.mannequin);
+    const fine = refineDrape(sewnGarmentOf(request.spec, wearer), settled.positions, wearer, request.fabric);
+    const coarse = foldedHinges(settled.positions, settled.mesh.triangles, settled.mesh.isSeam);
+    const refined = foldedHinges(fine.state.positions, fine.mesh.triangles, fine.mesh.isSeam);
+    expect(refined.atSeams).toBeLessThanOrEqual(Math.max(2, coarse.atSeams));
+    expect(garmentCrossings(fine.state.positions, fine.mesh.triangles)).toBe(0);
+  }, 1_800_000);
+});

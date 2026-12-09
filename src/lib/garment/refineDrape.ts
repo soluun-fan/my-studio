@@ -1,0 +1,24 @@
+import { DRAPE_FINE_DISTANCE, DRAPE_FINE_SECONDS, DRAPE_SUBSTEP } from "@/lib/constants";
+import { stepDrape } from "@/lib/drape/stepDrape";
+import type { FabricId } from "@/types/fabric";
+import type { MannequinRequest } from "@/types/mannequin";
+import { carryOver } from "./carryOver";
+import { cutGarment } from "./cutGarment";
+import { faceOutward } from "./faceOutward";
+import { prepareFall } from "./prepareFall";
+import type { sewOnMannequin } from "./sewOnMannequin";
+
+/**
+ * The draped garment cut again finer, from where it hangs, and let settle a little longer: what CLO does when it lowers the particle
+ * distance for the final look. Folds then form at the size real cloth makes them; the drape itself was found on the coarse cloth, quickly.
+ */
+export function refineDrape(sewn: ReturnType<typeof sewOnMannequin>, positions: Float64Array, wearer: MannequinRequest, fabric: FabricId) {
+  const cut = cutGarment(sewn.design, DRAPE_FINE_DISTANCE);
+  const loose = new Float64Array(cut.looseCount * 3);
+  cut.panels.forEach((panel, k) => carryOver(panel, sewn.cut.panels[k], positions, loose, cut.first[k]));
+  // Every piece wound the same way, as the first cut was: a seam between two pieces wound apart reads as folded flat, and the cloth folds it.
+  faceOutward(cut, loose);
+  const { state, form, mesh } = prepareFall({ ...sewn, cut }, loose, wearer, fabric);
+  while (state.elapsed < DRAPE_FINE_SECONDS) stepDrape(state, form, DRAPE_SUBSTEP);
+  return { cut, state, mesh };
+}

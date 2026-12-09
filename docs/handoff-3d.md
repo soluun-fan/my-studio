@@ -164,6 +164,24 @@ Traced with a copy of `stepDrape` that logged one point after each step. Code ch
 - The product goal is the deel and other Mongolian garments, so prefer general solutions to tee-only ones.
 - The default mannequin is now the whole female body in the sculpted look (2026-12-09, after the owner asked for mannequins like real ones and like CLO's avatars).
 
+## Finer final cloth and why our folds look wrong (2026-12-09)
+
+- Every server drape is now cut again at 10 mm after the 15 mm fall and settles 0.4 s more (`refineDrape`, `carryOver`,
+  `DRAPE_FINE_DISTANCE`). Cost: 4–7 s CPU. 7.5 mm costs 11–25 s, 5 mm 50–100 s (and 4 crossings on the silk dress).
+- The earlier "ragged seams" on finer cloth were one missing step: the recut pieces were not wound alike (`faceOutward`), so
+  hinges across seams read flat cloth as folded 180° and folded it. Folded seam hinges 208 → 0 (`tests/garment/refineDrape.test.ts`).
+- What the owner disliked: crumpled, mottled patches (bust to side waist, upper back, front hip) instead of a few smooth
+  folds. Ruled out by measurement or A/B pictures, do not repeat: fabric numbers (half the bending, a quarter of the shear,
+  less damping, 6 s instead of 2 s: same shape), soft shading and uneven dye (patches stay), body grid 10 → 5 mm, a fixed
+  1 cm seam allowance (no smoother, more crossings), friction (lower friction afterwards does not relax them), compression
+  stiffness 50× → 1× (small change), slower sewing and arm lowering (all end at the same ~300 sharp creases on 15 mm cloth).
+- So the creases are where this cloth comes to rest, and they are smaller than 15 mm cloth can draw ("aliased" wrinkling, as
+  the cloth-simulation literature warns). 10 mm helps visibly; the next steps are 7.5 mm where time allows, and checking the
+  bending calibration (`BEND_SCALE` 1.9 against the textbook 6) on folds rather than only on the cantilever.
+- Pattern questions for the owner, not decided: the V-neck band is stretched to 85% all round (it bridges the hollow under
+  the collarbones and stands up; sources say to stretch it less at the V, none gives numbers); slim ease is +6 cm, which for
+  jersey is not really slim; the tee has no extra front length for a bust, so drag lines run from the bust to the side.
+
 ## Mannequin looks (2026-12-09)
 
 - A whole body can be shown four ways (`MannequinLook`): **sculpted white** (the person's face and combed hair in one white finish, the

@@ -114,6 +114,9 @@ export const FABRIC_TEXTURE_PX = 1024;
 
 /** Drape mesh spacing (m): CLO's "particle distance". Finer gives smaller folds and costs more time. */
 export const DRAPE_PARTICLE_DISTANCE = 0.015;
+/** The finished drape is cut again this fine (m) and settles this long (s): small folds, at a few seconds more. */
+export const DRAPE_FINE_DISTANCE = 0.01;
+export const DRAPE_FINE_SECONDS = 0.4;
 /** A dress form ends for a garment this long (cm below the neck) at the latest; longer ones hang free below it. */
 export const LONGEST_FORM_CM = 75;
 /** Depth (m) of the turned-up hem: two plies of fabric up to here. */
