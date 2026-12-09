@@ -28,7 +28,7 @@ export const studioText = {
   customize: {
     garment: "Garment",
     garmentName: "Knit T-shirt",
-    kinds: { tee: "T-shirt", dress: "Dress", skirt: "Skirt", pants: "Trousers" },
+    kinds: { tee: "T-shirt", dress: "Dress", skirt: "Skirt", pants: "Trousers", deel: "Deel" },
     fit: "Fit",
     neckline: "Neckline",
     seamAllowance: "Seam allowance",
@@ -39,6 +39,7 @@ export const studioText = {
   material: {
     label: "Material",
     hint: "Drape preview only. This sewing pattern is drafted for knits; woven fabrics need a different pattern.",
+    wovenWarning: "Woven fabric does not stretch: sewn from this pattern, the head will not pass the neckline, nor the hips the waistband. The 3D shows the drape only. To sew it in a woven, add a zip or an opening.",
     names: { jersey: "Cotton jersey", poplin: "Cotton poplin", linen: "Linen", denim: "Denim", wool: "Wool", silk: "Silk", satin: "Polyester satin" },
     descriptions: {
       jersey: "Soft and stretchy, with a matte knitted surface.", poplin: "Light, crisp cotton with a smooth plain weave.",
@@ -75,7 +76,7 @@ export const studioText = {
     fit: { slim: "Slim", regular: "Relaxed", oversized: "Oversized" },
     neck: { crew: "crew-neck", vneck: "V-neck" },
     garment: { short: "tee", long: "long-sleeve tee" },
-    kind: { dress: "dress", skirt: "skirt", pants: "trousers" },
+    kind: { dress: "dress", skirt: "skirt", pants: "trousers", deel: "deel" },
   },
   tags: { fit: "Fit", neckline: "Neckline", sleeve: "Sleeve", length: "Length", knit: "Knit jersey" },
   canvas: {

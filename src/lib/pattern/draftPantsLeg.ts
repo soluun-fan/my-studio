@@ -15,6 +15,12 @@ export function draftPantsLeg(block: PantsBlock, side: "front" | "back"): PieceD
   const hemRight = { x: centre + legHem / 2, y: length };
   const hemLeft = { x: centre - legHem / 2, y: length };
   const crotch = { x: -extension, y: rise };
+  // Knee notch on the inseam, halfway from the front's crotch level to the hem, laid off from the hem along the seam: the same
+  // distance on front and back, so the long inseams are matched where they twist most easily.
+  const inseam = Math.hypot(crotch.x - hemLeft.x, crotch.y - hemLeft.y);
+  const kneeFromHem = Math.min((length - block.rise) / 2, inseam);
+  const along = { x: (crotch.x - hemLeft.x) / inseam, y: (crotch.y - hemLeft.y) / inseam };
+  const knee = { x: hemLeft.x + along.x * kneeFromHem, y: hemLeft.y + along.y * kneeFromHem };
 
   return {
     id: isFront ? "pantsFront" : "pantsBack",
@@ -27,7 +33,10 @@ export function draftPantsLeg(block: PantsBlock, side: "front" | "back"): PieceD
       { kind: "line", to: crotch },
       { kind: "cubic", c1: { x: -extension * 0.95, y: rise * 0.62 }, c2: { x: 0, y: rise * 0.5 }, to: { x: 0, y: 0 } },
     ],
-    notches: [{ at: { x: width, y: rise }, angle: Math.PI / 2, count: isFront ? 1 : 2 }],
+    notches: [
+      { at: { x: width, y: rise }, angle: Math.PI / 2, count: isFront ? 1 : 2 },
+      { at: knee, angle: Math.atan2(along.y, along.x), count: isFront ? 1 : 2 },
+    ],
     grainline: { from: { x: centre, y: rise + 6 }, to: { x: centre, y: length - 8 } },
     labelAt: { x: width * 0.35, y: rise * 0.5 },
     dimensions: [

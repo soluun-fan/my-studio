@@ -2,10 +2,10 @@ import type { FabricId } from "@/types/fabric";
 import Link from "next/link";
 import { useDictionary } from "@/lib/i18n/useDictionary";
 import type { MannequinSettings } from "@/types/garment3d";
-import { GARMENT_KINDS } from "@/lib/constants";
 import type { GarmentKind, StyleOptions } from "@/types/pattern";
 import FabricSelector from "./FabricSelector";
 import FabricSwatches from "./FabricSwatches";
+import GarmentPicker from "./GarmentPicker";
 import MannequinDisplayControls from "./MannequinDisplayControls";
 import PanelSection from "./PanelSection";
 import PillGroup from "./PillGroup";
@@ -31,7 +31,7 @@ export default function CustomizePanel({ kind, onKind, style, fabricHex, materia
   return (
     <>
       <PanelSection title={t.garment}>
-        <PillGroup value={kind} onChange={onKind} options={GARMENT_KINDS.map((value) => ({ value, label: t.kinds[value] }))} />
+        <GarmentPicker value={kind} onChange={onKind} />
         <Link href="/studio?construction=ruffle" className="mt-3 block text-sm text-ink-2 underline">{construction.open}</Link>
       </PanelSection>
       <PanelSection title={t.fit}>
