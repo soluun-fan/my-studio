@@ -111,7 +111,7 @@ export default function GarmentPanel({ spec, dye, material, mannequin, look = "s
       <FitMapPicker map={fitMap} reading={reading} isLive={live.isOn} onChange={setFitMap} />
       <SimulateToggle isOn={live.isOn} onStart={simulate} onStop={live.stop} />
       {!live.isOn && <FabricDetailToggle active={isDetail} onToggle={toggleDetail} />}
-      {!live.isOn && scene.garment && <GarmentDownloads garment={scene.garment} dye={dye} name={name} hasFailed={capture.hasFailed} isFilming={capture.isFilming} onPicture={capture.ask} onFilm={capture.film} />}
+      {!live.isOn && scene.garment && <GarmentDownloads garment={scene.garment} dye={dye} name={name} hasFailed={capture.hasFailed} isFilming={capture.isFilming} isLow={isTop} onPicture={capture.ask} onFilm={capture.film} />}
       {!live.isOn && <ExplodeToggle isExploded={selection.isExploded} onToggle={selection.toggleExploded} />}
     </section>
   );

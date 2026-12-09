@@ -52,9 +52,9 @@ function endOf({ positions }: Surface, rim: number[], y: number): CutEnd {
  * shop mannequin, its arms posed by their skeleton. A body keeps its limbs and gets a plain head; a dress form is cut at
  * the neck, below the hips and, unless it has arms, at the armholes or upper arms. The same surface is drawn and draped on.
  */
-export function buildMannequin({ measurements, mannequin: { kind, gender, display, pose, height } }: MannequinRequest): Mannequin {
-  // Only a whole body has feet to stand on: a dress form is as tall as its stand.
-  const body = fitFigure(measurements, gender, kind === "body" ? height : undefined);
+export function buildMannequin({ measurements, mannequin: { kind, gender, display, pose, height, upperArm } }: MannequinRequest): Mannequin {
+  // A whole body's own height and arms: a dress form is as tall as its stand and has a form's arms.
+  const body = kind === "body" ? fitFigure(measurements, gender, height, upperArm) : fitFigure(measurements, gender);
   const { model, landmarks } = body;
   const unsmoothed = body.positions.slice();
   const { armpitY, hipY } = landmarks;

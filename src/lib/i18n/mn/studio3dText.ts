@@ -17,7 +17,8 @@ export const studio3dText: Dictionary["studio3d"] = {
     liveStretchOnly: "Шууд загварчлалд зөвхөн сунал харагдана.",
   },
   download: {
-    label: "3D татах",
+    save: "Хадгалах",
+    label: "3D файл (.glb)",
     hint: "Өмсгөсөн хувцсыг .glb файлаар: Blender болон бусад 3D программд нээнэ.",
     picture: "Зураг",
     pictureHint: "Хувцсыг энэ өнцгөөс .png зургаар.",

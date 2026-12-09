@@ -1,5 +1,5 @@
 import { useId } from "react";
-import { BODY_HEIGHT_CM } from "@/lib/constants";
+import { BODY_HEIGHT_CM, UPPER_ARM_CM } from "@/lib/constants";
 import { useDictionary } from "@/lib/i18n/useDictionary";
 import type { MannequinDisplay, MannequinGender, MannequinKind, MannequinLook, MannequinPose, MannequinSettings } from "@/types/garment3d";
 import PillGroup from "./PillGroup";
@@ -7,7 +7,9 @@ import PillGroup from "./PillGroup";
 type MannequinDisplayControlsProps = { /** Trousers only go on a whole body, whatever was picked. */ needsLegs: boolean; mannequin: MannequinSettings; look: MannequinLook; onChange: (change: Partial<MannequinSettings>) => void; onLook: (look: MannequinLook) => void };
 
 const LOOKS: MannequinLook[] = ["sculpted", "shop", "chrome", "natural"];
-const HEIGHTS = Array.from({ length: (BODY_HEIGHT_CM.max - BODY_HEIGHT_CM.min) / BODY_HEIGHT_CM.step + 1 }, (_, k) => BODY_HEIGHT_CM.min + k * BODY_HEIGHT_CM.step);
+const steps = ({ min, max, step }: { min: number; max: number; step: number }) => Array.from({ length: (max - min) / step + 1 }, (_, k) => min + k * step);
+const ARMS = steps(UPPER_ARM_CM);
+const HEIGHTS = steps(BODY_HEIGHT_CM);
 
 const select = "w-full rounded-md border border-line-strong bg-surface-2 px-3 py-2 text-[13px] text-ink outline-none focus-visible:ring-2 focus-visible:ring-accent";
 const label = "block text-[12px] text-ink-2";
@@ -37,6 +39,11 @@ export default function MannequinDisplayControls({ needsLegs, mannequin, look, o
         <select id={`${id}-height`} value={mannequin.height ?? ""} onChange={(event) => onChange({ height: event.target.value ? Number(event.target.value) : undefined })} className={select}>
           <option value="">{text.usualHeight}</option>
           {HEIGHTS.map((height) => <option key={height} value={height}>{`${height} ${unit}`}</option>)}
+        </select>
+        <label htmlFor={`${id}-arm`} className={label}>{text.upperArm}</label>
+        <select id={`${id}-arm`} value={mannequin.upperArm ?? ""} onChange={(event) => onChange({ upperArm: event.target.value ? Number(event.target.value) : undefined })} className={select}>
+          <option value="">{text.usualUpperArm}</option>
+          {ARMS.map((girth) => <option key={girth} value={girth}>{`${girth} ${unit}`}</option>)}
         </select>
       </>}
       <label htmlFor={`${id}-display`} className={label}>{text.display}</label>

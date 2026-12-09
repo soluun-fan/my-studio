@@ -48,6 +48,8 @@ export const studioText = {
     looks: { sculpted: "Sculpted white", shop: "Shop mannequin", chrome: "Chrome", natural: "Natural" },
     height: "Height",
     usualHeight: "Usual (170 cm)",
+    upperArm: "Upper arm",
+    usualUpperArm: "As its size gives",
     gender: "Figure",
     female: "Female",
     male: "Male",

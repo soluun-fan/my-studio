@@ -18,12 +18,13 @@ const SEAM_AT = 0.12;
  * The human body with the given chest, waist and hip, placed where garments are arranged: the spot on its shoulder where
  * a fitted neckline starts is at the pattern's neck point and its shoulder ridge lies in the plane of the shoulder seam (z = 0).
  * Without a height (cm) it is as tall as puts its feet on the floor (y = 0); a body of a given height keeps that height and its
- * feet go where it puts them, above or below that floor. Never depends on the garment's fit.
+ * feet go where it puts them, above or below that floor; one with its own upper-arm girth (cm) has arms that size. Never depends on
+ * the garment's fit.
  */
-export function fitFigure(measurements: Measurements, gender: MannequinGender, height?: number): FittedBody {
+export function fitFigure(measurements: Measurements, gender: MannequinGender, height?: number, upperArm?: number): FittedBody {
   const { model, tape } = loadBodyModel(gender);
   const wanted = { height: height ?? (VIEWER.neckY / NECK_SHARE) * 100, bust: measurements.chest, waist: measurements.waist, hip: measurements.hip };
-  const { positions, landmarks } = fitBody(model, wanted, tape);
+  const { positions, landmarks } = fitBody(model, wanted, tape, upperArm);
   const natural = calcBodiceBlock({ measurements, style: { fit: "slim", neckline: "crew", seamAllowance: 1 } });
   const neckY = shoulderTop(model, positions, natural.neckWidth / 100).y;
   const ridgeZ = shoulderTop(model, positions, SEAM_AT).z;

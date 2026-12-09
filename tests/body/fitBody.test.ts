@@ -10,7 +10,7 @@ import type { BodyMeasurements } from "@/types/body";
 function load(gender: "female" | "male") {
   const file = readFileSync(`public/body/${gender}.bin`);
   const model = parseBodyFile(file.buffer.slice(file.byteOffset, file.byteOffset + file.byteLength));
-  return { model, tape: { torso: regionTriangles(model, ["torso"]), seat: regionTriangles(model, ["torso", "legLeft", "legRight"]) } };
+  return { model, tape: { torso: regionTriangles(model, ["torso"]), seat: regionTriangles(model, ["torso", "legLeft", "legRight"]), arm: regionTriangles(model, ["armLeft"]) } };
 }
 
 const bodies: Record<"female" | "male", BodyMeasurements[]> = {

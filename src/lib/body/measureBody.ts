@@ -15,7 +15,7 @@ const BELOW_ARMPIT = 0.015;
 const WAIST_REACH = 0.06;
 const HIP_REACH = 0.05;
 
-export type BodyTape = { torso: Uint16Array; seat: Uint16Array };
+export type BodyTape = { torso: Uint16Array; seat: Uint16Array; /** The left arm, for its upper-arm girth. */ arm: Uint16Array };
 
 /** Lowest point where an arm meets the torso: the armpit. */
 function armpitHeight(model: BodyModel, positions: Float64Array) {
