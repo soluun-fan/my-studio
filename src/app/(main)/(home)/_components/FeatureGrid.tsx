@@ -10,7 +10,7 @@ import SectionHeading from "./SectionHeading";
 /** One illustration per feature, in the same order as `home.features.items`. */
 const ICONS = [DressFormIcon, PatternPaperIcon, EnvelopeIcon];
 const TILTS = ["-rotate-1", "rotate-[0.8deg]", "-rotate-[0.5deg]", "rotate-[0.6deg]", "-rotate-[1.2deg]", "rotate-[0.4deg]"];
-const TAPES = ["coral", "blue", "green"] as const;
+const TAPES = ["rose", "blue", "green"] as const;
 
 /** Gingham tablecloth with torn edges; each feature is a paper note taped onto it. */
 const GINGHAM = {

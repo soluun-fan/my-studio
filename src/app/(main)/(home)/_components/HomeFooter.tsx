@@ -38,7 +38,7 @@ export default function HomeFooter({ text }: { text: Dictionary["home"]["footer"
             <ul className="mt-3 space-y-2">
               {column.links.map((link) => (
                 <li key={link.href}>
-                  <Link href={link.href} className="text-[14px] text-ink-2 transition hover:text-accent">
+                  <Link href={link.href} className="text-[14px] text-ink-2 transition hover:text-accent-strong">
                     {link.label}
                   </Link>
                 </li>

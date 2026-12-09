@@ -35,7 +35,7 @@ export default function HomeHero({ text, measurementLabels, patternText, photoTe
             {text.eyebrow}
           </span>
           <h1 className="mt-6 text-[44px] leading-[1.02] font-semibold tracking-[-0.035em] text-balance sm:text-[64px]">
-            {text.titleStart} <span className="relative inline-block text-accent">
+            {text.titleStart} <span className="relative inline-block text-accent-strong">
               {text.titleAccent}
               <Squiggle className="absolute -bottom-3 left-0 h-4 w-full" />
             </span>
@@ -45,7 +45,7 @@ export default function HomeHero({ text, measurementLabels, patternText, photoTe
             <PhotoPatternCard text={photoText} examples={examples} />
           </div>
           <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-[14px] font-medium">
-            <Link href="/studio" className="group inline-flex items-center gap-1.5 text-ink hover:text-accent">
+            <Link href="/studio" className="group inline-flex items-center gap-1.5 text-ink hover:text-accent-strong">
               {text.start}
               <ArrowRight className="size-4 transition group-hover:translate-x-0.5" />
             </Link>

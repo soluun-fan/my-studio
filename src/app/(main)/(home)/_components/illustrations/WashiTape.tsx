@@ -1,9 +1,9 @@
-type TapeTone = "coral" | "blue" | "green";
+type TapeTone = "rose" | "blue" | "green";
 
-const TONE_COLOUR: Record<TapeTone, string> = { coral: "var(--accent)", blue: "var(--grain)", green: "var(--ok)" };
+const TONE_COLOUR: Record<TapeTone, string> = { rose: "var(--accent)", blue: "var(--grain)", green: "var(--ok)" };
 
 /** A strip of striped, see-through washi tape; place it with absolute-position classes. */
-export default function WashiTape({ tone = "coral", className = "" }: { tone?: TapeTone; className?: string }) {
+export default function WashiTape({ tone = "rose", className = "" }: { tone?: TapeTone; className?: string }) {
   const colour = TONE_COLOUR[tone];
   return (
     <span

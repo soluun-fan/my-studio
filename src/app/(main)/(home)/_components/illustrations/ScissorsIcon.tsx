@@ -1,6 +1,6 @@
 import IllustrationSvg from "./IllustrationSvg";
 
-/** Open dressmaking shears: two outlined blades crossing at the pivot, coral handles. */
+/** Open dressmaking shears: two outlined blades crossing at the pivot, pink handles. */
 export default function ScissorsIcon({ className }: { className?: string }) {
   return (
     <IllustrationSvg className={className}>
