@@ -9,6 +9,7 @@ import HomeNav from "./_components/HomeNav";
 import HowItWorks from "./_components/HowItWorks";
 import RulerStrip from "./_components/illustrations/RulerStrip";
 import ModelGrid from "./_components/ModelGrid";
+import StarfieldBackground from "./_components/StarfieldBackground";
 
 export async function generateMetadata(): Promise<Metadata> {
   return getDictionary(await getLocale()).home.meta;
@@ -19,7 +20,8 @@ export default async function HomePage() {
   const t = getDictionary(locale);
 
   return (
-    <div className="uran light aura min-h-screen font-sans text-ink">
+    <div className="uran isolate min-h-screen bg-black font-sans text-ink">
+      <StarfieldBackground />
       <HomeNav text={t.home.nav} locale={locale} />
       <main>
         <HomeHero text={t.home.hero} measurementLabels={t.studio.measurements} patternText={t.pattern} photoText={t.photo} presetText={t.studio.presets} />

@@ -28,6 +28,7 @@ export default function DeelDrawings({ draft, isHidden }: DeelDrawingsProps) {
             {text.download}
           </button>
         </div>
+        <p className="mt-3 rounded-lg border border-warn/40 bg-warn/10 px-3 py-2 text-[12.5px] leading-relaxed text-ink">{text.blockNote}</p>
         <DeelBlockSvg id={DEEL_SVG_IDS.block} draft={draft} labels={text.labels} className="mt-3 h-auto max-h-[78vh] w-full" />
         <div className="mt-3">
           <DeelLegend text={text.legend} />
