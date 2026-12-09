@@ -1,22 +1,25 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import DeelBlockSvg from "@/components/deel/DeelBlockSvg";
-import { DEEL_DEMO_INPUT } from "@/lib/deel/deelDemoInput";
-import { draftDeel } from "@/lib/deel/draftDeel";
 import type { Dictionary } from "@/types/i18n";
 
 type DeelModelCardProps = { text: Dictionary["deel"]["card"]; openLabel: string };
 
-/** Ready-made model card for the traditional women's deel: its drafted block as the picture, opens the deel in the studio. */
 export default function DeelModelCard({ text, openLabel }: DeelModelCardProps) {
-  const draft = draftDeel(DEEL_DEMO_INPUT);
   return (
     <Link
       href="/studio?garment=deel"
-      className="group flex flex-col rounded-2xl border border-line bg-surface p-3 transition hover:-translate-y-0.5 hover:border-line-strong hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+      className="group glass flex flex-col rounded-3xl p-3 transition hover:-translate-y-0.5 hover:border-line-strong hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
     >
-      <div className="flex aspect-[3/4] items-center justify-center overflow-hidden rounded-xl border border-line bg-surface-2 p-6">
-        <DeelBlockSvg draft={draft} className="h-full w-full transition duration-300 group-hover:scale-[1.03]" />
+      <div className="aspect-[3/4] overflow-hidden rounded-xl border border-line bg-surface-2">
+        <Image
+          src="/models/deel.jpg"
+          alt={text.label}
+          width={540}
+          height={720}
+          sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"
+          className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]"
+        />
       </div>
       <div className="flex flex-1 flex-col px-1.5 pt-4 pb-1.5">
         <h3 className="text-[15px] font-semibold tracking-[-0.01em] text-ink">{text.label}</h3>
