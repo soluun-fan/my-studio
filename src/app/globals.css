@@ -6,6 +6,7 @@
   --font-sans: var(--font-inter), system-ui, -apple-system, "Segoe UI", sans-serif;
   --color-accent: var(--accent);
   --color-accent-soft: var(--accent-soft);
+  --color-accent-strong: var(--accent-strong);
   --color-accent-ink: var(--accent-ink);
   --color-surface-3: var(--surface-3);
   --color-select: var(--select);
@@ -29,7 +30,7 @@
   --drop-shadow-tape: 0 6px 8px color-mix(in srgb, var(--shadow-ink) 15%, transparent);
 }
 
-/* 3D stage: soft spotlight behind the dress form, on a green-graphite (dark) or pale sage (light) backdrop. */
+/* 3D stage: soft spotlight behind the dress form, on a plum-graphite (dark) or blush (light) backdrop. */
 .stage {
   background: radial-gradient(ellipse at 50% 30%, var(--stage-glow) 0%, var(--stage-base) 75%);
 }
@@ -41,23 +42,23 @@
 }
 
 /* Uran workspace palette: bright light UI is the default (`.uran.light`); graphite dark is `.uran` alone.
-   One accent (coral) marks selection and primary actions; piece colours are muted so lines stay readable. */
+   One accent (the logo's baby pink) marks primary actions, with dark plum text on it; `--accent-strong` is the deeper rose for pink text and links; piece colours are muted so lines stay readable. */
 .uran {
   color-scheme: dark;
   --shadow-ink: rgb(16 24 40);
-  --app: #1b1c1f;
-  --surface: #222327;
-  --surface-2: #2b2c31;
-  --surface-3: #34353b;
-  --canvas: #2a2b30;
-  --ink: #e9eaee;
-  --ink-2: #b3b6be;
-  --ink-3: #7d818b;
-  --line: #333539;
-  --line-strong: #4a4d55;
-  --accent: #ff7a59;
-  --accent-soft: #4a2b23;
-  --accent-ink: #1b0f0b;
+  --app: #1d1a1c;
+  --surface: #242023;
+  --surface-2: #2d282b;
+  --surface-3: #373135;
+  --canvas: #2b2629;
+  --ink: #f1e9ec;
+  --ink-2: #c2b4b9;
+  --ink-3: #8f8187;
+  --line: #372f33;
+  --line-strong: #51464b;
+  --accent: #f09aa7;
+  --accent-soft: #4a2a32;
+  --accent-ink: #2a1016;
   --select: #ffb547;
   --ok: #5cc98a;
   --warn: #f2b84b;
@@ -69,30 +70,31 @@
   --piece-3: #4b6a58;
   --piece-4: #75603f;
   --piece-5: #6a4a52;
-  --seam: #ff9b80;
+  --seam: #f29aa8;
   --grain: #8cc4ff;
   --dim: #f2c46b;
-  --mat-line: #33353b;
-  --dot: #34363c;
-  --stage-glow: #2d3d35;
-  --stage-base: #111915;
+  --mat-line: #3a3236;
+  --dot: #3a3236;
+  --stage-glow: #3a2d32;
+  --stage-base: #171214;
+  --accent-strong: #f6b3bd;
 }
 
 .uran.light {
   color-scheme: light;
-  --app: #f4f5f7;
+  --app: #fdf5f6;
   --surface: #ffffff;
-  --surface-2: #f2f4f7;
-  --surface-3: #e6e9ee;
-  --canvas: #f1f3f6;
-  --ink: #14161b;
-  --ink-2: #474c56;
-  --ink-3: #68717f;
-  --line: #e3e6eb;
-  --line-strong: #c9ced6;
-  --accent: #f2542d;
-  --accent-soft: #feeae4;
-  --accent-ink: #ffffff;
+  --surface-2: #fcf0f2;
+  --surface-3: #f6e2e6;
+  --canvas: #fbf4f5;
+  --ink: #2b1b20;
+  --ink-2: #5a434a;
+  --ink-3: #8a6c74;
+  --line: #f0dde1;
+  --line-strong: #e2c3ca;
+  --accent: #dc7584;
+  --accent-soft: #fbe4e8;
+  --accent-ink: #3a1520;
   --select: #1f7aec;
   --ok: #17924f;
   --warn: #c27a00;
@@ -104,13 +106,14 @@
   --piece-3: #d9f1e3;
   --piece-4: #fbecd2;
   --piece-5: #fadbe2;
-  --seam: #e0482a;
+  --seam: #c94f66;
   --grain: #1f6fd6;
   --dim: #a26a00;
-  --mat-line: #dde1e7;
-  --dot: #d3d8df;
+  --mat-line: #f0e0e4;
+  --dot: #ecd6db;
   --stage-glow: #ffffff;
-  --stage-base: #dbe2dd;
+  --stage-base: #f3dfe3;
+  --accent-strong: #b0475b;
 }
 
 /* Canvas grid: fine squares with a heavier line every 5. */

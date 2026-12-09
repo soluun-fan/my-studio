@@ -15,7 +15,7 @@ export default function HeroMeasureCard({ measurements, labels, title, unit }: H
   return (
     <div className="w-[220px] rounded-lg border border-line bg-surface/95 p-3.5 shadow-float backdrop-blur">
       <p className="flex items-center gap-1.5 text-[11px] font-semibold tracking-[0.08em] text-ink-2 uppercase">
-        <Ruler className="size-3.5 text-accent" aria-hidden />
+        <Ruler className="size-3.5 text-accent-strong" aria-hidden />
         {title}
       </p>
       <dl className="mt-2.5 space-y-1.5">

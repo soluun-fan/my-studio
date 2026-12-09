@@ -57,7 +57,7 @@ export default function HeroVisual({ spec, capEaseCm, text, measurementLabels, p
         </Sticker>
       </div>
       <span className="absolute -top-3.5 right-6 flex items-center gap-1.5 rounded-full border border-line bg-surface px-3 py-1.5 text-[12px] font-semibold text-ink shadow-sm">
-        <Box className="size-3.5 text-accent" aria-hidden />
+        <Box className="size-3.5 text-accent-strong" aria-hidden />
         {text.badge3d}
       </span>
     </div>

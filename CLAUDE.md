@@ -58,7 +58,7 @@ stripping (after rewriting `@/` imports to relative `.ts` paths). A canvas chang
   `getLocale`/`getDictionary`; client components use `useDictionary` under `DictionaryProvider`. Add every new UI
   string to both languages. `constants.ts` holds numbers only, no labels.
 - **Theming**: one pro-CAD palette for every page: colour tokens are CSS variables on `.uran.light` (bright,
-  default) / `.uran` alone (dark graphite) in `src/app/globals.css` (`--app`, `--surface`/`-2`/`-3`, `--ink`, coral `--accent`,
+  default) / `.uran` alone (dark graphite) in `src/app/globals.css` (`--app`, `--surface`/`-2`/`-3`, `--ink`, logo-pink `--accent` (dark plum `--accent-ink` text on it, deeper rose `--accent-strong` for pink text),
   `--select`, `--ok`/`--warn`/`--bad`, `--piece-1..5`). Use them (e.g. `bg-accent`, `var(--ink)`) rather than raw
   colours. One UI font: Inter (`font-sans`, loaded in the root layout). Shared workspace shell (menu bar, tool
   buttons, window frames, panel sections, status bar) lives in `src/components/workspace/`; theme hook in
