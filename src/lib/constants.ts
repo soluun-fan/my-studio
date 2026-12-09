@@ -63,17 +63,19 @@ export const STYLE_PRESETS: StylePreset[] = [
   },
 ];
 
-export const CANVAS_PX_PER_CM = 8;
-export const CANVAS_GAP_CM = 8;
+export const CANVAS_PX_PER_CM = 8, CANVAS_GAP_CM = 8;
 export const ZOOM_LEVELS = [0.5, 0.75, 1, 1.25, 1.5, 2, 3];
-
-export const FABRIC_WIDTH_CM = 150;
-export const CM_PER_YARD = 91.44;
-
+export const FABRIC_WIDTH_CM = 150, CM_PER_YARD = 91.44;
 export const A4_MM = { width: 210, height: 297, margin: 10, overlap: 10 };
 
 /** 3D preview: neck point height on the dress form (m), camera distance (m) and field of view (degrees). */
 export const VIEWER = { neckY: 1.45, cameraDistance: 3.1, fov: 30 };
+/** Heights (cm) a whole body may be given, in steps; without one it is about 170 cm, as tall as the neck point puts it. */
+export const BODY_HEIGHT_CM = { min: 150, max: 195, step: 5 };
+/** A turntable film: how long one turn takes (s), frames per second and video bits per second. */
+export const TURNTABLE = { seconds: 6, fps: 30, bitsPerSecond: 8_000_000 };
+/** About how far (cm) the waist lies below the neck point: skirts and trousers are measured from there. */
+export const NECK_TO_WAIST_CM = 42;
 
 export const FABRIC_COLORS = [
   { id: "oat", hex: "#e6dac2" },
@@ -97,12 +99,13 @@ export const EXPLODE = { front: 0.3, back: 0.3, collarLift: 0.16, sleeveIn: 0.02
 
 /** Tee studio body answer (who the tee is for) in browser storage; kept apart from the design. */
 export const BODY_PROFILE = { storageKey: "uran.studio.body.v1" };
-
 /** Sleeve length (cm) from which the tee counts as long-sleeved (title, sleeve measuring hint). */
 export const LONG_SLEEVE_MIN_CM = 40;
 
 /** Tee studio autosave: browser storage key (bump the version when the saved shape changes) and the pause before saving. */
 export const SAVED_DESIGN = { storageKey: "uran.studio.design.v1", delayMs: 600 };
+/** Most colourways one design keeps. */
+export const COLOURWAYS_MAX = 6;
 
 /** Finished rib neckband width (cm); the cut band is twice this, folded. Shared by the 2D draft and the 3D collar. */
 export const NECKBAND_FINISHED_CM = 2.5;
@@ -137,7 +140,6 @@ export const DRAPE_SEWING_SECONDS = 0.4;
 
 /** Longest tee description a `/studio?prompt=` link may carry. */
 export const STUDIO_PROMPT_MAX_CHARS = 500;
-
 /** Garments the studio can draft, in the order of the picker. */
 export const GARMENT_KINDS = ["tee", "dress", "skirt", "pants"] as const satisfies readonly GarmentKind[];
 

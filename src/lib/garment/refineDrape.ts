@@ -26,5 +26,5 @@ export function refineDrape(
   const form = formAt(DRAPE_SECONDS);
   state.bendPasses = bendPasses;
   while (state.elapsed < DRAPE_FINE_SECONDS) stepDrape(state, form, DRAPE_SUBSTEP);
-  return { cut, state, mesh };
+  return { cut, state, mesh, form };
 }

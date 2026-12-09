@@ -1,23 +1,44 @@
 "use client";
 
-import { useState } from "react";
-import { DENIM_HEX, FABRIC_COLORS } from "@/lib/constants";
+import { useCallback, useMemo, useState } from "react";
+import { COLOURWAYS_MAX, DENIM_HEX, FABRIC_COLORS } from "@/lib/constants";
 import type { FabricDye, FabricId } from "@/types/fabric";
 import { contrastingHex } from "./contrastingHex";
-import type { PickedDye } from "./savedDesignSchema";
+import type { Colourway, PickedDye } from "./savedDesignSchema";
 
-const NOTHING_PICKED: PickedDye = { fabricHex: null, print: "plain", printHex: null };
+const NOTHING_PICKED: Colourway = { fabricHex: null, print: "plain", printHex: null };
+
+/** A colourway's colours on this fabric: what was picked, else the fabric's own colour and a pattern colour that stands out on it. */
+function dyeOf(way: Colourway, material: FabricId): FabricDye {
+  const hex = way.fabricHex ?? (material === "denim" ? DENIM_HEX : FABRIC_COLORS[0].hex);
+  return { hex, print: way.print, printHex: way.printHex ?? contrastingHex(hex) };
+}
 
 /**
- * The chosen fabric, its colour and its pattern. Denim comes in indigo: choosing it switches the colour to indigo (and leaving
- * it switches back) unless a colour was picked by hand, which is then kept for every fabric. Until its own colour is picked, a
- * pattern takes one that stands out on the cloth.
+ * The chosen fabric and its colourways: the same garment in other colours and patterns, one shown at a time. Denim comes in indigo:
+ * choosing it switches the colour to indigo (and leaving it switches back) unless a colour was picked by hand, which is then kept for
+ * every fabric. Until its own colour is picked, a pattern takes one that stands out on the cloth. Colour never changes the drape, so
+ * switching colourway shows at once.
  */
 export function useFabricChoice() {
   const [material, setMaterial] = useState<FabricId>("jersey");
-  const [picked, setPicked] = useState<PickedDye>(NOTHING_PICKED);
-  const hex = picked.fabricHex ?? (material === "denim" ? DENIM_HEX : FABRIC_COLORS[0].hex);
-  const dye: FabricDye = { hex, print: picked.print, printHex: picked.printHex ?? contrastingHex(hex) };
-  const changeDye = ({ hex: fabricHex, ...change }: Partial<FabricDye>) => setPicked((before) => ({ ...before, ...change, ...(fabricHex ? { fabricHex } : {}) }));
-  return { material, setMaterial, dye, changeDye, picked, setPicked };
+  const [ways, setWays] = useState({ all: [NOTHING_PICKED], shown: 0 });
+  const dye = dyeOf(ways.all[ways.shown], material);
+  const changeDye = ({ hex: fabricHex, ...change }: Partial<FabricDye>) =>
+    setWays(({ all, shown }) => ({ shown, all: all.map((way, k) => (k === shown ? { ...way, ...change, ...(fabricHex ? { fabricHex } : {}) } : way)) }));
+  const picked: PickedDye = useMemo(() => ({ ...ways.all[ways.shown], colourways: ways.all, colourway: ways.shown }), [ways]);
+  const setPicked = useCallback(({ colourways, colourway, ...way }: PickedDye) => {
+    const all = colourways.length > 0 ? colourways : [way];
+    setWays({ all, shown: Math.min(colourway, all.length - 1) });
+  }, []);
+  const colourways = {
+    dyes: ways.all.map((way) => dyeOf(way, material)),
+    shown: ways.shown,
+    canAdd: ways.all.length < COLOURWAYS_MAX,
+    show: (shown: number) => setWays(({ all }) => ({ all, shown })),
+    /** A copy of the colourway shown, to change. */
+    add: () => setWays(({ all, shown }) => (all.length < COLOURWAYS_MAX ? { all: [...all, all[shown]], shown: all.length } : { all, shown })),
+    remove: () => setWays(({ all, shown }) => (all.length > 1 ? { all: all.filter((_, k) => k !== shown), shown: Math.max(0, shown - 1) } : { all, shown })),
+  };
+  return { material, setMaterial, dye, changeDye, picked, setPicked, colourways };
 }

@@ -79,6 +79,7 @@ export default function StudioWorkspace({ initialSpec, initialPrompt, restoreSav
             look={look}
             onLook={setLook}
             dye={fabric.dye}
+            colourways={fabric.colourways}
             analyzer={analyzer}
             wearer={body.profile?.wearer ?? null}
             onKind={studio.setKind}

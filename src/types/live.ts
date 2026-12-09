@@ -3,8 +3,14 @@ import type { MannequinMesh, MannequinRequest } from "./mannequin";
 import type { GarmentSpec, PieceId } from "./pattern";
 import type { ClothTrim } from "./trim";
 
-/** Everything the browser needs to sew and drape a garment by itself. `relaxed` is the same mannequin with its arms hanging. */
-export type LiveRequest = { spec: GarmentSpec; fabric: FabricId; wearer: MannequinRequest; body: MannequinMesh; relaxed: MannequinMesh; construction?: "ruffle" };
+/**
+ * Everything the browser needs to sew and drape a garment by itself. `relaxed` is the same mannequin with its arms hanging. `carried`:
+ * the cloth of the pattern before an edit, which the new pattern starts from instead of being sewn again.
+ */
+export type LiveRequest = { spec: GarmentSpec; fabric: FabricId; wearer: MannequinRequest; body: MannequinMesh; relaxed: MannequinMesh; construction?: "ruffle"; carried?: CarriedCloth };
+
+/** Live cloth as it hangs: its pieces (their points' places in the pattern and triangles) and where every point of them is. */
+export type CarriedCloth = { parts: Pick<LivePart, "key" | "first" | "count" | "index" | "uv">[]; positions: Float32Array };
 
 /** One piece of live cloth: which of the streamed points are its own (`first`, `count`) and the triangles over them. */
 export type LivePart = { key: string; pieceId: PieceId; finish: "fabric" | "band"; first: number; count: number; index: number[]; uv: number[]; trim: ClothTrim };

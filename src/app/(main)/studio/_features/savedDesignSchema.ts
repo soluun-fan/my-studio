@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { FABRIC_PRINTS } from "@/lib/cloth/fabricPrints";
-import { GARMENT_KINDS } from "@/lib/constants";
+import { COLOURWAYS_MAX, GARMENT_KINDS } from "@/lib/constants";
 import { KIND_MEASUREMENT_FIELDS } from "@/lib/pattern/kindMeasurementFields";
 import type { MeasurementKey } from "@/types/pattern";
 
@@ -12,8 +12,13 @@ const measurement = (key: MeasurementKey) => {
 };
 
 const color = z.string().regex(/^#[0-9a-f]{6}$/i).nullable();
+/** Colours and pattern of one colourway (null: picked by nothing, so the fabric's own colour or one that stands out). */
+const dye = { fabricHex: color, print: z.enum(FABRIC_PRINTS).default("plain"), printHex: color.default(null) };
 
-/** What the studio keeps in browser storage: the garment spec, the fabric colour picked by hand (null: each fabric's own colour), and the pattern with its colour (designs saved earlier have none). */
+/**
+ * What the studio keeps in browser storage: the garment spec, the fabric colour picked by hand (null: each fabric's own colour), the
+ * pattern with its colour (designs saved earlier have none), and every colourway with the one shown (saved earlier: just this one).
+ */
 export const savedDesignSchema = z.object({
   spec: z.object({
     kind: z.enum(GARMENT_KINDS).optional(),
@@ -30,12 +35,15 @@ export const savedDesignSchema = z.object({
       seamAllowance: z.union([z.literal(1), z.literal(1.5)]),
     }),
   }),
-  fabricHex: color,
-  print: z.enum(FABRIC_PRINTS).default("plain"),
-  printHex: color.default(null),
+  ...dye,
+  colourways: z.array(z.object(dye)).max(COLOURWAYS_MAX).default([]),
+  colourway: z.number().int().min(0).default(0),
 });
 
 export type SavedDesign = z.infer<typeof savedDesignSchema>;
 
-/** The colours and pattern picked by hand. */
+/** The colours and pattern picked by hand, with every colourway. */
 export type PickedDye = Omit<SavedDesign, "spec">;
+
+/** One colourway: the garment's colours and pattern, picked by hand. */
+export type Colourway = SavedDesign["colourways"][number];

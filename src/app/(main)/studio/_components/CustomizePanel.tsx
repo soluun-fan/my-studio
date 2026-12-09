@@ -1,4 +1,5 @@
 import type { FabricDye, FabricId } from "@/types/fabric";
+import type { Colourways } from "@/types/colourways";
 import Link from "next/link";
 import { useDictionary } from "@/lib/i18n/useDictionary";
 import type { MannequinLook, MannequinSettings } from "@/types/garment3d";
@@ -10,12 +11,14 @@ import MannequinDisplayControls from "./MannequinDisplayControls";
 import PanelSection from "./PanelSection";
 import PillGroup from "./PillGroup";
 import PrintPicker from "./PrintPicker";
+import ColourwayPicker from "./ColourwayPicker";
 
 type CustomizePanelProps = {
   kind: GarmentKind;
   onKind: (value: GarmentKind) => void;
   style: StyleOptions;
   dye: FabricDye;
+  colourways: Colourways;
   material: FabricId;
   mannequin: MannequinSettings;
   look: MannequinLook;
@@ -26,7 +29,7 @@ type CustomizePanelProps = {
   onLook: (look: MannequinLook) => void;
 };
 
-export default function CustomizePanel({ kind, onKind, style, dye, material, mannequin, look, onMannequin, onLook, onMaterial, onChange, onDye }: CustomizePanelProps) {
+export default function CustomizePanel({ kind, onKind, style, dye, colourways, material, mannequin, look, onMannequin, onLook, onMaterial, onChange, onDye }: CustomizePanelProps) {
   const { customize: t, fitNames, necklineNames, measure } = useDictionary().studio;
   const { material: materialText, mannequin: mannequinText } = useDictionary().studio;
   const construction = useDictionary().studio.construction;
@@ -65,6 +68,9 @@ export default function CustomizePanel({ kind, onKind, style, dye, material, man
       </PanelSection>
       <PanelSection title={materialText.label}>
         <FabricSelector value={material} onChange={onMaterial} />
+      </PanelSection>
+      <PanelSection title={t.colourways}>
+        <ColourwayPicker colourways={colourways} />
       </PanelSection>
       <PanelSection title={t.fabric}>
         <FabricSwatches value={dye.hex} onChange={(hex) => onDye({ hex })} names={t.fabricColors} ownColor={t.ownColor} />

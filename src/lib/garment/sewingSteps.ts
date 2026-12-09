@@ -18,14 +18,14 @@ const SEWING_SUBSTEP = 1 / 360;
  * Draws the laid-out garment together by threads along its seams, one substep at a time, and returns where its loose points
  * end up. Yields the points and the time (simulated s) before each substep. Always sewn in plain jersey: the cloth it is meant in only matters once it hangs.
  */
-export function* sewingSteps({ design, cut, arranged, spread, trunk, worn }: ReturnType<typeof layOutGarment>): Generator<{ positions: Float64Array; elapsed: number }, Float64Array> {
+export function* sewingSteps({ design, cut, arranged, spread, trunk, worn, mannequin: { floorY } }: ReturnType<typeof layOutGarment>): Generator<{ positions: Float64Array; elapsed: number }, Float64Array> {
   let loose = arranged, sewnFor = 0;
   const stages = design.sewing ?? SEWING_STEPS.filter(({ adds }) => design.pieces.some((piece) => adds.includes(piece.placement.round)))
     .map(({ uses, seconds }) => ({ pieces: design.pieces.filter((piece) => uses.includes(piece.placement.round)).map((piece) => piece.key), seconds }));
   for (const { pieces, seconds } of stages) {
     const isArmless = !design.pieces.some((piece) => pieces.includes(piece.key) && piece.placement.round.startsWith("arm"));
     const sewing = sewGarment(design, cut, loose, "jersey", seconds, (piece) => pieces.includes(piece.key), worn);
-    const form = { field: trunk, limbs: isArmless ? [] : armLimbs(spread, design.underarmY, "full"), holdsSleeves: true };
+    const form = { field: trunk, limbs: isArmless ? [] : armLimbs(spread, design.underarmY, "full"), holdsSleeves: true, floorY };
     while (sewing.elapsed < seconds + HELD_SECONDS) {
       yield { positions: sewing.positions, elapsed: sewnFor + sewing.elapsed };
       stepDrape(sewing, form, SEWING_SUBSTEP);

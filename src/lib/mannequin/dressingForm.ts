@@ -1,4 +1,4 @@
-import { LONGEST_FORM_CM, VIEWER } from "@/lib/constants";
+import { LONGEST_FORM_CM, NECK_TO_WAIST_CM, VIEWER } from "@/lib/constants";
 import type { DressingForm, Mannequin, MannequinRequest, Surface } from "@/types/mannequin";
 import { cutArm } from "./cutArm";
 import { distanceField } from "./distanceField";
@@ -18,7 +18,9 @@ const STRIDE_STEPS = 6;
 export function dressingForm({ measurements: { length }, mannequin: { kind, display, pose } }: MannequinRequest, mannequin: Mannequin, relaxed: Mannequin): DressingForm {
   // A garment longer than the form passes its bottom edge: it is felt all the way down, or it comes through the cloth.
   const bottomY = mannequin.bottomEnd && length >= LONGEST_FORM_CM ? mannequin.bottomEnd.y - BELOW_FORM : Infinity;
-  const lowY = Math.min(bottomY, VIEWER.neckY - Math.max(LOWEST, length / 100 + BELOW_HEM)), highY = VIEWER.neckY + ABOVE_NECK;
+  // Skirts and trousers reach from a waist taken to be NECK_TO_WAIST below the neck: a body whose waist is lower (a tall one) has them lower.
+  const lowerWaist = Math.max(0, VIEWER.neckY - mannequin.landmarks.waistY - NECK_TO_WAIST_CM / 100);
+  const lowY = Math.min(bottomY, VIEWER.neckY - Math.max(LOWEST, length / 100 + BELOW_HEM) - lowerWaist), highY = VIEWER.neckY + ABOVE_NECK;
   const field = distanceField(mannequin.surface, lowY, highY);
   if (kind === "form" && display === "torso") return { mannequin, field, trunk: field };
   const armless = (surface: Surface) => relaxed.arms.reduce((cut, arm) => cutArm(cut, relaxed.landmarks.armpitY, arm, "armhole"), surface);

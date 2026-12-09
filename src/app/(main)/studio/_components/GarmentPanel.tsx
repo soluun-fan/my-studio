@@ -6,15 +6,19 @@ import { applyGarmentKind } from "@/lib/pattern/applyGarmentKind";
 import { garmentKind } from "@/lib/pattern/garmentKind";
 import type { UnderKind } from "@/types/drape";
 import { useDictionary } from "@/lib/i18n/useDictionary";
-import type { MannequinLook, MannequinSettings } from "@/types/garment3d";
+import type { FitMap, FitReading, MannequinLook, MannequinSettings } from "@/types/garment3d";
 import type { GarmentSpec, PieceId } from "@/types/pattern";
 import { useCameraView } from "../_features/useCameraView";
 import { useDrapedGarment } from "../_features/useDrapedGarment";
 import { useLiveCloth } from "../_features/useLiveCloth";
+import { useViewCapture } from "../_features/useViewCapture";
+import { garmentFileName } from "../_features/garmentFileName";
+import { downloadFile } from "@/lib/projects/downloadFile";
+import GarmentDownloads from "./GarmentDownloads";
 import ExplodeToggle from "./ExplodeToggle";
 import FittingStatus from "./FittingStatus";
 import SimulateToggle from "./SimulateToggle";
-import TightnessToggle from "./TightnessToggle";
+import FitMapPicker from "./FitMapPicker";
 import ViewerControls from "./ViewerControls";
 import ViewerLoading from "./ViewerLoading";
 import FabricDetailToggle from "./FabricDetailToggle";
@@ -46,8 +50,13 @@ export default function GarmentPanel({ spec, dye, material, mannequin, look = "s
   const under = useMemo(() => (isTop && underKind ? { spec: applyGarmentKind(spec, underKind), fabric: UNDER_GARMENTS[underKind].fabric } : undefined), [isTop, underKind, spec]);
   const { scene, isFitting, hasFailed, retry } = useDrapedGarment(spec, material, mannequin, construction, under);
   const live = useLiveCloth(spec, material, mannequin, construction);
-  const [isTightnessShown, setIsTightnessShown] = useState(false);
+  const [fitMap, setFitMap] = useState<FitMap | null>(null);
+  // A reading belongs to the garment it was taken on.
+  const [read, setRead] = useState<{ on: unknown; reading: FitReading } | null>(null);
+  const reading = fitMap && read?.on === scene.garment ? read.reading : null;
   const isDetail = camera.view === "detail" && !selection.isExploded;
+  const name = t.studio.customize.kinds[garmentKind(spec)];
+  const capture = useViewCapture();
   const toggleDetail = () => {
     if (selection.isExploded) selection.toggleExploded();
     camera.showView(isDetail ? "front" : "detail");
@@ -72,9 +81,17 @@ export default function GarmentPanel({ spec, dye, material, mannequin, look = "s
           view={camera.view}
           viewRequest={camera.request}
           isExploded={selection.isExploded}
-          isTightnessShown={isTightnessShown}
+          fitMap={fitMap}
+          onRead={(taken) => setRead({ on: scene.garment, reading: taken })}
           selectedPiece={selection.selectedPiece}
           onPick={selection.clickGarmentPiece}
+          pictureAsk={capture.count}
+          onPicture={(taken) => (taken ? downloadFile(taken, garmentFileName(name, "png"), "image/png") : capture.fail())}
+          isFilming={capture.isFilming}
+          onFilmed={(video, type) => {
+            capture.filmed(video !== null);
+            if (video) downloadFile(video, garmentFileName(name, type.startsWith("video/mp4") ? "mp4" : "webm"), type);
+          }}
         />
       </div>
       <div className="pointer-events-none absolute top-3 right-3 left-3 z-10 flex flex-col items-center gap-2">
@@ -91,9 +108,10 @@ export default function GarmentPanel({ spec, dye, material, mannequin, look = "s
       </div>
       <ViewerControls active={camera.view} onSelect={camera.showView} />
       {isTop && !live.isOn && <UnderGarmentPicker value={underKind} onChange={setUnderKind} />}
-      <TightnessToggle isShown={isTightnessShown} onToggle={() => setIsTightnessShown((isShown) => !isShown)} />
+      <FitMapPicker map={fitMap} reading={reading} isLive={live.isOn} onChange={setFitMap} />
       <SimulateToggle isOn={live.isOn} onStart={simulate} onStop={live.stop} />
       {!live.isOn && <FabricDetailToggle active={isDetail} onToggle={toggleDetail} />}
+      {!live.isOn && scene.garment && <GarmentDownloads garment={scene.garment} dye={dye} name={name} hasFailed={capture.hasFailed} isFilming={capture.isFilming} onPicture={capture.ask} onFilm={capture.film} />}
       {!live.isOn && <ExplodeToggle isExploded={selection.isExploded} onToggle={selection.toggleExploded} />}
     </section>
   );

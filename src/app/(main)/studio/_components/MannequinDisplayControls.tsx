@@ -1,4 +1,5 @@
 import { useId } from "react";
+import { BODY_HEIGHT_CM } from "@/lib/constants";
 import { useDictionary } from "@/lib/i18n/useDictionary";
 import type { MannequinDisplay, MannequinGender, MannequinKind, MannequinLook, MannequinPose, MannequinSettings } from "@/types/garment3d";
 import PillGroup from "./PillGroup";
@@ -6,14 +7,15 @@ import PillGroup from "./PillGroup";
 type MannequinDisplayControlsProps = { /** Trousers only go on a whole body, whatever was picked. */ needsLegs: boolean; mannequin: MannequinSettings; look: MannequinLook; onChange: (change: Partial<MannequinSettings>) => void; onLook: (look: MannequinLook) => void };
 
 const LOOKS: MannequinLook[] = ["sculpted", "shop", "chrome", "natural"];
+const HEIGHTS = Array.from({ length: (BODY_HEIGHT_CM.max - BODY_HEIGHT_CM.min) / BODY_HEIGHT_CM.step + 1 }, (_, k) => BODY_HEIGHT_CM.min + k * BODY_HEIGHT_CM.step);
 
 const select = "w-full rounded-md border border-line-strong bg-surface-2 px-3 py-2 text-[13px] text-ink outline-none focus-visible:ring-2 focus-visible:ring-accent";
 const label = "block text-[12px] text-ink-2";
 
-/** Mannequin type (dress form or whole body), a body's look, its figure, what is shown and the pose (a whole body can also walk). */
+/** Mannequin type (dress form or whole body), a body's look, its figure and height, what is shown and the pose (a whole body can also walk). */
 export default function MannequinDisplayControls({ needsLegs, mannequin, look, onChange, onLook }: MannequinDisplayControlsProps) {
   const id = useId();
-  const text = useDictionary().studio.mannequin;
+  const { mannequin: text, measure: { unit } } = useDictionary().studio;
   const isBody = needsLegs || mannequin.kind === "body";
   const hasArms = isBody ? mannequin.display !== "none" : mannequin.display === "full";
   return (
@@ -30,6 +32,13 @@ export default function MannequinDisplayControls({ needsLegs, mannequin, look, o
         <option value="female">{text.female}</option>
         <option value="male">{text.male}</option>
       </select>
+      {isBody && <>
+        <label htmlFor={`${id}-height`} className={label}>{text.height}</label>
+        <select id={`${id}-height`} value={mannequin.height ?? ""} onChange={(event) => onChange({ height: event.target.value ? Number(event.target.value) : undefined })} className={select}>
+          <option value="">{text.usualHeight}</option>
+          {HEIGHTS.map((height) => <option key={height} value={height}>{`${height} ${unit}`}</option>)}
+        </select>
+      </>}
       <label htmlFor={`${id}-display`} className={label}>{text.display}</label>
       <select id={`${id}-display`} value={isBody && mannequin.display !== "none" ? "full" : mannequin.display} onChange={(event) => onChange({ display: event.target.value as MannequinDisplay })} className={select}>
         {isBody ? <option value="full">{text.wholeBody}</option> : <>

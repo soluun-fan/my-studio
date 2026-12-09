@@ -1,3 +1,4 @@
+import type { ClothFit } from "./drape";
 import type { BufferGeometry, Vector3 } from "three";
 import type { PieceId } from "./pattern";
 
@@ -5,6 +6,10 @@ import type { PieceId } from "./pattern";
 export type MannequinDisplay = "torso" | "shoulders" | "full" | "none";
 /** How the mannequin stands: arms hanging (`relaxed` a little out, `a_pose` well out), on the hips, crossed, or mid-stride. */
 export type MannequinPose = "relaxed" | "a_pose" | "hands_on_hips" | "crossed" | "walking";
+/** Which fit map colours the garment: stretch across the grain, nearness to the fabric's lock-up stretch, or pressure on the body. */
+export type FitMap = "stretch" | "limit" | "pressure";
+/** The fit maps' values at one spot of the cloth: stretch (0.05 is 5%), share of the fabric's limit (1 at it) and pressure (Pa). */
+export type FitReading = { stretch: number; limit: number; pressure: number };
 /** A tailor's dress form on a stand, or an anatomical body (head, arms and legs). */
 export type MannequinKind = "form" | "body";
 export type MannequinGender = "female" | "male";
@@ -15,8 +20,8 @@ export type Figure = { kind: MannequinKind; gender: MannequinGender };
  * face, or a person with skin and hair. Cloth falls the same on all of them.
  */
 export type MannequinLook = "shop" | "sculpted" | "chrome" | "natural";
-/** Everything the user picks about the mannequin. */
-export type MannequinSettings = Figure & { display: MannequinDisplay; pose: MannequinPose };
+/** Everything the user picks about the mannequin; a whole body may have its own height (cm), else the studio's usual one. */
+export type MannequinSettings = Figure & { display: MannequinDisplay; pose: MannequinPose; height?: number };
 
 /** One mannequin arm (m): ball joint inside the shoulder, elbow, wrist, knuckles, and limb radii. */
 export type ArmRig = {
@@ -55,4 +60,6 @@ export type GarmentPart = {
   finish: "fabric" | "band";
   /** How tight the cloth is at each point (0 … 1). */
   tightness: number[];
+  /** The fit maps' values at each point, when the server measured them. */
+  fit?: ClothFit;
 };
