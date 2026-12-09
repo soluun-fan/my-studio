@@ -60,7 +60,7 @@ export default function PropertyEditor({ piece, hoveredEdgeId, text, onHoverEdge
                   </div>
                   {edge.partner && (
                     <div className="mt-1 flex items-center gap-1.5 text-[11px] text-ink-2">
-                      <Link2 className="size-3 shrink-0 text-accent" aria-hidden />
+                      <Link2 className="size-3 shrink-0 text-accent-strong" aria-hidden />
                       <span className="truncate">
                         {text.partner}: {edge.partner.label}
                       </span>

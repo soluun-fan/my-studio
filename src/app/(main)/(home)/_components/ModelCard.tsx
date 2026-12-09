@@ -52,7 +52,7 @@ export default function ModelCard({ preset, text, openLabel, studioText }: Model
               </li>
             ))}
           </ul>
-          <span className="inline-flex shrink-0 items-center gap-1 text-[13px] font-semibold text-accent">
+          <span className="inline-flex shrink-0 items-center gap-1 text-[13px] font-semibold text-accent-strong">
             {openLabel}
             <ArrowRight className="size-4 transition group-hover:translate-x-0.5" aria-hidden />
           </span>

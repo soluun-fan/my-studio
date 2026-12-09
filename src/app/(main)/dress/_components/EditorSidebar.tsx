@@ -11,7 +11,7 @@ export default function EditorSidebar({ project, onChange, text }: { project: Pa
   const w = text.workbench;
   return <>
     <div role="tablist" className="sticky top-0 z-10 flex border-b border-line bg-surface">
-      {(["design", "measurements", "guide"] as const).map((id) => <button role="tab" aria-selected={tab === id} key={id} onClick={() => setTab(id)} className="flex-1 border-b-2 border-transparent px-1 py-3 text-xs font-medium text-ink-2 aria-selected:border-accent aria-selected:text-accent">{w[id]}</button>)}
+      {(["design", "measurements", "guide"] as const).map((id) => <button role="tab" aria-selected={tab === id} key={id} onClick={() => setTab(id)} className="flex-1 border-b-2 border-transparent px-1 py-3 text-xs font-medium text-ink-2 aria-selected:border-accent aria-selected:text-accent-strong">{w[id]}</button>)}
     </div>
     <div role="tabpanel">
       {tab === "design" && <DesignEditor design={project.design} text={text} onChange={(design) => onChange({ ...project, design })} />}

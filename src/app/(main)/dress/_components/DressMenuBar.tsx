@@ -60,7 +60,7 @@ export default function DressMenuBar({ text, locale, modes, currentMode, isDark,
 
   const brand = (
     <Link href="/" className="mr-2 flex items-center gap-1.5 rounded px-1.5 py-1 hover:bg-surface-2">
-      <Scissors className="size-4 text-accent" aria-hidden />
+      <Scissors className="size-4 text-accent-strong" aria-hidden />
       <span className="text-[13px] font-semibold tracking-tight">{text.brand}</span>
     </Link>
   );
