@@ -6,12 +6,16 @@ import type { Shell } from "./shellRound";
 /** Air (m) left between the body and a piece laid round it, and between neighbouring pieces' edges. */
 const AIR = { trunk: 0.03, ring: 0.012, arm: 0.012 };
 const APART = 0.01;
+/** Room (m) between overlapping layers as they are laid out: the outer one starts this much further out. */
+const LAYER_GAP = 0.015;
 
 const range = (values: number[]) => [values.reduce((a, b) => Math.min(a, b), Infinity), values.reduce((a, b) => Math.max(a, b), -Infinity)];
+/** Width round the body part, and how far the piece reaches above and below its placement point along it. */
 const boundsOf = (piece: GarmentPiece) => {
-  const points = piece.edges.flatMap((edge) => edge.points);
+  const { at, isCrosswise } = piece.placement;
+  const points = piece.edges.flatMap((edge) => edge.points).map((point) => (isCrosswise ? { x: point.y - at.y, y: point.x - at.x } : { x: point.x, y: point.y - at.y }));
   const [left, right] = range(points.map((point) => point.x)), [top, bottom] = range(points.map((point) => point.y));
-  return { width: right - left, top: top - piece.placement.at.y, bottom: bottom - piece.placement.at.y };
+  return { width: right - left, top, bottom };
 };
 
 /** An upright shell clear of the body between two heights and at least `around` metres round. */
@@ -31,22 +35,31 @@ function uprightShell({ surface: { positions, parts } }: Mannequin, lowY: number
 
 /**
  * The shell each piece starts on. Trunk pieces share one, wide enough for all of them side by side; a ring (a band) has one
- * just clear of the body at its own height; a sleeve's runs down the upper arm, its front the arm's outside.
+ * just clear of the body at its own height; a sleeve's runs down the upper arm, its front the arm's outside. A piece on a
+ * higher layer gets its shell widened, so overlapping pieces start one outside the other.
  */
 export function shellsFor({ pieces }: GarmentDesign, mannequin: Mannequin): Shell[] {
-  const trunk = pieces.filter((piece) => piece.placement.round === "trunk").map((piece) => ({ y: piece.placement.y, ...boundsOf(piece) }));
+  const trunk = pieces.filter((piece) => piece.placement.round === "trunk").map((piece) => ({ y: piece.placement.y, turn: piece.placement.turn, layer: piece.placement.layer ?? 0, ...boundsOf(piece) }));
+  // Pieces side by side need room for all of them. Overlapping pieces (layers) share their side: each side (front, back)
+  // needs the room of its widest piece, whatever lies over or under it.
+  const sideBySide = trunk.reduce((sum, { width }) => sum + width + APART, 0);
+  const sides = [...new Set(trunk.map(({ turn }) => turn))].map((turn) => Math.max(...trunk.filter((piece) => piece.turn === turn).map(({ width }) => width)) + APART);
+  const around = trunk.some(({ layer }) => layer) ? sides.reduce((sum, width) => sum + width, 0) : sideBySide;
   const trunkShell = trunk.length
-    ? uprightShell(mannequin, range(trunk.map(({ y, bottom }) => y - bottom))[0], range(trunk.map(({ y, top }) => y - top))[1], trunk.reduce((sum, { width }) => sum + width + APART, 0), AIR.trunk)
+    ? uprightShell(mannequin, range(trunk.map(({ y, bottom }) => y - bottom))[0], range(trunk.map(({ y, top }) => y - top))[1], around, AIR.trunk)
     : null;
-  return pieces.map((piece) => {
+  const shells = pieces.map((piece) => {
     const { round, y } = piece.placement;
     const { width, top, bottom } = boundsOf(piece);
     if (round === "trunk") return trunkShell!;
     if (round === "ring") return uprightShell(mannequin, y - Math.max(bottom, top + 0.02), y - top, width + APART, AIR.ring);
     const arm = mannequin.arms.find(({ side }) => side === (round === "armLeft" ? 1 : -1))!;
+    // Pieces sharing an arm (a deel's front and back sleeve halves) lie side by side round it.
+    const aroundArm = pieces.filter((other) => other.placement.round === round).reduce((sum, other) => sum + boundsOf(other).width + APART, 0);
     const down = arm.elbow.clone().sub(arm.joint).normalize();
     const ahead = new Vector3(0, 0, 1).addScaledVector(down, -down.z).normalize();
     const outside = new Vector3().crossVectors(ahead, down).multiplyScalar(arm.side);
-    return { centre: arm.joint.clone(), down, left: ahead, front: outside, radius: Math.max(arm.radii.deltoid + AIR.arm, (width + APART) / (2 * Math.PI)), straight: 0 };
+    return { centre: arm.joint.clone(), down, left: ahead, front: outside, radius: Math.max(arm.radii.deltoid + AIR.arm, aroundArm / (2 * Math.PI)), straight: 0 };
   });
+  return shells.map((shell, k) => (pieces[k].placement.layer ? { ...shell, radius: shell.radius + pieces[k].placement.layer! * LAYER_GAP } : shell));
 }

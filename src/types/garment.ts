@@ -11,7 +11,18 @@ export type BodyPart = "trunk" | "ring" | "armLeft" | "armRight";
  * Where a flat piece starts: wrapped, without stretching, round a body part. The pattern point `at` sits on the line at
  * `turn` radians from that part's front (a sleeve's outside), at height `y` (world m; for an arm: m along it from the shoulder).
  */
-export type Placement = { round: BodyPart; turn: number; at: Point; y: number; /** 1 when pattern x runs towards the body's left (+x) in front, −1 the other way. */ across: 1 | -1 };
+export type Placement = {
+  round: BodyPart;
+  turn: number;
+  at: Point;
+  y: number;
+  /** 1 when pattern x runs towards the body's left (+x) in front, −1 the other way. */
+  across: 1 | -1;
+  /** Pieces that overlap when worn (a deel's outer front over its inner front) start this many layers out, outer ones higher. */
+  layer?: number;
+  /** The piece lies crosswise on its body part: pattern x runs down it and y round it (a deel's sleeve, cut in one with the body). */
+  isCrosswise?: true;
+};
 
 /** One cut piece of cloth. Two sleeves are two pieces of the same pattern piece. */
 export type GarmentPiece = {
@@ -31,10 +42,16 @@ export type GarmentPiece = {
   stay?: BandStay;
   /** Seam and cut line drawn on the piece when it lies flat (m). */
   lines: { points: Point[]; isCut: boolean }[];
+  /** Short lines inside the piece another piece is fastened to (a button's place); seams name them `mark:<name>`. */
+  marks?: { name: string; points: Point[] }[];
 };
 
-/** Two edges sewn together from start to start. When one is longer it is gathered evenly into the other. */
-export type GarmentSeam = { a: [piece: string, edge: string]; b: [piece: string, edge: string] };
+/**
+ * Two edges sewn together from start to start. When one is longer it is gathered evenly into the other. `isFold`: no seam in the
+ * real garment, only where one cut piece was divided to be laid round the body (a shoulder fold, a sleeve cut in one with the
+ * body); it is joined the same way but carries no seam allowance.
+ */
+export type GarmentSeam = { a: [piece: string, edge: string]; b: [piece: string, edge: string]; isFold?: true };
 
 /** A garment as data: what is cut, what is sewn to what, and where each piece starts on the body. */
 export type GarmentDesign = {

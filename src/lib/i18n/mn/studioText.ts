@@ -29,7 +29,7 @@ export const studioText: Dictionary["studio"] = {
   customize: {
     garment: "Хувцас",
     garmentName: "Сүлжмэл подволк",
-    kinds: { tee: "Подволк", dress: "Даашинз", skirt: "Юбка", pants: "Өмд" },
+    kinds: { tee: "Подволк", dress: "Даашинз", skirt: "Юбка", pants: "Өмд", deel: "Дээл" },
     fit: "Тохирц",
     neckline: "Зах",
     seamAllowance: "Оёдлын нэмэгдэл",
@@ -40,6 +40,7 @@ export const studioText: Dictionary["studio"] = {
   material: {
     label: "Даавууны төрөл",
     hint: "Зөвхөн унжилтын харагдац. Энэ эсгүүр сүлжмэл даавуунд зориулагдсан; нэхмэл даавуунд өөр эсгүүр хэрэгтэй.",
+    wovenWarning: "Нэхмэл даавуу сунадаггүй: энэ эсгүүрээр оёвол хүзүүний нүхээр толгой, бүсээр ташаа гарахгүй. 3D нь зөвхөн унжилтыг харуулна. Нэхмэлээр оёх бол цахилгаан эсвэл ангархай нэмнэ.",
     names: { jersey: "Хөвөн сүлжмэл", poplin: "Хөвөн поплин", linen: "Маалинга", denim: "Жийнс", wool: "Ноос", silk: "Торго", satin: "Полиэстер сатин" },
     descriptions: {
       jersey: "Зөөлөн, сунадаг, гялбаагүй сүлжмэл гадаргуутай.", poplin: "Хөнгөн, хэлбэрээ хадгалдаг, жигд нэхээстэй хөвөн.",
@@ -76,7 +77,7 @@ export const studioText: Dictionary["studio"] = {
     fit: { slim: "Бариу", regular: "Сул", oversized: "Том" },
     neck: { crew: "дугуй захтай", vneck: "V захтай" },
     garment: { short: "подволк", long: "урт ханцуйтай подволк" },
-    kind: { dress: "даашинз", skirt: "юбка", pants: "өмд" },
+    kind: { dress: "даашинз", skirt: "юбка", pants: "өмд", deel: "дээл" },
   },
   tags: { fit: "Тохирц", neckline: "Зах", sleeve: "Ханцуй", length: "Урт", knit: "Сүлжмэл даавуу" },
   canvas: {

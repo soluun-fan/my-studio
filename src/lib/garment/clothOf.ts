@@ -5,6 +5,7 @@ import type { Point } from "@/types/pattern";
 import type { CutGarment } from "./cutGarment";
 import type { BandStay } from "@/types/construction";
 import { constructionOf } from "./constructionOf";
+import { seamParticles } from "./seamParticles";
 
 const distanceTo = (line: Point[], { x, y }: Point) => line.reduce((best, b, i) => {
   if (i === 0) return best;
@@ -45,15 +46,16 @@ export function clothOf(design: GarmentDesign, cut: CutGarment, loose: Float64Ar
       for (let t = 0; t < panel.triangles.length / 3; t++) stays.push(piece.stay);
     }
   });
+  const onSeam = isSewn ? seamParticles(design, cut) : shared;
   for (let v = 0; v < count; v++) {
     for (let axis = 0; axis < 3; axis++) positions[v * 3 + axis] /= shared[v] || 1;
-    // Sewn seams carry their pressed allowances: an extra ply along the stitch line.
-    if (shared[v] > 1) layers[v] = Math.max(layers[v], 2);
+    // Sewn seams carry their pressed allowances: an extra ply along the stitch line (none where the cloth only folds).
+    if (shared[v] > 1 && onSeam[v]) layers[v] = Math.max(layers[v], 2);
   }
   const construction = constructionOf(design, cut, isSewn, isUsed);
   return {
     positions, triangles: Uint32Array.from(triangles), corners: Float64Array.from(corners), layers, isBodice, isRib, isElastic,
-    isSeam: Uint8Array.from(shared, (points) => (points > 1 ? 1 : 0)),
+    isSeam: Uint8Array.from(shared, (points, v) => (points > 1 && onSeam[v] ? 1 : 0)),
     stitches: isSewn && construction.stitches.a.length ? construction.stitches : undefined,
     folds: construction.folds.length ? construction.folds : undefined,
     stays: pieces.some((piece) => piece.stay) ? stays : undefined,
