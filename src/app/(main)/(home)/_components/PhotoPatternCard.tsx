@@ -63,7 +63,7 @@ export default function PhotoPatternCard({ text, examples }: PhotoPatternCardPro
       {card.closestTeeHref && (
         <div role="status" className="space-y-2 rounded-lg border border-warn/30 bg-warn/10 p-3 text-[13px] text-ink">
           <p>{text.notTee}</p>
-          <Link href={card.closestTeeHref} className="inline-flex items-center gap-1 font-semibold text-accent hover:underline">
+          <Link href={card.closestTeeHref} className="inline-flex items-center gap-1 font-semibold text-accent-strong hover:underline">
             {text.openAnyway}
             <ArrowRight aria-hidden className="size-4" />
           </Link>

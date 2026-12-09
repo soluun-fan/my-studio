@@ -13,7 +13,7 @@ type ToolButtonProps = {
 /** Square icon button with a tooltip that names the tool and its shortcut. */
 export default function ToolButton(props: ToolButtonProps) {
   const { label, shortcut, isActive, disabled, onClick, tooltipSide = "bottom", variant = "tool", children } = props;
-  const activeClass = variant === "tool" ? "bg-accent text-accent-ink" : "bg-surface-3 text-accent";
+  const activeClass = variant === "tool" ? "bg-accent text-accent-ink" : "bg-surface-3 text-accent-strong";
   const idleClass = variant === "tool" ? "text-ink-2" : "text-ink-3";
   const tooltipPosition = tooltipSide === "bottom" ? "top-full left-1/2 mt-1.5 -translate-x-1/2" : "top-1/2 left-full ml-2 -translate-y-1/2";
   return (

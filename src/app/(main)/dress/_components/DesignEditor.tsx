@@ -24,7 +24,7 @@ export default function DesignEditor({ design, text, onChange }: Props) {
         <legend className="mb-2 text-sm font-medium">{t[key]}</legend>
         <div className="flex flex-wrap gap-1.5">
           {Object.entries(t.options[key]).filter(([value]) => !(design.garment === "skirt" && key === "skirt" && value === "straight")).map(([value, label]) => (
-            <button type="button" key={value} aria-pressed={design[key] === value} onClick={() => onChange({ ...design, [key]: value })} className="rounded-md border border-line px-2.5 py-1.5 text-sm text-ink-2 transition hover:bg-surface-2 aria-pressed:border-accent aria-pressed:bg-accent-soft aria-pressed:text-accent">{label}</button>
+            <button type="button" key={value} aria-pressed={design[key] === value} onClick={() => onChange({ ...design, [key]: value })} className="rounded-md border border-line px-2.5 py-1.5 text-sm text-ink-2 transition hover:bg-surface-2 aria-pressed:border-accent aria-pressed:bg-accent-soft aria-pressed:text-accent-strong">{label}</button>
           ))}
         </div>
       </fieldset>)}

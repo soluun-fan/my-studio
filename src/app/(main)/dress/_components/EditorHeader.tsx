@@ -17,7 +17,7 @@ export default function EditorHeader(p: Props) {
   const t = p.text;
   return <header className="shrink-0 border-b border-line bg-surface">
     <div className="flex h-16 items-center gap-3 px-3 md:px-5">
-      <Link href="/" aria-label={t.library} className="mr-1 flex items-center gap-2 border-r border-line pr-4 text-lg font-semibold"><Scissors className="size-5 text-accent" /><span className="hidden sm:inline">uran</span></Link>
+      <Link href="/" aria-label={t.library} className="mr-1 flex items-center gap-2 border-r border-line pr-4 text-lg font-semibold"><Scissors className="size-5 text-accent-strong" /><span className="hidden sm:inline">uran</span></Link>
       <div className="min-w-0 flex-1">
         <input aria-label={t.name} value={p.project.name} maxLength={100} onChange={(e) => p.onChange({ ...p.project, name: e.target.value })} onBlur={() => { if (!p.project.name.trim()) p.onChange({ ...p.project, name: t.untitled }); }} className="w-full max-w-72 truncate rounded bg-transparent text-sm font-semibold outline-none focus:bg-surface-2" />
         <p className="mt-0.5 text-xs text-ink-3">{p.isSaved ? t.saved : t.unsaved}</p>
@@ -38,7 +38,7 @@ export default function EditorHeader(p: Props) {
       <button aria-label={t.undo} title={`${t.undo} · ⌘Z`} onClick={p.undo} disabled={!p.canUndo} className="rounded p-2 hover:bg-surface-2 disabled:opacity-30"><Undo2 className="size-4" /></button>
       <button aria-label={t.redo} title={`${t.redo} · ⇧⌘Z`} onClick={p.redo} disabled={!p.canRedo} className="rounded p-2 hover:bg-surface-2 disabled:opacity-30"><Redo2 className="size-4" /></button>
       <div className="mx-2 h-5 border-l border-line" />
-      {(["pattern", "block"] as const).map((view) => <button key={view} aria-pressed={p.project.view === view} onClick={() => p.onChange({ ...p.project, view })} className="whitespace-nowrap rounded px-3 py-1.5 text-ink-2 hover:bg-surface-2 aria-pressed:bg-accent-soft aria-pressed:text-accent">{view === "pattern" ? t.pattern : t.construction}</button>)}
+      {(["pattern", "block"] as const).map((view) => <button key={view} aria-pressed={p.project.view === view} onClick={() => p.onChange({ ...p.project, view })} className="whitespace-nowrap rounded px-3 py-1.5 text-ink-2 hover:bg-surface-2 aria-pressed:bg-accent-soft aria-pressed:text-accent-strong">{view === "pattern" ? t.pattern : t.construction}</button>)}
       <span className="flex-1" />
       <label title={t.open} className="flex shrink-0 cursor-pointer items-center gap-2 rounded p-2 text-ink-2 hover:bg-surface-2 focus-within:ring-2 focus-within:ring-accent"><FolderOpen className="size-4" /><span className="hidden md:inline">{t.open}</span><input type="file" accept=".json" className="sr-only" onChange={(e) => { if (e.target.files?.[0]) p.open(e.target.files[0]); e.target.value = ""; }} /></label>
       <button onClick={() => p.resume()} className="shrink-0 rounded p-2 text-xs text-ink-2 hover:bg-surface-2">{t.resume}</button>
