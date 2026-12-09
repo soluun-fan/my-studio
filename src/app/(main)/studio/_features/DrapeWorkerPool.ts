@@ -5,8 +5,9 @@ import type { Worker } from "node:worker_threads";
 const MOST_WORKERS = 4;
 /** An idle worker is kept this long (ms): a warm one drapes faster, but holds memory. */
 const IDLE_MS = 60_000;
-/** A drape takes seconds; a worker silent for this long (ms) is stuck and is replaced. */
+/** A drape takes seconds; a worker silent for this long (ms) is stuck and is replaced. Counted in checks, so the time a computer sleeps is not. */
 const STUCK_MS = 120_000;
+const CHECK_MS = 2_000;
 
 /** A few server threads that drape garments (or make mannequins), started when needed and closed after a minute without work. */
 export class DrapeWorkerPool<Request> {
@@ -29,10 +30,11 @@ export class DrapeWorkerPool<Request> {
     try {
       const answer = await new Promise<string>((resolve, reject) => {
         const onExit = () => reject(new Error("The drape worker stopped"));
-        const timer = setTimeout(() => reject(new Error("The drape worker is stuck")), STUCK_MS);
+        let silent = 0;
+        const timer = setInterval(() => { silent += CHECK_MS; if (silent >= STUCK_MS) reject(new Error("The drape worker is stuck")); }, CHECK_MS);
         worker.once("message", resolve).once("error", reject).once("exit", onExit);
         done.signal.addEventListener("abort", () => {
-          clearTimeout(timer);
+          clearInterval(timer);
           worker.off("message", resolve).off("error", reject).off("exit", onExit);
         });
         worker.postMessage(request);

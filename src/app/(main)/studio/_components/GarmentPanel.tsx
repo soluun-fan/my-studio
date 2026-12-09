@@ -2,7 +2,7 @@ import type { FabricDye, FabricId } from "@/types/fabric";
 import dynamic from "next/dynamic";
 import { useState } from "react";
 import { useDictionary } from "@/lib/i18n/useDictionary";
-import type { MannequinSettings } from "@/types/garment3d";
+import type { MannequinLook, MannequinSettings } from "@/types/garment3d";
 import type { GarmentSpec, PieceId } from "@/types/pattern";
 import { useCameraView } from "../_features/useCameraView";
 import { useDrapedGarment } from "../_features/useDrapedGarment";
@@ -23,6 +23,7 @@ type GarmentPanelProps = {
   dye: FabricDye;
   material: FabricId;
   mannequin: MannequinSettings;
+  look?: MannequinLook;
   construction?: "ruffle";
   selection: {
     selectedPiece: PieceId | null;
@@ -32,7 +33,7 @@ type GarmentPanelProps = {
   };
 };
 
-export default function GarmentPanel({ spec, dye, material, mannequin, selection, construction }: GarmentPanelProps) {
+export default function GarmentPanel({ spec, dye, material, mannequin, look = "sculpted", selection, construction }: GarmentPanelProps) {
   const t = useDictionary();
   const camera = useCameraView();
   const { scene, isFitting, hasFailed, retry } = useDrapedGarment(spec, material, mannequin, construction);
@@ -57,6 +58,7 @@ export default function GarmentPanel({ spec, dye, material, mannequin, selection
         <GarmentViewer
           scene={scene}
           live={live.link}
+          look={look}
           material={material}
           dye={dye}
           view={camera.view}

@@ -21,8 +21,17 @@ export type FittedBody = {
 /** A cut-off end (a form's neck or bottom): where its wooden cap goes. */
 export type CutEnd = { x: number; y: number; z: number; halfWidth: number; halfDepth: number };
 
+/** A surface only ever drawn, as plain numbers. Of a patch that lies on another surface only the first `shown` entries of the index are drawn: the rest lets its edge take the light like what it lies on. */
+export type DrawnSurface = { position: number[]; index: number[]; shown: number };
+
+/**
+ * The heads a body can be shown with, none of which cloth ever meets: the person's own face, with eyeballs, or a shop mannequin's smooth
+ * egg. `bodyIndexCount`: how much of the mannequin's own index is the body below its neck (the rest closes it for the cloth).
+ */
+export type MannequinHeads = { bodyIndexCount: number; face: DrawnSurface; egg: DrawnSurface; eyes: { centres: [number, number, number][]; radius: number } };
+
 /** A finished mannequin: the surface that is both drawn and draped on, and its arms' joints for arranging sleeves. */
-export type Mannequin = { surface: Surface; arms: ArmRig[]; landmarks: BodyLandmarks; neckEnd: CutEnd | null; bottomEnd: CutEnd | null };
+export type Mannequin = { surface: Surface; arms: ArmRig[]; landmarks: BodyLandmarks; neckEnd: CutEnd | null; bottomEnd: CutEnd | null; heads: MannequinHeads | null };
 
 /** An arm's joints as plain numbers (x, y, z). */
 export type ArmJoints = Pick<ArmRig, "side" | "radii"> & Record<"joint" | "elbow" | "wrist" | "hand", [number, number, number]>;
@@ -33,6 +42,7 @@ export type MannequinMesh = {
   index: number[];
   neckEnd: CutEnd | null;
   bottomEnd: CutEnd | null;
+  heads: MannequinHeads | null;
   regions: BodyRegion[];
   region: number[];
   arms: ArmJoints[];

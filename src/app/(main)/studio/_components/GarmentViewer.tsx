@@ -10,7 +10,7 @@ import { NeutralToneMapping } from "three";
 import { FABRIC_PRESETS } from "@/lib/cloth/fabricPresets";
 import { VIEWER } from "@/lib/constants";
 import type { DrapedGarment } from "@/types/drape";
-import type { CameraView, MannequinSettings } from "@/types/garment3d";
+import type { CameraView, MannequinLook, MannequinSettings } from "@/types/garment3d";
 import type { MannequinMesh } from "@/types/mannequin";
 import type { GarmentSpec, PieceId } from "@/types/pattern";
 import { cameraPosition } from "../_features/cameraPosition";
@@ -30,6 +30,7 @@ type GarmentViewerProps = {
   scene: { spec: GarmentSpec; mannequin: MannequinSettings; body: MannequinMesh | null; garment: DrapedGarment | null };
   /** Live cloth to draw instead of the finished garment, while it is simulated. */
   live: LiveClothLink | null;
+  look: MannequinLook;
   dye: FabricDye;
   material: FabricId;
   view: CameraView;
@@ -44,7 +45,7 @@ export default function GarmentViewer(props: GarmentViewerProps) {
   const { scene, live, dye, material, view, viewRequest } = props;
   const { garment } = scene;
   const { spec, body } = live?.request ?? scene;
-  const { display, kind } = live?.request.wearer.mannequin ?? scene.mannequin;
+  const { display, kind, gender } = live?.request.wearer.mannequin ?? scene.mannequin;
   const frame = useMemo(() => garmentFrame(spec, kind), [spec, kind]);
   // Drawn while the server drapes the first garment, not after it.
   const cloth = useFabricTextures(FABRIC_PRESETS[material].weave, dye);
@@ -65,7 +66,7 @@ export default function GarmentViewer(props: GarmentViewerProps) {
       {/* Pieces laid flat and the tightness map must show their own colours only. */}
       {!props.isExploded && !props.isTightnessShown && <DepthShading />}
 
-      {body && display !== "none" && <MannequinModel key={live ? "live" : "still"} mesh={body} live={live} />}
+      {body && display !== "none" && <MannequinModel key={live ? "live" : "still"} mesh={body} live={live} gender={gender} look={props.look} />}
       {live && cloth && rib && <LiveGarment link={live} cloth={cloth} rib={rib} isTightnessShown={props.isTightnessShown} />}
       {!live && garment && cloth && rib && (
         <GarmentModel

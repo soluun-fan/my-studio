@@ -9,6 +9,7 @@ import { cutNeck } from "./cutNeck";
 import { cutSurface } from "./cutSurface";
 import { extendRim } from "./extendRim";
 import { evenColumn } from "./evenColumn";
+import { drawnHeads } from "./drawnHeads";
 import { fitFigure } from "./fitFigure";
 import { formBase } from "./formBase";
 import { loadBodyModel } from "./loadBodyModel";
@@ -53,6 +54,7 @@ function endOf({ positions }: Surface, rim: number[], y: number): CutEnd {
 export function buildMannequin({ measurements, mannequin: { kind, gender, display, pose } }: MannequinRequest): Mannequin {
   const body = fitFigure(measurements, gender);
   const { model, landmarks } = body;
+  const unsmoothed = body.positions.slice();
   const { armpitY, hipY } = landmarks;
   const count = model.bodyVertexCount;
   const part = (point: number) => model.regions[model.region[point]];
@@ -85,7 +87,10 @@ export function buildMannequin({ measurements, mannequin: { kind, gender, displa
 
   const whole: Surface = { positions: body.positions.slice(0, count * 3), triangles: Uint32Array.from(model.triangles), parts: Array.from({ length: count }, (_, v) => part(v)) };
   const neck = cutNeck(whole);
-  if (kind === "body") return { surface: buildHead(neck.surface, neck.rim, whole, crownY), arms, landmarks, neckEnd: null, bottomEnd: null };
+  if (kind === "body") {
+    const heads = drawnHeads(whole, unsmoothed, neck, ["joint-l-eye", "joint-r-eye"].map((name) => model.joints[name]));
+    return { surface: buildHead(neck.surface, neck.rim, whole, crownY), arms, landmarks, neckEnd: null, bottomEnd: null, heads };
+  }
 
   // The neck goes on up the way it leans, to a level top.
   const neckTopY = VIEWER.neckY + NECK_TOP;
@@ -108,5 +113,5 @@ export function buildMannequin({ measurements, mannequin: { kind, gender, displa
   const { surface, bottomEnd } = formBase(hips.surface, hips.rim, bottomY);
   let form = surface;
   if (!hasArms) for (const arm of arms) form = cutArm(form, armpitY, arm, display === "torso" ? "armhole" : "upperArm");
-  return { surface: form, arms, landmarks, neckEnd, bottomEnd };
+  return { surface: form, arms, landmarks, neckEnd, bottomEnd, heads: null };
 }

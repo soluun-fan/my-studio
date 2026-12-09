@@ -37,7 +37,7 @@ export default function StudioWorkspace({ initialSpec, initialPrompt, restoreSav
   const { viewMode, setViewMode } = useViewMode();
   const fabric = useFabricChoice();
   const { material, setMaterial } = fabric;
-  const { mannequin, changeMannequin } = useMannequinSettings();
+  const { mannequin, changeMannequin, look, setLook } = useMannequinSettings();
   const selection = usePieceSelection();
   const { setSpec } = studio;
   const { setPicked } = fabric;
@@ -76,6 +76,8 @@ export default function StudioWorkspace({ initialSpec, initialPrompt, restoreSav
             mannequin={mannequin}
             onMaterial={setMaterial}
             onMannequin={changeMannequin}
+            look={look}
+            onLook={setLook}
             dye={fabric.dye}
             analyzer={analyzer}
             wearer={body.profile?.wearer ?? null}
@@ -86,7 +88,7 @@ export default function StudioWorkspace({ initialSpec, initialPrompt, restoreSav
             onDye={fabric.changeDye}
           />
           <div className="relative flex flex-col lg:min-h-0 lg:flex-row lg:divide-x lg:divide-line">
-            {viewMode !== "pattern" && <GarmentPanel mannequin={mannequin} material={material} spec={studio.spec} dye={fabric.dye} selection={selection} />}
+            {viewMode !== "pattern" && <GarmentPanel mannequin={mannequin} look={look} material={material} spec={studio.spec} dye={fabric.dye} selection={selection} />}
             <PatternCanvas
               pattern={studio.pattern}
               material={material}
