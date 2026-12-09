@@ -10,7 +10,7 @@ const LOOKS: MannequinLook[] = ["sculpted", "shop", "chrome", "natural"];
 const select = "w-full rounded-md border border-line-strong bg-surface-2 px-3 py-2 text-[13px] text-ink outline-none focus-visible:ring-2 focus-visible:ring-accent";
 const label = "block text-[12px] text-ink-2";
 
-/** Mannequin type (dress form or whole body), a body's look, its figure, what is shown and the arm pose. */
+/** Mannequin type (dress form or whole body), a body's look, its figure, what is shown and the pose (a whole body can also walk). */
 export default function MannequinDisplayControls({ needsLegs, mannequin, look, onChange, onLook }: MannequinDisplayControlsProps) {
   const id = useId();
   const text = useDictionary().studio.mannequin;
@@ -43,8 +43,10 @@ export default function MannequinDisplayControls({ needsLegs, mannequin, look, o
         <label htmlFor={`${id}-pose`} className={label}>{text.pose}</label>
         <select id={`${id}-pose`} value={mannequin.pose} onChange={(event) => onChange({ pose: event.target.value as MannequinPose })} className={select}>
           <option value="relaxed">{text.relaxed}</option>
+          <option value="a_pose">{text.aPose}</option>
           <option value="hands_on_hips">{text.handsOnHips}</option>
           <option value="crossed">{text.crossed}</option>
+          {isBody && <option value="walking">{text.walking}</option>}
         </select>
       </>}
     </div>

@@ -8,6 +8,10 @@ export type MeshEdges = { a: Uint32Array; b: Uint32Array; beside: Int32Array };
  * particle through the cloth) and the spatial hash of triangles, rebuilt in these reused buffers once the cloth has moved.
  */
 export type SelfContact = {
+  /** Every triangle cloth can meet: the garment's own, then those of garments worn underneath. */
+  triangles: Uint32Array;
+  /** Particles of the garment itself; those after them are cloth worn underneath, which never moves, so pairs of two such are never looked at. */
+  own: number;
   ringStart: Uint32Array;
   ringList: Uint32Array;
   /** How many of each row are direct neighbours; they come first. */

@@ -200,6 +200,81 @@ Traced with a copy of `stepDrape` that logged one point after each step. Code ch
   (`DrapeWorkerPool`, tested).
 - Not done: skin tones, poses by joint, hair choices, faces that change with the measurements beyond the body model's own.
 
+## Poses: A-pose and walking; long sleeves at a bent elbow still open (2026-12-09)
+
+- **New poses** (`MannequinPose`): `a_pose` (arms 45° out) and `walking` (whole body only). `posedArm` now has one hanging-arm
+  rule (`hangingOf`): out from straight down, swung forward or back, forearm bent; relaxed is unchanged.
+- **Walking legs** (`strideLegs`): the thigh, calf, foot and toe bones turn by linear blend skinning, as `poseArm` does for the arms.
+  The hips stay where they were, so garments fit the same and the feet end up about 2.5–3 cm off the old floor. The viewer
+  raises the floor and its shadow to the lowest foot, for the walking pose only. The stride angles (`STRIDE`) were chosen so that
+  both feet meet one floor on both default bodies (within 5 mm).
+- **Cloth on walking legs:** garments are laid out and sewn on the standing body (`DressingForm.standing`). While the arms move
+  into the pose (0–0.8 s), the legs stride out in six steps (`DressingForm.stride`): armless trunk fields, each point a share of
+  the way from standing to striding. Laying trousers round the striding legs but sewing them on standing ones gave 48 crossings
+  at the shins. 6 or 16 steps made no difference. The fields cost about 6 s on trousers.
+- **No "arms down":** this body's thick upper arm meets the side of the chest at about 22° out (woman) or 18° (man). With the
+  1.2 cm room for cloth it comes back to 26–30°, almost relaxed (32°). With no room, the tee crossed itself 34 times at the armpit.
+- **Long sleeves at a bent elbow: not fixed.** Jersey, 58 cm sleeves, coarse cloth, the measurements before any change:
+  - crossed arms: man 417, woman 62
+  - hands on hips: man 23, woman 23
+  
+  Every crossing is a sleeve through itself in its own elbow crook, 6–9 cm from the elbow. At this bend the upper-arm and forearm
+  capsules meet about 8 cm from the elbow. The crossings start at 0.4–0.5 s while the arms move, and more appear after 0.8 s on the
+  arm's true surface. Tried and dropped (counts in the order above):
+  - repeating the capsule push until clear: man, crossed 356
+  - squeezing cloth in the crook out sideways along the hinge axis: 221, 82, 88, 31
+  - leaving cloth in the crook unpushed: 283, 55, 62, 0
+  - the sideways squeeze also on the true surface after 0.8 s: woman, hands on hips 157
+  
+  An early version with a bug seemed to give 0 for the man's crossed arms, but it broke the sleeves on the dress forms. The
+  counts swing widely with small changes, so a cure must be shown on all four cases.
+- **Still open, walking trousers on the woman:** the 7.5 mm cut has 5 crossings at the hem over the front foot. The coarse cut has 0,
+  and so does the man's fine cut. A flatter front foot made it 27 on both bodies, so this hem is fragile; don't tune the stride angles to hide it.
+- Tests: `tests/garment/poses.test.ts`. Coarse cut, female body: walking trousers, dress and tee, and an A-pose tee, each with 0
+  crossings and at rest. Fine cut, measured: walking trousers, dress and tee and an
+  A-pose tee on the man, and the walking dress on the woman, 0 crossings.
+
+## Layers: a top over trousers or a skirt (stage 4, 2026-12-09)
+
+- **How.** `DrapeRequest.under` names a garment worn underneath. `drapeGarment` drapes it first, on the mannequin it needs
+  (`requestWearer`: trousers need legs, so both go on the whole body), and keeps it (`UNDER_REMEMBERED`). Its finished, welded
+  cloth (`WornCloth`) is appended to the top's particles with no mass and no cloth constraints, only contact
+  (`contact.triangles`, `contact.own`), during sewing and the fall. The same point/triangle and edge contact that keeps folds
+  apart keeps the top outside it.
+- **Cost.** Pairs of two worn points, and edges of worn cloth (edge contact and the tangle search), are skipped: the worn cloth is
+  finer than the top's coarse cloth, so its points against the top's triangles and the top's points against its triangles catch
+  every crossing. Tee over trousers: trousers 25 s, the tee over them 46 s (112 s before the skips; a tee alone about 20 s).
+- **Result.** Jersey tee over denim trousers: 0 crossings anywhere, and near its hem the tee lies outside the trousers all round
+  (`tests/garment/layers.test.ts`). Pictures of tee over trousers and over a skirt looked right front, side and back.
+- **Screen.** "Underneath" in the 3D panel for tees: nothing, trousers (indigo denim) or a skirt (black wool, `UNDER_GARMENTS`).
+  The camera frames both. The server's drape cache is keyed on it (it was not, so a skirt request got the trousers).
+- **Not done.** Live cloth (Simulate) ignores the garment underneath; its size, cloth and colour are not editable; no tucked-in
+  top, no third layer, no jacket or dress over. Wrapped fronts and a sash (the deel) are next.
+
+## Bending on fine cloth and the 7.5 mm final cut (2026-12-09)
+
+- **Cause found.** One constraint pass per substep cannot hold stiff bending on fine hinges: XPBD's lag adds compliance that grows
+  about as 1/(edge length)⁴. Measured on Peirce's cantilever against the exact elastica (`tests/drape/elastica.ts`): a strip
+  with a 2.5 cm bending length, overhang 5 cm, droops 41.5° by the book; 43.5° at 15 mm, 40.8° at 10 mm, 48° at 7.5 mm, 65°
+  at 5 mm. A quarter of the substep brought 5 mm back to 39°, proving the cause. So the earlier 7.5 mm trial ("fine ripples")
+  ran on cloth that bent too easily.
+- **Fix.** The bending pass runs `DRAPE_FINE_BEND_PASSES` (2) times per substep on the fine cloth, carrying each hinge's
+  multiplier between passes (true XPBD iterations); the coarse cloth keeps one pass and is bit-identical. 7.5 mm now droops 41.1°.
+  `BEND_SCALE` 1.9 is right: at 15 and 10 mm the strips match the elastica within 1–3° at 2c and 6 cm overhang.
+- **Speed.** Cloth never meets cloth within the contact reach (12 mm) of it along its surface: the untouchable neighbourhood
+  now spans that many edges (1 on 15 mm cloth, as before; 2 on 7.5 mm). The fine cut went 17 → 11 s (jersey tee on the body),
+  with no new crossings. A drape on the server now takes about 10 s in all.
+- **Final cloth is 7.5 mm** (`DRAPE_FINE_DISTANCE`).
+- **Bare torso fixed.** The fine cut started on the mannequin as `prepareFall` builds it, so on the bare torso the hands holding
+  the sleeves open (gone by the end of the fall, `sleeveSupport`) came back at full size inside the fallen sleeves: silk tangled
+  (829 crossings at 10 mm on the previous commit, unseen because it still finished; 1658 and over 90 s at 7.5 mm). `refineDrape`
+  now uses the mannequin as the fall left it: 0 crossings, 10 s. Checked in `tests/garment/refineDrape.test.ts`.
+- **Found, not fixed: folds prefer the mesh's directions.** The square lattice has fold lines at 0°, 90° and ±45° to the grain.
+  A strip bent at 30° or 60° to the grain droops 63–66° instead of 75° (about twice as stiff); 15° and 45° are fine at 10 mm.
+  Neither the in-plane stiffness (shear 400 → 4 N/m), nor the isometric bending model (Bergou et al. 2006) changes it: it is the
+  mesh. The cure is a mesh with more directions (irregular triangles, as CLO), weighed against the clean vertical folds the
+  square lattice was chosen for.
+
 ## Body proportions across sizes (2026-12-09)
 
 - Problem: larger measurements gave a pregnant-looking torso on thin arms, neck and legs, hips that shrank under the

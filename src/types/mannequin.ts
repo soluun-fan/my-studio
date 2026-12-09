@@ -1,3 +1,4 @@
+import type { WornCloth } from "./drape";
 import type { Vector3 } from "three";
 import type { BodyLandmarks, BodyModel, BodyRegion } from "./body";
 import type { ArmRig, MannequinSettings } from "./garment3d";
@@ -56,4 +57,9 @@ export type MannequinMesh = {
 export type DistanceField = { origin: [number, number, number]; size: [number, number, number]; cell: number; values: Float32Array };
 
 /** A mannequin ready to be dressed: what cloth falls on (`field`), and the same body with its arms taken off (`trunk`), which trunk pieces meet while they are sewn round it. */
-export type DressingForm = { mannequin: Mannequin; field: DistanceField; trunk: DistanceField };
+/** `worn`: finished cloth of garments already on the mannequin, which this one goes on over. */
+/**
+ * `stride`: a walking body's trunk as its legs go from standing to mid-stride, in equal steps. Garments are laid round it and sewn
+ * `standing` (that surface), then the legs move.
+ */
+export type DressingForm = { mannequin: Mannequin; field: DistanceField; trunk: DistanceField; stride?: DistanceField[]; standing?: Surface; worn?: WornCloth };

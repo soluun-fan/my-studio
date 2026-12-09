@@ -21,11 +21,11 @@ const orders = new Map<string, Order>();
 let ahead = 0;
 const queued = () => [...orders].filter(([, order]) => !order.isStarted);
 
-/** A dress form drapes the same with its body shown or hidden, so both share one garment. */
-const keyOf = ({ spec, fabric, mannequin, construction }: DrapeRequest) => {
+/** A dress form drapes the same with its body shown or hidden, so both share one garment; what is worn underneath makes another. */
+const keyOf = ({ spec, fabric, mannequin, construction, under }: DrapeRequest) => {
   const { measurements: m, style } = spec;
   const display = mannequin.kind === "form" && mannequin.display === "none" ? "shoulders" : mannequin.display;
-  return [garmentKind(spec), m.chest, m.waist, m.hip, m.length, m.sleeve, style.fit, style.neckline, style.seamAllowance, fabric, mannequin.kind, mannequin.gender, display, mannequin.pose, construction].join("|");
+  return [garmentKind(spec), m.chest, m.waist, m.hip, m.length, m.sleeve, style.fit, style.neckline, style.seamAllowance, fabric, mannequin.kind, mannequin.gender, display, mannequin.pose, construction, JSON.stringify(under ?? null)].join("|");
 };
 
 /** Starts the garments visitors wait for, newest choice first; garments draped ahead leave them a free worker and most of the machine. */

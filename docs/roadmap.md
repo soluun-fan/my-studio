@@ -131,5 +131,8 @@ R4 (speed, fit maps) → R5 (dress studio, needs a SPEC change). Full research a
 - Done 2026-12-09: mannequin looks (sculpted white, shop mannequin with egg head and stand, chrome, natural with face and hair); cloth surface unchanged.
 - Done 2026-12-09: the finished drape is cut again at 10 mm (smaller folds, clean seams); why folds still crumple is in the handoff.
 - Done 2026-12-09: bodies keep human proportions at every size (large sizes made by build, not torso targets; hip and waist read at their anatomical levels).
-- Next, in this order: long sleeves in the crook of a bent elbow, 7.5 mm final cloth and the bending calibration on folds, pattern edits on live cloth, layers.
+- Done 2026-12-09: 7.5 mm final cloth; bending checked against the exact cantilever at every mesh size (two bending passes on the fine cloth); silk on the bare torso no longer tangles.
+- Done 2026-12-09: layers, a tee over trousers or a skirt (the garment underneath draped first and met as still cloth).
+- Done 2026-12-09: poses: A-pose and walking (legs posed by their skeleton, cloth sewn standing and the legs stride out under it).
+- Next, in this order: pattern edits on live cloth, more fit maps, trims, avatar, export, speed. Waiting for a drafting source: wrapped fronts, a sash, the deel. Open: folds prefer the mesh's directions; long sleeves cross themselves in the crook of a bent elbow (handoff, "Poses": four approaches tried and dropped).
 - Trousers pucker at the crotch on the female body: the drafted rise (26.5 cm) is about 8 cm shorter than that body. Needs a drafting source, not physics.

@@ -16,6 +16,7 @@ import { loadBodyModel } from "./loadBodyModel";
 import { padTorso } from "./padTorso";
 import { posedArm } from "./posedArm";
 import { poseArm } from "./poseArm";
+import { strideLegs } from "./strideLegs";
 import { restoreGirths } from "./restoreGirths";
 import { restArm } from "./restArm";
 import { smoothSurface } from "./smoothSurface";
@@ -78,6 +79,7 @@ export function buildMannequin({ measurements, mannequin: { kind, gender, displa
   // A form goes on below the hips as one column, so nothing of the legs may show where it starts.
   if (kind === "form") padTorso(body.positions, tape.seat, hipY - 0.06, landmarks.waistY, (y) => 1 - smooth(hipY + 0.02, hipY + 0.1, y));
 
+  if (kind === "body" && pose === "walking") strideLegs(body);
   const torso: Vector3[] = [];
   for (let v = 0; v < count; v++) if (part(v) === "torso" || part(v).startsWith("leg")) torso.push(new Vector3().fromArray(body.positions, v * 3));
   const arms = rest.map((arm): ArmRig => posedArm(arm, torso, landmarks.waistY, hasArms ? pose : "relaxed", ARM_HANG));

@@ -17,14 +17,29 @@ const CONTACT_CELL = 0.02;
 const HASH_SIZE = 1 << 15;
 
 /**
+ * Edges a particle's untouchable neighbourhood spans: enough to cover the contact reach along the cloth (at least one, two while
+ * threads pull pieces together). Cloth that near along its own surface could only meet it by folding tighter than its bending allows,
+ * and on finer cloth one ring no longer covers the reach, so every substep checked thousands of pairs that can never touch.
+ */
+function ringDepth(corners: Float64Array, isSewing: boolean) {
+  const lengths: number[] = [];
+  for (let t = 0; t < corners.length; t += 6) lengths.push(Math.hypot(corners[t + 2] - corners[t], corners[t + 3] - corners[t + 1]));
+  lengths.sort((a, b) => a - b);
+  return Math.max(isSewing ? 2 : 1, Math.ceil(CONTACT_REACH / (lengths[lengths.length >> 1] || CONTACT_REACH)));
+}
+
+/**
  * Drape state from a mesh and a fabric. Mass comes from each triangle's flat area × fabric weight × plies; each
  * triangle keeps its flat shape through weft, warp and shear constraints; bending rigidity is Peirce's
  * G = weight × bending length³ (N·m), so stiff denim and limp silk drape in proportion. Extra plies (hems, the folded
  * band, seam allowances) are heavier and bend stiffer (two loose plies ≈ 4×), which is what makes seams and hems read.
  */
 export function createDrapeState(mesh: DrapeMesh, fabric: FabricPreset, threads?: SeamThreads): DrapeState {
-  const { triangles, corners, layers } = mesh;
-  const count = mesh.positions.length / 3;
+  const { triangles, corners, layers, worn } = mesh;
+  const own = mesh.positions.length / 3, count = own + (worn ? worn.positions.length / 3 : 0);
+  // Garments worn underneath come after this one's particles: they have no mass to move and no cloth constraints, only contact.
+  const positions = worn ? Float64Array.from([...mesh.positions, ...worn.positions]) : mesh.positions;
+  const touchable = worn ? Uint32Array.from([...triangles, ...worn.triangles.map((id) => id + own)]) : triangles;
   const mass = new Float64Array(count);
   for (let t = 0; t < triangles.length / 3; t++) {
     const x = (k: number) => corners[t * 6 + k * 2], y = (k: number) => corners[t * 6 + k * 2 + 1];
@@ -37,26 +52,26 @@ export function createDrapeState(mesh: DrapeMesh, fabric: FabricPreset, threads?
   const rigidity = (fabric.gsm / 1000) * GRAVITY * (fabric.bendingLengthCm / 100) ** 3;
   const plies = (a: number, b: number) => (layers[a] + layers[b]) / 2;
   const inverseMass = mass.map((m) => (m > 0 ? 1 / m : 0));
-  const rings = meshRings(triangles, count, threads ?? mesh.stitches ? 2 : 1, threads ?? mesh.stitches);
-  const edges = meshEdges(triangles);
+  const rings = meshRings(touchable, count, ringDepth(corners, Boolean(threads ?? mesh.stitches)), threads ?? mesh.stitches);
+  const edges = meshEdges(touchable);
   const contact = {
-    ringStart: rings.start, ringList: rings.list, ringNearest: rings.nearest, distance: CONTACT_DISTANCE, reach: CONTACT_REACH, cellSize: CONTACT_CELL,
-    cellStart: new Uint32Array(HASH_SIZE + 1), entries: new Uint32Array(triangles.length * 4),
-    boxes: new Int32Array(triangles.length * 2), mark: new Int32Array(count).fill(-1),
-    near: nearLists(count, edges.a.length, triangles.length / 3),
-    edges, tangled: new Uint8Array(count), touched: new Uint8Array(count), isTangled: true, isFirm: false, planes: new Float64Array((triangles.length / 3) * 4),
+    triangles: touchable, own, ringStart: rings.start, ringList: rings.list, ringNearest: rings.nearest, distance: CONTACT_DISTANCE, reach: CONTACT_REACH, cellSize: CONTACT_CELL,
+    cellStart: new Uint32Array(HASH_SIZE + 1), entries: new Uint32Array(touchable.length * 4),
+    boxes: new Int32Array(touchable.length * 2), mark: new Int32Array(count).fill(-1),
+    near: nearLists(count, edges.a.length, touchable.length / 3),
+    edges, tangled: new Uint8Array(count), touched: new Uint8Array(count), isTangled: true, isFirm: false, planes: new Float64Array((touchable.length / 3) * 4),
   };
   const grain = grainConstraints(mesh, fabric);
   return {
-    positions: mesh.positions.slice(),
-    previous: mesh.positions.slice(),
+    positions: positions.slice(),
+    previous: positions.slice(),
     moved: new Float64Array(count * 3),
     inverseMass,
-    isBodice: mesh.isBodice,
+    isBodice: worn ? Uint8Array.from({ length: count }, (_, v) => mesh.isBodice[v] ?? 0) : mesh.isBodice,
     grain,
     grip: elasticGrip(mesh, grain, inverseMass),
     tethers: drapeTethers(mesh, fabric),
-    chatter: { last: mesh.positions.slice(), drift: new Float64Array(count * 3), pace: new Float64Array(count) },
+    chatter: { last: positions.slice(), drift: new Float64Array(count * 3), pace: new Float64Array(count) },
     hinges: drapeHinges(mesh, (a, b) => rigidity * plies(a, b) ** 2),
     contact,
     fabric,

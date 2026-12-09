@@ -1,6 +1,10 @@
 import type { FabricDye, FabricId } from "@/types/fabric";
 import dynamic from "next/dynamic";
-import { useState } from "react";
+import { useMemo, useState } from "react";
+import { UNDER_GARMENTS } from "@/lib/garment/underGarments";
+import { applyGarmentKind } from "@/lib/pattern/applyGarmentKind";
+import { garmentKind } from "@/lib/pattern/garmentKind";
+import type { UnderKind } from "@/types/drape";
 import { useDictionary } from "@/lib/i18n/useDictionary";
 import type { MannequinLook, MannequinSettings } from "@/types/garment3d";
 import type { GarmentSpec, PieceId } from "@/types/pattern";
@@ -14,6 +18,7 @@ import TightnessToggle from "./TightnessToggle";
 import ViewerControls from "./ViewerControls";
 import ViewerLoading from "./ViewerLoading";
 import FabricDetailToggle from "./FabricDetailToggle";
+import UnderGarmentPicker from "./UnderGarmentPicker";
 
 // three.js is large and browser-only: load it on the client, after the page is interactive.
 const GarmentViewer = dynamic(() => import("./GarmentViewer"), { ssr: false, loading: ViewerLoading });
@@ -36,7 +41,10 @@ type GarmentPanelProps = {
 export default function GarmentPanel({ spec, dye, material, mannequin, look = "sculpted", selection, construction }: GarmentPanelProps) {
   const t = useDictionary();
   const camera = useCameraView();
-  const { scene, isFitting, hasFailed, retry } = useDrapedGarment(spec, material, mannequin, construction);
+  const [underKind, setUnderKind] = useState<UnderKind | null>(null);
+  const isTop = garmentKind(spec) === "tee" && !construction;
+  const under = useMemo(() => (isTop && underKind ? { spec: applyGarmentKind(spec, underKind), fabric: UNDER_GARMENTS[underKind].fabric } : undefined), [isTop, underKind, spec]);
+  const { scene, isFitting, hasFailed, retry } = useDrapedGarment(spec, material, mannequin, construction, under);
   const live = useLiveCloth(spec, material, mannequin, construction);
   const [isTightnessShown, setIsTightnessShown] = useState(false);
   const isDetail = camera.view === "detail" && !selection.isExploded;
@@ -82,6 +90,7 @@ export default function GarmentPanel({ spec, dye, material, mannequin, look = "s
         {!live.isOn && <FittingStatus isFitting={isFitting} hasFailed={hasFailed} onRetry={retry} />}
       </div>
       <ViewerControls active={camera.view} onSelect={camera.showView} />
+      {isTop && !live.isOn && <UnderGarmentPicker value={underKind} onChange={setUnderKind} />}
       <TightnessToggle isShown={isTightnessShown} onToggle={() => setIsTightnessShown((isShown) => !isShown)} />
       <SimulateToggle isOn={live.isOn} onStart={simulate} onStop={live.stop} />
       {!live.isOn && <FabricDetailToggle active={isDetail} onToggle={toggleDetail} />}

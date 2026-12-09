@@ -16,6 +16,7 @@ export function listNearPoints(triangles: Uint32Array, contact: SelfContact) {
     for (let k = ringStart[v]; k < ringStart[v + 1]; k++) mark[ringList[k]] = as;
   };
   const add = (v: number, t: number) => {
+    if (v >= contact.own && triangles[t] >= contact.own && triangles[t + 1] >= contact.own && triangles[t + 2] >= contact.own) return;
     if (!isNearTriangle(p, v * 3, triangles[t] * 3, triangles[t + 1] * 3, triangles[t + 2] * 3, reach, spare)) return;
     near.points = growList(near.points, near.pointCount + 2);
     near.points[near.pointCount++] = v; near.points[near.pointCount++] = t;
