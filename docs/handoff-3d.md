@@ -200,6 +200,28 @@ Traced with a copy of `stepDrape` that logged one point after each step. Code ch
   (`DrapeWorkerPool`, tested).
 - Not done: skin tones, poses by joint, hair choices, faces that change with the measurements beyond the body model's own.
 
+## Body proportions across sizes (2026-12-09)
+
+- Problem: larger measurements gave a pregnant-looking torso on thin arms, neck and legs, hips that shrank under the
+  belly, and bodies that missed the size asked for by up to 35 cm (women from about 116/104/116, men from 130/120/130).
+- Causes, measured: (1) `fitBody` held muscle at 0.5, where MakeHuman's weight control only reaches about 91/71/103
+  (women), so the rest was made by torso-only measurement targets at twice their range plus the belly target; (2) the
+  tape took the hip as the fullest girth between crotch and waist, which on a round body is the belly, so the fit
+  shrank the real hips; (3) on a heavy man the narrowest girth jumped 11 cm up under the bust.
+- Fixes: the old fit runs first. If it runs out of range (all the weight, the belly, or a target at its limit), the
+  body is fitted again with overall size along one path (`buildAt`): weight to 1 at average muscle, then softening to
+  the least muscle, then weight on to 1.6. Size is solved before any local target. Hip and waist are searched near
+  anatomical levels placed by the skeleton (`anatomicalLevels`; hip ±5 cm, waist ±6 cm, about the rib-to-pelvis span).
+- Ordinary bodies are untouched: the default mannequins hash bit-identical to before. Tried first and dropped: fitting
+  muscle and weight to all three girths (a woman with a large bust over a small waist became a bodybuilder with shelf
+  shoulders, and 3–6 mm changes to the default bodies broke sleeve, crossed-arm and live satin checks).
+- Result: every size the dialog allows is reached within 2 cm, round figures included; neck, arms and thighs grow with
+  the torso. Checks: `tests/body/bodyProportions.test.ts` (all fail on the old fit).
+- Not done: height is still fixed by the viewer (`fitFigure`), not asked. Bodies just past the old fit's range jump a
+  little when the refit takes over. Extreme mixes (150 chest over an 82 waist) still use targets at their limits.
+- Seen, not fixed: on the largest bodies (150 chest) the tee's collar sits high on the thick, short neck, near the
+  chin. `fitFigure` places the garment by the drafted neck width, which is narrower than a heavy person's neck.
+
 ## Stage 3 continuation (2026-12-08)
 
 - Ruffle preview: `/studio?construction=ruffle`, also linked in the studio header and Style panel (English/Mongolian).

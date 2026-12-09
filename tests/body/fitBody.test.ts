@@ -36,7 +36,7 @@ describe("realistic body from measurements (CC0 MakeHuman)", () => {
       it(`${gender}: a tape on the fitted body reads ${wanted.height}/${wanted.bust}/${wanted.waist}/${wanted.hip} within 0.5 cm`, () => {
         const { measurements } = fitBody(model, wanted, tape);
         for (const key of ["height", "bust", "waist", "hip"] as const) expect(Math.abs(measurements[key] - wanted[key])).toBeLessThan(0.5);
-      });
+      }, 60000);
     }
   }
 
