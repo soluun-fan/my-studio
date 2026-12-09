@@ -16,7 +16,7 @@ const TAPES = ["rose", "blue", "green"] as const;
 const GINGHAM = {
   backgroundColor: "var(--accent-soft)",
   backgroundImage:
-    "linear-gradient(90deg, color-mix(in srgb, var(--accent) 22%, transparent) 50%, transparent 50%), linear-gradient(color-mix(in srgb, var(--accent) 22%, transparent) 50%, transparent 50%)",
+    "linear-gradient(90deg, color-mix(in srgb, var(--accent) 9%, transparent) 50%, transparent 50%), linear-gradient(color-mix(in srgb, var(--accent) 9%, transparent) 50%, transparent 50%)",
   backgroundSize: "36px 36px",
 };
 
@@ -26,7 +26,7 @@ export default function FeatureGrid({ text }: { text: Dictionary["home"]["featur
       <TornEdge side="top" />
       <TornEdge side="bottom" />
       <div className="mx-auto max-w-[1280px] px-4 sm:px-8">
-        <div className="relative mx-auto w-fit max-w-[44rem] -rotate-[0.6deg] rounded-lg bg-surface px-8 py-8 shadow-card sm:px-12">
+        <div className="relative mx-auto w-fit max-w-[44rem] -rotate-[0.6deg] glass rounded-3xl px-8 py-8 shadow-card sm:px-12">
           <WashiTape tone="blue" className="-top-3 left-1/2 -translate-x-1/2 rotate-[-3deg]" />
           <SectionHeading eyebrow={text.eyebrow} title={text.title} lead={text.lead} align="center" />
         </div>

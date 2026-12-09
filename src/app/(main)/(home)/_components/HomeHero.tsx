@@ -23,11 +23,11 @@ export default function HomeHero({ text, measurementLabels, patternText, photoTe
     <section className="relative isolate overflow-hidden">
       <div
         aria-hidden
-        className="cutting-mat absolute inset-0 -z-20 opacity-70 [mask-image:radial-gradient(ellipse_80%_70%_at_70%_30%,black,transparent_75%)]"
+        className="cutting-mat absolute inset-0 -z-20 opacity-35 [mask-image:radial-gradient(ellipse_80%_70%_at_70%_30%,black,transparent_75%)]"
       />
       <div className="mx-auto grid max-w-[1280px] items-center gap-16 px-4 pt-14 pb-24 sm:px-8 lg:grid-cols-[0.9fr_1.1fr] lg:pt-24 lg:pb-32">
         <div>
-          <span className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1 text-[12px] font-medium text-ink-2 shadow-sm">
+          <span className="inline-flex items-center gap-2 glass rounded-full px-3 py-1 text-[12px] font-medium text-ink-2 shadow-sm">
             <span className="relative flex size-2">
               <span className="absolute inline-flex size-full animate-ping rounded-full bg-accent/60 motion-reduce:hidden" />
               <span className="relative inline-flex size-2 rounded-full bg-accent" />

@@ -91,7 +91,7 @@ export const dressText = {
     pieces: { sleeve: "Set-in sleeve", waistband: "Waistband · fold lengthwise", bodice_back: "Back bodice", bodice_front: "Front bodice", skirt_back: "Back skirt", skirt_front: "Front skirt" },
     cutQty: "Cut {qty}",
     onFold: "on the fold",
-    label: { size: "Custom profile", sampleProfile: "Matches ALD 12 sample values", customProfile: "Custom profile", allowance: "Seam allowance incl.", fabric: "Main fabric" },
+    label: { size: "Custom profile", sampleProfile: "Sample size (Aldrich 12)", customProfile: "Custom profile", allowance: "Seam allowance incl.", fabric: "Main fabric" },
     unsupportedTitle: "We can't draft this reliably yet",
   },
   checks: {
@@ -144,7 +144,7 @@ export const dressText = {
     },
   },
   verify: {
-    title: "Waiting for pattern-maker sign-off",
-    text: "Steps marked VERIFY in the engine are our reading of the book. Check them against the ALD p.16 and p.18 diagrams before these blocks are used for real garments.",
+    title: "Not yet checked by a pattern maker",
+    text: "This block is calculated from the book. Sew a test garment before you use it for a real one.",
   },
 };

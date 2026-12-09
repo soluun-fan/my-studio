@@ -5,7 +5,6 @@ import CtaModelPhotos from "./CtaModelPhotos";
 
 type HomeCtaProps = { text: Dictionary["home"]["cta"]; presetText: Dictionary["studio"]["presets"] };
 
-/** Closing call to action on the graphite (dark) palette: `.uran` without `.light` swaps the colour tokens. */
 export default function HomeCta({ text, presetText }: HomeCtaProps) {
   const openStudio = (
     <Link
@@ -19,16 +18,15 @@ export default function HomeCta({ text, presetText }: HomeCtaProps) {
 
   return (
     <section className="mx-auto max-w-[1280px] px-4 py-10 sm:px-8">
-      <div className="uran relative isolate overflow-hidden rounded-2xl bg-app px-8 py-12 text-ink sm:px-14 sm:py-14">
+      <div className="glass relative isolate overflow-hidden rounded-3xl px-8 py-12 text-ink shadow-card sm:px-14 sm:py-14">
         <div
           aria-hidden
-          className="cutting-mat absolute inset-0 -z-10 opacity-60 [mask-image:radial-gradient(ellipse_60%_90%_at_100%_50%,black,transparent_70%)]"
+          className="cutting-mat absolute inset-0 -z-10 opacity-40 [mask-image:radial-gradient(ellipse_60%_90%_at_100%_50%,black,transparent_70%)]"
         />
         <div aria-hidden className="absolute -top-24 -left-24 -z-10 size-72 rounded-full bg-accent/25 blur-3xl" />
-        <div className="grid items-center gap-10 lg:grid-cols-[auto_1fr_auto]">
-          <div className="flex justify-center lg:justify-start">{openStudio}</div>
+        <div className="flex flex-col items-center gap-10">
           <CtaModelPhotos presetText={presetText} />
-          <div className="flex justify-center lg:justify-end">{openStudio}</div>
+          {openStudio}
         </div>
       </div>
     </section>
