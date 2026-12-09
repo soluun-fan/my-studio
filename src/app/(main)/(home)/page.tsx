@@ -26,7 +26,7 @@ export default async function HomePage() {
         <HomeHero text={t.home.hero} measurementLabels={t.studio.measurements} patternText={t.pattern} photoText={t.photo} presetText={t.studio.presets} />
         <RulerStrip />
         <FeatureGrid text={t.home.features} />
-        <ModelGrid text={t.home.models} studioText={t.studio} />
+        <ModelGrid text={t.home.models} studioText={t.studio} deelText={t.deel.card} />
         <HowItWorks text={t.home.how} />
         <HomeFaq text={t.home.faq} />
         <HomeCta text={t.home.cta} presetText={t.studio.presets} />

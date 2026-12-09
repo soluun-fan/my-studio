@@ -6,12 +6,12 @@ import type { GarmentSpec } from "@/types/pattern";
 import StudioWorkspace from "./StudioWorkspace";
 import RuffleStudy from "./RuffleStudy";
 
-type PatternStudioProps = { initialSpec: GarmentSpec; initialPrompt: string; restoreSaved: boolean; dictionary: Dictionary; locale: Locale; construction?: "ruffle" };
+type PatternStudioProps = { initialSpec: GarmentSpec; initialPrompt: string; restoreSaved: boolean; dictionary: Dictionary; locale: Locale; construction?: "ruffle"; initialGarment?: "deel" };
 
-export default function PatternStudio({ initialSpec, initialPrompt, restoreSaved, dictionary, locale, construction }: PatternStudioProps) {
+export default function PatternStudio({ initialSpec, initialPrompt, restoreSaved, dictionary, locale, construction, initialGarment }: PatternStudioProps) {
   return (
     <DictionaryProvider dictionary={dictionary}>
-      {construction === "ruffle" ? <RuffleStudy /> : <StudioWorkspace initialSpec={initialSpec} initialPrompt={initialPrompt} restoreSaved={restoreSaved} locale={locale} />}
+      {construction === "ruffle" ? <RuffleStudy /> : <StudioWorkspace initialSpec={initialSpec} initialPrompt={initialPrompt} restoreSaved={restoreSaved} locale={locale} initialGarment={initialGarment} />}
     </DictionaryProvider>
   );
 }

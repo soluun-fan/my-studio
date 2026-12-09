@@ -23,7 +23,7 @@ const queued = () => [...orders].filter(([, order]) => !order.isStarted);
 const keyOf = ({ spec, fabric, mannequin, construction }: DrapeRequest) => {
   const { measurements: m, style } = spec;
   const display = mannequin.kind === "form" && mannequin.display === "none" ? "shoulders" : mannequin.display;
-  return [garmentKind(spec), m.chest, m.waist, m.hip, m.length, m.sleeve, style.fit, style.neckline, style.seamAllowance, fabric, mannequin.kind, mannequin.gender, display, mannequin.pose, construction].join("|");
+  return [garmentKind(spec), m.chest, m.waist, m.hip, m.length, m.sleeve, style.fit, style.neckline, style.seamAllowance, fabric, mannequin.kind, mannequin.gender, display, mannequin.pose, construction, JSON.stringify(spec.deel ?? null)].join("|");
 };
 
 /** Starts the garments visitors wait for, newest choice first; garments draped ahead leave one worker free for them. */
