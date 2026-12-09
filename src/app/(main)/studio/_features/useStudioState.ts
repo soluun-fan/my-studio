@@ -13,8 +13,8 @@ export function useStudioState(initialSpec: GarmentSpec, stepText: Dictionary["s
   const [spec, setSpec] = useState<GarmentSpec>(initialSpec);
 
   const pattern = useMemo(() => draftPattern(spec), [spec]);
-  const steps = useMemo(() => buildSewingSteps(spec, stepText), [spec, stepText]);
   const yardage = useMemo(() => estimateYardage(pattern), [pattern]);
+  const steps = useMemo(() => buildSewingSteps(spec, stepText, yardage.layout), [spec, stepText, yardage.layout]);
 
   const setMeasurement = (key: MeasurementKey, value: number) =>
     setSpec((prev) => ({ ...prev, measurements: { ...prev.measurements, [key]: value } }));

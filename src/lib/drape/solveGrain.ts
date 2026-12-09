@@ -39,7 +39,11 @@ export function solveGrain(p: Float64Array, w: Float64Array, grain: GrainConstra
     const softness = isLimit ? 0 : compliance[t * 3 + axis] * inverseStep * (value < 0 ? COMPRESSION_SOFTNESS : 1);
     const denominator = wa * k0 * k0 + wb * k1 * k1 + wc * k2 * k2 + softness;
     if (denominator < 1e-20) continue;
-    const lambda = -value / denominator / length;
+    // The hard limit, with the best-placed corners held on the form, would fling the corner left free metres when that corner
+    // hardly changes this grain. No corner moves further than the best-placed one would need to (|value| / its weight in the
+    // grain). Never binding when all three corners are free and alike.
+    const reach = isLimit ? Math.max(wa * Math.abs(k0), wb * Math.abs(k1), wc * Math.abs(k2)) * Math.max(Math.abs(k0), Math.abs(k1), Math.abs(k2)) / denominator : 0;
+    const lambda = (-value / denominator / length) * (reach > 1 ? 1 / reach : 1);
     const nx = (axis === 0 ? ux : vx) * lambda, ny = (axis === 0 ? uy : vy) * lambda, nz = (axis === 0 ? uz : vz) * lambda;
     p[a] += wa * k0 * nx; p[a + 1] += wa * k0 * ny; p[a + 2] += wa * k0 * nz;
     p[b] += wb * k1 * nx; p[b + 1] += wb * k1 * ny; p[b + 2] += wb * k1 * nz;
