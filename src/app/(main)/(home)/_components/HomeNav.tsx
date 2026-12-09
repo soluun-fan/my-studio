@@ -11,12 +11,11 @@ export default function HomeNav({ text, locale }: HomeNavProps) {
     { href: "#models", label: text.models },
     { href: "#features", label: text.features },
     { href: "#how", label: text.how },
-    { href: "#faq", label: text.faq },
     { href: "/dress", label: text.dress },
   ];
 
   return (
-    <header className="sticky top-0 z-20 border-b border-line bg-app/80 backdrop-blur-md">
+    <header className="glass sticky top-0 z-20 border-x-0 border-t-0">
       <div className="mx-auto flex h-14 max-w-[1280px] items-center justify-between gap-3 px-4 sm:px-8">
         <div className="flex items-center gap-6">
           <Link href="/" className="flex items-center gap-2.5">
@@ -25,7 +24,7 @@ export default function HomeNav({ text, locale }: HomeNavProps) {
           </Link>
           <nav className="hidden items-center gap-0.5 text-[13px] text-ink-2 lg:flex">
             {links.map((link) => (
-              <Link key={link.href} href={link.href} className="rounded-lg px-3 py-2 transition hover:bg-surface hover:text-ink">
+              <Link key={link.href} href={link.href} className="rounded-lg px-3 py-2 transition hover:bg-surface/70 hover:text-ink">
                 {link.label}
               </Link>
             ))}

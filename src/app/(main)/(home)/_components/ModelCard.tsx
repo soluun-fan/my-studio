@@ -29,7 +29,7 @@ export default function ModelCard({ preset, text, openLabel, studioText }: Model
   return (
     <Link
       href={`/studio?model=${preset.slug}`}
-      className="group flex flex-col rounded-2xl border border-line bg-surface p-3 transition hover:-translate-y-0.5 hover:border-line-strong hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+      className="group glass flex flex-col rounded-3xl p-3 transition hover:-translate-y-0.5 hover:border-line-strong hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
     >
       <div className="aspect-[3/4] overflow-hidden rounded-xl border border-line bg-surface-2">
         <Image

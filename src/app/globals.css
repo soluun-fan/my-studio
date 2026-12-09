@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./aura.css";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -28,11 +29,6 @@
   --shadow-float: 0 18px 40px -18px color-mix(in srgb, var(--shadow-ink) 35%, transparent);
   --shadow-hero: 0 40px 80px -32px color-mix(in srgb, var(--shadow-ink) 35%, transparent);
   --drop-shadow-tape: 0 6px 8px color-mix(in srgb, var(--shadow-ink) 15%, transparent);
-}
-
-/* 3D stage: soft spotlight behind the dress form, on a plum-graphite (dark) or blush (light) backdrop. */
-.stage {
-  background: radial-gradient(ellipse at 50% 30%, var(--stage-glow) 0%, var(--stage-base) 75%);
 }
 
 .dot-grid {

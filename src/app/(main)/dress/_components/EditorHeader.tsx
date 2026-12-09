@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { Download, FolderOpen, Redo2, Save, Scissors, Undo2 } from "lucide-react";
+import { Download, FolderOpen, Redo2, Save, Undo2 } from "lucide-react";
+import BrandLogo from "@/components/layout/BrandLogo";
 import LanguageSwitch from "@/components/i18n/LanguageSwitch";
 import type { Dictionary, Locale } from "@/types/i18n";
 import type { PatternProject } from "@/types/project";
@@ -17,7 +18,7 @@ export default function EditorHeader(p: Props) {
   const t = p.text;
   return <header className="shrink-0 border-b border-line bg-surface">
     <div className="flex h-16 items-center gap-3 px-3 md:px-5">
-      <Link href="/" aria-label={t.library} className="mr-1 flex items-center gap-2 border-r border-line pr-4 text-lg font-semibold"><Scissors className="size-5 text-accent-strong" /><span className="hidden sm:inline">uran</span></Link>
+      <Link href="/" aria-label={t.library} className="mr-1 flex items-center gap-2 border-r border-line pr-4 text-lg font-semibold"><BrandLogo className="size-8" /><span className="hidden text-[15px] tracking-tight sm:inline">Uran</span></Link>
       <div className="min-w-0 flex-1">
         <input aria-label={t.name} value={p.project.name} maxLength={100} onChange={(e) => p.onChange({ ...p.project, name: e.target.value })} onBlur={() => { if (!p.project.name.trim()) p.onChange({ ...p.project, name: t.untitled }); }} className="w-full max-w-72 truncate rounded bg-transparent text-sm font-semibold outline-none focus:bg-surface-2" />
         <p className="mt-0.5 text-xs text-ink-3">{p.isSaved ? t.saved : t.unsaved}</p>
