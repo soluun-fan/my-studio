@@ -9,8 +9,12 @@
   --night: #12110f;
   --bone: #e9e2d4;
   --gold: #a88a50;
-  --gold-ink: #7a6232;
+  --gold-ink: #6f5a2c;
+  --ok: #13703d;
   --cloth: #7a2920;
+  --royal: #23409a;
+  --ivory: #f4eee2;
+  --mongol-red: #9e2320;
   --app: var(--paper);
   --surface: #f6f2ea;
   --surface-2: var(--paper-2);
@@ -18,7 +22,7 @@
   --canvas: var(--paper);
   --ink: #1a1815;
   --ink-2: #57514a;
-  --ink-3: #847c71;
+  --ink-3: #696258;
   --line: #d9d0c0;
   --line-strong: #bdb19c;
   --accent: #8c2c22;
@@ -42,12 +46,13 @@
   color-scheme: dark;
   --ink: #e9e2d4;
   --ink-2: #a79e90;
-  --ink-3: #746c61;
+  --ink-3: #8f8679;
   --line: #2a2723;
   --line-strong: #3b3630;
   --gold: #c8a35c;
   --gold-ink: #c8a35c;
   --accent: #d0675a;
+  --ok: #5cc98a;
   background-color: var(--night);
   color: var(--ink);
 }
@@ -114,3 +119,42 @@
   }
 }
 
+
+.atelier .rise {
+  display: block;
+  overflow: hidden;
+}
+.atelier .rise > span {
+  display: block;
+  animation: atelier-rise 1.1s cubic-bezier(0.2, 0.7, 0.1, 1) var(--delay, 0s) both;
+}
+.atelier .appear {
+  animation: atelier-appear 1.2s ease var(--delay, 0s) both;
+}
+@keyframes atelier-rise {
+  from {
+    transform: translateY(105%);
+  }
+}
+@keyframes atelier-appear {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+.atelier .mask-up {
+  transition: clip-path 1.3s cubic-bezier(0.65, 0, 0.15, 1) var(--delay, 0s);
+}
+.atelier [data-shown="false"] .mask-up {
+  clip-path: inset(100% 0 0 0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .atelier .rise > span,
+  .atelier .appear {
+    animation: none;
+  }
+  .atelier .mask-up {
+    transition: none;
+    clip-path: none;
+  }
+}

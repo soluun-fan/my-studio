@@ -65,3 +65,9 @@ export type StoryFrame = {
 export type StoryLineKind = "fold" | "chalk" | "cut" | "seam" | "trim";
 
 export type StoryLine = ClothLine & { kind: StoryLineKind };
+
+export type DeelColourway = { id: "red" | "royal" | "ivory" | "green" | "night"; silk: string; lining: string; swatch: string };
+
+export type DisplayedDeel = { colourway: DeelColourway["id"]; position: [number, number, number]; yaw: number; phase: number };
+
+export type DisplayFraming = { position: [number, number, number]; target: [number, number, number]; shift: number; lift: number; fitAspect: number };

@@ -1,6 +1,8 @@
 import { Color, DoubleSide, MeshPhysicalMaterial, Vector4 } from "three";
 import type { Texture } from "three";
-import type { ClothBase } from "@/types/clothStory";
+import type { ClothBase, DeelColourway } from "@/types/clothStory";
+
+const STORY_COLOURS = { silk: "#7a2920", lining: "#1f4150" };
 
 export type ClothUniforms = {
   uDyeReach: { value: number };
@@ -12,7 +14,13 @@ export type ClothUniforms = {
  * or the offcut, raw muslin turns to dyed silk brocade as the dye wave passes (mm from the neck), the inside shows the
  * lining, and `uEdge` lights the cut edge in gold while the shears go round. The uniforms ride on `userData.uniforms`.
  */
-export function clothMaterial(mask: Texture, brocade: Texture, bounds: ClothBase["bounds"], offcut: boolean) {
+export function clothMaterial(
+  mask: Texture,
+  brocade: Texture,
+  bounds: ClothBase["bounds"],
+  offcut: boolean,
+  colours: Pick<DeelColourway, "silk" | "lining"> = STORY_COLOURS,
+) {
   const uniforms: ClothUniforms = { uDyeReach: { value: 0 }, uEdge: { value: 0 } };
   const material = new MeshPhysicalMaterial({
     side: DoubleSide,
@@ -31,8 +39,8 @@ export function clothMaterial(mask: Texture, brocade: Texture, bounds: ClothBase
       uMode: { value: offcut ? 1 : 0 },
       uMuslin: { value: new Color("#ece4d2") },
       uMuslinBack: { value: new Color("#d6cbb4") },
-      uSilk: { value: new Color("#7a2920") },
-      uLining: { value: new Color("#1f4150") },
+      uSilk: { value: new Color(colours.silk) },
+      uLining: { value: new Color(colours.lining) },
       uGold: { value: new Color("#e0b765") },
     });
     shader.vertexShader = shader.vertexShader

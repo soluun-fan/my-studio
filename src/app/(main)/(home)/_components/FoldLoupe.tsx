@@ -36,7 +36,7 @@ export default function FoldLoupe({ neckRing, anchor, centre, radius, opacity, l
         <text x={8} y={-9} fontSize={12} fill="var(--paper)" fontFamily="var(--font-tech)">A</text>
       </svg>
       <p
-        className="absolute hidden whitespace-nowrap text-right font-tech sm:block text-[11px] text-ink-2"
+        className="absolute hidden whitespace-nowrap text-right font-tech sm:block text-[12px] text-ink-2"
         style={{ left: centre.x + radius - 260, top: centre.y + radius + 10, width: 260 }}
       >
         {label}

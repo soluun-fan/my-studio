@@ -32,7 +32,7 @@ export default function GarmentSpread({ text, shapes, points }: GarmentSpreadPro
                 <div key={fact.label} className="grid grid-cols-[1fr_auto] items-baseline gap-x-6 py-3">
                   <dt className="text-[14px] text-ink">
                     {fact.label}
-                    <span className="block font-tech text-[11.5px] text-ink-3">{fact.rule}</span>
+                    <span className="block font-tech text-[12.5px] text-ink-3">{fact.rule}</span>
                   </dt>
                   <dd className="font-display text-[30px] leading-none text-ink tabular-nums">
                     {cm(values[index])}

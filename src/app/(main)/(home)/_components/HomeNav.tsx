@@ -1,17 +1,18 @@
 import Link from "next/link";
 import LanguageSwitch from "@/components/i18n/LanguageSwitch";
 import type { Dictionary, Locale } from "@/types/i18n";
+import HomeMenu from "./HomeMenu";
+import PrimaryAction from "./PrimaryAction";
 
-type HomeNavProps = { text: Dictionary["home"]["nav"]; locale: Locale };
+type HomeNavProps = { text: Dictionary["home"]["nav"]; action: string; locale: Locale };
 
 /** Landing navigation: wordmark, section links, language and one action. A gold tick marks the page's centre fold. */
-export default function HomeNav({ text, locale }: HomeNavProps) {
+export default function HomeNav({ text, action, locale }: HomeNavProps) {
   const links = [
-    { href: "#garment", label: text.garment },
+    { href: "#features", label: text.features },
+    { href: "#ai", label: text.ai },
     { href: "#measure", label: text.measure },
-    { href: "#anatomy", label: text.anatomy },
-    { href: "#library", label: text.library },
-    { href: "/dress", label: text.dress },
+    { href: "#materials", label: text.materials },
   ];
 
   return (
@@ -22,7 +23,7 @@ export default function HomeNav({ text, locale }: HomeNavProps) {
           Uran
         </Link>
         <nav aria-label={text.label} className="hidden lg:block">
-          <ul className="flex items-center gap-7 text-[13.5px] text-ink-2">
+          <ul className="flex items-center gap-6 text-[14px] text-ink-2">
             {links.map((link) => (
               <li key={link.href}>
                 <Link href={link.href} className="transition hover:text-ink">
@@ -32,14 +33,12 @@ export default function HomeNav({ text, locale }: HomeNavProps) {
             ))}
           </ul>
         </nav>
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 sm:gap-3">
           <LanguageSwitch locale={locale} />
-          <Link
-            href="/deel"
-            className="hidden h-9 items-center rounded-full bg-ink px-4 text-[13px] font-medium text-paper transition hover:bg-accent sm:flex"
-          >
-            {text.start}
-          </Link>
+          <div className="hidden sm:block">
+            <PrimaryAction label={action} tone="ink" size="sm" />
+          </div>
+          <HomeMenu links={links} action={action} text={text} />
         </div>
       </div>
     </header>
