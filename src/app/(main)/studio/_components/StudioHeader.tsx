@@ -24,7 +24,8 @@ type StudioHeaderProps = {
   onViewMode: (mode: ViewMode) => void;
   onToggleTheme: () => void;
   onDownloadSvg: () => void;
-  onPrint: () => void;
+  /** Left out when the garment has no tiled print (the deel): the print button and menu item are hidden. */
+  onPrint?: () => void;
 };
 
 /** Tee studio menu bar: Project / View / Export menus, the 3D · Pattern · Both switch, export buttons. */
@@ -33,6 +34,7 @@ export default function StudioHeader(props: StudioHeaderProps) {
   const studio = useDictionary().studio;
   const t = studio.header;
   const m = studio.menus;
+  const { onPrint } = props;
   const menus: MenuSpec[] = [
     { label: m.project, items: [{ label: m.home, onSelect: () => router.push("/") }, { label: m.dressStudio, onSelect: () => router.push("/dress") }] },
     {
@@ -44,7 +46,7 @@ export default function StudioHeader(props: StudioHeaderProps) {
         { label: m.darkTheme, checked: props.isDark, separatorBefore: true, onSelect: props.onToggleTheme },
       ],
     },
-    { label: m.export, items: [{ label: m.exportSvg, onSelect: props.onDownloadSvg }, { label: m.printPdf, onSelect: props.onPrint }] },
+    { label: m.export, items: [{ label: m.exportSvg, onSelect: props.onDownloadSvg }, ...(onPrint ? [{ label: m.printPdf, onSelect: onPrint }] : [])] },
   ];
 
   const brand = (
@@ -67,10 +69,12 @@ export default function StudioHeader(props: StudioHeaderProps) {
           <Download className="size-4" aria-hidden />
         </ToolButton>
       </span>
-      <button type="button" onClick={props.onPrint} aria-label={t.print} className="flex h-7 items-center gap-1.5 rounded-md bg-accent px-3 text-[12px] font-semibold text-accent-ink hover:brightness-110">
-        <Printer className="size-3.5" aria-hidden />
-        <span className="hidden sm:inline">{t.print}</span>
-      </button>
+      {onPrint && (
+        <button type="button" onClick={onPrint} aria-label={t.print} className="flex h-7 items-center gap-1.5 rounded-md bg-accent px-3 text-[12px] font-semibold text-accent-ink hover:brightness-110">
+          <Printer className="size-3.5" aria-hidden />
+          <span className="hidden sm:inline">{t.print}</span>
+        </button>
+      )}
       <LanguageSwitch locale={props.locale} />
     </>
   );

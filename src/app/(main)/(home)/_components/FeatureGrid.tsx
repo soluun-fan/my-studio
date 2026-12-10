@@ -3,30 +3,19 @@ import DressFormIcon from "./illustrations/DressFormIcon";
 import EnvelopeIcon from "./illustrations/EnvelopeIcon";
 import PatternPaperIcon from "./illustrations/PatternPaperIcon";
 import Sticker from "./illustrations/Sticker";
-import TornEdge from "./illustrations/TornEdge";
 import WashiTape from "./illustrations/WashiTape";
 import SectionHeading from "./SectionHeading";
 
 /** One illustration per feature, in the same order as `home.features.items`. */
 const ICONS = [DressFormIcon, PatternPaperIcon, EnvelopeIcon];
 const TILTS = ["-rotate-1", "rotate-[0.8deg]", "-rotate-[0.5deg]", "rotate-[0.6deg]", "-rotate-[1.2deg]", "rotate-[0.4deg]"];
-const TAPES = ["coral", "blue", "green"] as const;
-
-/** Gingham tablecloth with torn edges; each feature is a paper note taped onto it. */
-const GINGHAM = {
-  backgroundColor: "var(--accent-soft)",
-  backgroundImage:
-    "linear-gradient(90deg, color-mix(in srgb, var(--accent) 22%, transparent) 50%, transparent 50%), linear-gradient(color-mix(in srgb, var(--accent) 22%, transparent) 50%, transparent 50%)",
-  backgroundSize: "36px 36px",
-};
+const TAPES = ["rose", "blue", "green"] as const;
 
 export default function FeatureGrid({ text }: { text: Dictionary["home"]["features"] }) {
   return (
-    <section id="features" className="relative scroll-mt-20 py-24" style={GINGHAM}>
-      <TornEdge side="top" />
-      <TornEdge side="bottom" />
+    <section id="features" className="relative scroll-mt-20 py-24">
       <div className="mx-auto max-w-[1280px] px-4 sm:px-8">
-        <div className="relative mx-auto w-fit max-w-[44rem] -rotate-[0.6deg] rounded-lg bg-surface px-8 py-8 shadow-card sm:px-12">
+        <div className="relative mx-auto w-fit max-w-[44rem] -rotate-[0.6deg] glass rounded-3xl px-8 py-8 shadow-card sm:px-12">
           <WashiTape tone="blue" className="-top-3 left-1/2 -translate-x-1/2 rotate-[-3deg]" />
           <SectionHeading eyebrow={text.eyebrow} title={text.title} lead={text.lead} align="center" />
         </div>

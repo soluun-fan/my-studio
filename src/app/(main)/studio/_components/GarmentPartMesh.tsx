@@ -23,8 +23,8 @@ type GarmentPartMeshProps = {
   onRead: (reading: FitReading) => void;
 };
 
-/** Outline colours: the accent coral for the selected piece, a neutral ink for hover. The cloth keeps its own colour. */
-const SELECTED_OUTLINE = "#f2542d";
+/** Outline colours: the logo pink for the selected piece, a neutral ink for hover. The cloth keeps its own colour. */
+const SELECTED_OUTLINE = "#dc7584";
 const HOVER_OUTLINE = "#3a3a3a";
 /** Outline shells (m), thinner than the drape's 4 mm cloth-to-cloth gap so they never poke through neighbouring cloth. */
 const SELECTED_WIDTH = 0.0028;

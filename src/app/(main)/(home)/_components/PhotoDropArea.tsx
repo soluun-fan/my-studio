@@ -51,7 +51,7 @@ export default function PhotoDropArea({ previewUrl, onFile, onRemove, text }: Ph
       data-over={isOver}
       className="flex h-52 cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-line-strong bg-surface-2/60 px-6 text-center transition hover:border-accent data-[over=true]:border-accent data-[over=true]:bg-accent-soft"
     >
-      <ImagePlus aria-hidden className="mb-1 size-9 text-accent" />
+      <ImagePlus aria-hidden className="mb-1 size-9 text-accent-strong" />
       <span className="text-[15.5px] font-semibold text-ink">{text.drop}</span>
       <span className="max-w-sm text-[12.5px] leading-relaxed text-ink-3">{text.dropHint}</span>
       <input

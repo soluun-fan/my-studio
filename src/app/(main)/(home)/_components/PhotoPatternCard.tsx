@@ -26,7 +26,7 @@ export default function PhotoPatternCard({ text, examples }: PhotoPatternCardPro
         event.preventDefault();
         void card.submit();
       }}
-      className="space-y-4 rounded-2xl border border-line bg-surface/90 p-4 shadow-[0_24px_60px_-30px_rgba(0,0,0,0.35)] backdrop-blur sm:p-5"
+      className="space-y-4 glass rounded-3xl p-4 shadow-float sm:p-5"
     >
       <PhotoTabs tab={card.tab} onChange={card.switchTab} text={text.tabs} />
 
@@ -63,7 +63,7 @@ export default function PhotoPatternCard({ text, examples }: PhotoPatternCardPro
       {card.closestTeeHref && (
         <div role="status" className="space-y-2 rounded-lg border border-warn/30 bg-warn/10 p-3 text-[13px] text-ink">
           <p>{text.notTee}</p>
-          <Link href={card.closestTeeHref} className="inline-flex items-center gap-1 font-semibold text-accent hover:underline">
+          <Link href={card.closestTeeHref} className="inline-flex items-center gap-1 font-semibold text-accent-strong hover:underline">
             {text.openAnyway}
             <ArrowRight aria-hidden className="size-4" />
           </Link>

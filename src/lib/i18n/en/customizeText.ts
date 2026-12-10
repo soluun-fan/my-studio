@@ -1,7 +1,7 @@
 export const customizeText = {
   garment: "Garment",
   garmentName: "Knit T-shirt",
-  kinds: { tee: "T-shirt", dress: "Dress", skirt: "Skirt", pants: "Trousers" },
+  kinds: { tee: "T-shirt", dress: "Dress", skirt: "Skirt", pants: "Trousers", deel: "Deel" },
   fit: "Fit",
   neckline: "Neckline",
   seamAllowance: "Seam allowance",

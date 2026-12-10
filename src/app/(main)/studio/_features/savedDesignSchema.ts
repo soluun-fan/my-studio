@@ -1,13 +1,14 @@
 import { z } from "zod";
 import { FABRIC_PRINTS } from "@/lib/cloth/fabricPrints";
-import { COLOURWAYS_MAX, GARMENT_KINDS } from "@/lib/constants";
+import { COLOURWAYS_MAX, GARMENT_KINDS, STUDIO_GARMENTS } from "@/lib/constants";
+import { deelInputSchema } from "@/lib/deel/deelInputSchema";
 import { KIND_MEASUREMENT_FIELDS } from "@/lib/pattern/kindMeasurementFields";
 import type { MeasurementKey } from "@/types/pattern";
 
 /** A measurement inside the same range the sliders allow, so a stale or edited save can never break drafting. */
 const measurement = (key: MeasurementKey) => {
-  // Widest range any garment allows for this measurement.
-  const fields = Object.values(KIND_MEASUREMENT_FIELDS).flatMap((list) => list.filter((candidate) => candidate.key === key));
+  // Widest range any garment the studio saves allows for this measurement (the deel keeps its entries in `deel`).
+  const fields = GARMENT_KINDS.flatMap((kind) => KIND_MEASUREMENT_FIELDS[kind].filter((candidate) => candidate.key === key));
   return z.number().min(Math.min(...fields.map((field) => field.min))).max(Math.max(...fields.map((field) => field.max)));
 };
 
@@ -21,7 +22,7 @@ const dye = { fabricHex: color, print: z.enum(FABRIC_PRINTS).default("plain"), p
  */
 export const savedDesignSchema = z.object({
   spec: z.object({
-    kind: z.enum(GARMENT_KINDS).optional(),
+    kind: z.enum(STUDIO_GARMENTS).optional(),
     measurements: z.object({
       chest: measurement("chest"),
       waist: measurement("waist"),
@@ -34,6 +35,7 @@ export const savedDesignSchema = z.object({
       neckline: z.enum(["crew", "vneck"]),
       seamAllowance: z.union([z.literal(1), z.literal(1.5)]),
     }),
+    deel: deelInputSchema.optional(),
   }),
   ...dye,
   colourways: z.array(z.object(dye)).max(COLOURWAYS_MAX).default([]),

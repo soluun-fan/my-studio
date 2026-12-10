@@ -41,7 +41,7 @@ export default function MeasureFieldList({ wearer, fields, answers, activeId, er
         ))}
         {where && (
           <p aria-live="polite" className="flex items-start gap-2 pt-1 text-[13px] leading-snug text-ink-2">
-            <Ruler className="mt-0.5 size-4 shrink-0 text-accent" aria-hidden />
+            <Ruler className="mt-0.5 size-4 shrink-0 text-accent-strong" aria-hidden />
             {where}
           </p>
         )}

@@ -4,7 +4,7 @@ import { customizeText } from "./customizeText";
 
 export const studioText: Dictionary["studio"] = {
   construction: constructionText,
-  header: { back: "Нүүр", light: "Цайвар", dark: "Бараан", svg: "SVG", print: "Хэвлэх", view3d: "3D", viewPattern: "Эсгүүр", viewSplit: "Хоёулаа" },
+  header: { back: "Нүүр", light: "Цайвар", dark: "Бараан", svg: "SVG татах (1:1)", print: "Хэвлэх", view3d: "3D", viewPattern: "Эсгүүр", viewSplit: "Хоёулаа" },
   a11y: { patternPieces: "Оёдлын эсгүүрийн хэсгүүд: урд, ар, ханцуй, зах", tabs: "Студийн самбарууд", loading: "Ачаалж байна", viewMode: "Харагдац", menu: "Цэс" },
   menus: {
     project: "Төсөл",
@@ -31,6 +31,7 @@ export const studioText: Dictionary["studio"] = {
   material: {
     label: "Даавууны төрөл",
     hint: "Зөвхөн унжилтын харагдац. Энэ эсгүүр сүлжмэл даавуунд зориулагдсан; нэхмэл даавуунд өөр эсгүүр хэрэгтэй.",
+    wovenWarning: "Нэхмэл даавуу сунадаггүй: энэ эсгүүрээр оёвол хүзүүний нүхээр толгой, бүсээр ташаа гарахгүй. 3D нь зөвхөн унжилтыг харуулна. Нэхмэлээр оёх бол цахилгаан эсвэл ангархай нэмнэ.",
     names: { jersey: "Хөвөн сүлжмэл", poplin: "Хөвөн поплин", linen: "Маалинга", denim: "Жийнс", wool: "Ноос", silk: "Торго", satin: "Полиэстер сатин" },
     descriptions: {
       jersey: "Зөөлөн, сунадаг, гялбаагүй сүлжмэл гадаргуутай.", poplin: "Хөнгөн, хэлбэрээ хадгалдаг, жигд нэхээстэй хөвөн.",
@@ -75,7 +76,7 @@ export const studioText: Dictionary["studio"] = {
     fit: { slim: "Бариу", regular: "Сул", oversized: "Том" },
     neck: { crew: "дугуй захтай", vneck: "V захтай" },
     garment: { short: "подволк", long: "урт ханцуйтай подволк" },
-    kind: { dress: "даашинз", skirt: "юбка", pants: "өмд" },
+    kind: { dress: "даашинз", skirt: "юбка", pants: "өмд", deel: "дээл" },
   },
   tags: { fit: "Тохирц", neckline: "Зах", sleeve: "Ханцуй", length: "Урт", knit: "Сүлжмэл даавуу" },
   canvas: {
@@ -83,7 +84,7 @@ export const studioText: Dictionary["studio"] = {
     ease: "чөлөө {ease} см",
     legend: "Тэмдэглэгээ",
     dimensions: "Хэмжилт",
-    cutLine: "Зүсэх шугам",
+    cutLine: "Хайчлах шугам",
     seamLine: "Оёх шугам",
     grainline: "Утасны чиглэл",
     dimension: "Хэмжилтийн шугам",
@@ -114,7 +115,7 @@ export const studioText: Dictionary["studio"] = {
   detail: {
     title: "Хэсгийн дэлгэрэнгүй",
     close: "Дэлгэрэнгүйг хаах",
-    cut: "Огтлох",
+    cut: "Хайчлах",
     size: "Хэмжээ (дэлгэсэн)",
     sizeValue: "{width} × {height} см",
     fabric: "Даавуу",

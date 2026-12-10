@@ -3,7 +3,7 @@ import type { Colourways } from "@/types/colourways";
 import type { MannequinLook, MannequinSettings } from "@/types/garment3d";
 import { useState } from "react";
 import { garmentKind } from "@/lib/pattern/garmentKind";
-import type { GarmentKind, GarmentSpec, MeasurementKey, PromptTag, SewingStep, StyleOptions, Wearer, YardageEstimate } from "@/types/pattern";
+import type { GarmentSpec, GarmentKind, MeasurementKey, PromptTag, SewingStep, StyleOptions, Wearer, YardageEstimate } from "@/types/pattern";
 import CustomizePanel from "./CustomizePanel";
 import MeasurePanel from "./MeasurePanel";
 import PromptAnalyzer from "./PromptAnalyzer";
@@ -28,7 +28,7 @@ type StudioSidebarProps = {
     applyPreset: (spec: GarmentSpec, prompt: string) => void;
   };
   wearer: Wearer | null;
-  onKind: (kind: GarmentKind) => void;
+  onKind: (garment: GarmentKind) => void;
   onMeasurement: (key: MeasurementKey, value: number) => void;
   onOpenMeasureDialog: () => void;
   onStyle: <K extends keyof StyleOptions>(key: K, value: StyleOptions[K]) => void;

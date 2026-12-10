@@ -1,5 +1,7 @@
-/** What the studio drafts. A spec without `kind` is a tee. */
-export type GarmentKind = "tee" | "dress" | "skirt" | "pants";
+import type { DeelInput } from "./deel";
+
+/** What the studio drafts. A spec without `kind` is a tee. The deel is drafted by its own engine (src/lib/deel) from `deel`. */
+export type GarmentKind = "tee" | "dress" | "skirt" | "pants" | "deel";
 export type Fit = "slim" | "regular" | "oversized";
 export type Neckline = "crew" | "vneck";
 export type SeamAllowance = 1 | 1.5;
@@ -18,6 +20,8 @@ export type GarmentSpec = {
   kind?: GarmentKind;
   measurements: Measurements;
   style: StyleOptions;
+  /** The deel's own measurements and choices (cm); only for kind "deel". */
+  deel?: DeelInput;
 };
 
 export type Point = { x: number; y: number };
@@ -34,7 +38,9 @@ export type DimensionKind = "quarterChest" | "length" | "shoulder" | "bicep" | "
 export type Dimension = { from: Point; to: Point; kind: DimensionKind; value: number; offset: number };
 
 /** Pattern pieces, shared by the 2D pattern and the 3D garment (both sleeves map to "sleeve"). */
-export type PieceId = "front" | "back" | "sleeve" | "neckband" | "skirtFront" | "skirtBack" | "pantsFront" | "pantsBack" | "waistband";
+export type PieceId =
+  | "front" | "back" | "sleeve" | "neckband" | "skirtFront" | "skirtBack" | "pantsFront" | "pantsBack" | "waistband"
+  | "deelBack" | "deelOuterFront" | "deelInnerFront" | "deelSleeve" | "deelCollar";
 
 export type PieceDraft = {
   id: PieceId;
@@ -96,6 +102,8 @@ export type PromptTag = { field: "fit" | "neckline" | "sleeve" | "length" | "kni
 
 export type YardageEstimate = {
   fabricWidthCm: number;
+  /** How the fabric is folded for the layout measured: in half lengthwise, or both selvedges to the centre. */
+  layout: "halfFold" | "centreFolds";
   lengthCm: number;
   yards: number;
   meters: number;

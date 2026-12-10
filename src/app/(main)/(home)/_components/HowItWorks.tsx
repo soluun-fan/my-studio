@@ -18,7 +18,7 @@ export default function HowItWorks({ text }: { text: Dictionary["home"]["how"] }
           const Icon = ICONS[index] ?? TeeIcon;
           return (
             <li key={step.title} className="relative flex flex-col items-center text-center">
-              <span className="relative flex size-28 items-center justify-center rounded-full border-2 border-dashed border-line-strong bg-app">
+              <span className="relative flex size-28 items-center justify-center rounded-full border-2 border-dashed border-line-strong bg-surface/60 backdrop-blur">
                 <Sticker className={TILTS[index]}>
                   <Icon className="size-16" />
                 </Sticker>

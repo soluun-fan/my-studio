@@ -142,9 +142,9 @@ export const DRAPE_SEWING_SECONDS = 0.4;
 export const STUDIO_PROMPT_MAX_CHARS = 500;
 /** Garments the studio can draft, in the order of the picker. */
 export const GARMENT_KINDS = ["tee", "dress", "skirt", "pants"] as const satisfies readonly GarmentKind[];
-
+/** The studio's garment picker: every GarmentSpec garment, then the deel. */
+export const STUDIO_GARMENTS = [...GARMENT_KINDS, "deel"] as const satisfies readonly GarmentKind[];
 /** Length (cm) a garment starts with when picked. */
-export const KIND_DEFAULT_LENGTH_CM: Record<GarmentKind, number> = { tee: 70, dress: 100, skirt: 60, pants: 100 };
-
+export const KIND_DEFAULT_LENGTH_CM: Record<GarmentKind, number> = { tee: 70, dress: 100, skirt: 60, pants: 100, deel: 120 };
 /** Finished waistband height (cm) of the skirt and pants; the cut band is twice this, folded. */
 export const WAISTBAND_FINISHED_CM = 4;
