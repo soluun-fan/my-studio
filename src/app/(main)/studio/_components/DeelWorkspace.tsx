@@ -34,10 +34,12 @@ type DeelWorkspaceProps = {
   viewMode: ViewMode;
   selection: ReturnType<typeof usePieceSelection>;
   onGarment: (garment: GarmentKind) => void;
+  /** The photo the deel was read from, when it came from one. */
+  reference?: React.ReactNode;
 };
 
 /** The studio with the deel picked: its measurements, fabric and mannequin on the left; the deel in 3D and its drafted block. */
-export default function DeelWorkspace({ deel, look, waist, viewMode, selection, onGarment }: DeelWorkspaceProps) {
+export default function DeelWorkspace({ deel, look, waist, viewMode, selection, onGarment, reference }: DeelWorkspaceProps) {
   const dictionary = useDictionary();
   const { customize, material: materialText, mannequin: mannequinText } = dictionary.studio;
   const { entry, valid, draft, isEntryValid, setMeasurement, setOption } = deel;
@@ -67,6 +69,7 @@ export default function DeelWorkspace({ deel, look, waist, viewMode, selection, 
       <div className="relative flex flex-col lg:min-h-0 lg:flex-row lg:divide-x lg:divide-line">
         {viewMode !== "pattern" && <GarmentPanel mannequin={look.mannequin} material={look.material} look={look.display} spec={spec} dye={look.dye} selection={selection} />}
         <DeelDrawings draft={draft} isHidden={viewMode === "3d"} />
+        {reference}
       </div>
     </div>
   );

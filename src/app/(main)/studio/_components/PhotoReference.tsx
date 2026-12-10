@@ -3,11 +3,15 @@
 import { Image as ImageIcon, X } from "lucide-react";
 import { useState } from "react";
 import { useDictionary } from "@/lib/i18n/useDictionary";
+import type { UndraftedDetail } from "@/types/ai";
 
-type PhotoReferenceProps = { photo: string };
+type PhotoReferenceProps = { photo: string; details: readonly UndraftedDetail[] };
 
-/** The photo the garment was read from, kept in a corner of the views so the 3D garment and its pattern can be compared with it. */
-export default function PhotoReference({ photo }: PhotoReferenceProps) {
+/**
+ * The photo the garment was read from, kept in a corner of the views so the 3D garment and its pattern can be compared with it,
+ * and what it showed that Uran does not draft yet.
+ */
+export default function PhotoReference({ photo, details }: PhotoReferenceProps) {
   const t = useDictionary().photo.reference;
   const [isOpen, setIsOpen] = useState(true);
 
@@ -35,6 +39,11 @@ export default function PhotoReference({ photo }: PhotoReferenceProps) {
       {/* A data URL from this tab's storage: next/image cannot optimise it. */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={photo} alt={t.alt} className="block max-h-72 w-full bg-surface-2 object-contain" />
+      {details.length > 0 && (
+        <p role="note" className="border-t border-line px-2.5 py-1.5 text-[11px] leading-snug text-ink-2">
+          {t.undrafted} {details.map((detail) => t.details[detail]).join(", ")}
+        </p>
+      )}
     </figure>
   );
 }
