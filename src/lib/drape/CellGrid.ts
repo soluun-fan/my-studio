@@ -18,6 +18,8 @@ export class CellGrid {
   private readonly middle: Float64Array;
   private found = new Int32Array(256);
   private widest = 0;
+  /** The widest thing may have shrunk: measured again before the next search, as a search reaches only as far as it must. */
+  private isWidestStale = false;
 
   /** `size`: the cells' width. */
   constructor(count: number, private readonly size: number) {
@@ -30,6 +32,7 @@ export class CellGrid {
   place(item: number, x: number, y: number, z: number, radius: number): void {
     const { head, next, previous, bucket, middle, size } = this;
     if (!(Math.abs(x) + Math.abs(y) + Math.abs(z) < FARTHEST && radius < WIDEST)) throw new RangeError("Cloth exceeds the contact grid");
+    if (middle[item * 4 + 3] === this.widest && radius < this.widest) this.isWidestStale = true;
     middle[item * 4] = x; middle[item * 4 + 1] = y; middle[item * 4 + 2] = z; middle[item * 4 + 3] = radius;
     if (radius > this.widest) this.widest = radius;
     const to = cellHash(Math.floor(x / size), Math.floor(y / size), Math.floor(z / size), BUCKETS - 1), from = bucket[item];
@@ -48,6 +51,12 @@ export class CellGrid {
   /** Everything that comes within `reach` of the spot, as the first `count` numbers of `found` (good until the next call). */
   around(x: number, y: number, z: number, reach: number): { found: Int32Array; count: number } {
     const { head, next, middle, size } = this;
+    if (this.isWidestStale) {
+      // A thing stretched once (while the pieces were sewn) would otherwise widen every search after it, 4 times over by the end.
+      this.widest = 0;
+      for (let at = 3; at < middle.length; at += 4) if (middle[at] > this.widest) this.widest = middle[at];
+      this.isWidestStale = false;
+    }
     const far = reach + this.widest, x1 = Math.floor((x + far) / size), y1 = Math.floor((y + far) / size), z1 = Math.floor((z + far) / size);
     let count = 0;
     for (let cx = Math.floor((x - far) / size); cx <= x1; cx++) for (let cy = Math.floor((y - far) / size); cy <= y1; cy++) for (let cz = Math.floor((z - far) / size); cz <= z1; cz++) {
