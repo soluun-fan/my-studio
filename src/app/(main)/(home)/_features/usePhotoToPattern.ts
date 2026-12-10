@@ -6,7 +6,10 @@ import { readingToLook } from "@/lib/cloth/readingToLook";
 import { DEFAULT_SPEC } from "@/lib/constants";
 import { studioSpecHref } from "@/lib/pattern/studioSpecHref";
 import { readingToSpec } from "@/lib/pattern/readingToSpec";
+import { detectPose } from "@/lib/photo/detectPose";
 import { keepStudioPhoto } from "@/lib/photo/keepStudioPhoto";
+import { photoHemY } from "@/lib/photo/photoHemY";
+import { photoMeasures } from "@/lib/photo/photoMeasures";
 import { photoColours } from "@/lib/photo/photoColours";
 import { postAiRequest } from "@/lib/photo/postAiRequest";
 import { usePhotoFile } from "@/lib/photo/usePhotoFile";
@@ -51,6 +54,8 @@ export function usePhotoToPattern() {
     const controller = new AbortController();
     request.current = controller;
     setStatus("reading");
+    // The person in the photo is found in this browser while the server reads the garment.
+    const posing = detectPose(picture);
     const result = await postAiRequest<{ reading: TeePhotoReading }>("/api/analyse-tee-photo", form, controller.signal);
     if (request.current !== controller) return;
     if (!result.ok) {
@@ -59,8 +64,11 @@ export function usePhotoToPattern() {
       return;
     }
     const { reading } = result.data;
-    const [colours, isKept] = await Promise.all([photoColours(picture, reading.garmentBox), keepStudioPhoto(picture)]);
-    const href = studioSpecHref(readingToSpec(reading, DEFAULT_SPEC), readingToLook(reading, colours), isKept);
+    const [colours, isKept, found] = await Promise.all([photoColours(picture, reading.garmentBox), keepStudioPhoto(picture), posing]);
+    // The hem is followed from the garment's colour; the AI's box, whose edges a small model places loosely, is the fallback.
+    const hemY = found && ((await photoHemY(picture, found.pose)) ?? (reading.garmentBox.bottom / 1000) * found.height);
+    const hem = found && hemY !== null ? photoMeasures(found.pose, hemY, found.height).hem : null;
+    const href = studioSpecHref(readingToSpec(reading, DEFAULT_SPEC), readingToLook(reading, colours), isKept, reading.details, hem);
     if (request.current !== controller) return;
     if (reading.garment !== "other") return open(href);
     setStatus("idle");

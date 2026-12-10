@@ -10,11 +10,21 @@ export const photoText = {
   reading: "Reading your garment…",
   opening: "Opening your pattern…",
   examples: "Try an example:",
-  note: "Uran’s AI reads the cut (fit, neckline, sleeve and length) and the cloth (fabric and print) from your picture, and the colours are measured from it; then Uran drafts the pattern (tee, dress, skirt or trousers) from your measurements and drapes it in 3D. Your picture is only used to make your pattern: it is not stored on our server, only kept in this browser tab to show beside the result.",
+  note: "Uran’s AI reads the cut (fit, neckline, sleeve and length) and the cloth (fabric and print) from your picture, and the colours are measured from it; then Uran drafts the pattern (tee, dress, skirt, trousers or deel) from your measurements and drapes it in 3D. Your picture is only used to make your pattern: it is not stored on our server, only kept in this browser tab to show beside the result.",
   notTee:
-    "This doesn’t look like a garment Uran drafts yet (T-shirt, dress, skirt or trousers), so the pattern will be the closest tee.",
+    "This doesn’t look like a garment Uran drafts yet (T-shirt, dress, skirt, trousers or deel), so the pattern will be the closest tee.",
   openAnyway: "Open the closest tee",
-  reference: { title: "Your photo", alt: "The photo the garment was read from", hide: "Hide photo", show: "Show photo" },
+  reference: {
+    title: "Your photo",
+    alt: "The photo the garment was read from",
+    hide: "Hide photo",
+    show: "Show photo",
+    undrafted: "Seen in the photo but not drafted yet:",
+    details: {
+      hood: "hood", collar: "collar", buttons: "buttons", zip: "zip", pockets: "pockets", cuffs: "cuffs", pleats: "pleats",
+      ruffles: "ruffles", wrap: "wrap front", sleeveless: "no sleeves", asymmetric: "asymmetric cut", belt: "belt or sash",
+    },
+  },
   errors: {
     decode: "This file can’t be opened as a picture. Try a JPG or PNG.",
     not_configured: "The photo-reading AI isn’t available right now. Try describing the garment in words.",

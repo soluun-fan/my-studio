@@ -1,7 +1,11 @@
 import type { z } from "zod";
 import type { teePhotoReadingSchema } from "@/lib/ai/schema/teePhotoReadingSchema";
+import type { UNDRAFTED_DETAILS } from "@/lib/ai/undraftedDetails";
 
 export type TeePhotoReading = z.infer<typeof teePhotoReadingSchema>;
+
+/** A detail a photo showed that no engine drafts yet. */
+export type UndraftedDetail = (typeof UNDRAFTED_DETAILS)[number];
 
 /** Error codes the AI routes return; the UI turns them into friendly, translated messages. */
 export type AiErrorCode = "not_configured" | "bad_image" | "bad_request" | "busy" | "refused" | "unreadable" | "failed";

@@ -9,7 +9,7 @@ const MARGIN = 0.2;
 type Box = { left: number; top: number; right: number; bottom: number };
 
 /**
- * The garment's colours in a photo, measured in the browser inside the box the AI found it in (in percent of the photo), less a
+ * The garment's colours in a photo, measured in the browser inside the box the AI found it in (in thousandths of the photo), less a
  * margin; a box that makes no sense gives way to the middle of the photo. Null when the photo cannot be drawn.
  */
 export async function photoColours(photo: Blob, box: Box): Promise<PhotoColours | null> {
@@ -22,10 +22,10 @@ export async function photoColours(photo: Blob, box: Box): Promise<PhotoColours 
     if (!context) return null;
     context.drawImage(bitmap, 0, 0, width, height);
     bitmap.close();
-    const isSensible = box.right - box.left >= 10 && box.bottom - box.top >= 10;
-    const { left, top, right, bottom } = isSensible ? box : { left: 30, top: 30, right: 70, bottom: 70 };
-    const [x0, x1] = [left + (right - left) * MARGIN, right - (right - left) * MARGIN].map((share) => Math.round((share / 100) * width));
-    const [y0, y1] = [top + (bottom - top) * MARGIN, bottom - (bottom - top) * MARGIN].map((share) => Math.round((share / 100) * height));
+    const isSensible = box.right - box.left >= 100 && box.bottom - box.top >= 100;
+    const { left, top, right, bottom } = isSensible ? box : { left: 300, top: 300, right: 700, bottom: 700 };
+    const [x0, x1] = [left + (right - left) * MARGIN, right - (right - left) * MARGIN].map((share) => Math.round((share / 1000) * width));
+    const [y0, y1] = [top + (bottom - top) * MARGIN, bottom - (bottom - top) * MARGIN].map((share) => Math.round((share / 1000) * height));
     return garmentColours(context.getImageData(x0, y0, Math.max(1, x1 - x0), Math.max(1, y1 - y0)).data);
   } catch {
     return null;
