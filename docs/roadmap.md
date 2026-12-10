@@ -48,6 +48,9 @@ Tiled A4/Letter and A0 PDFs with test squares and assembly marks; SVG export.
 Photo upload, analysing screen, review-design screen with confidence, refusal of unsupported designs, chat edits
 with a diff preview, eval set and CI gate (≥ 85 % per-field accuracy; ≥ 90 % correct refusals).
 
+Studio (tee, dress, skirt, trousers, deel): photo → measured spec → pattern + 3D is specified step by step in
+`docs/photo-to-3d.md` (phases P0–P5, owner decisions in its §15).
+
 ## M5 — Pro mode
 
 Construction lines and points, point/curve editing, dart rotation, slash-and-spread, overrides that survive
