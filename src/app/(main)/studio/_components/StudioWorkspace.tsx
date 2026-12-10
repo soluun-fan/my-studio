@@ -1,5 +1,6 @@
 import { useCallback } from "react";
 import { useDictionary } from "@/lib/i18n/useDictionary";
+import type { PhotoLook } from "@/types/fabric";
 import type { Locale } from "@/types/i18n";
 import { garmentKind } from "@/lib/pattern/garmentKind";
 import type { GarmentSpec } from "@/types/pattern";
@@ -14,20 +15,22 @@ import { useMannequinSettings } from "../_features/useMannequinSettings";
 import { usePatternExport } from "../_features/usePatternExport";
 import { usePieceSelection } from "../_features/usePieceSelection";
 import { usePromptAnalyzer } from "../_features/usePromptAnalyzer";
+import { useStudioPhoto } from "../_features/useStudioPhoto";
 import { useStudioState } from "../_features/useStudioState";
 import { useTheme } from "@/lib/theme/useTheme";
 import { useViewMode } from "../_features/useViewMode";
 import GarmentPanel from "./GarmentPanel";
 import MeasureDialog from "./MeasureDialog";
 import PatternCanvas from "./PatternCanvas";
+import PhotoReference from "./PhotoReference";
 import PieceDetailPanel from "./PieceDetailPanel";
 import StudioHeader from "./StudioHeader";
 import StudioSidebar from "./StudioSidebar";
 import StudioStatusBar from "./StudioStatusBar";
 
-type StudioWorkspaceProps = { initialSpec: GarmentSpec; initialPrompt: string; restoreSaved: boolean; locale: Locale };
+type StudioWorkspaceProps = { initialSpec: GarmentSpec; initialPrompt: string; initialLook?: PhotoLook; showPhoto: boolean; restoreSaved: boolean; locale: Locale };
 
-export default function StudioWorkspace({ initialSpec, initialPrompt, restoreSaved, locale }: StudioWorkspaceProps) {
+export default function StudioWorkspace({ initialSpec, initialPrompt, initialLook, showPhoto, restoreSaved, locale }: StudioWorkspaceProps) {
   const t = useDictionary();
   const studio = useStudioState(initialSpec, t.sewing);
   const analyzer = usePromptAnalyzer(studio.spec, studio.setSpec, initialPrompt);
@@ -35,7 +38,8 @@ export default function StudioWorkspace({ initialSpec, initialPrompt, restoreSav
   const exporter = usePatternExport(studio.pattern, t.pattern.print);
   const theme = useTheme();
   const { viewMode, setViewMode } = useViewMode();
-  const fabric = useFabricChoice();
+  const fabric = useFabricChoice(initialLook);
+  const photo = useStudioPhoto(showPhoto);
   const { material, setMaterial } = fabric;
   const { mannequin, changeMannequin, look, setLook } = useMannequinSettings();
   const selection = usePieceSelection();
@@ -100,6 +104,7 @@ export default function StudioWorkspace({ initialSpec, initialPrompt, restoreSav
               selectedPiece={selection.selectedPiece}
               onSelectPiece={selection.selectPiece}
             />
+            {photo && <PhotoReference photo={photo} />}
             {details && <PieceDetailPanel details={details} onClose={() => selection.selectPiece(null)} />}
           </div>
         </div>

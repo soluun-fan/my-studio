@@ -2,9 +2,12 @@
 
 import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
+import { readingToLook } from "@/lib/cloth/readingToLook";
 import { DEFAULT_SPEC } from "@/lib/constants";
 import { studioSpecHref } from "@/lib/pattern/studioSpecHref";
 import { readingToSpec } from "@/lib/pattern/readingToSpec";
+import { keepStudioPhoto } from "@/lib/photo/keepStudioPhoto";
+import { photoColours } from "@/lib/photo/photoColours";
 import { postAiRequest } from "@/lib/photo/postAiRequest";
 import { usePhotoFile } from "@/lib/photo/usePhotoFile";
 import type { AiErrorCode, TeePhotoReading } from "@/types/ai";
@@ -13,8 +16,9 @@ export type PhotoTab = "photo" | "describe";
 type Status = "idle" | "reading" | "opening";
 
 /**
- * Home "photo → pattern" card: a photo or a description goes in; the AI reads the tee and the studio opens with
- * that pattern. A picture that is not a knit tee stops with a link to the closest tee.
+ * Home "photo → pattern" card: a photo or a description goes in; the AI reads the garment and the studio opens with its
+ * pattern, draped in the photo's fabric and colours, the photo beside it. A picture of a garment Uran does not draft stops with a
+ * link to the closest tee.
  */
 export function usePhotoToPattern() {
   const router = useRouter();
@@ -42,7 +46,7 @@ export function usePhotoToPattern() {
     router.push(href);
   };
 
-  const readPicture = async (form: FormData) => {
+  const readPicture = async (form: FormData, picture: Blob) => {
     request.current?.abort();
     const controller = new AbortController();
     request.current = controller;
@@ -54,8 +58,11 @@ export function usePhotoToPattern() {
       if (result.code !== "cancelled") setError(result.code);
       return;
     }
-    const href = studioSpecHref(readingToSpec(result.data.reading, DEFAULT_SPEC));
-    if (result.data.reading.garment !== "other") return open(href);
+    const { reading } = result.data;
+    const [colours, isKept] = await Promise.all([photoColours(picture, reading.garmentBox), keepStudioPhoto(picture)]);
+    const href = studioSpecHref(readingToSpec(reading, DEFAULT_SPEC), readingToLook(reading, colours), isKept);
+    if (request.current !== controller) return;
+    if (reading.garment !== "other") return open(href);
     setStatus("idle");
     setClosestTeeHref(href);
   };
@@ -71,7 +78,7 @@ export function usePhotoToPattern() {
     const form = new FormData();
     if (!photo.photo) return setError("bad_request");
     form.append("photo", photo.photo.blob, "photo.jpg");
-    await readPicture(form);
+    await readPicture(form, photo.photo.blob);
   };
 
   const removePhoto = () => {
