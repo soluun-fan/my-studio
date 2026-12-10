@@ -74,6 +74,13 @@ export const deelGeneratorText = {
     submit: "Draft my pattern",
     fixErrors: "Please correct the highlighted measurements.",
   },
+  fitting: {
+    views: { front: "Front", side: "Side", back: "Back" },
+    rotateHint: "Drag to turn, scroll to zoom",
+    loading: "Preparing the mannequin…",
+    failed: "Could not load the mannequin. Reload the page.",
+    note: "A 3D preview at the pattern's widths, fitted to the mannequin's body. Not a cloth simulation.",
+  },
   pattern: {
     title: "3. Your pattern",
     lead: "Two pieces, true size, seam allowances included. Check the notes below before cutting.",

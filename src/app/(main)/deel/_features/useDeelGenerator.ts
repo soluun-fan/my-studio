@@ -36,7 +36,7 @@ export function useDeelGenerator(sheetText: Dictionary["deelSheet"]) {
     const { pattern, draft } = buildDeelPattern(drafted.input, drafted.fit);
     const pieces = deelGarmentPieces(draft, look.design, pattern.allowances);
     const sheet = deelPatternSheet({ pattern, input: drafted.input, fit: drafted.fit, text: sheetText });
-    return { pattern, draft, sheet, layout: deelPieceLayout(pieces, look.colours, sheetText.layout) };
+    return { input: drafted.input, pattern, draft, sheet, layout: deelPieceLayout(pieces, look.colours, sheetText.layout) };
   }, [drafted, look, sheetText]);
 
   const setValue = (key: DeelFieldKey, value: string) => {

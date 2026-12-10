@@ -65,7 +65,7 @@ export default function DeelGenerator({ text }: DeelGeneratorProps) {
         />
       )}
       {step === 2 && result && (
-        <PatternStep text={t.pattern} checkText={text.deel.checks} sheet={result.sheet} layout={result.layout} design={generator.look.design} draft={result.draft} onEdit={() => go(1)} onNext={() => go(3)} />
+        <PatternStep text={t.pattern} checkText={text.deel.checks} sheet={result.sheet} layout={result.layout} design={generator.look.design} colours={generator.look.colours} input={result.input} fittingText={t.fitting} draft={result.draft} onEdit={() => go(1)} onNext={() => go(3)} />
       )}
       {step === 3 && result && <ExportStep text={t.export} sheetText={text.deelSheet} sheet={result.sheet} onRestart={() => { generator.restart(); window.scrollTo({ top: 0 }); }} />}
     </div>

@@ -1,14 +1,18 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import Image from "next/image";
+import { DEEL_PATTERN_SETTINGS } from "@/lib/deel/deelPatternSettings";
 import { useMemo } from "react";
 import type { DeelPieceLayout } from "@/lib/deel/sheet/deelPieceLayout";
 import type { DeelSheet } from "@/lib/deel/sheet/deelPatternSheet";
-import type { DeelDraft } from "@/types/deel";
-import type { DeelDesign } from "@/types/deelPattern";
+import type { DeelDraft, DeelInput } from "@/types/deel";
+import type { DeelColours, DeelDesign } from "@/types/deelPattern";
 import type { Dictionary } from "@/types/i18n";
 import NoteList from "./NoteList";
 import PieceLayoutPanel from "./PieceLayoutPanel";
+
+const DeelFittingViewer = dynamic(() => import("./DeelFittingViewer"), { ssr: false });
 
 type PatternStepProps = {
   text: Dictionary["deelGenerator"]["pattern"];
@@ -16,18 +20,33 @@ type PatternStepProps = {
   sheet: DeelSheet;
   layout: DeelPieceLayout;
   design: DeelDesign;
+  colours: DeelColours;
+  input: DeelInput;
+  fittingText: Dictionary["deelGenerator"]["fitting"];
   draft: DeelDraft;
   onEdit: () => void;
   onNext: () => void;
 };
 
 /** Step 3: the whole pieces in the photo's colours, the true-size quarter sheet, the draft's own checks, and how to cut and sew it. */
-export default function PatternStep({ text, checkText, sheet, layout, design, draft, onEdit, onNext }: PatternStepProps) {
+export default function PatternStep({ text, checkText, sheet, layout, design, colours, input, fittingText, draft, onEdit, onNext }: PatternStepProps) {
   const source = useMemo(() => `data:image/svg+xml;charset=utf-8,${encodeURIComponent(sheet.svg)}`, [sheet.svg]);
   const failed = draft.checks.filter((check) => !check.passed);
 
   return (
     <div className="flex flex-col gap-10">
+      <DeelFittingViewer
+        text={fittingText}
+        draft={draft}
+        design={design}
+        colours={colours}
+        sleeveCm={input.measurements.sleeve}
+        neckCm={input.measurements.neck}
+        request={{
+          measurements: { chest: input.measurements.bust, waist: DEEL_PATTERN_SETTINGS.mannequinWaist, hip: input.measurements.hip, length: Math.min(input.measurements.length, 145), sleeve: input.measurements.sleeve },
+          mannequin: { kind: "body", gender: "female", display: "full", pose: "relaxed" },
+        }}
+      />
       <PieceLayoutPanel text={text} layout={layout} design={design} />
       <div>
         <h3 className="font-display text-[26px] leading-tight font-light text-ink">{text.quarterTitle}</h3>

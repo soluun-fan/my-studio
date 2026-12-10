@@ -6,7 +6,7 @@ import type { FabricId } from "@/types/fabric";
 import type { MannequinSettings } from "@/types/garment3d";
 import type { CarriedCloth, LivePhase } from "@/types/live";
 import type { GarmentSpec } from "@/types/pattern";
-import { fetchMannequin } from "./fetchMannequin";
+import { fetchMannequin } from "@/lib/mannequin/fetchMannequin";
 import { LiveClothLink } from "./LiveClothLink";
 
 /** Wait (ms) for a dragged slider to rest before sewing the garment anew. */

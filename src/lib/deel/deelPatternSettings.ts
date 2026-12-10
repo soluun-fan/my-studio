@@ -23,4 +23,8 @@ export const DEEL_PATTERN_SETTINGS = {
   cuffBandDepth: 100,
   /** Gap between pieces on the piece layout, mm. */
   layoutGap: 80,
+  /** The worn preview (metres): points round each ring, cloth kept this far off the body, body sampled this far above and below a ring. */
+  fitting: { segments: 48, clearance: 0.012, band: 0.02, rings: 22, flatness: 0.68 },
+  /** Waist (cm) the preview's mannequin is given when none is entered: the deel draft itself never uses the waist. */
+  mannequinWaist: 76,
 } as const;
