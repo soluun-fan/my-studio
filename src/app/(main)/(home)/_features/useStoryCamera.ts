@@ -24,7 +24,7 @@ export function useStoryCamera(story: RefObject<StoryFrame>, reduced: boolean) {
     if (!(camera instanceof PerspectiveCamera)) return;
     const wide = size.width >= NARROW;
     const shiftX = wide ? -0.17 * size.width : 0;
-    const shiftY = wide ? 0 : 0.17 * size.height;
+    const shiftY = wide ? 0 : 0.25 * size.height;
     camera.setViewOffset(size.width, size.height, shiftX, shiftY, size.width, size.height);
     camera.updateProjectionMatrix();
     return () => camera.clearViewOffset();

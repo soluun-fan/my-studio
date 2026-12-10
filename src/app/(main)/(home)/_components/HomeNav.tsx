@@ -35,7 +35,7 @@ export default function HomeNav({ text, locale }: HomeNavProps) {
         <div className="flex items-center gap-3">
           <LanguageSwitch locale={locale} />
           <Link
-            href="/studio?garment=deel"
+            href="/deel"
             className="hidden h-9 items-center rounded-full bg-ink px-4 text-[13px] font-medium text-paper transition hover:bg-accent sm:flex"
           >
             {text.start}

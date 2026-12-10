@@ -1,0 +1,35 @@
+import type { Point } from "@/types/pattern";
+
+/** How the deel should sit. Only `slim` (fitted waist) comes from the source; `loose` is our assumption. */
+export type DeelFit = "slim" | "regular" | "loose";
+
+/** Seam allowances in mm. Not in the source (docs/drafting/deel.md §3): defaults are ours and can be changed. */
+export type DeelAllowances = { seam: number; hem: number; sleeveEnd: number; neck: number; collar: number };
+
+/** A line drawn on a piece besides its outline: an extra cut line for one layer, or a mark (never cut). */
+export type DeelPieceLine = { kind: "cut" | "mark"; label: "backNeck" | "innerNeck" | "enger"; points: Point[]; net?: Point[]; labelAt?: Point };
+
+/** One pattern piece, mm, in its own coordinates (the draft's: A = (0, 0), x to the side, y down). */
+export type DeelPatternPiece = {
+  id: "body" | "collar";
+  /** Sewing line. */
+  net: Point[];
+  /** Cutting line: net plus allowances; fold edges get none. */
+  cut: Point[];
+  folds: [Point, Point][];
+  grain: [Point, Point];
+  lines: DeelPieceLine[];
+};
+
+/** A labelled measurement drawn on the sheet: from → to, value in mm. */
+export type DeelDimension = { from: Point; to: Point; value: number; label: "length" | "half" | "sleeve" | "collar" };
+
+/** Everything the sheet and the instructions show, in mm. */
+export type DeelPattern = {
+  pieces: DeelPatternPiece[];
+  dimensions: DeelDimension[];
+  allowances: DeelAllowances;
+  /** The bust actually drafted with, in cm (the fit may add ease). */
+  draftedBust: number;
+  fittedWaist: boolean;
+};

@@ -14,15 +14,14 @@ import GarmentSpread from "./_components/GarmentSpread";
 import HomeFooter from "./_components/HomeFooter";
 import HomeNav from "./_components/HomeNav";
 import MeasureLab from "./_components/MeasureLab";
-import { atelierFontClass } from "./_features/atelierFonts";
+import { atelierFontClass } from "@/lib/fonts/atelierFonts";
 import { deelShapes } from "./_features/deelShapes";
-import { storyMeasures } from "./_features/storyMeasures";
 
 export async function generateMetadata(): Promise<Metadata> {
   return getDictionary(await getLocale()).home.meta;
 }
 
-/** Landing: the deel told through its folds, from one length of cloth (3D story) to the pattern, the body, the parts and the studio. */
+/** Landing: the finished deel (3D) and the way into the deel pattern generator, then the pattern, the body, the parts and the studio. */
 export default async function HomePage() {
   const locale = await getLocale();
   const t = getDictionary(locale);
@@ -35,7 +34,6 @@ export default async function HomePage() {
       <main>
         <ClothStory
           draft={draft}
-          measures={storyMeasures(draft)}
           hero={t.home.hero}
           text={t.clothStory}
           fallback={<FoldHero text={t.home.hero} shapes={shapes} />}

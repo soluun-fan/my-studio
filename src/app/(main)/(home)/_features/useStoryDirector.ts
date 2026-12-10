@@ -26,7 +26,8 @@ export function useStoryDirector(target: RefObject<number>, reduced: boolean) {
       const nearest = STORY_BEATS.chapters.reduce<number>((best, at, i) => (Math.abs(at - goal) < Math.abs(STORY_BEATS.chapters[best] - goal) ? i : best), 0);
       next = STORY_BEATS.rest[nearest];
     } else {
-      const from = Math.max(0, frame.progress);
+      // First frame (progress −1): start where the page already is, never replay the way there.
+      const from = frame.progress < 0 ? goal : frame.progress;
       next = from + (goal - from) * (1 - Math.exp(-dt * FOLLOW));
       if (Math.abs(goal - next) < 1e-5) next = goal;
       frame.time += dt;

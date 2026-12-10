@@ -155,135 +155,303 @@
   },
   "hotPaths": [
     {
-      "path": "src/app/(main)/(home)/_components/ModelMeasureDialog.tsx",
+      "path": "src/lib/deel/deelBodyPiece.ts",
       "accessCount": 1,
-      "lastAccessed": 1796377758825,
+      "lastAccessed": 1796905722907,
       "type": "file"
     },
     {
-      "path": "src/app/(main)/(home)/_components/ModelCard.tsx",
+      "path": "src/lib/deel/deelCollarPiece.ts",
       "accessCount": 1,
-      "lastAccessed": 1796377759100,
+      "lastAccessed": 1796905723110,
       "type": "file"
     },
     {
-      "path": "src/app/(main)/studio/_features/applyMeasurementParams.ts",
-      "accessCount": 1.998143305141903,
-      "lastAccessed": 1796377991111,
+      "path": "src/lib/deel/buildDeelPattern.ts",
+      "accessCount": 1,
+      "lastAccessed": 1796905732755,
       "type": "file"
     },
     {
-      "path": "src/app/(main)/(home)/_features/useMeasureDialog.ts",
+      "path": "src/lib/i18n/en/deelSheetText.ts",
       "accessCount": 1,
-      "lastAccessed": 1796377767391,
+      "lastAccessed": 1796905776972,
       "type": "file"
     },
     {
-      "path": "src/app/(main)/studio/_features/useMeasureDialog.ts",
+      "path": "src/lib/i18n/mn/deelSheetText.ts",
       "accessCount": 1,
-      "lastAccessed": 1796377990902,
+      "lastAccessed": 1796905777149,
       "type": "file"
     },
     {
-      "path": "src/app/(main)/studio/_components/MeasureDialog.tsx",
+      "path": "src/lib/deel/sheet/xmlEscape.ts",
       "accessCount": 1,
-      "lastAccessed": 1796377991368,
+      "lastAccessed": 1796905808761,
       "type": "file"
     },
     {
-      "path": "src/types/clothStory.ts",
+      "path": "src/lib/deel/sheet/svgTextBlock.ts",
       "accessCount": 1,
-      "lastAccessed": 1796902246034,
+      "lastAccessed": 1796905808931,
       "type": "file"
     },
     {
-      "path": "src/app/(main)/(home)/_features/curlFold.ts",
+      "path": "src/lib/deel/sheet/svgDimension.ts",
       "accessCount": 1,
-      "lastAccessed": 1796902253275,
+      "lastAccessed": 1796905809107,
       "type": "file"
     },
     {
-      "path": "src/app/(main)/(home)/_features/posePoint.ts",
+      "path": "src/lib/deel/sheet/svgPiece.ts",
       "accessCount": 1,
-      "lastAccessed": 1796902263907,
+      "lastAccessed": 1796905831919,
       "type": "file"
     },
     {
-      "path": "src/app/(main)/(home)/_features/clothQuarters.ts",
+      "path": "src/lib/deel/sheet/svgSheetNotes.ts",
       "accessCount": 1,
-      "lastAccessed": 1796902284820,
+      "lastAccessed": 1796905858295,
       "type": "file"
     },
     {
-      "path": "src/app/(main)/(home)/_features/displayDepth.ts",
+      "path": "src/lib/deel/sheet/deelPatternSheet.ts",
       "accessCount": 1,
-      "lastAccessed": 1796902285034,
+      "lastAccessed": 1796905858470,
       "type": "file"
     },
     {
-      "path": "src/app/(main)/(home)/_features/clothBase.ts",
+      "path": "tests/deel/deelPattern.test.ts",
       "accessCount": 1,
-      "lastAccessed": 1796902297463,
+      "lastAccessed": 1796905892776,
       "type": "file"
     },
     {
-      "path": "src/app/(main)/(home)/_features/storyCamera.ts",
+      "path": "src/lib/ai/schema/deelPhotoReadingSchema.ts",
       "accessCount": 1,
-      "lastAccessed": 1796902336061,
+      "lastAccessed": 1796906021024,
       "type": "file"
     },
     {
-      "path": "src/app/(main)/(home)/_features/storyState.ts",
+      "path": "src/lib/ai/deelPhotoPrompt.ts",
       "accessCount": 1,
-      "lastAccessed": 1796902336268,
+      "lastAccessed": 1796906021256,
       "type": "file"
     },
     {
-      "path": "tests/home/clothStory.test.ts",
+      "path": "src/lib/ai/readDeelWithClaude.ts",
       "accessCount": 1,
-      "lastAccessed": 1796902358022,
+      "lastAccessed": 1796906021534,
       "type": "file"
     },
     {
-      "path": "src/app/(main)/(home)/_features/clothMask.ts",
+      "path": "src/lib/ai/analyseDeelPhoto.ts",
       "accessCount": 1,
-      "lastAccessed": 1796903027796,
+      "lastAccessed": 1796906021746,
       "type": "file"
     },
     {
-      "path": "src/app/(main)/(home)/_features/brocadeTexture.ts",
+      "path": "src/app/api/analyse-deel-photo/route.ts",
       "accessCount": 1,
-      "lastAccessed": 1796903028016,
+      "lastAccessed": 1796906022088,
       "type": "file"
     },
     {
-      "path": "src/app/(main)/(home)/_features/clothMaterial.ts",
+      "path": "src/lib/i18n/en/deelGeneratorText.ts",
       "accessCount": 1,
-      "lastAccessed": 1796903047865,
+      "lastAccessed": 1796906131877,
       "type": "file"
     },
     {
-      "path": "src/app/(main)/(home)/_features/storyLines.ts",
+      "path": "src/lib/i18n/mn/deelGeneratorText.ts",
       "accessCount": 1,
-      "lastAccessed": 1796903127579,
+      "lastAccessed": 1796906132123,
       "type": "file"
     },
     {
-      "path": "src/app/(main)/(home)/_features/lineLook.ts",
+      "path": "src/lib/i18n/en/deelFeatureText.ts",
       "accessCount": 1,
-      "lastAccessed": 1796903127837,
+      "lastAccessed": 1796906148858,
+      "type": "file"
+    },
+    {
+      "path": "src/lib/i18n/mn/deelFeatureText.ts",
+      "accessCount": 1,
+      "lastAccessed": 1796906149065,
+      "type": "file"
+    },
+    {
+      "path": "src/app/(main)/deel/_features/deelFields.ts",
+      "accessCount": 1,
+      "lastAccessed": 1796906207590,
+      "type": "file"
+    },
+    {
+      "path": "src/app/(main)/deel/_features/readDeelForm.ts",
+      "accessCount": 1,
+      "lastAccessed": 1796906207815,
+      "type": "file"
+    },
+    {
+      "path": "src/app/(main)/deel/_features/readingCoverage.ts",
+      "accessCount": 1,
+      "lastAccessed": 1796906208114,
+      "type": "file"
+    },
+    {
+      "path": "src/app/(main)/deel/_features/suggestedFit.ts",
+      "accessCount": 1,
+      "lastAccessed": 1796906208353,
+      "type": "file"
+    },
+    {
+      "path": "src/app/(main)/deel/_features/deelTileGrid.ts",
+      "accessCount": 1,
+      "lastAccessed": 1796906226940,
+      "type": "file"
+    },
+    {
+      "path": "src/app/(main)/deel/_features/deelPrintHtml.ts",
+      "accessCount": 1,
+      "lastAccessed": 1796906227194,
+      "type": "file"
+    },
+    {
+      "path": "src/app/(main)/deel/_features/openPrintPage.ts",
+      "accessCount": 1,
+      "lastAccessed": 1796906227413,
+      "type": "file"
+    },
+    {
+      "path": "src/app/(main)/deel/_features/downloadSheetSvg.ts",
+      "accessCount": 1,
+      "lastAccessed": 1796906227695,
+      "type": "file"
+    },
+    {
+      "path": "src/app/(main)/deel/_features/useDeelPhoto.ts",
+      "accessCount": 1,
+      "lastAccessed": 1796906268987,
+      "type": "file"
+    },
+    {
+      "path": "src/app/(main)/deel/_features/useDeelGenerator.ts",
+      "accessCount": 1,
+      "lastAccessed": 1796906269216,
+      "type": "file"
+    },
+    {
+      "path": "src/app/(main)/deel/_components/DeelStepper.tsx",
+      "accessCount": 1,
+      "lastAccessed": 1796906298057,
+      "type": "file"
+    },
+    {
+      "path": "src/app/(main)/deel/_components/PhotoDrop.tsx",
+      "accessCount": 1,
+      "lastAccessed": 1796906298281,
+      "type": "file"
+    },
+    {
+      "path": "src/app/(main)/deel/_components/CoverageList.tsx",
+      "accessCount": 1,
+      "lastAccessed": 1796906298554,
+      "type": "file"
+    },
+    {
+      "path": "src/app/(main)/deel/_components/PhotoStep.tsx",
+      "accessCount": 1,
+      "lastAccessed": 1796906298809,
+      "type": "file"
+    },
+    {
+      "path": "src/app/(main)/deel/_components/MeasureInput.tsx",
+      "accessCount": 1,
+      "lastAccessed": 1796906325051,
+      "type": "file"
+    },
+    {
+      "path": "src/app/(main)/deel/_components/FitPicker.tsx",
+      "accessCount": 1,
+      "lastAccessed": 1796906325321,
+      "type": "file"
+    },
+    {
+      "path": "src/app/(main)/deel/_components/MeasureStep.tsx",
+      "accessCount": 1,
+      "lastAccessed": 1796906325579,
+      "type": "file"
+    },
+    {
+      "path": "src/app/(main)/deel/_components/NoteList.tsx",
+      "accessCount": 1,
+      "lastAccessed": 1796906356576,
+      "type": "file"
+    },
+    {
+      "path": "src/app/(main)/deel/_components/PatternStep.tsx",
+      "accessCount": 1,
+      "lastAccessed": 1796906356815,
+      "type": "file"
+    },
+    {
+      "path": "src/app/(main)/deel/_components/ExportStep.tsx",
+      "accessCount": 1,
+      "lastAccessed": 1796906357074,
+      "type": "file"
+    },
+    {
+      "path": "src/app/(main)/deel/_components/DeelGenerator.tsx",
+      "accessCount": 1,
+      "lastAccessed": 1796906357307,
+      "type": "file"
+    },
+    {
+      "path": "src/app/(main)/deel/_components/DeelHeader.tsx",
+      "accessCount": 1,
+      "lastAccessed": 1796906370854,
+      "type": "file"
+    },
+    {
+      "path": "src/app/(main)/deel/page.tsx",
+      "accessCount": 1,
+      "lastAccessed": 1796906371121,
+      "type": "file"
+    },
+    {
+      "path": "src/app/(main)/(home)/_features/useOnScreen.ts",
+      "accessCount": 1,
+      "lastAccessed": 1796906435299,
+      "type": "file"
+    },
+    {
+      "path": "src/app/(main)/(home)/_components/StoryHero.tsx",
+      "accessCount": 1,
+      "lastAccessed": 1796906435544,
+      "type": "file"
+    },
+    {
+      "path": "src/lib/i18n/en/clothStoryText.ts",
+      "accessCount": 1,
+      "lastAccessed": 1796906435852,
+      "type": "file"
+    },
+    {
+      "path": "src/lib/i18n/mn/clothStoryText.ts",
+      "accessCount": 1,
+      "lastAccessed": 1796906436107,
       "type": "file"
     },
     {
       "path": "src/app/(main)/(home)/_components/ClothStory.tsx",
-      "accessCount": 1,
-      "lastAccessed": 1796903385347,
+      "accessCount": 1.9999382123304104,
+      "lastAccessed": 1796906449640,
       "type": "file"
     },
     {
-      "path": "CLAUDE.md",
+      "path": "tests/deel/deelGenerator.test.ts",
       "accessCount": 1,
-      "lastAccessed": 1796904398637,
+      "lastAccessed": 1796906960530,
       "type": "file"
     }
   ],
