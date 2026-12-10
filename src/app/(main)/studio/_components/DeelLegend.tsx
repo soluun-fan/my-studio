@@ -5,7 +5,6 @@ type DeelLegendProps = { text: Dictionary["deel"]["legend"] };
 const ITEMS = [
   { key: "cut", color: "var(--ink)", dash: "" },
   { key: "enger", color: "var(--accent)", dash: "" },
-  { key: "innerNeck", color: "var(--accent)", dash: "4 3" },
   { key: "backNeck", color: "var(--select)", dash: "" },
   { key: "guide", color: "var(--line-strong)", dash: "4 3" },
 ] as const;

@@ -23,7 +23,7 @@ export function deelDesign(spec: GarmentSpec, mannequin: Mannequin): GarmentDesi
   const q = deelQuarter(draft, shoulderTip);
   const [back, outer, inner] = deelBodies(q);
   const sleeves = deelSleeves(q, mannequin);
-  const collar = deelCollarPiece(draft.collar, q.neckBack[0].y, { inner: q.neckInner, back: back.edges[0].points, outer: q.neckFront });
+  const collar = deelCollarPiece(draft.collar, q.neckBack[0].y, { inner: q.neckFront, back: back.edges[0].points, outer: q.neckFront });
   const B = back.key, O = outer.key, I = inner.key;
   const seams: GarmentSeam[] = [
     // One cloth over the shoulders and on down the sleeves.

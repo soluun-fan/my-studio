@@ -111,13 +111,18 @@ R4 (speed, fit maps) → R5 (dress studio, needs a SPEC change). Full research a
 
 ## Deel (traditional women's deel, added 2026-12-08)
 
-Drafted from the OYU video (`docs/drafting/deel.md`, `src/lib/deel/`), shown in `/studio?garment=deel` (garment picker → Дээл).
+Drafted from the school textbooks DT9 p.25 and DT11 p.97 since 2026-12-10, first from the OYU video (`docs/drafting/deel.md`,
+`src/lib/deel/`), shown in `/studio?garment=deel` (garment picker → Дээл).
 
 - **2D in the studio (2026-12-08):** quarter block and stand collar, checks, SVG downloads; the separate `/deel` page is gone.
+- **Textbook block (2026-12-10):** wrist measurement, A1–C = wrist + 5, sleeve end = wrist, underarm 7/6/2 cm, neck template
+  R = neck ÷ 8 with the front 1 cm deeper, энгэр from neck ÷ 4 + 1 / + 2 with its 4.5/7/5 cm curve, hem rising 1.5 cm at the side,
+  collar neck ÷ 2 × (neck ÷ 10 + 1); ease and flare are options (D-25…D-28, D-33). Open: whether the adult block's lines include
+  the 1 cm seam (docs/drafting/deel.md §3); the infant баривч (DT9 Fig. 2.8) is a fixed pattern, not built.
 - **3D started (2026-12-08, CLO plan stage 6):** `deelDesign` puts back, outer front over inner front, cut-in-one sleeves and the
   stand collar through the shared garment engine. New engine abilities, all opt-in: fold seams (`isFold`), layers
   (`Placement.layer`), crosswise placement round an arm (`isCrosswise`), marks a seam can sew to (`GarmentPiece.marks`).
-  Assembly choices D-29…D-32 wait for a pattern-maker. Not yet: sash (бүс), cuffs, slits, seam allowance (none in the source),
+  Assembly choices D-29…D-32 wait for a pattern-maker. Not yet: sash (бүс), cuffs, slits, seam allowance (§3 of the source doc),
   sewing steps, a coarser particle spacing if the drape is too slow.
 
 ## Other ideas kept for later
