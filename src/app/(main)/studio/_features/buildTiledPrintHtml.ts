@@ -9,7 +9,7 @@ const CM = (mm: number) => mm / 10;
  * Builds a print document: a cover page with the tile map and a 5 cm test square,
  * then one A4 page per tile at 100% scale with 1 cm overlap and row/column labels.
  */
-export function buildTiledPrintHtml(svgInner: string, pattern: DraftedPattern, text: Dictionary["pattern"]["print"]): string {
+export function buildTiledPrintHtml(svgInner: string, pattern: Pick<DraftedPattern, "width" | "height">, text: Dictionary["pattern"]["print"]): string {
   const viewWidth = CM(A4_MM.width - A4_MM.margin * 2);
   const viewHeight = CM(A4_MM.height - A4_MM.margin * 2);
   const stepX = viewWidth - CM(A4_MM.overlap);

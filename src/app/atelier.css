@@ -1,0 +1,115 @@
+/* Landing page ("atelier") palette: ivory paper, ink, antique gold for construction, a restrained heritage red.
+   Scoped to `.atelier`, so the studio keeps its pro-CAD palette. It also re-points the shared app tokens, so shared
+   pieces placed on the landing (language switch, photo card) take the same colours. Three classes so it wins over
+   the studio's `.uran.light`, which sits on the same element. */
+.uran.light.atelier {
+  color-scheme: light;
+  --paper: #efeae0;
+  --paper-2: #e6dfd1;
+  --night: #12110f;
+  --bone: #e9e2d4;
+  --gold: #a88a50;
+  --gold-ink: #7a6232;
+  --cloth: #7a2920;
+  --app: var(--paper);
+  --surface: #f6f2ea;
+  --surface-2: var(--paper-2);
+  --surface-3: #dcd3c2;
+  --canvas: var(--paper);
+  --ink: #1a1815;
+  --ink-2: #57514a;
+  --ink-3: #847c71;
+  --line: #d9d0c0;
+  --line-strong: #bdb19c;
+  --accent: #8c2c22;
+  --accent-strong: #8c2c22;
+  --accent-soft: #eadbd2;
+  --accent-ink: #f6efe4;
+  --select: #7a6232;
+  --glass: var(--surface);
+  --glass-edge: var(--line);
+  background-color: var(--paper);
+  color: var(--ink);
+}
+
+.atelier .glass {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+/* The dark band (measurement lab) inside the landing. */
+.atelier .night {
+  color-scheme: dark;
+  --ink: #e9e2d4;
+  --ink-2: #a79e90;
+  --ink-3: #746c61;
+  --line: #2a2723;
+  --line-strong: #3b3630;
+  --gold: #c8a35c;
+  --gold-ink: #c8a35c;
+  --accent: #d0675a;
+  background-color: var(--night);
+  color: var(--ink);
+}
+
+/* Reveal on scroll: useInView sets data-shown="false" on sections still below the fold, then "true" once seen.
+   Without JS (or for sections already on screen) nothing is hidden. */
+.atelier .draw-line {
+  stroke-dasharray: var(--len, 4000);
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 1.6s cubic-bezier(0.6, 0, 0.2, 1) var(--delay, 0s);
+}
+.atelier [data-shown="false"] .draw-line {
+  stroke-dashoffset: var(--len, 4000);
+}
+.atelier .fade-in {
+  transition: opacity 0.7s ease var(--delay, 0s), transform 0.7s ease var(--delay, 0s);
+}
+.atelier [data-shown="false"] .fade-in {
+  opacity: 0;
+  transform: translateY(8px);
+}
+/* A section opens from its fold line rather than sliding in. */
+.atelier .fold-open {
+  transition: clip-path 1.4s cubic-bezier(0.65, 0, 0.15, 1);
+}
+.atelier [data-shown="false"] .fold-open,
+.atelier .fold-open[data-shown="false"] {
+  clip-path: inset(0 50% 0 50%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .atelier .draw-line,
+  .atelier .fade-in,
+  .atelier .fold-open {
+    transition: none;
+    stroke-dashoffset: 0;
+    opacity: 1;
+    clip-path: none;
+  }
+}
+
+/* The sewn half of the spread swings open from the centre fold. */
+.atelier .unfold-left {
+  transform-box: fill-box;
+  transform-origin: right center;
+  transition: transform 1.5s cubic-bezier(0.65, 0, 0.15, 1);
+}
+.atelier [data-shown="false"] .unfold-left {
+  transform: scaleX(0);
+}
+/* Labels inside drawings keep a readable size on phones (they are in drawing units). */
+.atelier .svg-label {
+  font-size: 17px;
+}
+@media (max-width: 640px) {
+  .atelier .svg-label {
+    font-size: 42px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .atelier .unfold-left {
+    transition: none;
+    transform: none;
+  }
+}

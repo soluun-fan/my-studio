@@ -110,7 +110,7 @@ R4 (speed, fit maps) → R5 (dress studio, needs a SPEC change). Full research a
 
 Drafted from the OYU video (`docs/drafting/deel.md`, `src/lib/deel/`), shown in `/studio?garment=deel` (garment picker → Дээл).
 
-- **2D in the studio (2026-12-08):** quarter block and stand collar, checks, SVG downloads; the separate `/deel` page is gone.
+- **2D in the studio (2026-12-09):** separate-piece visual prototype for comparing against the reference; prominent not-for-cutting warning, no prototype export. The source-backed OYU quarter block and collar remain available under the verified-draft disclosure, with their own SVG downloads; the separate `/deel` page is gone.
 - **3D started (2026-12-08, CLO plan stage 6):** `deelDesign` puts back, outer front over inner front, cut-in-one sleeves and the
   stand collar through the shared garment engine. New engine abilities, all opt-in: fold seams (`isFold`), layers
   (`Placement.layer`), crosswise placement round an arm (`isCrosswise`), marks a seam can sew to (`GarmentPiece.marks`).

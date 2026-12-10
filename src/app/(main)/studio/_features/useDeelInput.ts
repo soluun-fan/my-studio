@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { DEEL_DEMO_INPUT } from "@/lib/deel/deelDemoInput";
+import { adultDeelPrototypeOf } from "@/lib/deel/adultDeelPrototypeOf";
 import { deelInputSchema } from "@/lib/deel/deelInputSchema";
 import { draftDeel } from "@/lib/deel/draftDeel";
 import type { DeelInput, DeelMeasurementsCm, DeelOptions } from "@/types/deel";
@@ -24,7 +25,8 @@ export function useDeelInput() {
     update({ ...entry, options: { ...entry.options, [key]: value } });
 
   const draft = useMemo(() => draftDeel(valid), [valid]);
+  const prototype = useMemo(() => adultDeelPrototypeOf(valid), [valid]);
   const isEntryValid = deelInputSchema.safeParse(entry).success;
 
-  return { entry, valid, draft, isEntryValid, setMeasurement, setOption };
+  return { entry, valid, draft, prototype, isEntryValid, setMeasurement, setOption };
 }

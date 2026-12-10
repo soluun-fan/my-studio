@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 
 type StudioPageProps = { searchParams: Promise<{ [key: string]: string | string[] | undefined }> };
 
-/** `?garment=deel` opens the deel; `?model=` opens a preset; `?fit=…` (photo reading) or `?prompt=…` (description) opens that tee instead of the saved one. */
+/** `?garment=deel` and the /deel route's `?kind=deel` open the deel; `?model=`, `?fit=` or `?prompt=` opens a tee instead of the saved one. */
 export default async function StudioPage({ searchParams }: StudioPageProps) {
   const locale = await getLocale();
   const dictionary = getDictionary(locale);
@@ -31,7 +31,9 @@ export default async function StudioPage({ searchParams }: StudioPageProps) {
       dictionary={dictionary}
       locale={locale}
       construction={params.construction === "ruffle" ? "ruffle" : undefined}
-      initialGarment={params.garment === "deel" ? "deel" : undefined}
+      initialGarment={
+        params.garment === "deel" || params.kind === "deel" ? "deel" : undefined
+      }
     />
   );
 }

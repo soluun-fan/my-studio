@@ -13,9 +13,12 @@ type AutosaveOptions = {
   spec: GarmentSpec;
   /** The colour picked by hand; null while each fabric keeps its own. */
   fabricHex: string | null;
+  /** Whether this pattern has been through the measurement dialog; saved with the pattern. */
+  isSized: boolean;
   /** False when the page opened with a preset (?model=…): the chosen model wins over the saved design. */
   shouldRestore: boolean;
-  onRestore: (design: SavedDesign) => void;
+  /** Called once after load, with the saved design or null (nothing saved, or a preset was opened). */
+  onRestore: (design: SavedDesign | null) => void;
 };
 
 /**
@@ -23,21 +26,20 @@ type AutosaveOptions = {
  * server rendering), then saves every change after a short pause. The restore effect runs first, so the first
  * pending save is replaced by the restored design before it is written.
  */
-export function useDesignAutosave({ spec, fabricHex, shouldRestore, onRestore }: AutosaveOptions) {
+export function useDesignAutosave({ spec, fabricHex, isSized, shouldRestore, onRestore }: AutosaveOptions) {
   const [status, setStatus] = useState<SaveStatus>("idle");
   const hasRestored = useRef(false);
 
   useEffect(() => {
     if (hasRestored.current) return;
     hasRestored.current = true;
-    const saved = shouldRestore ? readSavedDesign() : null;
-    if (saved) onRestore(saved);
+    onRestore(shouldRestore ? readSavedDesign() : null);
   }, [shouldRestore, onRestore]);
 
   useEffect(() => {
-    const timer = window.setTimeout(() => setStatus(writeSavedDesign({ spec, fabricHex }) ? "saved" : "error"), SAVED_DESIGN.delayMs);
+    const timer = window.setTimeout(() => setStatus(writeSavedDesign({ spec, fabricHex, isSized }) ? "saved" : "error"), SAVED_DESIGN.delayMs);
     return () => window.clearTimeout(timer);
-  }, [spec, fabricHex]);
+  }, [spec, fabricHex, isSized]);
 
   return status;
 }

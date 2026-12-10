@@ -11,7 +11,10 @@ const measurement = (key: MeasurementKey) => {
   return z.number().min(Math.min(...fields.map((field) => field.min))).max(Math.max(...fields.map((field) => field.max)));
 };
 
-/** What the studio keeps in browser storage: the garment spec and the fabric colour picked by hand (null: each fabric's own colour). */
+/**
+ * What the studio keeps in browser storage: the garment spec, the fabric colour picked by hand (null: each fabric's own colour), and whether this pattern
+ * has been through the measurement dialog (older saves have no mark, so they count as not sized yet).
+ */
 export const savedDesignSchema = z.object({
   spec: z.object({
     kind: z.enum(STUDIO_GARMENTS).optional(),
@@ -30,6 +33,7 @@ export const savedDesignSchema = z.object({
     deel: deelInputSchema.optional(),
   }),
   fabricHex: z.string().regex(/^#[0-9a-f]{6}$/i).nullable(),
+  isSized: z.boolean().default(false),
 });
 
 export type SavedDesign = z.infer<typeof savedDesignSchema>;

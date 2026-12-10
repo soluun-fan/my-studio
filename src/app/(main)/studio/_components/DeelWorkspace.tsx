@@ -38,7 +38,7 @@ type DeelWorkspaceProps = {
 export default function DeelWorkspace({ deel, look, waist, viewMode, selection, onGarment }: DeelWorkspaceProps) {
   const dictionary = useDictionary();
   const { customize, material: materialText, mannequin: mannequinText } = dictionary.studio;
-  const { entry, valid, draft, isEntryValid, setMeasurement, setOption } = deel;
+  const { entry, valid, draft, prototype, isEntryValid, setMeasurement, setOption } = deel;
   // Only a new valid entry or waist asks for a new drape.
   const spec = useMemo(() => deelSpecOf(valid, waist), [valid, waist]);
 
@@ -64,7 +64,7 @@ export default function DeelWorkspace({ deel, look, waist, viewMode, selection, 
 
       <div className="relative flex flex-col lg:min-h-0 lg:flex-row lg:divide-x lg:divide-line">
         {viewMode !== "pattern" && <GarmentPanel mannequin={look.mannequin} material={look.material} spec={spec} fabricHex={look.fabricHex} selection={selection} />}
-        <DeelDrawings draft={draft} isHidden={viewMode === "3d"} />
+        <DeelDrawings draft={draft} prototype={prototype} isHidden={viewMode === "3d"} />
       </div>
     </div>
   );
