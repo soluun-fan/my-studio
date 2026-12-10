@@ -1,4 +1,5 @@
 import { FABRIC_PRESETS } from "@/lib/cloth/fabricPresets";
+import { DRAPE_SECONDS } from "@/lib/constants";
 import { createDrapeState } from "@/lib/drape/createDrapeState";
 import type { ClothForm } from "@/types/cloth";
 import type { FabricId } from "@/types/fabric";
@@ -37,5 +38,7 @@ export function prepareFall({ mannequin, field, trunk, stride, spread, design, c
     else if (isBareTorso) form.limbs = sleeveSupport(limbs, elapsed);
     return elapsed < POSING_SECONDS ? posing : form;
   };
-  return { mesh, state, form, formAt, armsAt };
+  // Nothing that moves the mannequin may still be under way when the fall ends early: the arms' posing, or the sleeves' support.
+  const restsFrom = isBareTorso ? DRAPE_SECONDS : POSING_SECONDS;
+  return { mesh, state, form, formAt, armsAt, restsFrom };
 }
