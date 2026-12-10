@@ -75,6 +75,9 @@ The engine has automated tests in `tests/drape`, `tests/garment` and `tests/clot
   source's) → `deelPatternSheet` (pure SVG, 1 unit = 1 mm) → SVG download and print pages (1:1 sheet, A4 tiles). The photo also
   sets `deelDesignOf` (flare, band cuff, collar) and the browser samples its colours (`photoFabricColours`); `deelGarmentPieces`
   + `deelPieceLayout` show the whole pieces 1:1 in those colours (docs/drafting/deel.md §4b).
+  One screen: upload + five measurements (height sizes the mannequin) left, tabs "3D" | "pattern" right. The 3D deel is
+  `deelWornMesh` (src/lib/deel/fitting/): a parametric stand-in at the draft's widths on the studio mannequin, not a
+  drape; the studio's deel cloth drape (~86 s) can exceed the pool's 120 s stuck limit.
 - **Theming** (studio, dress, deel): one pro-CAD palette: colour tokens are CSS variables on `.uran.light` (bright,
   default) / `.uran` alone (dark graphite) in `src/app/globals.css` (`--app`, `--surface`/`-2`/`-3`, `--ink`, logo-pink `--accent` (dark plum `--accent-ink` text on it, deeper rose `--accent-strong` for pink text),
   `--select`, `--ok`/`--warn`/`--bad`, `--piece-1..5`). Use them (e.g. `bg-accent`, `var(--ink)`) rather than raw
