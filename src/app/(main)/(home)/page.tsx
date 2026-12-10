@@ -6,7 +6,6 @@ import { getDictionary } from "@/lib/i18n/getDictionary";
 import { getLocale } from "@/lib/i18n/getLocale";
 import AiStudio from "./_components/AiStudio";
 import AnatomySection from "./_components/AnatomySection";
-import ClosingFold from "./_components/ClosingFold";
 import DesignShelf from "./_components/DesignShelf";
 import GarmentSpread from "./_components/GarmentSpread";
 import HomeFooter from "./_components/HomeFooter";
@@ -65,7 +64,6 @@ export default async function HomePage() {
         <AnatomySection text={t.homeStory.anatomy} shapes={shapes} openLabel={f.build.open} />
         <MaterialGuide text={f.materials} status={f.status} />
         <DesignShelf text={f.designs} soon={f.status.soon} shapes={shapes} />
-        <ClosingFold text={t.home.closing} action={action} shapes={shapes} foldLabel={t.homeStory.spread.foldLabel} />
       </main>
       <HomeFooter text={t.home.footer} nav={t.home.nav} />
       <StickyAction label={action} />

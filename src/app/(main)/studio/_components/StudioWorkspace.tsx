@@ -88,7 +88,6 @@ export default function StudioWorkspace({ initialSpec, initialPrompt, initialLoo
             waist={studio.spec.measurements.waist}
             viewMode={viewMode}
             selection={selection}
-            onGarment={garment.chooseGarment}
           />
         ) : (
           <>
