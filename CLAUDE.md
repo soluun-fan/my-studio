@@ -15,11 +15,12 @@ npm run dev         # http://localhost:3000 (/ = home, /studio = the app)
 npm run lint        # eslint . (fails on any rule break below)
 npm run typecheck   # tsc --noEmit
 npm run build       # production build; run all of these before finishing
-npm test            # Vitest (dress engine, tee drape)
+npm test            # Vitest: tests/{dress,deel,pattern,garment,drape,cloth,body}
+npx vitest run tests/drape/drape.test.ts -t "jersey"   # one file / one test
 npm run shots -- <label> [url]   # tee screenshots into shots/<label>/ (app must be running)
 ```
 
-The engine has automated tests in `tests/drape`, `tests/garment` and `tests/cloth`. A canvas change also needs browser screenshots.
+The engine has automated tests in `tests/drape`, `tests/garment` and `tests/cloth`. A canvas or landing-page change also needs a look in the browser (Playwright with `channel: "chrome"`; the bundled browser is not installed).
 
 ## How the app fits together
 
@@ -55,7 +56,13 @@ The engine has automated tests in `tests/drape`, `tests/garment` and `tests/clot
   live in `src/lib/i18n/{mn,en}/`, typed by `Dictionary` in `src/types/i18n.ts`. Server components use
   `getLocale`/`getDictionary`; client components use `useDictionary` under `DictionaryProvider`. Add every new UI
   string to both languages. `constants.ts` holds numbers only, no labels.
-- **Theming**: one pro-CAD palette for every page: colour tokens are CSS variables on `.uran.light` (bright,
+- **Deel** (`src/lib/deel/`, mm, from `docs/drafting/deel.md`): `draftDeel(input)` → quarter block (A = 0,0, x to the
+  sleeve, y down) plus named points, guides and checks; `deelInputSchema` holds the limits. Opened at `/studio?garment=deel`.
+- **Landing page** (`(main)/(home)/`, "The Fold"): its own editorial palette, `.uran.light.atelier` in `src/app/atelier.css`
+  (ivory/ink/gold/heritage red; `.night` for dark bands) plus a display serif and mono (`_features/atelierFonts.ts`).
+  All its drawings come from `draftDeel` + `_features/deelShapes.ts`, never hand-drawn shapes; the measure demo calls the
+  real engine. Keep this palette off the studio.
+- **Theming** (studio, dress, deel): one pro-CAD palette: colour tokens are CSS variables on `.uran.light` (bright,
   default) / `.uran` alone (dark graphite) in `src/app/globals.css` (`--app`, `--surface`/`-2`/`-3`, `--ink`, logo-pink `--accent` (dark plum `--accent-ink` text on it, deeper rose `--accent-strong` for pink text),
   `--select`, `--ok`/`--warn`/`--bad`, `--piece-1..5`). Use them (e.g. `bg-accent`, `var(--ink)`) rather than raw
   colours. One UI font: Inter (`font-sans`, loaded in the root layout). Shared workspace shell (menu bar, tool
@@ -82,7 +89,7 @@ drafting maths. Work milestone by milestone (SPEC §12). M0 done; M1 in progress
 shaping, p.30/circle/gathered skirts, allowances, validation). Decisions taken where the docs are silent are in
 `docs/decisions.md` (D-n): add to it, never decide silently. Every plan (remaining M1, M2–M7, CLO-derived UI
 ideas, proposed 3D phases) is kept in `docs/roadmap.md`; update it as items land. **Start of a new session: read `docs/handoff.md`
-first** (next: the set-in sleeve); delete it once that is done.
+first when it exists** (next: the set-in sleeve); delete it once that is done.
 
 - Engine: `src/lib/dress/` (pure, deterministic, no React, **mm**; cm only at the UI boundary). Types in
   `src/types/dress.ts`. AI may only ever produce a spec, never geometry.

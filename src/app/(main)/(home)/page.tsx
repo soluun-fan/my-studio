@@ -1,37 +1,46 @@
 import type { Metadata } from "next";
+import { DEEL_DEMO_INPUT } from "@/lib/deel/deelDemoInput";
+import { draftDeel } from "@/lib/deel/draftDeel";
 import { getDictionary } from "@/lib/i18n/getDictionary";
 import { getLocale } from "@/lib/i18n/getLocale";
-import FeatureGrid from "./_components/FeatureGrid";
-import HomeCta from "./_components/HomeCta";
+import AiStudio from "./_components/AiStudio";
+import AnatomySection from "./_components/AnatomySection";
+import ClosingFold from "./_components/ClosingFold";
+import CraftSteps from "./_components/CraftSteps";
+import FoldHero from "./_components/FoldHero";
+import GarmentLibrary from "./_components/GarmentLibrary";
+import GarmentSpread from "./_components/GarmentSpread";
 import HomeFooter from "./_components/HomeFooter";
-import HomeHero from "./_components/HomeHero";
 import HomeNav from "./_components/HomeNav";
-import HowItWorks from "./_components/HowItWorks";
-import RulerStrip from "./_components/illustrations/RulerStrip";
-import ModelGrid from "./_components/ModelGrid";
-import StarfieldBackground from "./_components/StarfieldBackground";
+import MeasureLab from "./_components/MeasureLab";
+import { atelierFontClass } from "./_features/atelierFonts";
+import { deelShapes } from "./_features/deelShapes";
 
 export async function generateMetadata(): Promise<Metadata> {
   return getDictionary(await getLocale()).home.meta;
 }
 
+/** Landing: the deel told through its folds, from the hero cloth to the pattern, the body, the parts and the studio. */
 export default async function HomePage() {
   const locale = await getLocale();
   const t = getDictionary(locale);
+  const draft = draftDeel(DEEL_DEMO_INPUT);
+  const shapes = deelShapes(draft);
 
   return (
-    <div className="uran isolate min-h-screen bg-black font-sans text-ink">
-      <StarfieldBackground />
+    <div className={`uran light atelier ${atelierFontClass} min-h-screen font-sans text-ink`}>
       <HomeNav text={t.home.nav} locale={locale} />
       <main>
-        <HomeHero text={t.home.hero} measurementLabels={t.studio.measurements} patternText={t.pattern} photoText={t.photo} presetText={t.studio.presets} />
-        <RulerStrip />
-        <FeatureGrid text={t.home.features} />
-        <ModelGrid text={t.home.models} studioText={t.studio} deelText={t.deel.card} />
-        <HowItWorks text={t.home.how} />
-        <HomeCta text={t.home.cta} presetText={t.studio.presets} />
+        <FoldHero text={t.home.hero} shapes={shapes} />
+        <GarmentSpread text={t.homeStory.spread} shapes={shapes} points={draft.points} />
+        <MeasureLab text={t.homeStory.measure} checkText={t.deel.checks} />
+        <AnatomySection text={t.homeStory.anatomy} shapes={shapes} />
+        <GarmentLibrary text={t.homeCatalog.library} draft={draft} deelLabels={t.deel.labels} presetText={t.studio.presets} />
+        <CraftSteps text={t.homeCatalog.craft} />
+        <AiStudio text={t.homeCatalog.ai} photoText={t.photo} presetText={t.studio.presets} />
+        <ClosingFold text={t.home.closing} shapes={shapes} foldLabel={t.homeStory.spread.foldLabel} />
       </main>
-      <HomeFooter text={t.home.footer} />
+      <HomeFooter text={t.home.footer} nav={t.home.nav} />
     </div>
   );
 }
