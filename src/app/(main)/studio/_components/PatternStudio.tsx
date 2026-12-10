@@ -8,13 +8,18 @@ import StudioWorkspace from "./StudioWorkspace";
 import RuffleStudy from "./RuffleStudy";
 
 type PatternStudioProps = {
-  initialSpec: GarmentSpec; initialPrompt: string; initialLook?: PhotoLook; showPhoto: boolean; restoreSaved: boolean; dictionary: Dictionary; locale: Locale; construction?: "ruffle";
+  initialSpec: GarmentSpec; initialPrompt: string; initialLook?: PhotoLook; showPhoto: boolean; restoreSaved: boolean;
+  dictionary: Dictionary; locale: Locale; construction?: "ruffle"; initialGarment?: "deel";
 };
 
-export default function PatternStudio({ initialSpec, initialPrompt, initialLook, showPhoto, restoreSaved, dictionary, locale, construction }: PatternStudioProps) {
+export default function PatternStudio({ initialSpec, initialPrompt, initialLook, showPhoto, restoreSaved, dictionary, locale, construction, initialGarment }: PatternStudioProps) {
   return (
     <DictionaryProvider dictionary={dictionary}>
-      {construction === "ruffle" ? <RuffleStudy /> : <StudioWorkspace initialSpec={initialSpec} initialPrompt={initialPrompt} initialLook={initialLook} showPhoto={showPhoto} restoreSaved={restoreSaved} locale={locale} />}
+      {construction === "ruffle" ? (
+        <RuffleStudy />
+      ) : (
+        <StudioWorkspace initialSpec={initialSpec} initialPrompt={initialPrompt} initialLook={initialLook} showPhoto={showPhoto} restoreSaved={restoreSaved} locale={locale} initialGarment={initialGarment} />
+      )}
     </DictionaryProvider>
   );
 }

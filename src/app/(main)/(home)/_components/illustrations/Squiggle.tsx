@@ -1,4 +1,4 @@
-/** Hand-drawn coral underline for a highlighted word. */
+/** Hand-drawn pink underline for a highlighted word. */
 export default function Squiggle({ className = "" }: { className?: string }) {
   return (
     <svg viewBox="0 0 200 16" preserveAspectRatio="none" fill="none" aria-hidden className={className}>

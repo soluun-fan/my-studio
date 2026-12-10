@@ -22,7 +22,7 @@ export default function WearerStep({ value, text, onChoose }: WearerStepProps) {
             className={`flex flex-col items-center gap-2 rounded-xl border-2 px-3 pt-4 pb-3 transition ${isChosen ? "border-accent bg-accent-soft" : "border-line hover:border-line-strong"}`}
           >
             <BodyFigure wearer={wearer} className="h-40 sm:h-48" />
-            <span className={`text-[15px] font-semibold ${isChosen ? "text-accent" : "text-ink"}`}>{text[wearer]}</span>
+            <span className={`text-[15px] font-semibold ${isChosen ? "text-accent-strong" : "text-ink"}`}>{text[wearer]}</span>
           </button>
         );
       })}

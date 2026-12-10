@@ -2,6 +2,7 @@ import { polylineLength } from "@/lib/pattern/polylineLength";
 import { resamplePolyline } from "@/lib/drape/resamplePolyline";
 import type { GarmentPiece } from "@/types/garment";
 import type { Point } from "@/types/pattern";
+import { markSegments } from "./markSegments";
 
 type ConstructionLine = { name: string; points: Point[]; angle?: number; rigidity?: number };
 
@@ -30,5 +31,7 @@ export function constructionLines(piece: GarmentPiece, spacing: number): Constru
       rigidity: fold.rigidity,
     });
   }
+  // Where another piece is fastened (a button): sampled like an outline edge of the same length, so the edges sewn to it match.
+  for (const mark of piece.marks ?? []) lines.push({ name: `mark:${mark.name}`, points: resamplePolyline(mark.points, markSegments(mark.points, spacing)) });
   return lines;
 }

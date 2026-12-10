@@ -106,6 +106,17 @@ R4 (speed, fit maps) → R5 (dress studio, needs a SPEC change). Full research a
   field collision. Baked body files in `public/body/` (`scripts/body/bakeBody.mjs`), loader and tape measure in
   `src/lib/body/`. Research and decisions still open: `docs/research/body-and-dress-form.md`.
 
+## Deel (traditional women's deel, added 2026-12-08)
+
+Drafted from the OYU video (`docs/drafting/deel.md`, `src/lib/deel/`), shown in `/studio?garment=deel` (garment picker → Дээл).
+
+- **2D in the studio (2026-12-08):** quarter block and stand collar, checks, SVG downloads; the separate `/deel` page is gone.
+- **3D started (2026-12-08, CLO plan stage 6):** `deelDesign` puts back, outer front over inner front, cut-in-one sleeves and the
+  stand collar through the shared garment engine. New engine abilities, all opt-in: fold seams (`isFold`), layers
+  (`Placement.layer`), crosswise placement round an arm (`isCrosswise`), marks a seam can sew to (`GarmentPiece.marks`).
+  Assembly choices D-29…D-32 wait for a pattern-maker. Not yet: sash (бүс), cuffs, slits, seam allowance (none in the source),
+  sewing steps, a coarser particle spacing if the drape is too slow.
+
 ## Other ideas kept for later
 
 - Tee studio: adopt the dress studio's layer switches, piece colours and stats strip.

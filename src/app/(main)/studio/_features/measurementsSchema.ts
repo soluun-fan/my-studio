@@ -1,11 +1,12 @@
 import { z } from "zod";
-import { MEASUREMENT_FIELDS } from "@/lib/constants";
+import { KIND_MEASUREMENT_FIELDS } from "@/lib/pattern/kindMeasurementFields";
 import type { MeasurementKey } from "@/types/pattern";
 
+/** The widest range any garment allows for a measurement (a deel's sleeve reaches 100 cm, a tee's 70). */
 const range = (key: MeasurementKey) => {
-  const field = MEASUREMENT_FIELDS.find((candidate) => candidate.key === key);
-  return z.number().min(field?.min ?? 0).max(field?.max ?? 0);
+  const fields = Object.values(KIND_MEASUREMENT_FIELDS).flatMap((list) => list.filter((candidate) => candidate.key === key));
+  return z.number().min(Math.min(...fields.map((field) => field.min))).max(Math.max(...fields.map((field) => field.max)));
 };
 
-/** Measurements within the sliders' ranges. */
+/** Measurements within some garment's slider ranges. `specSchema` then holds each garment to its own ranges. */
 export const measurementsSchema = z.object({ chest: range("chest"), waist: range("waist"), hip: range("hip"), length: range("length"), sleeve: range("sleeve") });

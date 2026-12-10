@@ -3,7 +3,7 @@ import { customizeText } from "./customizeText";
 
 export const studioText = {
   construction: constructionText,
-  header: { back: "Home", light: "Light", dark: "Dark", svg: "SVG", print: "Print", view3d: "3D", viewPattern: "Pattern", viewSplit: "Both" },
+  header: { back: "Home", light: "Light", dark: "Dark", svg: "Download SVG (1:1)", print: "Print", view3d: "3D", viewPattern: "Pattern", viewSplit: "Both" },
   a11y: { patternPieces: "Sewing pattern pieces: front, back, sleeve and neckband", tabs: "Studio panels", loading: "Loading", viewMode: "View", menu: "Menu" },
   menus: {
     project: "Project",
@@ -30,6 +30,7 @@ export const studioText = {
   material: {
     label: "Material",
     hint: "Drape preview only. This sewing pattern is drafted for knits; woven fabrics need a different pattern.",
+    wovenWarning: "Woven fabric does not stretch: sewn from this pattern, the head will not pass the neckline, nor the hips the waistband. The 3D shows the drape only. To sew it in a woven, add a zip or an opening.",
     names: { jersey: "Cotton jersey", poplin: "Cotton poplin", linen: "Linen", denim: "Denim", wool: "Wool", silk: "Silk", satin: "Polyester satin" },
     descriptions: {
       jersey: "Soft and stretchy, with a matte knitted surface.", poplin: "Light, crisp cotton with a smooth plain weave.",
@@ -74,7 +75,7 @@ export const studioText = {
     fit: { slim: "Slim", regular: "Relaxed", oversized: "Oversized" },
     neck: { crew: "crew-neck", vneck: "V-neck" },
     garment: { short: "tee", long: "long-sleeve tee" },
-    kind: { dress: "dress", skirt: "skirt", pants: "trousers" },
+    kind: { dress: "dress", skirt: "skirt", pants: "trousers", deel: "deel" },
   },
   tags: { fit: "Fit", neckline: "Neckline", sleeve: "Sleeve", length: "Length", knit: "Knit jersey" },
   canvas: {

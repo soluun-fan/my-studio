@@ -1,0 +1,48 @@
+export const deelText = {
+  title: "Traditional women's deel",
+  lead: "Sleeve cut in one with the body, no shoulder seam: the simplest deel to draft without mistakes. Type your measurements and the pattern redraws.",
+  measurementsTitle: "Measurements",
+  optionsTitle: "Choices",
+  unit: "cm",
+  fields: {
+    length: { label: "Deel length", hint: "From the back neck point down to the length you want" },
+    sleeve: { label: "Sleeve length", hint: "From where neck meets shoulder, along the shoulder, down the hanging arm to the wrist" },
+    bust: { label: "Bust", hint: "Round the fullest part of the bust" },
+    hip: { label: "Hip", hint: "Round the fullest part of the seat" },
+    neck: { label: "Neck", hint: "Round the base of the neck" },
+  },
+  options: {
+    fittedWaist: { label: "Fitted waist", hint: "1 cm in at the waist, for a slim waist under the sash" },
+    napeToWaist: { label: "Back neck to waist", hint: "Usually 40–43 cm" },
+    waistToHip: { label: "Waist to hip", hint: "Usually 23–24 cm" },
+    engerWidth: { label: "Front opening width (З–З1)", hint: "11–14.5 cm, wider for a larger bust" },
+  },
+  blockTitle: "Base block: body and sleeve, ¼",
+  blockNote:
+    "This is the base block, not the pieces to cut. Trace the back, the outer front and the inner front from it separately: the back has no opening and takes the back neck; the inner front neck is 1 cm lower. Cutting on two folds needs fabric at least twice the sleeve length wide; on narrower fabric the sleeve is pieced and a gore is added to the skirt. Cuffs, facings, lining and fastenings are not part of this pattern.",
+  collarTitle: "Stand collar, ½ (cut on fold)",
+  labels: { centreFold: "centre fold", shoulderFold: "shoulder fold", waist: "waist", hip: "hip", collarFold: "fold" },
+  legend: {
+    cut: "Cutting line",
+    enger: "Outer front opening (энгэр)",
+    innerNeck: "Inner front neck, 1 cm lower",
+    backNeck: "Back neck",
+    guide: "Construction line",
+  },
+  checks: {
+    allGood: "Every check passes.",
+    sleeve_past_side: "The sleeve ends before the underarm. Check the sleeve length.",
+    hip_ease: "Too tight at the hip (needs hip ÷ 4 + 1 cm), or the hip line is below the hem. Check hip and length.",
+    enger_room: "The front opening curve was made smaller to fit. Check the opening width.",
+    bust_in_table: "The bust is outside the source table (88–120 cm): underarm depth is extended from it. Check with a muslin.",
+  },
+  invalid: "Some entries are outside the usual range. The pattern shows the last valid entries.",
+  noAllowance: "Net lines, no seam allowance: add it when you cut.",
+  source: "Method: Oyunjargal Dash, “Traditional women's deel pattern making”.",
+  download: "Download SVG (1:1)",
+  card: {
+    label: "Traditional women's deel",
+    description: "Sleeve cut in one with the body, front opening, stand collar. Draws its base block from your measurements.",
+    chips: ["Woven", "Cut-in-one sleeve", "Base block"],
+  },
+};

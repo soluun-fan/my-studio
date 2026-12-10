@@ -20,7 +20,7 @@ export default function MeasurePanel({ kind, measurements, wearer, onChange, onO
   return (
     <PanelSection title={t.title} hint={t.hint}>
       <button type="button" onClick={onOpenDialog} className="flex w-full items-center justify-center gap-2 rounded-md border border-line-strong px-3 py-2 text-[13px] font-medium text-ink hover:bg-surface-2">
-        <UserRoundPen className="size-4 text-accent" aria-hidden />
+        <UserRoundPen className="size-4 text-accent-strong" aria-hidden />
         {dictionary.wizard.reopen}
       </button>
       {KIND_MEASUREMENT_FIELDS[kind].map((field) => (

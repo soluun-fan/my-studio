@@ -1,0 +1,45 @@
+.uran {
+  --aura-1: #5b2a3c;
+  --aura-2: #3a2d5c;
+  --aura-3: #4d3327;
+  --aura-4: #22364c;
+  --glass: rgb(36 32 35 / 0.6);
+  --glass-edge: rgb(255 255 255 / 0.08);
+}
+
+.uran.light {
+  --aura-1: #ffd1dc;
+  --aura-2: #e4d9ff;
+  --aura-3: #ffe2d0;
+  --aura-4: #d6eaff;
+  --glass: rgb(255 255 255 / 0.55);
+  --glass-edge: rgb(255 255 255 / 0.75);
+}
+
+.stage {
+  background:
+    radial-gradient(40% 45% at 20% 20%, var(--aura-1) 0%, transparent 70%),
+    radial-gradient(35% 40% at 85% 25%, var(--aura-2) 0%, transparent 70%),
+    radial-gradient(45% 40% at 70% 90%, var(--aura-3) 0%, transparent 70%),
+    radial-gradient(ellipse at 50% 30%, var(--stage-glow) 0%, var(--stage-base) 75%);
+}
+
+@layer components {
+  .aura {
+    background-color: var(--app);
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E"),
+      radial-gradient(38% 42% at 8% 12%, var(--aura-1) 0%, transparent 70%),
+      radial-gradient(34% 40% at 92% 8%, var(--aura-2) 0%, transparent 70%),
+      radial-gradient(40% 45% at 80% 60%, var(--aura-3) 0%, transparent 70%),
+      radial-gradient(42% 45% at 15% 85%, var(--aura-4) 0%, transparent 70%);
+    background-attachment: fixed;
+  }
+
+  .glass {
+    background-color: var(--glass);
+    border: 1px solid var(--glass-edge);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+  }
+}

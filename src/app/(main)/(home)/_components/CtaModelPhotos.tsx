@@ -9,7 +9,7 @@ import WashiTape from "./illustrations/WashiTape";
 
 /** Placement of each polaroid: tilt, offset and tape colour, in the same order as `STYLE_PRESETS`. */
 const POLAROIDS = [
-  { tilt: "-rotate-6", place: "lg:mt-6", tape: "coral" },
+  { tilt: "-rotate-6", place: "lg:mt-6", tape: "rose" },
   { tilt: "rotate-2", place: "lg:-mt-4 lg:-ml-6 z-10", tape: "blue" },
   { tilt: "rotate-6", place: "lg:mt-8 lg:-ml-6", tape: "green" },
 ] as const;

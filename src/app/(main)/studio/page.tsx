@@ -16,8 +16,8 @@ export const metadata: Metadata = {
 type StudioPageProps = { searchParams: Promise<{ [key: string]: string | string[] | undefined }> };
 
 /**
- * `?model=` opens a preset; `?fit=…` (photo reading) or `?prompt=…` (description) opens that garment instead of the saved one.
- * A photo reading also names its fabric and colours (`?fabric=…`), and `?photo=1` shows the photo beside the garment.
+ * `?garment=deel` opens the deel; `?model=` opens a preset; `?fit=…` (photo reading) or `?prompt=…` (description) opens that garment
+ * instead of the saved one. A photo reading also names its fabric and colours (`?fabric=…`), and `?photo=1` shows the photo beside it.
  */
 export default async function StudioPage({ searchParams }: StudioPageProps) {
   const locale = await getLocale();
@@ -39,6 +39,7 @@ export default async function StudioPage({ searchParams }: StudioPageProps) {
       dictionary={dictionary}
       locale={locale}
       construction={params.construction === "ruffle" ? "ruffle" : undefined}
+      initialGarment={params.garment === "deel" ? "deel" : undefined}
     />
   );
 }
