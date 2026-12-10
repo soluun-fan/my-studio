@@ -38,7 +38,8 @@ export function deelShapes(draft: DeelDraft): DeelShapes {
   const frontNeck = [...outline.slice(a2 + 1), outline[0]];
   const back = [...body.map((p) => ({ x: p.x, y: -p.y })), ...[...backNeck].reverse()];
   const neckRing = [...frontNeck, ...mirror(frontNeck).reverse(), ...mirror(backNeck).reverse(), ...backNeck];
-  const [waist, hip] = [draft.guides[3], draft.guides[4]];
+  const across = (y: number) => draft.guides.find((guide) => guide.from.x === 0 && guide.from.y === y && guide.to.y === y)!;
+  const [waist, hip] = [across(draft.waistY), across(draft.hipY)];
   const at = (name: "C1" | "C2") => outline.findIndex((p) => p.x === points[name].x && p.y === points[name].y);
   const [c2, c1] = [at("C2"), at("C1")];
 
@@ -48,12 +49,13 @@ export function deelShapes(draft: DeelDraft): DeelShapes {
     front: polylinePath(outline, true),
     back: polylinePath(back, true),
     enger: polylinePath(draft.enger),
-    innerNeck: polylinePath(draft.innerNeck),
+    // The textbook block has no separate inner-panel neck: the inner panel shares the front neck (DT9 p.25).
+    innerNeck: polylinePath(draft.frontNeck),
     backNeck: polylinePath(backNeck),
     waist: polylinePath([waist.from, waist.to]),
     hip: polylinePath([hip.from, hip.to]),
     neckRing: polylinePath(neckRing, true),
-    collar: polylinePath(draft.collar, true),
+    collar: polylinePath(draft.collar.outline, true),
     sleeve: polylinePath([points.A1, points.A2, points.D, points.C1, points.C], true),
     underarm: polylinePath(outline.slice(c2, c1 + 1)),
     sideHem: polylinePath(outline.slice(1, c2 + 1)),

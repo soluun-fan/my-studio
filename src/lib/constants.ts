@@ -95,7 +95,7 @@ export const FABRIC_COLORS = [
 export const DENIM_HEX = "#2f4a72";
 
 /** Exploded view distances (m), travelled while each piece unfolds flat. Front/back along the chest axis, sleeves out to the side from `sleeveIn`, bands up. */
-export const EXPLODE = { front: 0.3, back: 0.3, collarLift: 0.16, sleeveIn: 0.02, sleeveLateral: 0.3 };
+export const EXPLODE = { front: 0.3, back: 0.3, collarLift: 0.26, sleeveIn: 0.02, sleeveLateral: 0.3 };
 
 /** Tee studio body answer (who the tee is for) in browser storage; kept apart from the design. */
 export const BODY_PROFILE = { storageKey: "uran.studio.body.v1" };

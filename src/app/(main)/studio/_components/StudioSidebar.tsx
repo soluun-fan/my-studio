@@ -36,6 +36,8 @@ type StudioSidebarProps = {
   onMaterial: (value: FabricId) => void;
   onMannequin: (change: Partial<MannequinSettings>) => void;
   onLook: (look: MannequinLook) => void;
+  /** The piece picked on the garment or the pattern: shown under the tabs, never over the model. */
+  pieceCard?: React.ReactNode;
 };
 
 export default function StudioSidebar(props: StudioSidebarProps) {
@@ -63,6 +65,7 @@ export default function StudioSidebar(props: StudioSidebarProps) {
         {tab === "measure" && <MeasurePanel kind={kind} measurements={spec.measurements} wearer={props.wearer} onChange={props.onMeasurement} onOpenDialog={props.onOpenMeasureDialog} />}
         {tab === "sewing" && <SewingPanel kind={kind} steps={props.steps} yardage={props.yardage} />}
       </div>
+      {props.pieceCard}
     </aside>
   );
 }
