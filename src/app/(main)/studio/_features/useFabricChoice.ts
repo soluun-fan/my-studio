@@ -2,7 +2,7 @@
 
 import { useCallback, useMemo, useState } from "react";
 import { COLOURWAYS_MAX, DENIM_HEX, FABRIC_COLORS } from "@/lib/constants";
-import type { FabricDye, FabricId } from "@/types/fabric";
+import type { FabricDye, FabricId, PhotoLook } from "@/types/fabric";
 import { contrastingHex } from "./contrastingHex";
 import type { Colourway, PickedDye } from "./savedDesignSchema";
 
@@ -18,11 +18,14 @@ function dyeOf(way: Colourway, material: FabricId): FabricDye {
  * The chosen fabric and its colourways: the same garment in other colours and patterns, one shown at a time. Denim comes in indigo:
  * choosing it switches the colour to indigo (and leaving it switches back) unless a colour was picked by hand, which is then kept for
  * every fabric. Until its own colour is picked, a pattern takes one that stands out on the cloth. Colour never changes the drape, so
- * switching colourway shows at once.
+ * switching colourway shows at once. A garment read from a photo starts in the photo's fabric and colours (`initial`).
  */
-export function useFabricChoice() {
-  const [material, setMaterial] = useState<FabricId>("jersey");
-  const [ways, setWays] = useState({ all: [NOTHING_PICKED], shown: 0 });
+export function useFabricChoice(initial?: PhotoLook) {
+  const [material, setMaterial] = useState<FabricId>(initial?.fabric ?? "jersey");
+  const [ways, setWays] = useState(() => {
+    const way: Colourway = initial ? { fabricHex: initial.fabricHex, print: initial.print, printHex: initial.printHex } : NOTHING_PICKED;
+    return { all: [way], shown: 0 };
+  });
   const dye = dyeOf(ways.all[ways.shown], material);
   const changeDye = ({ hex: fabricHex, ...change }: Partial<FabricDye>) =>
     setWays(({ all, shown }) => ({ shown, all: all.map((way, k) => (k === shown ? { ...way, ...change, ...(fabricHex ? { fabricHex } : {}) } : way)) }));

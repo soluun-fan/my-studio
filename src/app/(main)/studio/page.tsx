@@ -5,6 +5,7 @@ import { getLocale } from "@/lib/i18n/getLocale";
 import PatternStudio from "./_components/PatternStudio";
 import { findPreset } from "./_features/findPreset";
 import { parsePrompt } from "./_features/parsePrompt";
+import { readLookParams } from "./_features/readLookParams";
 import { readSpecParams } from "./_features/readSpecParams";
 
 export const metadata: Metadata = {
@@ -14,19 +15,26 @@ export const metadata: Metadata = {
 
 type StudioPageProps = { searchParams: Promise<{ [key: string]: string | string[] | undefined }> };
 
-/** `?model=` opens a preset; `?fit=…` (photo reading) or `?prompt=…` (description) opens that tee instead of the saved one. */
+/**
+ * `?model=` opens a preset; `?fit=…` (photo reading) or `?prompt=…` (description) opens that garment instead of the saved one.
+ * A photo reading also names its fabric and colours (`?fabric=…`), and `?photo=1` shows the photo beside the garment.
+ */
 export default async function StudioPage({ searchParams }: StudioPageProps) {
   const locale = await getLocale();
   const dictionary = getDictionary(locale);
   const params = await searchParams;
   const preset = findPreset(params.model);
   const prompt = typeof params.prompt === "string" ? params.prompt.trim().slice(0, STUDIO_PROMPT_MAX_CHARS) : "";
-  const linkedSpec = readSpecParams(params) ?? (prompt ? parsePrompt(prompt, DEFAULT_SPEC).spec : undefined);
+  const photoSpec = readSpecParams(params);
+  const linkedSpec = photoSpec ?? (prompt ? parsePrompt(prompt, DEFAULT_SPEC).spec : undefined);
+  const photoLook = !preset && photoSpec ? readLookParams(params) : undefined;
 
   return (
     <PatternStudio
       initialSpec={preset?.spec ?? linkedSpec ?? DEFAULT_SPEC}
       initialPrompt={preset ? dictionary.studio.presets[preset.slug].prompt : prompt}
+      initialLook={photoLook}
+      showPhoto={!preset && Boolean(photoSpec) && params.photo === "1"}
       restoreSaved={!preset && !linkedSpec}
       dictionary={dictionary}
       locale={locale}

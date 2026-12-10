@@ -10,7 +10,7 @@ type OllamaChatResponse = { message?: { content?: string }; error?: string };
 /** Reads the garment with the local Ollama vision model and returns its raw JSON answer. */
 export async function readWithOllama(photo: EncodedPhoto, signal?: AbortSignal): Promise<unknown> {
   const baseUrl = process.env.OLLAMA_BASE_URL?.trim() || "http://127.0.0.1:11434";
-  const model = process.env.OLLAMA_VISION_MODEL?.trim() || "qwen3-vl:2b-instruct";
+  const model = process.env.OLLAMA_VISION_MODEL?.trim() || "qwen3-vl:4b-instruct";
   let endpoint: URL;
 
   try {
@@ -30,7 +30,7 @@ export async function readWithOllama(photo: EncodedPhoto, signal?: AbortSignal):
         model,
         stream: false,
         format: z.toJSONSchema(teePhotoReadingSchema),
-        options: { temperature: 0, num_predict: 512, repeat_penalty: 1.3 },
+        options: { temperature: 0, num_predict: 1024, repeat_penalty: 1.3 },
         messages: [
           { role: "system", content: TEE_PHOTO_PROMPT },
           {
