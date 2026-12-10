@@ -26,7 +26,7 @@ export default function PieceDetailPanel({ details, onClose }: PieceDetailPanelP
   return (
     <aside
       aria-label={t.title}
-      className="absolute top-14 left-3 z-20 w-64 max-w-[calc(100%-1.5rem)] rounded-md border border-line bg-surface/95 text-[12.5px] text-ink shadow-lg backdrop-blur"
+      className="max-h-[45%] shrink-0 overflow-y-auto border-t-2 border-accent bg-surface text-[12.5px] text-ink"
     >
       <header className="flex items-center justify-between gap-2 border-b border-line px-3 py-2">
         <div className="min-w-0">

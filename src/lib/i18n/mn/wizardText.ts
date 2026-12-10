@@ -8,7 +8,7 @@ export const wizardText: Dictionary["wizard"] = {
   next: "Цааш",
   done: "Эсгүүрээ харах",
   skip: "Алгасах",
-  reopen: "Хэнд, ямар хэмжээ",
+  reopen: "Хэмжээгээ оруулах",
   unit: "см",
   invalid: "{min}–{max} см",
   wearer: { title: "Хэнд зориулах вэ?", woman: "Эмэгтэй", man: "Эрэгтэй" },

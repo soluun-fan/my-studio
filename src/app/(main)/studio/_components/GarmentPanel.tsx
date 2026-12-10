@@ -67,7 +67,8 @@ export default function GarmentPanel({ spec, dye, material, mannequin, look = "s
     live.start();
   };
   const liveText = live.phase === null ? t.studio.viewer.liveStarting : live.phase === "sewing" ? t.studio.viewer.liveSewing : t.studio.viewer.liveHint;
-  const stillText = isDetail ? `${t.studio.material.names[material]} · ${t.studio.viewer.detailHint}` : t.studio.viewer.hint;
+  // The viewport speaks only when it has news: live sewing, or which fabric is under the close-up. The model stays in view.
+  const note = live.isOn ? liveText : isDetail ? `${t.studio.material.names[material]} · ${t.studio.viewer.detailHint}` : null;
 
   return (
     <section aria-label={t.studio.viewer.stageLabel} aria-busy={isFitting} className="stage relative min-h-[60vh] min-w-0 flex-1 lg:min-h-0">
@@ -95,14 +96,7 @@ export default function GarmentPanel({ spec, dye, material, mannequin, look = "s
         />
       </div>
       <div className="pointer-events-none absolute top-3 right-3 left-3 z-10 flex flex-col items-center gap-2">
-        <p className="rounded-md border border-line bg-surface/85 px-3 py-1.5 text-center text-[13px] text-ink-2 backdrop-blur">
-          {live.isOn ? liveText : stillText}
-        </p>
-        {!isDetail && selection.selectedPiece && (
-          <p className="rounded-full bg-accent px-3 py-1 text-[13px] font-semibold text-accent-ink">
-            {t.studio.viewer.selected} {t.pattern.pieces[selection.selectedPiece]}
-          </p>
-        )}
+        {note && <p className="rounded-md border border-line bg-surface/85 px-3 py-1.5 text-center text-[13px] text-ink-2 backdrop-blur">{note}</p>}
         {live.hasFailed && <p role="alert" className="rounded-full border border-line bg-surface/90 px-3 py-1 text-[13px] text-bad">{t.studio.viewer.liveFailed}</p>}
         {!live.isOn && <FittingStatus isFitting={isFitting} hasFailed={hasFailed} onRetry={retry} />}
       </div>

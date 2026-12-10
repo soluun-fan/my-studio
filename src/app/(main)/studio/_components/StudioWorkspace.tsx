@@ -112,6 +112,7 @@ export default function StudioWorkspace({ initialSpec, initialPrompt, initialLoo
                 onOpenMeasureDialog={body.openDialog}
                 onStyle={studio.setStyle}
                 onDye={fabric.changeDye}
+                pieceCard={details && <PieceDetailPanel details={details} onClose={() => selection.selectPiece(null)} />}
               />
               <div className="relative flex flex-col lg:min-h-0 lg:flex-row lg:divide-x lg:divide-line">
                 {viewMode !== "pattern" && <GarmentPanel mannequin={mannequin} look={look} material={material} spec={studio.spec} dye={fabric.dye} selection={selection} />}
@@ -126,7 +127,6 @@ export default function StudioWorkspace({ initialSpec, initialPrompt, initialLoo
                   onSelectPiece={selection.selectPiece}
                 />
                 {photo && <PhotoReference photo={photo} />}
-                {details && <PieceDetailPanel details={details} onClose={() => selection.selectPiece(null)} />}
               </div>
             </div>
             <StudioStatusBar pattern={studio.pattern} yardage={studio.yardage} material={material} />
