@@ -14,11 +14,12 @@ const line = { fill: "none", vectorEffect: "non-scaling-stroke" as const };
 
 /** The deel quarter block in mm (docs/drafting/deel.md): cutting line, энгэр, necks, construction lines and point names. */
 export default function DeelBlockSvg({ draft, labels, id, className }: DeelBlockSvgProps) {
-  const { points, outline, enger, innerNeck, backNeck, guides } = draft;
+  const { points, outline, enger, backNeck, guides } = draft;
   const pad = labels ? 70 : 20;
   const right = Math.max(points.A2.x, points.H.x);
+  const top = Math.min(...backNeck.map((point) => point.y));
   const bottom = Math.max(points.B.y, points.H.y);
-  const viewBox = `${-pad} ${-pad} ${right + pad * 2} ${bottom + pad * 2}`;
+  const viewBox = `${-pad} ${top - pad} ${right + pad * 2} ${bottom - top + pad * 2}`;
   const text = { fontSize: 22, fill: "var(--ink-2)", fontFamily: "Inter, sans-serif" };
 
   return (
@@ -29,7 +30,6 @@ export default function DeelBlockSvg({ draft, labels, id, className }: DeelBlock
       ))}
       <path d={polylinePath(outline, true)} {...line} stroke="var(--ink)" strokeWidth={labels ? 1.8 : 1.4} />
       <path d={polylinePath(backNeck)} {...line} stroke="var(--select)" strokeWidth={1.5} />
-      <path d={polylinePath(innerNeck)} {...line} stroke="var(--accent)" strokeWidth={1.3} strokeDasharray="5 4" />
       <path d={polylinePath(enger)} {...line} stroke="var(--accent)" strokeWidth={labels ? 2 : 1.6} />
       {labels && (
         <g style={text}>

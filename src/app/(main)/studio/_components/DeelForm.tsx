@@ -10,8 +10,8 @@ type DeelFormProps = {
   setOption: <K extends keyof DeelOptions>(key: K, value: DeelOptions[K]) => void;
 };
 
-const MEASUREMENTS: (keyof DeelMeasurementsCm)[] = ["length", "sleeve", "bust", "hip", "neck"];
-const LENGTH_OPTIONS = ["napeToWaist", "waistToHip", "engerWidth"] as const;
+const MEASUREMENTS: (keyof DeelMeasurementsCm)[] = ["length", "sleeve", "bust", "hip", "neck", "wrist"];
+const LENGTH_OPTIONS = ["bodyEase", "hemFlare", "napeToWaist", "waistToHip"] as const;
 
 /** Measurements and the maker's choices for the deel. */
 export default function DeelForm({ text, entry, isEntryValid, setMeasurement, setOption }: DeelFormProps) {
