@@ -8,11 +8,10 @@ type GarmentLibraryProps = {
   text: Dictionary["homeCatalog"]["library"];
   draft: DeelDraft;
   deelLabels: Dictionary["deel"]["labels"];
-  presetText: Dictionary["studio"]["presets"];
 };
 
 /** The collection: the deel as the one exhibited work, the other garments as an index below it. */
-export default function GarmentLibrary({ text, draft, deelLabels, presetText }: GarmentLibraryProps) {
+export default function GarmentLibrary({ text, draft, deelLabels }: GarmentLibraryProps) {
   return (
     <section id="library" aria-labelledby="library-title" className="scroll-mt-16">
       <div className="mx-auto max-w-[1440px] px-4 py-20 sm:px-8 lg:py-28">
@@ -28,7 +27,7 @@ export default function GarmentLibrary({ text, draft, deelLabels, presetText }: 
         <div className="mt-16">
           <DeelPlate text={text.deel} draft={draft} labels={deelLabels} />
         </div>
-        <OtherGarments text={text} presetText={presetText} />
+        <OtherGarments text={text} />
       </div>
     </section>
   );

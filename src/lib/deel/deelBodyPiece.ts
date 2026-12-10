@@ -46,7 +46,7 @@ export function deelBodyPiece(draft: DeelDraft, allowances: DeelAllowances): Dee
     ],
     lines: [
       { kind: "cut", label: "backNeck", points: neckCut(draft.backNeck), net: draft.backNeck, labelAt: { x: neckWidth + 12, y: -3 } },
-      { kind: "cut", label: "innerNeck", points: neckCut(draft.innerNeck), net: draft.innerNeck, labelAt: { x: neckWidth + 12, y: Z.y - 16 } },
+      { kind: "cut", label: "innerNeck", points: neckCut(draft.frontNeck), net: draft.frontNeck, labelAt: { x: neckWidth + 12, y: Z.y - 16 } },
       { kind: "mark", label: "enger", points: draft.enger },
     ],
   };

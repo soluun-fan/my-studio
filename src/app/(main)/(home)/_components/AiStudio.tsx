@@ -1,8 +1,8 @@
-import { STYLE_PRESETS } from "@/lib/constants";
 import type { Dictionary } from "@/types/i18n";
 import DisplayTitle from "./DisplayTitle";
 import Kicker from "./Kicker";
 import PhotoPatternCard from "./PhotoPatternCard";
+import PresetModelCards from "./PresetModelCards";
 
 type AiStudioProps = {
   text: Dictionary["homeCatalog"]["ai"];
@@ -12,7 +12,6 @@ type AiStudioProps = {
 
 /** The photo/description → pattern tool, now further down the page, with what it can read stated plainly. */
 export default function AiStudio({ text, photoText, presetText }: AiStudioProps) {
-  const examples = STYLE_PRESETS.map((preset) => ({ href: `/studio?model=${preset.slug}`, label: presetText[preset.slug].label }));
   return (
     <section id="ai" aria-labelledby="ai-title" className="scroll-mt-16">
       <div className="mx-auto grid max-w-[1440px] gap-12 px-4 py-20 sm:px-8 lg:grid-cols-12 lg:py-28">
@@ -29,7 +28,10 @@ export default function AiStudio({ text, photoText, presetText }: AiStudioProps)
           <p className="mt-4 border-l-2 border-gold pl-4 text-[14px] text-ink-2">{text.notSupported}</p>
         </div>
         <div className="lg:col-span-6 lg:col-start-7">
-          <PhotoPatternCard text={photoText} examples={examples} />
+          <PhotoPatternCard text={photoText} />
+        </div>
+        <div className="lg:col-span-12">
+          <PresetModelCards title={text.modelsTitle} openLabel={text.openModel} presetText={presetText} />
         </div>
       </div>
     </section>

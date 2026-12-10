@@ -50,5 +50,7 @@ export const homeCatalogText: Dictionary["homeCatalog"] = {
     supportedTitle: "Одоогоор уншдаг",
     supported: ["Подволк", "Даашинз", "Юбка", "Өмд"],
     notSupported: "Дээлийг зургаас унших боломж одоохондоо алга.",
+    modelsTitle: "Бэлэн загварууд",
+    openModel: "Студид нээх",
   },
 };

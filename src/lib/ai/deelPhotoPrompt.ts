@@ -5,6 +5,7 @@ Report what you can see, field by field. Use "unclear" whenever the photo does n
 - opening "side_enger": the traditional diagonal front opening (энгэр) that crosses to the wearer's right side.
 - sleeves "cut_in_one": sleeve and body cut as one piece with no shoulder seam (мөргүй); "set_in" has a visible shoulder/armhole seam; "raglan" a diagonal seam from the underarm to the neck.
 - cuff "nudarga": the flared, hoof-shaped traditional cuff.
+- cuff "band": a straight, wide band at the sleeve end (often turned back, often in a contrasting colour); "plain" means none.
 - collar "stand": an upright band collar (босоо зах).
 - waist "sash": worn with a sash (бүс); "fitted": shaped at the waist without a sash.
 - decorations: list every one you see, or ["none"].

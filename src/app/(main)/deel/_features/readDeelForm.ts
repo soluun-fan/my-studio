@@ -18,7 +18,7 @@ export function readDeelForm(values: DeelFormValues): { input: DeelInput | null;
   for (const field of DEEL_FIELDS) {
     const typed = values[field.key].trim().replace(",", ".");
     if (!typed && !field.required) {
-      numbers[field.key] = DEEL_DEMO_INPUT.options[field.key as "napeToWaist" | "waistToHip"];
+      numbers[field.key] = field.key === "wrist" ? DEEL_DEMO_INPUT.measurements.wrist : DEEL_DEMO_INPUT.options[field.key as "napeToWaist" | "waistToHip"];
       continue;
     }
     const value = Number(typed);
@@ -29,7 +29,7 @@ export function readDeelForm(values: DeelFormValues): { input: DeelInput | null;
   if (Object.keys(errors).length > 0) return { input: null, errors };
 
   const parsed = deelInputSchema.safeParse({
-    measurements: { length: numbers.length, sleeve: numbers.sleeve, bust: numbers.bust, hip: numbers.hip, neck: numbers.neck },
+    measurements: { length: numbers.length, sleeve: numbers.sleeve, bust: numbers.bust, hip: numbers.hip, neck: numbers.neck, wrist: numbers.wrist },
     options: { ...DEEL_DEMO_INPUT.options, napeToWaist: numbers.napeToWaist, waistToHip: numbers.waistToHip },
   });
   return parsed.success ? { input: parsed.data, errors } : { input: null, errors: { length: "outOfRange" } };

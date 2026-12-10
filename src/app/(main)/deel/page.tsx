@@ -18,7 +18,7 @@ export default async function DeelPage() {
   return (
     <div className={`uran light atelier ${atelierFontClass} min-h-screen font-sans text-ink`}>
       <DeelHeader locale={locale} label={deelGenerator.eyebrow} />
-      <main className="mx-auto max-w-[1200px] px-4 pt-10 pb-24 sm:px-8 sm:pt-14">
+      <main className="mx-auto max-w-[1440px] px-4 pt-10 pb-24 sm:px-8 sm:pt-14">
         <p className="font-tech text-[11.5px] tracking-[0.14em] text-ink-3 uppercase">{deelGenerator.eyebrow}</p>
         <h1 className="mt-3 max-w-[18ch] font-display text-[clamp(40px,5.4vw,76px)] leading-[0.95] font-light tracking-[-0.02em] text-ink">
           {deelGenerator.title}

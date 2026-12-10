@@ -17,4 +17,10 @@ export const DEEL_PATTERN_SETTINGS = {
   /** Printable area of one A4 tile (portrait, 10 mm margins), mm. */
   tileWidth: 190,
   tileHeight: 277,
+  /** Hem flare (cm, DT9 p.25 range 6–10) picked from the photo's silhouette: A-line → the top of the range, straight → the bottom. */
+  flareBySilhouette: { a_line: 10, straight: 6 },
+  /** Finished depth of a straight band cuff seen in the photo, mm. Our assumption: DT11's cuffs are not transcribed yet. */
+  cuffBandDepth: 100,
+  /** Gap between pieces on the piece layout, mm. */
+  layoutGap: 80,
 } as const;

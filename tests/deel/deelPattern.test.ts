@@ -82,7 +82,7 @@ describe("deel pattern sheet (true size SVG)", () => {
   it("carries the calibration square, both piece names, folds, grain and the measurements used", () => {
     expect(sheet.svg).toContain(`width="${DEEL_PATTERN_SETTINGS.calibrationMm}" height="${DEEL_PATTERN_SETTINGS.calibrationMm}"`);
     for (const label of [mn.pieceNames.body, mn.pieceNames.collar, mn.fold, mn.grain, mn.calibration]) expect(sheet.svg).toContain(label);
-    expect(sheet.svg).toContain("123.0 см"); // centre A–B = length 120 + 3 cm
+    expect(sheet.svg).toContain("120.0 см"); // centre A–B = length, no addition (docs/drafting/deel.md §2 step 1)
   });
 
   it("is deterministic and escapes text", () => {

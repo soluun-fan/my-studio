@@ -6,7 +6,7 @@ import { readingCoverage } from "@/app/(main)/deel/_features/readingCoverage";
 import { suggestedFit } from "@/app/(main)/deel/_features/suggestedFit";
 import type { DeelPhotoReading } from "@/types/ai";
 
-const typed: DeelFormValues = { length: "120", sleeve: "76", bust: "92", hip: "98", neck: "36", napeToWaist: "", waistToHip: "" };
+const typed: DeelFormValues = { length: "120", sleeve: "76", bust: "92", hip: "98", neck: "36", wrist: "", napeToWaist: "", waistToHip: "" };
 
 const reading: DeelPhotoReading = {
   isDeel: true,

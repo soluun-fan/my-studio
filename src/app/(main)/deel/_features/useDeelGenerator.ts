@@ -3,19 +3,24 @@
 import { useMemo, useState } from "react";
 import { buildDeelPattern } from "@/lib/deel/buildDeelPattern";
 import { DEEL_DEMO_INPUT } from "@/lib/deel/deelDemoInput";
+import { deelGarmentPieces } from "@/lib/deel/deelGarmentPieces";
+import { deelPieceLayout } from "@/lib/deel/sheet/deelPieceLayout";
 import { deelPatternSheet } from "@/lib/deel/sheet/deelPatternSheet";
 import type { DeelInput } from "@/types/deel";
-import type { DeelFit } from "@/types/deelPattern";
+import type { DeelColours, DeelDesign, DeelFit } from "@/types/deelPattern";
 import type { Dictionary } from "@/types/i18n";
 import { DEEL_FIELDS } from "./deelFields";
 import { readDeelForm } from "./readDeelForm";
 import type { DeelFieldError, DeelFieldKey, DeelFormValues } from "./readDeelForm";
 
+const NO_PHOTO: { design: DeelDesign; colours: DeelColours } = { design: { hemFlare: null, cuffBand: false, collar: true }, colours: { main: "#d8c9a8", accent: null } };
+
 const EMPTY = Object.fromEntries(DEEL_FIELDS.map((field) => [field.key, ""])) as DeelFormValues;
 
 /**
  * The generator's state: the current step (0 photo, 1 measurements, 2 pattern, 3 print), the typed measurements and
- * fit, their errors, and the drafted pattern with its sheet (redrawn in the current language).
+ * fit, their errors, what the photo changes (flare, cuff, collar, colours), and the drafted pattern with its true-size
+ * quarter sheet and its piece layout (redrawn in the current language).
  */
 export function useDeelGenerator(sheetText: Dictionary["deelSheet"]) {
   const [step, setStep] = useState(0);
@@ -24,12 +29,15 @@ export function useDeelGenerator(sheetText: Dictionary["deelSheet"]) {
   const [fitPicked, setFitPicked] = useState(false);
   const [errors, setErrors] = useState<Partial<Record<DeelFieldKey, DeelFieldError>>>({});
   const [drafted, setDrafted] = useState<{ input: DeelInput; fit: DeelFit } | null>(null);
+  const [look, setLook] = useState(NO_PHOTO);
 
   const result = useMemo(() => {
     if (!drafted) return null;
     const { pattern, draft } = buildDeelPattern(drafted.input, drafted.fit);
-    return { pattern, draft, sheet: deelPatternSheet({ pattern, input: drafted.input, fit: drafted.fit, text: sheetText }) };
-  }, [drafted, sheetText]);
+    const pieces = deelGarmentPieces(draft, look.design, pattern.allowances);
+    const sheet = deelPatternSheet({ pattern, input: drafted.input, fit: drafted.fit, text: sheetText });
+    return { pattern, draft, sheet, layout: deelPieceLayout(pieces, look.colours, sheetText.layout) };
+  }, [drafted, look, sheetText]);
 
   const setValue = (key: DeelFieldKey, value: string) => {
     setValues((current) => ({ ...current, [key]: value }));
@@ -57,15 +65,17 @@ export function useDeelGenerator(sheetText: Dictionary["deelSheet"]) {
     const read = readDeelForm(values);
     setErrors(read.errors);
     if (!read.input) return false;
-    setDrafted({ input: read.input, fit });
+    const hemFlare = look.design.hemFlare ?? read.input.options.hemFlare;
+    setDrafted({ input: { ...read.input, options: { ...read.input.options, hemFlare } }, fit });
     setStep(2);
     return true;
   };
 
   const restart = () => {
     setDrafted(null);
+    setLook(NO_PHOTO);
     setStep(0);
   };
 
-  return { step, setStep, values, setValue, fillExample, fit, pickFit, suggestFit, errors, generate, result, restart };
+  return { step, setStep, values, setValue, fillExample, fit, pickFit, suggestFit, look, setLook, errors, generate, result, restart };
 }

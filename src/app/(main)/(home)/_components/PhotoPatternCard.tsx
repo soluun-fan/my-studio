@@ -5,16 +5,15 @@ import { ArrowRight, LoaderCircle, Sparkles } from "lucide-react";
 import type { Dictionary } from "@/types/i18n";
 import { usePasteImage } from "../_features/usePasteImage";
 import { usePhotoToPattern } from "../_features/usePhotoToPattern";
-import ExampleChips from "./ExampleChips";
 import PhotoDropArea from "./PhotoDropArea";
 import PhotoTabs from "./PhotoTabs";
 
-type PhotoPatternCardProps = { text: Dictionary["photo"]; examples: { href: string; label: string }[] };
+type PhotoPatternCardProps = { text: Dictionary["photo"] };
 
 const FIELD = "w-full rounded-xl border border-line-strong bg-surface px-4 text-[14px] text-ink outline-none placeholder:text-ink-3 focus:border-accent";
 
 /** Hero card: drop a tee photo or describe it, then open the studio with the drafted pattern. */
-export default function PhotoPatternCard({ text, examples }: PhotoPatternCardProps) {
+export default function PhotoPatternCard({ text }: PhotoPatternCardProps) {
   const card = usePhotoToPattern();
   const isBusy = card.status !== "idle";
   usePasteImage(card.choose, !isBusy);
@@ -70,7 +69,6 @@ export default function PhotoPatternCard({ text, examples }: PhotoPatternCardPro
         </div>
       )}
 
-      <ExampleChips label={text.examples} examples={examples} />
       <p className="text-[12.5px] leading-relaxed text-ink-3">{text.note}</p>
     </form>
   );

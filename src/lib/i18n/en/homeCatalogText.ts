@@ -48,5 +48,7 @@ export const homeCatalogText = {
     supportedTitle: "Reads today",
     supported: ["T-shirt", "Dress", "Skirt", "Trousers"],
     notSupported: "The deel cannot be read from a photo yet.",
+    modelsTitle: "Ready-made models",
+    openModel: "Open in studio",
   },
 };

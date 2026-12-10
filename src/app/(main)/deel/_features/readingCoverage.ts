@@ -11,7 +11,7 @@ const COVERED: Partial<Record<CoverageRow["field"], string[]>> = {
   collar: ["stand"],
   opening: ["side_enger"],
   sleeves: ["cut_in_one"],
-  cuff: ["plain"],
+  cuff: ["plain", "band"],
   waist: ["sash", "loose"],
 };
 

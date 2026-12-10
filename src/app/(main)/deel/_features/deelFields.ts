@@ -13,6 +13,7 @@ export const DEEL_FIELDS = [
   { key: "bust", required: true, ...range(measurements.shape.bust) },
   { key: "hip", required: true, ...range(measurements.shape.hip) },
   { key: "neck", required: true, ...range(measurements.shape.neck) },
+  { key: "wrist", required: false, ...range(measurements.shape.wrist.unwrap()) },
   { key: "napeToWaist", required: false, ...range(options.shape.napeToWaist) },
   { key: "waistToHip", required: false, ...range(options.shape.waistToHip) },
 ] as const;

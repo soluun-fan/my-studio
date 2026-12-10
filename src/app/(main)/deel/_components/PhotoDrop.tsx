@@ -24,7 +24,7 @@ export default function PhotoDrop({ text, preview, onFile }: PhotoDropProps) {
         const file = event.dataTransfer.files[0];
         if (file) onFile(file);
       }}
-      className="relative flex min-h-[300px] cursor-pointer flex-col items-center justify-center overflow-hidden rounded-2xl border border-dashed border-line-strong bg-[var(--paper-2)] p-6 text-center transition data-[over=true]:border-gold data-[over=true]:bg-[#e9dfc9]"
+      className="relative flex min-h-[360px] sm:min-h-[520px] cursor-pointer flex-col items-center justify-center overflow-hidden rounded-2xl border border-dashed border-line-strong bg-[var(--paper-2)] p-6 text-center transition data-[over=true]:border-gold data-[over=true]:bg-[#e9dfc9]"
     >
       <input
         type="file"

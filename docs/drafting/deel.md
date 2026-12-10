@@ -78,6 +78,14 @@ VERIFY(pattern-maker).
 - **Fitted waist option** («бүсэлхий бариу», off by default): 1 cm in at the waist, curving back to the side line at the hip
   line (OYU 6:05–6:43).
 
+## 4b. Piece layout (ours, for the generator's preview)
+
+`deelGarmentPieces` unfolds the quarter into what is cut: the back (both halves, back neck), the outer front (its own half
+plus the энгэр flap bounded by step 10's curve, out to the far side seam), the inner front (one quarter) and the collar
+(both halves). No new drafting: every line is the block's. Photo-driven choices stay inside the books' ranges: hem flare
+6 cm (straight) or 10 cm (A-line) of DT9's 6–10 cm. A straight band cuff seen in the photo is drawn as a band the sleeve
+end's width × `cuffBandDepth` (10 cm, folded): **our assumption** until DT11's cuffs are transcribed. VERIFY(pattern-maker).
+
 ## 5. Not in these sources
 
 The cuff (нударга), buttons and loops (товч, шилбэ, гогцоо), facings (хажлага), side slits and the sash: `TODO(pattern-maker)`.
