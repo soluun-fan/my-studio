@@ -1,6 +1,6 @@
 /** Landing hero: the finished deel in 3D beside the headline. */
 export const clothStoryText = {
-  label: "A finished women's deel with its stand collar and энгэр, turning slowly on a hanging rod.",
+  label: "Three finished women's deels, in Mongolian red, royal blue and ivory, each with its stand collar and энгэр, hanging on rods.",
   more: "How a deel is cut",
-  note: "The pattern is the real OYU block (bust 92 cm). The 3D shape here is an illustration, not a fit or drape simulation.",
+  note: "All three are folded in 3D from the real OYU pattern (bust 92 cm). An illustration, not a fit or drape simulation.",
 };

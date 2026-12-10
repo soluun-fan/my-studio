@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useState } from "react";
 import { DEEL_DEMO_RANGES } from "../_features/deelDemoRanges";
 import { deelInputSchema } from "@/lib/deel/deelInputSchema";
@@ -12,16 +11,25 @@ import { deelShapes } from "../_features/deelShapes";
 import DisplayTitle from "./DisplayTitle";
 import Kicker from "./Kicker";
 import MeasureDrawing from "./MeasureDrawing";
+import MeasureGuide from "./MeasureGuide";
 import MeasureReadout from "./MeasureReadout";
 import MeasureSlider from "./MeasureSlider";
+import PrimaryAction from "./PrimaryAction";
 
-type MeasureLabProps = { text: Dictionary["homeStory"]["measure"]; checkText: Dictionary["deel"]["checks"] };
+type MeasureLabProps = {
+  action: string;
+  text: Dictionary["homeStory"]["measure"];
+  checkText: Dictionary["deel"]["checks"];
+  guide: Dictionary["homeFeatures"]["guide"];
+  hints: Dictionary["deelGenerator"]["measure"]["fields"];
+  soon: string;
+};
 
 const FIELDS = ["bust", "hip", "neck", "length", "sleeve"] as const;
 const example = deelShapes(draftDeel(DEEL_DEMO_INPUT));
 
 /** Dark lab band: five sliders drive the real deel engine (draftDeel) and the pattern redraws at once. */
-export default function MeasureLab({ text, checkText }: MeasureLabProps) {
+export default function MeasureLab({ action, text, checkText, guide, hints, soon }: MeasureLabProps) {
   const [measurements, setMeasurements] = useState<DeelMeasurementsCm>(DEEL_DEMO_INPUT.measurements);
   const input = { measurements, options: DEEL_DEMO_INPUT.options };
   const draft = draftDeel(deelInputSchema.safeParse(input).success ? input : DEEL_DEMO_INPUT);
@@ -49,10 +57,8 @@ export default function MeasureLab({ text, checkText }: MeasureLabProps) {
             ))}
           </div>
           <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-            <Link href="/studio?garment=deel" className="inline-flex h-11 items-center gap-2 rounded-full bg-bone px-6 text-[14px] font-medium text-night transition hover:bg-white">
-              {text.open} <span aria-hidden>→</span>
-            </Link>
-            <button type="button" onClick={() => setMeasurements(DEEL_DEMO_INPUT.measurements)} className="text-[13.5px] text-ink-2 underline-offset-4 hover:text-ink hover:underline">
+            <PrimaryAction label={action} tone="bone" />
+            <button type="button" onClick={() => setMeasurements(DEEL_DEMO_INPUT.measurements)} className="text-[14px] text-ink-2 underline-offset-4 hover:text-ink hover:underline">
               {text.reset}
             </button>
           </div>
@@ -60,6 +66,9 @@ export default function MeasureLab({ text, checkText }: MeasureLabProps) {
         <div className="space-y-10 lg:col-span-8">
           <MeasureDrawing shapes={shapes} example={example} points={draft.points} label={text.title} />
           <MeasureReadout draft={draft} text={text} checkText={checkText} />
+        </div>
+        <div className="lg:col-span-12">
+          <MeasureGuide text={guide} labels={text.fields} hints={hints} soon={soon} />
         </div>
       </div>
     </section>

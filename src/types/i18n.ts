@@ -5,6 +5,7 @@ import type { deelSheetText } from "@/lib/i18n/en/deelSheetText";
 import type { deelFeatureText } from "@/lib/i18n/en/deelFeatureText";
 import type { dressText } from "@/lib/i18n/en/dressText";
 import type { homeCatalogText } from "@/lib/i18n/en/homeCatalogText";
+import type { homeFeaturesText } from "@/lib/i18n/en/homeFeaturesText";
 import type { homeStoryText } from "@/lib/i18n/en/homeStoryText";
 import type { homeText } from "@/lib/i18n/en/homeText";
 import type { photoText } from "@/lib/i18n/en/photoText";
@@ -22,6 +23,7 @@ export type Dictionary = {
   homeStory: typeof homeStoryText;
   clothStory: typeof clothStoryText;
   homeCatalog: typeof homeCatalogText;
+  homeFeatures: typeof homeFeaturesText;
   studio: typeof studioText;
   studio3d: typeof studio3dText;
   sewing: typeof sewingText;

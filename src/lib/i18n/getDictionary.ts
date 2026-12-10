@@ -12,6 +12,7 @@ import { dressText as enDress } from "./en/dressText";
 import { homeText as mnHome } from "./mn/homeText";
 import { homeStoryText as mnHomeStory } from "./mn/homeStoryText";
 import { homeCatalogText as mnHomeCatalog } from "./mn/homeCatalogText";
+import { homeFeaturesText as mnHomeFeatures } from "./mn/homeFeaturesText";
 import { photoText as mnPhoto } from "./mn/photoText";
 import { patternText as mnPattern } from "./mn/patternText";
 import { sewingText as mnSewing } from "./mn/sewingText";
@@ -24,6 +25,7 @@ import { dressText as mnDress } from "./mn/dressText";
 import { homeText as enHome } from "./en/homeText";
 import { homeStoryText as enHomeStory } from "./en/homeStoryText";
 import { homeCatalogText as enHomeCatalog } from "./en/homeCatalogText";
+import { homeFeaturesText as enHomeFeatures } from "./en/homeFeaturesText";
 import { photoText as enPhoto } from "./en/photoText";
 import { patternText as enPattern } from "./en/patternText";
 import { sewingText as enSewing } from "./en/sewingText";
@@ -39,6 +41,7 @@ export function getDictionary(locale: Locale): Dictionary {
       homeStory: enHomeStory,
       clothStory: enClothStory,
       homeCatalog: enHomeCatalog,
+      homeFeatures: enHomeFeatures,
       studio: enStudio,
       studio3d: enStudio3d,
       sewing: enSewing,
@@ -57,6 +60,7 @@ export function getDictionary(locale: Locale): Dictionary {
     homeStory: mnHomeStory,
     clothStory: mnClothStory,
     homeCatalog: mnHomeCatalog,
+    homeFeatures: mnHomeFeatures,
     studio: mnStudio,
     studio3d: mnStudio3d,
     sewing: mnSewing,

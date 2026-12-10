@@ -24,7 +24,7 @@ export default function MeasureReadout({ draft, text, checkText }: MeasureReadou
   return (
     <div className="grid gap-8 sm:grid-cols-2">
       <div>
-        <p className="font-tech text-[11px] tracking-[0.12em] text-ink-3 uppercase">{text.resultsTitle}</p>
+        <p className="font-tech text-[12px] tracking-[0.12em] text-ink-3 uppercase">{text.resultsTitle}</p>
         <dl className="mt-3 space-y-1.5 font-tech text-[12.5px]">
           {rows.map((row) => (
             <div key={row.label} className="flex justify-between gap-4">
@@ -37,14 +37,14 @@ export default function MeasureReadout({ draft, text, checkText }: MeasureReadou
         </dl>
       </div>
       <div aria-live="polite">
-        <p className="font-tech text-[11px] tracking-[0.12em] text-ink-3 uppercase">{text.checksTitle}</p>
+        <p className="font-tech text-[12px] tracking-[0.12em] text-ink-3 uppercase">{text.checksTitle}</p>
         {failed.length === 0 ? (
-          <p className="mt-3 flex items-baseline gap-2 text-[13.5px] text-ink">
+          <p className="mt-3 flex items-baseline gap-2 text-[14px] text-ink">
             <span aria-hidden className="text-[#7fbf8a]">●</span>
             {text.allGood}
           </p>
         ) : (
-          <ul className="mt-3 space-y-2 text-[13.5px] leading-snug text-ink">
+          <ul className="mt-3 space-y-2 text-[14px] leading-snug text-ink">
             {failed.map((check) => (
               <li key={check.id} className="flex gap-2">
                 <span aria-hidden className={check.severity === "error" ? "text-accent" : "text-gold-ink"}>●</span>
@@ -53,7 +53,7 @@ export default function MeasureReadout({ draft, text, checkText }: MeasureReadou
             ))}
           </ul>
         )}
-        <p className="mt-4 text-[12.5px] leading-relaxed text-ink-3">{text.note}</p>
+        <p className="mt-4 text-[14px] leading-relaxed text-ink-3">{text.note}</p>
       </div>
     </div>
   );
