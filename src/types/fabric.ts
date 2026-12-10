@@ -47,5 +47,8 @@ export type FabricPreset = {
 /** A fabric's maps as RGBA pixels, FABRIC_TEXTURE_PX square. */
 export type FabricPixels = Record<"color" | "height" | "roughness", Uint8ClampedArray<ArrayBuffer>>;
 
+/** Each map of a fabric with all its smaller versions (mip levels), largest first. */
+export type FabricMipmaps = Record<keyof FabricPixels, Uint8ClampedArray<ArrayBuffer>[]>;
+
 /** A fabric's maps ready to render, and the weave and dye they show. */
 export type FabricTextures = Record<"color" | "height" | "roughness", Texture> & { weave: FabricWeave; hex: string };
