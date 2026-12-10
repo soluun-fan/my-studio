@@ -20,6 +20,7 @@ const reading: DeelPhotoReading = {
   cuff: "nudarga",
   waist: "fitted",
   decorations: ["piping", "none"],
+  primaryColor: "#1f4e9c",
   summaryMn: "Энгэртэй дээл.",
   confidence: "high",
 };

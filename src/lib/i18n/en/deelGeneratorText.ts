@@ -23,7 +23,7 @@ export const deelGeneratorText = {
     previewAlt: "The uploaded deel photo",
   },
   errors: {
-    not_configured: "Photo reading is not set up on this server (ANTHROPIC_API_KEY is missing). You can continue without it.",
+    not_configured: "Photo reading is not set up on this server (set GEMINI_API_KEY or ANTHROPIC_API_KEY on the server). You can continue without it.",
     bad_image: "This image could not be read. Try a JPG, PNG or WEBP photo.",
     bad_request: "No photo was received. Please choose it again.",
     busy: "The reading service is busy. Try again in a minute, or continue without it.",
@@ -33,7 +33,8 @@ export const deelGeneratorText = {
     cancelled: "Reading was stopped.",
   },
   coverage: {
-    title: "What the photo shows",
+    colour: "Main colour",
+    title: "What the AI read",
     covered: "In your pattern",
     adjusted: "Set from the photo",
     missing: "Not in this pattern",

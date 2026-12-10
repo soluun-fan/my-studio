@@ -41,10 +41,10 @@ function clusters(pixels: Rgb[], count: number): { centre: Rgb; size: number }[]
 /**
  * The deel's main fabric colour and a contrasting trim colour (cuffs, sash), measured from the photo's pixels in the
  * browser, not by the AI: the background (the corners' colour) is dropped, the rest grouped; the trim is a sizeable
- * group of a clearly different hue. Falls back to an undyed linen colour.
+ * group of a clearly different hue. Null when the photo gives no clear fabric.
  */
-export async function photoFabricColours(url: string): Promise<DeelColours> {
-  const fallback = { main: "#d8c9a8", accent: null };
+export async function photoFabricColours(url: string): Promise<DeelColours | null> {
+  const fallback = null;
   try {
     const image = new Image();
     image.src = url;

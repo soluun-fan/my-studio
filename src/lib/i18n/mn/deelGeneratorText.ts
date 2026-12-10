@@ -24,7 +24,7 @@ export const deelGeneratorText: Dictionary["deelGenerator"] = {
     previewAlt: "Оруулсан дээлийн зураг",
   },
   errors: {
-    not_configured: "Энэ сервер дээр зураг унших тохиргоо хийгдээгүй байна (ANTHROPIC_API_KEY алга). Зураггүйгээр үргэлжлүүлж болно.",
+    not_configured: "Энэ сервер дээр зураг унших тохиргоо хийгдээгүй байна (серверт GEMINI_API_KEY эсвэл ANTHROPIC_API_KEY тохируулаагүй). Зураггүйгээр үргэлжлүүлж болно.",
     bad_image: "Энэ зургийг уншиж чадсангүй. JPG, PNG эсвэл WEBP зураг оролдоно уу.",
     bad_request: "Зураг ирсэнгүй. Дахин сонгоно уу.",
     busy: "Унших үйлчилгээ завгүй байна. Хэсэг хүлээгээд дахин оролдох эсвэл зураггүй үргэлжлүүлнэ үү.",
@@ -34,7 +34,8 @@ export const deelGeneratorText: Dictionary["deelGenerator"] = {
     cancelled: "Уншихыг зогсоосон.",
   },
   coverage: {
-    title: "Зурагт харагдсан нь",
+    title: "AI-ийн уншсан онцлог",
+    colour: "Үндсэн өнгө",
     covered: "Эсгүүрт орсон",
     adjusted: "Зургаас тохируулсан",
     missing: "Энэ эсгүүрт ороогүй",

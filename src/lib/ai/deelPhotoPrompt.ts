@@ -9,6 +9,7 @@ Report what you can see, field by field. Use "unclear" whenever the photo does n
 - collar "stand": an upright band collar (босоо зах).
 - waist "sash": worn with a sash (бүс); "fitted": shaped at the waist without a sash.
 - decorations: list every one you see, or ["none"].
+- primaryColor: the main body fabric's colour as "#rrggbb" (not the trim, sash or background); "" if unclear.
 If the main garment is not a deel, set isDeel to false and fill the rest as best you can.
 Write summaryMn in plain Mongolian (Cyrillic), at most two short sentences, about the design only (no sizes, no person).
 Return only the JSON object.`;

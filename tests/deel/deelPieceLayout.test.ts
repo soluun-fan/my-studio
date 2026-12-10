@@ -20,6 +20,7 @@ const reading: DeelPhotoReading = {
   cuff: "band",
   waist: "sash",
   decorations: ["none"],
+  primaryColor: "#1f4e9c",
   summaryMn: "",
   confidence: "high",
 };

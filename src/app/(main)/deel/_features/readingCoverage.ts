@@ -1,7 +1,7 @@
 import type { DeelPhotoReading } from "@/types/ai";
 
 export type CoverageStatus = "covered" | "adjusted" | "missing" | "unclear";
-export type CoverageRow = { field: Exclude<keyof DeelPhotoReading, "isDeel" | "summaryMn" | "confidence">; values: string[]; status: CoverageStatus };
+export type CoverageRow = { field: Exclude<keyof DeelPhotoReading, "isDeel" | "summaryMn" | "confidence" | "primaryColor">; values: string[]; status: CoverageStatus };
 
 /** Feature values the OYU women's deel draft actually contains (docs/drafting/deel.md). */
 const COVERED: Partial<Record<CoverageRow["field"], string[]>> = {

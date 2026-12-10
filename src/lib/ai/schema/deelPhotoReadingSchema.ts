@@ -16,6 +16,7 @@ export const deelPhotoReadingSchema = z.object({
   cuff: z.enum(["nudarga", "band", "plain", "unclear"]),
   waist: z.enum(["sash", "fitted", "loose", "unclear"]),
   decorations: z.array(z.enum(["piping", "contrast_trim", "brocade", "embroidery", "none"])),
+  primaryColor: z.string().describe('The main fabric colour as "#rrggbb", or "" if it cannot be seen.'),
   summaryMn: z.string().describe("One or two short sentences in Mongolian (Cyrillic) describing the design."),
   confidence: z.enum(["high", "medium", "low"]),
 });

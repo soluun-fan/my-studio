@@ -2,6 +2,7 @@
 
 import { deelDesignOf } from "@/lib/deel/deelDesignOf";
 import type { Dictionary } from "@/types/i18n";
+import { deelColoursOf } from "../_features/deelColoursOf";
 import { photoFabricColours } from "../_features/photoFabricColours";
 import { suggestedFit } from "../_features/suggestedFit";
 import { useDeelGenerator } from "../_features/useDeelGenerator";
@@ -27,7 +28,7 @@ export default function DeelGenerator({ text }: DeelGeneratorProps) {
     const [reading, colours] = await Promise.all([photo.analyse(chosen), photoFabricColours(url)]);
     URL.revokeObjectURL(url);
     generator.suggestFit(suggestedFit(reading));
-    generator.setLook({ design: deelDesignOf(reading), colours });
+    generator.setLook({ design: deelDesignOf(reading), colours: deelColoursOf(colours, reading) });
   };
 
   const retry = async () => {
