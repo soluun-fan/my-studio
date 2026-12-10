@@ -27,4 +27,6 @@ export const DEEL_PATTERN_SETTINGS = {
   fitting: { segments: 48, clearance: 0.012, band: 0.02, rings: 22, flatness: 0.68 },
   /** Waist (cm) the preview's mannequin is given when none is entered: the deel draft itself never uses the waist. */
   mannequinWaist: 76,
+  /** Height (cm) the "example measurements" button fills in, next to the source's example woman. */
+  exampleHeight: 165,
 } as const;

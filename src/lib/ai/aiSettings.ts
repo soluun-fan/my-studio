@@ -5,4 +5,6 @@ export const AI_SETTINGS = {
   imageTypes: ["image/jpeg", "image/png", "image/webp", "image/gif"],
   /** Long edge the browser downscales photos to before sending them to the private vision backend. */
   photoLongEdgePx: 1568,
+  /** Largest photo (MB) the browser accepts before shrinking it. */
+  photoMaxMb: 20,
 } as const;
