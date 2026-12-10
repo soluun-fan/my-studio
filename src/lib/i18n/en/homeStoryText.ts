@@ -16,8 +16,8 @@ export const homeStoryText = {
   },
   measure: {
     kicker: "Measure",
-    title: "Your measurements,",
-    titleAccent: "your pattern.",
+    title: "A pattern cut",
+    titleAccent: "for your body.",
     body: "Move a slider and the deel pattern is drafted again by Uran's engine. Every line here is the same line the studio gives you.",
     fields: { bust: "Bust", hip: "Hip", neck: "Neck", length: "Deel length", sleeve: "Sleeve length" },
     resultsTitle: "Drafted",
@@ -30,15 +30,14 @@ export const homeStoryText = {
     },
     checksTitle: "Checks",
     allGood: "All checks pass.",
-    open: "Continue in the studio",
     reset: "Back to the example",
     note: "Net lines without seam allowance, as in the source.",
     unit: "cm",
   },
   anatomy: {
     kicker: "Anatomy",
-    title: "How the deel",
-    titleAccent: "is built",
+    title: "Behind every pattern,",
+    titleAccent: "a whole structure.",
     lead: "Each part's shape and size comes straight from the source method. Choose a part to see it on the pattern.",
     parts: [
       { id: "collar", name: "Stand collar", step: "Step 19", text: "Starts as a rectangle half the neck long and 4–4.5 cm high; its lower edge rises 1 cm towards the front end." },

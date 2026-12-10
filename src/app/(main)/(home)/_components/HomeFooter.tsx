@@ -6,8 +6,8 @@ type HomeFooterProps = { text: Dictionary["home"]["footer"]; nav: Dictionary["ho
 /** Footer: studio links, page sections, the deel's drafting source and a large wordmark set on the fold. */
 export default function HomeFooter({ text, nav }: HomeFooterProps) {
   const columns = [
-    { title: text.studioTitle, links: [{ href: "/studio?garment=deel", label: text.deel }, { href: "/studio", label: text.tee }, { href: "/dress", label: text.dress }] },
-    { title: text.pageTitle, links: [{ href: "#garment", label: nav.garment }, { href: "#measure", label: nav.measure }, { href: "#anatomy", label: nav.anatomy }, { href: "#library", label: nav.library }] },
+    { title: text.studioTitle, links: [{ href: "/studio?garment=deel", label: text.deel }] },
+    { title: text.pageTitle, links: [{ href: "#features", label: nav.features }, { href: "#ai", label: nav.ai }, { href: "#measure", label: nav.measure }, { href: "#materials", label: nav.materials }] },
   ];
   return (
     <footer className="border-t border-line">
@@ -15,7 +15,7 @@ export default function HomeFooter({ text, nav }: HomeFooterProps) {
         <p className="max-w-[30ch] text-[15px] leading-relaxed text-ink-2 md:col-span-4">{text.tagline}</p>
         {columns.map((column) => (
           <nav key={column.title} aria-label={column.title} className="md:col-span-2">
-            <p className="font-tech text-[11px] tracking-[0.12em] text-ink-3 uppercase">{column.title}</p>
+            <p className="font-tech text-[12px] tracking-[0.12em] text-ink-3 uppercase">{column.title}</p>
             <ul className="mt-4 space-y-2.5 text-[14px]">
               {column.links.map((link) => (
                 <li key={link.href}>
@@ -28,15 +28,15 @@ export default function HomeFooter({ text, nav }: HomeFooterProps) {
           </nav>
         ))}
         <div className="md:col-span-3 md:col-start-10">
-          <p className="font-tech text-[11px] tracking-[0.12em] text-ink-3 uppercase">{text.sourceTitle}</p>
-          <p className="mt-4 text-[13.5px] leading-relaxed text-ink-2">{text.source}</p>
+          <p className="font-tech text-[12px] tracking-[0.12em] text-ink-3 uppercase">{text.sourceTitle}</p>
+          <p className="mt-4 text-[14px] leading-relaxed text-ink-2">{text.source}</p>
         </div>
       </div>
       <div className="mx-auto flex max-w-[1440px] items-end justify-between gap-6 overflow-hidden px-4 pb-6 sm:px-8">
         <span aria-hidden className="font-display text-[clamp(96px,22vw,340px)] leading-[0.75] font-light tracking-[-0.04em] text-ink">
           Uran
         </span>
-        <p className="pb-3 font-tech text-[11px] text-ink-3">{text.note}</p>
+        <p className="pb-3 font-tech text-[12px] text-ink-3">{text.note}</p>
       </div>
     </footer>
   );

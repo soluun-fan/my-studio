@@ -1,12 +1,12 @@
-import Link from "next/link";
 import type { Dictionary } from "@/types/i18n";
 import type { DeelShapes } from "../_features/deelShapes";
 import DisplayTitle from "./DisplayTitle";
+import PrimaryAction from "./PrimaryAction";
 
-type ClosingFoldProps = { text: Dictionary["home"]["closing"]; shapes: DeelShapes; foldLabel: string };
+type ClosingFoldProps = { text: Dictionary["home"]["closing"]; action: string; shapes: DeelShapes; foldLabel: string };
 
 /** Ending: the cloth folded back to one quarter, ready to cut, beside the invitation. */
-export default function ClosingFold({ text, shapes, foldLabel }: ClosingFoldProps) {
+export default function ClosingFold({ text, action, shapes, foldLabel }: ClosingFoldProps) {
   const { width: W, height: H } = shapes;
   return (
     <section aria-labelledby="closing-title" className="night">
@@ -14,13 +14,8 @@ export default function ClosingFold({ text, shapes, foldLabel }: ClosingFoldProp
         <div className="lg:col-span-7">
           <DisplayTitle id="closing-title" title={text.title} accent={text.titleAccent} stacked className="text-[clamp(52px,8vw,136px)] leading-[0.88]" />
           <p className="mt-8 max-w-[36ch] text-[17px] leading-relaxed text-ink-2">{text.lead}</p>
-          <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
-            <Link href="/studio?garment=deel" className="group inline-flex h-12 items-center gap-3 rounded-full bg-accent px-7 text-[15px] font-medium text-white transition hover:bg-bone hover:text-night">
-              {text.primary} <span aria-hidden className="transition group-hover:translate-x-0.5">→</span>
-            </Link>
-            <Link href="/studio" className="border-b border-ink pb-0.5 text-[15px] font-medium text-ink transition hover:border-accent hover:text-accent">
-              {text.secondary}
-            </Link>
+          <div className="mt-9">
+            <PrimaryAction label={action} tone="bone" />
           </div>
         </div>
         <svg viewBox={`-140 -90 ${W + 200} ${H + 160}`} aria-hidden className="mx-auto block h-auto w-full max-w-[340px] lg:col-span-4 lg:col-start-9">

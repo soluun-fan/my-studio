@@ -12,7 +12,7 @@ type MeasureSliderProps = {
 export default function MeasureSlider({ id, label, value, min, max, unit, onChange }: MeasureSliderProps) {
   return (
     <div className="border-b border-line py-3.5">
-      <label htmlFor={id} className="flex items-baseline justify-between gap-4 text-[13.5px] text-ink">
+      <label htmlFor={id} className="flex items-baseline justify-between gap-4 text-[14px] text-ink">
         {label}
         <span className="font-tech text-[13px] text-gold-ink tabular-nums">
           {value} {unit}
