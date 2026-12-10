@@ -61,7 +61,10 @@ The engine has automated tests in `tests/drape`, `tests/garment` and `tests/clot
 - **Landing page** (`(main)/(home)/`, "The Fold"): its own editorial palette, `.uran.light.atelier` in `src/app/atelier.css`
   (ivory/ink/gold/heritage red; `.night` for dark bands) plus a display serif and mono (`_features/atelierFonts.ts`).
   All its drawings come from `draftDeel` + `_features/deelShapes.ts`, never hand-drawn shapes; the measure demo calls the
-  real engine. Keep this palette off the studio.
+  real engine. Keep this palette off the studio. Its hero is `ClothStory`: a sticky WebGL stage where one cloth grid
+  (`clothBase` from `clothQuarters(draftDeel)`) is posed by `posePoint` (ripple → display depth → shoulder fold → centre
+  fold) as page scroll drives `storyState`; beats live in `storyBeats`. Presentation only: `displayDepth` is not a body or
+  drape, and the copy says so. No WebGL → the old `FoldHero`; reduced motion → one finished still per chapter.
 - **Theming** (studio, dress, deel): one pro-CAD palette: colour tokens are CSS variables on `.uran.light` (bright,
   default) / `.uran` alone (dark graphite) in `src/app/globals.css` (`--app`, `--surface`/`-2`/`-3`, `--ink`, logo-pink `--accent` (dark plum `--accent-ink` text on it, deeper rose `--accent-strong` for pink text),
   `--select`, `--ok`/`--warn`/`--bad`, `--piece-1..5`). Use them (e.g. `bg-accent`, `var(--ink)`) rather than raw

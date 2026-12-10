@@ -1,4 +1,6 @@
 import type { Dictionary, Locale } from "@/types/i18n";
+import { clothStoryText as enClothStory } from "./en/clothStoryText";
+import { clothStoryText as mnClothStory } from "./mn/clothStoryText";
 import { deelText as enDeel } from "./en/deelText";
 import { dressText as enDress } from "./en/dressText";
 import { homeText as mnHome } from "./mn/homeText";
@@ -29,6 +31,7 @@ export function getDictionary(locale: Locale): Dictionary {
     return {
       home: enHome,
       homeStory: enHomeStory,
+      clothStory: enClothStory,
       homeCatalog: enHomeCatalog,
       studio: enStudio,
       studio3d: enStudio3d,
@@ -43,6 +46,7 @@ export function getDictionary(locale: Locale): Dictionary {
   return {
     home: mnHome,
     homeStory: mnHomeStory,
+    clothStory: mnClothStory,
     homeCatalog: mnHomeCatalog,
     studio: mnStudio,
     studio3d: mnStudio3d,

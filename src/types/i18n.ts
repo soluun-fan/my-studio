@@ -1,3 +1,4 @@
+import type { clothStoryText } from "@/lib/i18n/en/clothStoryText";
 import type { deelText } from "@/lib/i18n/en/deelText";
 import type { dressText } from "@/lib/i18n/en/dressText";
 import type { homeCatalogText } from "@/lib/i18n/en/homeCatalogText";
@@ -16,6 +17,7 @@ export type Locale = "mn" | "en";
 export type Dictionary = {
   home: typeof homeText;
   homeStory: typeof homeStoryText;
+  clothStory: typeof clothStoryText;
   homeCatalog: typeof homeCatalogText;
   studio: typeof studioText;
   studio3d: typeof studio3dText;

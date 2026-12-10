@@ -1,0 +1,291 @@
+{
+  "version": "1.0.0",
+  "lastScanned": 1796899882402,
+  "projectRoot": "/Users/26lp89141092/Desktop/team-project",
+  "techStack": {
+    "languages": [
+      {
+        "name": "JavaScript/TypeScript",
+        "version": null,
+        "confidence": "high",
+        "markers": [
+          "package.json"
+        ]
+      },
+      {
+        "name": "TypeScript",
+        "version": null,
+        "confidence": "high",
+        "markers": [
+          "tsconfig.json"
+        ]
+      }
+    ],
+    "frameworks": [
+      {
+        "name": "next",
+        "version": "16.4.6",
+        "category": "fullstack"
+      },
+      {
+        "name": "react",
+        "version": "19.3.0",
+        "category": "frontend"
+      },
+      {
+        "name": "react-dom",
+        "version": "19.3.0",
+        "category": "frontend"
+      },
+      {
+        "name": "vitest",
+        "version": "5.1.2",
+        "category": "testing"
+      }
+    ],
+    "packageManager": "npm",
+    "runtime": null
+  },
+  "build": {
+    "buildCommand": "npm run build",
+    "testCommand": "npm test",
+    "lintCommand": "npm run lint",
+    "devCommand": "npm run dev",
+    "scripts": {
+      "dev": "next dev",
+      "build": "next build",
+      "start": "next start",
+      "lint": "eslint .",
+      "typecheck": "tsc --noEmit",
+      "test": "vitest run"
+    }
+  },
+  "conventions": {
+    "namingStyle": null,
+    "importStyle": null,
+    "testPattern": null,
+    "fileOrganization": "type-based"
+  },
+  "structure": {
+    "isMonorepo": false,
+    "workspaces": [],
+    "mainDirectories": [
+      "docs",
+      "src",
+      "tests"
+    ],
+    "gitBranches": {
+      "defaultBranch": "main",
+      "branchingStrategy": null
+    }
+  },
+  "customNotes": [],
+  "directoryMap": {
+    "docs": {
+      "path": "docs",
+      "purpose": "Documentation",
+      "fileCount": 3,
+      "lastAccessed": 1796899882369,
+      "keyFiles": [
+        "SPEC.md",
+        "decisions.md",
+        "roadmap.md"
+      ]
+    },
+    "eslint": {
+      "path": "eslint",
+      "purpose": null,
+      "fileCount": 1,
+      "lastAccessed": 1796899882369,
+      "keyFiles": [
+        "one-logic-per-file.mjs"
+      ]
+    },
+    "src": {
+      "path": "src",
+      "purpose": "Source code",
+      "fileCount": 0,
+      "lastAccessed": 1796899882370,
+      "keyFiles": []
+    },
+    "tests": {
+      "path": "tests",
+      "purpose": "Test files",
+      "fileCount": 0,
+      "lastAccessed": 1796899882371,
+      "keyFiles": []
+    },
+    "src/app": {
+      "path": "src/app",
+      "purpose": "Application code",
+      "fileCount": 2,
+      "lastAccessed": 1796899882377,
+      "keyFiles": [
+        "globals.css",
+        "layout.tsx"
+      ]
+    },
+    "src/components": {
+      "path": "src/components",
+      "purpose": "UI components",
+      "fileCount": 0,
+      "lastAccessed": 1796899882378,
+      "keyFiles": []
+    },
+    "src/lib": {
+      "path": "src/lib",
+      "purpose": "Library code",
+      "fileCount": 1,
+      "lastAccessed": 1796899882379,
+      "keyFiles": [
+        "constants.ts"
+      ]
+    },
+    "src/types": {
+      "path": "src/types",
+      "purpose": "Type definitions",
+      "fileCount": 11,
+      "lastAccessed": 1796899882381,
+      "keyFiles": [
+        "cloth.ts",
+        "dress.ts",
+        "dressPattern.ts"
+      ]
+    }
+  },
+  "hotPaths": [
+    {
+      "path": "src/app/(main)/(home)/_components/ModelMeasureDialog.tsx",
+      "accessCount": 1,
+      "lastAccessed": 1796377758825,
+      "type": "file"
+    },
+    {
+      "path": "src/app/(main)/(home)/_components/ModelCard.tsx",
+      "accessCount": 1,
+      "lastAccessed": 1796377759100,
+      "type": "file"
+    },
+    {
+      "path": "src/app/(main)/studio/_features/applyMeasurementParams.ts",
+      "accessCount": 1.998143305141903,
+      "lastAccessed": 1796377991111,
+      "type": "file"
+    },
+    {
+      "path": "src/app/(main)/(home)/_features/useMeasureDialog.ts",
+      "accessCount": 1,
+      "lastAccessed": 1796377767391,
+      "type": "file"
+    },
+    {
+      "path": "src/app/(main)/studio/_features/useMeasureDialog.ts",
+      "accessCount": 1,
+      "lastAccessed": 1796377990902,
+      "type": "file"
+    },
+    {
+      "path": "src/app/(main)/studio/_components/MeasureDialog.tsx",
+      "accessCount": 1,
+      "lastAccessed": 1796377991368,
+      "type": "file"
+    },
+    {
+      "path": "src/types/clothStory.ts",
+      "accessCount": 1,
+      "lastAccessed": 1796902246034,
+      "type": "file"
+    },
+    {
+      "path": "src/app/(main)/(home)/_features/curlFold.ts",
+      "accessCount": 1,
+      "lastAccessed": 1796902253275,
+      "type": "file"
+    },
+    {
+      "path": "src/app/(main)/(home)/_features/posePoint.ts",
+      "accessCount": 1,
+      "lastAccessed": 1796902263907,
+      "type": "file"
+    },
+    {
+      "path": "src/app/(main)/(home)/_features/clothQuarters.ts",
+      "accessCount": 1,
+      "lastAccessed": 1796902284820,
+      "type": "file"
+    },
+    {
+      "path": "src/app/(main)/(home)/_features/displayDepth.ts",
+      "accessCount": 1,
+      "lastAccessed": 1796902285034,
+      "type": "file"
+    },
+    {
+      "path": "src/app/(main)/(home)/_features/clothBase.ts",
+      "accessCount": 1,
+      "lastAccessed": 1796902297463,
+      "type": "file"
+    },
+    {
+      "path": "src/app/(main)/(home)/_features/storyCamera.ts",
+      "accessCount": 1,
+      "lastAccessed": 1796902336061,
+      "type": "file"
+    },
+    {
+      "path": "src/app/(main)/(home)/_features/storyState.ts",
+      "accessCount": 1,
+      "lastAccessed": 1796902336268,
+      "type": "file"
+    },
+    {
+      "path": "tests/home/clothStory.test.ts",
+      "accessCount": 1,
+      "lastAccessed": 1796902358022,
+      "type": "file"
+    },
+    {
+      "path": "src/app/(main)/(home)/_features/clothMask.ts",
+      "accessCount": 1,
+      "lastAccessed": 1796903027796,
+      "type": "file"
+    },
+    {
+      "path": "src/app/(main)/(home)/_features/brocadeTexture.ts",
+      "accessCount": 1,
+      "lastAccessed": 1796903028016,
+      "type": "file"
+    },
+    {
+      "path": "src/app/(main)/(home)/_features/clothMaterial.ts",
+      "accessCount": 1,
+      "lastAccessed": 1796903047865,
+      "type": "file"
+    },
+    {
+      "path": "src/app/(main)/(home)/_features/storyLines.ts",
+      "accessCount": 1,
+      "lastAccessed": 1796903127579,
+      "type": "file"
+    },
+    {
+      "path": "src/app/(main)/(home)/_features/lineLook.ts",
+      "accessCount": 1,
+      "lastAccessed": 1796903127837,
+      "type": "file"
+    },
+    {
+      "path": "src/app/(main)/(home)/_components/ClothStory.tsx",
+      "accessCount": 1,
+      "lastAccessed": 1796903385347,
+      "type": "file"
+    },
+    {
+      "path": "CLAUDE.md",
+      "accessCount": 1,
+      "lastAccessed": 1796904398637,
+      "type": "file"
+    }
+  ],
+  "userDirectives": []
+}
