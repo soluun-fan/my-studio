@@ -120,8 +120,8 @@ export const DRAPE_PARTICLE_DISTANCE = 0.015;
 /** The finished drape is cut again this fine (m) and settles this long (s): small folds, at a few seconds more. */
 export const DRAPE_FINE_DISTANCE = 0.0075;
 export const DRAPE_FINE_SECONDS = 0.4;
-/** Bending passes per substep on the fine cloth (1 on the coarse): one let stiff cloth droop 48° instead of 41.5° at 7.5 mm (tests/drape). */
-export const DRAPE_FINE_BEND_PASSES = 2;
+/** Passes per substep (tests/drape): bending, fine cloth only (one: stiff cloth drooped 48°, not 41.5°); grain (one: a tee 3% stretched by its weight, not 0.1%). */
+export const [DRAPE_FINE_BEND_PASSES, DRAPE_GRAIN_PASSES, DRAPE_FINE_GRAIN_PASSES] = [2, 1, 16];
 /** A dress form ends for a garment this long (cm below the neck) at the latest; longer ones hang free below it. */
 export const LONGEST_FORM_CM = 75;
 /** Depth (m) of the turned-up hem: two plies of fabric up to here. */

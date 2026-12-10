@@ -52,7 +52,7 @@ export function grainConstraints(mesh: DrapeMesh, fabric: FabricPreset): GrainCo
     top[t] = Math.max(positions[i0 * 3 + 1], positions[i1 * 3 + 1], positions[i2 * 3 + 1]);
   }
   return {
-    triangles, restInverse, compliance, start, limit,
+    triangles, restInverse, compliance, start, limit, held: new Float64Array(count * 3),
     limitOrder: Uint32Array.from({ length: count }, (_, t) => t).sort((a, b) => top[b] - top[a]),
   };
 }

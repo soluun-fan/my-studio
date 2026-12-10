@@ -17,8 +17,8 @@ const OUTFIT: DrapeRequest = { spec: DEFAULT_SPEC, fabric: "jersey", mannequin: 
 
 function drape(request: DrapeRequest, worn?: WornCloth) {
   const wearer = requestWearer(request);
-  const { positions } = settleGarment(request, undefined, worn);
-  return refineDrape(sewnGarmentOf(request.spec, wearer, undefined, worn), positions, wearer, request.fabric).state;
+  const settled = settleGarment(request, undefined, worn);
+  return refineDrape(sewnGarmentOf(request.spec, wearer, undefined, worn), settled.state, wearer, request.fabric).state;
 }
 
 describe("a top over trousers", () => {

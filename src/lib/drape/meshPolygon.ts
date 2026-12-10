@@ -18,8 +18,7 @@ const isInside = (polygon: Point[], x: number, y: number) => {
 const distanceToEdges = (polygon: Point[], x: number, y: number) => {
   let best = Infinity;
   for (let i = 0, j = polygon.length - 1; i < polygon.length; j = i++) {
-    const a = polygon[j], b = polygon[i];
-    const dx = b.x - a.x, dy = b.y - a.y;
+    const a = polygon[j], b = polygon[i], dx = b.x - a.x, dy = b.y - a.y;
     const t = Math.max(0, Math.min(1, ((x - a.x) * dx + (y - a.y) * dy) / (dx * dx + dy * dy || 1)));
     best = Math.min(best, Math.hypot(x - a.x - dx * t, y - a.y - dy * t));
   }

@@ -89,6 +89,8 @@ export type GrainConstraints = {
   limit: Float64Array;
   /** Triangles from the top of the garment down: the order the stretch limit sweeps in. */
   limitOrder: Uint32Array;
+  /** Force (XPBD λ) each weft, warp and shear constraint has taken up so far this substep, carried from pass to pass. */
+  held: Float64Array;
 };
 
 /** Each particle's tie to the top of the garment: its anchor particle, path length through the flat cloth, and that path's length as arranged. */
@@ -126,6 +128,10 @@ export type DrapeState = {
   elapsed: number;
   /** Bending passes per substep (1 when absent): finer cloth needs more for stiff fabric to bend as it should. */
   bendPasses?: number;
+  /** Passes over the grain constraints per substep (`DRAPE_GRAIN_PASSES` when absent). */
+  grainPasses?: number;
+  /** Sewing progress when remeshing an already-sewn garment. */
+  sewingProgress?: number;
 };
 
 /** A flat piece's sampled outline (m, pattern coordinates) and which outline points belong to each named edge. */

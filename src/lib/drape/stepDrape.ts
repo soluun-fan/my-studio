@@ -1,7 +1,7 @@
 import { collideWithForm } from "@/lib/cloth/collideWithForm";
 import type { ClothForm } from "@/types/cloth";
 import type { DrapeState } from "@/types/drape";
-import { DRAPE_SEWING_SECONDS } from "@/lib/constants";
+import { DRAPE_GRAIN_PASSES, DRAPE_SEWING_SECONDS } from "@/lib/constants";
 import { calmChatter } from "./calmChatter";
 import { hashTriangles } from "./hashTriangles";
 import { solveGrain } from "./solveGrain";
@@ -57,7 +57,7 @@ function rub(p: Float64Array, q: Float64Array, i: number, bx: number, by: number
 export function stepDrape(state: DrapeState, form: ClothForm, dt: number) {
   const { positions: p, previous: q, moved, inverseMass: w, hinges } = state;
   // Smoothstep from the arranged lengths to the pattern's: no edge snaps, so nothing is flung or tangled.
-  const sewn = Math.min(1, state.elapsed / DRAPE_SEWING_SECONDS);
+  const sewn = state.sewingProgress ?? Math.min(1, state.elapsed / DRAPE_SEWING_SECONDS);
   const toFlat = sewn * sewn * (3 - 2 * sewn);
   const count = w.length;
   state.chatter.last.set(p);
@@ -81,7 +81,9 @@ export function stepDrape(state: DrapeState, form: ClothForm, dt: number) {
   const inverseStep = 1 / (dt * dt);
   const { grain } = state;
   const triangleCount = grain.triangles.length / 3;
-  for (let t = 0; t < triangleCount; t++) solveGrain(p, w, grain, t, toFlat, inverseStep, false);
+  // One pass leaves hanging cloth stretched by a multiple of its weight's pull (the error grows as stiffness × substep² / mass).
+  grain.held.fill(0);
+  for (let pass = 0; pass < (state.grainPasses ?? DRAPE_GRAIN_PASSES); pass++) for (let t = 0; t < triangleCount; t++) solveGrain(p, w, grain, t, toFlat, inverseStep, false);
   // Stretch limit (Provot 1995) along each grain, swept from the top down.
   for (let sweep = 0; sweep < LIMIT_SWEEPS; sweep++) {
     // Contact is projected below. Locking its vertices here can make the two grain lengths incompatible

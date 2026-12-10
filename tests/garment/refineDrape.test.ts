@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { DEFAULT_SPEC } from "@/lib/constants";
+import { DEFAULT_SPEC, DRAPE_FINE_SECONDS, DRAPE_SUBSTEP } from "@/lib/constants";
 import { refineDrape } from "@/lib/garment/refineDrape";
 import { settleGarment } from "@/lib/garment/settleGarment";
 import { sewnGarmentOf } from "@/lib/garment/sewnGarmentOf";
@@ -27,9 +27,12 @@ describe("the finer final cloth", () => {
   it.each(REQUESTS)("%s: seams lie as smoothly as on the coarse cloth, and no cloth goes through cloth", (_, request) => {
     const settled = settleGarment(request);
     const wearer = wearerOf(request.spec, request.mannequin);
-    const fine = refineDrape(sewnGarmentOf(request.spec, wearer), settled.positions, wearer, request.fabric);
+    const fine = refineDrape(sewnGarmentOf(request.spec, wearer), settled.state, wearer, request.fabric);
     const coarse = foldedHinges(settled.positions, settled.mesh.triangles, settled.mesh.isSeam);
     const refined = foldedHinges(fine.state.positions, fine.mesh.triangles, fine.mesh.isSeam);
+    expect(fine.state.elapsed).toBeGreaterThanOrEqual(DRAPE_FINE_SECONDS);
+    expect(fine.state.elapsed).toBeLessThan(DRAPE_FINE_SECONDS + DRAPE_SUBSTEP);
+    expect(fine.state.previous.some((value, index) => Math.abs(value - fine.state.positions[index]) > 1e-8)).toBe(true);
     expect(refined.atSeams).toBeLessThanOrEqual(Math.max(2, coarse.atSeams));
     expect(garmentCrossings(fine.state.positions, fine.mesh.triangles)).toBe(0);
   }, 1_800_000);

@@ -11,10 +11,11 @@ const COMPRESSION_SOFTNESS = 50;
  * F·(1, 0) and F·(0, 1)), then shear (the cosine between them, 0 when they cross square as cut). `toFlat` eases the
  * targets from the arranged shape to the flat pattern while the garment is sewn. With `isLimit` it instead enforces the
  * lock-up stretch along each grain, hard. The triangle is measured once and its three constraints share that measurement (a
- * block-diagonal step the many substeps converge); stretch gradients are n·d, so |∇C|² is just d².
+ * block-diagonal step); stretch gradients are n·d, so |∇C|² is just d². Each constraint carries the force it has taken up this
+ * substep (XPBD's λ, in `grain.held`) from pass to pass, so more passes converge on the fabric's own stiffness, not a stiffer one.
  */
 export function solveGrain(p: Float64Array, w: Float64Array, grain: GrainConstraints, t: number, toFlat: number, inverseStep: number, isLimit: boolean) {
-  const { triangles, restInverse: d, compliance, start, limit } = grain;
+  const { triangles, restInverse: d, compliance, start, limit, held: lambdas } = grain;
   const a = triangles[t * 3] * 3, b = triangles[t * 3 + 1] * 3, c = triangles[t * 3 + 2] * 3;
   const d00 = d[t * 4], d01 = d[t * 4 + 1], d10 = d[t * 4 + 2], d11 = d[t * 4 + 3];
   const wa = w[a / 3], wb = w[b / 3], wc = w[c / 3];
@@ -36,10 +37,17 @@ export function solveGrain(p: Float64Array, w: Float64Array, grain: GrainConstra
     const value = length - target * (isLimit ? limit[t * 2 + axis] : 1);
     if (isLimit && value <= 0) continue;
     const k1 = axis === 0 ? d00 : d01, k2 = axis === 0 ? d10 : d11, k0 = -k1 - k2;
-    const softness = isLimit ? 0 : compliance[t * 3 + axis] * inverseStep * (value < 0 ? COMPRESSION_SOFTNESS : 1);
+    const held = isLimit ? 0 : lambdas[t * 3 + axis];
+    // λ < 0 pulls (stretched), λ > 0 pushes (squashed): the side it is on picks the stiffness, as the energy's two halves do.
+    const isSquashed = held !== 0 ? held > 0 : value < 0;
+    const softness = isLimit ? 0 : compliance[t * 3 + axis] * inverseStep * (isSquashed ? COMPRESSION_SOFTNESS : 1);
     const denominator = wa * k0 * k0 + wb * k1 * k1 + wc * k2 * k2 + softness;
     if (denominator < 1e-20) continue;
-    const lambda = -value / denominator / length;
+    let change = (-value - softness * held) / denominator;
+    // Crossing from pull to push (or back) stops at zero; the next pass carries on with the other side's stiffness.
+    if (held !== 0 && (held + change) * held < 0) change = -held;
+    if (!isLimit) lambdas[t * 3 + axis] = held + change;
+    const lambda = change / length;
     const nx = (axis === 0 ? ux : vx) * lambda, ny = (axis === 0 ? uy : vy) * lambda, nz = (axis === 0 ? uz : vz) * lambda;
     p[a] += wa * k0 * nx; p[a + 1] += wa * k0 * ny; p[a + 2] += wa * k0 * nz;
     p[b] += wb * k1 * nx; p[b + 1] += wb * k1 * ny; p[b + 2] += wb * k1 * nz;
@@ -57,7 +65,9 @@ export function solveGrain(p: Float64Array, w: Float64Array, grain: GrainConstra
   const denominator = wa * (g0x * g0x + g0y * g0y + g0z * g0z) + wb * (g1x * g1x + g1y * g1y + g1z * g1z)
     + wc * (g2x * g2x + g2y * g2y + g2z * g2z) + compliance[t * 3 + 2] * inverseStep;
   if (denominator < 1e-20) return;
-  const lambda = -(cosine - start[t * 3 + 2] * (1 - toFlat)) / denominator;
+  const shearHeld = lambdas[t * 3 + 2];
+  const lambda = (-(cosine - start[t * 3 + 2] * (1 - toFlat)) - compliance[t * 3 + 2] * inverseStep * shearHeld) / denominator;
+  lambdas[t * 3 + 2] = shearHeld + lambda;
   p[a] += wa * lambda * g0x; p[a + 1] += wa * lambda * g0y; p[a + 2] += wa * lambda * g0z;
   p[b] += wb * lambda * g1x; p[b + 1] += wb * lambda * g1y; p[b + 2] += wb * lambda * g1z;
   p[c] += wc * lambda * g2x; p[c + 1] += wc * lambda * g2y; p[c + 2] += wc * lambda * g2z;
