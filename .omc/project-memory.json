@@ -155,108 +155,6 @@
   },
   "hotPaths": [
     {
-      "path": "src/lib/deel/deelBodyPiece.ts",
-      "accessCount": 1,
-      "lastAccessed": 1796905722907,
-      "type": "file"
-    },
-    {
-      "path": "src/lib/deel/deelCollarPiece.ts",
-      "accessCount": 1,
-      "lastAccessed": 1796905723110,
-      "type": "file"
-    },
-    {
-      "path": "src/lib/deel/buildDeelPattern.ts",
-      "accessCount": 1,
-      "lastAccessed": 1796905732755,
-      "type": "file"
-    },
-    {
-      "path": "src/lib/i18n/en/deelSheetText.ts",
-      "accessCount": 1,
-      "lastAccessed": 1796905776972,
-      "type": "file"
-    },
-    {
-      "path": "src/lib/i18n/mn/deelSheetText.ts",
-      "accessCount": 1,
-      "lastAccessed": 1796905777149,
-      "type": "file"
-    },
-    {
-      "path": "src/lib/deel/sheet/xmlEscape.ts",
-      "accessCount": 1,
-      "lastAccessed": 1796905808761,
-      "type": "file"
-    },
-    {
-      "path": "src/lib/deel/sheet/svgTextBlock.ts",
-      "accessCount": 1,
-      "lastAccessed": 1796905808931,
-      "type": "file"
-    },
-    {
-      "path": "src/lib/deel/sheet/svgDimension.ts",
-      "accessCount": 1,
-      "lastAccessed": 1796905809107,
-      "type": "file"
-    },
-    {
-      "path": "src/lib/deel/sheet/svgPiece.ts",
-      "accessCount": 1,
-      "lastAccessed": 1796905831919,
-      "type": "file"
-    },
-    {
-      "path": "src/lib/deel/sheet/svgSheetNotes.ts",
-      "accessCount": 1,
-      "lastAccessed": 1796905858295,
-      "type": "file"
-    },
-    {
-      "path": "src/lib/deel/sheet/deelPatternSheet.ts",
-      "accessCount": 1,
-      "lastAccessed": 1796905858470,
-      "type": "file"
-    },
-    {
-      "path": "tests/deel/deelPattern.test.ts",
-      "accessCount": 1,
-      "lastAccessed": 1796905892776,
-      "type": "file"
-    },
-    {
-      "path": "src/lib/ai/schema/deelPhotoReadingSchema.ts",
-      "accessCount": 1,
-      "lastAccessed": 1796906021024,
-      "type": "file"
-    },
-    {
-      "path": "src/lib/ai/deelPhotoPrompt.ts",
-      "accessCount": 1,
-      "lastAccessed": 1796906021256,
-      "type": "file"
-    },
-    {
-      "path": "src/lib/ai/readDeelWithClaude.ts",
-      "accessCount": 1,
-      "lastAccessed": 1796906021534,
-      "type": "file"
-    },
-    {
-      "path": "src/lib/ai/analyseDeelPhoto.ts",
-      "accessCount": 1,
-      "lastAccessed": 1796906021746,
-      "type": "file"
-    },
-    {
-      "path": "src/app/api/analyse-deel-photo/route.ts",
-      "accessCount": 1,
-      "lastAccessed": 1796906022088,
-      "type": "file"
-    },
-    {
       "path": "src/lib/i18n/en/deelGeneratorText.ts",
       "accessCount": 1,
       "lastAccessed": 1796906131877,
@@ -452,6 +350,108 @@
       "path": "tests/deel/deelGenerator.test.ts",
       "accessCount": 1,
       "lastAccessed": 1796906960530,
+      "type": "file"
+    },
+    {
+      "path": "src/lib/ai/readWithGemini.ts",
+      "accessCount": 2.9961008053842377,
+      "lastAccessed": 1796920791417,
+      "type": "file"
+    },
+    {
+      "path": "src/lib/ai/analyseTeePhoto.ts",
+      "accessCount": 1.9978821460658451,
+      "lastAccessed": 1796920805033,
+      "type": "file"
+    },
+    {
+      "path": "src/app/(main)/(home)/_components/PresetModelCards.tsx",
+      "accessCount": 1,
+      "lastAccessed": 1796921768690,
+      "type": "file"
+    },
+    {
+      "path": "example-img/17th Century Blue Deel _ Mongulai (1).jpeg",
+      "accessCount": 1,
+      "lastAccessed": 1796923391712,
+      "type": "file"
+    },
+    {
+      "path": "example-img/pattern-example.jpg",
+      "accessCount": 1,
+      "lastAccessed": 1796923392113,
+      "type": "file"
+    },
+    {
+      "path": "src/lib/deel/deelGarmentPieces.ts",
+      "accessCount": 1,
+      "lastAccessed": 1796923611894,
+      "type": "file"
+    },
+    {
+      "path": "tests/deel/deelGarmentPieces.test.ts",
+      "accessCount": 1,
+      "lastAccessed": 1796923628917,
+      "type": "file"
+    },
+    {
+      "path": "src/lib/deel/sheet/deelPieceLayout.ts",
+      "accessCount": 1,
+      "lastAccessed": 1796923665693,
+      "type": "file"
+    },
+    {
+      "path": "src/lib/deel/deelDesignOf.ts",
+      "accessCount": 1,
+      "lastAccessed": 1796923684951,
+      "type": "file"
+    },
+    {
+      "path": "src/app/(main)/deel/_features/photoFabricColours.ts",
+      "accessCount": 1,
+      "lastAccessed": 1796923685201,
+      "type": "file"
+    },
+    {
+      "path": "src/app/(main)/deel/_components/PieceLayoutPanel.tsx",
+      "accessCount": 1,
+      "lastAccessed": 1796923718319,
+      "type": "file"
+    },
+    {
+      "path": "src/types/deelFitting.ts",
+      "accessCount": 1,
+      "lastAccessed": 1796925763973,
+      "type": "file"
+    },
+    {
+      "path": "src/lib/deel/fitting/ringsToMesh.ts",
+      "accessCount": 1,
+      "lastAccessed": 1796925764249,
+      "type": "file"
+    },
+    {
+      "path": "src/lib/deel/fitting/quarterWidthAt.ts",
+      "accessCount": 1,
+      "lastAccessed": 1796925764516,
+      "type": "file"
+    },
+    {
+      "path": "src/lib/deel/fitting/tubeAlong.ts",
+      "accessCount": 1,
+      "lastAccessed": 1796925789677,
+      "type": "file"
+    },
+    {
+      "path": "src/lib/deel/fitting/deelWornMesh.ts",
+      "accessCount": 1,
+      "lastAccessed": 1796925840053,
+      "type": "file"
+    },
+    {
+      "path": "tests/deel/deelWornMesh.test.ts",
+      "accessCount": 1,
+      "lastAccessed": 1796925864601,
       "type": "file"
     }
   ],
