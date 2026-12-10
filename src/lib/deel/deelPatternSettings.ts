@@ -1,0 +1,20 @@
+/**
+ * Settings for the cuttable deel pattern. NONE of these come from the source (docs/drafting/deel.md §3 says seam
+ * allowances are not given): they are ordinary dressmaking defaults, kept here so a pattern maker can change them.
+ * TODO(pattern-maker): confirm against a deel maker's practice.
+ */
+export const DEEL_PATTERN_SETTINGS = {
+  /** Seam allowances, mm: side, underarm and sleeve seams; hem; sleeve end (the cuff is not drafted); necks; collar. */
+  allowances: { seam: 10, hem: 30, sleeveEnd: 20, neck: 10, collar: 10 },
+  /** Fit "loose": draft as if the bust were this many cm larger (more body width, deeper underarm). Assumption. */
+  looseBustEase: 8,
+  /** Side of the printed calibration square, mm. */
+  calibrationMm: 100,
+  /** Free border around the pieces on the sheet, mm. */
+  sheetMargin: 30,
+  /** Gap between the body block and the column with the collar and notes, mm. */
+  columnGap: 70,
+  /** Printable area of one A4 tile (portrait, 10 mm margins), mm. */
+  tileWidth: 190,
+  tileHeight: 277,
+} as const;

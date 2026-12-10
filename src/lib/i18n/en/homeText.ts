@@ -11,15 +11,15 @@ export const homeText = {
     anatomy: "Anatomy",
     library: "Models",
     dress: "Dresses (beta)",
-    start: "Create a pattern",
+    start: "Generate a deel pattern",
   },
   hero: {
     eyebrow: "A digital studio for Mongolian garments",
     titleTop: "Heritage,",
     titleAccent: "in new",
     titleBottom: "dimensions.",
-    lead: "Draft Mongolian garment patterns to the measurements of your own body.",
-    primary: "Create a pattern",
+    lead: "Upload a photo of a deel, give five measurements, and get a true-size pattern drafted to your body, ready to print.",
+    primary: "Generate a deel pattern",
     secondary: "Explore the models",
     stageLabel:
       "The real deel pattern: one quarter of the block unfolds over the centre fold and the shoulder fold into the whole cut.",

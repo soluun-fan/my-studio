@@ -1,5 +1,13 @@
 import type { Dictionary, Locale } from "@/types/i18n";
+import { clothStoryText as enClothStory } from "./en/clothStoryText";
+import { clothStoryText as mnClothStory } from "./mn/clothStoryText";
 import { deelText as enDeel } from "./en/deelText";
+import { deelGeneratorText as enDeelGenerator } from "./en/deelGeneratorText";
+import { deelSheetText as enDeelSheet } from "./en/deelSheetText";
+import { deelGeneratorText as mnDeelGenerator } from "./mn/deelGeneratorText";
+import { deelSheetText as mnDeelSheet } from "./mn/deelSheetText";
+import { deelFeatureText as enDeelFeature } from "./en/deelFeatureText";
+import { deelFeatureText as mnDeelFeature } from "./mn/deelFeatureText";
 import { dressText as enDress } from "./en/dressText";
 import { homeText as mnHome } from "./mn/homeText";
 import { homeStoryText as mnHomeStory } from "./mn/homeStoryText";
@@ -29,6 +37,7 @@ export function getDictionary(locale: Locale): Dictionary {
     return {
       home: enHome,
       homeStory: enHomeStory,
+      clothStory: enClothStory,
       homeCatalog: enHomeCatalog,
       studio: enStudio,
       studio3d: enStudio3d,
@@ -38,11 +47,15 @@ export function getDictionary(locale: Locale): Dictionary {
       photo: enPhoto,
       dress: enDress,
       deel: enDeel,
+      deelSheet: enDeelSheet,
+      deelGenerator: enDeelGenerator,
+      deelFeature: enDeelFeature,
       workbench: enWorkbench,
     };
   return {
     home: mnHome,
     homeStory: mnHomeStory,
+    clothStory: mnClothStory,
     homeCatalog: mnHomeCatalog,
     studio: mnStudio,
     studio3d: mnStudio3d,
@@ -52,6 +65,9 @@ export function getDictionary(locale: Locale): Dictionary {
     photo: mnPhoto,
     dress: mnDress,
     deel: mnDeel,
+    deelSheet: mnDeelSheet,
+    deelGenerator: mnDeelGenerator,
+    deelFeature: mnDeelFeature,
     workbench: mnWorkbench,
   };
 }

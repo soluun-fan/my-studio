@@ -1,4 +1,8 @@
+import type { clothStoryText } from "@/lib/i18n/en/clothStoryText";
 import type { deelText } from "@/lib/i18n/en/deelText";
+import type { deelGeneratorText } from "@/lib/i18n/en/deelGeneratorText";
+import type { deelSheetText } from "@/lib/i18n/en/deelSheetText";
+import type { deelFeatureText } from "@/lib/i18n/en/deelFeatureText";
 import type { dressText } from "@/lib/i18n/en/dressText";
 import type { homeCatalogText } from "@/lib/i18n/en/homeCatalogText";
 import type { homeStoryText } from "@/lib/i18n/en/homeStoryText";
@@ -16,6 +20,7 @@ export type Locale = "mn" | "en";
 export type Dictionary = {
   home: typeof homeText;
   homeStory: typeof homeStoryText;
+  clothStory: typeof clothStoryText;
   homeCatalog: typeof homeCatalogText;
   studio: typeof studioText;
   studio3d: typeof studio3dText;
@@ -25,5 +30,8 @@ export type Dictionary = {
   photo: typeof photoText;
   dress: typeof dressText;
   deel: typeof deelText;
+  deelSheet: typeof deelSheetText;
+  deelGenerator: typeof deelGeneratorText;
+  deelFeature: typeof deelFeatureText;
   workbench: typeof workbenchText;
 };
