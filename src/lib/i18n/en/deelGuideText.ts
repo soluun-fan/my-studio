@@ -1,0 +1,95 @@
+export const deelGuideText = {
+  help: "How do I measure?",
+  open: "Measure, cuff and sew: guide",
+  title: "Deel guide",
+  lead: "A deel takes four steps: pick the cloth and tools, measure the body, draw the pattern, cut and sew. Uran draws the pattern. This guide helps with the rest.",
+  close: "Close",
+  tabs: { measure: "Measure", cuff: "Cuff", sew: "Sew" },
+  videosTitle: "Watch and learn",
+  measure: {
+    intro: "You need a soft tape measure and a friend to help. It takes about 5 minutes.",
+    tips: [
+      "Wear thin clothes, not a coat or jumper.",
+      "Stand straight and breathe normally.",
+      "Keep the tape flat: not tight, not loose. One finger should slip under it.",
+      "Write each number down straight away.",
+    ],
+    steps: [
+      {
+        key: "neck",
+        title: "Neck",
+        how: "Wrap the tape round the bottom of the neck, where a necklace sits.",
+        why: "Sets the collar and the neckline.",
+      },
+      {
+        key: "bust",
+        title: "Bust",
+        how: "Pass the tape under the arms, over the fullest part of the chest and across the shoulder blades. Keep it level all the way round.",
+        why: "Sets how wide the deel is.",
+      },
+      { key: "wrist", title: "Wrist", how: "Wrap the tape round the wrist, over the little round bone.", why: "Sets the sleeve end and the cuff." },
+      { key: "hip", title: "Hip", how: "Wrap the tape round the widest part of the seat.", why: "Checks that the deel is not tight over the hips." },
+      {
+        key: "length",
+        title: "Deel length",
+        how: "Bend the head forward a little and feel the bone that sticks out at the back of the neck. Measure from there straight down to where the deel should end.",
+        why: "Sets how long the deel is.",
+      },
+      {
+        key: "sleeve",
+        title: "Sleeve length",
+        how: "Start at the same neck bone, go over the shoulder and down the hanging arm to the base of the thumb.",
+        why: "Sets how long the sleeve is.",
+      },
+    ],
+  },
+  cuff: {
+    intro:
+      "The cuff (нударга) is the curved piece at the end of the sleeve that covers the back of the hand. Uran does not draw it yet, so draw it on paper with these steps.",
+    steps: [
+      "Measure the sleeve end across, with its seam allowance. Example: 22 cm. Sewing takes 2 cm off in all.",
+      "Draw that line and add 2 cm at each end.",
+      "From both ends go up 8–10 cm. This decides how wide the cuff looks when it is turned back.",
+      "From the middle of the line go up 3–4 cm and mark a point. From that point go up another 12–15 cm: this is the tip of the cuff.",
+      "Join the tip to the two side points. Split each joining line into 4 equal parts.",
+      "Back side: dip in 0.8 cm at the second mark, bulge out 1–2 cm further up. Front side: dip only 0.4 cm, and keep its dip shorter than the back.",
+      "Curve the edge that joins the sleeve up 0.8 cm at its middle.",
+      "Cut it from paper first and try it on the hand. Then cut the cloth.",
+    ],
+    types: "There are three shapes: туруу, дэлбэн and цомбон. Дэлбэн is large; цомбон slopes in softly.",
+    note: "The video's maker says these are her own numbers: change them a little to suit your eye.",
+    figure: { width: "sleeve end + 2 + 2", side: "8–10", rise: "3–4", tip: "12–15", back: "back", front: "front" },
+  },
+  sew: {
+    intro: "The textbooks sew the adult deel the same way as the baby's deel (баривч). Sew every seam 1 cm in from the edge.",
+    fabricTitle: "How much cloth",
+    fabric: [
+      { width: "140 cm wide", amount: "deel length × 2 + 10 cm" },
+      { width: "75 cm wide", amount: "(deel length + 25 cm) × 3" },
+    ],
+    beforeTitle: "Before you cut",
+    before: [
+      "Lay the paper pattern on the cloth and trace round it with chalk.",
+      "Patterned cloth: fold it so the pattern matches at the shoulders, the front opening and the back centre.",
+    ],
+    stepsTitle: "Sewing order",
+    steps: [
+      "Sew the back centre and the front opening centre from the hem up. Press the seams open.",
+      "Cut the lining like the outer deel and sew it the same way.",
+      "Put outer and lining together. Sew the hem, the sides and the inner front.",
+      "Turn it right side out through the open neck. Snip the underarm curve so it lies flat.",
+      "Line the collar, turn it and sew it to the neck.",
+      "Bind the edges with trim. Sew on the buttons and loops.",
+    ],
+    tips: ["The facing inside the front opening is 6–8 cm wide.", "Cut the loop strip 0.8–1 cm longer than the button strip."],
+  },
+  videos: {
+    measure: [
+      { title: "Grade 9: drafting the Mongolian deel", by: "Teacher V. Nazerke", url: "https://www.youtube.com/watch?v=id_fbdpTHl4" },
+      { title: "Drafting a traditional women's deel", by: "Oyunjargal Dash", url: "https://www.youtube.com/watch?v=JrWvaJYjxq8" },
+    ],
+    cuff: [{ title: "Preparing a cuff, part 2", by: "withBolornaran", url: "https://www.youtube.com/watch?v=F7OoP4Mj1RE" }],
+    sew: [{ title: "Mongolian deel: sewing, pattern and design, part 1", by: "NARU", url: "https://www.youtube.com/watch?v=VFHxHObVMIA" }],
+  },
+  sources: "Measurements and sewing: textbooks «Design and Technology IX» (p.25–31) and «Design Drawing and Technology XI» (p.108–109).",
+};

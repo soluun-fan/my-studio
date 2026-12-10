@@ -3,6 +3,7 @@ import type { deelText } from "@/lib/i18n/en/deelText";
 import type { deelGeneratorText } from "@/lib/i18n/en/deelGeneratorText";
 import type { deelSheetText } from "@/lib/i18n/en/deelSheetText";
 import type { deelFeatureText } from "@/lib/i18n/en/deelFeatureText";
+import type { deelGuideText } from "@/lib/i18n/en/deelGuideText";
 import type { dressText } from "@/lib/i18n/en/dressText";
 import type { homeCatalogText } from "@/lib/i18n/en/homeCatalogText";
 import type { homeFeaturesText } from "@/lib/i18n/en/homeFeaturesText";
@@ -35,5 +36,6 @@ export type Dictionary = {
   deelSheet: typeof deelSheetText;
   deelGenerator: typeof deelGeneratorText;
   deelFeature: typeof deelFeatureText;
+  deelGuide: typeof deelGuideText;
   workbench: typeof workbenchText;
 };

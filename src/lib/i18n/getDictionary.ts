@@ -8,6 +8,8 @@ import { deelGeneratorText as mnDeelGenerator } from "./mn/deelGeneratorText";
 import { deelSheetText as mnDeelSheet } from "./mn/deelSheetText";
 import { deelFeatureText as enDeelFeature } from "./en/deelFeatureText";
 import { deelFeatureText as mnDeelFeature } from "./mn/deelFeatureText";
+import { deelGuideText as enDeelGuide } from "./en/deelGuideText";
+import { deelGuideText as mnDeelGuide } from "./mn/deelGuideText";
 import { dressText as enDress } from "./en/dressText";
 import { homeText as mnHome } from "./mn/homeText";
 import { homeStoryText as mnHomeStory } from "./mn/homeStoryText";
@@ -53,6 +55,7 @@ export function getDictionary(locale: Locale): Dictionary {
       deelSheet: enDeelSheet,
       deelGenerator: enDeelGenerator,
       deelFeature: enDeelFeature,
+      deelGuide: enDeelGuide,
       workbench: enWorkbench,
     };
   return {
@@ -72,6 +75,7 @@ export function getDictionary(locale: Locale): Dictionary {
     deelSheet: mnDeelSheet,
     deelGenerator: mnDeelGenerator,
     deelFeature: mnDeelFeature,
+    deelGuide: mnDeelGuide,
     workbench: mnWorkbench,
   };
 }
