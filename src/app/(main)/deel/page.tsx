@@ -11,8 +11,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 /** /deel: the deel pattern generator (photo → measurements → true-size pattern → print). */
-export default async function DeelPage({ searchParams }: { searchParams: Promise<{ photo?: string }> }) {
-  const { photo } = await searchParams;
+export default async function DeelPage() {
   const locale = await getLocale();
   const { deelGenerator, deelFeature, deelSheet, deel } = getDictionary(locale);
 
@@ -23,7 +22,7 @@ export default async function DeelPage({ searchParams }: { searchParams: Promise
         <h1 className="font-display text-[clamp(30px,3.2vw,44px)] leading-tight font-light tracking-[-0.01em] text-ink">{deelGenerator.title}</h1>
         <p className="mt-1 text-[15px] text-ink-2">{deelGenerator.lead}</p>
         <div className="mt-8">
-          <DeelGenerator text={{ deelGenerator, deelFeature, deelSheet, deel }} photoFromHome={photo === "home"} />
+          <DeelGenerator text={{ deelGenerator, deelFeature, deelSheet, deel }} />
         </div>
       </main>
     </div>

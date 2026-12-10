@@ -5,8 +5,12 @@ import type { Worker } from "node:worker_threads";
 const MOST_WORKERS = 4;
 /** An idle worker is kept this long (ms): a warm one drapes faster, but holds memory. */
 const IDLE_MS = 60_000;
-/** A drape takes seconds; a worker silent for this long (ms) is stuck and is replaced. Counted in checks, so the time a computer sleeps is not. */
-const STUCK_MS = 120_000;
+/**
+ * A tee drapes in seconds, but an ankle-length deel takes about 90 s on an idle machine (settle ~50 s + refine ~37 s) and
+ * passed 120 s under load, which failed it. A worker silent for this long (ms) is stuck and is replaced. Counted in checks,
+ * so the time a computer sleeps is not.
+ */
+const STUCK_MS = 300_000;
 const CHECK_MS = 2_000;
 
 /** A few server threads that drape garments (or make mannequins), started when needed and closed after a minute without work. */

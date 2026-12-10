@@ -7,18 +7,17 @@ import { photoFabricColours } from "../_features/photoFabricColours";
 import { suggestedFit } from "../_features/suggestedFit";
 import { useDeelGenerator } from "../_features/useDeelGenerator";
 import { useDeelPhoto } from "../_features/useDeelPhoto";
-import { useHomePhoto } from "../_features/useHomePhoto";
 import MeasureForm from "./MeasureForm";
 import ResultPanel from "./ResultPanel";
 import UploadPanel from "./UploadPanel";
 
-type DeelGeneratorProps = { text: Pick<Dictionary, "deelGenerator" | "deelFeature" | "deelSheet" | "deel">; photoFromHome: boolean };
+type DeelGeneratorProps = { text: Pick<Dictionary, "deelGenerator" | "deelFeature" | "deelSheet" | "deel"> };
 
 /**
  * One screen: photo and measurements on the left, the result (3D / pattern) on the right; stacked on narrow screens.
  * The AI only reads the photo's design; every line comes from the engine.
  */
-export default function DeelGenerator({ text, photoFromHome }: DeelGeneratorProps) {
+export default function DeelGenerator({ text }: DeelGeneratorProps) {
   const t = text.deelGenerator;
   const photo = useDeelPhoto();
   const generator = useDeelGenerator(text.deelSheet);
@@ -33,7 +32,6 @@ export default function DeelGenerator({ text, photoFromHome }: DeelGeneratorProp
   };
 
   const takePhoto = async (file: File) => read(await photo.choose(file));
-  useHomePhoto(photoFromHome, takePhoto);
 
   const retry = async () => {
     const reading = await photo.analyse();
@@ -56,7 +54,6 @@ export default function DeelGenerator({ text, photoFromHome }: DeelGeneratorProp
         />
         <MeasureForm
           text={t.measure}
-          isFirst={photoFromHome && !generator.result}
           values={generator.values}
           errors={generator.errors}
           fit={generator.fit}

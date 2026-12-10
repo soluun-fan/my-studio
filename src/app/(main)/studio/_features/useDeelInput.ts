@@ -20,11 +20,13 @@ export function useDeelInput() {
   const setMeasurement = (key: keyof DeelMeasurementsCm, value: number) =>
     update({ ...entry, measurements: { ...entry.measurements, [key]: value } });
 
+  const setMeasurements = (change: Partial<DeelMeasurementsCm>) => update({ ...entry, measurements: { ...entry.measurements, ...change } });
+
   const setOption = <K extends keyof DeelOptions>(key: K, value: DeelOptions[K]) =>
     update({ ...entry, options: { ...entry.options, [key]: value } });
 
   const draft = useMemo(() => draftDeel(valid), [valid]);
   const isEntryValid = deelInputSchema.safeParse(entry).success;
 
-  return { entry, valid, draft, isEntryValid, setMeasurement, setOption };
+  return { entry, valid, draft, isEntryValid, setMeasurement, setMeasurements, setOption };
 }

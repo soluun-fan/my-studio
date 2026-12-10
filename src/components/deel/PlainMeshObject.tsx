@@ -3,7 +3,7 @@
 import { useEffect, useMemo } from "react";
 import { DoubleSide } from "three";
 import type { PlainMesh } from "@/types/deelFitting";
-import { plainGeometry } from "../_features/plainGeometry";
+import { plainGeometry } from "@/lib/deel/fitting/plainGeometry";
 
 type PlainMeshObjectProps = { mesh: PlainMesh; color: string; roughness?: number };
 

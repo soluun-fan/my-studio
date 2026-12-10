@@ -27,19 +27,21 @@ export default async function StudioPage({ searchParams }: StudioPageProps) {
   const prompt = typeof params.prompt === "string" ? params.prompt.trim().slice(0, STUDIO_PROMPT_MAX_CHARS) : "";
   const photoSpec = readSpecParams(params);
   const linkedSpec = photoSpec ?? (prompt ? parsePrompt(prompt, DEFAULT_SPEC).spec : undefined);
-  const photoLook = !preset && photoSpec ? readLookParams(params) : undefined;
+  const deelFromPhoto = params.garment === "deel" && params.measure === "1";
+  const photoLook = !preset && (photoSpec || deelFromPhoto) ? readLookParams(params) : undefined;
 
   return (
     <PatternStudio
       initialSpec={preset?.spec ?? linkedSpec ?? DEFAULT_SPEC}
       initialPrompt={preset ? dictionary.studio.presets[preset.slug].prompt : prompt}
       initialLook={photoLook}
-      showPhoto={!preset && Boolean(photoSpec) && params.photo === "1"}
+      showPhoto={!preset && (Boolean(photoSpec) || deelFromPhoto) && params.photo === "1"}
       restoreSaved={!preset && !linkedSpec}
       dictionary={dictionary}
       locale={locale}
       construction={params.construction === "ruffle" ? "ruffle" : undefined}
       initialGarment={params.garment === "deel" ? "deel" : undefined}
+      measureFirst={deelFromPhoto}
     />
   );
 }

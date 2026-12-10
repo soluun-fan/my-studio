@@ -33,10 +33,10 @@ import StudioSidebar from "./StudioSidebar";
 import StudioStatusBar from "./StudioStatusBar";
 
 type StudioWorkspaceProps = {
-  initialSpec: GarmentSpec; initialPrompt: string; initialLook?: PhotoLook; showPhoto: boolean; restoreSaved: boolean; locale: Locale; initialGarment?: "deel";
+  initialSpec: GarmentSpec; initialPrompt: string; initialLook?: PhotoLook; showPhoto: boolean; restoreSaved: boolean; locale: Locale; initialGarment?: "deel"; measureFirst?: boolean;
 };
 
-export default function StudioWorkspace({ initialSpec, initialPrompt, initialLook, showPhoto, restoreSaved, locale, initialGarment }: StudioWorkspaceProps) {
+export default function StudioWorkspace({ initialSpec, initialPrompt, initialLook, showPhoto, restoreSaved, locale, initialGarment, measureFirst }: StudioWorkspaceProps) {
   const t = useDictionary();
   const studio = useStudioState(initialSpec, t.sewing);
   const analyzer = usePromptAnalyzer(studio.spec, studio.setSpec, initialPrompt);
@@ -83,7 +83,7 @@ export default function StudioWorkspace({ initialSpec, initialPrompt, initialLoo
         />
         {garment.isDeel ? (
           <DeelWorkspace
-            deel={deel}
+            deel={deel} photo={photo} measureFirst={measureFirst ?? false}
             look={{ material, dye: fabric.dye, mannequin, display: look, onMaterial: setMaterial, onDye: fabric.changeDye, onMannequin: changeMannequin, onDisplay: setLook }}
             waist={studio.spec.measurements.waist}
             viewMode={viewMode}
