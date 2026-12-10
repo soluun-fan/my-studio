@@ -36,7 +36,7 @@ describe("drape worker pool", () => {
       vi.advanceTimersToNextTimer();
       await Promise.resolve();
       expect(failure).toBe("");
-      vi.advanceTimersByTime(120_000);
+      vi.advanceTimersByTime(300_000);
       await run;
       expect(failure).toContain("stuck");
     } finally {

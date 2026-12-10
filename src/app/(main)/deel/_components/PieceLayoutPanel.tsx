@@ -6,7 +6,7 @@ import { fillTemplate } from "@/lib/i18n/fillTemplate";
 import type { DeelPieceLayout } from "@/lib/deel/sheet/deelPieceLayout";
 import type { DeelDesign } from "@/types/deelPattern";
 import type { Dictionary } from "@/types/i18n";
-import { downloadSheetSvg } from "../_features/downloadSheetSvg";
+import { downloadSheetSvg } from "@/lib/deel/sheet/downloadSheetSvg";
 
 type PieceLayoutPanelProps = { text: Dictionary["deelGenerator"]["pattern"]; download: string; layout: DeelPieceLayout; design: DeelDesign };
 

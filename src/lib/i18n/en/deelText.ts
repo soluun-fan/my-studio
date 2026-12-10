@@ -31,6 +31,8 @@ export const deelText = {
   blockNote:
     "This is the base block, not the pieces to cut. Trace the back, the outer front and the inner front from it separately: the back has no opening and takes the back neck; the front neck is 1 cm deeper than the back. Cutting on two folds needs fabric at least twice the sleeve length wide; on narrower fabric the sleeve is pieced and a gore is added to the skirt. Cuffs, facings, lining and fastenings are not part of this pattern.",
   collarTitle: "Stand collar, ½ (cut on fold)",
+  piecesTitle: "Whole pieces: back, outer front, inner front, collar",
+  piecesNote: "The cutting pieces traced off the block, with seam allowances; the download is true size (1:1). Shown in the chosen fabric colour.",
   labels: { centreFold: "centre fold", shoulderFold: "shoulder fold", waist: "waist", hip: "hip", collarFold: "fold" },
   legend: {
     cut: "Cutting line",
