@@ -1,16 +1,27 @@
+import type { ClothFit } from "./drape";
 import type { BufferGeometry, Vector3 } from "three";
 import type { PieceId } from "./pattern";
 
 /** What is shown: a dress form's bare `torso`, with its upper arms (`shoulders`) or whole arms (`full`); or the garment alone (`none`). */
 export type MannequinDisplay = "torso" | "shoulders" | "full" | "none";
-export type MannequinPose = "relaxed" | "hands_on_hips" | "crossed";
+/** How the mannequin stands: arms hanging (`relaxed` a little out, `a_pose` well out), on the hips, crossed, or mid-stride. */
+export type MannequinPose = "relaxed" | "a_pose" | "hands_on_hips" | "crossed" | "walking";
+/** Which fit map colours the garment: stretch across the grain, nearness to the fabric's lock-up stretch, or pressure on the body. */
+export type FitMap = "stretch" | "limit" | "pressure";
+/** The fit maps' values at one spot of the cloth: stretch (0.05 is 5%), share of the fabric's limit (1 at it) and pressure (Pa). */
+export type FitReading = { stretch: number; limit: number; pressure: number };
 /** A tailor's dress form on a stand, or an anatomical body (head, arms and legs). */
 export type MannequinKind = "form" | "body";
 export type MannequinGender = "female" | "male";
 /** The figure the garment is fitted on: it shapes the body the cloth drapes over. */
 export type Figure = { kind: MannequinKind; gender: MannequinGender };
-/** Everything the user picks about the mannequin. */
-export type MannequinSettings = Figure & { display: MannequinDisplay; pose: MannequinPose };
+/**
+ * What a whole body looks like: a shop mannequin with a plain egg for a head, a white sculpture or polished metal with a person's own
+ * face, or a person with skin and hair. Cloth falls the same on all of them.
+ */
+export type MannequinLook = "shop" | "sculpted" | "chrome" | "natural";
+/** Everything the user picks about the mannequin; a whole body may have its own height and upper-arm girth (cm), else what its size gives. */
+export type MannequinSettings = Figure & { display: MannequinDisplay; pose: MannequinPose; height?: number; upperArm?: number };
 
 /** One mannequin arm (m): ball joint inside the shoulder, elbow, wrist, knuckles, and limb radii. */
 export type ArmRig = {
@@ -22,8 +33,11 @@ export type ArmRig = {
   radii: { deltoid: number; bicep: number; elbow: number; forearm: number; wrist: number };
 };
 
-/** Heights (world m) the camera needs: the garment's top and bottom, and the patch its fabric close-up shows. */
-export type ViewerFrame = { topY: number; bottomY: number; detailY: number };
+/**
+ * What the camera needs to frame a garment (world m): the height of its top, its bottom and the patch its fabric close-up
+ * shows, how much of the mannequin above it belongs in the picture, and how wide it is.
+ */
+export type ViewerFrame = { topY: number; bottomY: number; detailY: number; headroom: number; width: number };
 
 export type ViewMode = "3d" | "pattern" | "split";
 
@@ -44,4 +58,8 @@ export type GarmentPart = {
   /** Seam and cut lines of the pattern, shown on the flat piece. */
   patternLines: PatternLine[];
   finish: "fabric" | "band";
+  /** How tight the cloth is at each point (0 … 1). */
+  tightness: number[];
+  /** The fit maps' values at each point, when the server measured them. */
+  fit?: ClothFit;
 };

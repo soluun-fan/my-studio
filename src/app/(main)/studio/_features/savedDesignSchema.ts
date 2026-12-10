@@ -1,5 +1,6 @@
 import { z } from "zod";
-import { GARMENT_KINDS, STUDIO_GARMENTS } from "@/lib/constants";
+import { FABRIC_PRINTS } from "@/lib/cloth/fabricPrints";
+import { COLOURWAYS_MAX, GARMENT_KINDS, STUDIO_GARMENTS } from "@/lib/constants";
 import { deelInputSchema } from "@/lib/deel/deelInputSchema";
 import { KIND_MEASUREMENT_FIELDS } from "@/lib/pattern/kindMeasurementFields";
 import type { MeasurementKey } from "@/types/pattern";
@@ -11,7 +12,14 @@ const measurement = (key: MeasurementKey) => {
   return z.number().min(Math.min(...fields.map((field) => field.min))).max(Math.max(...fields.map((field) => field.max)));
 };
 
-/** What the studio keeps in browser storage: the garment spec and the fabric colour picked by hand (null: each fabric's own colour). */
+const color = z.string().regex(/^#[0-9a-f]{6}$/i).nullable();
+/** Colours and pattern of one colourway (null: picked by nothing, so the fabric's own colour or one that stands out). */
+const dye = { fabricHex: color, print: z.enum(FABRIC_PRINTS).default("plain"), printHex: color.default(null) };
+
+/**
+ * What the studio keeps in browser storage: the garment spec, the fabric colour picked by hand (null: each fabric's own colour), the
+ * pattern with its colour (designs saved earlier have none), and every colourway with the one shown (saved earlier: just this one).
+ */
 export const savedDesignSchema = z.object({
   spec: z.object({
     kind: z.enum(STUDIO_GARMENTS).optional(),
@@ -29,7 +37,15 @@ export const savedDesignSchema = z.object({
     }),
     deel: deelInputSchema.optional(),
   }),
-  fabricHex: z.string().regex(/^#[0-9a-f]{6}$/i).nullable(),
+  ...dye,
+  colourways: z.array(z.object(dye)).max(COLOURWAYS_MAX).default([]),
+  colourway: z.number().int().min(0).default(0),
 });
 
 export type SavedDesign = z.infer<typeof savedDesignSchema>;
+
+/** The colours and pattern picked by hand, with every colourway. */
+export type PickedDye = Omit<SavedDesign, "spec">;
+
+/** One colourway: the garment's colours and pattern, picked by hand. */
+export type Colourway = SavedDesign["colourways"][number];

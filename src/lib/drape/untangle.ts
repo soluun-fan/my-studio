@@ -1,4 +1,5 @@
-import type { DrapeState, SelfContact } from "@/types/drape";
+import type { SelfContact } from "@/types/contact";
+import type { DrapeState } from "@/types/drape";
 import { cellHash } from "./cellHash";
 
 /** Most (m) two crossing parts are moved apart each time; |G| at which half of it is reached. */
@@ -35,7 +36,8 @@ function crossingLine(p: Float64Array, triangles: Uint32Array, t: number, ia: nu
  * sheets cross along, until it is gone; nothing needs to know which side was right. Points caught up in a crossing are marked
  * `tangled`, so that contact does not hold them on the wrong side. Expects the triangles to be hashed already.
  */
-export function untangle({ positions: p, previous: q, inverseMass: w, grain: { triangles }, contact }: DrapeState) {
+export function untangle({ positions: p, previous: q, inverseMass: w, contact }: DrapeState) {
+  const { triangles } = contact;
   const { edges, tangled, planes, cellSize, cellStart, entries } = contact;
   const mask = cellStart.length - 2;
   tangled.fill(0);
@@ -50,6 +52,8 @@ export function untangle({ positions: p, previous: q, inverseMass: w, grain: { t
   }
   for (let edge = 0; edge < edges.a.length; edge++) {
     const ia = edges.a[edge], ib = edges.b[edge], a = ia * 3, b = ib * 3;
+    // An edge of cloth worn underneath: where this garment crosses it, this garment's own edges cross that cloth too.
+    if (ia >= contact.own && ib >= contact.own) continue;
     const ex = p[b] - p[a], ey = p[b + 1] - p[a + 1], ez = p[b + 2] - p[a + 2];
     // Edges are shorter than a cell: the cells of three points along one cover it.
     let last0 = -1, last1 = -1;
@@ -78,6 +82,8 @@ export function untangle({ positions: p, previous: q, inverseMass: w, grain: { t
         if (w0 < 0 || w1 < 0 || w2 < 0) continue;
         // A sharp crease: triangles next to each other meet, which harms nothing.
         if (isNear(contact, ia, i0) || isNear(contact, ia, i1) || isNear(contact, ia, i2) || isNear(contact, ib, i0) || isNear(contact, ib, i1) || isNear(contact, ib, i2)) continue;
+        // Cloth worn underneath crossing itself is not this garment's to mend.
+        if (Math.min(ia, ib, i0, i1, i2) >= contact.own) continue;
         contact.isTangled = true;
         tangled[ia] = tangled[ib] = tangled[i0] = tangled[i1] = tangled[i2] = 1;
         const size = Math.sqrt(area);

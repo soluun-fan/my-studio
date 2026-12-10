@@ -41,6 +41,16 @@ describe("fabric behaviour", () => {
       expect(10 - lowest).toBeLessThan(0.7 * FABRIC_PRESETS[fabric].warpLimit);
     }, 60000);
 
+  it.each(["poplin", "silk", "jersey"] as FabricId[])("%s hangs no longer than its own stiffness allows, not the solver's 3%% more", (fabric) => {
+    const { state, points } = sheet(fabric, 0.4, 0.7);
+    points.forEach((point, i) => { if (point.y < 1e-6) state.inverseMass[i] = 0; });
+    run(state, 2);
+    const hem = points.flatMap((point, i) => (point.y > 0.7 - 1e-6 ? [10 - state.positions[i * 3 + 1]] : []));
+    const { gsm, warpStiffness } = FABRIC_PRESETS[fabric];
+    const own = ((gsm / 1000) * 9.81 * 0.7) / 2 / warpStiffness;
+    expect(hem.reduce((sum, length) => sum + length, 0) / hem.length / 0.7 - 1).toBeLessThan(own + 0.005);
+  }, 60000);
+
   it("buckles out of plane when pushed together instead of squashing like rubber", () => {
     const { state, points } = sheet("poplin", 0.3, 0.1);
     // Ends pinned 10% closer together than the cloth is long, with a whisker of out-of-plane noise to break symmetry.

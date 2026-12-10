@@ -1,5 +1,6 @@
 import type { Dictionary } from "@/types/i18n";
 import { constructionText } from "./constructionText";
+import { customizeText } from "./customizeText";
 
 export const studioText: Dictionary["studio"] = {
   construction: constructionText,
@@ -26,17 +27,7 @@ export const studioText: Dictionary["studio"] = {
     found: "Танисан",
     presets: "Эсвэл бэлэн загвараас эхлэх",
   },
-  customize: {
-    garment: "Хувцас",
-    garmentName: "Сүлжмэл подволк",
-    kinds: { tee: "Подволк", dress: "Даашинз", skirt: "Юбка", pants: "Өмд", deel: "Дээл" },
-    fit: "Тохирц",
-    neckline: "Зах",
-    seamAllowance: "Оёдлын нэмэгдэл",
-    fabric: "Даавууны өнгө",
-    fabricHint: "Зөвхөн 3D харагдацад нөлөөлнө.",
-    fabricColors: { oat: "Овъёос", white: "Цагаан", sage: "Саарал ногоон", lilac: "Голт бор", terracotta: "Тоосгон улаан", navy: "Хар хөх", indigo: "Индиго", black: "Хар" },
-  },
+  customize: customizeText,
   material: {
     label: "Даавууны төрөл",
     hint: "Зөвхөн унжилтын харагдац. Энэ эсгүүр сүлжмэл даавуунд зориулагдсан; нэхмэл даавуунд өөр эсгүүр хэрэгтэй.",
@@ -53,8 +44,14 @@ export const studioText: Dictionary["studio"] = {
     label: "Манекен",
     kind: "Төрөл",
     dressForm: "Оёдлын манекен",
-    anatomy: "Хүний бие (анатоми)",
+    anatomy: "Бүтэн бие",
     needsLegs: "Өмдийг бүтэн бие дээр өмсүүлнэ: оёдлын манекен хөлгүй.",
+    look: "Харагдац",
+    looks: { sculpted: "Цагаан баримал", shop: "Дэлгүүрийн манекен", chrome: "Хром", natural: "Хүний төрх" },
+    height: "Өндөр",
+    usualHeight: "Ердийн (170 см)",
+    upperArm: "Дээд гарын тойрог",
+    usualUpperArm: "Биеийн хэмжээгээр",
     gender: "Биеийн хэлбэр",
     female: "Эмэгтэй",
     male: "Эрэгтэй",
@@ -64,10 +61,12 @@ export const studioText: Dictionary["studio"] = {
     torsoOnly: "Зөвхөн их бие",
     fullArms: "Бүтэн гар, алга",
     noShoulders: "Зөвхөн хувцас",
-    pose: "Гарын байрлал",
+    pose: "Биеийн байрлал",
     relaxed: "Хажуу сул",
+    aPose: "А хэлбэрийн байрлал",
     handsOnHips: "Гараа ташаандаа авсан",
     crossed: "Гараа зөрүүлсэн",
+    walking: "Алхаж буй",
   },
   measure: { title: "Таны хэмжээ", hint: "Биеийн хэмжээг см-ээр. Тохирцын чөлөөг автоматаар нэмнэ.", decrease: "Багасгах", increase: "Нэмэх", unit: "см" },
   measurements: { bust: "Хөхний тойрог", chest: "Цээж", waist: "Бэлхүүс", hip: "Ташаа", length: "Хувцасны урт", sleeve: "Ханцуйн урт" },
@@ -101,6 +100,10 @@ export const studioText: Dictionary["studio"] = {
     selected: "Сонгосон:",
     explode: "Хэсгүүдийг салгах",
     assemble: "Нийлүүлэх",
+    wornUnder: "Доор нь", wornNothing: "Юу ч үгүй",
+    simulate: "Амьдаар оёх", stopSimulation: "Зогсоох", sewAgain: "Дахин оёх",
+    liveStarting: "Хэсгүүдийг байрлуулж байна…", liveSewing: "Утаснууд хэсгүүдийг татаж нийлүүлж байна", liveHint: "Даавууг чирж татна. Хажууд нь чирж эргүүлнэ.",
+    liveFailed: "Даавууг хөдөлгөж чадсангүй. Дахин оролдоно уу.",
     fitting: "Хувцсыг өмсгөж байна…", fittingFailed: "Хувцсыг өмсгөж чадсангүй.", retry: "Дахин оролдох",
     front: "Урд", side: "Хажуу", back: "Ар", reset: "Буцаах" },
   save: {

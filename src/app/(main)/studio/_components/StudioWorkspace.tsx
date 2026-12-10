@@ -1,12 +1,12 @@
 import { useCallback } from "react";
-import { DEEL_SVG_IDS } from "@/lib/constants";
 import { useDictionary } from "@/lib/i18n/useDictionary";
+import type { PhotoLook } from "@/types/fabric";
 import type { Locale } from "@/types/i18n";
 import { garmentKind } from "@/lib/pattern/garmentKind";
 import type { GarmentSpec } from "@/types/pattern";
-import { downloadDeelSvg } from "../_features/downloadDeelSvg";
 import { garmentTitle } from "../_features/garmentTitle";
 import { pieceDetails } from "../_features/pieceDetails";
+import { saveDeelSvgs } from "../_features/saveDeelSvgs";
 import { useBodyProfile } from "../_features/useBodyProfile";
 import type { SavedDesign } from "../_features/savedDesignSchema";
 import { useDesignAutosave } from "../_features/useDesignAutosave";
@@ -18,6 +18,7 @@ import { usePatternExport } from "../_features/usePatternExport";
 import { usePieceSelection } from "../_features/usePieceSelection";
 import { usePromptAnalyzer } from "../_features/usePromptAnalyzer";
 import { useStudioGarment } from "../_features/useStudioGarment";
+import { useStudioPhoto } from "../_features/useStudioPhoto";
 import { useStudioState } from "../_features/useStudioState";
 import { useTheme } from "@/lib/theme/useTheme";
 import { useViewMode } from "../_features/useViewMode";
@@ -25,19 +26,17 @@ import DeelWorkspace from "./DeelWorkspace";
 import GarmentPanel from "./GarmentPanel";
 import MeasureDialog from "./MeasureDialog";
 import PatternCanvas from "./PatternCanvas";
+import PhotoReference from "./PhotoReference";
 import PieceDetailPanel from "./PieceDetailPanel";
 import StudioHeader from "./StudioHeader";
 import StudioSidebar from "./StudioSidebar";
 import StudioStatusBar from "./StudioStatusBar";
 
-type StudioWorkspaceProps = { initialSpec: GarmentSpec; initialPrompt: string; restoreSaved: boolean; locale: Locale; initialGarment?: "deel" };
-
-const saveDeelSvgs = () => {
-  downloadDeelSvg(DEEL_SVG_IDS.block, "uran-deel-body.svg");
-  downloadDeelSvg(DEEL_SVG_IDS.collar, "uran-deel-collar.svg");
+type StudioWorkspaceProps = {
+  initialSpec: GarmentSpec; initialPrompt: string; initialLook?: PhotoLook; showPhoto: boolean; restoreSaved: boolean; locale: Locale; initialGarment?: "deel";
 };
 
-export default function StudioWorkspace({ initialSpec, initialPrompt, restoreSaved, locale, initialGarment }: StudioWorkspaceProps) {
+export default function StudioWorkspace({ initialSpec, initialPrompt, initialLook, showPhoto, restoreSaved, locale, initialGarment }: StudioWorkspaceProps) {
   const t = useDictionary();
   const studio = useStudioState(initialSpec, t.sewing);
   const analyzer = usePromptAnalyzer(studio.spec, studio.setSpec, initialPrompt);
@@ -45,20 +44,21 @@ export default function StudioWorkspace({ initialSpec, initialPrompt, restoreSav
   const exporter = usePatternExport(studio.pattern, t.pattern.print);
   const theme = useTheme();
   const { viewMode, setViewMode } = useViewMode();
-  const fabric = useFabricChoice();
+  const fabric = useFabricChoice(initialLook);
+  const photo = useStudioPhoto(showPhoto);
   const { material, setMaterial } = fabric;
-  const { mannequin, changeMannequin } = useMannequinSettings();
+  const { mannequin, changeMannequin, look, setLook } = useMannequinSettings();
   const selection = usePieceSelection();
   const { setSpec } = studio;
-  const { setFabricHex } = fabric;
+  const { setPicked } = fabric;
   const restoreDesign = useCallback(
-    (design: SavedDesign) => {
-      setSpec(design.spec);
-      setFabricHex(design.fabricHex);
+    ({ spec, ...picked }: SavedDesign) => {
+      setSpec(spec);
+      setPicked(picked);
     },
-    [setSpec, setFabricHex],
+    [setSpec, setPicked],
   );
-  const saveStatus = useDesignAutosave({ spec: studio.spec, fabricHex: fabric.pickedHex, shouldRestore: restoreSaved, onRestore: restoreDesign });
+  const saveStatus = useDesignAutosave({ spec: studio.spec, picked: fabric.picked, shouldRestore: restoreSaved, onRestore: restoreDesign });
   const details = pieceDetails(studio.pattern, selection.selectedPiece);
   const body = useBodyProfile();
   const garment = useStudioGarment(initialGarment, studio.setKind);
@@ -84,7 +84,7 @@ export default function StudioWorkspace({ initialSpec, initialPrompt, restoreSav
         {garment.isDeel ? (
           <DeelWorkspace
             deel={deel}
-            look={{ material, fabricHex: fabric.fabricHex, mannequin, onMaterial: setMaterial, onFabric: fabric.setFabricHex, onMannequin: changeMannequin }}
+            look={{ material, dye: fabric.dye, mannequin, display: look, onMaterial: setMaterial, onDye: fabric.changeDye, onMannequin: changeMannequin, onDisplay: setLook }}
             waist={studio.spec.measurements.waist}
             viewMode={viewMode}
             selection={selection}
@@ -101,17 +101,20 @@ export default function StudioWorkspace({ initialSpec, initialPrompt, restoreSav
                 mannequin={mannequin}
                 onMaterial={setMaterial}
                 onMannequin={changeMannequin}
-                fabricHex={fabric.fabricHex}
+                look={look}
+                onLook={setLook}
+                dye={fabric.dye}
+                colourways={fabric.colourways}
                 analyzer={analyzer}
                 wearer={body.profile?.wearer ?? null}
                 onKind={garment.chooseGarment}
                 onMeasurement={studio.setMeasurement}
                 onOpenMeasureDialog={body.openDialog}
                 onStyle={studio.setStyle}
-                onFabric={fabric.setFabricHex}
+                onDye={fabric.changeDye}
               />
               <div className="relative flex flex-col lg:min-h-0 lg:flex-row lg:divide-x lg:divide-line">
-                {viewMode !== "pattern" && <GarmentPanel mannequin={mannequin} material={material} spec={studio.spec} fabricHex={fabric.fabricHex} selection={selection} />}
+                {viewMode !== "pattern" && <GarmentPanel mannequin={mannequin} look={look} material={material} spec={studio.spec} dye={fabric.dye} selection={selection} />}
                 <PatternCanvas
                   pattern={studio.pattern}
                   material={material}
@@ -122,6 +125,7 @@ export default function StudioWorkspace({ initialSpec, initialPrompt, restoreSav
                   selectedPiece={selection.selectedPiece}
                   onSelectPiece={selection.selectPiece}
                 />
+                {photo && <PhotoReference photo={photo} />}
                 {details && <PieceDetailPanel details={details} onClose={() => selection.selectPiece(null)} />}
               </div>
             </div>

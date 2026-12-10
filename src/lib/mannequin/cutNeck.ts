@@ -8,7 +8,7 @@ const RISE = 0.45;
 const UNDER_CHIN = 0.012;
 const HIGHEST = 0.05;
 
-/** Takes a body's head off just under the chin; the rim left is the neck's own outline. */
+/** Takes a body's head off just under the chin; the rim left is the neck's own outline. `above` is how far (m) a place at some height and depth lies above the cut. */
 export function cutNeck(body: Surface) {
   const { positions, parts } = body;
   const slanted = (v: number) => positions[v * 3 + 1] + RISE * positions[v * 3 + 2];
@@ -17,5 +17,6 @@ export function cutNeck(body: Surface) {
   for (let v = 0; v < parts.length; v++) if (parts[v] === "head") front = Math.max(front, positions[v * 3 + 2]);
   let jaw = VIEWER.neckY + HIGHEST + UNDER_CHIN;
   for (let v = 0; v < parts.length; v++) if (parts[v] === "head" && positions[v * 3 + 2] > front * 0.5) jaw = Math.min(jaw, slanted(v));
-  return cutSurface(body, (v) => (parts[v].startsWith("arm") ? -1 : slanted(v) - jaw + UNDER_CHIN));
+  // Worked out in this order, the cut stays bit for bit where cloth has always met it.
+  return { ...cutSurface(body, (v) => (parts[v].startsWith("arm") ? -1 : slanted(v) - jaw + UNDER_CHIN)), above: (y: number, z: number) => y + RISE * z - jaw + UNDER_CHIN };
 }

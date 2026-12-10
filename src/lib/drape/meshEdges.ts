@@ -1,4 +1,4 @@
-import type { MeshEdges } from "@/types/drape";
+import type { MeshEdges } from "@/types/contact";
 
 /** Every edge of the mesh once, with the one or two triangles beside it (as offsets into `triangles`, −1 for none). */
 export function meshEdges(triangles: Uint32Array): MeshEdges {

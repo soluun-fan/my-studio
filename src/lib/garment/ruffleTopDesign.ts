@@ -1,4 +1,5 @@
 import { polylineLength } from "@/lib/pattern/polylineLength";
+import { girthAt } from "@/lib/body/girthAt";
 import type { GarmentDesign } from "@/types/garment";
 import type { Mannequin } from "@/types/mannequin";
 import type { GarmentSpec } from "@/types/pattern";
@@ -18,15 +19,16 @@ export function ruffleTopDesign(spec: GarmentSpec, mannequin: Mannequin): Garmen
     { piece: "back", edge: "neck", isAgainst: false },
     { piece: "sleeveRight", edge: "top", isAgainst: false },
   ].map((edge) => ({ ...edge, length: polylineLength(pieces.find((piece) => piece.key === edge.piece)!.edges.find((part) => part.name === edge.edge)!.points) }));
-  const length = order.reduce((sum, edge) => sum + edge.length, 0) - 0.048;
-  const band = bandPiece({ id: "waistband", length, height: 0.025, y: bodice.topY }, order);
+  const length = girthAt(mannequin.surface.positions, mannequin.surface.triangles, bodice.topY) + 2 * Math.PI * 0.005;
+  const bandHeight = 0.015;
+  const band = bandPiece({ id: "waistband", length, height: bandHeight, y: bodice.topY }, order);
   band.piece.stay = { stiffness: 50000, stretchLimit: 1.02 };
   band.piece.placement.turn = -Math.PI / 2;
   band.piece.placement.across = 1;
   const upper = band.piece.edges.find((edge) => edge.name === "top")!;
   upper.points.reverse();
   upper.isBackwards = true;
-  const ruffle = ruffleStrip(length * 2, 0.15, bodice.topY + 0.025);
+  const ruffle = ruffleStrip(length * 2, 0.15, bodice.topY + bandHeight);
   const baseKeys = [...pieces.map((piece) => piece.key), band.piece.key];
   return {
     pieces: [...pieces, band.piece, ruffle],

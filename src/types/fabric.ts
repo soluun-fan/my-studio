@@ -2,6 +2,12 @@ import type { Texture } from "three";
 
 export type FabricId = "jersey" | "poplin" | "linen" | "denim" | "wool" | "silk" | "satin";
 
+/** A cloth's pattern in its second colour. "meander" is the Mongolian alkhan khee (hammer ornament). */
+export type FabricPrint = "plain" | "stripes" | "pinstripe" | "gingham" | "tartan" | "dots" | "meander";
+
+/** A cloth's colours: its dye, its pattern and the pattern's colour (#rrggbb). */
+export type FabricDye = { hex: string; print: FabricPrint; printHex: string };
+
 /** Surface structure drawn into the fabric textures ("rib" is the 1×1 rib knit of the neckband). */
 export type FabricWeave = "knit" | "rib" | "poplin" | "linen" | "twill" | "flannel" | "silk" | "satin";
 
@@ -41,5 +47,14 @@ export type FabricPreset = {
 /** A fabric's maps as RGBA pixels, FABRIC_TEXTURE_PX square. */
 export type FabricPixels = Record<"color" | "height" | "roughness", Uint8ClampedArray<ArrayBuffer>>;
 
+/** Each map of a fabric with all its smaller versions (mip levels), largest first. */
+export type FabricMipmaps = Record<keyof FabricPixels, Uint8ClampedArray<ArrayBuffer>[]>;
+
 /** A fabric's maps ready to render, and the weave and dye they show. */
 export type FabricTextures = Record<"color" | "height" | "roughness", Texture> & { weave: FabricWeave; hex: string };
+
+/** How a garment read from a photo is made up: its fabric, and its colours where they could be seen (null: the fabric's own). */
+export type PhotoLook = { fabric: FabricId; fabricHex: string | null; print: FabricPrint; printHex: string | null };
+
+/** A garment's colours measured in a photo: the whole cloth (`plain`), and for a print its ground and the figure on it. */
+export type PhotoColours = { plain: string; ground: string; figure: string };

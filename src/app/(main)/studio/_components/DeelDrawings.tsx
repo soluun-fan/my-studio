@@ -1,6 +1,6 @@
 import { Download } from "lucide-react";
 import DeelBlockSvg from "@/components/deel/DeelBlockSvg";
-import { DEEL_SVG_IDS } from "@/lib/constants";
+import { DEEL_SVG_IDS } from "../_features/deelSvgIds";
 import { useDictionary } from "@/lib/i18n/useDictionary";
 import type { DeelDraft } from "@/types/deel";
 import { downloadDeelSvg } from "../_features/downloadDeelSvg";

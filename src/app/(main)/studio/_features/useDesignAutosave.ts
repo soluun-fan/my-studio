@@ -4,15 +4,15 @@ import { useEffect, useRef, useState } from "react";
 import { SAVED_DESIGN } from "@/lib/constants";
 import type { GarmentSpec } from "@/types/pattern";
 import { readSavedDesign } from "./readSavedDesign";
-import type { SavedDesign } from "./savedDesignSchema";
+import type { PickedDye, SavedDesign } from "./savedDesignSchema";
 import { writeSavedDesign } from "./writeSavedDesign";
 
 export type SaveStatus = "idle" | "saved" | "error";
 
 type AutosaveOptions = {
   spec: GarmentSpec;
-  /** The colour picked by hand; null while each fabric keeps its own. */
-  fabricHex: string | null;
+  /** The colours and pattern picked by hand. */
+  picked: PickedDye;
   /** False when the page opened with a preset (?model=…): the chosen model wins over the saved design. */
   shouldRestore: boolean;
   onRestore: (design: SavedDesign) => void;
@@ -23,7 +23,7 @@ type AutosaveOptions = {
  * server rendering), then saves every change after a short pause. The restore effect runs first, so the first
  * pending save is replaced by the restored design before it is written.
  */
-export function useDesignAutosave({ spec, fabricHex, shouldRestore, onRestore }: AutosaveOptions) {
+export function useDesignAutosave({ spec, picked, shouldRestore, onRestore }: AutosaveOptions) {
   const [status, setStatus] = useState<SaveStatus>("idle");
   const hasRestored = useRef(false);
 
@@ -35,9 +35,9 @@ export function useDesignAutosave({ spec, fabricHex, shouldRestore, onRestore }:
   }, [shouldRestore, onRestore]);
 
   useEffect(() => {
-    const timer = window.setTimeout(() => setStatus(writeSavedDesign({ spec, fabricHex }) ? "saved" : "error"), SAVED_DESIGN.delayMs);
+    const timer = window.setTimeout(() => setStatus(writeSavedDesign({ spec, ...picked }) ? "saved" : "error"), SAVED_DESIGN.delayMs);
     return () => window.clearTimeout(timer);
-  }, [spec, fabricHex]);
+  }, [spec, picked]);
 
   return status;
 }

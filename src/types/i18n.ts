@@ -5,6 +5,7 @@ import type { photoText } from "@/lib/i18n/en/photoText";
 import type { patternText } from "@/lib/i18n/en/patternText";
 import type { sewingText } from "@/lib/i18n/en/sewingText";
 import type { studioText } from "@/lib/i18n/en/studioText";
+import type { studio3dText } from "@/lib/i18n/en/studio3dText";
 import type { wizardText } from "@/lib/i18n/en/wizardText";
 import type { workbenchText } from "@/lib/i18n/en/workbenchText";
 
@@ -13,6 +14,7 @@ export type Locale = "mn" | "en";
 export type Dictionary = {
   home: typeof homeText;
   studio: typeof studioText;
+  studio3d: typeof studio3dText;
   sewing: typeof sewingText;
   pattern: typeof patternText;
   wizard: typeof wizardText;

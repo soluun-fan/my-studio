@@ -16,12 +16,11 @@ export default function RuffleStudy() {
         </div>
         <div className="min-w-48">
           <p className="mb-1 text-sm text-ink-2">{material.label}</p>
-          <FabricSelector value={study.material} onChange={study.setMaterial} />
+          <FabricSelector value={study.material} onChange={study.setMaterial} patternHint={text.sample} />
         </div>
       </header>
       <div className="border-b border-line px-6 py-3 text-sm text-ink-2">
         <p>{text.description}</p>
-        <p className="mt-1">{text.sample}</p>
       </div>
       <GarmentPanel {...study} construction="ruffle" />
     </main>

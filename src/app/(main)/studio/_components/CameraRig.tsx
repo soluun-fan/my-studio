@@ -1,6 +1,6 @@
 import { useFrame, useThree } from "@react-three/fiber";
 import { useEffect, useRef } from "react";
-import type { Vector3 } from "three";
+import type { PerspectiveCamera, Vector3 } from "three";
 import type { DrapedGarment } from "@/types/drape";
 import type { CameraView, ViewerFrame } from "@/types/garment3d";
 import { detailPoint } from "../_features/detailPoint";
@@ -16,23 +16,26 @@ type CameraRigProps = {
   controls: React.RefObject<OrbitTarget | null>;
 };
 
-/** Glide both the camera and its orbit centre to a garment view or a fabric surface close-up. */
+/** Glide the camera, its lens and its orbit centre to a garment view or a fabric surface close-up. */
 export default function CameraRig({ view, request, frame, garment, isExploded, controls }: CameraRigProps) {
-  const camera = useThree((state) => state.camera);
+  const aspect = useThree((state) => state.size.width / state.size.height);
   const goal = useRef<ReturnType<typeof viewerCameraPose> | null>(null);
 
   // Only the close-up follows the cloth; the other views stay put when a new garment arrives.
   const closeUp = view === "detail" && !isExploded ? garment : null;
   useEffect(() => {
-    goal.current = viewerCameraPose(view, frame, isExploded, detailPoint(closeUp, frame.detailY));
-  }, [view, request, frame, isExploded, closeUp]);
+    goal.current = viewerCameraPose(view, frame, isExploded, detailPoint(closeUp, frame.detailY), aspect);
+  }, [view, request, frame, isExploded, closeUp, aspect]);
 
-  useFrame((_, delta) => {
+  useFrame((state, delta) => {
     const destination = goal.current;
     if (!destination || !controls.current) return;
+    const camera = state.camera as PerspectiveCamera;
     const step = 1 - Math.exp(-delta * 7);
     camera.position.lerp(destination.position, step);
     controls.current.target.lerp(destination.target, step);
+    camera.fov += (destination.fov - camera.fov) * step;
+    camera.updateProjectionMatrix();
     controls.current.update();
     if (camera.position.distanceTo(destination.position) < 0.0002 && controls.current.target.distanceTo(destination.target) < 0.0002) goal.current = null;
   });

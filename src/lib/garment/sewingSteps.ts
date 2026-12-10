@@ -1,0 +1,37 @@
+import { stepDrape } from "@/lib/drape/stepDrape";
+import type { BodyPart } from "@/types/garment";
+import { armLimbs } from "./armLimbs";
+import type { layOutGarment } from "./layOutGarment";
+import { sewGarment } from "./sewGarment";
+
+/** As at a sewing table: the body of the garment is closed first, then the sleeves are set into it. Each step takes so many simulated seconds. */
+const SEWING_STEPS: { adds: BodyPart[]; uses: BodyPart[]; seconds: number }[] = [
+  { adds: ["trunk", "ring"], uses: ["trunk", "ring"], seconds: 0.6 },
+  { adds: ["armLeft", "armRight"], uses: ["trunk", "ring", "armLeft", "armRight"], seconds: 0.4 },
+];
+/** How long (simulated s) closed threads hold the pieces before they become seams. */
+const HELD_SECONDS = 0.1;
+/** Drawing pieces together needs less care than draping them: steps twice as long. */
+const SEWING_SUBSTEP = 1 / 360;
+
+/**
+ * Draws the laid-out garment together by threads along its seams, one substep at a time, and returns where its loose points
+ * end up. Yields the points and the time (simulated s) before each substep. Always sewn in plain jersey: the cloth it is meant in only matters once it hangs.
+ */
+export function* sewingSteps({ design, cut, arranged, spread, trunk, worn, mannequin: { floorY } }: ReturnType<typeof layOutGarment>): Generator<{ positions: Float64Array; elapsed: number }, Float64Array> {
+  let loose = arranged, sewnFor = 0;
+  const stages = design.sewing ?? SEWING_STEPS.filter(({ adds }) => design.pieces.some((piece) => adds.includes(piece.placement.round)))
+    .map(({ uses, seconds }) => ({ pieces: design.pieces.filter((piece) => uses.includes(piece.placement.round)).map((piece) => piece.key), seconds }));
+  for (const { pieces, seconds } of stages) {
+    const isArmless = !design.pieces.some((piece) => pieces.includes(piece.key) && piece.placement.round.startsWith("arm"));
+    const sewing = sewGarment(design, cut, loose, "jersey", seconds, (piece) => pieces.includes(piece.key), worn);
+    const form = { field: trunk, limbs: isArmless ? [] : armLimbs(spread, design.underarmY, "full"), holdsSleeves: true, floorY };
+    while (sewing.elapsed < seconds + HELD_SECONDS) {
+      yield { positions: sewing.positions, elapsed: sewnFor + sewing.elapsed };
+      stepDrape(sewing, form, SEWING_SUBSTEP);
+    }
+    loose = sewing.positions;
+    sewnFor += sewing.elapsed;
+  }
+  return loose;
+}
