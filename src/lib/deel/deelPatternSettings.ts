@@ -17,4 +17,16 @@ export const DEEL_PATTERN_SETTINGS = {
   /** Printable area of one A4 tile (portrait, 10 mm margins), mm. */
   tileWidth: 190,
   tileHeight: 277,
+  /** Hem flare (cm, DT9 p.25 range 6–10) picked from the photo's silhouette: A-line → the top of the range, straight → the bottom. */
+  flareBySilhouette: { a_line: 10, straight: 6 },
+  /** Finished depth of a straight band cuff seen in the photo, mm. Our assumption: DT11's cuffs are not transcribed yet. */
+  cuffBandDepth: 100,
+  /** Gap between pieces on the piece layout, mm. */
+  layoutGap: 80,
+  /** The worn preview (metres): points round each ring, cloth kept this far off the body, body sampled this far above and below a ring. */
+  fitting: { segments: 48, clearance: 0.012, band: 0.02, rings: 22, flatness: 0.68 },
+  /** Waist (cm) the preview's mannequin is given when none is entered: the deel draft itself never uses the waist. */
+  mannequinWaist: 76,
+  /** Height (cm) the "example measurements" button fills in, next to the source's example woman. */
+  exampleHeight: 165,
 } as const;

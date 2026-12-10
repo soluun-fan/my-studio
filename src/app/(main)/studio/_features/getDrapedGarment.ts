@@ -62,6 +62,8 @@ function placeOrder(request: DrapeRequest): Order {
 
 /** The other fabrics on the same garment and mannequin: what visitors try next, draped ahead one by one. */
 function drapeOtherFabrics(request: DrapeRequest) {
+  // A deel takes ~90 s a fabric: draping seven more ahead would hold the machine for ten minutes.
+  if (garmentKind(request.spec) === "deel") return;
   queued().forEach(([, order]) => { if (order.waiting === 0) order.cancel(); });
   (Object.keys(FABRIC_PRESETS) as FabricId[]).forEach((fabric) => placeOrder({ ...request, fabric }));
   startNext();

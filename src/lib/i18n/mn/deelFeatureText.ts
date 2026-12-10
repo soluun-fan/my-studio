@@ -21,7 +21,7 @@ export const deelFeatureText: Dictionary["deelFeature"] = {
     opening: { side_enger: "Хажуу энгэр", centre_front: "Урд голоороо", double_breasted: "Давхар энгэр", other: "Өөр", unclear: "Тодорхойгүй" },
     closure: { knot_buttons: "Сүлжмэл товч, гогцоо", buttons: "Товч", zip: "Цахилгаан", hidden: "Далд", unclear: "Тодорхойгүй" },
     sleeves: { cut_in_one: "Биетэйгээ нэг (мөргүй)", set_in: "Тусдаа оёсон", raglan: "Реглан", short: "Богино", sleeveless: "Ханцуйгүй", unclear: "Тодорхойгүй" },
-    cuff: { nudarga: "Нударгатай", plain: "Энгийн", unclear: "Тодорхойгүй" },
+    cuff: { nudarga: "Нударгатай", band: "Өргөн тууз үзүүр", plain: "Энгийн", unclear: "Тодорхойгүй" },
     waist: { sash: "Бүстэй", fitted: "Бариу", loose: "Сул", unclear: "Тодорхойгүй" },
     decorations: { piping: "Шилбэ (хөвөө)", contrast_trim: "Өөр өнгийн зах хөвөө", brocade: "Торго хээ", embroidery: "Хатгамал", none: "Байхгүй" },
   },

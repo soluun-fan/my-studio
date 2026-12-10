@@ -33,3 +33,22 @@ export type DeelPattern = {
   draftedBust: number;
   fittedWaist: boolean;
 };
+
+/** What the photo changes in the pattern: hem flare (cm, null = the source's demo value), a band cuff, a stand collar. */
+export type DeelDesign = { hemFlare: number | null; cuffBand: boolean; collar: boolean };
+
+/** Fabric colours sampled from the photo (hex): the main cloth and, if there is one, a contrasting trim. */
+export type DeelColours = { main: string; accent: string | null };
+
+/** A whole piece as it is cut (not a folded quarter), mm, for the piece layout. */
+export type DeelGarmentPiece = {
+  id: "back" | "outerFront" | "innerFront" | "collar" | "cuff";
+  net: Point[];
+  cut: Point[];
+  /** How many to cut. */
+  count: number;
+  /** Cut from the contrasting fabric. */
+  contrast: boolean;
+  /** Fold lines drawn on the piece (a folded band). */
+  folds: [Point, Point][];
+};

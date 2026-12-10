@@ -8,7 +8,7 @@ type DeelHeaderProps = { locale: Locale; label: string };
 export default function DeelHeader({ locale, label }: DeelHeaderProps) {
   return (
     <header className="sticky top-0 z-30 border-b border-line bg-paper/90 backdrop-blur-sm">
-      <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between gap-4 px-4 sm:px-8">
+      <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-4 px-4 sm:px-8">
         <div className="flex items-baseline gap-4">
           <Link href="/" className="font-display text-[28px] leading-none text-ink">
             Uran

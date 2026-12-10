@@ -12,7 +12,7 @@ export const homeStoryText: Dictionary["homeStory"] = {
     facts: [
       { label: "Өргөн A–A1", rule: "цээж ÷ 4 + 5 см" },
       { label: "Суганы гүн A1–C", rule: "эх сурвалжийн хүснэгтээс" },
-      { label: "Урт A–B", rule: "дээлийн урт + 3 см" },
+      { label: "Урт A–B", rule: "дээлийн урт" },
     ],
     unit: "см",
   },
@@ -28,7 +28,7 @@ export const homeStoryText: Dictionary["homeStory"] = {
       underarm: "A1–C · суганы гүн",
       cuff: "A2–D · ханцуйн үзүүр",
       neckDepth: "A–З · хүзүүний гүн",
-      length: "A–B · урт + 3",
+      length: "A–B · урт",
     },
     checksTitle: "Шалгалт",
     allGood: "Бүх шалгалт давлаа.",

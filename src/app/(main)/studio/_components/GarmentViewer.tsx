@@ -19,6 +19,7 @@ import { garmentFrame } from "../_features/garmentFrame";
 import type { LiveClothLink } from "../_features/LiveClothLink";
 import { useFabricTextures } from "../_features/useFabricTextures";
 import CameraRig from "./CameraRig";
+import DeelPreviewModel from "./DeelPreviewModel";
 import DepthShading from "./DepthShading";
 import PictureFrame from "./PictureFrame";
 import Turntable from "./Turntable";
@@ -108,6 +109,7 @@ export default function GarmentViewer(props: GarmentViewerProps) {
           onPick={props.onPick}
         />
       )}
+      {!live && !garment && spec.deel && body && <DeelPreviewModel deel={spec.deel} body={body} colour={dye.hex} />}
       {!live && garment?.under && scene.under && !props.isExploded && <UnderGarmentModel parts={garment.under} spec={scene.under.spec} isInspecting={isDetail} />}
       <group position-y={floorY}>
         <StudioFloor />

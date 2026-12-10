@@ -2,6 +2,8 @@
 
 import Image from "next/image";
 import { useState } from "react";
+import { AI_SETTINGS } from "@/lib/ai/aiSettings";
+import { fillTemplate } from "@/lib/i18n/fillTemplate";
 import type { Dictionary } from "@/types/i18n";
 
 type PhotoDropProps = { text: Dictionary["deelGenerator"]["photo"]; preview: string | null; onFile: (file: File) => void };
@@ -24,7 +26,7 @@ export default function PhotoDrop({ text, preview, onFile }: PhotoDropProps) {
         const file = event.dataTransfer.files[0];
         if (file) onFile(file);
       }}
-      className="relative flex min-h-[300px] cursor-pointer flex-col items-center justify-center overflow-hidden rounded-2xl border border-dashed border-line-strong bg-[var(--paper-2)] p-6 text-center transition data-[over=true]:border-gold data-[over=true]:bg-[#e9dfc9]"
+      className="relative flex min-h-[300px] sm:min-h-[420px] cursor-pointer flex-col items-center justify-center overflow-hidden rounded-2xl border border-dashed border-line-strong bg-[var(--paper-2)] p-6 text-center transition data-[over=true]:border-gold data-[over=true]:bg-[#e9dfc9]"
     >
       <input
         type="file"
@@ -47,7 +49,7 @@ export default function PhotoDrop({ text, preview, onFile }: PhotoDropProps) {
           <span className="text-[15px] text-ink">
             {text.drop} <span className="font-medium underline decoration-gold underline-offset-4">{text.choose}</span>
           </span>
-          <span className="mt-2 font-tech text-[11px] tracking-[0.1em] text-ink-3 uppercase">{text.types}</span>
+          <span className="mt-2 font-tech text-[11px] tracking-[0.1em] text-ink-3 uppercase">{fillTemplate(text.types, { mb: AI_SETTINGS.photoMaxMb })}</span>
         </>
       )}
     </label>

@@ -52,8 +52,9 @@ The engine has automated tests in `tests/drape`, `tests/garment` and `tests/clot
 - **Autosave**: the tee design (spec + fabric colours and pattern picked by hand) is kept in browser storage (`useDesignAutosave`, checked
   with `savedDesignSchema` on load); a `?model=`, `?fit=…` or `?prompt=` link wins over the saved design. Who the tee is for
   is kept apart (`useBodyProfile`); with nothing saved, the measurement dialog opens by itself.
-- **Photo reading**: `/api/analyse-tee-photo` (`src/lib/ai/`) asks Claude for style choices only, never geometry. It needs
-  `ANTHROPIC_API_KEY`; without it the home page shows a friendly message.
+- **Photo reading**: `/api/analyse-tee-photo` (`src/lib/ai/`) asks a vision model for style choices only, never geometry:
+  Claude with `ANTHROPIC_API_KEY`, else Gemini with `GEMINI_API_KEY` (`readWithGemini`, free tier, model `GEMINI_VISION_MODEL`
+  or `gemini-3.5-flash-lite`, retries Google's 503s twice), else local Ollama. The deel reader takes Claude or Gemini.
 - **i18n**: Mongolian is the default. The locale is in the `locale` cookie (`setLocale` server action). Dictionaries
   live in `src/lib/i18n/{mn,en}/`, typed by `Dictionary` in `src/types/i18n.ts`. Server components use
   `getLocale`/`getDictionary`; client components use `useDictionary` under `DictionaryProvider`. Add every new UI
@@ -71,7 +72,12 @@ The engine has automated tests in `tests/drape`, `tests/garment` and `tests/clot
   (`analyseDeelPhoto` → `readDeelWithClaude`, structured output, `ANTHROPIC_API_KEY`, model `ANTHROPIC_DEEL_MODEL` or
   `claude-opus-5-5`) reads design features only (`deelPhotoReadingSchema`); no key → `not_configured` and the user goes on
   without it. `buildDeelPattern` = `draftDeel` + fit (`fitDeelInput`) + allowances (`DEEL_PATTERN_SETTINGS`, ours, not the
-  source's) → `deelPatternSheet` (pure SVG, 1 unit = 1 mm) → SVG download and print pages (1:1 sheet, A4 tiles).
+  source's) → `deelPatternSheet` (pure SVG, 1 unit = 1 mm) → SVG download and print pages (1:1 sheet, A4 tiles). The photo also
+  sets `deelDesignOf` (flare, band cuff, collar) and the browser samples its colours (`photoFabricColours`); `deelGarmentPieces`
+  + `deelPieceLayout` show the whole pieces 1:1 in those colours (docs/drafting/deel.md §4b).
+  One screen: upload + five measurements (height sizes the mannequin) left, tabs "3D" | "pattern" right. The 3D deel is
+  `deelWornMesh` (src/lib/deel/fitting/): a parametric stand-in at the draft's widths on the studio mannequin, not a
+  drape; the studio's deel cloth drape (~86 s) can exceed the pool's 120 s stuck limit.
 - **Theming** (studio, dress, deel): one pro-CAD palette: colour tokens are CSS variables on `.uran.light` (bright,
   default) / `.uran` alone (dark graphite) in `src/app/globals.css` (`--app`, `--surface`/`-2`/`-3`, `--ink`, logo-pink `--accent` (dark plum `--accent-ink` text on it, deeper rose `--accent-strong` for pink text),
   `--select`, `--ok`/`--warn`/`--bad`, `--piece-1..5`). Use them (e.g. `bg-accent`, `var(--ink)`) rather than raw
