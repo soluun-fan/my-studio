@@ -14,6 +14,13 @@ Code cites them as `// DT9 p.25`, `// DT11 p.97`. DT11 repeats the DT9 block and
 offset, the hem flare); where the books differ, the value used lies inside both. Read on 2026-12-10 from the books' figures; the
 DT11 figure is vector art, so its curve shapes were measured from the file.
 
+**Cross-checks (owner, 2026-12-11):** two drawings sent by the owner agree with this block step for step: the Цахим Бурда
+«Монгол дээл» chart (Тч/4+3~6, Тх/4+2, Тх/4+1, Т буг+5, 7/2/6 cm underarm, 4.5/7/5 cm энгэр, R = Тх/8 with 1 cm, collar
+Тх/2 × Тх/10+1 with a 1.5 cm corner, hem 6–10 cm out and 1.5 cm up) and a slide «Монгол дээлний зохион бүтээлт» redrawing
+DT9 Fig. 2.2. No code change came from them. A third drawing, «Хүүхдийн дээл хэмжээ 1 нас» (68–80 cm tall, fixed cm: length
+46, chest quarter 17, hem quarter 22, sleeve 35, sleeve end 10, underarm 14, underarm curve 4 × 3 cm, hem 1 cm up, inner front
+hem 3 cm up, 1 cm seam allowance added), is a child's size and is not implemented: the owner chose the adult block only.
+
 **Earlier source (OYU):** Oyunjargal Dash, «Уламжлалт эмэгтэй дээлний эсгүүр хийх арга», YouTube,
 https://www.youtube.com/watch?v=JrWvaJYjxq8. The block was drafted from it until 2026-12-10; the textbooks replace it. Only the
 fitted-waist option and the hip check (not in the textbooks) still come from it (§4).
