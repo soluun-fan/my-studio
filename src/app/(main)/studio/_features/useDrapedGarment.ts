@@ -8,7 +8,7 @@ import type { MannequinSettings } from "@/types/garment3d";
 import type { MannequinMesh } from "@/types/mannequin";
 import type { GarmentSpec } from "@/types/pattern";
 import { fetchDrapedGarment } from "./fetchDrapedGarment";
-import { fetchMannequin } from "./fetchMannequin";
+import { fetchMannequin } from "@/lib/mannequin/fetchMannequin";
 
 /** What the garment is draped from: the draft, its cloth and the mannequin it is put on. */
 type Fitting = { spec: GarmentSpec; fabric: FabricId; mannequin: MannequinSettings; construction?: "ruffle"; under?: DrapeRequest["under"] };

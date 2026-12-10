@@ -9,12 +9,12 @@ import { deelTileGrid } from "../_features/deelTileGrid";
 import { downloadSheetSvg } from "../_features/downloadSheetSvg";
 import { openPrintPage } from "../_features/openPrintPage";
 
-type ExportStepProps = { text: Dictionary["deelGenerator"]["export"]; sheetText: Dictionary["deelSheet"]; sheet: DeelSheet; onRestart: () => void };
+type ExportOptionsProps = { text: Dictionary["deelGenerator"]["export"]; sheetText: Dictionary["deelSheet"]; sheet: DeelSheet };
 
 const FILE = "deel-pattern";
 
-/** Step 4: the SVG, a 1:1 PDF sheet and A4 tiles (both through the browser's "Save as PDF"). */
-export default function ExportStep({ text, sheetText, sheet, onRestart }: ExportStepProps) {
+/** The quarter sheet as A4 tiles, a 1:1 PDF sheet (both through the browser's "Save as PDF") or an SVG. */
+export default function ExportOptions({ text, sheetText, sheet }: ExportOptionsProps) {
   const [blocked, setBlocked] = useState(false);
   const tiles = deelTileGrid(sheet.width, sheet.height);
   const print = (mode: "full" | "tiles") => setBlocked(!openPrintPage(deelPrintHtml(sheet, mode, sheetText.title, sheetText)));
@@ -28,8 +28,7 @@ export default function ExportStep({ text, sheetText, sheet, onRestart }: Export
 
   return (
     <div className="max-w-[760px]">
-      <h2 className="font-display text-[34px] leading-tight font-light text-ink">{text.title}</h2>
-      <p className="mt-2 text-[15px] leading-relaxed text-ink-2">{text.lead}</p>
+      <p className="text-[14px] leading-relaxed text-ink-2">{text.lead}</p>
       <ul className="mt-6 grid gap-3">
         {options.map((option) => (
           <li key={option.label}>
@@ -50,9 +49,6 @@ export default function ExportStep({ text, sheetText, sheet, onRestart }: Export
           {text.popupBlocked}
         </p>
       )}
-      <button type="button" onClick={onRestart} className="mt-8 border-b border-ink-3 pb-0.5 text-[14px] text-ink-2 transition hover:border-gold hover:text-ink">
-        {text.restart}
-      </button>
     </div>
   );
 }

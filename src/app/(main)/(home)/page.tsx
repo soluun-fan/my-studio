@@ -41,7 +41,7 @@ export default async function HomePage() {
         <GarmentSpread text={t.homeStory.spread} shapes={shapes} points={draft.points} />
         <MeasureLab text={t.homeStory.measure} checkText={t.deel.checks} />
         <AnatomySection text={t.homeStory.anatomy} shapes={shapes} />
-        <GarmentLibrary text={t.homeCatalog.library} draft={draft} deelLabels={t.deel.labels} presetText={t.studio.presets} />
+        <GarmentLibrary text={t.homeCatalog.library} draft={draft} deelLabels={t.deel.labels} />
         <CraftSteps text={t.homeCatalog.craft} />
         <AiStudio text={t.homeCatalog.ai} photoText={t.photo} presetText={t.studio.presets} />
         <ClosingFold text={t.home.closing} shapes={shapes} foldLabel={t.homeStory.spread.foldLabel} />

@@ -1,67 +1,74 @@
 "use client";
 
+import { deelDesignOf } from "@/lib/deel/deelDesignOf";
 import type { Dictionary } from "@/types/i18n";
+import { deelColoursOf } from "../_features/deelColoursOf";
+import { photoFabricColours } from "../_features/photoFabricColours";
 import { suggestedFit } from "../_features/suggestedFit";
 import { useDeelGenerator } from "../_features/useDeelGenerator";
 import { useDeelPhoto } from "../_features/useDeelPhoto";
-import DeelStepper from "./DeelStepper";
-import ExportStep from "./ExportStep";
-import MeasureStep from "./MeasureStep";
-import PatternStep from "./PatternStep";
-import PhotoStep from "./PhotoStep";
+import MeasureForm from "./MeasureForm";
+import ResultPanel from "./ResultPanel";
+import UploadPanel from "./UploadPanel";
 
 type DeelGeneratorProps = { text: Pick<Dictionary, "deelGenerator" | "deelFeature" | "deelSheet" | "deel"> };
 
-/** Photo → measurements → pattern → print. Claude only reads the photo's design; the pattern comes from the engine. */
+/**
+ * One screen: photo and measurements on the left, the result (3D / pattern) on the right; stacked on narrow screens.
+ * The AI only reads the photo's design; every line comes from the engine.
+ */
 export default function DeelGenerator({ text }: DeelGeneratorProps) {
   const t = text.deelGenerator;
   const photo = useDeelPhoto();
   const generator = useDeelGenerator(text.deelSheet);
-  const { step, setStep, result } = generator;
-  const reachable = result ? 3 : 1;
 
-  const analyse = async () => generator.suggestFit(suggestedFit(await photo.analyse()));
-  const go = (next: number) => {
-    setStep(next);
-    window.scrollTo({ top: 0, behavior: "smooth" });
+  const read = async (chosen: Blob | null) => {
+    if (!chosen) return;
+    const url = URL.createObjectURL(chosen);
+    const [reading, colours] = await Promise.all([photo.analyse(chosen), photoFabricColours(url)]);
+    URL.revokeObjectURL(url);
+    generator.suggestFit(suggestedFit(reading));
+    generator.setLook({ design: deelDesignOf(reading), colours: deelColoursOf(colours, reading) });
+  };
+
+  const takePhoto = async (file: File) => read(await photo.choose(file));
+
+  const retry = async () => {
+    const reading = await photo.analyse();
+    generator.suggestFit(suggestedFit(reading));
+    generator.setLook((look) => ({ ...look, design: deelDesignOf(reading) }));
   };
 
   return (
-    <div className="grid gap-10">
-      <DeelStepper labels={t.steps} current={step} reachable={reachable} onPick={go} />
-      {step === 0 && (
-        <PhotoStep
+    <div className="grid items-start gap-8 lg:grid-cols-[minmax(340px,440px)_minmax(0,1fr)]">
+      <div className="grid gap-8">
+        <UploadPanel
           text={t}
           features={text.deelFeature}
           preview={photo.preview}
           status={photo.status}
           reading={photo.reading}
           error={photo.error}
-          onFile={photo.choose}
-          onAnalyse={analyse}
-          onNext={() => go(1)}
+          onFile={takePhoto}
+          onAnalyse={retry}
         />
-      )}
-      {step === 1 && (
-        <MeasureStep
-          text={t}
+        <MeasureForm
+          text={t.measure}
           values={generator.values}
           errors={generator.errors}
           fit={generator.fit}
           suggested={suggestedFit(photo.reading)}
+          canGenerate={generator.canGenerate}
+          generating={generator.generating}
           onChange={generator.setValue}
           onFit={generator.pickFit}
           onExample={generator.fillExample}
-          onBack={() => go(0)}
-          onSubmit={() => {
-            if (generator.generate()) window.scrollTo({ top: 0, behavior: "smooth" });
-          }}
+          onSubmit={generator.generate}
         />
-      )}
-      {step === 2 && result && (
-        <PatternStep text={t.pattern} checkText={text.deel.checks} sheet={result.sheet} draft={result.draft} onEdit={() => go(1)} onNext={() => go(3)} />
-      )}
-      {step === 3 && result && <ExportStep text={t.export} sheetText={text.deelSheet} sheet={result.sheet} onRestart={() => { generator.restart(); window.scrollTo({ top: 0 }); }} />}
+      </div>
+      <div className="lg:sticky lg:top-20">
+        <ResultPanel text={text} result={generator.result} look={generator.look} />
+      </div>
     </div>
   );
 }

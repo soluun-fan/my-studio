@@ -18,12 +18,12 @@ export function buildDeelPattern(
   const fitted = fitDeelInput(input, fit);
   const draft = draftDeel(fitted);
   const { A, A1, A2, B } = draft.points;
-  const collarLength = Math.max(...draft.collar.map((p) => p.x));
+  const collarLength = Math.max(...draft.collar.outline.map((p) => p.x));
 
   return {
     draft,
     pattern: {
-      pieces: [deelBodyPiece(draft, allowances), deelCollarPiece(draft.collar, allowances)],
+      pieces: [deelBodyPiece(draft, allowances), deelCollarPiece(draft.collar.outline, allowances)],
       dimensions: [
         { from: A, to: B, value: B.y - A.y, label: "length" },
         { from: A, to: A1, value: A1.x - A.x, label: "half" },

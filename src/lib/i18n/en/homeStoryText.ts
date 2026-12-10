@@ -10,7 +10,7 @@ export const homeStoryText = {
     facts: [
       { label: "Width A–A1", rule: "bust ÷ 4 + 5 cm" },
       { label: "Underarm depth A1–C", rule: "from the source's table" },
-      { label: "Length A–B", rule: "length + 3 cm" },
+      { label: "Length A–B", rule: "deel length" },
     ],
     unit: "cm",
   },
@@ -26,7 +26,7 @@ export const homeStoryText = {
       underarm: "A1–C · underarm depth",
       cuff: "A2–D · sleeve end",
       neckDepth: "A–З · neck depth",
-      length: "A–B · length + 3",
+      length: "A–B · length",
     },
     checksTitle: "Checks",
     allGood: "All checks pass.",

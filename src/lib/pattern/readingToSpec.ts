@@ -9,7 +9,8 @@ import type { GarmentSpec } from "@/types/pattern";
  * never touched. A garment the studio cannot draft ("other") opens as the closest tee.
  */
 export function readingToSpec(reading: TeePhotoReading, spec: GarmentSpec): GarmentSpec {
-  const kind = reading.garment === "other" ? "tee" : reading.garment;
+  // A deel is drafted on /deel; should one ever reach the studio it opens, like "other", as the closest tee.
+  const kind = reading.garment === "other" || reading.garment === "deel" ? "tee" : reading.garment;
   const style = { ...spec.style, fit: reading.fit.value };
 
   if (kind !== "tee") {

@@ -1,6 +1,14 @@
 export const deelText = {
   title: "Traditional women's deel",
   lead: "Sleeve cut in one with the body, no shoulder seam: the simplest deel to draft without mistakes. Type your measurements and the pattern redraws.",
+  measureDialog: {
+    title: "Your measurements first",
+    lead: "Your photo shows a deel. Every line of its pattern is calculated from these, so they come before the pattern.",
+    height: { label: "Height", hint: "Sizes the 3D mannequin" },
+    submit: "Draft my deel",
+    needAll: "Fill in all five to draft the pattern.",
+    later: "Neck and wrist keep the example values; change them on the left.",
+  },
   measurementsTitle: "Measurements",
   optionsTitle: "Choices",
   unit: "cm",

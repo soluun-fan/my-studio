@@ -6,7 +6,7 @@ import { readingCoverage } from "@/app/(main)/deel/_features/readingCoverage";
 import { suggestedFit } from "@/app/(main)/deel/_features/suggestedFit";
 import type { DeelPhotoReading } from "@/types/ai";
 
-const typed: DeelFormValues = { length: "120", sleeve: "76", bust: "92", hip: "98", neck: "36", napeToWaist: "", waistToHip: "" };
+const typed: DeelFormValues = { height: "165", length: "120", sleeve: "76", bust: "92", hip: "98", neck: "36", wrist: "", napeToWaist: "", waistToHip: "" };
 
 const reading: DeelPhotoReading = {
   isDeel: true,
@@ -20,6 +20,7 @@ const reading: DeelPhotoReading = {
   cuff: "nudarga",
   waist: "fitted",
   decorations: ["piping", "none"],
+  primaryColor: "#1f4e9c",
   summaryMn: "Энгэртэй дээл.",
   confidence: "high",
 };
@@ -31,6 +32,13 @@ describe("deel generator form", () => {
     expect(input?.measurements.bust).toBe(96.5);
     expect(input?.options.napeToWaist).toBe(42);
     expect(input?.options.waistToHip).toBe(23);
+  });
+
+  it("takes the neck's shown fallback when it is left empty, and the height for the mannequin", () => {
+    const { input, heightCm } = readDeelForm({ ...typed, neck: "" });
+    expect(input?.measurements.neck).toBe(36);
+    expect(heightCm).toBe(165);
+    expect(readDeelForm({ ...typed, height: "" }).errors).toEqual({ height: "notNumber" });
   });
 
   it("flags missing, non-numeric and out-of-range measurements and returns no input", () => {

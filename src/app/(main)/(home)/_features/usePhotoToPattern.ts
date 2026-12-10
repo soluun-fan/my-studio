@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
 import { readingToLook } from "@/lib/cloth/readingToLook";
 import { DEFAULT_SPEC } from "@/lib/constants";
+import { studioDeelHref } from "@/lib/pattern/studioDeelHref";
 import { studioSpecHref } from "@/lib/pattern/studioSpecHref";
 import { readingToSpec } from "@/lib/pattern/readingToSpec";
 import { keepStudioPhoto } from "@/lib/photo/keepStudioPhoto";
@@ -18,7 +19,7 @@ type Status = "idle" | "reading" | "opening";
 /**
  * Home "photo → pattern" card: a photo or a description goes in; the AI reads the garment and the studio opens with its
  * pattern, draped in the photo's fabric and colours, the photo beside it. A picture of a garment Uran does not draft stops with a
- * link to the closest tee.
+ * link to the closest tee. A deel opens as the studio's deel, which asks for the body's measurements first.
  */
 export function usePhotoToPattern() {
   const router = useRouter();
@@ -60,7 +61,8 @@ export function usePhotoToPattern() {
     }
     const { reading } = result.data;
     const [colours, isKept] = await Promise.all([photoColours(picture, reading.garmentBox), keepStudioPhoto(picture)]);
-    const href = studioSpecHref(readingToSpec(reading, DEFAULT_SPEC), readingToLook(reading, colours), isKept);
+    const look = readingToLook(reading, colours);
+    const href = reading.garment === "deel" ? studioDeelHref(look, isKept) : studioSpecHref(readingToSpec(reading, DEFAULT_SPEC), look, isKept);
     if (request.current !== controller) return;
     if (reading.garment !== "other") return open(href);
     setStatus("idle");
