@@ -360,3 +360,31 @@ Limits: fixed female/default-size construction study; not fit validated and not 
 Folds/pleats are supported as data and tested on cloth fixtures; there is no pleat editing UI or cuff preset.
 Flat and finished shapes are inspectable. Stages 4–6 were not implemented in that session.
 The extra band-contact work costs computation; do not describe this as an interactive live solver.
+
+## Dots on the cloth, and cloth that hangs too long (2026-12-10)
+
+The owner: folds, density and above all the look are not like real garments. Compared with photos of plain worn tees
+(Unsplash: front, three-quarter, oversized) and with the CLO frames in `docs/research/images/clo3d/`.
+- **A grid of dots over every garment (fixed).** three.js r187 softens shadows with five samples turned by a per-pixel noise,
+  meant to be blended over frames (TAA) that this viewer never blends. Where cloth half shades itself the noise showed as a
+  halftone grid. `steadyShadowFilter` (run by `StudioLights` before any material compiles) samples one fixed 16-point disk instead.
+  Checked in `tests/garment/steadyShadowFilter.test.ts`; with it the soft vertical folds that the dots hid can be seen.
+- **Fabric maps from afar (fixed).** The GPU's own mip levels average 2×2 pixels; jersey's 0.8 mm wales do not fit 1 mm pixels and
+  9% of their relief stayed as a beat. `fabricMipmaps` (fabric worker, 0.11 s a fabric) smooths each level first: 0.5%.
+  `tests/garment/fabricMipmaps.test.ts`. The close-up still shows the knit.
+- **The default woman has a belly ahead of her bust.** With the shared default measurements (96/82/98) her front is 20.2 cm
+  forward at the waist and 18.7 cm at the bust, so a slim tee clings to the belly and looks pregnant from the side. It follows
+  from a waist only 14 cm under the bust; not a cloth fault. A woman's own measurements change it.
+- **Found, not kept: the cloth hangs too long.** One pass over the grain constraints a substep leaves cloth stretched by its own
+  weight far beyond its numbers: the regular jersey tee's front 3–5.5% where 160 g/m² on 250 N/m gives 0.25% (error grows as
+  stiffness × substep² / mass, so the fine cloth is worst). Carrying each constraint's λ from pass to pass (`grain.held`, XPBD) with
+  16 passes on the fine cloth gives 0.9% and a hem 1.6 cm higher, for about 7 s more a drape. Also: the fine stage runs 0.4 s and the
+  sewing ramp is 0.4 s, so the fine cloth reaches its cut lengths only on its last substep and never rests at them. Both cures bring
+  the cloth to its true length, and both pull the slim V-neck tee into the woman's armpit: 8–47 crossings at x ±0.165, y 1.24–1.27
+  (front and back bodice at the side seam, pinched between arm and side), 2 on the silk dress, up to 24 on denim trousers. So the
+  armpit pinch must be solved first. Seen in a section at y 1.255 (left side, 18 crossings with both changes): in the wedge between
+  the side of the chest and the sleeve's inner wall (about 1.5 cm), the back bodice and its turned-in allowance buckle and fold onto
+  themselves, and self-contact lets the fold pass through. Next: make self-contact hold in that wedge, then take the 16 passes. Softer and harder squashing (50× → 10× → 1×) changes little to look at; 10× gave 47 there.
+- **Folds prefer the mesh, measured at 7.5 mm:** strips cut 30–45° to the grain droop 69.7° where the elastica gives 75.4° (0°: 74.9°).
+  More lattice jitter (0.08 → 0.5) changes nothing; only an irregular mesh would.
+- The raking main light stays (agreed 2026-12-08). Real product photos are lit more from the front; not changed.

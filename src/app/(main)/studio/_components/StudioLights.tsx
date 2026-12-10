@@ -3,7 +3,11 @@
 import { Environment, Lightformer } from "@react-three/drei";
 import { useRef } from "react";
 import type { Group } from "three";
+import { steadyShadowFilter } from "../_features/steadyShadowFilter";
 import { useLightsFollowView } from "../_features/useLightsFollowView";
+
+// Before any material of the viewer is compiled.
+steadyShadowFilter();
 
 /**
  * A photo studio that turns with the viewer: one large main light from the upper left rakes across the cloth, so every fold has a lit and
