@@ -21,6 +21,11 @@ DT9 Fig. 2.2. No code change came from them. A third drawing, «Хүүхдийн
 46, chest quarter 17, hem quarter 22, sleeve 35, sleeve end 10, underarm 14, underarm curve 4 × 3 cm, hem 1 cm up, inner front
 hem 3 cm up, 1 cm seam allowance added), is a child's size and is not implemented: the owner chose the adult block only.
 
+**Owner's chart (2026-12-11), used:** a hand-drawn deel chart adds room С3 = 3–5 cm to the wrist: sleeve end A2–D = Тбуг + С3
+and underarm A1–C = Тбуг + С3 + 5 cm (the textbooks use Тбуг and Тбуг + 5). It is the option `sleeveEase` (0–5 cm, default 4;
+0 gives the textbooks). Its other values agree with the block: Тц/4 + 5, энгэр width Тх/4 + 2–3, энгэр start 10–12 cm by the
+neck, hem Тц/4 + 5 + 8–10 cm, neck circle with the 1 cm front drop, collar rising 1 cm at the front.
+
 **Earlier source (OYU):** Oyunjargal Dash, «Уламжлалт эмэгтэй дээлний эсгүүр хийх арга», YouTube,
 https://www.youtube.com/watch?v=JrWvaJYjxq8. The block was drafted from it until 2026-12-10; the textbooks replace it. Only the
 fitted-waist option and the hip check (not in the textbooks) still come from it (§4).
@@ -50,8 +55,8 @@ One quarter is drawn: A–B is the centre, A–A2 the shoulder fold (front and b
 1. **A–B = Уд.** No addition.
 2. **A–A2 = Ух** along the shoulder fold.
 3. **A–A1 = Тч/4 + 3–6 cm**, square down from A1 to the hem (side line). Maker's choice; demo 5 cm.
-4. **A1–C = Тбуг + 5 cm** down the side line (underarm).
-5. **A2–D = Тбуг**, square down from A2 (sleeve end). Join D–C (sleeve underarm line).
+4. **A1–C = Тбуг + 5 cm** down the side line (underarm); + С3 with the owner's chart.
+5. **A2–D = Тбуг**, square down from A2 (sleeve end); + С3 with the owner's chart. Join D–C (sleeve underarm line).
 6. **Underarm curve.** C–C1 = 7 cm along C–D; C–C2 = 6 cm down the side line; C–C3 = 2 cm (DT9), 2–3 cm (DT11) towards the
    middle of C1–C2. Curve C1–C3–C2.
 7. **Hem.** Square out from B. The side seam ends 6–10 cm (DT9), 6–12 cm (DT11) out from the side line, **1.5 cm above the hem

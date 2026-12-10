@@ -23,8 +23,10 @@ export function draftDeel({ measurements, options }: DeelInput): DeelDraft {
   const A1 = { x: bust * 2.5 + options.bodyEase * 10, y: 0 }; // DT9 p.25, DT11 p.97: bust ÷ 4 + 3–6 cm
   const A2 = { x: sleeve * 10, y: 0 }; // DT9 p.25: sleeve measured from the nape, laid off from A
   const B = { x: 0, y: length * 10 }; // DT9 p.25, DT11 p.97
-  const C = { x: A1.x, y: wrist * 10 + DEEL_RULES.underarmBelowWrist }; // DT9 p.25: wrist + 5 cm
-  const D = { x: A2.x, y: wrist * 10 }; // DT9 p.25: sleeve end = wrist
+  // DT9 p.25: sleeve end = wrist, underarm = wrist + 5 cm; the owner's chart adds С3 (3–5 cm) room to the wrist in both.
+  const sleeveEnd = (wrist + options.sleeveEase) * 10;
+  const C = { x: A1.x, y: sleeveEnd + DEEL_RULES.underarmBelowWrist };
+  const D = { x: A2.x, y: sleeveEnd };
   const C1 = towards(C, D, DEEL_RULES.underarmSleeveLeg);
   const C2 = { x: C.x, y: C.y + DEEL_RULES.underarmSideLeg };
   const C3 = towards(C, { x: (C1.x + C2.x) / 2, y: (C1.y + C2.y) / 2 }, DEEL_RULES.underarmDepth);

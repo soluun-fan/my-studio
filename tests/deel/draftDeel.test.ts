@@ -18,8 +18,10 @@ describe("deel base block, textbook numbers (DT9 p.25 Fig. 2.2, DT11 p.97 Fig. 2
     expect(points.A1.x).toBeCloseTo(920 / 4 + 50, 6); // bust ÷ 4 + 5 cm (3–6)
     expect(points.B.y).toBeCloseTo(1200, 6); // length, no addition
     expect(points.A2.x).toBeCloseTo(760, 6); // sleeve from the nape
-    expect(points.C.y).toBeCloseTo(160 + 50, 6); // wrist + 5 cm
-    expect(points.D.y).toBeCloseTo(160, 6); // sleeve end = wrist
+    expect(points.C.y).toBeCloseTo(160 + 40 + 50, 6); // wrist + С3 + 5 cm (owner's chart, С3 = 4 cm)
+    expect(points.D.y).toBeCloseTo(160 + 40, 6); // sleeve end = wrist + С3
+    const { C, D } = draftDeel({ ...DEEL_DEMO_INPUT, options: { ...DEEL_DEMO_INPUT.options, sleeveEase: 0 } }).points;
+    expect([C.y, D.y]).toEqual([160 + 50, 160]); // DT9 p.25: wrist + 5 cm, sleeve end = wrist
   });
 
   it("draws the underarm 7 cm along the sleeve, 6 cm down the side, 2 cm deep", () => {
@@ -114,6 +116,7 @@ describe("deel draft invariants", () => {
         fittedWaist: fc.boolean(),
         bodyEase: fc.double({ min: 3, max: 6, noNaN: true }),
         hemFlare: fc.double({ min: 6, max: 12, noNaN: true }),
+        sleeveEase: fc.double({ min: 0, max: 5, noNaN: true }),
         napeToWaist: fc.double({ min: 38, max: 46, noNaN: true }),
         waistToHip: fc.double({ min: 18, max: 26, noNaN: true }),
       }),
@@ -129,7 +132,7 @@ describe("deel draft invariants", () => {
   });
 
   it("warns when the энгэр cannot meet the underarm level (a wrist small for the bust)", () => {
-    const flat = draftDeel({ ...DEEL_DEMO_INPUT, measurements: { ...DEEL_DEMO_INPUT.measurements, bust: 140, wrist: 12 } });
+    const flat = draftDeel({ measurements: { ...DEEL_DEMO_INPUT.measurements, bust: 140, wrist: 12 }, options: { ...DEEL_DEMO_INPUT.options, sleeveEase: 0 } });
     expect(flat.checks.find((check) => check.id === "enger_room")?.passed).toBe(false);
   });
 

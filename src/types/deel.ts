@@ -15,6 +15,8 @@ export type DeelOptions = {
   fittedWaist: boolean;
   bodyEase: number;
   hemFlare: number;
+  /** С3: room added to the wrist at the sleeve end and the underarm (owner's chart, 3–5 cm; 0 = the textbooks). */
+  sleeveEase: number;
   napeToWaist: number;
   waistToHip: number;
 };

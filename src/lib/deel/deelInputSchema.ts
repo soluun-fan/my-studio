@@ -21,6 +21,7 @@ export const deelInputSchema = z.object({
     fittedWaist: z.boolean(),
     bodyEase: cm(3, 6).default(demoOptions.bodyEase),
     hemFlare: cm(6, 12).default(demoOptions.hemFlare),
+    sleeveEase: cm(0, 5).default(demoOptions.sleeveEase),
     napeToWaist: cm(30, 55),
     waistToHip: cm(15, 30),
   }),

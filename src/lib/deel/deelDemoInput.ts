@@ -6,5 +6,5 @@ import type { DeelInput } from "@/types/deel";
  */
 export const DEEL_DEMO_INPUT: DeelInput = {
   measurements: { length: 120, sleeve: 76, bust: 92, hip: 98, neck: 36, wrist: 16 },
-  options: { fittedWaist: false, bodyEase: 5, hemFlare: 7, napeToWaist: 42, waistToHip: 23 },
+  options: { fittedWaist: false, bodyEase: 5, hemFlare: 7, sleeveEase: 4, napeToWaist: 42, waistToHip: 23 },
 };

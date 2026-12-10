@@ -24,6 +24,7 @@ export const deelText = {
     fittedWaist: { label: "Fitted waist", hint: "1 cm in at the waist, for a slim waist under the sash" },
     bodyEase: { label: "Body ease (A–A1 = bust ÷ 4 + this)", hint: "3–6 cm" },
     hemFlare: { label: "Hem flare at the side", hint: "6–12 cm out from the side line" },
+    sleeveEase: { label: "Sleeve room (С3)", hint: "Added to the wrist: sleeve end = wrist + С3, underarm = wrist + С3 + 5. 3–5 cm, 0 = the textbooks" },
     napeToWaist: { label: "Back neck to waist", hint: "Usually 40–43 cm" },
     waistToHip: { label: "Waist to hip", hint: "Usually 23–24 cm" },
   },
