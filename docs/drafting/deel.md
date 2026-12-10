@@ -103,3 +103,10 @@ end's width × `cuffBandDepth` (10 cm, folded): **our assumption** until DT11's 
 The cuff (нударга), buttons and loops (товч, шилбэ, гогцоо), facings (хажлага), side slits and the sash: `TODO(pattern-maker)`.
 DT11 also gives modelled variants of the block (Fig. 2.1.2–2.1.5: other энгэр shapes, round and square collars, a set-in
 sleeve); they are not implemented.
+
+## 6. Studio guide (text only, not drafted)
+
+The studio's «Дээлийн гарын авлага» (`DeelGuide`) explains measuring (DT9 table 2.3), drawing a cuff by hand and the sewing
+order (DT9 p.27–31, DT11 p.108–109) in plain words. Its cuff steps come from withBolornaran, «Нударга бэлтгэх заавар парт 2»,
+YouTube, https://www.youtube.com/watch?v=F7OoP4Mj1RE (her own numbers, she says, to adjust by eye). They are instructions for
+paper, not geometry: the engine still draws no cuff (§5).

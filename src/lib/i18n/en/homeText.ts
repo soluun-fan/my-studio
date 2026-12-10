@@ -36,11 +36,6 @@ export const homeText = {
     loupe: "Point A · centre and shoulder folds",
     caption: "Women's deel · OYU method · bust 92 cm",
   },
-  closing: {
-    title: "Turn your vision",
-    titleAccent: "into a real garment.",
-    lead: "Build the future of Mongolian clothing with Uran.",
-  },
   footer: {
     tagline: "A digital studio for Mongolian garments. Every pattern is calculated from your measurements.",
     studioTitle: "Studio",

@@ -13,12 +13,12 @@ export const deelText = {
   optionsTitle: "Choices",
   unit: "cm",
   fields: {
-    length: { label: "Deel length", hint: "From the nape (where the neck meets the spine) down to the length you want" },
-    sleeve: { label: "Sleeve length", hint: "From the nape, over the shoulder point, to the base of the thumb" },
-    bust: { label: "Bust", hint: "Over the bust points and the shoulder blades, under the arms" },
-    hip: { label: "Hip", hint: "Round the fullest part of the seat" },
-    neck: { label: "Neck", hint: "Round the neck through the collarbone points and the base of the neck" },
-    wrist: { label: "Wrist", hint: "Round the wrist over the wrist bone" },
+    length: { label: "Deel length", hint: "From the bone at the back of the neck straight down to where the deel ends" },
+    sleeve: { label: "Sleeve length", hint: "From the same neck bone, over the shoulder, to the base of the thumb" },
+    bust: { label: "Bust", hint: "Under the arms, round the fullest part of the chest" },
+    hip: { label: "Hip", hint: "Round the widest part of the seat" },
+    neck: { label: "Neck", hint: "Round the bottom of the neck, where a necklace sits" },
+    wrist: { label: "Wrist", hint: "Over the little round wrist bone" },
   },
   options: {
     fittedWaist: { label: "Fitted waist", hint: "1 cm in at the waist, for a slim waist under the sash" },
@@ -50,7 +50,8 @@ export const deelText = {
   invalid: "Some entries are outside the usual range. The pattern shows the last valid entries.",
   noAllowance:
     "The textbooks cut on these lines and sew 1 cm in from the edge. They do not say whether the adult block already includes that 1 cm: check with a muslin.",
-  source: "Method: school textbooks “Design and Technology IX” (p.25) and “Design Drawing and Technology XI” (p.97). Fitted waist and hip check: Oyunjargal Dash.",
+  source:
+    "Method: school textbooks “Design and Technology IX” (p.25) and “Design Drawing and Technology XI” (p.97). Fitted waist and hip check: Oyunjargal Dash.",
   download: "Download SVG (1:1)",
   card: {
     label: "Traditional women's deel",
