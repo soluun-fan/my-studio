@@ -17,7 +17,7 @@ export async function readWithClaude(photo: EncodedPhoto, apiKey: string, signal
       signal,
       body: JSON.stringify({
         model: process.env.ANTHROPIC_VISION_MODEL?.trim() || "claude-haiku-5-5",
-        max_tokens: 512,
+        max_tokens: 1024,
         system: TEE_PHOTO_PROMPT,
         tools: [{ name: "report_garment", description: "Report the garment read from the photo.", input_schema: z.toJSONSchema(teePhotoReadingSchema) }],
         tool_choice: { type: "tool", name: "report_garment" },

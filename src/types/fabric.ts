@@ -52,3 +52,9 @@ export type FabricMipmaps = Record<keyof FabricPixels, Uint8ClampedArray<ArrayBu
 
 /** A fabric's maps ready to render, and the weave and dye they show. */
 export type FabricTextures = Record<"color" | "height" | "roughness", Texture> & { weave: FabricWeave; hex: string };
+
+/** How a garment read from a photo is made up: its fabric, and its colours where they could be seen (null: the fabric's own). */
+export type PhotoLook = { fabric: FabricId; fabricHex: string | null; print: FabricPrint; printHex: string | null };
+
+/** A garment's colours measured in a photo: the whole cloth (`plain`), and for a print its ground and the figure on it. */
+export type PhotoColours = { plain: string; ground: string; figure: string };
