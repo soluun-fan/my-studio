@@ -23,7 +23,7 @@ type StudioHeaderProps = {
   viewMode: ViewMode;
   onViewMode: (mode: ViewMode) => void;
   onToggleTheme: () => void;
-  onDownloadSvg?: () => void;
+  onDownloadSvg: () => void;
   /** Left out when the garment has no tiled print (the deel): the print button and menu item are hidden. */
   onPrint?: () => void;
 };
@@ -34,11 +34,7 @@ export default function StudioHeader(props: StudioHeaderProps) {
   const studio = useDictionary().studio;
   const t = studio.header;
   const m = studio.menus;
-  const { onPrint, onDownloadSvg } = props;
-  const exportItems = [
-    ...(onDownloadSvg ? [{ label: m.exportSvg, onSelect: onDownloadSvg }] : []),
-    ...(onPrint ? [{ label: m.printPdf, onSelect: onPrint }] : []),
-  ];
+  const { onPrint } = props;
   const menus: MenuSpec[] = [
     { label: m.project, items: [{ label: m.home, onSelect: () => router.push("/") }, { label: m.dressStudio, onSelect: () => router.push("/dress") }] },
     {
@@ -50,7 +46,7 @@ export default function StudioHeader(props: StudioHeaderProps) {
         { label: m.darkTheme, checked: props.isDark, separatorBefore: true, onSelect: props.onToggleTheme },
       ],
     },
-    ...(exportItems.length ? [{ label: m.export, items: exportItems }] : []),
+    { label: m.export, items: [{ label: m.exportSvg, onSelect: props.onDownloadSvg }, ...(onPrint ? [{ label: m.printPdf, onSelect: onPrint }] : [])] },
   ];
 
   const brand = (
@@ -63,17 +59,16 @@ export default function StudioHeader(props: StudioHeaderProps) {
 
   const right = (
     <>
+      <Link href="/studio?construction=ruffle" className="rounded-md border border-line px-2 py-1 text-[12px] text-ink hover:bg-surface-2">{studio.construction.title}</Link>
       <SaveStatus status={props.saveStatus} />
       <ToolButton label={props.isDark ? t.light : t.dark} onClick={props.onToggleTheme}>
         {props.isDark ? <Sun className="size-4" aria-hidden /> : <Moon className="size-4" aria-hidden />}
       </ToolButton>
-      {onDownloadSvg && (
-        <span className="hidden sm:flex">
-          <ToolButton label={t.svg} onClick={onDownloadSvg}>
-            <Download className="size-4" aria-hidden />
-          </ToolButton>
-        </span>
-      )}
+      <span className="hidden sm:flex">
+        <ToolButton label={t.svg} onClick={props.onDownloadSvg}>
+          <Download className="size-4" aria-hidden />
+        </ToolButton>
+      </span>
       {onPrint && (
         <button type="button" onClick={onPrint} aria-label={t.print} className="flex h-7 items-center gap-1.5 rounded-md bg-accent px-3 text-[12px] font-semibold text-accent-ink hover:brightness-110">
           <Printer className="size-3.5" aria-hidden />

@@ -1,5 +1,5 @@
 import { Worker } from "node:worker_threads";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { DEFAULT_SPEC } from "@/lib/constants";
 import { DrapeWorkerPool } from "@/app/(main)/studio/_features/DrapeWorkerPool";
 import type { DrapeRequest } from "@/types/drape";
@@ -23,5 +23,24 @@ describe("drape worker pool", () => {
     await expect(pool.run(request("wool"))).rejects.toThrow("torn");
     expect(pool.free).toBe(pool.size);
     expect(await pool.run(request("silk"))).toBe("silk");
+  });
+
+  it("gives up on a thread that stays silent, but not because the computer slept meanwhile", async () => {
+    vi.useFakeTimers({ toFake: ["setInterval", "clearInterval", "setTimeout", "clearTimeout", "Date"] });
+    try {
+      const pool = new DrapeWorkerPool<DrapeRequest>(() => new Worker("require('node:worker_threads').parentPort.on('message', () => {});", { eval: true }));
+      let failure = "";
+      const run = pool.run(request("silk")).catch((error: Error) => { failure = error.message; });
+      // Asleep for an hour: the clock jumps and whatever timer was due rings once.
+      vi.setSystemTime(Date.now() + 3_600_000);
+      vi.advanceTimersToNextTimer();
+      await Promise.resolve();
+      expect(failure).toBe("");
+      vi.advanceTimersByTime(120_000);
+      await run;
+      expect(failure).toContain("stuck");
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });

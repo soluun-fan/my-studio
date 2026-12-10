@@ -14,7 +14,7 @@ export function loadBodyModel(gender: MannequinGender): { model: BodyModel; tape
   if (known) return known;
   const file = readFileSync(path.join(process.cwd(), "public", "body", `${gender}.bin`));
   const model = parseBodyFile(file.buffer.slice(file.byteOffset, file.byteOffset + file.byteLength) as ArrayBuffer);
-  const body = { model, tape: { torso: regionTriangles(model, ["torso"]), seat: regionTriangles(model, ["torso", "legLeft", "legRight"]) } };
+  const body = { model, tape: { torso: regionTriangles(model, ["torso"]), seat: regionTriangles(model, ["torso", "legLeft", "legRight"]), arm: regionTriangles(model, ["armLeft"]) } };
   loaded.set(gender, body);
   return body;
 }

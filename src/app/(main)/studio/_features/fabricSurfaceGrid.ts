@@ -1,5 +1,6 @@
 import { FABRIC_TEXTURE_PX, FABRIC_TILE_MM } from "@/lib/constants";
 import type { FabricWeave } from "@/types/fabric";
+import { evenTone } from "./evenTone";
 import { fabricSurfaceAt } from "./fabricSurfaceAt";
 
 export type FabricSurfaceGrid = { tone: Float32Array; weft: Float32Array; height: Uint8ClampedArray; rough: Uint8ClampedArray };
@@ -31,6 +32,7 @@ export function fabricSurfaceGrid(weave: FabricWeave): FabricSurfaceGrid {
       grid.rough[i] = 255 * surface.rough;
     }
   }
+  grid.tone = evenTone(grid.tone, size, mmPerPixel);
   grids.set(weave, grid);
   return grid;
 }

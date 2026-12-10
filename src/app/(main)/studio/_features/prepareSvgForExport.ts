@@ -2,7 +2,7 @@ import type { DraftedPattern } from "@/types/pattern";
 import { cleanSvgClone } from "./cleanSvgClone";
 
 /** Serialises the canvas SVG at true scale (1 unit = 1 cm) with print-safe colours. */
-export function prepareSvgForExport(svg: SVGSVGElement, pattern: Pick<DraftedPattern, "width" | "height">): string {
+export function prepareSvgForExport(svg: SVGSVGElement, pattern: DraftedPattern): string {
   const clone = cleanSvgClone(svg);
   clone.setAttribute("xmlns", "http://www.w3.org/2000/svg");
   clone.setAttribute("width", `${pattern.width.toFixed(2)}cm`);

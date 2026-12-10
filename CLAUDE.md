@@ -2,7 +2,7 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-Uran: a parametric sewing-pattern studio (knit tee) with a 2D pattern canvas and a 3D garment preview.
+Uran: a parametric sewing-pattern studio with a 2D pattern canvas and a shared 3D garment engine.
 
 Stack: Next.js 16 (App Router, Turbopack) · React 19 · TypeScript · Tailwind v4 · zod · three.js via
 @react-three/fiber + drei · lucide-react. shadcn/ui is planned but not installed yet. Next 16 has breaking
@@ -19,36 +19,34 @@ npm test            # Vitest (dress engine, tee drape)
 npm run shots -- <label> [url]   # tee screenshots into shots/<label>/ (app must be running)
 ```
 
-The tee studio has no tests yet: its geometry changes are checked by running the TS files directly with Node's type
-stripping (after rewriting `@/` imports to relative `.ts` paths). A canvas change needs a look in the browser.
+The engine has automated tests in `tests/drape`, `tests/garment` and `tests/cloth`. A canvas change also needs browser screenshots.
 
 ## How the app fits together
 
-**3D work in progress: read `docs/handoff-3d.md` first.** The drape and 3D-building notes below still describe the deleted tee-only code.
+**Read `docs/handoff-3d.md` first for current validation and remaining defects.**
 
-- **Spec → pattern (pure, `src/lib/pattern/`)**: `GarmentSpec` (measurements + fit/neckline/seam allowance)
-  → `calcBodiceBlock` (all drafting numbers, cm) → `draftPattern` → front/back halves (cut on fold, centre fold on
-  x = 0, neck point at y = 0), sleeve (cap top at 0,0; front half +x), neckband. The sleeve cap is fitted to the
-  armhole length; `finishPiece` adds the cut line (`cutPoints`/`cutPath`; fold edges 0, hem 2.5 cm).
-- **Studio state** lives in hooks under `studio/_features/` (`useStudioState`, `usePieceSelection`, ...),
-  composed by `StudioWorkspace`. Piece selection (`PieceId`) is shared by the 2D canvas and the 3D view.
-- **3D is built from the same pattern** (`studio/_features/`, metres, y up, `VIEWER.neckY` = neck point):
-  `garmentProfile` turns the block into torso ellipses whose heights equal pattern heights (height = neckY − y/100).
-  Each 3D piece is a grid over its 2D pattern piece (`buildBodicePiece`, `buildSleevePiece`, `buildNeckbandPiece`
-  → `gridGeometry`). `position` holds the sewn shape; morph target 0 holds the flat pattern shape. `ExplodablePart`
-  drives the explode progress: translation, morph influence, and showing stitches (sewn) or seam/cut lines (flat).
-  The armhole ring (`armholeShape`) is sized so its 3D length equals the 2D armhole. Panels and sleeve caps both
-  end on it, and the sleeve's hang angle comes from the cap height (`sleeveFrame`).
-- **The mannequin is a human body** (`src/lib/mannequin/`, server only, from the CC0 body in `public/body/`):
-  `buildMannequin` fits it to chest/waist/hip, smooths and pads it, poses its arms and, for a dress form, cuts it at neck,
-  hips and arms. It never depends on fit. The same closed surface is drawn (`studio/mannequin/route.ts`) and draped on
-  (`clothFormOf` → `distanceField` → `pushOffBody`): never give the cloth a different shape from the one on screen.
-- **The drape runs on the server, never in the page** (`studio/drape/route.ts`, POST, zod-checked): `getDrapedTee` (memory
-  of finished garments, one drape per request, the other fabrics draped ahead) → `DrapeWorkerPool` → `drapeWorker`
-  (worker thread) → `drapeTee` → `settleDrape`. The browser gets finished pieces (`DrapedGarment`); `useDrapedTee` keeps the
-  last garment and its mannequin on screen until the next is ready, so undraped cloth is never shown. Fabric textures are
-  drawn in a browser worker (`fabricWorker`). Same request = same cloth, bit for bit: keep it deterministic.
-- **Autosave**: the tee design (spec + fabric colour picked by hand) is kept in browser storage (`useDesignAutosave`, checked
+- **Pattern:** `src/lib/pattern/` drafts the flat pattern from `GarmentSpec`; `src/lib/dress/` remains the separate Aldrich engine.
+- **Studio:** `StudioWorkspace` composes hooks under `studio/_features/`, the pattern canvas and garment viewer. UI is in `_components/`.
+- **3D pipeline:** `designGarment` → `cutGarment` → `arrangePieces` → `sewOnMannequin` → `clothOf` → `settleGarment` → `refineDrape` (10 mm) → `drapedParts`.
+  Tee, dress, skirt and trousers share the same solver. External seams weld; internal dart stitches retain the folded intake.
+- **Stage 3:** `construction.ts` describes internal darts, signed folds and band stays; unequal seams match arc fractions.
+  `/studio?construction=ruffle` demonstrates real front/back panels, four darts, flared sleeves, a stayed band and gathered strip.
+  The header and Style panel link to it. It is a construction study, not a fit-validated or exportable pattern.
+  `solveBandContact` alternates stay and body constraints; never lock body-contact vertices for the grain stretch limit.
+  That experiment diverged beside the ruffle band. `hashTriangles` now rejects nonfinite or excessively large triangles promptly.
+- **Mannequin:** `buildMannequin` and `clothFormOf` use the same fitted body surface for display and collision. A body's
+  heads and hair (`drawnHeads`, `headHair`; four looks) are drawn only: cloth never meets them.
+- **Server simulation:** `getDrapedGarment` → `DrapeWorkerPool` → `drapeWorker`; the browser receives finished and flat geometry.
+  The separate-pieces view interpolates those shapes; it is not live sewing playback.
+- **Live cloth (Simulate button):** the same solver in a browser worker, coarser: `useLiveCloth` → `LiveClothLink` → `liveClothWorker` →
+  `LiveCloth`. Server and browser share `layOutGarment`, `sewingSteps` and `prepareFall`: change those, never one side only. `ClothHand`
+  is the dragging hand. Stopping returns to the server's garment, which stays the one to judge.
+- **Light:** `StudioLights` turns with the viewer; `DepthShading` adds shade in folds from depth, never on the cloth, and not on flat pieces or the map.
+- **Hanging length:** `drapeTethers` removes the solver's false stretch; without it cloth stands off the body instead of folding.
+- **Cloth on cloth:** `settleContact` (points on triangles, edges on edges, taking turns with the body) looks only at what `near` lists.
+  Edges are held only once the cloth has been free of crossings (`startFirmContact`); earlier, they lock a tangle in place.
+- **Tightness map:** `clothTightness` shows stretch across the grain only (round the body), never along it: see `docs/handoff-3d.md`.
+- **Autosave**: the tee design (spec + fabric colours and pattern picked by hand) is kept in browser storage (`useDesignAutosave`, checked
   with `savedDesignSchema` on load); a `?model=`, `?fit=…` or `?prompt=` link wins over the saved design. Who the tee is for
   is kept apart (`useBodyProfile`); with nothing saved, the measurement dialog opens by itself.
 - **Photo reading**: `/api/analyse-tee-photo` (`src/lib/ai/`) asks Claude for style choices only, never geometry. It needs

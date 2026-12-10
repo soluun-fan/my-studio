@@ -10,12 +10,7 @@ export const wizardText = {
   reopen: "Who it's for & measurements",
   unit: "cm",
   invalid: "{min}–{max} cm",
-  wearer: {
-    title: "Who is it for?",
-    intro: "Choose the figure closest to the person who’ll wear the tee, then check or change the prefilled measurements to shape the draft.",
-    woman: "Woman",
-    man: "Man",
-  },
+  wearer: { title: "Who is it for?", woman: "Woman", man: "Man" },
   body: { title: "Measure round the body" },
   lengths: { title: "Lengths", tip: "Tip: measure a tee that fits you well." },
   fields: {

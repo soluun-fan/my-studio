@@ -1,21 +1,32 @@
+import type { MannequinGender, MannequinLook } from "@/types/garment3d";
 import type { MannequinMesh } from "@/types/mannequin";
+import type { LiveClothLink } from "../_features/LiveClothLink";
+import { MANNEQUIN_FINISHES } from "../_features/mannequinFinishes";
+import { useLiveArms } from "../_features/useLiveArms";
 import { useMannequinGeometry } from "../_features/useMannequinGeometry";
+import { useMetalReflection } from "../_features/useMetalReflection";
+import MannequinHead from "./MannequinHead";
+import MannequinStand from "./MannequinStand";
 
-const LINEN = { color: "#d8d3c8", roughness: 0.95 };
-/** A neutral, matte skin-like finish for the body. */
-const SKIN = { color: "#cfae96", roughness: 0.7 };
+const LINEN = { color: "#e9e4d9", roughness: 0.95 };
 const WOOD = "#6e4b30";
 const METAL = "#2b2b2b";
 
-/** The mannequin: a body standing on the floor, or a linen dress form with a wooden neck cap and base on its stand. */
-export default function MannequinModel({ mesh }: { mesh: MannequinMesh }) {
+type MannequinModelProps = { mesh: MannequinMesh; live: LiveClothLink | null; gender: MannequinGender; /** Of a body; a dress form is always linen. */ look: MannequinLook };
+
+/** The mannequin: a body standing on the floor in the look that was picked, or a linen dress form with a wooden neck cap and base on its stand. Live cloth moves its arms. */
+export default function MannequinModel({ mesh, live, gender, look }: MannequinModelProps) {
   const geometry = useMannequinGeometry(mesh);
-  const { neckEnd, bottomEnd } = mesh;
+  useLiveArms(geometry, live);
+  const reflection = useMetalReflection(mesh.heads !== null && look === "chrome");
+  const { neckEnd, bottomEnd, heads } = mesh;
   return (
     <group>
       <mesh geometry={geometry} castShadow receiveShadow>
-        <meshStandardMaterial {...(bottomEnd ? LINEN : SKIN)} />
+        <meshPhysicalMaterial key={heads ? look : "form"} {...(heads ? MANNEQUIN_FINISHES[look].skin : LINEN)} envMap={reflection} />
       </mesh>
+      {heads && <MannequinHead heads={heads} gender={gender} look={look} reflection={reflection} />}
+      {heads && look === "shop" && <MannequinStand />}
       {neckEnd && (
         <mesh position={[neckEnd.x, neckEnd.y + 0.009, neckEnd.z]} scale={[neckEnd.halfWidth, 1, neckEnd.halfDepth]} castShadow>
           <cylinderGeometry args={[0.86, 1.01, 0.018, 48]} />

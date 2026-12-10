@@ -8,6 +8,7 @@ import { photoText as mnPhoto } from "./mn/photoText";
 import { patternText as mnPattern } from "./mn/patternText";
 import { sewingText as mnSewing } from "./mn/sewingText";
 import { studioText as mnStudio } from "./mn/studioText";
+import { studio3dText as mnStudio3d } from "./mn/studio3dText";
 import { wizardText as mnWizard } from "./mn/wizardText";
 import { workbenchText as mnWorkbench } from "./mn/workbenchText";
 import { deelText as mnDeel } from "./mn/deelText";
@@ -19,6 +20,7 @@ import { photoText as enPhoto } from "./en/photoText";
 import { patternText as enPattern } from "./en/patternText";
 import { sewingText as enSewing } from "./en/sewingText";
 import { studioText as enStudio } from "./en/studioText";
+import { studio3dText as enStudio3d } from "./en/studio3dText";
 import { wizardText as enWizard } from "./en/wizardText";
 import { workbenchText as enWorkbench } from "./en/workbenchText";
 
@@ -29,6 +31,7 @@ export function getDictionary(locale: Locale): Dictionary {
       homeStory: enHomeStory,
       homeCatalog: enHomeCatalog,
       studio: enStudio,
+      studio3d: enStudio3d,
       sewing: enSewing,
       pattern: enPattern,
       wizard: enWizard,
@@ -42,6 +45,7 @@ export function getDictionary(locale: Locale): Dictionary {
     homeStory: mnHomeStory,
     homeCatalog: mnHomeCatalog,
     studio: mnStudio,
+    studio3d: mnStudio3d,
     sewing: mnSewing,
     pattern: mnPattern,
     wizard: mnWizard,

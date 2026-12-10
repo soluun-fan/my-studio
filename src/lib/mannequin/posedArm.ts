@@ -9,6 +9,16 @@ const GAP = 0.012;
 const HAND_RADIUS = 0.045;
 const FINGERTIPS = 2;
 const degrees = (value: number) => (value * Math.PI) / 180;
+/**
+ * A hanging arm (degrees): how far out from straight down at least, how far swung forward, and how its forearm bends (in, forward).
+ * Walking swings the right arm forward, opposite the left leg's stride (`strideLegs`); the arm in front bends more. Arms hang no
+ * closer than the room kept for cloth: the upper arm meets the side of the chest at about 20° out, and cloth pinched there passed through itself.
+ */
+const hangingOf = (pose: MannequinPose, side: 1 | -1, hang: number) => {
+  if (pose === "a_pose") return { out: 45, swing: 0, inward: 0, forward: 0.04 };
+  if (pose === "walking") return side === 1 ? { out: 20, swing: -14, inward: 0.04, forward: 0.1 } : { out: 20, swing: 16, inward: 0.12, forward: 0.4 };
+  return { out: hang, swing: 0, inward: 0.16, forward: 0.2 };
+};
 
 /**
  * Where an arm's joints go in a pose. `rest` gives its shoulder, bone lengths and thickness; `torso` the body's points the
@@ -48,13 +58,14 @@ export function posedArm(rest: ArmRig, torso: Vector3[], waistY: number, pose: M
     }
   }
 
-  // Relaxed: hanging a little away from the body, the forearm softly bent, swinging forward and back towards it.
-  for (let angle = hang; ; angle++) {
-    const along = new Vector3(side * Math.sin(degrees(angle)), -Math.cos(degrees(angle)), 0);
+  // Hanging: out from the body (opened further until clear), swung forward or back, the forearm softly bent in and forward.
+  const { out, swing, inward, forward } = hangingOf(pose, side, hang);
+  for (let angle = out; ; angle++) {
+    const along = new Vector3(side * Math.sin(degrees(angle)), -Math.cos(degrees(angle)) * Math.cos(degrees(swing)), Math.cos(degrees(angle)) * Math.sin(degrees(swing)));
     const elbow = joint.clone().addScaledVector(along, upper);
-    const forearm = along.clone().add(new Vector3(-side * 0.16, 0, 0.2)).normalize();
+    const forearm = along.clone().add(new Vector3(-side * inward, 0, forward)).normalize();
     const wrist = elbow.clone().addScaledVector(forearm, lower);
     const rig = rigOf(elbow, wrist, forearm);
-    if (isClear(rig) || angle >= 45) return rig;
+    if (isClear(rig) || angle >= Math.max(45, out + 13)) return rig;
   }
 }

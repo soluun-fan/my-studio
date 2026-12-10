@@ -63,17 +63,19 @@ export const STYLE_PRESETS: StylePreset[] = [
   },
 ];
 
-export const CANVAS_PX_PER_CM = 8;
-export const CANVAS_GAP_CM = 8;
+export const CANVAS_PX_PER_CM = 8, CANVAS_GAP_CM = 8;
 export const ZOOM_LEVELS = [0.5, 0.75, 1, 1.25, 1.5, 2, 3];
-
-export const FABRIC_WIDTH_CM = 150;
-export const CM_PER_YARD = 91.44;
-
+export const FABRIC_WIDTH_CM = 150, CM_PER_YARD = 91.44;
 export const A4_MM = { width: 210, height: 297, margin: 10, overlap: 10 };
 
 /** 3D preview: neck point height on the dress form (m), camera distance (m) and field of view (degrees). */
 export const VIEWER = { neckY: 1.45, cameraDistance: 3.1, fov: 30 };
+/** Heights (cm) a whole body may be given, in steps; without one it is about 170 cm, as tall as the neck point puts it. */
+export const BODY_HEIGHT_CM = { min: 150, max: 195, step: 5 }, UPPER_ARM_CM = { min: 22, max: 46, step: 2 };
+/** A turntable film: how long one turn takes (s), frames per second and video bits per second. */
+export const TURNTABLE = { seconds: 6, fps: 30, bitsPerSecond: 8_000_000 };
+/** About how far (cm) the waist lies below the neck point: skirts and trousers are measured from there. */
+export const NECK_TO_WAIST_CM = 42;
 
 export const FABRIC_COLORS = [
   { id: "oat", hex: "#e6dac2" },
@@ -84,6 +86,9 @@ export const FABRIC_COLORS = [
   { id: "navy", hex: "#283552" },
   { id: "indigo", hex: "#2f4a72" },
   { id: "black", hex: "#232323" },
+  { id: "red", hex: "#b3262e" },
+  { id: "mustard", hex: "#d9a13b" },
+  { id: "forest", hex: "#2f5443" },
 ] as const;
 
 /** Indigo: what choosing denim switches to unless a colour was picked by hand. */
@@ -94,12 +99,13 @@ export const EXPLODE = { front: 0.3, back: 0.3, collarLift: 0.16, sleeveIn: 0.02
 
 /** Tee studio body answer (who the tee is for) in browser storage; kept apart from the design. */
 export const BODY_PROFILE = { storageKey: "uran.studio.body.v1" };
-
 /** Sleeve length (cm) from which the tee counts as long-sleeved (title, sleeve measuring hint). */
 export const LONG_SLEEVE_MIN_CM = 40;
 
 /** Tee studio autosave: browser storage key (bump the version when the saved shape changes) and the pause before saving. */
 export const SAVED_DESIGN = { storageKey: "uran.studio.design.v1", delayMs: 600 };
+/** Most colourways one design keeps. */
+export const COLOURWAYS_MAX = 6;
 
 /** Finished rib neckband width (cm); the cut band is twice this, folded. Shared by the 2D draft and the 3D collar. */
 export const NECKBAND_FINISHED_CM = 2.5;
@@ -111,8 +117,17 @@ export const FABRIC_TEXTURE_PX = 1024;
 
 /** Drape mesh spacing (m): CLO's "particle distance". Finer gives smaller folds and costs more time. */
 export const DRAPE_PARTICLE_DISTANCE = 0.015;
+/** The finished drape is cut again this fine (m) and settles this long (s): small folds, at a few seconds more. */
+export const DRAPE_FINE_DISTANCE = 0.0075;
+export const DRAPE_FINE_SECONDS = 0.4;
+/** Bending passes per substep on the fine cloth (1 on the coarse): one let stiff cloth droop 48° instead of 41.5° at 7.5 mm (tests/drape). */
+export const DRAPE_FINE_BEND_PASSES = 2;
+/** A dress form ends for a garment this long (cm below the neck) at the latest; longer ones hang free below it. */
+export const LONGEST_FORM_CM = 75;
 /** Depth (m) of the turned-up hem: two plies of fabric up to here. */
 export const HEM_TURN = 0.025;
+/** Rows of topstitching (m in from the hem edge): a twin needle, close to where the turned-up cloth ends. */
+export const HEM_ROWS = [0.016, 0.022];
 /**
  * Drape solver: substep length (s) and how long the cloth is simulated before it is left at rest. One constraint pass
  * per substep (XPBD "small steps"): at 720 Hz the shoulders' hold reaches the hem, so the cloth does not stretch past
@@ -125,24 +140,11 @@ export const DRAPE_SEWING_SECONDS = 0.4;
 
 /** Longest tee description a `/studio?prompt=` link may carry. */
 export const STUDIO_PROMPT_MAX_CHARS = 500;
-
 /** Garments the studio can draft, in the order of the picker. */
 export const GARMENT_KINDS = ["tee", "dress", "skirt", "pants"] as const satisfies readonly GarmentKind[];
-
 /** The studio's garment picker: every GarmentSpec garment, then the deel. */
 export const STUDIO_GARMENTS = [...GARMENT_KINDS, "deel"] as const satisfies readonly GarmentKind[];
-
-/** Element ids of the deel block and collar drawings in the studio, used to save them as SVG files. */
-export const DEEL_SVG_IDS = { block: "deel-block", collar: "deel-collar" } as const;
-
 /** Length (cm) a garment starts with when picked. */
 export const KIND_DEFAULT_LENGTH_CM: Record<GarmentKind, number> = { tee: 70, dress: 100, skirt: 60, pants: 100, deel: 120 };
-
 /** Finished waistband height (cm) of the skirt and pants; the cut band is twice this, folded. */
 export const WAISTBAND_FINISHED_CM = 4;
-
-/** Landing page measurement demo: slider range (cm) per deel measurement, inside deelInputSchema's limits. */
-export const DEEL_DEMO_RANGES = {
-  bust: { min: 80, max: 124 }, hip: { min: 84, max: 130 }, neck: { min: 32, max: 44 },
-  length: { min: 100, max: 150 }, sleeve: { min: 60, max: 90 },
-} as const;

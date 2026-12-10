@@ -23,8 +23,8 @@ async function make(request: MannequinRequest): Promise<string> {
 
 /** The mannequin's mesh as JSON, made once and remembered. Null when too busy. */
 export async function getMannequin(request: MannequinRequest): Promise<string | null> {
-  const { measurements: { chest, waist, hip, length }, mannequin: { kind, gender, display, pose } } = request;
-  const key = [chest, waist, hip, length, kind, gender, display, pose].join("|");
+  const { measurements: { chest, waist, hip, length }, mannequin } = request;
+  const key = [chest, waist, hip, length, JSON.stringify(mannequin)].join("|");
   const known = made.get(key);
   if (!known && waiting.length >= LONGEST_QUEUE) return null;
   const mesh = known ?? make(request);

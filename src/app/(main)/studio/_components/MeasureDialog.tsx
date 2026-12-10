@@ -41,16 +41,12 @@ export default function MeasureDialog({ profile, measurements, onFinish, onSkip 
               <span key={index} className={`h-1.5 rounded-full transition-all ${index === wizard.stepIndex ? "w-6 bg-accent" : index < wizard.stepIndex ? "w-1.5 bg-accent" : "w-1.5 bg-line-strong"}`} />
             ))}
           </div>
-          <span aria-hidden="true" className="text-[12px] font-medium tabular-nums text-ink-3">{stepLabel}</span>
           <span className="flex-1" />
           <button type="button" onClick={onSkip} aria-label={t.close} className="rounded-md p-1.5 text-ink-3 hover:bg-surface-2 hover:text-ink">
             <X className="size-5" aria-hidden />
           </button>
         </header>
         <h2 id="measure-dialog-title" className="px-5 text-[20px] font-semibold tracking-tight text-ink">{title}</h2>
-        {wizard.step === "wearer" && (
-          <p className="px-5 pt-1 text-[13px] leading-relaxed text-ink-2">{t.wearer.intro}</p>
-        )}
 
         <div className="flex-1 overflow-y-auto px-5 py-4">
           {wizard.step === "wearer" || !wizard.wearer ? (

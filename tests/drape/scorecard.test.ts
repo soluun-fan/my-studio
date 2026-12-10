@@ -12,6 +12,8 @@ import { drapedPartGeometry } from "@/app/(main)/studio/_features/drapedPartGeom
 import type { DrapeRequest } from "@/types/drape";
 import { surfaceProbe } from "../cloth/surfaceProbe";
 import { underarmCrossings } from "./underarmCrossings";
+import { applyGarmentKind } from "@/lib/pattern/applyGarmentKind";
+import { clothInFolds } from "./clothInFolds";
 
 // Agreed visual fixes, one check each (CLAUDE.md, "Tee 3D changes: no regressions"). Never weaken one without the owner.
 
@@ -125,4 +127,15 @@ describe("mannequins have human shoulders (2026-12-07: they were square shelves 
     const fastest = state.positions.reduce((most, value, i) => Math.max(most, Math.abs(value - state.previous[i]) / DRAPE_SUBSTEP), 0);
     expect(fastest).toBeLessThan(0.5);
   }, 120000);
+});
+
+describe("spare cloth falls into folds (2026-12-08: false stretch held it off the body like a hoop, and the folds of earlier versions were gone)", () => {
+  // Measured before and after the fix, in cm: dress 8.2 and 12.7, tee at the waist 0.8 and about 2.4.
+  it.each([
+    ["dress", { kind: "body", gender: "female", display: "full", pose: "relaxed" }, 0.2, 0.1],
+    ["tee", { kind: "form", gender: "male", display: "shoulders", pose: "relaxed" }, 0.35, 0.016],
+  ] as const)("jersey %s", (kind, mannequin, up, least) => {
+    const { state } = settleGarment({ spec: applyGarmentKind(DEFAULT_SPEC, kind), fabric: "jersey", mannequin });
+    expect(clothInFolds(state, up)).toBeGreaterThan(least);
+  }, 60000);
 });

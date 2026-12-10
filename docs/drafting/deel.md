@@ -68,11 +68,3 @@ Coordinates in this repo: A = (0, 0), x towards the side and sleeve, y down.
 
 Seam allowances (a viewer asks for them in the comments; not given), the cuff (нударга), buttons and loops (товч, гогцоо),
 side slits, the sash. `TODO(pattern-maker)` until a source covers them.
-
-## Separate-piece visual prototype (not a drafting source)
-
-On 2026-12-09 the owner asked for a separate-piece view inspired by a reference image. The public course outline
-([Facebook post](https://www.facebook.com/100089372214385/videos/286696467337654/)) names the body, outer front, sleeve end,
-facings and collar, but does not provide drafting formulas. `src/lib/deel/adultDeel.ts` displays approximate separate shapes
-for visual comparison only. Its geometry, default measurements and seam allowance are unverified: do not cut or sew from it.
-The source-backed OYU block remains the only production draft; its 3D view is unchanged.

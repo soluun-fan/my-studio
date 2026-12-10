@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { DEEL_DEMO_RANGES } from "@/lib/constants";
+import { DEEL_DEMO_RANGES } from "../_features/deelDemoRanges";
 import { deelInputSchema } from "@/lib/deel/deelInputSchema";
 import { DEEL_DEMO_INPUT } from "@/lib/deel/deelDemoInput";
 import { draftDeel } from "@/lib/deel/draftDeel";

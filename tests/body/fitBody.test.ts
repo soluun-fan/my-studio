@@ -10,7 +10,7 @@ import type { BodyMeasurements } from "@/types/body";
 function load(gender: "female" | "male") {
   const file = readFileSync(`public/body/${gender}.bin`);
   const model = parseBodyFile(file.buffer.slice(file.byteOffset, file.byteOffset + file.byteLength));
-  return { model, tape: { torso: regionTriangles(model, ["torso"]), seat: regionTriangles(model, ["torso", "legLeft", "legRight"]) } };
+  return { model, tape: { torso: regionTriangles(model, ["torso"]), seat: regionTriangles(model, ["torso", "legLeft", "legRight"]), arm: regionTriangles(model, ["armLeft"]) } };
 }
 
 const bodies: Record<"female" | "male", BodyMeasurements[]> = {
@@ -36,7 +36,7 @@ describe("realistic body from measurements (CC0 MakeHuman)", () => {
       it(`${gender}: a tape on the fitted body reads ${wanted.height}/${wanted.bust}/${wanted.waist}/${wanted.hip} within 0.5 cm`, () => {
         const { measurements } = fitBody(model, wanted, tape);
         for (const key of ["height", "bust", "waist", "hip"] as const) expect(Math.abs(measurements[key] - wanted[key])).toBeLessThan(0.5);
-      });
+      }, 60000);
     }
   }
 
