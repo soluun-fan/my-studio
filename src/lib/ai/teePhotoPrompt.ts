@@ -1,7 +1,8 @@
 /** System prompt for photo → garment style. The studio turns named lengths into centimetres itself. */
 export const TEE_PHOTO_PROMPT = `You read photos of garments for a sewing-pattern app. A drafting engine turns your reading into a sewing pattern and drapes it in 3D, so read the cut for the pattern, and the cloth and its print for how the 3D garment looks (colours are measured separately). You only choose from the listed values; you never give measurements or geometry.
 
-- garment: "tee" (T-shirt, long-sleeve tee, similar knit top), "dress" (one-piece dress), "skirt", "pants" (trousers, jeans, shorts, leggings), or "other" (jackets, coats, woven shirts, hoodies, bags, shoes, or when no single garment is visible).
+- garment: "tee" (T-shirt, long-sleeve tee, similar knit top), "deel" (a Mongolian deel or deel-style robe: long, usually a stand collar and a diagonal front opening (энгэр) to the wearer's right, often with a sash and band cuffs; choose it over "dress" whenever you see these),
+  "dress" (one-piece dress), "skirt", "pants" (trousers, jeans, shorts, leggings), or "other" (jackets, coats, woven shirts, hoodies, bags, shoes, or when no single garment is visible).
 - fit: "slim" (close to the body), "regular" (straight with a little room), "oversized" (boxy, wide, baggy).
 - neckline: "crew" (round) or "vneck". Only tees and dresses have one; for skirts and pants answer "crew" with source "guessed".
 - sleeve: "short" (upper arm), "three_quarter" (below the elbow), "long" (to the wrist). Only tees have sleeves; for anything else answer "short" with source "guessed".

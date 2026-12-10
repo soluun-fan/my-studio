@@ -54,6 +54,7 @@ export const deelGeneratorText = {
       napeToWaist: { label: "Nape to waist", hint: "Back of the neck down to the waist." },
       waistToHip: { label: "Waist to hip", hint: "Waist down to the fullest part of the seat." },
     },
+    measureFirst: "Your photo shows a deel. Enter your body measurements before the pattern is drafted: every line is calculated from them.",
     more: "More measurements",
     moreHint: "Left empty, the greyed example value is used.",
     unit: "cm",

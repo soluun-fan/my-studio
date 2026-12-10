@@ -10,6 +10,7 @@ import MeasureInput from "./MeasureInput";
 
 type MeasureFormProps = {
   text: Dictionary["deelGenerator"]["measure"];
+  isFirst: boolean;
   values: DeelFormValues;
   errors: Partial<Record<DeelFieldKey, DeelFieldError>>;
   fit: DeelFit;
@@ -23,7 +24,7 @@ type MeasureFormProps = {
 };
 
 /** The five measurements, the rest and the fit folded under "more", and the generate button (off until all five are typed). */
-export default function MeasureForm({ text, values, errors, fit, suggested, canGenerate, generating, onChange, onFit, onExample, onSubmit }: MeasureFormProps) {
+export default function MeasureForm({ text, isFirst, values, errors, fit, suggested, canGenerate, generating, onChange, onFit, onExample, onSubmit }: MeasureFormProps) {
   const hasErrors = Object.values(errors).some(Boolean);
   const submit = (event: FormEvent) => {
     event.preventDefault();
@@ -53,6 +54,7 @@ export default function MeasureForm({ text, values, errors, fit, suggested, canG
           {text.example}
         </button>
       </div>
+      {isFirst && <p className="rounded-xl border border-gold bg-[#efe3c8] px-4 py-3 text-[13.5px] leading-relaxed text-gold-ink">{text.measureFirst}</p>}
       <div className="grid gap-x-4 gap-y-4 sm:grid-cols-2">{DEEL_FIELDS.filter((item) => item.required).map(field)}</div>
       <details className="rounded-2xl border border-line bg-[#fbf8f2] px-4 py-3">
         <summary className="cursor-pointer text-[14.5px] font-medium text-ink">{text.more}</summary>

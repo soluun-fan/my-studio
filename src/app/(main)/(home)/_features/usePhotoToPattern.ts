@@ -18,7 +18,7 @@ type Status = "idle" | "reading" | "opening";
 /**
  * Home "photo → pattern" card: a photo or a description goes in; the AI reads the garment and the studio opens with its
  * pattern, draped in the photo's fabric and colours, the photo beside it. A picture of a garment Uran does not draft stops with a
- * link to the closest tee.
+ * link to the closest tee. A deel goes to the deel generator with the photo, where the body is measured first.
  */
 export function usePhotoToPattern() {
   const router = useRouter();
@@ -59,6 +59,11 @@ export function usePhotoToPattern() {
       return;
     }
     const { reading } = result.data;
+    if (reading.garment === "deel") {
+      const isKept = await keepStudioPhoto(picture);
+      if (request.current === controller) open(isKept ? "/deel?photo=home" : "/deel");
+      return;
+    }
     const [colours, isKept] = await Promise.all([photoColours(picture, reading.garmentBox), keepStudioPhoto(picture)]);
     const href = studioSpecHref(readingToSpec(reading, DEFAULT_SPEC), readingToLook(reading, colours), isKept);
     if (request.current !== controller) return;
