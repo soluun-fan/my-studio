@@ -2,6 +2,7 @@ import { z } from "zod";
 import { FABRIC_PRINTS } from "@/lib/cloth/fabricPrints";
 import { COLOURWAYS_MAX, GARMENT_KINDS, STUDIO_GARMENTS } from "@/lib/constants";
 import { deelInputSchema } from "@/lib/deel/deelInputSchema";
+import { styleSchema } from "@/lib/pattern/styleSchema";
 import { KIND_MEASUREMENT_FIELDS } from "@/lib/pattern/kindMeasurementFields";
 import type { MeasurementKey } from "@/types/pattern";
 
@@ -30,11 +31,7 @@ export const savedDesignSchema = z.object({
       length: measurement("length"),
       sleeve: measurement("sleeve"),
     }),
-    style: z.object({
-      fit: z.enum(["slim", "regular", "oversized"]),
-      neckline: z.enum(["crew", "vneck"]),
-      seamAllowance: z.union([z.literal(1), z.literal(1.5)]),
-    }),
+    style: styleSchema,
     deel: deelInputSchema.optional(),
   }),
   ...dye,

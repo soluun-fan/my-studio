@@ -1,5 +1,6 @@
 import { fillTemplate } from "@/lib/i18n/fillTemplate";
 import { garmentKind } from "@/lib/pattern/garmentKind";
+import { dressSewingSteps } from "./dressSewingSteps";
 import type { Dictionary } from "@/types/i18n";
 import type { GarmentSpec, SewingStep, YardageEstimate } from "@/types/pattern";
 
@@ -11,6 +12,7 @@ export function buildSewingSteps(spec: GarmentSpec, text: Dictionary["sewing"], 
   const kind = garmentKind(spec);
   // The deel source has no sewing order yet (docs/drafting/deel.md §3): no steps rather than made-up ones.
   if (kind === "deel") return [];
+  if (kind === "dress") return dressSewingSteps(style, text.dressSteps).map(withSa);
   if (kind !== "tee") return text.kindSteps[kind].map(withSa);
 
   const steps = text.steps;

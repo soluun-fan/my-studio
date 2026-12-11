@@ -49,8 +49,11 @@ The engine has automated tests in `tests/drape`, `tests/garment` and `tests/clot
 - **Autosave**: the tee design (spec + fabric colours and pattern picked by hand) is kept in browser storage (`useDesignAutosave`, checked
   with `savedDesignSchema` on load); a `?model=`, `?fit=…` or `?prompt=` link wins over the saved design. Who the tee is for
   is kept apart (`useBodyProfile`); with nothing saved, the measurement dialog opens by itself.
-- **Photo reading**: `/api/analyse-tee-photo` (`src/lib/ai/`) asks Claude for style choices only, never geometry. It needs
-  `ANTHROPIC_API_KEY`; without it the home page shows a friendly message.
+- **Photo reading** (`docs/photo-to-3d.md`): `/api/analyse-tee-photo` (`src/lib/ai/`) asks the local Ollama vision model
+  (or Claude when `ANTHROPIC_API_KEY` is set) for style choices only, never geometry. Lengths come from pixels in the browser
+  (`src/lib/photo/`): MediaPipe pose, then the hem and sleeve end followed from the garment's colour, sent as body positions
+  (`hemRung`/`hemShare`/`sleeveAt`) that the studio turns into cm on the wearer's figure. `npm run eval:render` +
+  `npm run eval:photos` measure it (results in `evals/results/`).
 - **i18n**: Mongolian is the default. The locale is in the `locale` cookie (`setLocale` server action). Dictionaries
   live in `src/lib/i18n/{mn,en}/`, typed by `Dictionary` in `src/types/i18n.ts`. Server components use
   `getLocale`/`getDictionary`; client components use `useDictionary` under `DictionaryProvider`. Add every new UI

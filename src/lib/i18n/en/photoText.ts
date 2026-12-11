@@ -25,6 +25,16 @@ export const photoText = {
       ruffles: "ruffles", wrap: "wrap front", sleeveless: "no sleeves", asymmetric: "asymmetric cut", belt: "belt or sash",
     },
   },
+  review: {
+    title: "Photo reading",
+    toCheck: "{count} to check",
+    confirm: "Looks right",
+    noPerson: "Nobody is wearing it, so lengths are estimated",
+    poorPose: "Stand straight, facing the camera, for measured lengths",
+    confidence: { high: "Sure", medium: "Fairly sure", low: "Not sure" },
+    fields: { fit: "Fit", neckline: "Neckline", skirt: "Skirt", sleeve: "Sleeve", length: "Length", fabric: "Fabric", print: "Print" },
+    notes: { measured: "measured from the photo", detected: "seen in the photo", estimated: "estimated from the garment type", guessed: "not visible, guessed" },
+  },
   errors: {
     decode: "This file can’t be opened as a picture. Try a JPG or PNG.",
     not_configured: "The photo-reading AI isn’t available right now. Try describing the garment in words.",

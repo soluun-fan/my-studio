@@ -1,5 +1,5 @@
 export const patternText = {
-  pieces: { front: "FRONT", back: "BACK", sleeve: "SLEEVE", neckband: "NECKBAND", skirtFront: "SKIRT FRONT", skirtBack: "SKIRT BACK", pantsFront: "TROUSER FRONT", pantsBack: "TROUSER BACK", waistband: "WAISTBAND", deelBack: "DEEL BACK", deelOuterFront: "OUTER FRONT", deelInnerFront: "INNER FRONT", deelSleeve: "SLEEVE", deelCollar: "STAND COLLAR" },
+  pieces: { front: "FRONT", back: "BACK", sleeve: "SLEEVE", neckband: "NECKBAND", skirtFront: "SKIRT FRONT", skirtBack: "SKIRT BACK", pantsFront: "TROUSER FRONT", pantsBack: "TROUSER BACK", waistband: "WAISTBAND", deelBack: "DEEL BACK", deelOuterFront: "OUTER FRONT", deelInnerFront: "INNER FRONT", deelSleeve: "SLEEVE", deelCollar: "STAND COLLAR", sash: "SASH", topBand: "TOP BAND" },
   cut: { fold: "CUT 1 ON FOLD", pair: "CUT 2 (MIRRORED)", single: "CUT 1 · RIB" },
   allowance: "Seam {sa} cm included · Hem 2.5 cm",
   placeOnFold: "PLACE ON FOLD",

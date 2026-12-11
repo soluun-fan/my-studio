@@ -8,13 +8,16 @@ const CUT_OFF_SHARE = 0.98;
 
 /**
  * Where the garment's hem lies on the person wearing it: the hem's height in the photo (pixels down; followed from the
- * garment's colour, or the bottom of the AI's box), placed on the ladder of the person's joints. Null hem, with the reason, when the photo cannot say.
+ * garment's colour, or the bottom of the AI's box), placed on the ladder of the person's joints; and where its sleeves end
+ * on the arms (0 shoulder, 1 elbow, 2 wrist), kept even when the frame cuts the hem off. Nothing, with the reason, when the
+ * pose cannot be measured from.
  */
-export function photoMeasures(pose: PhotoPose, hemY: number, photoHeight: number): PhotoMeasures {
+export function photoMeasures(pose: PhotoPose, hemY: number | null, sleeveAt: number | null, photoHeight: number): PhotoMeasures {
   const quality = photoQuality(pose);
-  if (quality) return { hem: null, quality };
-  if (hemY >= photoHeight * CUT_OFF_SHARE) return { hem: null, quality: "hem_cut_off" };
+  if (quality) return { hem: null, sleeveAt: null, quality };
+  if (hemY === null) return { hem: null, sleeveAt, quality: "hem_unseen" };
+  if (hemY >= photoHeight * CUT_OFF_SHARE) return { hem: null, sleeveAt, quality: "hem_cut_off" };
   const ladder = photoLadder(pose, photoHeight);
   const hem = ladder && hemOnLadder(ladder, hemY);
-  return hem ? { hem, quality: null } : { hem: null, quality: "hem_unseen" };
+  return { hem, sleeveAt, quality: hem ? null : "hem_unseen" };
 }

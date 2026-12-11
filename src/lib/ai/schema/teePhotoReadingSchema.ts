@@ -15,7 +15,8 @@ const share = z.number().min(0).max(1000);
 export const teePhotoReadingSchema = z.object({
   garment: z.enum(["tee", "dress", "skirt", "pants", "deel", "other"]),
   fit: readingField(z.enum(["slim", "regular", "oversized"])),
-  neckline: readingField(z.enum(["crew", "vneck"])),
+  neckline: readingField(z.enum(["crew", "vneck", "scoop", "square", "boat", "off_shoulder"])),
+  skirtShape: readingField(z.enum(["straight", "flared", "gathered"])),
   sleeve: readingField(z.enum(["short", "three_quarter", "long"])),
   bodyLength: readingField(z.enum(["cropped", "regular", "longline"])),
   lengthClass: readingField(z.enum(["short", "medium", "long"])),

@@ -12,6 +12,10 @@ import PanelSection from "./PanelSection";
 import PillGroup from "./PillGroup";
 import PrintPicker from "./PrintPicker";
 import ColourwayPicker from "./ColourwayPicker";
+import DressStyleSection from "./DressStyleSection";
+
+const TEE_NECKLINES = ["crew", "vneck"] as const;
+const DRESS_NECKLINES = ["crew", "vneck", "scoop", "square", "boat", "offShoulder"] as const;
 
 type CustomizePanelProps = {
   kind: GarmentKind;
@@ -52,10 +56,11 @@ export default function CustomizePanel({ kind, onKind, style, dye, colourways, m
           <PillGroup
             value={style.neckline}
             onChange={(value) => onChange("neckline", value)}
-            options={(["crew", "vneck"] as const).map((neck) => ({ value: neck, label: necklineNames[neck] }))}
+            options={(kind === "dress" ? DRESS_NECKLINES : TEE_NECKLINES).map((neck) => ({ value: neck, label: necklineNames[neck] }))}
           />
         </PanelSection>
       )}
+      {kind === "dress" && <DressStyleSection style={style} onChange={onChange} />}
       <PanelSection title={t.seamAllowance}>
         <PillGroup
           value={style.seamAllowance}

@@ -1,63 +1,50 @@
-import type { PhotoPose } from "@/types/photo";
+import type { Pixels, ScanColumn, Swatch } from "@/types/photo";
+import { chromaAt } from "./chromaAt";
+import { isSwatchColour } from "./isSwatchColour";
 
-export type Pixels = { data: Uint8ClampedArray; width: number; height: number };
-
-/** Where on the torso (share of the way from shoulders to hip joints) the garment's own colour is sampled: below the bust. */
-const SAMPLE_BAND = [0.45, 0.6] as const;
-/** Share of the hip span left off each side, where a hanging arm may stand in front of the garment. */
-const SIDE_MARGIN = 0.2;
-/** A plain garment: this share of the sampled band must be the garment's colour, or the scan gives way to the AI's box. */
-const PLAIN_SHARE = 0.7;
-/** A row is still garment while at least this share of it is the garment's colour. */
+/** Below the hem, less than this share of the rows is the garment's colour. */
 const ROW_SHARE = 0.5;
-/** The hem is where this many rows running (share of the photo's height) are not the garment. */
-const GAP_SHARE = 0.015;
-
-/** Largest chromaticity gap that is still the garment: shading scales red, green and blue together, so a shadow keeps it; a beige tee and grey skin are 0.02 apart. */
-const HUE_GAP = 0.012;
-
-/** The same colour under shading: close in hue (chromaticity) and within a fold's shadow or a highlight in brightness. */
-function isSameColour(data: Uint8ClampedArray, at: number, reference: readonly [number, number, number]): boolean {
-  const sum = data[at] + data[at + 1] + data[at + 2] + 1, referenceSum = reference[0] + reference[1] + reference[2] + 1;
-  const hueGap = Math.hypot(data[at] / sum - reference[0] / referenceSum, data[at + 1] / sum - reference[1] / referenceSum);
-  const brightness = sum / referenceSum;
-  return hueGap < HUE_GAP && brightness > 0.5 && brightness < 1.8;
-}
-
-function median(values: number[]): number {
-  return values.sort((a, b) => a - b)[Math.floor(values.length / 2)];
-}
+/** Rows compared above and below a candidate hem line (share of the photo's height): a hem is a sharp step, shading a slope. */
+const WINDOW_SHARE = 0.02;
+/** Smallest change in the rows' mean colour (0–255 per channel, straight-line distance) that can be a hem. */
+const MIN_STEP = 12;
 
 /**
- * The hem's height (pixels down the sampled picture), measured from pixels rather than the AI's box: the garment's colour is
- * sampled on the torso, then rows between the hips are followed down until they stop being that colour. The picture's last row
- * when the garment runs out of the frame; null when the garment is not one plain colour (a print), so its rows cannot be followed.
- * `pose` is in the sampled picture's pixels.
+ * The hem's height (pixels down the sampled picture), measured from pixels rather than the AI's box. In a column (`photoRegions`:
+ * between the hips, or down one trouser leg), from its top down, the rows' mean colour changes sharply where the garment ends (shading and folds change it gradually): the first such
+ * step from the top below which the rows are no longer the garment's colour (`swatch`) is the hem. Not the strongest: lower
+ * down, the gap opening between the thighs is a sharper step than a pale garment's edge on pale legs. The picture's last row
+ * when there is none (the garment runs out of the frame).
  */
-export function scanHemY({ data, width, height }: Pixels, pose: PhotoPose): number | null {
-  const shoulderY = (pose.shoulderL.y + pose.shoulderR.y) / 2, hipY = (pose.hipL.y + pose.hipR.y) / 2;
-  const hipLeft = Math.min(pose.hipL.x, pose.hipR.x), hipRight = Math.max(pose.hipL.x, pose.hipR.x), span = hipRight - hipLeft;
-  const x0 = Math.max(0, Math.round(hipLeft + span * SIDE_MARGIN)), x1 = Math.min(width - 1, Math.round(hipRight - span * SIDE_MARGIN));
-  const [y0, y1] = SAMPLE_BAND.map((share) => Math.round(shoulderY + (hipY - shoulderY) * share));
-  if (x1 - x0 < 2 || y1 <= y0 || y0 < 0 || y1 >= height) return null;
-
-  const band: number[][] = [[], [], []];
-  for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) for (let c = 0; c < 3; c++) band[c].push(data[(y * width + x) * 4 + c]);
-  const reference = [median(band[0]), median(band[1]), median(band[2])] as const;
-  const rowShare = (y: number) => {
+export function scanHemY({ data, width, height }: Pixels, { x0, x1, top: from }: ScanColumn, swatch: Swatch): number {
+  const top = Math.max(0, from);
+  const isGarmentRow = (y: number) => {
     let same = 0;
-    for (let x = x0; x <= x1; x++) if (isSameColour(data, (y * width + x) * 4, reference)) same++;
-    return same / (x1 - x0 + 1);
+    for (let x = x0; x <= x1; x++) if (isSwatchColour(chromaAt(data, (y * width + x) * 4), swatch)) same++;
+    return same / (x1 - x0 + 1) >= ROW_SHARE;
   };
-  let plain = 0;
-  for (let y = y0; y <= y1; y++) plain += rowShare(y);
-  if (plain / (y1 - y0 + 1) < PLAIN_SHARE) return null;
 
-  const gap = Math.max(2, Math.round(height * GAP_SHARE));
-  let missed = 0;
-  for (let y = y1; y < height; y++) {
-    missed = rowShare(y) >= ROW_SHARE ? 0 : missed + 1;
-    if (missed >= gap) return y - gap + 1;
+  // Running sums of each row's mean colour, so any window's mean is two lookups.
+  const sums = new Float64Array((height + 1) * 3);
+  for (let y = 0; y < height; y++) {
+    for (let c = 0; c < 3; c++) {
+      let total = 0;
+      for (let x = x0; x <= x1; x++) total += data[(y * width + x) * 4 + c];
+      sums[(y + 1) * 3 + c] = sums[y * 3 + c] + total / (x1 - x0 + 1);
+    }
+  }
+  const windowMean = (from: number, to: number, c: number) => (sums[to * 3 + c] - sums[from * 3 + c]) / (to - from);
+  const reach = Math.max(2, Math.round(height * WINDOW_SHARE));
+  const steps = new Float64Array(height);
+  for (let y = top + reach; y + reach <= height; y++) {
+    steps[y] = Math.hypot(...[0, 1, 2].map((c) => windowMean(y, y + reach, c) - windowMean(y - reach, y, c)));
+  }
+  const isPeak = (y: number) => steps.subarray(Math.max(0, y - reach), y + reach + 1).every((step) => step <= steps[y]);
+  for (let y = top + reach; y + reach <= height; y++) {
+    if (steps[y] < MIN_STEP || !isPeak(y)) continue;
+    let garmentRows = 0;
+    for (let below = y; below < y + reach; below++) if (isGarmentRow(below)) garmentRows++;
+    if (garmentRows < reach * ROW_SHARE) return y;
   }
   return height - 1;
 }

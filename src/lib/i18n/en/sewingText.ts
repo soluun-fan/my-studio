@@ -33,15 +33,20 @@ export const sewingText = {
     bodyHem: { title: "Hem the body", detail: "Press up the 2.5 cm hem and twin-needle. Steam lightly so it does not ripple." },
   },
   yardageWaistband: "{width} cm wide knit, {fold}. About {length} cm incl. 10% for shrinkage. Add ~0.1 m rib and a 2.5 cm elastic for the waistband.",
+  dressSteps: {
+    prepare: { title: "Prepare and cut", detail: "Wash the fabric first. {fold}. Put every piece marked ON FOLD on the fold; cut the bands once. Snip the notches, no deeper than {sa}." },
+    shoulders: { title: "Sew the shoulders", detail: "Right sides together, sew front to back at the shoulders with {sa}. Add clear elastic so the seam does not stretch." },
+    neckband: { title: "Attach the neckband", detail: "Cut the band about 85% of the neckline, sew it into a ring, quarter-mark it and stretch it evenly onto the neckline." },
+    topBand: { title: "Make the top band", detail: "Close the bodice sides first. Sew the TOP BAND into a ring, fold it lengthways, thread elastic and stretch it onto the top edge." },
+    armholes: { title: "Finish the armholes", detail: "Fold the armhole edge in {sa} and twin-needle it, or bind it with a narrow strip of the same knit." },
+    sides: { title: "Close the sides", detail: "Sew from the armhole through the waist notch to the hem in one go, with {sa}." },
+    bodiceSides: { title: "Close the bodice and skirt sides", detail: "Sew the bodice sides, then the skirt sides, each with {sa}." },
+    gather: { title: "Gather the skirt", detail: "Run two rows of long stitches along the skirt top and pull them up until it matches the bodice waist." },
+    waist: { title: "Join bodice and skirt", detail: "Match side seams and centres, sew the waist seam with {sa} and add clear elastic so it holds its size." },
+    sash: { title: "Make the sash", detail: "Fold the SASH right sides together, sew the long edge and the ends with {sa}, leave a gap, turn it out and press." },
+    hem: { title: "Hem the dress", detail: "Press up the 2.5 cm hem and twin-needle. Steam lightly so it does not ripple." },
+  },
   kindSteps: {
-    dress: [
-      { title: "Prepare and cut", detail: "Wash the fabric first. {fold}. Put FRONT and BACK on the fold. Cut the NECKBAND once. Snip the notches, no deeper than {sa}." },
-      { title: "Sew the shoulders", detail: "Right sides together, sew front to back at the shoulders with {sa}. Add clear elastic so the seam does not stretch." },
-      { title: "Attach the neckband", detail: "Cut the band about 85% of the neckline, sew it into a ring, quarter-mark it and stretch it evenly onto the neckline." },
-      { title: "Finish the armholes", detail: "Fold the armhole edge in {sa} and twin-needle it, or bind it with a narrow strip of the same knit." },
-      { title: "Close the sides", detail: "Sew from the armhole through the waist notch to the hem in one go, with {sa}." },
-      { title: "Hem the dress", detail: "Press up the 2.5 cm hem and twin-needle. Steam lightly so it does not ripple." },
-    ],
     skirt: [
       { title: "Prepare and cut", detail: "Wash the fabric first. {fold}. Put FRONT and BACK on the fold and cut the WAISTBAND once. Snip the notches, no deeper than {sa}." },
       { title: "Close the sides", detail: "Right sides together, sew front to back at both sides with {sa}, matching the hip notches." },

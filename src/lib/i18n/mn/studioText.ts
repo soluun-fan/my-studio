@@ -71,10 +71,10 @@ export const studioText: Dictionary["studio"] = {
   measure: { title: "Таны хэмжээ", hint: "Биеийн хэмжээг см-ээр. Тохирцын чөлөөг автоматаар нэмнэ.", decrease: "Багасгах", increase: "Нэмэх", unit: "см" },
   measurements: { bust: "Хөхний тойрог", chest: "Цээж", waist: "Бэлхүүс", hip: "Ташаа", length: "Хувцасны урт", sleeve: "Ханцуйн урт" },
   fitNames: { slim: "Бариу", regular: "Энгийн", oversized: "Том" },
-  necklineNames: { crew: "Дугуй", vneck: "V зах" },
+  necklineNames: { crew: "Дугуй", vneck: "V зах", scoop: "Гүн дугуй", square: "Дөрвөлжин", boat: "Завин", offShoulder: "Мөр ил" },
   title: {
     fit: { slim: "Бариу", regular: "Сул", oversized: "Том" },
-    neck: { crew: "дугуй захтай", vneck: "V захтай" },
+    neck: { crew: "дугуй захтай", vneck: "V захтай", scoop: "гүн дугуй захтай", square: "дөрвөлжин захтай", boat: "завин захтай", offShoulder: "мөр ил" },
     garment: { short: "подволк", long: "урт ханцуйтай подволк" },
     kind: { dress: "даашинз", skirt: "юбка", pants: "өмд", deel: "дээл" },
   },

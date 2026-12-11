@@ -26,6 +26,16 @@ export const photoText: Dictionary["photo"] = {
       pleats: "хуниас", ruffles: "сэрвэн хуниас", wrap: "ороодог энгэр", sleeveless: "ханцуйгүй", asymmetric: "тэгш бус эсгүүр", belt: "бүс",
     },
   },
+  review: {
+    title: "Зургаас уншсан нь",
+    toCheck: "Шалгах {count}",
+    confirm: "Зөв байна",
+    noPerson: "Хүн өмсөөгүй тул уртыг тооцоолж гаргалаа",
+    poorPose: "Уртыг хэмжүүлэхийн тулд камер луу эгц харж зогсоно уу",
+    confidence: { high: "Итгэлтэй", medium: "Дунд зэрэг итгэлтэй", low: "Итгэл багатай" },
+    fields: { fit: "Тохирц", neckline: "Зах", skirt: "Юбка", sleeve: "Ханцуй", length: "Урт", fabric: "Даавуу", print: "Хээ" },
+    notes: { measured: "зургаас хэмжсэн", detected: "зурган дээр харагдсан", estimated: "хувцасны төрлөөр тооцоолсон", guessed: "харагдахгүй, таамагласан" },
+  },
   errors: {
     decode: "Энэ файлыг зураг болгож нээж чадсангүй. JPG эсвэл PNG оруулна уу.",
     not_configured: "Зураг уншдаг AI одоогоор ажиллахгүй байна. Хувцсаа үгээр тайлбарлаад үзээрэй.",
