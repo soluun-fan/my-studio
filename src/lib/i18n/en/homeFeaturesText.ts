@@ -1,20 +1,5 @@
 export const homeFeaturesText = {
   status: { ready: "Live", soon: "Coming soon", preview: "Preview" },
-  flow: {
-    kicker: "What Uran does",
-    title: "From a design",
-    titleAccent: "to the real garment.",
-    lead: "Six steps from an idea to a deel you can sew. Four work today; the other two are being built and are marked as such.",
-    open: "Open",
-    steps: [
-      { id: "idea", title: "Idea", text: "Bring a photo of a garment you love, or describe it in words.", status: "ready", href: "#ai" },
-      { id: "design", title: "AI design", text: "AI reads the design: collar, энгэр, sleeves, cuffs. It never draws lines or sizes.", status: "ready", href: "/deel" },
-      { id: "fitting", title: "3D fitting", text: "Put the deel on a 3D mannequin and change its silk and colour.", status: "ready", href: "/studio?garment=deel" },
-      { id: "pattern", title: "Pattern", text: "A true-size pattern drafted from your measurements, ready to print on A4 or save as SVG.", status: "ready", href: "/deel" },
-      { id: "materials", title: "Materials", text: "Fabric quantities, notions and tools, worked out from the real pattern.", status: "soon", href: "#materials" },
-      { id: "creation", title: "Making", text: "A sewing guide, step by step, for the garment you designed.", status: "soon", href: "#materials" },
-    ],
-  },
   reading: {
     title: "Deel photo reader",
     lead: "Upload a photo of a deel and AI names its design. Uran then suggests the fit and drafts the pattern from your measurements.",
@@ -32,10 +17,10 @@ export const homeFeaturesText = {
   },
   build: { open: "See it in the 3D studio" },
   materials: {
-    kicker: "Materials & sewing",
-    title: "Know what you need.",
-    titleAccent: "Then begin.",
-    lead: "After the pattern comes the list: fabric, notions and tools, with how hard and how long the sewing will be.",
+    kicker: "Before you sew",
+    title: "What do you need to sew?",
+    titleAccent: "Check the list.",
+    lead: "Fabric, thread, buttons, scissors: everything a deel needs. Soon the fabric amount will be worked out from your pattern.",
     previewLabel: "Preview · quantities not yet calculated",
     groups: [
       { id: "fabric", title: "Fabric", items: ["Main fabric", "Lining", "Collar fabric", "Trim and piping fabric"] },
@@ -52,16 +37,5 @@ export const homeFeaturesText = {
     honest: "Fabric amounts will be worked out from the real pattern pieces and your fabric's width. Until then we show no made-up numbers.",
     save: "Save list",
     download: "Download",
-  },
-  designs: {
-    kicker: "My designs",
-    title: "All your work",
-    titleAccent: "in one place.",
-    lead: "Designs, patterns, measurement profiles and material lists, saved together so you can come back and carry on.",
-    slots: ["Design", "Pattern", "Measurements", "Material list"],
-    cardTitle: "Your project",
-    cardMeta: "Saved designs will appear here",
-    open: "Open",
-    note: "Accounts and saved projects are coming.",
   },
 };

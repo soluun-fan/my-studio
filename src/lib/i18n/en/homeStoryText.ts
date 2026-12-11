@@ -1,9 +1,9 @@
 export const homeStoryText = {
   measure: {
-    kicker: "Measure",
-    title: "A pattern cut",
-    titleAccent: "for your body.",
-    body: "Move a slider and the deel pattern is drafted again by Uran's engine. Every line here is the same line the studio gives you.",
+    kicker: "Step 2 · Measurements",
+    title: "Enter your measurements,",
+    titleAccent: "the pattern redraws at once.",
+    body: "Move the sliders: as the measurements change, the pattern changes with them. The studio gives you exactly this pattern.",
     fields: { bust: "Bust", hip: "Hip", neck: "Neck", length: "Deel length", sleeve: "Sleeve length" },
     resultsTitle: "Drafted",
     results: {
@@ -20,10 +20,10 @@ export const homeStoryText = {
     unit: "cm",
   },
   anatomy: {
-    kicker: "Anatomy",
-    title: "Behind every pattern,",
-    titleAccent: "a whole structure.",
-    lead: "Each part's shape and size comes straight from the source method. Choose a part to see it on the pattern.",
+    kicker: "Step 3 · Pattern",
+    title: "Learn every piece",
+    titleAccent: "of the pattern by name.",
+    lead: "Click a piece name such as collar, front panel or sleeve to see where it is on the pattern.",
     parts: [
       { id: "collar", name: "Stand collar", step: "Step 19", text: "Starts as a rectangle half the neck long and 4–4.5 cm high; its lower edge rises 1 cm towards the front end." },
       { id: "enger", name: "Enger (front opening)", step: "Step 18", text: "The opening of the outer front: 11–14.5 cm out from the neck, then a soft curve down to the underarm." },
