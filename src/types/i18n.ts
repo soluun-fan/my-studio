@@ -10,6 +10,8 @@ import type { homeFeaturesText } from "@/lib/i18n/en/homeFeaturesText";
 import type { homeStoryText } from "@/lib/i18n/en/homeStoryText";
 import type { homeText } from "@/lib/i18n/en/homeText";
 import type { photoText } from "@/lib/i18n/en/photoText";
+import type { deelPhotoText } from "@/lib/i18n/en/deelPhotoText";
+import type { deelHistoryText } from "@/lib/i18n/en/deelHistoryText";
 import type { patternText } from "@/lib/i18n/en/patternText";
 import type { sewingText } from "@/lib/i18n/en/sewingText";
 import type { studioText } from "@/lib/i18n/en/studioText";
@@ -31,6 +33,8 @@ export type Dictionary = {
   pattern: typeof patternText;
   wizard: typeof wizardText;
   photo: typeof photoText;
+  deelPhoto: typeof deelPhotoText;
+  deelHistory: typeof deelHistoryText;
   dress: typeof dressText;
   deel: typeof deelText;
   deelSheet: typeof deelSheetText;

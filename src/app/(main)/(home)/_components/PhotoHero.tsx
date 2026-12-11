@@ -3,6 +3,7 @@ import type { CSSProperties } from "react";
 import type { Dictionary } from "@/types/i18n";
 import { HERO_PHOTO } from "../_features/heroPhoto";
 import StoryHero from "./StoryHero";
+import UlziiKnot from "./UlziiKnot";
 
 type PhotoHeroProps = {
   hero: Dictionary["home"]["hero"];
@@ -38,6 +39,7 @@ export default function PhotoHero({ hero, action }: PhotoHeroProps) {
           />
         </div>
         <div className="relative z-10 -mt-20 px-5 pb-16 sm:-mt-32 sm:px-8 lg:order-1 lg:mt-0 lg:h-full lg:pb-0 lg:pl-8">
+          <UlziiKnot className="pointer-events-none absolute top-1/2 left-0 -z-10 hidden size-[min(44vw,560px)] -translate-x-[22%] -translate-y-1/2 text-gold opacity-[0.11] [--ornament-gap:#061a32] lg:block" />
           <StoryHero text={hero} action={action} />
         </div>
       </div>

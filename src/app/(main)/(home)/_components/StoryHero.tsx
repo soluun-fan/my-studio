@@ -2,6 +2,7 @@ import type { CSSProperties } from "react";
 import type { Dictionary } from "@/types/i18n";
 import { DEEL_COLOURWAYS } from "../_features/deelColourways";
 import PrimaryAction from "./PrimaryAction";
+import UgalzScroll from "./UgalzScroll";
 
 type StoryHeroProps = {
   text: Dictionary["home"]["hero"];
@@ -17,10 +18,11 @@ const HERO_COLOURS = DEEL_COLOURWAYS.filter((colourway) => ["red", "royal", "ivo
 export default function StoryHero({ text, action, note, colours }: StoryHeroProps) {
   return (
     <div className="flex h-full flex-col justify-end pb-[7svh] lg:justify-center lg:pb-0">
+      <UgalzScroll className="appear mb-4 w-16 text-gold sm:w-20" />
       <p className="appear font-tech text-[12px] tracking-[0.16em] text-gold uppercase sm:text-[12px] sm:tracking-[0.18em]" style={delay(0.1)}>
         {text.eyebrow}
       </p>
-      <h1 id="hero-title" className="mt-4 font-display text-[clamp(46px,7.6vw,132px)] sm:mt-5 leading-[0.9] font-light tracking-[-0.025em] text-ink">
+      <h1 id="hero-title" className="mt-4 font-display text-[clamp(44px,5.4vw,92px)] sm:mt-5 leading-[0.9] font-light tracking-[-0.025em] text-ink">
         <span className="rise">
           <span style={delay(0.2)}>{text.titleTop}</span>
         </span>

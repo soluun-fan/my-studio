@@ -1,19 +1,4 @@
 export const homeStoryText = {
-  spread: {
-    kicker: "Garment & pattern",
-    title: "One cloth,",
-    titleAccent: "two folds.",
-    body: "This deel has no shoulder seam. Front and back are one piece of cloth folded over the shoulder, and the sleeve is cut in one with the body. So only a quarter of the pattern is drawn, then opened out along the centre fold and the shoulder fold.",
-    garmentLabel: "Sewn garment",
-    patternLabel: "Pattern",
-    foldLabel: "Centre fold",
-    facts: [
-      { label: "Width A–A1", rule: "bust ÷ 4 + 5 cm" },
-      { label: "Underarm depth A1–C", rule: "from the source's table" },
-      { label: "Length A–B", rule: "deel length" },
-    ],
-    unit: "cm",
-  },
   measure: {
     kicker: "Measure",
     title: "A pattern cut",

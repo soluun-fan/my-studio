@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "./aura.css";
 @import "./atelier.css";
+@import "./atelier-motion.css";
 
 @custom-variant dark (&:where(.dark, .dark *));
 

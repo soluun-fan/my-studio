@@ -1,0 +1,62 @@
+/* Picture motion on the landing: a slow drift on banner photographs, and photographs that unveil from below as they scroll in.
+   Like atelier.css, nothing is hidden until useInView has measured the section (data-shown). */
+.atelier .ken-burns {
+  animation: atelier-drift 28s ease-in-out infinite alternate;
+  transform-origin: 60% 40%;
+}
+@keyframes atelier-drift {
+  from {
+    transform: scale(1.12) translate3d(-1.5%, 0, 0);
+  }
+  to {
+    transform: scale(1) translate3d(1%, -1%, 0);
+  }
+}
+
+.atelier .unveil {
+  clip-path: inset(0 0 0 0 round 16px);
+  transition: clip-path 1.2s cubic-bezier(0.65, 0, 0.15, 1) var(--delay, 0s);
+}
+.atelier .unveil img {
+  transition:
+    transform 1.8s cubic-bezier(0.2, 0.7, 0.1, 1) var(--delay, 0s),
+    scale 0.7s ease;
+}
+.atelier [data-shown="false"] .unveil {
+  clip-path: inset(100% 0 0 0 round 16px);
+}
+.atelier [data-shown="false"] .unveil img {
+  transform: scale(1.25);
+}
+
+.atelier .spin-in {
+  transition:
+    transform 1s cubic-bezier(0.2, 0.7, 0.1, 1) var(--delay, 0s),
+    opacity 0.6s ease var(--delay, 0s);
+}
+.atelier [data-shown="false"] .spin-in {
+  opacity: 0;
+  transform: rotate(-135deg) scale(0.3);
+}
+
+.atelier .line-grow {
+  transition: transform 1.6s cubic-bezier(0.65, 0, 0.15, 1);
+}
+.atelier [data-shown="false"] .line-grow {
+  transform: scale(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .atelier .ken-burns {
+    animation: none;
+  }
+  .atelier .unveil,
+  .atelier .unveil img,
+  .atelier .spin-in,
+  .atelier .line-grow {
+    transition: none;
+    clip-path: none;
+    transform: none;
+    opacity: 1;
+  }
+}

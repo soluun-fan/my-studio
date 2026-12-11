@@ -4,6 +4,7 @@ export const deelText = {
   measureDialog: {
     title: "Your measurements first",
     lead: "Your photo shows a deel. Every line of its pattern is calculated from these, so they come before the pattern.",
+    leadNoPhoto: "Every line of the deel's pattern is calculated from these, so they come before the pattern.",
     height: { label: "Height", hint: "Sizes the 3D mannequin" },
     submit: "Draft my deel",
     needAll: "Fill in all five to draft the pattern.",

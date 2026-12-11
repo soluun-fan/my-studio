@@ -104,6 +104,7 @@ export default function DeelWorkspace({ deel, photo, measureFirst, look, waist, 
       </div>
       {isMeasuring && (
         <DeelMeasureDialog
+          hasPhoto={photo !== null}
           onHelp={() => setGuideTab("measure")}
           onDone={({ height, measurements }) => {
             deel.setMeasurements(measurements);

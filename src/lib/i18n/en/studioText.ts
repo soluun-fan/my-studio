@@ -7,11 +7,9 @@ export const studioText = {
   a11y: { patternPieces: "Sewing pattern pieces: front, back, sleeve and neckband", tabs: "Studio panels", loading: "Loading", viewMode: "View", menu: "Menu" },
   menus: {
     project: "Project",
-    view: "View",
     export: "Export",
     home: "Back to home",
     dressStudio: "Open the dress studio",
-    darkTheme: "Dark theme",
     exportSvg: "Export SVG (1:1)",
     printPdf: "Print tiled PDF",
   },

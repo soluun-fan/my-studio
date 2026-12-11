@@ -1,21 +1,6 @@
 import type { Dictionary } from "@/types/i18n";
 
 export const homeStoryText: Dictionary["homeStory"] = {
-  spread: {
-    kicker: "Хувцас ба эсгүүр",
-    title: "Нэг даавуу,",
-    titleAccent: "хоёр нугалаа.",
-    body: "Энэ дээл мөрний оёдолгүй. Урд, ар хэсэг нь мөрөн дээгүүр нугалсан нэг даавуу бөгөөд ханцуй нь биетэйгээ нэг эсгэгдэнэ. Тиймээс эсгүүрийн дөрөвний нэгийг л зураад, голын болон мөрний нугалаагаар дэлгэдэг.",
-    garmentLabel: "Оёсон хувцас",
-    patternLabel: "Эсгүүр",
-    foldLabel: "Голын нугалаа",
-    facts: [
-      { label: "Өргөн A–A1", rule: "цээж ÷ 4 + 5 см" },
-      { label: "Суганы гүн A1–C", rule: "эх сурвалжийн хүснэгтээс" },
-      { label: "Урт A–B", rule: "дээлийн урт" },
-    ],
-    unit: "см",
-  },
   measure: {
     kicker: "Хэмжээ",
     title: "Таны биед",
