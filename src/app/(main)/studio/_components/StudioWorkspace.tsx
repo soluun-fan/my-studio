@@ -1,5 +1,6 @@
 import { useCallback } from "react";
 import { useDictionary } from "@/lib/i18n/useDictionary";
+import type { UndraftedDetail } from "@/types/ai";
 import type { PhotoLook } from "@/types/fabric";
 import type { Locale } from "@/types/i18n";
 import { garmentKind } from "@/lib/pattern/garmentKind";
@@ -33,10 +34,10 @@ import StudioSidebar from "./StudioSidebar";
 import StudioStatusBar from "./StudioStatusBar";
 
 type StudioWorkspaceProps = {
-  initialSpec: GarmentSpec; initialPrompt: string; initialLook?: PhotoLook; showPhoto: boolean; restoreSaved: boolean; locale: Locale; initialGarment?: "deel"; measureFirst?: boolean;
+  initialSpec: GarmentSpec; initialPrompt: string; initialLook?: PhotoLook; showPhoto: boolean; photoDetails: UndraftedDetail[]; restoreSaved: boolean; locale: Locale; initialGarment?: "deel"; measureFirst?: boolean;
 };
 
-export default function StudioWorkspace({ initialSpec, initialPrompt, initialLook, showPhoto, restoreSaved, locale, initialGarment, measureFirst }: StudioWorkspaceProps) {
+export default function StudioWorkspace({ initialSpec, initialPrompt, initialLook, showPhoto, photoDetails, restoreSaved, locale, initialGarment, measureFirst }: StudioWorkspaceProps) {
   const t = useDictionary();
   const studio = useStudioState(initialSpec, t.sewing);
   const analyzer = usePromptAnalyzer(studio.spec, studio.setSpec, initialPrompt);
@@ -45,12 +46,11 @@ export default function StudioWorkspace({ initialSpec, initialPrompt, initialLoo
   const theme = useTheme();
   const { viewMode, setViewMode } = useViewMode();
   const fabric = useFabricChoice(initialLook);
-  const photo = useStudioPhoto(showPhoto);
+  const photo = useStudioPhoto(showPhoto), reference = photo && <PhotoReference photo={photo} details={photoDetails} look={{ spec: studio.spec, fabric: fabric.material, print: fabric.dye.print }} />;
   const { material, setMaterial } = fabric;
   const { mannequin, changeMannequin, look, setLook } = useMannequinSettings();
   const selection = usePieceSelection();
-  const { setSpec } = studio;
-  const { setPicked } = fabric;
+  const { setSpec } = studio, { setPicked } = fabric;
   const restoreDesign = useCallback(
     ({ spec, ...picked }: SavedDesign) => {
       setSpec(spec);
@@ -88,6 +88,7 @@ export default function StudioWorkspace({ initialSpec, initialPrompt, initialLoo
             waist={studio.spec.measurements.waist}
             viewMode={viewMode}
             selection={selection}
+            reference={reference}
           />
         ) : (
           <>
@@ -125,7 +126,7 @@ export default function StudioWorkspace({ initialSpec, initialPrompt, initialLoo
                   selectedPiece={selection.selectedPiece}
                   onSelectPiece={selection.selectPiece}
                 />
-                {photo && <PhotoReference photo={photo} />}
+                {reference}
               </div>
             </div>
             <StudioStatusBar pattern={studio.pattern} yardage={studio.yardage} material={material} />

@@ -52,9 +52,13 @@ The engine has automated tests in `tests/drape`, `tests/garment` and `tests/clot
 - **Autosave**: the tee design (spec + fabric colours and pattern picked by hand) is kept in browser storage (`useDesignAutosave`, checked
   with `savedDesignSchema` on load); a `?model=`, `?fit=…` or `?prompt=` link wins over the saved design. Who the tee is for
   is kept apart (`useBodyProfile`); with nothing saved, the measurement dialog opens by itself.
-- **Photo reading**: `/api/analyse-tee-photo` (`src/lib/ai/`) asks a vision model for style choices only, never geometry:
-  Claude with `ANTHROPIC_API_KEY`, else Gemini with `GEMINI_API_KEY` (`readWithGemini`, free tier, model `GEMINI_VISION_MODEL`
-  or `gemini-3.5-flash-lite`, retries Google's 503s twice), else local Ollama. The deel reader takes Claude or Gemini.
+- **Photo reading** (`docs/photo-to-3d.md`): `/api/analyse-tee-photo` (`src/lib/ai/`) asks a vision model for style choices
+  only, never geometry: Claude with `ANTHROPIC_API_KEY`, else Gemini with `GEMINI_API_KEY` (`readWithGemini`, free tier, model
+  `GEMINI_VISION_MODEL` or `gemini-3.5-flash-lite`, retries Google's 503s twice), else local Ollama. The deel reader takes Claude
+  or Gemini. Lengths come from pixels in the browser (`src/lib/photo/`): MediaPipe pose, then the hem and sleeve end followed from
+  the garment's colour, sent as body positions (`hemRung`/`hemShare`/`sleeveAt`) that the studio turns into cm on the wearer's
+  figure. `npm run eval:render` + `npm run eval:photos` measure it (results in `evals/results/`). The home photo card now opens
+  the deel only (`useDeelPhoto`); the tee/dress pixel scan and review are not reachable from home until it is wired back.
 - **i18n**: Mongolian is the default. The locale is in the `locale` cookie (`setLocale` server action). Dictionaries
   live in `src/lib/i18n/{mn,en}/`, typed by `Dictionary` in `src/types/i18n.ts`. Server components use
   `getLocale`/`getDictionary`; client components use `useDictionary` under `DictionaryProvider`. Add every new UI

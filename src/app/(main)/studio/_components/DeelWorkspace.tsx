@@ -16,7 +16,6 @@ import FabricSwatches from "./FabricSwatches";
 import GarmentPanel from "./GarmentPanel";
 import MannequinDisplayControls from "./MannequinDisplayControls";
 import PanelSection from "./PanelSection";
-import PhotoReference from "./PhotoReference";
 
 /** How the deel is shown in 3D: the fabric, its colours, who wears it and how the mannequin looks, shared with the other garments. */
 type DeelLook = {
@@ -39,10 +38,12 @@ type DeelWorkspaceProps = {
   waist: number;
   viewMode: ViewMode;
   selection: ReturnType<typeof usePieceSelection>;
+  /** The photo the deel was read from, when it came from one. */
+  reference?: React.ReactNode;
 };
 
 /** The studio with the deel picked: its measurements, fabric and mannequin on the left; the deel in 3D and its drafted block. */
-export default function DeelWorkspace({ deel, photo, measureFirst, look, waist, viewMode, selection }: DeelWorkspaceProps) {
+export default function DeelWorkspace({ deel, photo, measureFirst, look, waist, viewMode, selection, reference }: DeelWorkspaceProps) {
   const dictionary = useDictionary();
   const { customize, material: materialText, mannequin: mannequinText } = dictionary.studio;
   const { entry, valid, draft, isEntryValid, setMeasurement, setOption } = deel;
@@ -100,7 +101,7 @@ export default function DeelWorkspace({ deel, photo, measureFirst, look, waist, 
           <GarmentPanel mannequin={look.mannequin} material={look.material} look={look.display} spec={spec} dye={look.dye} selection={selection} />
         )}
         <DeelDrawings draft={draft} input={valid} colour={look.dye.hex} isHidden={viewMode === "3d"} />
-        {photo && <PhotoReference photo={photo} />}
+        {reference}
       </div>
       {isMeasuring && (
         <DeelMeasureDialog

@@ -5,6 +5,10 @@ export const AI_SETTINGS = {
   imageTypes: ["image/jpeg", "image/png", "image/webp", "image/gif"],
   /** Long edge the browser downscales photos to before sending them to the private vision backend. */
   photoLongEdgePx: 1568,
+  /** The local vision model answers in about 20 s; past this the reading is reported as busy instead of hanging. */
+  visionTimeoutMs: 120_000,
+  /** Pose finding is a bonus for the hem length; it never holds up the reading for longer than this. */
+  poseTimeoutMs: 20_000,
   /** Largest photo (MB) the browser accepts before shrinking it. */
   photoMaxMb: 20,
 } as const;

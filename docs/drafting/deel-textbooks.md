@@ -118,7 +118,7 @@ DT11 p.109 sews the adult deel «by the баривч method».
 - Machine seams (нэгтгэх, хагалах, унагаах, хүрээ гаргах), hand stitches (хавах, нөхөх, шаглах, шидэх) and interfacing (цаваг,
   жонхуу paste: 100 g water, 50 g flour, ½ tsp sugar) are on p.26.
 
-## 8. Open questions (see `deel.md` §3, decisions D-26…D-28, D-33)
+## 8. Open questions (see `deel.md` §3, decisions D-26…D-28, D-41)
 
 - Whether the adult block's lines already include the 1 cm seam.
 - Whether only the front quarter or one front alone is 1 cm deeper at the neck.

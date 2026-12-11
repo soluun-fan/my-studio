@@ -3,7 +3,10 @@ import type { DraftedPattern, Fit, GarmentSpec } from "@/types/pattern";
 import { armholeLength } from "./armholeLength";
 import { calcBodiceBlock } from "./calcBodiceBlock";
 import { draftBodice } from "./draftBodice";
+import { draftDressSkirt } from "./draftDressSkirt";
 import { draftNeckband } from "./draftNeckband";
+import { draftOffShoulderBodice } from "./draftOffShoulderBodice";
+import { draftStrip } from "./draftStrip";
 import { finishPiece } from "./finishPiece";
 import { layoutPieces } from "./layoutPieces";
 import { necklineSeamLength } from "./necklineSeamLength";
@@ -11,28 +14,42 @@ import { seamMismatch } from "./seamMismatch";
 
 /** Extra width at the hem (cm, per quarter) over the hip: slim is a straight shift, the others swing out as an A-line. */
 const HEM_FLARE_CM: Record<Fit, number> = { slim: 1, regular: 8, oversized: 16 };
+/** The off-the-shoulder top band (D-37): finished width (cm) and its length against the edge it is sewn to, like rib. */
+const TOP_BAND_CM = 2.5;
+const TOP_BAND_RATIO = 0.85;
+/** The tie sash (D-38): finished width (cm) and each tail past the waist (cm). TODO(pattern-maker). */
+const SASH_WIDTH_CM = 4;
+const SASH_TAIL_CM = 45;
 
-/** A sleeveless knit dress: the tee bodice carried down to the hem and widened, with the same rib neckband. */
+/**
+ * A sleeveless knit dress: the tee bodice carried down to the hem and widened (straight skirt), or stopped at a waist seam
+ * with a flared or gathered skirt sewn on (D-39). The neck is finished with the rib neckband; an off-the-shoulder bodice
+ * (D-37) with an elastic top band instead. A sash (D-38) puts a waist seam in for it to cover.
+ */
 export function draftDressPattern(spec: GarmentSpec): DraftedPattern {
   const tee = calcBodiceBlock(spec);
   const hipQuarter = (spec.measurements.hip + FIT_EASE[spec.style.fit] / 2) / 4;
   const block = { ...tee, hemHalf: Math.max(hipQuarter + HEM_FLARE_CM[spec.style.fit], tee.chestHalf) };
-  const isVNeck = spec.style.neckline === "vneck";
-  const allowance = spec.style.seamAllowance;
-  const front = draftBodice(block, "front", isVNeck);
-  const back = draftBodice(block, "back", isVNeck);
+  const { neckline, skirt = "straight", hasSash = false, seamAllowance: allowance } = spec.style;
+  const hasWaistSeam = skirt !== "straight" || hasSash, isOffShoulder = neckline === "offShoulder";
+  const [front, back] = (["front", "back"] as const).map((side) =>
+    isOffShoulder ? draftOffShoulderBodice(block, side, hasWaistSeam) : draftBodice(block, side, neckline, hasWaistSeam));
+  const skirtSize = { waistHalf: block.waistHalf, hemHalf: block.hemHalf, length: block.length - block.waistLevel };
+  const skirts = hasWaistSeam ? (["front", "back"] as const).map((side) => draftDressSkirt(skirtSize, skirt, side)) : [];
+  // Half pieces cut on the fold: the whole neckline (or top edge) is twice front + back.
   const necklineLength = 2 * (necklineSeamLength(front) + necklineSeamLength(back));
-  const neckband = draftNeckband(necklineLength);
-  const pieces = [front, back, neckband].map((draft) => finishPiece(draft, allowance));
+  const band = isOffShoulder ? draftStrip("topBand", necklineLength * TOP_BAND_RATIO, TOP_BAND_CM, true) : draftNeckband(necklineLength);
+  const sash = hasSash ? [draftStrip("sash", spec.measurements.waist + 2 * SASH_TAIL_CM, SASH_WIDTH_CM, false)] : [];
+  const pieces = [front, back, ...skirts, band, ...sash].map((draft) => finishPiece(draft, allowance));
   const size = layoutPieces(pieces);
 
   return {
     pieces,
     ...size,
-    armholeLength: armholeLength(block, "front") + armholeLength(block, "back"),
+    armholeLength: isOffShoulder ? 0 : armholeLength(block, "front") + armholeLength(block, "back"),
     sleeveCapLength: 0,
     necklineLength,
-    neckbandLength: neckband.dimensions.find((dimension) => dimension.kind === "bandLength")?.value ?? 0,
+    neckbandLength: band.dimensions.find((dimension) => dimension.kind === "bandLength")?.value ?? 0,
     seamMismatch: seamMismatch(front, back),
   };
 }

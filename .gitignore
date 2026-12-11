@@ -10,3 +10,6 @@ next-env.d.ts
 
 # studio screenshots (npm run shots)
 /shots
+# photo eval pictures: generated renders and the owner's photos stay out of git (D-35); results are kept
+/evals/renders
+/evals/photos

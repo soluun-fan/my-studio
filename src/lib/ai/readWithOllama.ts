@@ -1,6 +1,7 @@
 import "server-only";
 import { z } from "zod";
 import { AiError } from "./AiError";
+import { AI_SETTINGS } from "./aiSettings";
 import type { EncodedPhoto } from "./readImageField";
 import { teePhotoReadingSchema } from "./schema/teePhotoReadingSchema";
 import { TEE_PHOTO_PROMPT } from "./teePhotoPrompt";
@@ -20,12 +21,14 @@ export async function readWithOllama(photo: EncodedPhoto, signal?: AbortSignal):
     throw new AiError("not_configured", 503);
   }
 
+  const deadline = AbortSignal.timeout(AI_SETTINGS.visionTimeoutMs);
+  const stop = signal ? AbortSignal.any([signal, deadline]) : deadline;
   let response: Response;
   try {
     response = await fetch(endpoint, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      signal,
+      signal: stop,
       body: JSON.stringify({
         model,
         stream: false,
@@ -43,6 +46,7 @@ export async function readWithOllama(photo: EncodedPhoto, signal?: AbortSignal):
     });
   } catch (error) {
     if (signal?.aborted) throw error;
+    if (deadline.aborted) throw new AiError("busy", 503);
     throw new AiError("not_configured", 503);
   }
 
