@@ -20,8 +20,10 @@ describe("deel garment pieces (the quarter unfolded into what is cut)", () => {
   const { A2, B, H } = draft.points;
 
   it("has every piece, finite, with the cut line outside the sewing line", () => {
-    expect(pieces.map((piece) => piece.id)).toEqual(["back", "outerFront", "innerFront", "collar", "cuff"]);
-    for (const piece of pieces) {
+    expect(pieces.map((piece) => piece.id)).toEqual(["back", "outerFront", "innerFront", "collar", "collarInterfacing", "cuff"]);
+    // The interfacing is cut to the finished shape, with no allowance.
+    expect(byId(pieces, "collarInterfacing").cut).toEqual(byId(pieces, "collar").net);
+    for (const piece of pieces.filter((each) => each.id !== "collarInterfacing")) {
       for (const p of [...piece.net, ...piece.cut]) expect(Number.isFinite(p.x) && Number.isFinite(p.y)).toBe(true);
       const net = box(piece.net);
       const cut = box(piece.cut);

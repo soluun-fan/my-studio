@@ -34,7 +34,9 @@ export const deelText = {
   collarTitle: "Stand collar, ½ (cut on fold)",
   piecesTitle: "Whole pieces: back, outer front, inner front, collar",
   piecesNote: "The cutting pieces traced off the block, with seam allowances; the download is true size (1:1). Shown in the chosen fabric colour.",
-  labels: { centreFold: "centre fold", shoulderFold: "shoulder fold", waist: "waist", hip: "hip", collarFold: "fold" },
+  labels: { centreFold: "centre fold", shoulderFold: "shoulder fold", waist: "waist", hip: "hip", collarFold: "fold", collarShoulder: "shoulder notch" },
+  collarInfo:
+    "Base {length} cm: exactly the neckline's sewing line, so it sews on without stretching or easing (the books' neck ÷ 2 = {textbook} cm). Height {back} cm at the back, {front} cm at the front end. Cut 2 (outer, inner) + 1 interfacing for the outer. Match the shoulder notch to the deel's shoulder fold and the fold to the back centre. No seam allowance shown here (1 cm).",
   legend: {
     cut: "Cutting line",
     enger: "Outer front opening (энгэр)",

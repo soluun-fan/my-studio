@@ -9,7 +9,7 @@ export const deelSheetText: Dictionary["deelSheet"] = {
   },
   fold: "НУГАЛААН ДЭЭР",
   grain: "Утасны чиглэл",
-  lines: { backNeck: "Арын хүзүү (зөвхөн ар давхарт)", innerNeck: "Дотор энгэрийн хүзүү (зөвхөн дотор өвөрт)", enger: "Энгэрийн ам (тэмдэг, ШАЛГАХ)" },
+  lines: { backNeck: "Арын хүзүү (зөвхөн ар давхарт)", innerNeck: "Дотор энгэрийн хүзүү (зөвхөн дотор өвөрт)", enger: "Энгэрийн ам (тэмдэг, ШАЛГАХ)", shoulderNotch: "мөр" },
   dims: { length: "Гол A–B", half: "Бие A–A1", sleeve: "Ханцуй A–A2", collar: "Захын урт" },
   unit: "см",
   calibration: "10 × 10 см",
@@ -23,7 +23,7 @@ export const deelSheetText: Dictionary["deelSheet"] = {
   disclaimer: "Таны хэмжээгээр OYU аргын томьёогоор зурсан. Эсгүүрчин шалгаагүй: эхлээд туршилтын даавуунд оёж үзнэ үү.",
   layout: {
     title: "Дээлийн хэсгүүд: таны хэмжээгээр, 1:1",
-    names: { back: "АР", outerFront: "ГАДНА ӨВӨР (энгэртэй)", innerFront: "ДОТОР ӨВӨР", collar: "БОСОО ЗАХ", cuff: "ХАНЦУЙН ТУУЗ" },
+    names: { back: "АР", outerFront: "ГАДНА ӨВӨР (энгэртэй)", innerFront: "ДОТОР ӨВӨР", collar: "БОСОО ЗАХ (гадна, дотор)", collarInterfacing: "ЗАХНЫ ЖИЙРГЭВЧ (нэмэгдэлгүй)", cuff: "ХАНЦУЙН ТУУЗ" },
     count: "{n} ширхэг · {fabric}",
     main: "үндсэн даавуу",
     contrast: "ялгаатай даавуу",

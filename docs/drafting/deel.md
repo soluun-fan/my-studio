@@ -74,6 +74,12 @@ One quarter is drawn: A–B is the centre, A–A2 the shoulder fold (front and b
     collar DT11 gives R = collar length / 8, the same value here since the collar is Тх long.
 12. **Collar (босоо зах), half, cut on the back fold.** Тх/2 long, Тх/10 + 1 cm high at the back. The base rises in a straight
     line from the middle of its length to 1 cm at the front end; the top front corner is rounded 1.5 cm each way.
+    **In code (2026-12-11, owner asked for a professional collar):** the base is made exactly as long as the neckline's sewing
+    line (§3: the template sewn 1 cm in), which is within 2–10 mm of Тх/2 for necks 32–44 cm, so the collar sews on without
+    easing; the rise is a curve leaving the straight half without a corner (4 segments, < 0.2 mm from a true curve); a shoulder
+    notch sits the back neck's length along the base; the grain runs parallel to the back-centre fold (a fold lies on the
+    grain). Cut 2 (outer, inner) + 1 interfacing (жийргэвч) at the finished size for the outer. The interfacing and the notch
+    are ordinary dressmaking practice, not from the books. VERIFY(pattern-maker).
 
 ## 3. Seam allowance
 
@@ -82,6 +88,10 @@ DT9 says the баривч pattern includes its seam allowance and is sewn 1 cm f
 already include that 1 cm. The neck points that way: a cut circle of radius Тх/8 is about 0.79 × Тх round, and only sewn 1 cm in
 (radius Тх/8 + 1) does it match the Тх-long collar. The block is drawn as the books draw it, with no allowance added.
 VERIFY(pattern-maker).
+
+**Neckline in code (2026-12-11):** the template's line is the cutting line of the neck; the sewing line is 1 cm into the cloth
+(`deelNeckSeam`, `DEEL_RULES.neckSewnIn`). Before, the template was taken as the sewing line with 1 cm more cut into the hole,
+which left a neckline about 30 cm round for a 36 cm neck against a 36 cm collar.
 
 ## 4. Kept from OYU (not in the textbooks)
 

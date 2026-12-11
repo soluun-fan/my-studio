@@ -40,6 +40,10 @@ export type DeelCollar = {
   base: Point[];
   /** Front end, up and round the corner to the top edge. */
   front: Point[];
+  /** On the base: where the shoulder fold of the deel meets it (matched when sewing). */
+  shoulderNotch: Point;
+  /** The books' collar length, neck ÷ 2 (mm), to compare with the base. */
+  textbookLength: number;
 };
 
 /** The drafted quarter block and collar, all in mm. A = (0, 0), x to the side, y down. */
@@ -51,6 +55,8 @@ export type DeelDraft = {
   backNeck: Point[];
   /** Front neck, from the fold to the centre line. */
   frontNeck: Point[];
+  /** The neckline's sewing line, 1 cm into the cloth from the cut necks above (`deelNeckSeam`). */
+  neckSeam: { back: Point[]; front: Point[] };
   /** Opening of the outer front panel: З → З1 → curve → C2. */
   enger: Point[];
   guides: DeelGuide[];

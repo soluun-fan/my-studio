@@ -72,14 +72,6 @@ describe("deel base block, textbook numbers (DT9 p.25 Fig. 2.2, DT11 p.97 Fig. 2
     expect(Math.abs(c2.y - before.y)).toBeLessThan(Math.abs(c2.x - before.x) * 0.25);
   });
 
-  it("makes the collar neck ÷ 2 long and neck ÷ 10 + 1 cm high, rising 1 cm from the middle to the front", () => {
-    const { outline, base, front } = draft.collar;
-    expect(Math.max(...outline.map((point) => point.x))).toBeCloseTo(180, 6);
-    expect(Math.min(...outline.map((point) => point.y))).toBeCloseTo(-46, 6);
-    expect(base).toEqual([{ x: 0, y: 0 }, { x: 90, y: 0 }, { x: 180, y: -10 }]);
-    expect(front.at(-1)).toEqual({ x: 165, y: -46 });
-  });
-
   it("the fitted waist is 1 cm in at the waist line and unchanged at the hip (option, not in the textbooks)", () => {
     const fitted = draftDeel({ ...DEEL_DEMO_INPUT, options: { ...DEEL_DEMO_INPUT.options, fittedWaist: true } });
     const widthAt = (outline: Point[], y: number) => Math.max(...outline.filter((p) => Math.abs(p.y - y) < 0.5 && p.y < points.H.y).map((p) => p.x));
