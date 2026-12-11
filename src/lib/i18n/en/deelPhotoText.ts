@@ -1,0 +1,26 @@
+/** Home "photo → deel pattern" card: a deel picture in, the studio's deel out in its colours. */
+export const deelPhotoText = {
+  title: "Picture to pattern",
+  lead: "Show us a deel you like. The AI reads its fabric and colour, and Uran draws the pattern to your measurements.",
+  drop: "Drop a deel photo or a screenshot here",
+  dropHint: "or click to choose · JPG, PNG, WebP · you can also paste (Ctrl/Cmd + V)",
+  remove: "Remove the picture",
+  submit: "Make my deel pattern",
+  reading: "Reading the deel…",
+  opening: "Opening your pattern…",
+  examples: "Or start from a colour:",
+  note: "The AI reads only the fabric, colour and look; every line of the pattern comes from your measurements and the textbook method. The picture is not stored on our server.",
+  notDeel: "This doesn't look like a deel. Uran draws deels only for now, but we can open a deel in the same colours.",
+  openAnyway: "Open a deel in these colours",
+  colourways: { red: "Mongol red silk", royal: "Royal blue satin", green: "Deep green wool", ivory: "Ivory silk" },
+  errors: {
+    decode: "We couldn't open this file as a picture. Try a JPG or PNG.",
+    not_configured: "Picture reading isn't switched on right now. Start from a colour below instead.",
+    bad_image: "We couldn't read this picture. Try another one.",
+    bad_request: "Add a picture first.",
+    busy: "The AI is busy right now. Try again in a minute.",
+    refused: "The AI couldn't read this picture. Try one where the deel is clearly visible.",
+    unreadable: "The AI couldn't read this picture. Try a clearer one.",
+    failed: "Something went wrong. Try again.",
+  },
+};

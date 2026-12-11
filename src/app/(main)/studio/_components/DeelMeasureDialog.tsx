@@ -9,10 +9,15 @@ import { useFocusOnMount } from "../_features/useFocusOnMount";
 import { DEEL_MEASURE_FIELDS } from "../_features/deelMeasureFields";
 import { useDeelMeasureForm } from "../_features/useDeelMeasureForm";
 
-type DeelMeasureDialogProps = { onHelp: () => void; onDone: (answer: { height: number; measurements: Partial<DeelMeasurementsCm> }) => void };
+type DeelMeasureDialogProps = {
+  /** Whether a photo was read: the lead then says the photo shows a deel. */
+  hasPhoto: boolean;
+  onHelp: () => void;
+  onDone: (answer: { height: number; measurements: Partial<DeelMeasurementsCm> }) => void;
+};
 
 /** Shown when a deel photo opens the studio: the wearer's five measurements, asked before the pattern is drafted from them. */
-export default function DeelMeasureDialog({ onHelp, onDone }: DeelMeasureDialogProps) {
+export default function DeelMeasureDialog({ hasPhoto, onHelp, onDone }: DeelMeasureDialogProps) {
   const dictionary = useDictionary();
   const text = dictionary.deel;
   const t = text.measureDialog;
@@ -36,7 +41,7 @@ export default function DeelMeasureDialog({ onHelp, onDone }: DeelMeasureDialogP
         <h2 id="deel-measure-title" className="text-[20px] font-semibold tracking-tight text-ink">
           {t.title}
         </h2>
-        <p className="mt-1 text-[13.5px] leading-relaxed text-ink-2">{t.lead}</p>
+        <p className="mt-1 text-[13.5px] leading-relaxed text-ink-2">{hasPhoto ? t.lead : t.leadNoPhoto}</p>
         <button
           type="button"
           onClick={onHelp}

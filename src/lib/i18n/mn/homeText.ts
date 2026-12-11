@@ -19,9 +19,9 @@ export const homeText: Dictionary["home"] = {
   },
   hero: {
     eyebrow: "Уламжлалт эсгүүр · Таны хэмжээгээр",
-    titleTop: "Өв соёлоо",
-    titleAccent: "шинээр",
-    titleBottom: "бүтээ.",
+    titleTop: "Өвөг дээдсийн",
+    titleAccent: "бахархал,",
+    titleBottom: "бидний ирээдүй.",
     lead: "Таван хэмжээгээ оруулаад өөрийн биед таарсан дээлийн бодит эсгүүрийг зуруул.",
     secondary: "Бидний боломжууд",
     motto: "Таны төсөөлөл. Таны загвар. Таны бүтээл.",

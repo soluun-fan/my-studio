@@ -5,15 +5,17 @@ import { atelierFontClass } from "@/lib/fonts/atelierFonts";
 import { getDictionary } from "@/lib/i18n/getDictionary";
 import { getLocale } from "@/lib/i18n/getLocale";
 import AiStudio from "./_components/AiStudio";
+import AlkhanBand from "./_components/AlkhanBand";
+import DeelHistory from "./_components/DeelHistory";
 import AnatomySection from "./_components/AnatomySection";
 import DesignShelf from "./_components/DesignShelf";
-import GarmentSpread from "./_components/GarmentSpread";
 import HomeFooter from "./_components/HomeFooter";
 import HomeNav from "./_components/HomeNav";
 import MaterialGuide from "./_components/MaterialGuide";
 import MeasureLab from "./_components/MeasureLab";
 import PhotoHero from "./_components/PhotoHero";
 import PlatformFlow from "./_components/PlatformFlow";
+import SectionHee from "./_components/SectionHee";
 import StickyAction from "./_components/StickyAction";
 import { deelShapes } from "./_features/deelShapes";
 
@@ -50,20 +52,36 @@ export default async function HomePage() {
       <HomeNav text={t.home.nav} action={action} locale={locale} />
       <main>
         <PhotoHero hero={t.home.hero} action={action} />
-        <PlatformFlow text={f.flow} status={f.status} />
-        <AiStudio text={t.homeCatalog.ai} reading={f.reading} fields={t.deelFeature.fields} ready={f.status.ready} />
-        <MeasureLab
-          action={action}
-          text={t.homeStory.measure}
-          checkText={t.deel.checks}
-          guide={f.guide}
-          hints={t.deelGenerator.measure.fields}
-          soon={f.status.soon}
-        />
-        <GarmentSpread text={t.homeStory.spread} shapes={shapes} points={draft.points} />
-        <AnatomySection text={t.homeStory.anatomy} shapes={shapes} openLabel={f.build.open} />
-        <MaterialGuide text={f.materials} status={f.status} />
-        <DesignShelf text={f.designs} soon={f.status.soon} shapes={shapes} />
+        <AlkhanBand className="text-gold/70" />
+        <SectionHee tone="paper" motif="ulzii" side="right">
+          <PlatformFlow text={f.flow} status={f.status} />
+        </SectionHee>
+        <SectionHee tone="paper-2" motif="ugalz" side="left">
+          <AiStudio text={t.homeCatalog.ai} photo={t.deelPhoto} />
+        </SectionHee>
+        <SectionHee tone="night" motif="ulzii" side="left">
+          <MeasureLab
+            action={action}
+            text={t.homeStory.measure}
+            checkText={t.deel.checks}
+            guide={f.guide}
+            hints={t.deelGenerator.measure.fields}
+            soon={f.status.soon}
+          />
+        </SectionHee>
+        <SectionHee tone="paper" motif="ugalz" side="left">
+          <DeelHistory text={t.deelHistory} />
+        </SectionHee>
+        <SectionHee tone="paper-2" motif="ulzii" side="right">
+          <AnatomySection text={t.homeStory.anatomy} shapes={shapes} openLabel={f.build.open} />
+        </SectionHee>
+        <AlkhanBand className="text-gold/60" />
+        <SectionHee tone="paper" motif="ugalz" side="left">
+          <MaterialGuide text={f.materials} status={f.status} />
+        </SectionHee>
+        <SectionHee tone="paper-2" motif="ulzii" side="left">
+          <DesignShelf text={f.designs} soon={f.status.soon} shapes={shapes} />
+        </SectionHee>
       </main>
       <HomeFooter text={t.home.footer} nav={t.home.nav} />
       <StickyAction label={action} />

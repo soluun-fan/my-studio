@@ -36,7 +36,7 @@ export default function MeasureLab({ action, text, checkText, guide, hints, soon
   const shapes = deelShapes(draft);
 
   return (
-    <section id="measure" aria-labelledby="measure-title" className="night scroll-mt-16">
+    <section id="measure" aria-labelledby="measure-title" className="scroll-mt-16">
       <div className="mx-auto grid max-w-[1440px] gap-12 px-4 py-20 sm:px-8 lg:grid-cols-12 lg:py-28">
         <div className="lg:col-span-4">
           <Kicker>{text.kicker}</Kicker>

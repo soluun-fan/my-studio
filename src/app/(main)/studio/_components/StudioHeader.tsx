@@ -28,7 +28,7 @@ type StudioHeaderProps = {
   onPrint?: () => void;
 };
 
-/** Tee studio menu bar: Project / View / Export menus, the 3D · Pattern · Both switch, export buttons. */
+/** Studio menu bar: Project / Export menus, the 3D · Pattern · Both switch, export buttons. */
 export default function StudioHeader(props: StudioHeaderProps) {
   const router = useRouter();
   const studio = useDictionary().studio;
@@ -37,15 +37,6 @@ export default function StudioHeader(props: StudioHeaderProps) {
   const { onPrint } = props;
   const menus: MenuSpec[] = [
     { label: m.project, items: [{ label: m.home, onSelect: () => router.push("/") }, { label: m.dressStudio, onSelect: () => router.push("/dress") }] },
-    {
-      label: m.view,
-      items: [
-        { label: t.view3d, checked: props.viewMode === "3d", onSelect: () => props.onViewMode("3d") },
-        { label: t.viewPattern, checked: props.viewMode === "pattern", onSelect: () => props.onViewMode("pattern") },
-        { label: t.viewSplit, checked: props.viewMode === "split", onSelect: () => props.onViewMode("split") },
-        { label: m.darkTheme, checked: props.isDark, separatorBefore: true, onSelect: props.onToggleTheme },
-      ],
-    },
     { label: m.export, items: [{ label: m.exportSvg, onSelect: props.onDownloadSvg }, ...(onPrint ? [{ label: m.printPdf, onSelect: onPrint }] : [])] },
   ];
 

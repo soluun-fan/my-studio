@@ -16,7 +16,7 @@ export default function AnatomySection({ text, shapes, openLabel }: AnatomySecti
   const current = text.parts.find((part) => part.id === active) ?? text.parts[0];
 
   return (
-    <section id="anatomy" aria-labelledby="anatomy-title" className="scroll-mt-16 bg-paper-2">
+    <section id="anatomy" aria-labelledby="anatomy-title" className="scroll-mt-16">
       <div className="mx-auto max-w-[1440px] px-4 py-20 sm:px-8 lg:py-28">
         <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">

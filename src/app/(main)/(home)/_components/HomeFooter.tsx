@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Dictionary } from "@/types/i18n";
+import AlkhanBand from "./AlkhanBand";
 
 type HomeFooterProps = { text: Dictionary["home"]["footer"]; nav: Dictionary["home"]["nav"] };
 
@@ -10,7 +11,8 @@ export default function HomeFooter({ text, nav }: HomeFooterProps) {
     { title: text.pageTitle, links: [{ href: "#features", label: nav.features }, { href: "#ai", label: nav.ai }, { href: "#measure", label: nav.measure }, { href: "#materials", label: nav.materials }] },
   ];
   return (
-    <footer className="border-t border-line">
+    <footer>
+      <AlkhanBand className="text-gold/70" />
       <div className="mx-auto grid max-w-[1440px] gap-12 px-4 pt-16 pb-10 sm:px-8 md:grid-cols-12">
         <p className="max-w-[30ch] text-[15px] leading-relaxed text-ink-2 md:col-span-4">{text.tagline}</p>
         {columns.map((column) => (

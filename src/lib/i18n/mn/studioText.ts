@@ -8,11 +8,9 @@ export const studioText: Dictionary["studio"] = {
   a11y: { patternPieces: "Оёдлын эсгүүрийн хэсгүүд: урд, ар, ханцуй, зах", tabs: "Студийн самбарууд", loading: "Ачаалж байна", viewMode: "Харагдац", menu: "Цэс" },
   menus: {
     project: "Төсөл",
-    view: "Харах",
     export: "Гаргах",
     home: "Нүүр хуудас руу",
     dressStudio: "Даашинзны студи нээх",
-    darkTheme: "Бараан горим",
     exportSvg: "SVG гаргах (1:1)",
     printPdf: "Хуудаслан PDF хэвлэх",
   },

@@ -17,9 +17,9 @@ export const homeText = {
   },
   hero: {
     eyebrow: "Traditional pattern · your measurements",
-    titleTop: "Create your",
-    titleAccent: "heritage",
-    titleBottom: "anew.",
+    titleTop: "Our ancestors'",
+    titleAccent: "pride,",
+    titleBottom: "our future.",
     lead: "Enter five measurements and get a real deel pattern drafted to fit your body.",
     secondary: "What Uran can do",
     motto: "Your vision. Your design. Your creation.",
