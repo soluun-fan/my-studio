@@ -15,6 +15,11 @@ import { taggedEdgeNames } from "./taggedEdgeNames";
 
 /** Finished height (cm) of the off-the-shoulder top band (D-37). */
 const TOP_BAND_CM = 2.5;
+/**
+ * Its elastic holds it to this share of the chest: snug above the bust, which it cannot slip past, so the dress stays up
+ * with nothing over the shoulders (D-37). TODO(pattern-maker).
+ */
+const TOP_BAND_GRIP = 0.85;
 
 /**
  * A tee or a sleeveless dress: front and back joined at the shoulders and sides, a rib neckband and, on a tee, two sleeves.
@@ -36,8 +41,11 @@ export function topDesign(spec: GarmentSpec, pattern: DraftedPattern, mannequin:
   const seams = joined.map((edge): GarmentSeam => ({ a: ["front", edge], b: ["back", edge] }));
   const open = isOffShoulder ? "top" : "neck";
   const topEdgeY = isOffShoulder ? pieces[1].edges.find(({ name }) => name === "topLeft")!.points[0].y : 0;
+  const length = pattern.neckbandLength / 100;
   const band = bandPiece(
-    { id: isOffShoulder ? "topBand" : "neckband", length: pattern.neckbandLength / 100, height: (isOffShoulder ? TOP_BAND_CM : NECKBAND_FINISHED_CM) / 100, y: VIEWER.neckY - topEdgeY },
+    isOffShoulder
+      ? { id: "topBand", length, height: TOP_BAND_CM / 100, y: VIEWER.neckY - topEdgeY, elasticLength: Math.min(length, (spec.measurements.chest / 100) * TOP_BAND_GRIP) }
+      : { id: "neckband", length, height: NECKBAND_FINISHED_CM / 100, y: VIEWER.neckY },
     bandedEdges(pieces, [["back", `${open}Left`], ["front", `${open}Left`], ["front", `${open}Right`], ["back", `${open}Right`]]),
   );
   const sleeves = sleevePieces(pattern, mannequin, pieces[0]);
