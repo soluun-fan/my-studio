@@ -40,7 +40,7 @@ export default function StoryHero({ text, action, note, colours }: StoryHeroProp
       </p>
       <div className="appear mt-8 flex flex-wrap items-center gap-x-7 gap-y-4" style={delay(0.85)}>
         <PrimaryAction label={action} tone="bone" />
-        <a href="#features" className="border-b border-ink-3 pb-0.5 text-[15px] font-medium text-ink transition hover:border-gold hover:text-gold">
+        <a href="#history" className="border-b border-ink-3 pb-0.5 text-[15px] font-medium text-ink transition hover:border-gold hover:text-gold">
           {text.secondary}
         </a>
       </div>

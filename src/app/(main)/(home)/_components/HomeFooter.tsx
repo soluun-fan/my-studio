@@ -8,7 +8,15 @@ type HomeFooterProps = { text: Dictionary["home"]["footer"]; nav: Dictionary["ho
 export default function HomeFooter({ text, nav }: HomeFooterProps) {
   const columns = [
     { title: text.studioTitle, links: [{ href: "/studio?garment=deel", label: text.deel }] },
-    { title: text.pageTitle, links: [{ href: "#features", label: nav.features }, { href: "#ai", label: nav.ai }, { href: "#measure", label: nav.measure }, { href: "#materials", label: nav.materials }] },
+    {
+      title: text.pageTitle,
+      links: [
+        { href: "#history", label: nav.features },
+        { href: "#ai", label: nav.ai },
+        { href: "#measure", label: nav.measure },
+        { href: "#materials", label: nav.materials },
+      ],
+    },
   ];
   return (
     <footer>
@@ -32,6 +40,7 @@ export default function HomeFooter({ text, nav }: HomeFooterProps) {
         <div className="md:col-span-3 md:col-start-10">
           <p className="font-tech text-[12px] tracking-[0.12em] text-ink-3 uppercase">{text.sourceTitle}</p>
           <p className="mt-4 text-[14px] leading-relaxed text-ink-2">{text.source}</p>
+          <p className="mt-3 text-[12px] leading-relaxed text-ink-3">{text.photoCredit}</p>
         </div>
       </div>
       <div className="mx-auto flex max-w-[1440px] items-end justify-between gap-6 overflow-hidden px-4 pb-6 sm:px-8">

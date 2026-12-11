@@ -1,8 +1,8 @@
 export const homeCatalogText = {
   ai: {
-    kicker: "AI design",
-    title: "Upload your photo.",
-    titleAccent: "AI understands your design.",
-    body: "Upload a photo of a deel and the AI reads its design: collar, opening, sleeve and length. The pattern itself is never guessed; it is calculated from your measurements.",
+    kicker: "Step 1 · Photo",
+    title: "Upload a deel photo,",
+    titleAccent: "get its pattern.",
+    body: "Upload a picture of a deel you like and Uran reads its colour and fabric. Then type five measurements and it draws a pattern that fits you.",
   },
 };

@@ -9,7 +9,7 @@ type HomeNavProps = { text: Dictionary["home"]["nav"]; action: string; locale: L
 /** Landing navigation: wordmark, section links, language and one action. A gold tick marks the page's centre fold. */
 export default function HomeNav({ text, action, locale }: HomeNavProps) {
   const links = [
-    { href: "#features", label: text.features },
+    { href: "#history", label: text.features },
     { href: "#ai", label: text.ai },
     { href: "#measure", label: text.measure },
     { href: "#materials", label: text.materials },
