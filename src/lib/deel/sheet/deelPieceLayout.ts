@@ -60,10 +60,23 @@ function pieceSvg(piece: DeelGarmentPiece, colours: DeelColours, text: LayoutTex
     `<text x="${labelX.toFixed(1)}" y="${(labelY + nameSize * 1.1 + infoSize * 1.3).toFixed(1)}" font-size="${infoSize.toFixed(1)}" fill="${ink}" text-anchor="middle">${xmlEscape(fillTemplate(text.size, { w: cm(cut.maxX - cut.minX), h: cm(cut.maxY - cut.minY) }))}</text>`,
   ];
   const folds = piece.folds.map(([a, b]) => `<path d="M${a.x} ${a.y} L${b.x} ${b.y}" stroke="${lineInk}" stroke-width="2" stroke-dasharray="20 6 4 6"/>`);
+  // A notch: a short nick from the cutting line in towards the sewing line, where the mark is.
+  const notches = (piece.notches ?? []).map((mark) => {
+    const onEdges = piece.cut.map((a, i) => {
+      const b = piece.cut[(i + 1) % piece.cut.length];
+      const span = (b.x - a.x) ** 2 + (b.y - a.y) ** 2 || 1;
+      const t = Math.max(0, Math.min(1, ((mark.x - a.x) * (b.x - a.x) + (mark.y - a.y) * (b.y - a.y)) / span));
+      return { x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t };
+    });
+    const edge = onEdges.reduce((best, p) => (Math.hypot(p.x - mark.x, p.y - mark.y) < Math.hypot(best.x - mark.x, best.y - mark.y) ? p : best));
+    const reach = Math.hypot(edge.x - mark.x, edge.y - mark.y) > 1 ? edge : { x: mark.x, y: mark.y + 8 };
+    return `<path d="M${mark.x.toFixed(1)} ${mark.y.toFixed(1)} L${reach.x.toFixed(1)} ${reach.y.toFixed(1)}" stroke="#1c1917" stroke-width="3"/>`;
+  });
   return [
     `<path d="${path(piece.cut)}" fill="${fill}" stroke="#1c1917" stroke-width="2.5"/>`,
     `<path d="${path(piece.net)}" fill="none" stroke="${lineInk}" stroke-opacity="0.75" stroke-width="1.6" stroke-dasharray="10 7"/>`,
     ...folds,
+    ...notches,
     ...lines,
   ].join("");
 }
@@ -86,7 +99,9 @@ export function deelPieceLayout(pieces: DeelGarmentPiece[], colours: DeelColours
     for (const piece of row) {
       const box = bounds(piece.cut);
       placed.push(`<g transform="translate(${(x - box.minX).toFixed(1)} ${(y - box.minY).toFixed(1)})">${pieceSvg(piece, colours, text)}</g>`);
-      x += box.maxX - box.minX + gap;
+      // A small piece carries its name underneath, which can be wider than the piece (30 mm letters).
+      const labelWidth = box.maxY - box.minY < SMALL ? text.names[piece.id].length * 30 * 0.62 : 0;
+      x += Math.max(box.maxX - box.minX, labelWidth) + gap;
       rowHeight = Math.max(rowHeight, box.maxY - box.minY + (box.maxY - box.minY < SMALL ? LABEL_ROOM : 0));
     }
     width = Math.max(width, x - gap + margin);

@@ -77,7 +77,9 @@ The engine has automated tests in `tests/drape`, `tests/garment` and `tests/clot
   + `deelPieceLayout` show the whole pieces 1:1 in those colours (docs/drafting/deel.md §4b).
   One screen: upload + five measurements (height sizes the mannequin) left, tabs "3D" | "pattern" right. The 3D deel is
   `deelWornMesh` (src/lib/deel/fitting/): a parametric stand-in at the draft's widths on the studio mannequin, not a
-  drape; the studio's deel cloth drape (~86 s) can exceed the pool's 120 s stuck limit.
+  drape, its sleeves cut in one with the body (tubes from beside the neck, along the shoulder fold, down the arm). The studio
+  shows it at once while its cloth drape runs (~90 s; the pool's stuck limit is 300 s), and the whole pieces (`deelPieceSheet`)
+  beside the block. Arm capsules include the hand and fingers, so a long sleeve falls over the hand instead of through it.
 - **Theming** (studio, dress, deel): one pro-CAD palette: colour tokens are CSS variables on `.uran.light` (bright,
   default) / `.uran` alone (dark graphite) in `src/app/globals.css` (`--app`, `--surface`/`-2`/`-3`, `--ink`, logo-pink `--accent` (dark plum `--accent-ink` text on it, deeper rose `--accent-strong` for pink text),
   `--select`, `--ok`/`--warn`/`--bad`, `--piece-1..5`). Use them (e.g. `bg-accent`, `var(--ink)`) rather than raw

@@ -6,7 +6,7 @@ import { fillTemplate } from "@/lib/i18n/fillTemplate";
 import type { Dictionary } from "@/types/i18n";
 import { deelPrintHtml } from "../_features/deelPrintHtml";
 import { deelTileGrid } from "../_features/deelTileGrid";
-import { downloadSheetSvg } from "../_features/downloadSheetSvg";
+import { downloadSheetSvg } from "@/lib/deel/sheet/downloadSheetSvg";
 import { openPrintPage } from "../_features/openPrintPage";
 
 type ExportOptionsProps = { text: Dictionary["deelGenerator"]["export"]; sheetText: Dictionary["deelSheet"]; sheet: DeelSheet };

@@ -49,6 +49,14 @@ describe("the deel worn on the mannequin (parametric preview)", () => {
     }
   });
 
+  it("cuts each sleeve in one with the body: it starts beside the neck, not at a seam on the shoulder", () => {
+    worn.sleeves.forEach((sleeve, i) => {
+      const inner = Math.min(...sleeve.positions.filter((_, k) => k % 3 === 0).map(Math.abs));
+      expect(inner).toBeLessThan(Math.abs(mannequin.arms[i].joint[0]) / 2);
+      expect(Math.max(...ys(sleeve))).toBeLessThan(VIEWER.neckY);
+    });
+  });
+
   it("puts a sleeve on each arm, reaching past the wrist, and widens with the measurements", () => {
     expect(worn.sleeves).toHaveLength(2);
     worn.sleeves.forEach((sleeve, i) => {
