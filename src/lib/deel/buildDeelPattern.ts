@@ -23,7 +23,7 @@ export function buildDeelPattern(
   return {
     draft,
     pattern: {
-      pieces: [deelBodyPiece(draft, allowances), deelCollarPiece(draft.collar.outline, allowances)],
+      pieces: [deelBodyPiece(draft, allowances), deelCollarPiece(draft.collar, allowances)],
       dimensions: [
         { from: A, to: B, value: B.y - A.y, label: "length" },
         { from: A, to: A1, value: A1.x - A.x, label: "half" },

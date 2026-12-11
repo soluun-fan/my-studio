@@ -24,6 +24,11 @@ export const DEEL_RULES = {
   neckRadiusDivisor: 8,
   /** DT9 p.25, DT11 p.98: the front quarter of the neck template is 1 cm deeper at the centre. */
   frontNeckDrop: 10,
+  /**
+   * DT9 p.30–31, DT11 p.109: sewn 1 cm from the cut edge. The neck template (radius neck ÷ 8) is the cut line; sewn 1 cm in,
+   * the neckline is about the neck measurement round, as the collar is (docs/drafting/deel.md §3).
+   */
+  neckSewnIn: 10,
   /** DT9 p.25, DT11 p.97: collar height at the back = neck ÷ 10 + 1 cm. */
   collarHeightAdd: 10,
   /** DT9 p.25, DT11 p.97: collar base rises 1 cm at the front end, from the middle of its length. */

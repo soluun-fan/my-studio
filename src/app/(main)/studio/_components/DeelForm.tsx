@@ -15,7 +15,7 @@ type DeelFormProps = {
 };
 
 const MEASUREMENTS: (keyof DeelMeasurementsCm)[] = ["length", "sleeve", "bust", "hip", "neck", "wrist"];
-const LENGTH_OPTIONS = ["bodyEase", "hemFlare", "napeToWaist", "waistToHip"] as const;
+const LENGTH_OPTIONS = ["bodyEase", "sleeveEase", "hemFlare", "napeToWaist", "waistToHip"] as const;
 
 /** Measurements and the maker's choices for the deel. */
 export default function DeelForm({ text, helpLabel, onHelp, entry, isEntryValid, setMeasurement, setOption }: DeelFormProps) {

@@ -8,7 +8,7 @@ export const deelSheetText = {
   },
   fold: "PLACE ON FOLD",
   grain: "Grain",
-  lines: { backNeck: "Back neck (back layer only)", innerNeck: "Inner front neck (inner front only)", enger: "Энгэр opening (mark, VERIFY)" },
+  lines: { backNeck: "Back neck (back layer only)", innerNeck: "Inner front neck (inner front only)", enger: "Энгэр opening (mark, VERIFY)", shoulderNotch: "shoulder" },
   dims: { length: "Centre A–B", half: "Body A–A1", sleeve: "Sleeve A–A2", collar: "Collar length" },
   unit: "cm",
   calibration: "10 × 10 cm",
@@ -22,7 +22,7 @@ export const deelSheetText = {
   disclaimer: "Drafted from your measurements with the OYU method's formulas. Not checked by a pattern maker: sew a test (toile) first.",
   layout: {
     title: "Deel pieces: your measurements, 1:1",
-    names: { back: "BACK", outerFront: "OUTER FRONT (with энгэр)", innerFront: "INNER FRONT", collar: "STAND COLLAR", cuff: "SLEEVE BAND" },
+    names: { back: "BACK", outerFront: "OUTER FRONT (with энгэр)", innerFront: "INNER FRONT", collar: "STAND COLLAR (outer, inner)", collarInterfacing: "COLLAR INTERFACING (no allowance)", cuff: "SLEEVE BAND" },
     count: "cut {n} · {fabric}",
     main: "main fabric",
     contrast: "contrast fabric",

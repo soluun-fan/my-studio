@@ -43,9 +43,10 @@ function withCut(net: Point[], reference: Point[], allowances: DeelAllowances, h
  */
 export function deelGarmentPieces(draft: DeelDraft, design: DeelDesign, allowances: DeelAllowances): DeelGarmentPiece[] {
   const { C2, D, A2 } = draft.points;
-  const backNeck = draft.backNeck.map((p) => ({ x: p.x, y: -p.y })).reverse();
+  // Necks on their sewing line (1 cm into the cloth); the seam allowance takes the cut back to the books' template.
+  const backNeck = draft.neckSeam.back.map((p) => ({ x: p.x, y: -p.y })).reverse();
   const back = quarterWith(draft, backNeck);
-  const front = quarterWith(draft, draft.frontNeck);
+  const front = quarterWith(draft, draft.neckSeam.front);
 
   const toC2 = draft.outline.findIndex((p) => same(p, C2));
   const hemAndSide = draft.outline.slice(1, toC2 + 1).reverse();
@@ -60,13 +61,18 @@ export function deelGarmentPieces(draft: DeelDraft, design: DeelDesign, allowanc
     folds,
   });
 
-  const pieces = [piece("back", bothHalves(back), 1), piece("outerFront", outerFront, 1), piece("innerFront", front, 1)];
+  const pieces: DeelGarmentPiece[] = [piece("back", bothHalves(back), 1), piece("outerFront", outerFront, 1), piece("innerFront", front, 1)];
 
   if (design.collar) {
     const half = draft.collar.outline;
     const whole = [...half, ...[...half].reverse().slice(1, -1).map(mirror)];
     const collarCut = withCut(whole, front, { ...allowances, seam: allowances.collar }, Infinity, Infinity);
-    pieces.push({ id: "collar", ...collarCut, count: 2, contrast: false, folds: [] });
+    // Matching marks on the base: both shoulders and the back centre.
+    const { shoulderNotch } = draft.collar;
+    const notches = [mirror(shoulderNotch), { x: 0, y: 0 }, shoulderNotch];
+    // Outer and inner collar, then the interfacing (жийргэвч) for the outer one: the finished shape, no allowance.
+    pieces.push({ id: "collar", ...collarCut, count: 2, contrast: false, folds: [], notches });
+    pieces.push({ id: "collarInterfacing", net: collarCut.net, cut: collarCut.net, count: 1, contrast: false, folds: [], notches });
   }
   if (design.cuffBand) {
     const around = 2 * D.y;

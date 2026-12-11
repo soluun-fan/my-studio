@@ -2,20 +2,21 @@ import { Download } from "lucide-react";
 import DeelBlockSvg from "@/components/deel/DeelBlockSvg";
 import { DEEL_SVG_IDS } from "../_features/deelSvgIds";
 import { useDictionary } from "@/lib/i18n/useDictionary";
-import type { DeelDraft } from "@/types/deel";
+import type { DeelDraft, DeelInput } from "@/types/deel";
 import { downloadDeelSvg } from "../_features/downloadDeelSvg";
 import DeelChecks from "./DeelChecks";
 import DeelCollarSvg from "./DeelCollarSvg";
 import DeelLegend from "./DeelLegend";
+import DeelPiecesCard from "./DeelPiecesCard";
 
-type DeelDrawingsProps = { draft: DeelDraft; isHidden: boolean };
+type DeelDrawingsProps = { draft: DeelDraft; input: DeelInput; colour: string; isHidden: boolean };
 
 const card = "rounded-xl border border-line bg-surface p-4";
 const button =
   "inline-flex items-center gap-1.5 rounded-md border border-line bg-surface-2 px-2.5 py-1 text-[12px] font-medium text-ink transition hover:border-line-strong";
 
-/** The drafted deel: the quarter block and the collar, each downloadable, with the draft's checks. Kept mounted when hidden so the downloads still find the drawings. */
-export default function DeelDrawings({ draft, isHidden }: DeelDrawingsProps) {
+/** The drafted deel: the quarter block, the whole cutting pieces and the collar, each downloadable, with the draft's checks. Kept mounted when hidden so the downloads still find the drawings. */
+export default function DeelDrawings({ draft, input, colour, isHidden }: DeelDrawingsProps) {
   const text = useDictionary().deel;
 
   return (
@@ -35,6 +36,8 @@ export default function DeelDrawings({ draft, isHidden }: DeelDrawingsProps) {
         </div>
       </section>
 
+      <DeelPiecesCard input={input} colour={colour} className={card} button={button} />
+
       <div className="grid gap-4 md:grid-cols-2">
         <section className={card}>
           <div className="flex flex-wrap items-center justify-between gap-3">
@@ -45,7 +48,7 @@ export default function DeelDrawings({ draft, isHidden }: DeelDrawingsProps) {
             </button>
           </div>
           <div className="mt-3">
-            <DeelCollarSvg id={DEEL_SVG_IDS.collar} collar={draft.collar.outline} foldLabel={text.labels.collarFold} />
+            <DeelCollarSvg id={DEEL_SVG_IDS.collar} collar={draft.collar} text={{ fold: text.labels.collarFold, shoulder: text.labels.collarShoulder, info: text.collarInfo }} />
           </div>
         </section>
         <section className={`${card} space-y-3`}>

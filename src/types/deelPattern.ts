@@ -7,7 +7,7 @@ export type DeelFit = "slim" | "regular" | "loose";
 export type DeelAllowances = { seam: number; hem: number; sleeveEnd: number; neck: number; collar: number };
 
 /** A line drawn on a piece besides its outline: an extra cut line for one layer, or a mark (never cut). */
-export type DeelPieceLine = { kind: "cut" | "mark"; label: "backNeck" | "innerNeck" | "enger"; points: Point[]; net?: Point[]; labelAt?: Point };
+export type DeelPieceLine = { kind: "cut" | "mark"; label: "backNeck" | "innerNeck" | "enger" | "shoulderNotch"; points: Point[]; net?: Point[]; labelAt?: Point };
 
 /** One pattern piece, mm, in its own coordinates (the draft's: A = (0, 0), x to the side, y down). */
 export type DeelPatternPiece = {
@@ -42,7 +42,7 @@ export type DeelColours = { main: string; accent: string | null };
 
 /** A whole piece as it is cut (not a folded quarter), mm, for the piece layout. */
 export type DeelGarmentPiece = {
-  id: "back" | "outerFront" | "innerFront" | "collar" | "cuff";
+  id: "back" | "outerFront" | "innerFront" | "collar" | "collarInterfacing" | "cuff";
   net: Point[];
   cut: Point[];
   /** How many to cut. */
@@ -51,4 +51,6 @@ export type DeelGarmentPiece = {
   contrast: boolean;
   /** Fold lines drawn on the piece (a folded band). */
   folds: [Point, Point][];
+  /** Matching marks on the sewing line (cut as short nicks into the allowance). */
+  notches?: Point[];
 };

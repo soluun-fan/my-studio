@@ -2,17 +2,19 @@ import type { DeelDraft } from "@/types/deel";
 import type { DeelAllowances, DeelPatternPiece } from "@/types/deelPattern";
 import type { Point } from "@/types/pattern";
 import { cutLineOf } from "./cutLineOf";
-import { shiftTowards } from "./shiftTowards";
 
 const same = (a: Point, b: Point) => Math.hypot(a.x - b.x, a.y - b.y) < 1e-6;
 
 /**
  * The body quarter as a cuttable piece. The outline runs З → B (centre, fold) → hem → side and underarm seams → D →
  * A2 (sleeve end) → shoulder fold → front neck → З. Centre and shoulder are folds (fabric folded in four, source §2),
- * so they get no allowance. Back neck and inner front neck are extra cut lines for one layer each; the энгэр is marked.
+ * so they get no allowance. The neck's sewing line is the neckline seam (`draft.neckSeam`), 1 cm into the cloth, so its
+ * 1 cm allowance brings the cut back onto the books' neck template. Back neck and inner front neck are extra cut lines for one
+ * layer each; the энгэр is marked.
  */
 export function deelBodyPiece(draft: DeelDraft, allowances: DeelAllowances): DeelPatternPiece {
-  const net = draft.outline;
+  const neckPoints = draft.frontNeck.length - 1;
+  const net = [draft.neckSeam.front.at(-1)!, ...draft.outline.slice(1, draft.outline.length - neckPoints), ...draft.neckSeam.front.slice(0, -1)];
   const { B, H, D, A2, A1, Z } = draft.points;
   const at = (point: Point) => net.findIndex((p) => same(p, point));
   const [hemStart, seamStart, sleeveEnd, shoulder] = [at(B), at(H), at(D), at(A2)];
@@ -27,8 +29,6 @@ export function deelBodyPiece(draft: DeelDraft, allowances: DeelAllowances): Dee
   };
   const cut = cutLineOf(net, net.map((_, i) => edgeAllowance(i)));
 
-  const neckCentre = { x: 0, y: (Z.y + draft.backNeck[0].y) / 2 };
-  const neckCut = (points: Point[]) => shiftTowards(points, neckCentre, allowances.neck);
   const grainX = A1.x / 2;
   const neckWidth = Math.max(...draft.backNeck.map((p) => p.x));
 
@@ -45,8 +45,8 @@ export function deelBodyPiece(draft: DeelDraft, allowances: DeelAllowances): Dee
       { x: grainX, y: draft.hipY + (B.y - draft.hipY) / 2 },
     ],
     lines: [
-      { kind: "cut", label: "backNeck", points: neckCut(draft.backNeck), net: draft.backNeck, labelAt: { x: neckWidth + 12, y: -3 } },
-      { kind: "cut", label: "innerNeck", points: neckCut(draft.frontNeck), net: draft.frontNeck, labelAt: { x: neckWidth + 12, y: Z.y - 16 } },
+      { kind: "cut", label: "backNeck", points: draft.backNeck, net: draft.neckSeam.back, labelAt: { x: neckWidth + 12, y: -3 } },
+      { kind: "cut", label: "innerNeck", points: draft.frontNeck, net: draft.neckSeam.front, labelAt: { x: neckWidth + 12, y: Z.y - 16 } },
       { kind: "mark", label: "enger", points: draft.enger },
     ],
   };

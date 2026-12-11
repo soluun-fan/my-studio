@@ -99,7 +99,7 @@ export default function DeelWorkspace({ deel, photo, measureFirst, look, waist, 
         {viewMode !== "pattern" && !isMeasuring && (
           <GarmentPanel mannequin={look.mannequin} material={look.material} look={look.display} spec={spec} dye={look.dye} selection={selection} />
         )}
-        <DeelDrawings draft={draft} isHidden={viewMode === "3d"} />
+        <DeelDrawings draft={draft} input={valid} colour={look.dye.hex} isHidden={viewMode === "3d"} />
         {photo && <PhotoReference photo={photo} />}
       </div>
       {isMeasuring && (

@@ -2,6 +2,8 @@ import type { DeelCheck, DeelDraft, DeelInput } from "@/types/deel";
 import type { Point } from "@/types/pattern";
 import { deelCollar } from "./deelCollar";
 import { deelNeck } from "./deelNeck";
+import { deelNeckSeam } from "./deelNeckSeam";
+import { polylineLength } from "@/lib/pattern/polylineLength";
 import { DEEL_RULES } from "./deelRules";
 import { deelSideSeam } from "./deelSideSeam";
 import { engerLine } from "./engerLine";
@@ -23,8 +25,10 @@ export function draftDeel({ measurements, options }: DeelInput): DeelDraft {
   const A1 = { x: bust * 2.5 + options.bodyEase * 10, y: 0 }; // DT9 p.25, DT11 p.97: bust ÷ 4 + 3–6 cm
   const A2 = { x: sleeve * 10, y: 0 }; // DT9 p.25: sleeve measured from the nape, laid off from A
   const B = { x: 0, y: length * 10 }; // DT9 p.25, DT11 p.97
-  const C = { x: A1.x, y: wrist * 10 + DEEL_RULES.underarmBelowWrist }; // DT9 p.25: wrist + 5 cm
-  const D = { x: A2.x, y: wrist * 10 }; // DT9 p.25: sleeve end = wrist
+  // DT9 p.25: sleeve end = wrist, underarm = wrist + 5 cm; the owner's chart adds С3 (3–5 cm) room to the wrist in both.
+  const sleeveEnd = (wrist + options.sleeveEase) * 10;
+  const C = { x: A1.x, y: sleeveEnd + DEEL_RULES.underarmBelowWrist };
+  const D = { x: A2.x, y: sleeveEnd };
   const C1 = towards(C, D, DEEL_RULES.underarmSleeveLeg);
   const C2 = { x: C.x, y: C.y + DEEL_RULES.underarmSideLeg };
   const C3 = towards(C, { x: (C1.x + C2.x) / 2, y: (C1.y + C2.y) / 2 }, DEEL_RULES.underarmDepth);
@@ -35,6 +39,7 @@ export function draftDeel({ measurements, options }: DeelInput): DeelDraft {
   const side = deelSideSeam({ c2: C2, flareX, b: B, waistY, hipY, fitted: options.fittedWaist });
   const neckLines = deelNeck(neck);
   const front = neckLines.front;
+  const neckSeam = deelNeckSeam(neckLines.back, front);
   const Z = { x: 0, y: (neck * 10) / 4 + DEEL_RULES.engerDepthAdd }; // DT9 p.25, DT11 p.97: neck ÷ 4 + 1 cm
   const enger = engerLine(Z, neck, C2);
   const underarm = quadraticThrough(C2, C3, C1);
@@ -54,6 +59,7 @@ export function draftDeel({ measurements, options }: DeelInput): DeelDraft {
     outline,
     backNeck: neckLines.back,
     frontNeck: front,
+    neckSeam,
     enger: enger.line,
     guides: [
       { from: A1, to: { x: A1.x, y: B.y } },
@@ -66,7 +72,7 @@ export function draftDeel({ measurements, options }: DeelInput): DeelDraft {
     ],
     waistY,
     hipY,
-    collar: deelCollar(neck),
+    collar: deelCollar(neck, { back: polylineLength(neckSeam.back), front: polylineLength(neckSeam.front) }),
     checks,
   };
 }

@@ -25,6 +25,7 @@ export const deelText = {
     fittedWaist: { label: "Fitted waist", hint: "1 cm in at the waist, for a slim waist under the sash" },
     bodyEase: { label: "Body ease (A–A1 = bust ÷ 4 + this)", hint: "3–6 cm" },
     hemFlare: { label: "Hem flare at the side", hint: "6–12 cm out from the side line" },
+    sleeveEase: { label: "Sleeve room (С3)", hint: "Added to the wrist: sleeve end = wrist + С3, underarm = wrist + С3 + 5. 3–5 cm, 0 = the textbooks" },
     napeToWaist: { label: "Back neck to waist", hint: "Usually 40–43 cm" },
     waistToHip: { label: "Waist to hip", hint: "Usually 23–24 cm" },
   },
@@ -32,7 +33,11 @@ export const deelText = {
   blockNote:
     "This is the base block, not the pieces to cut. Trace the back, the outer front and the inner front from it separately: the back has no opening and takes the back neck; the front neck is 1 cm deeper than the back. Cutting on two folds needs fabric at least twice the sleeve length wide; on narrower fabric the sleeve is pieced and a gore is added to the skirt. Cuffs, facings, lining and fastenings are not part of this pattern.",
   collarTitle: "Stand collar, ½ (cut on fold)",
-  labels: { centreFold: "centre fold", shoulderFold: "shoulder fold", waist: "waist", hip: "hip", collarFold: "fold" },
+  piecesTitle: "Whole pieces: back, outer front, inner front, collar",
+  piecesNote: "The cutting pieces traced off the block, with seam allowances; the download is true size (1:1). Shown in the chosen fabric colour.",
+  labels: { centreFold: "centre fold", shoulderFold: "shoulder fold", waist: "waist", hip: "hip", collarFold: "fold", collarShoulder: "shoulder notch" },
+  collarInfo:
+    "Base {length} cm: exactly the neckline's sewing line, so it sews on without stretching or easing (the books' neck ÷ 2 = {textbook} cm). Height {back} cm at the back, {front} cm at the front end. Cut 2 (outer, inner) + 1 interfacing for the outer. Match the shoulder notch to the deel's shoulder fold and the fold to the back centre. No seam allowance shown here (1 cm).",
   legend: {
     cut: "Cutting line",
     enger: "Outer front opening (энгэр)",
