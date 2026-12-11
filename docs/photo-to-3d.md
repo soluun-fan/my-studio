@@ -510,6 +510,22 @@ gap is calibration, not the scan: MediaPipe's shoulder and hip points are not th
 and each rung's figure height taken from where MediaPipe puts it, not from the bone heads.
 *Done when:* measured length MAE ≤ 6 cm on worn front views, and every fallback row in section 9 that applies is tested.
 
+**Done 2026-12-11 (P2–P4 in one pass).** What was built differs from the plan below where measuring showed it should:
+- *Calibration (7.4):* the bare figure rendered orthographically and read by MediaPipe: shoulder, hip and knee land within
+  1–2 cm of the skeleton's joints (both genders, three sizes); MediaPipe's ankle is 5–6 cm above the rig's. A joint outside
+  the frame is MediaPipe's guess and is not used (a knee 3 % below the frame was 9 % of the photo out); below the last joint
+  in frame `hemOnLadder` takes one more span from the figure's proportions.
+- *Hem (D3) and sleeve (D5) without a mask:* the garment's colour is sampled on the torso (`garmentSwatch`); the hem is the
+  first sharp step in the rows' colour below the torso under which the rows are not that colour (`scanHemY`); the sleeve
+  end is where the arm, from the shoulder joint through the elbow, turns nearer the bare forearm's colour than the
+  garment's (`scanSleeveEnd`; a forearm of the garment's colour is a long sleeve). Prints fall back to the AI's box for
+  the hem and give no sleeve. The MediaPipe segmenter (D-34) stays the next step if real photos miss the gates.
+- *Review (8):* the photo card in the studio lists each choice with its confidence and source; guessed or low ones are
+  marked "to check" until confirmed or changed (`PhotoReviewList`, `usePhotoReview`, reading in `uran.studioPhotoReading`).
+- *Eval (11):* `npm run eval:render` draws ten garments (tee, dress, skirt, trousers) on the woman's body at known lengths;
+  `npm run eval:photos` uploads every labelled picture through the home page and writes `evals/results/<date>.json`.
+  Results and the remaining bias: see the latest results file.
+
 **P3: mask.** Stage C (after the OWNER approves the model and its licence), hem from the mask (D3), sleeve reach (D5),
 colours from mask pixels.
 *Done when:* the length and sleeve gates in section 11 pass.

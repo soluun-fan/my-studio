@@ -1,0 +1,71 @@
+// The photo eval (docs/photo-to-3d.md §11): uploads every labelled picture on the home page, as a user would, and compares what
+// the studio opens with to the label. Labels: <id>.json beside <id>.png/.jpg in evals/renders (npm run eval:render) and
+// evals/photos (the owner's photos, kept out of git, D-35), with lengthCm and sleeveCm measured by tape.
+//   npm run eval:photos -- [baseUrl]     needs the app and the vision model running; writes evals/results/<date>.json
+import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
+import path from "node:path";
+import { chromium } from "playwright";
+
+const [base = "http://localhost:3000"] = process.argv.slice(2);
+/** Gates the owner set (D-36). */
+const GATES = { kindAccuracy: 0.9, lengthMae: 6, sleeveMae: 4 };
+
+const pictures = [];
+for (const folder of ["renders", "photos"].map((name) => path.resolve("evals", name))) {
+  const names = await readdir(folder).catch(() => []);
+  for (const name of names.filter((file) => /\.(png|jpe?g|webp)$/i.test(file))) {
+    const label = await readFile(path.join(folder, name.replace(/\.[^.]+$/, ".json")), "utf8").then(JSON.parse).catch(() => null);
+    if (label) pictures.push({ file: path.join(folder, name), id: name, label });
+  }
+}
+
+const browser = await chromium.launch({ channel: "chromium" });
+const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+await context.addCookies([{ name: "locale", value: "en", url: base }]);
+await context.addInitScript(() => window.localStorage.setItem("uran.studio.body.v1", JSON.stringify({ wearer: null })));
+const rows = [];
+for (const { file, id, label } of pictures) {
+  const page = await context.newPage();
+  const started = Date.now();
+  await page.goto(`${base}/`);
+  await page.locator('input[type="file"]').first().setInputFiles(file);
+  await page.waitForTimeout(800);
+  await page.getByRole("button", { name: "Make my pattern" }).click();
+  const opened = await page.waitForURL(/\/studio\?/, { timeout: 240_000 }).then(() => true, () => false);
+  const link = opened ? Object.fromEntries(new URL(page.url()).searchParams) : {};
+  const slider = async (key) => Number(await page.locator(`input[type="range"][id$="${key}"]`).first().inputValue({ timeout: 5000 }).catch(() => NaN));
+  const [lengthCm, sleeveCm] = opened ? [await slider("length"), await slider("sleeve")] : [NaN, NaN];
+  rows.push({
+    id, seconds: Math.round((Date.now() - started) / 1000), opened, garment: link.garment ?? null, isKindRight: link.garment === label.garment,
+    lengthCm, lengthError: Number.isFinite(lengthCm) ? lengthCm - label.lengthCm : null, isLengthMeasured: Boolean(link.hemRung),
+    sleeveCm: label.sleeveCm === null ? null : sleeveCm, sleeveError: label.sleeveCm === null || !Number.isFinite(sleeveCm) ? null : sleeveCm - label.sleeveCm,
+    isSleeveMeasured: Boolean(link.sleeveAt), fabric: link.fabric ?? null, isFabricRight: link.fabric === label.fabric,
+  });
+  process.stdout.write(`${JSON.stringify(rows.at(-1))}\n`);
+  await page.close();
+}
+await browser.close();
+
+const mae = (errors) => (errors.length ? errors.reduce((sum, error) => sum + Math.abs(error), 0) / errors.length : null);
+const share = (flags) => (flags.length ? flags.filter(Boolean).length / flags.length : null);
+const summary = {
+  pictures: rows.length,
+  kindAccuracy: share(rows.map((row) => row.isKindRight)),
+  fabricAccuracy: share(rows.map((row) => row.isFabricRight)),
+  lengthMaeMeasured: mae(rows.filter((row) => row.isLengthMeasured && row.lengthError !== null).map((row) => row.lengthError)),
+  lengthMaeEstimated: mae(rows.filter((row) => !row.isLengthMeasured && row.lengthError !== null).map((row) => row.lengthError)),
+  sleeveMaeMeasured: mae(rows.filter((row) => row.isSleeveMeasured && row.sleeveError !== null).map((row) => row.sleeveError)),
+  lengthMeasuredShare: share(rows.map((row) => row.isLengthMeasured)),
+};
+const gates = {
+  kind: summary.kindAccuracy !== null && summary.kindAccuracy >= GATES.kindAccuracy,
+  length: summary.lengthMaeMeasured !== null && summary.lengthMaeMeasured <= GATES.lengthMae,
+  sleeve: summary.sleeveMaeMeasured === null || summary.sleeveMaeMeasured <= GATES.sleeveMae,
+};
+const results = path.resolve("evals", "results");
+await mkdir(results, { recursive: true });
+const file = path.join(results, `${new Date().toISOString().slice(0, 10)}.json`);
+await writeFile(file, `${JSON.stringify({ gates: GATES, passed: gates, summary, rows }, null, 2)}\n`);
+const cell = (value) => String(value ?? "–").padEnd(10);
+for (const row of rows) process.stdout.write(`${row.id.padEnd(28)}${[row.garment, row.lengthCm, row.lengthError, row.sleeveCm, row.sleeveError, row.fabric].map(cell).join("")}\n`);
+process.stdout.write(`${JSON.stringify({ summary, passed: gates }, null, 2)}\n${file}\n`);

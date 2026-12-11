@@ -4,16 +4,23 @@ import { Image as ImageIcon, X } from "lucide-react";
 import { useState } from "react";
 import { useDictionary } from "@/lib/i18n/useDictionary";
 import type { UndraftedDetail } from "@/types/ai";
+import type { GarmentSpec } from "@/types/pattern";
+import type { FabricId, FabricPrint } from "@/types/fabric";
+import { useStudioReview } from "../_features/useStudioReview";
+import PhotoReviewList from "./PhotoReviewList";
 
-type PhotoReferenceProps = { photo: string; details: readonly UndraftedDetail[] };
+/** `look`: the studio's current choices, so the review can tell which ones the user has changed since. */
+type PhotoReferenceProps = { photo: string; details: readonly UndraftedDetail[]; look: { spec: GarmentSpec; fabric: FabricId; print: FabricPrint } };
 
 /**
  * The photo the garment was read from, kept in a corner of the views so the 3D garment and its pattern can be compared with it,
- * and what it showed that Uran does not draft yet.
+ * what the reading chose from it and how sure it was, and what it showed that Uran does not draft yet.
  */
-export default function PhotoReference({ photo, details }: PhotoReferenceProps) {
+export default function PhotoReference({ photo, details, look: { spec, fabric, print } }: PhotoReferenceProps) {
   const t = useDictionary().photo.reference;
   const [isOpen, setIsOpen] = useState(true);
+  const review = useStudioReview(true);
+  const current = { fit: spec.style.fit, neckline: spec.style.neckline, skirt: spec.style.skirt ?? "straight", sleeve: spec.measurements.sleeve, length: spec.measurements.length, fabric, print };
 
   if (!isOpen) {
     return (
@@ -39,6 +46,7 @@ export default function PhotoReference({ photo, details }: PhotoReferenceProps) 
       {/* A data URL from this tab's storage: next/image cannot optimise it. */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={photo} alt={t.alt} className="block max-h-72 w-full bg-surface-2 object-contain" />
+      {review && <PhotoReviewList review={review} current={current} />}
       {details.length > 0 && (
         <p role="note" className="border-t border-line px-2.5 py-1.5 text-[11px] leading-snug text-ink-2">
           {t.undrafted} {details.map((detail) => t.details[detail]).join(", ")}

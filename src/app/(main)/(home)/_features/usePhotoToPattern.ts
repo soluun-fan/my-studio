@@ -5,10 +5,14 @@ import { useRef, useState } from "react";
 import { readingToLook } from "@/lib/cloth/readingToLook";
 import { DEFAULT_SPEC } from "@/lib/constants";
 import { studioSpecHref } from "@/lib/pattern/studioSpecHref";
+import { undraftedDetailsOf } from "@/lib/pattern/undraftedDetailsOf";
 import { readingToSpec } from "@/lib/pattern/readingToSpec";
 import { detectPose } from "@/lib/photo/detectPose";
 import { keepStudioPhoto } from "@/lib/photo/keepStudioPhoto";
-import { photoHemY } from "@/lib/photo/photoHemY";
+import { keepStudioReview } from "@/lib/photo/keepStudioReview";
+import { photoReview } from "@/lib/photo/photoReview";
+import { scanPhoto } from "@/lib/photo/scanPhoto";
+import { garmentKind } from "@/lib/pattern/garmentKind";
 import { photoMeasures } from "@/lib/photo/photoMeasures";
 import { photoColours } from "@/lib/photo/photoColours";
 import { postAiRequest } from "@/lib/photo/postAiRequest";
@@ -65,10 +69,12 @@ export function usePhotoToPattern() {
     }
     const { reading } = result.data;
     const [colours, isKept, found] = await Promise.all([photoColours(picture, reading.garmentBox), keepStudioPhoto(picture), posing]);
+    const spec = readingToSpec(reading, DEFAULT_SPEC), kind = garmentKind(spec);
     // The hem is followed from the garment's colour; the AI's box, whose edges a small model places loosely, is the fallback.
-    const hemY = found && ((await photoHemY(picture, found.pose)) ?? (reading.garmentBox.bottom / 1000) * found.height);
-    const hem = found && hemY !== null ? photoMeasures(found.pose, hemY, found.height).hem : null;
-    const href = studioSpecHref(readingToSpec(reading, DEFAULT_SPEC), readingToLook(reading, colours), isKept, reading.details, hem);
+    const scan = found && (await scanPhoto(picture, found.pose, kind));
+    const measures = found && scan && photoMeasures(found.pose, scan.hemY ?? (reading.garmentBox.bottom / 1000) * found.height, scan.sleeveAt, found.height);
+    keepStudioReview(kind === "deel" ? null : photoReview(reading, kind, measures));
+    const href = studioSpecHref(spec, readingToLook(reading, colours), isKept, undraftedDetailsOf(kind, reading.details), measures);
     if (request.current !== controller) return;
     if (reading.garment !== "other") return open(href);
     setStatus("idle");

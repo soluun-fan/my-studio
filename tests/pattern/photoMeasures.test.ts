@@ -25,7 +25,7 @@ describe("photo lengths: the hem placed on the wearer's own body", () => {
   it("a hem 40% of the way from knee to ankle reads as that, whatever the photo's size, place or side", () => {
     for (const [scale, shift, mirror] of [[1, 0, false], [2, 0, false], [0.5, 37, false], [1, 0, true]] as const) {
       const height = 1000 * scale + shift;
-      const measures = photoMeasures(personAt(scale, shift, mirror), 830 * scale + shift, height);
+      const measures = photoMeasures(personAt(scale, shift, mirror), 830 * scale + shift, null, height);
       expect(measures.quality).toBeNull();
       expect(measures.hem?.rung).toBe("knee");
       expect(measures.hem?.share).toBeCloseTo(0.4, 6);
@@ -34,21 +34,25 @@ describe("photo lengths: the hem placed on the wearer's own body", () => {
 
   it("no length when the body leans, is turned, is hidden, or the hem is cut off by the frame", () => {
     const pose = personAt();
-    expect(photoMeasures({ ...pose, hipL: { ...pose.hipL, x: 450 }, hipR: { ...pose.hipR, x: 370 } }, 830, 1000).quality).toBe("leaning");
-    expect(photoMeasures({ ...pose, shoulderL: { ...pose.shoulderL, x: 260 }, shoulderR: { ...pose.shoulderR, x: 240 } }, 830, 1000).quality).toBe("turned");
-    expect(photoMeasures({ ...pose, hipR: { ...pose.hipR, visibility: 0.1 } }, 830, 1000).quality).toBe("unseen_body");
-    expect(photoMeasures(pose, 990, 1000).quality).toBe("hem_cut_off");
+    expect(photoMeasures({ ...pose, hipL: { ...pose.hipL, x: 450 }, hipR: { ...pose.hipR, x: 370 } }, 830, null, 1000).quality).toBe("leaning");
+    expect(photoMeasures({ ...pose, shoulderL: { ...pose.shoulderL, x: 260 }, shoulderR: { ...pose.shoulderR, x: 240 } }, 830, null, 1000).quality).toBe("turned");
+    expect(photoMeasures({ ...pose, hipR: { ...pose.hipR, visibility: 0.1 } }, 830, null, 1000).quality).toBe("unseen_body");
+    expect(photoMeasures(pose, 990, null, 1000).quality).toBe("hem_cut_off");
   });
 
-  it("knees and ankles under a long garment still count, but not ones the photo's frame cuts off", () => {
+  it("knees and ankles under a long garment still count; ones the frame cuts off come from the figure's proportions", () => {
     const pose = personAt();
     const hidden = { ...pose, kneeL: { ...pose.kneeL, visibility: 0.1 }, kneeR: { ...pose.kneeR, visibility: 0.1 }, ankleL: { ...pose.ankleL, visibility: 0.1 }, ankleR: { ...pose.ankleR, visibility: 0.1 } };
-    expect(photoMeasures(hidden, 900, 1000).hem).toEqual({ rung: "knee", share: 0.75 });
-    expect(photoMeasures(hidden, 810, 900).quality).toBe("hem_unseen");
+    expect(photoMeasures(hidden, 900, null, 1000).hem).toEqual({ rung: "knee", share: 0.75 });
+    // Ankles at 950 are outside a 900 px photo: the knee→ankle span is the hip→knee one (250 px) × 1.02.
+    const cut = photoMeasures(hidden, 810, null, 900).hem;
+    expect(cut?.rung).toBe("knee");
+    expect(cut?.share).toBeCloseTo(60 / 255, 5);
   });
 
-  it("nothing is extrapolated below the last joint the photo shows; below the ankles is floor length", () => {
-    expect(hemOnLadder({ shoulder: 200, hipJoint: 500 }, 700)).toBeNull();
+  it("below the last joint the photo shows, at most one span is taken from the figure's proportions; below the ankles is floor", () => {
+    expect(hemOnLadder({ shoulder: 200, hipJoint: 500 }, 700)?.share).toBeCloseTo(200 / (300 * 0.875), 5);
+    expect(hemOnLadder({ shoulder: 200, hipJoint: 500 }, 800)).toBeNull();
     expect(hemOnLadder({ shoulder: 200, hipJoint: 500, knee: 750, ankle: 950 }, 980)).toEqual({ rung: "ankle", share: 1, isFloor: true });
     expect(hemOnLadder({ shoulder: 200, hipJoint: 500 }, 150)).toBeNull();
   });
@@ -62,10 +66,10 @@ describe("photo lengths: the hem placed on the wearer's own body", () => {
   }, 60000);
 
   it("the link carries the hem to the studio, which keeps the length inside the garment's range", () => {
-    const params = Object.fromEntries(new URL(studioSpecHref(SPEC, undefined, true, [], { rung: "knee", share: 0.4 }), "http://uran.test").searchParams);
+    const params = Object.fromEntries(new URL(studioSpecHref(SPEC, undefined, true, [], { hem: { rung: "knee", share: 0.4 }, sleeveAt: null }), "http://uran.test").searchParams);
     const hem = readHemParams(params);
     expect(hem).toEqual({ rung: "knee", share: 0.4 });
-    const spec = measuredSpec(readSpecParams(params)!, hem!);
+    const spec = measuredSpec(readSpecParams(params)!, hem!, null);
     expect(spec.measurements.length).toBeGreaterThanOrEqual(80);
     expect(spec.measurements.length).toBeLessThanOrEqual(140);
     expect(spec.measurements.length % 0.5).toBe(0);

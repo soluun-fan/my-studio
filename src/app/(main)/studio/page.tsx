@@ -8,6 +8,7 @@ import { parsePrompt } from "./_features/parsePrompt";
 import { measuredSpec } from "./_features/measuredSpec";
 import { readDetailsParam } from "./_features/readDetailsParam";
 import { readHemParams } from "./_features/readHemParams";
+import { readSleeveParam } from "./_features/readSleeveParam";
 import { readLookParams } from "./_features/readLookParams";
 import { readSpecParams } from "./_features/readSpecParams";
 
@@ -30,9 +31,9 @@ export default async function StudioPage({ searchParams }: StudioPageProps) {
   const preset = findPreset(params.model);
   const prompt = typeof params.prompt === "string" ? params.prompt.trim().slice(0, STUDIO_PROMPT_MAX_CHARS) : "";
   const isDeel = params.garment === "deel";
-  const linkSpec = readSpecParams(params), hem = linkSpec ? readHemParams(params) : null;
-  // A photo that showed where the hem lies gives the length on the wearer's own figure; otherwise its named length stays.
-  const photoSpec = linkSpec && hem ? measuredSpec(linkSpec, hem) : linkSpec;
+  const linkSpec = readSpecParams(params), hem = readHemParams(params), sleeveAt = readSleeveParam(params);
+  // Where a photo showed the hem and sleeve end gives the lengths on the wearer's own figure; otherwise its named ones stay.
+  const photoSpec = linkSpec && measuredSpec(linkSpec, hem, sleeveAt);
   const linkedSpec = photoSpec ?? (prompt ? parsePrompt(prompt, DEFAULT_SPEC).spec : undefined);
   const isPhotoLink = !preset && (Boolean(photoSpec) || isDeel);
   const photoLook = isPhotoLink ? readLookParams(params) : undefined;

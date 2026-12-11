@@ -46,7 +46,7 @@ export default function StudioWorkspace({ initialSpec, initialPrompt, initialLoo
   const theme = useTheme();
   const { viewMode, setViewMode } = useViewMode();
   const fabric = useFabricChoice(initialLook);
-  const photo = useStudioPhoto(showPhoto), reference = photo && <PhotoReference photo={photo} details={photoDetails} />;
+  const photo = useStudioPhoto(showPhoto), reference = photo && <PhotoReference photo={photo} details={photoDetails} look={{ spec: studio.spec, fabric: fabric.material, print: fabric.dye.print }} />;
   const { material, setMaterial } = fabric;
   const { mannequin, changeMannequin, look, setLook } = useMannequinSettings();
   const selection = usePieceSelection();

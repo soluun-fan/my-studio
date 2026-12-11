@@ -11,7 +11,7 @@ import type { TeePhotoReading } from "@/types/ai";
 
 const seen = <Value>(value: Value) => ({ value, confidence: "high" as const, source: "detected" as const });
 const READING: TeePhotoReading = {
-  garment: "dress", fit: seen("regular"), neckline: seen("vneck"), sleeve: seen("short"), bodyLength: seen("regular"),
+  garment: "dress", fit: seen("regular"), neckline: seen("vneck"), skirtShape: seen("straight"), sleeve: seen("short"), bodyLength: seen("regular"),
   lengthClass: seen("medium"), fabric: seen("silk"), print: seen("dots"), garmentBox: { left: 200, top: 150, right: 800, bottom: 950 }, details: [],
 };
 

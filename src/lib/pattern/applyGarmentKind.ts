@@ -2,8 +2,13 @@ import { KIND_DEFAULT_LENGTH_CM } from "@/lib/constants";
 import type { GarmentKind, GarmentSpec } from "@/types/pattern";
 import { garmentKind } from "./garmentKind";
 
-/** Switches the spec to another garment; the length restarts at that garment's usual length (a tee's 70 cm is no skirt). */
+/**
+ * Switches the spec to another garment; the length restarts at that garment's usual length (a tee's 70 cm is no skirt).
+ * Only a dress has the open necklines (scoop, square, boat, off the shoulder); any other garment takes the crew neck instead.
+ */
 export function applyGarmentKind(spec: GarmentSpec, kind: GarmentKind): GarmentSpec {
   if (garmentKind(spec) === kind) return spec;
-  return { ...spec, kind, measurements: { ...spec.measurements, length: KIND_DEFAULT_LENGTH_CM[kind] } };
+  const isTeeNeck = spec.style.neckline === "crew" || spec.style.neckline === "vneck";
+  const neckline = kind !== "dress" && !isTeeNeck ? "crew" : spec.style.neckline;
+  return { ...spec, kind, style: { ...spec.style, neckline }, measurements: { ...spec.measurements, length: KIND_DEFAULT_LENGTH_CM[kind] } };
 }

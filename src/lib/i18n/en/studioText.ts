@@ -70,10 +70,10 @@ export const studioText = {
   measure: { title: "Your measurements", hint: "Body measurements in cm. Ease for the fit is added for you.", decrease: "Decrease", increase: "Increase", unit: "cm" },
   measurements: { bust: "Bust", chest: "Chest", waist: "Waist", hip: "Hip", length: "Garment length", sleeve: "Sleeve length" },
   fitNames: { slim: "Slim", regular: "Regular", oversized: "Oversized" },
-  necklineNames: { crew: "Crew", vneck: "V-neck" },
+  necklineNames: { crew: "Crew", vneck: "V-neck", scoop: "Scoop", square: "Square", boat: "Boat", offShoulder: "Off-shoulder" },
   title: {
     fit: { slim: "Slim", regular: "Relaxed", oversized: "Oversized" },
-    neck: { crew: "crew-neck", vneck: "V-neck" },
+    neck: { crew: "crew-neck", vneck: "V-neck", scoop: "scoop-neck", square: "square-neck", boat: "boat-neck", offShoulder: "off-shoulder" },
     garment: { short: "tee", long: "long-sleeve tee" },
     kind: { dress: "dress", skirt: "skirt", pants: "trousers", deel: "deel" },
   },
