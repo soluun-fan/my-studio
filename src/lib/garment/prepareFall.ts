@@ -21,7 +21,7 @@ export function prepareFall({ mannequin, field, trunk, stride, spread, design, c
   const state = createDrapeState(mesh, FABRIC_PRESETS[fabric]);
   const { kind, display, pose } = wearer.mannequin;
   const isBareTorso = kind === "form" && display === "torso";
-  const limbs = armLimbs(mannequin.arms, design.underarmY, kind === "body" ? "full" : display === "none" ? "shoulders" : display);
+  const limbs = armLimbs(mannequin.arms, design.underarmY, kind === "body" ? "full" : display === "none" ? "shoulders" : display, design.coversHands);
   const { floorY } = mannequin;
   const form: ClothForm = { field, limbs, holdsSleeves: isBareTorso, floorY };
   const posing: ClothForm = { field: pose === "relaxed" ? field : trunk, limbs, holdsSleeves: true, floorY };
@@ -31,7 +31,7 @@ export function prepareFall({ mannequin, field, trunk, stride, spread, design, c
     return share === 1 ? mannequin.arms : mannequin.arms.map((arm, k) => moveArm(spread[k], arm, share));
   };
   const formAt = (elapsed: number): ClothForm => {
-    if (elapsed < POSING_SECONDS) posing.limbs = armLimbs(armsAt(elapsed), design.underarmY, "full");
+    if (elapsed < POSING_SECONDS) posing.limbs = armLimbs(armsAt(elapsed), design.underarmY, "full", design.coversHands);
     // A stride is taken with the arms, the legs a step at a time.
     if (elapsed < POSING_SECONDS && stride) posing.field = shareAt(elapsed) === 0 ? trunk : stride[Math.ceil(shareAt(elapsed) * stride.length) - 1];
     else if (isBareTorso) form.limbs = sleeveSupport(limbs, elapsed);

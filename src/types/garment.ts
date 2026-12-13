@@ -59,6 +59,8 @@ export type GarmentDesign = {
   seams: GarmentSeam[];
   /** Below this height (world m) trunk cloth belongs between the arms and the body. */
   underarmY: number;
+  /** Its sleeves fall over the hands (a deel's), so the cloth must meet the fingers too, not just the hand. */
+  coversHands?: boolean;
   /** Optional assembly order, with cumulative piece keys. Other garments use the trunk-then-sleeves sequence. */
   sewing?: { pieces: string[]; seconds: number }[];
 };

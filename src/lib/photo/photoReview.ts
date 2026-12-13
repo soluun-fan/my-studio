@@ -20,7 +20,8 @@ export function photoReview(reading: TeePhotoReading, kind: GarmentKind, measure
   const skirt = kind === "dress" ? [seen("skirt", reading.skirtShape)] : [];
   const length: PhotoReviewItem = measures?.hem ? { field: "length", ...MEASURED } : seen("length", reading.lengthClass, "estimated");
   return {
-    items: [seen("fit", reading.fit), seen("neckline", reading.neckline), ...skirt, ...sleeve, length, seen("fabric", reading.fabric), seen("print", reading.print)],
+    // A deel is drafted from its own form, with no fit or neckline to choose.
+    items: [...(kind === "deel" ? [] : [seen("fit", reading.fit), seen("neckline", reading.neckline)]), ...skirt, ...sleeve, length, seen("fabric", reading.fabric), seen("print", reading.print)],
     quality: measures?.quality ?? null,
     isPersonFound: measures !== null,
   };

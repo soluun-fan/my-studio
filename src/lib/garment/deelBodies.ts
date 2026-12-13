@@ -30,8 +30,8 @@ const piece = (key: GarmentPiece["key"], pieceId: GarmentPiece["pieceId"], edges
 
 /**
  * The deel's three body panels (m; x > 0 is the wearer's left). Back: both halves, back neck. Outer front (их энгэр): the left
- * half whole and, on the right, what lies left of the opening З → З1 → C2; it laps over the inner front, so it starts one layer
- * out. Inner front (бага энгэр): the right half, its neck 1 cm lower. DECISION(D-30), TODO(pattern-maker).
+ * half whole and, on the right, what lies left of the opening F → З → З1 → C2; it laps over the inner front, so it starts one
+ * layer out. Inner front (бага энгэр): the right half, the same front neck. DECISION(D-30), TODO(pattern-maker).
  */
 export function deelBodies(q: DeelQuarter): GarmentPiece[] {
   const back = [walkedEdge("neck", [...reversed(mirrored(q.neckBack)), ...q.neckBack.slice(1)]), ...leftEdges(q), wholeHem(q), ...rightEdges(q)];
@@ -43,12 +43,13 @@ export function deelBodies(q: DeelQuarter): GarmentPiece[] {
     walkedEdge("engerLow", mirrored(q.engerLow), true),
     walkedEdge("button", mirrored(q.button), true),
     walkedEdge("engerTop", mirrored(q.engerTop), true),
+    walkedEdge("engerCentre", mirrored(q.engerCentre), true),
   ];
   const inner = [
     walkedEdge("centre", mirrored(q.centreInner)),
     walkedEdge("hem", reversed(mirrored(q.hem))),
     ...rightEdges(q),
-    walkedEdge("neckRight", mirrored(q.neckInner)),
+    walkedEdge("neckRight", mirrored(q.neckFront)),
   ];
   return [
     piece("deelBack", "deelBack", back, Math.PI),
