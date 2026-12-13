@@ -45,7 +45,7 @@ export default function DeelDrawings({ draft, isHidden }: DeelDrawingsProps) {
             </button>
           </div>
           <div className="mt-3">
-            <DeelCollarSvg id={DEEL_SVG_IDS.collar} collar={draft.collar} foldLabel={text.labels.collarFold} />
+            <DeelCollarSvg id={DEEL_SVG_IDS.collar} collar={draft.collar} text={{ fold: text.labels.collarFold, shoulder: text.labels.collarShoulder, info: text.collarInfo }} />
           </div>
         </section>
         <section className={`${card} space-y-3`}>

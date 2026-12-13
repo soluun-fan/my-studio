@@ -3,10 +3,9 @@ import type { Point } from "@/types/pattern";
 
 /** The quarter block's lines (m, x ≥ 0, y down from the shoulder fold), each in the direction it is sewn. */
 export type DeelQuarter = {
-  /** Front neck N → З, back neck T → N (above the fold), inner front neck N → З 1 cm lower. */
+  /** Front neck N → F (centre), the same on both fronts; back neck T → N (above the fold). */
   neckFront: Point[];
   neckBack: Point[];
-  neckInner: Point[];
   /** Shoulder fold N → S, and on along the sleeve S → A2. */
   shoulder: Point[];
   fold: Point[];
@@ -19,7 +18,8 @@ export type DeelQuarter = {
   side: Point[];
   hem: Point[];
   centreInner: Point[];
-  /** Outer front opening: З → З1, the button's place З1 → 1 cm below, and on down and round to C2. */
+  /** Outer front opening: F → З down the centre, З → З1, the button's place З1 → 1 cm below, and on down and round to C2. */
+  engerCentre: Point[];
   engerTop: Point[];
   button: Point[];
   engerLow: Point[];
@@ -41,29 +41,30 @@ const nearest = (points: Point[], target: Point) =>
 export function deelQuarter(draft: DeelDraft, splitX: number): DeelQuarter {
   const { points: P, outline } = draft;
   const same = (a: Point, b: Point) => Math.hypot(a.x - b.x, a.y - b.y) < 1e-6;
-  // The outline runs З, B, H … C2 (side, upwards), the underarm curve to C1, D, A2, then the front neck from N towards З.
-  const atC2 = outline.findIndex((point, k) => k > 1 && same(point, P.C2));
+  // The outline runs F, B, the hem to H, the side up to C2, the underarm curve to C1, D, A2, then the front neck from N towards F.
+  const F = outline[0];
+  const atH = outline.findIndex((point, k) => k > 1 && same(point, P.H));
+  const atC2 = outline.findIndex((point, k) => k > atH && same(point, P.C2));
   const atC1 = outline.findIndex((point, k) => k > atC2 && same(point, P.C1));
   const curve = outline.slice(atC2, atC1 + 1);
   const atC3 = nearest(curve, P.C3);
-  const N = outline[atC1 + 3];
+  const N = draft.frontNeck[0];
   const S = { x: splitX * 1000, y: 0 };
   const below = Math.min(P.Z1.y + BUTTON * 1000, draft.enger[2]?.y ?? P.Z1.y + BUTTON * 1000);
   const Z1b = { x: P.Z1.x, y: below };
-  const innerStart = draft.innerNeck[0];
   return {
-    neckFront: metres(distinct([...outline.slice(atC1 + 3), P.Z])),
+    neckFront: metres(distinct(draft.frontNeck)),
     neckBack: metres(distinct(draft.backNeck)),
-    neckInner: metres(distinct([...outline.slice(atC1 + 3).filter((point) => point.y < innerStart.y - 1e-9), ...draft.innerNeck])),
     shoulder: metres([N, S]),
     fold: metres([S, P.A2]),
     wrist: metres([P.A2, P.D]),
     sleeveUnder: metres(distinct([P.D, ...curve.slice(atC3).reverse()])),
     underarm: metres(distinct(curve.slice(0, atC3 + 1).reverse())),
     arm: metres([S, curve[atC3]]),
-    side: metres(distinct(outline.slice(2, atC2 + 1).reverse())),
-    hem: metres([outline[2], P.B]),
-    centreInner: metres([draft.innerNeck.at(-1)!, P.B]),
+    side: metres(distinct(outline.slice(atH, atC2 + 1).reverse())),
+    hem: metres(distinct(outline.slice(1, atH + 1).reverse())),
+    centreInner: metres([F, P.B]),
+    engerCentre: metres([F, P.Z]),
     engerTop: metres([P.Z, P.Z1]),
     button: metres([P.Z1, Z1b]),
     engerLow: metres(distinct([Z1b, ...draft.enger.slice(2)])),

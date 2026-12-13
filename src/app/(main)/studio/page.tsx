@@ -5,6 +5,7 @@ import { getLocale } from "@/lib/i18n/getLocale";
 import PatternStudio from "./_components/PatternStudio";
 import { findPreset } from "./_features/findPreset";
 import { parsePrompt } from "./_features/parsePrompt";
+import { deelPhotoStart } from "./_features/deelPhotoStart";
 import { measuredSpec } from "./_features/measuredSpec";
 import { readDetailsParam } from "./_features/readDetailsParam";
 import { readHemParams } from "./_features/readHemParams";
@@ -37,6 +38,8 @@ export default async function StudioPage({ searchParams }: StudioPageProps) {
   const linkedSpec = photoSpec ?? (prompt ? parsePrompt(prompt, DEFAULT_SPEC).spec : undefined);
   const isPhotoLink = !preset && (Boolean(photoSpec) || isDeel);
   const photoLook = isPhotoLink ? readLookParams(params) : undefined;
+  // A deel read from a photo takes the length and sleeve the photo showed.
+  const deelStart = isDeel ? deelPhotoStart(hem, sleeveAt) : undefined;
 
   return (
     <PatternStudio
@@ -50,6 +53,7 @@ export default async function StudioPage({ searchParams }: StudioPageProps) {
       locale={locale}
       construction={params.construction === "ruffle" ? "ruffle" : undefined}
       initialGarment={isDeel ? "deel" : undefined}
+      deelStart={deelStart}
     />
   );
 }

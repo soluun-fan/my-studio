@@ -1,6 +1,7 @@
 import { useCallback } from "react";
 import { useDictionary } from "@/lib/i18n/useDictionary";
 import type { UndraftedDetail } from "@/types/ai";
+import type { DeelPhotoStart } from "@/types/deel";
 import type { PhotoLook } from "@/types/fabric";
 import type { Locale } from "@/types/i18n";
 import { garmentKind } from "@/lib/pattern/garmentKind";
@@ -12,7 +13,9 @@ import { useBodyProfile } from "../_features/useBodyProfile";
 import type { SavedDesign } from "../_features/savedDesignSchema";
 import { useDesignAutosave } from "../_features/useDesignAutosave";
 import { useCanvasView } from "../_features/useCanvasView";
+import { useDeelAutosave } from "../_features/useDeelAutosave";
 import { useDeelInput } from "../_features/useDeelInput";
+import { deelSpecOf } from "@/lib/deel/deelSpecOf";
 import { useFabricChoice } from "../_features/useFabricChoice";
 import { useMannequinSettings } from "../_features/useMannequinSettings";
 import { usePatternExport } from "../_features/usePatternExport";
@@ -34,10 +37,10 @@ import StudioSidebar from "./StudioSidebar";
 import StudioStatusBar from "./StudioStatusBar";
 
 type StudioWorkspaceProps = {
-  initialSpec: GarmentSpec; initialPrompt: string; initialLook?: PhotoLook; showPhoto: boolean; photoDetails: UndraftedDetail[]; restoreSaved: boolean; locale: Locale; initialGarment?: "deel";
+  initialSpec: GarmentSpec; initialPrompt: string; initialLook?: PhotoLook; showPhoto: boolean; photoDetails: UndraftedDetail[]; restoreSaved: boolean; locale: Locale; initialGarment?: "deel"; deelStart?: DeelPhotoStart;
 };
 
-export default function StudioWorkspace({ initialSpec, initialPrompt, initialLook, showPhoto, photoDetails, restoreSaved, locale, initialGarment }: StudioWorkspaceProps) {
+export default function StudioWorkspace({ initialSpec, initialPrompt, initialLook, showPhoto, photoDetails, restoreSaved, locale, initialGarment, deelStart }: StudioWorkspaceProps) {
   const t = useDictionary();
   const studio = useStudioState(initialSpec, t.sewing);
   const analyzer = usePromptAnalyzer(studio.spec, studio.setSpec, initialPrompt);
@@ -46,23 +49,20 @@ export default function StudioWorkspace({ initialSpec, initialPrompt, initialLoo
   const theme = useTheme();
   const { viewMode, setViewMode } = useViewMode();
   const fabric = useFabricChoice(initialLook);
-  const photo = useStudioPhoto(showPhoto), reference = photo && <PhotoReference photo={photo} details={photoDetails} look={{ spec: studio.spec, fabric: fabric.material, print: fabric.dye.print }} />;
+  const photo = useStudioPhoto(showPhoto);
   const { material, setMaterial } = fabric;
   const { mannequin, changeMannequin, look, setLook } = useMannequinSettings();
   const selection = usePieceSelection();
   const { setSpec } = studio, { setPicked } = fabric;
-  const restoreDesign = useCallback(
-    ({ spec, ...picked }: SavedDesign) => {
-      setSpec(spec);
-      setPicked(picked);
-    },
-    [setSpec, setPicked],
-  );
+  const restoreDesign = useCallback(({ spec, ...picked }: SavedDesign) => { setSpec(spec); setPicked(picked); }, [setSpec, setPicked]);
   const saveStatus = useDesignAutosave({ spec: studio.spec, picked: fabric.picked, shouldRestore: restoreSaved, onRestore: restoreDesign });
   const details = pieceDetails(studio.pattern, selection.selectedPiece);
   const body = useBodyProfile();
   const garment = useStudioGarment(initialGarment, studio.setKind);
-  const deel = useDeelInput();
+  const deel = useDeelInput(deelStart), deelSaveStatus = useDeelAutosave(deel.valid, deel.restore);
+  // The photo review compares with what is shown: the deel's own entries when the deel is open.
+  const shownSpec = garment.isDeel ? deelSpecOf(deel.valid, studio.spec.measurements.waist) : studio.spec;
+  const reference = photo && <PhotoReference photo={photo} details={photoDetails} look={{ spec: shownSpec, fabric: fabric.material, print: fabric.dye.print }} />;
   // The measurement dialog asks for tee measurements; the deel has its own form.
   const isDialogOpen = body.isDialogOpen && !garment.isDeel;
 
@@ -74,7 +74,7 @@ export default function StudioWorkspace({ initialSpec, initialPrompt, initialLoo
           title={garment.isDeel ? t.deel.title : garmentTitle(studio.spec, t.studio.title)}
           locale={locale}
           isDark={theme.isDark}
-          saveStatus={garment.isDeel ? "idle" : saveStatus}
+          saveStatus={garment.isDeel ? deelSaveStatus : saveStatus}
           viewMode={viewMode}
           onViewMode={setViewMode}
           onToggleTheme={theme.toggleTheme}
@@ -84,7 +84,7 @@ export default function StudioWorkspace({ initialSpec, initialPrompt, initialLoo
         {garment.isDeel ? (
           <DeelWorkspace
             deel={deel}
-            look={{ material, dye: fabric.dye, mannequin, display: look, onMaterial: setMaterial, onDye: fabric.changeDye, onMannequin: changeMannequin, onDisplay: setLook }}
+            look={{ material, dye: fabric.dye, mannequin, display: look, onMaterial: setMaterial, onDye: fabric.changeDye, onMannequin: changeMannequin, onDisplay: setLook, colourways: fabric.colourways }}
             waist={studio.spec.measurements.waist}
             viewMode={viewMode}
             selection={selection}

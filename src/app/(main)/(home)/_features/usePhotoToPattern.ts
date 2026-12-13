@@ -73,7 +73,7 @@ export function usePhotoToPattern() {
     // The hem is followed from the garment's colour; the AI's box, whose edges a small model places loosely, is the fallback.
     const scan = found && (await scanPhoto(picture, found.pose, kind));
     const measures = found && scan && photoMeasures(found.pose, scan.hemY ?? (reading.garmentBox.bottom / 1000) * found.height, scan.sleeveAt, found.height);
-    keepStudioReview(kind === "deel" ? null : photoReview(reading, kind, measures));
+    keepStudioReview(photoReview(reading, kind, measures));
     const href = studioSpecHref(spec, readingToLook(reading, colours), isKept, undraftedDetailsOf(kind, reading.details), measures);
     if (request.current !== controller) return;
     if (reading.garment !== "other") return open(href);
