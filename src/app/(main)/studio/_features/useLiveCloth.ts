@@ -12,13 +12,23 @@ import { LiveClothLink } from "./LiveClothLink";
 /** Wait (ms) for a dragged slider to rest before sewing the garment anew. */
 const PAUSE = 250;
 
+/** What the cloth was last left resting on, and whether the user stopped it (else it came to rest while the server drape was ready). */
+type Resting = { spec: GarmentSpec; mannequin: MannequinSettings; construction?: "ruffle"; byUser: boolean };
+
 /**
- * Live cloth: once started, the garment is sewn and draped in the browser while you watch, and can be pulled. An edited pattern
- * starts from the cloth as it hangs and settles to its new shape; a new garment or mannequin is sewn from the start; a new fabric
- * only changes how the cloth hangs. `link` is what to draw, null until it is ready.
+ * Live cloth: the garment is sewn and draped in the browser while you watch, and can be pulled. An edited pattern starts from
+ * the cloth as it hangs and settles to its new shape; a new garment or mannequin is sewn from the start; a new fabric only
+ * changes how the cloth hangs. `link` is what to draw, null until it is ready.
+ *
+ * As in CLO, a change shows at once: with `auto.isAllowed`, the live cloth runs by itself while the server drape is on its way
+ * (`auto.isFitting`), and hands back to the server's finer garment once that is ready and the live cloth has come to rest.
+ * Simulate keeps it running until Stop.
  */
-export function useLiveCloth(spec: GarmentSpec, fabric: FabricId, mannequin: MannequinSettings, construction?: "ruffle") {
-  const [isOn, setIsOn] = useState(false);
+export function useLiveCloth(spec: GarmentSpec, fabric: FabricId, mannequin: MannequinSettings, construction: "ruffle" | undefined, auto: { isFitting: boolean; isAllowed: boolean }) {
+  const [isManual, setIsManual] = useState(false);
+  const [resting, setResting] = useState<Resting | null>(null);
+  const isResting = resting?.spec === spec && resting.mannequin === mannequin && resting.construction === construction && (resting.byUser || !auto.isFitting);
+  const isOn = isManual || (auto.isAllowed && !isResting);
   const [run, setRun] = useState(0);
   const [link, setLink] = useState<LiveClothLink | null>(null);
   const [phase, setPhase] = useState<LivePhase | null>(null);
@@ -37,19 +47,31 @@ export function useLiveCloth(spec: GarmentSpec, fabric: FabricId, mannequin: Man
   }, [link, fabric]);
 
   useEffect(() => {
-    if (!isOn) return;
+    // Handed back to the server's garment (or stopped): the live cloth stops at once and leaves the screen (it is not drawn while
+    // off, see below); its state is cleared just after, so a later run never shows it.
+    if (!isOn) {
+      shown.current?.stop();
+      shown.current = null;
+      const clear = setTimeout(() => { setLink(null); setPhase(null); });
+      return () => clearTimeout(clear);
+    }
     const on = JSON.stringify([mannequin, construction ?? null]);
     const carried = !isFresh.current && hanging.current?.on === on ? hanging.current.cloth : undefined;
     isFresh.current = false;
     let current: LiveClothLink | null = null, isOver = false;
-    const fail = () => { if (!isOver) { setHasFailed(true); dropShown(); setIsOn(false); } };
+    const rest = (byUser: boolean) => setResting({ spec, mannequin, construction, byUser });
+    const fail = () => { if (!isOver) { setHasFailed(true); dropShown(); setIsManual(false); rest(true); } };
     const timer = setTimeout(async () => {
       if (!carried) dropShown();
       try {
         const wearer = wearerOf(spec, mannequin);
         const [body, relaxed] = await Promise.all([fetchMannequin(wearer), fetchMannequin({ ...wearer, mannequin: { ...wearer.mannequin, pose: "relaxed" } })]);
         if (isOver) return;
-        const made = new LiveClothLink({ spec, fabric: newest.current, wearer, body, relaxed, construction, carried }, { onReady: () => { shown.current?.stop(); shown.current = made; setLink(made); }, onPhase: setPhase, onFail: fail });
+        const made = new LiveClothLink({ spec, fabric: newest.current, wearer, body, relaxed, construction, carried }, {
+          onReady: () => { shown.current?.stop(); shown.current = made; setLink(made); },
+          onPhase: (next) => { setPhase(next); if (next === "still") rest(false); },
+          onFail: fail,
+        });
         current = made;
       } catch {
         fail();
@@ -68,6 +90,8 @@ export function useLiveCloth(spec: GarmentSpec, fabric: FabricId, mannequin: Man
 
   useEffect(() => () => shown.current?.stop(), []);
 
-  const start = () => { setHasFailed(false); isFresh.current = true; setIsOn(true); setRun((count) => count + 1); };
-  return { isOn, link, phase, hasFailed, start, stop: () => { dropShown(); setIsOn(false); } };
+  const start = () => { setHasFailed(false); isFresh.current = true; setIsManual(true); setRun((count) => count + 1); };
+  const stop = () => { dropShown(); setIsManual(false); setResting({ spec, mannequin, construction, byUser: true }); };
+  // While the cloth is not on, nothing of it is drawn, whatever a late frame left behind.
+  return { isOn, isManual, link: isOn ? link : null, phase: isOn ? phase : null, hasFailed, start, stop };
 }
