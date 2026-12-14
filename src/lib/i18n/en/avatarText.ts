@@ -1,0 +1,16 @@
+export const avatarText = {
+  title: "Avatar",
+  hint: "The body the garment is tried on. It has a size of its own: changing it never changes the pattern.",
+  body: "Body measurements",
+  bodyHint: "In cm. The avatar is built to them.",
+  height: "Height",
+  girths: { bust: "Bust", chest: "Chest", waist: "Waist", hip: "Hip" },
+  proportions: "Proportions",
+  proportionsHint: "Shape at the same height and girths. 0 is the usual figure.",
+  dials: { shoulders: "Shoulder width", cup: "Cup size", torsoLength: "Back length", armLength: "Arm length", legLength: "Leg length", neck: "Neck", seat: "Seat" },
+  less: "Less",
+  more: "More",
+  usual: "Usual",
+  reset: "Reset the avatar",
+  sizeGarment: "Size the garment to the avatar",
+};

@@ -48,7 +48,7 @@ Tiled A4/Letter and A0 PDFs with test squares and assembly marks; SVG export.
 Photo upload, analysing screen, review-design screen with confidence, refusal of unsupported designs, chat edits
 with a diff preview, eval set and CI gate (≥ 85 % per-field accuracy; ≥ 90 % correct refusals).
 
-Studio (tee, dress, skirt, trousers, deel): photo → measured spec → pattern + 3D is specified step by step in
+Studio (tee, dress, skirt, trousers): photo → measured spec → pattern + 3D is specified step by step in
 `docs/photo-to-3d.md` (phases P0–P5, owner decisions in its §15).
 
 ## M5 — Pro mode
@@ -108,8 +108,14 @@ R4 (speed, fit maps) → R5 (dress studio, needs a SPEC change). Full research a
   its own size), realistic CC0 MakeHuman body fitted to measurements, professional dress form derived from it, distance
   field collision. Baked body files in `public/body/` (`scripts/body/bakeBody.mjs`), loader and tape measure in
   `src/lib/body/`. Research and decisions still open: `docs/research/body-and-dress-form.md`.
+- **Avatar editor (2026-12-14, D-42):** the Avatar tab edits the body apart from the garment (girths, height, upper arm,
+  seven proportion dials); the Size tab is the garment's own. Next: size-chart presets (XS–XXL), more dials (pose
+  angles, posture), and saved avatars by name.
 
-## Deel (traditional women's deel, added 2026-12-08)
+## Deel (traditional women's deel, added 2026-12-08, removed 2026-12-13)
+
+**Removed from the studio on 2026-12-13 (owner).** Its engine, 3D pieces, studio screen, texts and tests are gone; the drafting
+source (`docs/drafting/deel.md`) and the generic engine abilities below stay. The history is in git (commit 8fc57ff and before).
 
 Drafted from the OYU video (`docs/drafting/deel.md`, `src/lib/deel/`), shown in `/studio?garment=deel` (garment picker → Дээл).
 

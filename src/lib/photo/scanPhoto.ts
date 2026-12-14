@@ -30,7 +30,7 @@ export async function scanPhoto(photo: Blob, pose: PhotoPose, kind: GarmentKind)
     if (!swatch) return NOTHING;
     const hems = regions.columns.map((column) => scanHemY(pixels, column, swatch));
     const hemY = hems.reduce((sum, y) => sum + y, 0) / hems.length;
-    const hasSleeves = kind === "tee" || kind === "deel";
+    const hasSleeves = kind === "tee";
     return { hemY: hems.some((y) => y >= height - 1) ? photoHeight : hemY / scale, sleeveAt: hasSleeves ? scanSleeveEnd(pixels, sampled, swatch) : null };
   } catch {
     return NOTHING;

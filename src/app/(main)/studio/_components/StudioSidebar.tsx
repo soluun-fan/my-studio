@@ -1,9 +1,10 @@
 import type { FabricDye, FabricId } from "@/types/fabric";
 import type { Colourways } from "@/types/colourways";
-import type { MannequinLook, MannequinSettings } from "@/types/garment3d";
+import type { AvatarGirths, MannequinLook, MannequinSettings } from "@/types/garment3d";
 import { useState } from "react";
 import { garmentKind } from "@/lib/pattern/garmentKind";
 import type { GarmentSpec, GarmentKind, MeasurementKey, PromptTag, SewingStep, StyleOptions, Wearer, YardageEstimate } from "@/types/pattern";
+import AvatarPanel from "./AvatarPanel";
 import CustomizePanel from "./CustomizePanel";
 import MeasurePanel from "./MeasurePanel";
 import PromptAnalyzer from "./PromptAnalyzer";
@@ -35,12 +36,18 @@ type StudioSidebarProps = {
   onDye: (change: Partial<FabricDye>) => void;
   onMaterial: (value: FabricId) => void;
   onMannequin: (change: Partial<MannequinSettings>) => void;
+  onResetAvatar: () => void;
+  onSizeToAvatar: (girths: AvatarGirths) => void;
   onLook: (look: MannequinLook) => void;
 };
 
 export default function StudioSidebar(props: StudioSidebarProps) {
   const { spec, analyzer } = props;
   const kind = garmentKind(spec);
+  const { girths = { bust: spec.measurements.chest, waist: spec.measurements.waist, hip: spec.measurements.hip } } = props.mannequin;
+  const { chest, waist, hip } = spec.measurements;
+  // Only the girths the garment is drafted from count: a skirt has no chest.
+  const fitsAvatar = (kind === "skirt" || kind === "pants" || chest === girths.bust) && waist === girths.waist && hip === girths.hip;
   const [tab, setTab] = useState<SidebarTab>("measure");
 
   return (
@@ -58,9 +65,10 @@ export default function StudioSidebar(props: StudioSidebarProps) {
           />
         )}
         {tab === "customize" && (
-          <CustomizePanel kind={kind} onKind={props.onKind} material={props.material} onMaterial={props.onMaterial} mannequin={props.mannequin} onMannequin={props.onMannequin} look={props.look} onLook={props.onLook} style={spec.style} dye={props.dye} colourways={props.colourways} onChange={props.onStyle} onDye={props.onDye} />
+          <CustomizePanel kind={kind} onKind={props.onKind} material={props.material} onMaterial={props.onMaterial} style={spec.style} dye={props.dye} colourways={props.colourways} onChange={props.onStyle} onDye={props.onDye} />
         )}
-        {tab === "measure" && <MeasurePanel kind={kind} measurements={spec.measurements} wearer={props.wearer} onChange={props.onMeasurement} onOpenDialog={props.onOpenMeasureDialog} />}
+        {tab === "measure" && <MeasurePanel kind={kind} measurements={spec.measurements} wearer={props.wearer} onChange={props.onMeasurement} onOpenDialog={props.onOpenMeasureDialog} onSizeToAvatar={fitsAvatar ? undefined : () => props.onSizeToAvatar(girths)} />}
+        {tab === "avatar" && <AvatarPanel needsLegs={kind === "pants"} mannequin={props.mannequin} girths={girths} look={props.look} onChange={props.onMannequin} onLook={props.onLook} onReset={props.onResetAvatar} />}
         {tab === "sewing" && <SewingPanel kind={kind} steps={props.steps} yardage={props.yardage} />}
       </div>
     </aside>

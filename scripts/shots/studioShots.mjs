@@ -37,10 +37,15 @@ const settled = async () => {
   await page.locator('section[aria-label="3D preview"][aria-busy="false"]').waitFor({ timeout: LONGEST_DRAPE });
 };
 
+// The mannequin is picked in the Avatar tab where there is one (2026-12-14), in the Style tab before.
+const avatarTab = page.getByRole("tab", { name: "Avatar", exact: true });
+const hasAvatarTab = (await avatarTab.count()) > 0;
 for (const { name, kind, gender, display } of MANNEQUINS) {
+  if (hasAvatarTab) await avatarTab.click();
   await page.locator('select[id$="-kind"]').selectOption(kind);
   await page.locator('select[id$="-gender"]').selectOption(gender);
   await page.locator('select[id$="-display"]').selectOption(display);
+  if (hasAvatarTab) await page.getByRole("tab", { name: "Style", exact: true }).click();
   const files = [];
   for (const fabric of FABRICS) {
     await page.getByLabel("Material", { exact: true }).selectOption(fabric);

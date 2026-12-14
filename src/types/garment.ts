@@ -18,9 +18,9 @@ export type Placement = {
   y: number;
   /** 1 when pattern x runs towards the body's left (+x) in front, −1 the other way. */
   across: 1 | -1;
-  /** Pieces that overlap when worn (a deel's outer front over its inner front) start this many layers out, outer ones higher. */
+  /** Pieces that overlap when worn (a wrap front over its under front) start this many layers out, outer ones higher. */
   layer?: number;
-  /** The piece lies crosswise on its body part: pattern x runs down it and y round it (a deel's sleeve, cut in one with the body). */
+  /** The piece lies crosswise on its body part: pattern x runs down it and y round it (a sleeve cut in one with the body). */
   isCrosswise?: true;
 };
 
@@ -59,8 +59,6 @@ export type GarmentDesign = {
   seams: GarmentSeam[];
   /** Below this height (world m) trunk cloth belongs between the arms and the body. */
   underarmY: number;
-  /** Its sleeves fall over the hands (a deel's), so the cloth must meet the fingers too, not just the hand. */
-  coversHands?: boolean;
   /** Optional assembly order, with cumulative piece keys. Other garments use the trunk-then-sleeves sequence. */
   sewing?: { pieces: string[]; seconds: number }[];
 };

@@ -17,7 +17,7 @@ export const studioText: Dictionary["studio"] = {
     printPdf: "Хуудаслан PDF хэвлэх",
   },
   status: { pieces: "{count} хэсэг", capEase: "Ханцуйн толгойн чөлөө {ease} см", capEaseWoven: "Ханцуйн толгойн чөлөө {ease} см (нэхмэлд {min}–{max} см)", neckTooSmall: "Хүзүүний нүх {opening} см < толгой {head} см: товчтой энгэр эсвэл цахилгаан хэрэгтэй", neckFits: "Хүзүүний нүх {opening} см ≥ толгой {head} см", bandShare: "Зах {length} см = хүзүүний {share}%", seamsMatch: "Урд, арын оёдол тэнцүү", seamsDiffer: "Урд, арын оёдол {gap} см зөрүүтэй", fabric: "Даавуу {length} см × {width} см", units: "см" },
-  tabs: { describe: "Тайлбар", customize: "Загвар", measure: "Хэмжээ", sewing: "Оёх" },
+  tabs: { describe: "Тайлбар", customize: "Загвар", measure: "Хэмжээ", avatar: "Аватар", sewing: "Оёх" },
   describe: {
     title: "Хувцсаа тайлбарлах",
     placeholder: "Жишээ: сул, дугуй захтай, богино ханцуйтай подволк",
@@ -68,7 +68,7 @@ export const studioText: Dictionary["studio"] = {
     crossed: "Гараа зөрүүлсэн",
     walking: "Алхаж буй",
   },
-  measure: { title: "Таны хэмжээ", hint: "Биеийн хэмжээг см-ээр. Тохирцын чөлөөг автоматаар нэмнэ.", decrease: "Багасгах", increase: "Нэмэх", unit: "см" },
+  measure: { title: "Хувцасны хэмжээ", hint: "Эсгүүрийг зурах биеийн хэмжээ, см-ээр; тохирцын чөлөөг автоматаар нэмнэ. Аватар өөрийн хэмжээтэй.", decrease: "Багасгах", increase: "Нэмэх", unit: "см" },
   measurements: { bust: "Хөхний тойрог", chest: "Цээж", waist: "Бэлхүүс", hip: "Ташаа", length: "Хувцасны урт", sleeve: "Ханцуйн урт" },
   fitNames: { slim: "Бариу", regular: "Энгийн", oversized: "Том" },
   necklineNames: { crew: "Дугуй", vneck: "V зах", scoop: "Гүн дугуй", square: "Дөрвөлжин", boat: "Завин", offShoulder: "Мөр ил" },
@@ -76,7 +76,7 @@ export const studioText: Dictionary["studio"] = {
     fit: { slim: "Бариу", regular: "Сул", oversized: "Том" },
     neck: { crew: "дугуй захтай", vneck: "V захтай", scoop: "гүн дугуй захтай", square: "дөрвөлжин захтай", boat: "завин захтай", offShoulder: "мөр ил" },
     garment: { short: "подволк", long: "урт ханцуйтай подволк" },
-    kind: { dress: "даашинз", skirt: "юбка", pants: "өмд", deel: "дээл" },
+    kind: { dress: "даашинз", skirt: "юбка", pants: "өмд" },
   },
   tags: { fit: "Тохирц", neckline: "Зах", sleeve: "Ханцуй", length: "Урт", knit: "Сүлжмэл даавуу" },
   canvas: {

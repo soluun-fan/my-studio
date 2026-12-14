@@ -7,6 +7,9 @@ import type { DrapeRequest } from "@/types/drape";
 /** A real thread that answers with the fabric's name, and breaks on wool. */
 const ECHO = `const { parentPort } = require("node:worker_threads");
 parentPort.on("message", ({ fabric }) => { if (fabric === "wool") throw new Error("torn"); parentPort.postMessage(fabric); });`;
+/** A thread that never answers but says every moment that it is still working. */
+const BEATING = `const { parentPort } = require("node:worker_threads");
+parentPort.on("message", () => setInterval(() => parentPort.postMessage({ isWorking: true }), 10));`;
 const request = (fabric: DrapeRequest["fabric"]): DrapeRequest => ({ spec: DEFAULT_SPEC, fabric, mannequin: { kind: "form", gender: "male", display: "shoulders", pose: "relaxed" } });
 
 describe("drape worker pool", () => {
@@ -42,5 +45,40 @@ describe("drape worker pool", () => {
     } finally {
       vi.useRealTimers();
     }
+  });
+
+  it("is not stuck while the drape says it is still working", async () => {
+    vi.useFakeTimers({ toFake: ["setInterval", "clearInterval", "setTimeout", "clearTimeout"] });
+    try {
+      const pool = new DrapeWorkerPool<DrapeRequest>(() => new Worker(BEATING, { eval: true }));
+      let failure = "";
+      const run = pool.run(request("silk")).catch((error: Error) => { failure = error.message; });
+      // Five minutes of checks, each after the thread has had a real moment to say it is working.
+      const moment = new Int32Array(new SharedArrayBuffer(4));
+      for (let second = 0; second < 300; second += 2) {
+        Atomics.wait(moment, 0, 0, 15);
+        await new Promise((done) => setImmediate(done));
+        vi.advanceTimersByTime(2_000);
+      }
+      expect(failure).toBe("");
+      void run;
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("stops a drape nobody wants any more, and frees its place", async () => {
+    let ended = 0;
+    const pool = new DrapeWorkerPool<DrapeRequest>(() => {
+      const worker = new Worker("require('node:worker_threads').parentPort.on('message', () => {});", { eval: true });
+      worker.once("exit", () => ended++);
+      return worker;
+    });
+    const stop = new AbortController();
+    const run = pool.run(request("silk"), stop.signal);
+    stop.abort();
+    await expect(run).rejects.toThrow("No longer wanted");
+    expect(pool.free).toBe(pool.size);
+    await vi.waitFor(() => expect(ended).toBe(1));
   });
 });

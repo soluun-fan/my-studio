@@ -72,6 +72,8 @@ export const A4_MM = { width: 210, height: 297, margin: 10, overlap: 10 };
 export const VIEWER = { neckY: 1.45, cameraDistance: 3.1, fov: 30 };
 /** Heights (cm) a whole body may be given, in steps; without one it is about 170 cm, as tall as the neck point puts it. */
 export const BODY_HEIGHT_CM = { min: 150, max: 195, step: 5 }, UPPER_ARM_CM = { min: 22, max: 46, step: 2 };
+/** Avatar editor: browser storage key, girth ranges (cm, as garments allow) and the proportion dials' range and step. */
+export const AVATAR = { storageKey: "uran.studio.avatar.v1", bust: { min: 70, max: 150 }, waist: { min: 55, max: 140 }, hip: { min: 75, max: 155 }, dial: { min: -1, max: 1, step: 0.05 } };
 /** A turntable film: how long one turn takes (s), frames per second and video bits per second. */
 export const TURNTABLE = { seconds: 6, fps: 30, bitsPerSecond: 8_000_000 };
 /** About how far (cm) the waist lies below the neck point: skirts and trousers are measured from there. */
@@ -142,9 +144,7 @@ export const DRAPE_SEWING_SECONDS = 0.4;
 export const STUDIO_PROMPT_MAX_CHARS = 500;
 /** Garments the studio can draft, in the order of the picker. */
 export const GARMENT_KINDS = ["tee", "dress", "skirt", "pants"] as const satisfies readonly GarmentKind[];
-/** The studio's garment picker: every GarmentSpec garment, then the deel. */
-export const STUDIO_GARMENTS = [...GARMENT_KINDS, "deel"] as const satisfies readonly GarmentKind[];
 /** Length (cm) a garment starts with when picked. */
-export const KIND_DEFAULT_LENGTH_CM: Record<GarmentKind, number> = { tee: 70, dress: 100, skirt: 60, pants: 100, deel: 120 };
+export const KIND_DEFAULT_LENGTH_CM: Record<GarmentKind, number> = { tee: 70, dress: 100, skirt: 60, pants: 100 };
 /** Finished waistband height (cm) of the skirt and pants; the cut band is twice this, folded. */
 export const WAISTBAND_FINISHED_CM = 4;

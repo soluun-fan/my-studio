@@ -6,7 +6,7 @@ import { garmentKind } from "./garmentKind";
 
 /**
  * Studio link that opens with this garment's kind, style and length (read back by the studio's `readSpecParams`), and with a
- * photo's fabric and colours when given (`readLookParams`). A deel link names only the garment: the deel has its own form.
+ * photo's fabric and colours when given (`readLookParams`).
  * `hasPhoto`: the photo waits in this tab's storage, to be shown beside it. `details`: what the photo showed that Uran does not draft.
  * `measures`: where the photo showed the hem and the sleeve ends on the body, which the studio turns into the length and
  * sleeve on the wearer's figure.
@@ -16,14 +16,12 @@ export function studioSpecHref(
 ): string {
   const garment = garmentKind(spec);
   const params = new URLSearchParams({ garment });
-  if (garment !== "deel") {
-    params.set("fit", spec.style.fit);
-    params.set("neckline", spec.style.neckline);
-    params.set("sleeve", String(spec.measurements.sleeve));
-    params.set("length", String(spec.measurements.length));
-    if (spec.style.skirt) params.set("skirt", spec.style.skirt);
-    if (spec.style.hasSash) params.set("sash", "1");
-  }
+  params.set("fit", spec.style.fit);
+  params.set("neckline", spec.style.neckline);
+  params.set("sleeve", String(spec.measurements.sleeve));
+  params.set("length", String(spec.measurements.length));
+  if (spec.style.skirt) params.set("skirt", spec.style.skirt);
+  if (spec.style.hasSash) params.set("sash", "1");
   if (look) {
     params.set("fabric", look.fabric);
     params.set("print", look.print);

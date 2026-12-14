@@ -13,7 +13,7 @@ const share = z.number().min(0).max(1000);
  * photo's pixels instead (`photoColours`). The studio turns the named lengths into centimetres; the AI never returns measurements or geometry.
  */
 export const teePhotoReadingSchema = z.object({
-  garment: z.enum(["tee", "dress", "skirt", "pants", "deel", "other"]),
+  garment: z.enum(["tee", "dress", "skirt", "pants", "other"]),
   fit: readingField(z.enum(["slim", "regular", "oversized"])),
   neckline: readingField(z.enum(["crew", "vneck", "scoop", "square", "boat", "off_shoulder"])),
   skirtShape: readingField(z.enum(["straight", "flared", "gathered"])),

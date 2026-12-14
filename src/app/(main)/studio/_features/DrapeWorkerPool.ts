@@ -5,7 +5,10 @@ import type { Worker } from "node:worker_threads";
 const MOST_WORKERS = 4;
 /** An idle worker is kept this long (ms): a warm one drapes faster, but holds memory. */
 const IDLE_MS = 60_000;
-/** A drape takes seconds; a worker silent for this long (ms) is stuck and is replaced. Counted in checks, so the time a computer sleeps is not. */
+/**
+ * A worker silent for this long (ms) is stuck and is replaced: a drape says now and then that it is still working (any message but its
+ * answer, which is a string), so a long garment is not mistaken for a stuck one. Counted in checks, so the time a computer sleeps is not.
+ */
 const STUCK_MS = 120_000;
 const CHECK_MS = 2_000;
 
@@ -21,8 +24,8 @@ export class DrapeWorkerPool<Request> {
     return this.size - this.busy;
   }
 
-  /** Runs one request on a free worker, which answers in JSON. Call only while `free` is above zero. */
-  async run(request: Request): Promise<string> {
+  /** Runs one request on a free worker, which answers in JSON. Call only while `free` is above zero. `signal` stops it: the worker is ended. */
+  async run(request: Request, signal?: AbortSignal): Promise<string> {
     const worker = this.take();
     this.busy++;
     // Only our own listeners are removed afterwards: the worker keeps its built-in ones, without which it goes deaf.
@@ -32,10 +35,15 @@ export class DrapeWorkerPool<Request> {
         const onExit = () => reject(new Error("The drape worker stopped"));
         let silent = 0;
         const timer = setInterval(() => { silent += CHECK_MS; if (silent >= STUCK_MS) reject(new Error("The drape worker is stuck")); }, CHECK_MS);
-        worker.once("message", resolve).once("error", reject).once("exit", onExit);
+        const onMessage = (message: unknown) => { if (typeof message === "string") resolve(message); else silent = 0; };
+        const onAbort = () => reject(new Error("No longer wanted"));
+        worker.on("message", onMessage).once("error", reject).once("exit", onExit);
+        signal?.addEventListener("abort", onAbort, { once: true });
+        if (signal?.aborted) onAbort();
         done.signal.addEventListener("abort", () => {
           clearInterval(timer);
-          worker.off("message", resolve).off("error", reject).off("exit", onExit);
+          signal?.removeEventListener("abort", onAbort);
+          worker.off("message", onMessage).off("error", reject).off("exit", onExit);
         });
         worker.postMessage(request);
       });

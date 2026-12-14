@@ -3,9 +3,10 @@ import { fitBody } from "@/lib/body/fitBody";
 import { measureBody } from "@/lib/body/measureBody";
 import { VIEWER } from "@/lib/constants";
 import { calcBodiceBlock } from "@/lib/pattern/calcBodiceBlock";
-import type { MannequinGender } from "@/types/garment3d";
+import type { AvatarDial, MannequinGender } from "@/types/garment3d";
 import type { FittedBody } from "@/types/mannequin";
 import type { Measurements } from "@/types/pattern";
+import { dialWeights } from "./dialWeights";
 import { loadBodyModel } from "./loadBodyModel";
 import { shoulderTop } from "./shoulderTop";
 
@@ -19,12 +20,12 @@ const SEAM_AT = 0.12;
  * a fitted neckline starts is at the pattern's neck point and its shoulder ridge lies in the plane of the shoulder seam (z = 0).
  * Without a height (cm) it is as tall as puts its feet on the floor (y = 0); a body of a given height keeps that height and its
  * feet go where it puts them, above or below that floor; one with its own upper-arm girth (cm) has arms that size. Never depends on
- * the garment's fit.
+ * the garment's fit. An avatar's `dials` change its proportions (see `dialWeights`).
  */
-export function fitFigure(measurements: Measurements, gender: MannequinGender, height?: number, upperArm?: number): FittedBody {
+export function fitFigure(measurements: Measurements, gender: MannequinGender, height?: number, upperArm?: number, dials?: Partial<Record<AvatarDial, number>>): FittedBody {
   const { model, tape } = loadBodyModel(gender);
   const wanted = { height: height ?? (VIEWER.neckY / NECK_SHARE) * 100, bust: measurements.chest, waist: measurements.waist, hip: measurements.hip };
-  const { positions, landmarks } = fitBody(model, wanted, tape, upperArm);
+  const { positions, landmarks } = fitBody(model, wanted, tape, upperArm, dialWeights(dials));
   const natural = calcBodiceBlock({ measurements, style: { fit: "slim", neckline: "crew", seamAllowance: 1 } });
   const neckY = shoulderTop(model, positions, natural.neckWidth / 100).y;
   const ridgeZ = shoulderTop(model, positions, SEAM_AT).z;

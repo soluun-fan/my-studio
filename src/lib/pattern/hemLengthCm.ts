@@ -8,7 +8,7 @@ import type { HemPosition } from "@/types/photo";
 const FLOOR_CLEARANCE = 0.01;
 
 /**
- * The spec length (cm) that puts a garment's hem where the photo shows it on this figure. Tees, dresses and deels hang from
+ * The spec length (cm) that puts a garment's hem where the photo shows it on this figure. Tees and dresses hang from
  * the neck point (`VIEWER.neckY`) and are measured from it. Skirts and trousers are measured from the top of the waistband,
  * which `skirtDesign` centres on the waist (`calcSkirtBlock` cuts the panel `length − WAISTBAND_FINISHED_CM` long).
  */

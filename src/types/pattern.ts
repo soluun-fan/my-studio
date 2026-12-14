@@ -1,7 +1,6 @@
-import type { DeelInput } from "./deel";
 
-/** What the studio drafts. A spec without `kind` is a tee. The deel is drafted by its own engine (src/lib/deel) from `deel`. */
-export type GarmentKind = "tee" | "dress" | "skirt" | "pants" | "deel";
+/** What the studio drafts. A spec without `kind` is a tee. */
+export type GarmentKind = "tee" | "dress" | "skirt" | "pants";
 export type Fit = "slim" | "regular" | "oversized";
 /** Crew and V on tees and dresses; the open necklines (scoop, square, boat: ALD adaptations §3) and off-the-shoulder (D-37) on dresses. */
 export type Neckline = "crew" | "vneck" | "scoop" | "square" | "boat" | "offShoulder";
@@ -27,8 +26,6 @@ export type GarmentSpec = {
   kind?: GarmentKind;
   measurements: Measurements;
   style: StyleOptions;
-  /** The deel's own measurements and choices (cm); only for kind "deel". */
-  deel?: DeelInput;
 };
 
 export type Point = { x: number; y: number };
@@ -47,8 +44,7 @@ export type Dimension = { from: Point; to: Point; kind: DimensionKind; value: nu
 
 /** Pattern pieces, shared by the 2D pattern and the 3D garment (both sleeves map to "sleeve"). */
 export type PieceId =
-  | "front" | "back" | "sleeve" | "neckband" | "skirtFront" | "skirtBack" | "pantsFront" | "pantsBack" | "waistband" | "sash" | "topBand"
-  | "deelBack" | "deelOuterFront" | "deelInnerFront" | "deelSleeve" | "deelCollar";
+  | "front" | "back" | "sleeve" | "neckband" | "skirtFront" | "skirtBack" | "pantsFront" | "pantsBack" | "waistband" | "sash" | "topBand";
 
 export type PieceDraft = {
   id: PieceId;

@@ -54,7 +54,7 @@ export function shellsFor({ pieces }: GarmentDesign, mannequin: Mannequin): Shel
     if (round === "trunk") return trunkShell!;
     if (round === "ring") return uprightShell(mannequin, y - Math.max(bottom, top + 0.02), y - top, width + APART, AIR.ring);
     const arm = mannequin.arms.find(({ side }) => side === (round === "armLeft" ? 1 : -1))!;
-    // Pieces sharing an arm (a deel's front and back sleeve halves) lie side by side round it.
+    // Pieces sharing an arm (front and back halves of a sleeve cut in one with the body) lie side by side round it.
     const aroundArm = pieces.filter((other) => other.placement.round === round).reduce((sum, other) => sum + boundsOf(other).width + APART, 0);
     const down = arm.elbow.clone().sub(arm.joint).normalize();
     const ahead = new Vector3(0, 0, 1).addScaledVector(down, -down.z).normalize();

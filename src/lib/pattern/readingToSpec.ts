@@ -14,13 +14,12 @@ const dressStyle = ({ neckline, skirtShape, details }: TeePhotoReading): Partial
  * Applies a photo reading to a spec. A tee takes fit, neckline, a named sleeve length and a body length (hip length
  * keeps the spec's own); a dress, skirt or pair of trousers takes its fit and a named length, a dress also its neckline,
  * skirt and sash. Chest, waist and hip are
- * never touched. A deel only takes its kind: its own engine drafts it from the deel form. A garment the studio cannot draft
+ * never touched. A garment the studio cannot draft
  * ("other") opens as the closest tee.
  */
 export function readingToSpec(reading: TeePhotoReading, spec: GarmentSpec): GarmentSpec {
   const kind = reading.garment === "other" ? "tee" : reading.garment;
   const style = { ...spec.style, fit: reading.fit.value };
-  if (kind === "deel") return { ...spec, kind };
 
   if (kind !== "tee") {
     const length = KIND_PHOTO_LENGTHS_CM[kind][reading.lengthClass.value];

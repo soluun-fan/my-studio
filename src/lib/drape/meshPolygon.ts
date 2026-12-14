@@ -61,7 +61,7 @@ export function meshPolygon(boundary: Point[], spacing: number, internal?: Inter
   const delaunay = Delaunator.from(points, (p) => p.x, (p) => p.y);
   const constrainer = new Constrainautor(delaunay);
   for (const [from, to] of edges) {
-    // Outline points exactly in line on the hull (a straight edge sampled evenly, like the deel collar's base) leave a triangle of
+    // Outline points exactly in line on the hull (a straight edge sampled evenly, like a straight collar's base) leave a triangle of
     // no area there, which Constrainautor reads as the edge running through a point. The edge is already in the mesh then: keep it.
     try { constrainer.constrainOne(from, to); } catch (error) { if (!Number.isFinite(constrainer.findEdge(from, to))) throw error; }
   }

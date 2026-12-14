@@ -9,11 +9,13 @@ import { DrapeWorkerPool } from "./DrapeWorkerPool";
 import "@/lib/garment/drapeGarment";
 
 /** One garment being draped or already draped. `waiting` counts the visitors who want it now; 0 = draped ahead. */
-type Order = { request: DrapeRequest; waiting: number; isStarted: boolean; garment: Promise<string>; start: () => void; cancel: () => void };
+type Order = { request: DrapeRequest; waiting: number; isStarted: boolean; isDone: boolean; garment: Promise<string>; start: () => void; cancel: () => void };
 
 /** Finished garments remembered (about 0.4 MB each), and the longest queue of visitors before new ones are turned away. */
 const MOST_REMEMBERED = 96;
 const LONGEST_QUEUE = 24;
+/** How long (ms) a garment nobody waits for any more is kept going, in case it is asked for again. */
+const REASK_MS = 1_500;
 
 const pool = new DrapeWorkerPool<DrapeRequest>(() => new Worker(new URL("./drapeWorker.ts", import.meta.url)));
 const orders = new Map<string, Order>();
@@ -25,7 +27,7 @@ const queued = () => [...orders].filter(([, order]) => !order.isStarted);
 const keyOf = ({ spec, fabric, mannequin, construction, under }: DrapeRequest) => {
   const { measurements: m, style } = spec;
   const display = mannequin.kind === "form" && mannequin.display === "none" ? "shoulders" : mannequin.display;
-  return [garmentKind(spec), m.chest, m.waist, m.hip, m.length, m.sleeve, style.fit, style.neckline, style.skirt ?? "straight", Boolean(style.hasSash), style.seamAllowance, fabric, JSON.stringify({ ...mannequin, display }), construction, JSON.stringify(under ?? null), JSON.stringify(spec.deel ?? null)].join("|");
+  return [garmentKind(spec), m.chest, m.waist, m.hip, m.length, m.sleeve, style.fit, style.neckline, style.skirt ?? "straight", Boolean(style.hasSash), style.seamAllowance, fabric, JSON.stringify({ ...mannequin, display }), construction, JSON.stringify(under ?? null)].join("|");
 };
 
 /** Starts the garments visitors wait for, newest choice first; garments draped ahead leave them a free worker and most of the machine. */
@@ -43,16 +45,19 @@ function placeOrder(request: DrapeRequest): Order {
   const known = orders.get(key);
   if (known) return known;
   const { promise, resolve, reject } = Promise.withResolvers<string>();
-  const fail = (error: unknown) => { orders.delete(key); reject(error); };
+  const stop = new AbortController();
+  // A newer order for the same garment may have taken this one's place by the time it fails.
+  const fail = (error: unknown) => { if (orders.get(key) === order) orders.delete(key); reject(error); };
   const order: Order = {
-    request, waiting: 0, isStarted: false, garment: promise,
+    request, waiting: 0, isStarted: false, isDone: false, garment: promise,
     start: () => {
       const share = order.waiting > 0 ? 0 : 1;
       order.isStarted = true;
       ahead += share;
-      void pool.run(request).then(resolve, fail).finally(() => { ahead -= share; startNext(); });
+      void pool.run(request, stop.signal).then((garment) => { order.isDone = true; resolve(garment); }, fail).finally(() => { ahead -= share; startNext(); });
     },
-    cancel: () => fail(new Error("No longer wanted")),
+    // Wanted by nobody any more: dropped from the queue, or its worker stopped, which frees a core for what is wanted now.
+    cancel: () => { if (order.isDone) return; stop.abort(); fail(new Error("No longer wanted")); },
   };
   // A garment draped ahead has nobody listening; its failure must not bring the server down.
   promise.catch(() => undefined);
@@ -69,13 +74,16 @@ function drapeOtherFabrics(request: DrapeRequest) {
 
 /**
  * The draped garment as JSON, from memory when it has been draped before. Visitors asking for the same garment share one
- * drape; `signal` (the visitor left or chose something else) drops it if it has not started. Null when too busy.
+ * drape; `signal` (the visitor left or chose something else) drops it, and stops it if it has started. Null when too busy.
  */
 export async function getDrapedGarment(request: DrapeRequest, signal: AbortSignal): Promise<string | null> {
   if (!orders.has(keyOf(request)) && queued().filter(([, order]) => order.waiting > 0).length >= LONGEST_QUEUE) return null;
   const order = placeOrder(request);
   order.waiting++;
-  const leave = () => { order.waiting--; if (order.waiting === 0 && !order.isStarted) order.cancel(); };
+  // A garment draped ahead gives way to one a visitor waits for.
+  if (!order.isDone) for (const [, other] of orders) if (other !== order && other.waiting === 0 && other.isStarted && !other.isDone) other.cancel();
+  // Asked for again at once (React does so while developing), a drape just left goes on.
+  const leave = () => { order.waiting--; setTimeout(() => { if (order.waiting === 0) order.cancel(); }, REASK_MS); };
   signal.addEventListener("abort", leave, { once: true });
   // Most recently used last: the oldest finished garment is forgotten first.
   orders.delete(keyOf(request));

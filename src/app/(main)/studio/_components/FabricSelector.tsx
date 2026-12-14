@@ -4,7 +4,7 @@ import { useDictionary } from "@/lib/i18n/useDictionary";
 import type { FabricId } from "@/types/fabric";
 
 /**
- * `isKnitPattern`: the pattern is drafted for knits (the tee studio), so a woven choice is a warning; false for the deel.
+ * `isKnitPattern`: the pattern is drafted for knits (the tee studio), so a woven choice is a warning.
  * `patternHint`: what the cloth is for, shown instead (the ruffle study's sample), without the knit warning.
  */
 type FabricSelectorProps = { value: FabricId; onChange: (value: FabricId) => void; isKnitPattern?: boolean; patternHint?: string };
