@@ -15,13 +15,11 @@ import { useViewCapture } from "../_features/useViewCapture";
 import { garmentFileName } from "../_features/garmentFileName";
 import { downloadFile } from "@/lib/projects/downloadFile";
 import GarmentDownloads from "./GarmentDownloads";
-import ExplodeToggle from "./ExplodeToggle";
 import FittingStatus from "./FittingStatus";
 import SimulateToggle from "./SimulateToggle";
 import FitMapPicker from "./FitMapPicker";
-import ViewerControls from "./ViewerControls";
 import ViewerLoading from "./ViewerLoading";
-import FabricDetailToggle from "./FabricDetailToggle";
+import ViewerToolStrip from "./ViewerToolStrip";
 import UnderGarmentPicker from "./UnderGarmentPicker";
 
 // three.js is large and browser-only: load it on the client, after the page is interactive.
@@ -108,13 +106,11 @@ export default function GarmentPanel({ spec, dye, material, mannequin, look = "s
         {live.hasFailed && <p role="alert" className="rounded-full border border-line bg-surface/90 px-3 py-1 text-[13px] text-bad">{t.studio.viewer.liveFailed}</p>}
         {!live.isOn && <FittingStatus isFitting={isFitting} hasFailed={hasFailed} onRetry={retry} />}
       </div>
-      <ViewerControls active={camera.view} onSelect={camera.showView} />
+      <ViewerToolStrip view={camera.view} onView={camera.showView} isLive={live.isOn} isDetail={isDetail} onToggleDetail={toggleDetail} isExploded={selection.isExploded} onToggleExploded={selection.toggleExploded} />
       {isTop && !live.isManual && <UnderGarmentPicker value={underKind} onChange={setUnderKind} />}
       <FitMapPicker map={fitMap} reading={reading} isLive={live.isOn} onChange={setFitMap} />
       <SimulateToggle isOn={live.isOn} onStart={simulate} onStop={live.stop} />
-      {!live.isOn && <FabricDetailToggle active={isDetail} onToggle={toggleDetail} />}
       {!live.isOn && scene.garment && <GarmentDownloads garment={scene.garment} dye={dye} name={name} hasFailed={capture.hasFailed} isFilming={capture.isFilming} isLow={isTop} onPicture={capture.ask} onFilm={capture.film} />}
-      {!live.isOn && <ExplodeToggle isExploded={selection.isExploded} onToggle={selection.toggleExploded} />}
     </section>
   );
 }
