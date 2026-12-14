@@ -1,3 +1,4 @@
+import { useState } from "react";
 import type { RefObject } from "react";
 import { CANVAS_GAP_CM, CANVAS_PX_PER_CM } from "@/lib/constants";
 import { useDictionary } from "@/lib/i18n/useDictionary";
@@ -5,10 +6,13 @@ import type { DraftedPattern, GarmentSpec, MeasurementKey, PieceId } from "@/typ
 import type { ExportMessageKey } from "../_features/usePatternExport";
 import { useElementWidth } from "../_features/useElementWidth";
 import { useScrollToPiece } from "../_features/useScrollToPiece";
+import { useShortcuts } from "../_features/useShortcuts";
 import CanvasLegend from "./CanvasLegend";
 import type { FabricId } from "@/types/fabric";
 import FitNote from "./FitNote";
 import HemHandles from "./HemHandles";
+import Pattern2DToolbar from "./Pattern2DToolbar";
+import type { PatternTool } from "./Pattern2DToolbar";
 import PatternPieceSvg from "@/components/pattern/PatternPieceSvg";
 import ScaleBar from "./ScaleBar";
 import ZoomControls from "./ZoomControls";
@@ -40,12 +44,17 @@ export default function PatternCanvas(props: PatternCanvasProps) {
   const t = useDictionary();
   const { element: viewport, setElement: setViewport, width: viewportWidth } = useElementWidth<HTMLDivElement>();
   useScrollToPiece(viewport, selectedPiece);
+  // As in CLO, a piece's shape is changed only with the edit tool: its hem handles show then.
+  const [tool, setTool] = useState<PatternTool>("select");
+  useShortcuts({ a: () => setTool("select"), z: () => setTool("edit") });
   // 100% = the whole pattern fits the panel width; zoom buttons scale from there.
   const fitScale = viewportWidth > 0 ? Math.min(CANVAS_PX_PER_CM, (viewportWidth - 48) / pattern.width) : CANVAS_PX_PER_CM;
   const scale = fitScale * view.zoom;
 
   return (
     <section aria-label={t.studio.header.viewPattern} className={`relative min-h-[70vh] min-w-0 flex-1 flex-col lg:min-h-0 ${isHidden ? "hidden" : "flex"}`}>
+      <Pattern2DToolbar tool={tool} onTool={setTool} showDimensions={view.showDimensions} onToggleDimensions={view.toggleDimensions} />
+      <div className="relative flex min-h-0 flex-1 flex-col">
       <FitNote pattern={pattern} material={props.material} />
       <div ref={setViewport} className="dot-grid flex-1 overflow-auto">
         <div className="flex min-h-full w-max min-w-full items-center px-6 pt-16 pb-20">
@@ -68,7 +77,7 @@ export default function PatternCanvas(props: PatternCanvasProps) {
                 onSelect={() => onSelectPiece(piece.id)}
               />
             ))}
-            <HemHandles pattern={pattern} spec={props.spec} scale={scale} onMeasurement={props.onMeasurement} />
+            {tool === "edit" && <HemHandles pattern={pattern} spec={props.spec} scale={scale} onMeasurement={props.onMeasurement} />}
             <ScaleBar x={CANVAS_GAP_CM} y={pattern.height - 2.5} />
           </svg>
         </div>
@@ -81,7 +90,7 @@ export default function PatternCanvas(props: PatternCanvasProps) {
           {t.studio.exportMessages[message]}
         </p>
       )}
-      <CanvasLegend showDimensions={view.showDimensions} onToggleDimensions={view.toggleDimensions} />
+      <CanvasLegend />
       <ZoomControls
         zoom={view.zoom}
         canZoomIn={view.canZoomIn}
@@ -90,6 +99,7 @@ export default function PatternCanvas(props: PatternCanvasProps) {
         onZoomOut={view.zoomOut}
         onReset={view.resetZoom}
       />
+      </div>
     </section>
   );
 }
