@@ -42,7 +42,7 @@ export function drapeHinges(mesh: DrapeMesh, rigidity: (a: number, b: number) =>
       // is too ill-defined to read a bend from), so it is capped.
       const shape = Math.min(MAX_SHAPE, (length * other.length) / (area(corners, t) + area(corners, other.t) || 1e-12));
       const fold = folds.get(key);
-      const stiffness = BEND_SCALE * (fold?.rigidity ?? rigidity(a, b)) * shape;
+      const stiffness = BEND_SCALE * (fold?.rigidity ?? rigidity(a, b) * (fold?.strength ?? 1)) * shape;
       hinges.a.push(a); hinges.b.push(b); hinges.c.push(other.opposite); hinges.d.push(opposite);
       hinges.compliance.push(1 / Math.max(stiffness, 1e-12));
       angles.push(fold?.angle ?? 0);

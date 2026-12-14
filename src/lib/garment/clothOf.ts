@@ -24,6 +24,7 @@ export function clothOf(design: GarmentDesign, cut: CutGarment, loose: Float64Ar
   const count = isSewn ? cut.sewnCount : cut.looseCount;
   const positions = new Float64Array(count * 3), shared = new Float64Array(count), layers = new Float64Array(count).fill(1);
   const isBodice = new Uint8Array(count), isRib = new Uint8Array(count), isElastic = new Uint8Array(count);
+  const stiffen = pieces.some((piece) => piece.strengthen) ? new Float64Array(count).fill(1) : undefined;
   const triangles: number[] = [], corners: number[] = [];
   const stays: (BandStay | undefined)[] = [];
   pieces.forEach((piece, k) => {
@@ -40,6 +41,7 @@ export function clothOf(design: GarmentDesign, cut: CutGarment, loose: Float64Ar
       if (piece.placement.round === "trunk") isBodice[v] = 1;
       if (piece.pieceId === "neckband") isRib[v] = 1;
       if (piece.elasticLength) isElastic[v] = 1;
+      if (stiffen && piece.strengthen) stiffen[v] = Math.max(stiffen[v], piece.strengthen);
     });
     if (isUsed(piece)) {
       for (const local of panel.triangles) { triangles.push(particle(local)); corners.push(panel.points[local].x * gather, panel.points[local].y); }
@@ -57,7 +59,7 @@ export function clothOf(design: GarmentDesign, cut: CutGarment, loose: Float64Ar
     positions, triangles: Uint32Array.from(triangles), corners: Float64Array.from(corners), layers, isBodice, isRib, isElastic,
     isSeam: Uint8Array.from(shared, (points, v) => (points > 1 && onSeam[v] ? 1 : 0)),
     stitches: isSewn && construction.stitches.a.length ? construction.stitches : undefined,
-    folds: construction.folds.length ? construction.folds : undefined,
+    folds: construction.folds.length ? construction.folds : undefined, stiffen,
     stays: pieces.some((piece) => piece.stay) ? stays : undefined,
   };
 }

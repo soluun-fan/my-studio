@@ -72,7 +72,7 @@ export function createDrapeState(mesh: DrapeMesh, fabric: FabricPreset, threads?
     grip: elasticGrip(mesh, grain, inverseMass),
     tethers: drapeTethers(mesh, fabric),
     chatter: { last: positions.slice(), drift: new Float64Array(count * 3), pace: new Float64Array(count) },
-    hinges: drapeHinges(mesh, (a, b) => rigidity * plies(a, b) ** 2),
+    hinges: drapeHinges(mesh, (a, b) => rigidity * plies(a, b) ** 2 * (mesh.stiffen ? (mesh.stiffen[a] + mesh.stiffen[b]) / 2 : 1)),
     contact,
     fabric,
     threads: null,
