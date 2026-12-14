@@ -11,8 +11,8 @@ import type { TeePhotoReading } from "@/types/ai";
 
 const seen = <Value>(value: Value) => ({ value, confidence: "high" as const, source: "detected" as const });
 const READING: TeePhotoReading = {
-  garment: "dress", fit: seen("regular"), neckline: seen("vneck"), sleeve: seen("short"), bodyLength: seen("regular"),
-  lengthClass: seen("medium"), fabric: seen("silk"), print: seen("dots"), garmentBox: { left: 20, top: 15, right: 80, bottom: 95 },
+  garment: "dress", fit: seen("regular"), neckline: seen("vneck"), skirtShape: seen("straight"), sleeve: seen("short"), bodyLength: seen("regular"),
+  lengthClass: seen("medium"), fabric: seen("silk"), print: seen("dots"), garmentBox: { left: 200, top: 150, right: 800, bottom: 950 }, details: [],
 };
 
 /** RGBA pixels: `count` of each colour, every one a little lighter or darker as folds make it. */
@@ -29,7 +29,7 @@ describe("photo look: fabric and colours from a photo", () => {
   it("the AI's answer must name one of the studio's fabrics and prints, and a box inside the photo", () => {
     expect(teePhotoReadingSchema.safeParse(READING).success).toBe(true);
     expect(teePhotoReadingSchema.safeParse({ ...READING, fabric: seen("cotton") }).success).toBe(false);
-    expect(teePhotoReadingSchema.safeParse({ ...READING, garmentBox: { ...READING.garmentBox, right: 140 } }).success).toBe(false);
+    expect(teePhotoReadingSchema.safeParse({ ...READING, garmentBox: { ...READING.garmentBox, right: 1400 } }).success).toBe(false);
   });
 
   it("plain cloth takes its median colour, which shading on either side hardly moves", () => {

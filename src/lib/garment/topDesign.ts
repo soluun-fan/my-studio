@@ -1,31 +1,61 @@
 import { NECKBAND_FINISHED_CM, VIEWER } from "@/lib/constants";
 import type { GarmentDesign, GarmentPiece, GarmentSeam } from "@/types/garment";
 import type { Mannequin } from "@/types/mannequin";
-import type { DraftedPattern } from "@/types/pattern";
+import type { DraftedPattern, GarmentSpec } from "@/types/pattern";
 import { bandedEdges } from "./bandedEdges";
 import { bandPiece } from "./bandPiece";
+import { dressSkirtPieces } from "./dressSkirtPieces";
 import { flatLines } from "./flatLines";
 import { patternPieceOf } from "./patternPieceOf";
 import { pieceEdges } from "./pieceEdges";
+import { sashRing } from "./sashRing";
 import { sleevePieces } from "./sleevePieces";
+import { splitWaistEdge } from "./splitWaistEdge";
+import { taggedEdgeNames } from "./taggedEdgeNames";
 
-const BODICE = [{ name: "neck" }, { name: "shoulder" }, { name: "armhole", split: ["armholeTop", "armholeLow"] as [string, string] }, { name: "side" }, { name: "side" }, { name: "hem" }];
+/** Finished height (cm) of the off-the-shoulder top band (D-37). */
+const TOP_BAND_CM = 2.5;
+/**
+ * Its elastic holds it to this share of the chest: snug above the bust, which it cannot slip past, so the dress stays up
+ * with nothing over the shoulders (D-37). TODO(pattern-maker).
+ */
+const TOP_BAND_GRIP = 0.85;
 
-/** A tee or a sleeveless dress: front and back joined at the shoulders and sides, a rib neckband and, on a tee, two sleeves. */
-export function topDesign(pattern: DraftedPattern, mannequin: Mannequin): GarmentDesign {
+/**
+ * A tee or a sleeveless dress: front and back joined at the shoulders and sides, a rib neckband and, on a tee, two sleeves.
+ * An off-the-shoulder dress has no shoulders, and a band round its top edge instead; a dress with a waist seam has its skirt
+ * sewn on there (D-39) and may wear a sash over it (D-38). Each edge is named by the tag its drafted segment carries.
+ */
+export function topDesign(spec: GarmentSpec, pattern: DraftedPattern, mannequin: Mannequin): GarmentDesign {
   const pieces = (["front", "back"] as const).map((id): GarmentPiece => {
     const piece = patternPieceOf(pattern, id);
     const isFront = id === "front";
+    const edges = splitWaistEdge(pieceEdges(piece, taggedEdgeNames(piece)));
     return {
-      key: id, pieceId: id, edges: pieceEdges(piece, BODICE), finish: "fabric", hems: ["hem"], lines: flatLines(piece),
+      key: id, pieceId: id, edges, finish: "fabric", hems: edges.some(({ name }) => name === "hem") ? ["hem"] : [], lines: flatLines(piece),
       placement: { round: "trunk", turn: isFront ? 0 : Math.PI, at: { x: 0, y: 0 }, y: VIEWER.neckY, across: isFront ? 1 : -1 },
     };
   });
-  const seams = ["shoulderLeft", "shoulderRight", "sideLeft", "sideRight"].map((edge): GarmentSeam => ({ a: ["front", edge], b: ["back", edge] }));
-  const neckband = bandPiece(
-    { id: "neckband", length: pattern.neckbandLength / 100, height: NECKBAND_FINISHED_CM / 100, y: VIEWER.neckY },
-    bandedEdges(pieces, [["back", "neckLeft"], ["front", "neckLeft"], ["front", "neckRight"], ["back", "neckRight"]]),
+  const isOffShoulder = pieces[0].edges.some(({ name }) => name === "topLeft");
+  const joined = isOffShoulder ? ["sideLeft", "sideRight"] : ["shoulderLeft", "shoulderRight", "sideLeft", "sideRight"];
+  const seams = joined.map((edge): GarmentSeam => ({ a: ["front", edge], b: ["back", edge] }));
+  const open = isOffShoulder ? "top" : "neck";
+  const topEdgeY = isOffShoulder ? pieces[1].edges.find(({ name }) => name === "topLeft")!.points[0].y : 0;
+  const length = pattern.neckbandLength / 100;
+  const band = bandPiece(
+    isOffShoulder
+      ? { id: "topBand", length, height: TOP_BAND_CM / 100, y: VIEWER.neckY - topEdgeY, elasticLength: Math.min(length, (spec.measurements.chest / 100) * TOP_BAND_GRIP) }
+      : { id: "neckband", length, height: NECKBAND_FINISHED_CM / 100, y: VIEWER.neckY },
+    bandedEdges(pieces, [["back", `${open}Left`], ["front", `${open}Left`], ["front", `${open}Right`], ["back", `${open}Right`]]),
   );
   const sleeves = sleevePieces(pattern, mannequin, pieces[0]);
-  return { pieces: [...pieces, ...sleeves.pieces, neckband.piece], seams: [...seams, ...sleeves.seams, ...neckband.seams], underarmY: VIEWER.neckY - Math.max(...pieces[0].edges.filter(({ name }) => name.startsWith("armhole")).flatMap(({ points }) => points.map(({ y }) => y))) };
+  const skirt = dressSkirtPieces(pattern, pieces);
+  const sash = sashRing(pattern, spec.measurements.waist, pieces, VIEWER.neckY);
+  // The chest is measured across at the underarm.
+  const underarm = patternPieceOf(pattern, "front").dimensions.find(({ kind }) => kind === "quarterChest")!.from.y / 100;
+  return {
+    pieces: [...pieces, ...sleeves.pieces, band.piece, ...skirt.pieces, ...sash.pieces],
+    seams: [...seams, ...sleeves.seams, ...band.seams, ...skirt.seams, ...sash.seams],
+    underarmY: VIEWER.neckY - underarm,
+  };
 }

@@ -1,12 +1,19 @@
 import { KIND_PHOTO_LENGTHS_CM } from "@/lib/pattern/kindPhotoLengths";
 import { TEE_PHOTO_LENGTHS_CM } from "@/lib/pattern/teePhotoLengths";
 import type { TeePhotoReading } from "@/types/ai";
-import type { GarmentSpec } from "@/types/pattern";
+import type { GarmentSpec, StyleOptions } from "@/types/pattern";
+
+/** A dress's neckline and skirt as read, with a sash when a belt was seen (D-38). */
+const dressStyle = ({ neckline, skirtShape, details }: TeePhotoReading): Partial<StyleOptions> => ({
+  neckline: neckline.value === "off_shoulder" ? "offShoulder" : neckline.value,
+  ...(skirtShape.value !== "straight" && { skirt: skirtShape.value }),
+  ...(details.includes("belt") && { hasSash: true }),
+});
 
 /**
  * Applies a photo reading to a spec. A tee takes fit, neckline, a named sleeve length and a body length (hip length
- * keeps the spec's own); a dress, skirt or pair of trousers takes its fit and a named length. Chest, waist and hip are
- * never touched. A garment the studio cannot draft ("other") opens as the closest tee.
+ * keeps the spec's own); a dress, skirt or pair of trousers takes its fit and a named length, a dress also its neckline,
+ * skirt and sash. Chest, waist and hip are never touched. A garment the studio cannot draft ("other") opens as the closest tee.
  */
 export function readingToSpec(reading: TeePhotoReading, spec: GarmentSpec): GarmentSpec {
   // A deel is drafted on /deel; should one ever reach the studio it opens, like "other", as the closest tee.
@@ -17,15 +24,16 @@ export function readingToSpec(reading: TeePhotoReading, spec: GarmentSpec): Garm
     const length = KIND_PHOTO_LENGTHS_CM[kind][reading.lengthClass.value];
     return {
       kind,
-      style: kind === "dress" ? { ...style, neckline: reading.neckline.value } : style,
+      style: kind === "dress" ? { ...style, ...dressStyle(reading) } : style,
       measurements: { ...spec.measurements, length },
     };
   }
 
-  const bodyLength = reading.bodyLength.value;
+  // A tee keeps a crew or V neck; the open necklines are a dress's (the closest tee neck is the round one).
+  const neck = reading.neckline.value, bodyLength = reading.bodyLength.value;
   return {
     kind: "tee",
-    style: { ...style, neckline: reading.neckline.value },
+    style: { ...style, neckline: neck === "vneck" ? "vneck" : "crew" },
     measurements: {
       ...spec.measurements,
       sleeve: TEE_PHOTO_LENGTHS_CM.sleeve[reading.sleeve.value],

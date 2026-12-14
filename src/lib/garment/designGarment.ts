@@ -15,6 +15,6 @@ export function designGarment(spec: GarmentSpec, pattern: DraftedPattern, manneq
     case "skirt": return skirtDesign(spec, pattern, mannequin);
     case "pants": return pantsDesign(spec, pattern, mannequin);
     case "deel": return deelDesign(spec, mannequin);
-    default: return topDesign(pattern, mannequin);
+    default: return topDesign(spec, pattern, mannequin);
   }
 }

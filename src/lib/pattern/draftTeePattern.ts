@@ -17,10 +17,9 @@ import { seamMismatch } from "./seamMismatch";
  */
 export function draftTeePattern(spec: GarmentSpec): DraftedPattern {
   const block = calcBodiceBlock(spec);
-  const isVNeck = spec.style.neckline === "vneck";
   const allowance = spec.style.seamAllowance;
-  const front = draftBodice(block, "front", isVNeck);
-  const back = draftBodice(block, "back", isVNeck);
+  const front = draftBodice(block, "front", spec.style.neckline);
+  const back = draftBodice(block, "back", spec.style.neckline);
   const sleeve = draftSleeve(block, spec);
   // Half pieces cut on the fold: the full neckline is twice front + back.
   const necklineLength = 2 * (necklineSeamLength(front) + necklineSeamLength(back));

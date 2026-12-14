@@ -1,7 +1,7 @@
 import type { Dictionary } from "@/types/i18n";
 
 export const patternText: Dictionary["pattern"] = {
-  pieces: { front: "УРД", back: "АР", sleeve: "ХАНЦУЙ", neckband: "ЗАХ", skirtFront: "ЮБКА УРД", skirtBack: "ЮБКА АР", pantsFront: "ӨМД УРД", pantsBack: "ӨМД АР", waistband: "БҮС", deelBack: "ДЭЭЛИЙН АР", deelOuterFront: "ИХ ЭНГЭР", deelInnerFront: "БАГА ЭНГЭР", deelSleeve: "ХАНЦУЙ", deelCollar: "БОСОО ЗАХ" },
+  pieces: { front: "УРД", back: "АР", sleeve: "ХАНЦУЙ", neckband: "ЗАХ", skirtFront: "ЮБКА УРД", skirtBack: "ЮБКА АР", pantsFront: "ӨМД УРД", pantsBack: "ӨМД АР", waistband: "БҮС", deelBack: "ДЭЭЛИЙН АР", deelOuterFront: "ИХ ЭНГЭР", deelInnerFront: "БАГА ЭНГЭР", deelSleeve: "ХАНЦУЙ", deelCollar: "БОСОО ЗАХ", sash: "БҮС", topBand: "ДЭЭД ТУУЗ" },
   cut: { fold: "НУГАЛААН ДЭЭР 1 ШИРХЭГ", pair: "2 ШИРХЭГ (ТОЛИН)", single: "1 ШИРХЭГ · РЕЗИН" },
   allowance: "Оёдлын нэмэгдэл {sa} см орсон · доод зах 2.5 см",
   placeOnFold: "НУГАЛААН ДЭЭР ТАВЬ",

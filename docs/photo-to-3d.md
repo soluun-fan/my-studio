@@ -175,13 +175,16 @@ Convert from 0…1 to pixels of the downscaled photo immediately, so every later
 
 ### 6.2 Stage C: garment mask
 
-- **Library:** `@huggingface/transformers` (transformers.js), `image-segmentation` pipeline, a SegFormer model trained
-  on clothes, e.g. `Xenova/segformer_b2_clothes` (VERIFY it exists and loads; VERIFY the licence of the model **and
-  of its training data** before shipping. This is **OWNER**. If the licence does not allow it, use a different model
-  and keep the same `GarmentMask` type).
-- **Labels:** read `id2label` from the model's own `config.json` at load time. MUST NOT hard-code label numbers from
-  this document. Expected names (VERIFY): `Upper-clothes`, `Skirt`, `Pants`, `Dress`, `Left-arm`, `Right-arm`,
-  `Left-leg`, `Right-leg`, `Background`.
+- **First choice (2026-12-10):** MediaPipe's own `ImageSegmenter` with the `selfie_multiclass_256x256` model, from the same
+  `@mediapipe/tasks-vision` package as the pose (no second dependency, Apache-2.0). Its classes (VERIFY in the model card):
+  background, hair, body-skin, face-skin, clothes, others. `clothes` vs `body-skin` along the arm is exactly the sleeve end;
+  for a single garment (dress, deel) `clothes` is the garment. It does not tell a top from the trousers under it: there the
+  hem row comes from the vision model's `garmentBox` limited to the clothes pixels, plus the colour split in `garmentColours`.
+- **Only if that is not accurate enough (eval set):** `@huggingface/transformers` with a SegFormer clothes model, e.g.
+  `Xenova/segformer_b2_clothes`, which separates upper clothes, skirt, pants and dress (VERIFY it loads; VERIFY the licence
+  of the model **and of its training data**: **OWNER**). Keep the same `GarmentMask` type either way.
+- **Labels:** read the class names from the model itself at load time (MediaPipe: `getLabels()`; SegFormer: `id2label` in
+  its `config.json`). MUST NOT hard-code label numbers from this document.
 - **Which labels are "the garment"** (`garmentLabels.ts`, one const):
 
 | kind | garment labels | bare-skin labels used for the sleeve end |
@@ -298,23 +301,24 @@ The named `length` and `sleeve` params stay in the link as the fallback. Add `de
 
 ### 7.3 Stage G: centimetres from the wearer's own body (`measuresToSpec.ts`, server, in studio `page.tsx`)
 
-1. Get the wearer's mannequin with `getMannequin({ measurements, mannequin })` for the spec's measurements and the
-   `wearer` from the link. If it returns null (busy) or fails, keep the named lengths: never wait more than 8 s
-   (CALIBRATE), never show an error for this.
-2. Build the mannequin's ladder in metres: `shoulder` = mean `y` of both `ArmRig.joint`; `hipJoint` = height of
-   `"joint-l-upper-leg"`; `knee` = `"joint-l-knee"`; `ankle` = the ankle joint (VERIFY its marker name in the body model's
-   `joints`; it is not used anywhere yet). Knee and ankle are not in `BodyLandmarks` today: add `kneeY` and `ankleY` to
-   `BodyLandmarks` where the other landmarks are computed (`src/lib/body/`). Adding fields MUST NOT move any vertex;
-   run the drape tests and the shots to prove it (section 12).
+1. Fit the wearer's body with `fitFigure(measurements, gender)` (`src/lib/mannequin/fitFigure.ts`): the same fitted body
+   the mannequin is built from, already standing in the studio's frame. It takes 0.2–0.4 s (measured 2026-12-10), so it
+   runs only for links that carry a measured hem. If it throws, keep the named lengths and show no error.
+2. The body's ladder in metres, from `FittedBody.joint(bone)` (VERIFIED 2026-12-10 in `public/body/female.bin`): `shoulder`
+   = `upperarm_l`/`_r` (marker `joint-l-shoulder`), `hipJoint` = `thigh_l`/`_r` (`joint-l-upper-leg`), `knee` = `calf_l`/`_r`
+   (`joint-l-knee`), `ankle` = `foot_l`/`_r` (`joint-l-ankle`); the mean `y` of both sides. For the default 170 cm woman:
+   1.365, 0.887, 0.474, 0.073 m. No mannequin or `BodyLandmarks` change is needed, so the drape cannot move.
 3. Hem height (m) = `upper + share × (lower − upper)` on the mannequin's ladder; floor-length = `landmarks.floorY + 0.01`.
 4. Turn the hem height into the spec's `length`, **using the same reference point the drafting code uses for that
    garment** (VERIFY each one in the drafting code and cite it in a comment):
-   - tee, dress: measured down from the neck point. The 3D places the neck point at `VIEWER.neckY`, so
-     `length = (VIEWER.neckY − hemY) × 100`.
-   - skirt, pants: measured from the waist. Use the same waist height the 3D places their waistband at (search
-     `NECK_TO_WAIST_CM` and the skirt/pants designs); never a second definition.
-   - deel: `docs/drafting/deel.md` §1: "from the back neck point down to the wanted length". Use the mannequin's back
-     neck point height; VERIFY how `deelDesign` places it.
+   - tee, dress: measured down from the neck point. `fitFigure` puts the neck point at `VIEWER.neckY` and the 3D hangs
+     them from there (VERIFIED), so `length = (VIEWER.neckY − hemY) × 100`.
+   - skirt, pants: `calcSkirtBlock`/`calcPantsBlock` cut the panel `length − WAISTBAND_FINISHED_CM` long and
+     `skirtDesign` hangs it from `landmarks.waistY − band/2` (VERIFIED), so the length is measured from the top of the
+     band: `length = (landmarks.waistY + WAISTBAND_FINISHED_CM / 200 − hemY) × 100`. Trousers whose rise puts the seam
+     lower (`pantsDesign`'s `Math.min`) come out up to a couple of cm long: acceptable until the eval set says otherwise.
+   - deel: `docs/drafting/deel.md` §1 measures from the back neck point; `deelDesign` hangs the deel from `VIEWER.neckY`,
+     so use the tee rule (a back neck point lies within about 2 cm of it; VERIFY on a draped deel).
 5. Sleeve: `sleeve = sleeveShare × (|joint − elbow| + |elbow − wrist|) × 100`, then **match the drafting definition**:
    the tee's `draftSleeve` takes `measurements.sleeve − block.dropShoulder`, i.e. it is measured from the shoulder point;
    the deel's is from the neck–shoulder point (`deel.md` §1 row 2). VERIFY the offset between `ArmRig.joint` and each
@@ -494,9 +498,33 @@ accuracy. Add `kneeY`/`ankleY` to `BodyLandmarks` with shots proving nothing mov
 and `readSpecParams`; the undrafted-details notice.
 *Done when:* deel photos open the deel studio; no field's accuracy fell more than 3 points.
 
-**P2: measured length from pose.** Stage B in a worker, D1–D4, stage G, link params. The hem row comes from
-`garmentBox.bottom` in this phase (no segmenter yet).
+**P2: measured length from pose.** Stage B in a worker, D1–D4, stage G, link params. ~~The hem row comes from
+`garmentBox.bottom` in this phase (no segmenter yet).~~ **Changed 2026-12-11:** the 4B model's box is not good enough to
+measure from: the same tee render gave a box bottom of 960/1000 as PNG and 487/1000 as the browser's JPEG (true hem ≈ 885).
+The hem row is now followed from the garment's own colour (`scanHemY`: sample the torso below the bust, follow rows between
+the hip joints down until they stop matching in chromaticity); the box is only the fallback, for prints. Knees and ankles
+up to 5 % of the photo's height below the frame still count as rungs (the tee render's knee was 2.5 % out).
+*Measured 2026-12-11:* the 70 cm jersey tee render opens the studio at 75.5 cm (hip + 0.47 of the way to the knee). The
+gap is calibration, not the scan: MediaPipe's shoulder and hip points are not the rig's joints (shoulder→hip vs hip→knee is
+1.39 in the render, 1.16 on the rig). Next step (7.4): a full-length front render of the bare figure, MediaPipe run on it,
+and each rung's figure height taken from where MediaPipe puts it, not from the bone heads.
 *Done when:* measured length MAE ≤ 6 cm on worn front views, and every fallback row in section 9 that applies is tested.
+
+**Done 2026-12-11 (P2–P4 in one pass).** What was built differs from the plan below where measuring showed it should:
+- *Calibration (7.4):* the bare figure rendered orthographically and read by MediaPipe: shoulder, hip and knee land within
+  1–2 cm of the skeleton's joints (both genders, three sizes); MediaPipe's ankle is 5–6 cm above the rig's. A joint outside
+  the frame is MediaPipe's guess and is not used (a knee 3 % below the frame was 9 % of the photo out); below the last joint
+  in frame `hemOnLadder` takes one more span from the figure's proportions.
+- *Hem (D3) and sleeve (D5) without a mask:* the garment's colour is sampled on the torso (`garmentSwatch`); the hem is the
+  first sharp step in the rows' colour below the torso under which the rows are not that colour (`scanHemY`); the sleeve
+  end is where the arm, from the shoulder joint through the elbow, turns nearer the bare forearm's colour than the
+  garment's (`scanSleeveEnd`; a forearm of the garment's colour is a long sleeve). Prints fall back to the AI's box for
+  the hem and give no sleeve. The MediaPipe segmenter (D-34) stays the next step if real photos miss the gates.
+- *Review (8):* the photo card in the studio lists each choice with its confidence and source; guessed or low ones are
+  marked "to check" until confirmed or changed (`PhotoReviewList`, `usePhotoReview`, reading in `uran.studioPhotoReading`).
+- *Eval (11):* `npm run eval:render` draws ten garments (tee, dress, skirt, trousers) on the woman's body at known lengths;
+  `npm run eval:photos` uploads every labelled picture through the home page and writes `evals/results/<date>.json`.
+  Results and the remaining bias: see the latest results file.
 
 **P3: mask.** Stage C (after the OWNER approves the model and its licence), hem from the mask (D3), sleeve reach (D5),
 colours from mask pixels.

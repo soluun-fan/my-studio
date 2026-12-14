@@ -1,0 +1,14 @@
+import { z } from "zod";
+import type { StyleOptions } from "@/types/pattern";
+
+/**
+ * A garment's style choices as the studio saves and sends them. `skirt` and `hasSash` only shape a dress (a dress without
+ * them keeps its one-piece cut), so designs saved before they existed still load.
+ */
+export const styleSchema = z.object({
+  fit: z.enum(["slim", "regular", "oversized"]),
+  neckline: z.enum(["crew", "vneck", "scoop", "square", "boat", "offShoulder"]),
+  seamAllowance: z.union([z.literal(1), z.literal(1.5)]),
+  skirt: z.enum(["straight", "flared", "gathered"]).optional(),
+  hasSash: z.boolean().optional(),
+}) satisfies z.ZodType<StyleOptions>;
