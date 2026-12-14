@@ -1,7 +1,9 @@
 import type { MeshFold } from "@/types/construction";
 import type { GarmentDesign, GarmentPiece } from "@/types/garment";
 import type { CutGarment } from "./cutGarment";
+import { foldStrengthFactor } from "@/lib/drape/foldStrengthFactor";
 import { constructionLines } from "./constructionLines";
+import { seamFolds } from "./seamFolds";
 
 /** Internal constraints in loose or welded particle indices; dart intake is never welded or discarded. */
 export function constructionOf(design: GarmentDesign, cut: CutGarment, isSewn: boolean, isUsed: (piece: GarmentPiece) => boolean) {
@@ -23,9 +25,10 @@ export function constructionOf(design: GarmentDesign, cut: CutGarment, isSewn: b
       const indices = cut.edges[k][line.name];
       for (let i = 1; i < indices.length; i++) {
         const a = particle(indices[i - 1]), b = particle(indices[i]);
-        if (a !== b) folds.push({ a, b, angle: line.angle, rigidity: line.rigidity });
+        if (a !== b) folds.push({ a, b, angle: line.angle, rigidity: line.rigidity, strength: line.strength === undefined ? undefined : foldStrengthFactor(line.strength) });
       }
     }
   });
+  folds.push(...seamFolds(design, cut, isSewn, isUsed));
   return { stitches: { a: Uint32Array.from(a), b: Uint32Array.from(b) }, folds };
 }

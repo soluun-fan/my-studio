@@ -115,3 +115,24 @@ Limits: fixed female/default-size construction study; not fit validated and not 
 Folds/pleats are supported as data and tested on cloth fixtures; there is no pleat editing UI or cuff preset.
 Flat and finished shapes are inspectable; live assembly/dragging remains Stage 2. Stages 4–6 were not implemented.
 The extra band-contact work costs computation; do not describe this as an interactive live solver.
+
+## Seam fold controls (2026-12-14, branch `feat/seam-fold-controls`)
+
+- **Data** (`src/types/`): a seam may carry `fold: SeamFold` (`angleDeg` 0–360, 180 = lies flat, below 180 folds towards the
+  face, above it away; `strength` 0–100). A pressed line (`GarmentFold`) may carry the same `strength`. A piece may be
+  `strengthen`ed (interfaced). `MeshFold` gained an optional `strength` and its `rigidity` became optional (fabric's when absent).
+- **Engine:** `seamFolds` turns folded seams into `MeshFold`s on the welded seam points (seams are welded point to point, so
+  each neighbouring pair is the hinge between the two pieces); `constructionOf` adds them. `drapeHinges` multiplies a fold's
+  stiffness by `foldStrengthFactor` (1 at 0, `FOLD_STRENGTH_MAX_FACTOR` = 12 at 100). Strengthened pieces mark their particles
+  (`isStrengthened`); a hinge between two of them bends `STRENGTHEN_BEND_FACTOR` = 4× harder (`createDrapeState`). Hinges on no
+  fold keep exactly today's values (tested: no rest angles at all, identical compliance).
+- **Tee:** `NECKBAND_SEAM_FOLD` = 120° at 60 on the neckband ↔ neckline seams. On `main` the band already stood round the neck
+  (top edge 0.0 mm from the form, mean 0.2 / max 1.4 mm on the female body, jersey, poplin and denim alike), because the rib's
+  pull holds it there. Measured on jersey: 120°/60 lifts the top edge ~0.5 mm; 90–150° at 100 saturates at ~1 mm;
+  240° lowers it 0.3 mm. No NaN or instability at any setting.
+- **Checks:** `tests/drape/seamFolds.test.ts` (strength mapping, unmarked hinges unchanged, only seam hinges folded,
+  strengthen factor); scorecard "the neckband stands round the neck" (top edge within 5 mm all round, form and female body;
+  helper `tests/drape/neckbandStandoff.ts`). Full run: 249 passed, 3 failed — the same three baseline failures as above.
+- **Not done:** hem bands. On this engine hems are a second ply on the edge (`HEM_TURN`), not pieces, so there is nothing to
+  fold under without changing the cut. No UI for folds or strengthening yet.
+- `scripts/shots/studioShots.mjs` now launches installed Chrome (`channel: "chrome"`); the bundled Chromium is not installed.

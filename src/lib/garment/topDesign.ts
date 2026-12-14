@@ -1,4 +1,4 @@
-import { NECKBAND_FINISHED_CM, VIEWER } from "@/lib/constants";
+import { NECKBAND_FINISHED_CM, NECKBAND_SEAM_FOLD, VIEWER } from "@/lib/constants";
 import type { GarmentDesign, GarmentPiece, GarmentSeam } from "@/types/garment";
 import type { Mannequin } from "@/types/mannequin";
 import type { DraftedPattern } from "@/types/pattern";
@@ -27,5 +27,5 @@ export function topDesign(pattern: DraftedPattern, mannequin: Mannequin): Garmen
     bandedEdges(pieces, [["back", "neckLeft"], ["front", "neckLeft"], ["front", "neckRight"], ["back", "neckRight"]]),
   );
   const sleeves = sleevePieces(pattern, mannequin, pieces[0]);
-  return { pieces: [...pieces, ...sleeves.pieces, neckband.piece], seams: [...seams, ...sleeves.seams, ...neckband.seams], underarmY: VIEWER.neckY - Math.max(...pieces[0].edges.filter(({ name }) => name.startsWith("armhole")).flatMap(({ points }) => points.map(({ y }) => y))) };
+  return { pieces: [...pieces, ...sleeves.pieces, neckband.piece], seams: [...seams, ...sleeves.seams, ...neckband.seams.map((seam) => (seam.b[0] === "neckband" ? seam : { ...seam, fold: NECKBAND_SEAM_FOLD }))], underarmY: VIEWER.neckY - Math.max(...pieces[0].edges.filter(({ name }) => name.startsWith("armhole")).flatMap(({ points }) => points.map(({ y }) => y))) };
 }

@@ -11,6 +11,7 @@ import { settleGarment } from "@/lib/garment/settleGarment";
 import { drapedPartGeometry } from "@/app/(main)/studio/_features/drapedPartGeometry";
 import type { DrapeRequest } from "@/types/drape";
 import { surfaceProbe } from "../cloth/surfaceProbe";
+import { neckbandStandoff } from "./neckbandStandoff";
 import { underarmCrossings } from "./underarmCrossings";
 
 // Agreed visual fixes, one check each (CLAUDE.md, "Tee 3D changes: no regressions"). Never weaken one without the owner.
@@ -124,5 +125,15 @@ describe("mannequins have human shoulders (2026-12-07: they were square shelves 
     const { state } = settleGarment({ spec: DEFAULT_SPEC, fabric: "jersey", mannequin: { kind: "body", gender, display: "full", pose: "hands_on_hips" } });
     const fastest = state.positions.reduce((most, value, i) => Math.max(most, Math.abs(value - state.previous[i]) / DRAPE_SUBSTEP), 0);
     expect(fastest).toBeLessThan(0.5);
+  }, 120000);
+});
+
+describe("the neckband stands round the neck (2026-12-14: its seam folds the band up, never out onto the shoulders)", () => {
+  // Measured with the fold: 0.0 mm at most on the form, 1.4 mm on the female body.
+  it.each([["form", REQUESTS[0][1].mannequin], ["female body", { kind: "body", gender: "female", display: "full", pose: "relaxed" }]] as const)("on the %s its top edge stays within 5 mm of the neck all round", (_, mannequin) => {
+    const { design, cut, positions, mannequin: { surface } } = settleGarment({ spec: DEFAULT_SPEC, fabric: "jersey", mannequin });
+    const standoff = neckbandStandoff(design, cut, positions, surface);
+    expect(standoff.length).toBeGreaterThan(10);
+    expect(Math.max(...standoff)).toBeLessThan(0.005);
   }, 120000);
 });

@@ -43,6 +43,8 @@ export type DrapeMesh = {
   /** Stitches inside a piece remain constraints: welding them would collapse the dart intake. */
   stitches?: SeamThreads;
   folds?: MeshFold[];
+  /** 1 for particles of a strengthened (interfaced) piece: hinges between two of them bend that much harder. */
+  isStrengthened?: Uint8Array;
   /** Optional per-triangle reinforcement; absent triangles use the selected fabric. */
   stays?: (BandStay | undefined)[];
 };

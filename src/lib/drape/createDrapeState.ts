@@ -7,6 +7,7 @@ import { grainConstraints } from "./grainConstraints";
 import { meshEdges } from "./meshEdges";
 import { meshRings } from "./meshRings";
 import { stayLengths } from "./stayLengths";
+import { STRENGTHEN_BEND_FACTOR } from "@/lib/constants";
 
 const GRAVITY = 9.81;
 /** Cloth keeps this far off other cloth (about two fabric thicknesses) and never meets cloth within two edges of it. */
@@ -53,7 +54,7 @@ export function createDrapeState(mesh: DrapeMesh, fabric: FabricPreset, threads?
     grain,
     grip: elasticGrip(mesh, grain, inverseMass),
     tethers: drapeTethers(mesh),
-    hinges: drapeHinges(mesh, (a, b) => rigidity * plies(a, b) ** 2),
+    hinges: drapeHinges(mesh, (a, b) => rigidity * plies(a, b) ** 2 * (mesh.isStrengthened?.[a] && mesh.isStrengthened[b] ? STRENGTHEN_BEND_FACTOR : 1)),
     contact,
     fabric,
     threads: null,

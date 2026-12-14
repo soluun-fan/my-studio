@@ -1,5 +1,5 @@
 import type { PieceId, Point } from "./pattern";
-import type { BandStay, GarmentDart, GarmentFold } from "./construction";
+import type { BandStay, GarmentDart, GarmentFold, SeamFold } from "./construction";
 
 /** One side of a flat piece (m, pattern coordinates, y down), in the direction it is sewn. */
 export type PieceEdge = { name: string; points: Point[]; /** The outline walks this edge backwards. */ isBackwards?: boolean };
@@ -29,12 +29,14 @@ export type GarmentPiece = {
   folds?: GarmentFold[];
   /** A nonelastic stay, independent of the fabric chosen for the rest of the garment. */
   stay?: BandStay;
+  /** Interfaced: the piece is stiffer in bending by `STRENGTHEN_BEND_FACTOR`. */
+  strengthen?: boolean;
   /** Seam and cut line drawn on the piece when it lies flat (m). */
   lines: { points: Point[]; isCut: boolean }[];
 };
 
 /** Two edges sewn together from start to start. When one is longer it is gathered evenly into the other. */
-export type GarmentSeam = { a: [piece: string, edge: string]; b: [piece: string, edge: string] };
+export type GarmentSeam = { a: [piece: string, edge: string]; b: [piece: string, edge: string]; fold?: SeamFold };
 
 /** A garment as data: what is cut, what is sewn to what, and where each piece starts on the body. */
 export type GarmentDesign = {
