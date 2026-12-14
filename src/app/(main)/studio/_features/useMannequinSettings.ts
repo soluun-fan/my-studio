@@ -30,7 +30,7 @@ export function useMannequinSettings() {
   const [mannequin, setMannequin] = useState<MannequinSettings>(START);
   const [isLoaded, setIsLoaded] = useState(false);
   // Apart from the settings: the cloth hangs the same whatever a body is made of, so nothing is draped again.
-  const [look, setLook] = useState<MannequinLook>("sculpted");
+  const [look, setLook] = useState<MannequinLook>("gloss");
 
   useEffect(() => {
     const saved = readSaved();

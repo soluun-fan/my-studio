@@ -1,17 +1,22 @@
 import { z } from "zod";
-import { AVATAR, BODY_HEIGHT_CM, UPPER_ARM_CM } from "@/lib/constants";
+import { AVATAR_DETAIL_RANGES } from "@/lib/body/avatarDetailRanges";
+import { AVATAR, BODY_HEIGHT_CM } from "@/lib/constants";
+import type { AvatarDetail } from "@/types/garment3d";
 
-const girth = ({ min, max }: { min: number; max: number }) => z.number().min(min).max(max);
-const dial = z.number().min(AVATAR.dial.min).max(AVATAR.dial.max).optional();
+const between = ({ min, max }: { min: number; max: number }) => z.number().min(min).max(max);
+const detail = (key: AvatarDetail) => between(AVATAR_DETAIL_RANGES[key]).optional();
 
-/** The mannequin choices the studio offers, with the avatar's own size and proportions. */
+/** The mannequin choices the studio offers, with the avatar's own size and detail measurements. */
 export const mannequinSettingsSchema = z.object({
   kind: z.enum(["form", "body"]),
   gender: z.enum(["female", "male"]),
   display: z.enum(["torso", "shoulders", "full", "none"]),
   pose: z.enum(["relaxed", "a_pose", "hands_on_hips", "crossed", "walking"]),
-  height: z.number().min(BODY_HEIGHT_CM.min).max(BODY_HEIGHT_CM.max).optional(),
-  upperArm: z.number().min(UPPER_ARM_CM.min).max(UPPER_ARM_CM.max).optional(),
-  girths: z.object({ bust: girth(AVATAR.bust), waist: girth(AVATAR.waist), hip: girth(AVATAR.hip) }).optional(),
-  dials: z.object({ shoulders: dial, cup: dial, torsoLength: dial, armLength: dial, legLength: dial, neck: dial, seat: dial }).optional(),
+  height: between(BODY_HEIGHT_CM).optional(),
+  girths: z.object({ bust: between(AVATAR.bust), waist: between(AVATAR.waist), hip: between(AVATAR.hip) }).optional(),
+  muscle: z.number().min(0).max(1).optional(),
+  details: z.object({
+    inseam: detail("inseam"), backLength: detail("backLength"), shoulder: detail("shoulder"), armLength: detail("armLength"),
+    neck: detail("neck"), upperArm: detail("upperArm"), thigh: detail("thigh"),
+  }).optional(),
 });

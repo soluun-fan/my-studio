@@ -69,6 +69,6 @@ export function measureBody(model: BodyModel, positions: Float64Array, tape: Bod
   const bust = extreme(tape.torso, waist.y + 0.05, armpitY - BELOW_ARMPIT, (a, b) => a > b);
   return {
     measurements: { height: stature * 100, bust: bust.girth * 100, waist: waist.girth * 100, hip: hip.girth * 100 },
-    landmarks: { floorY, armpitY, bustY: bust.y, waistY: waist.y, hipY: hip.y },
+    landmarks: { floorY, armpitY, bustY: bust.y, waistY: waist.y, hipY: hip.y, crotchY },
   };
 }

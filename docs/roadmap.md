@@ -108,9 +108,10 @@ R4 (speed, fit maps) → R5 (dress studio, needs a SPEC change). Full research a
   its own size), realistic CC0 MakeHuman body fitted to measurements, professional dress form derived from it, distance
   field collision. Baked body files in `public/body/` (`scripts/body/bakeBody.mjs`), loader and tape measure in
   `src/lib/body/`. Research and decisions still open: `docs/research/body-and-dress-form.md`.
-- **Avatar editor (2026-12-14, D-42):** the Avatar tab edits the body apart from the garment (girths, height, upper arm,
-  seven proportion dials); the Size tab is the garment's own. Next: size-chart presets (XS–XXL), more dials (pose
-  angles, posture), and saved avatars by name.
+- **Avatar editor (2026-12-14, D-42):** the Avatar tab edits the body apart from the garment, as CLO's: height, girths and
+  seven detail measurements in cm, each "Usual" until set; the Size tab is the garment's own. Next (agreed order): tape
+  lines on the avatar for the measurement being edited; size-chart presets (XS–XXL) and saved avatars by name; keep the
+  drape when the avatar changes instead of sewing again. Later: underbust/cup (needs a crease the tape can find).
 
 ## Deel (traditional women's deel, added 2026-12-08, removed 2026-12-13)
 

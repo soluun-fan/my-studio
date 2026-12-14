@@ -16,20 +16,27 @@ export type MannequinGender = "female" | "male";
 /** The figure the garment is fitted on: it shapes the body the cloth drapes over. */
 export type Figure = { kind: MannequinKind; gender: MannequinGender };
 /**
- * What a whole body looks like: a shop mannequin with a plain egg for a head, a white sculpture or polished metal with a person's own
- * face, or a person with skin and hair. Cloth falls the same on all of them.
+ * What a whole body looks like: a showroom mannequin in gloss black or a shop mannequin, both with a plain egg for a head; a white
+ * sculpture or polished metal with a person's own face; or a person with skin and hair. Cloth falls the same on all of them.
  */
-export type MannequinLook = "shop" | "sculpted" | "chrome" | "natural";
+export type MannequinLook = "gloss" | "shop" | "sculpted" | "chrome" | "natural";
 /** The avatar's own girths (cm), apart from any garment's size. */
 export type AvatarGirths = { bust: number; waist: number; hip: number };
-/** Proportion dials of an avatar (−1 … 1, 0 the body model's usual): each moves one body part while height and girths stay as set. */
-export type AvatarDial = "shoulders" | "cup" | "torsoLength" | "armLength" | "legLength" | "neck" | "seat";
 /**
- * Everything the user picks about the mannequin. A whole body may have its own height and upper-arm girth (cm), else what its size
- * gives. With `girths` the avatar has a size of its own; without, it is made to the garment's measurements (the drape tests do this).
+ * An avatar's detail measurements (cm), as CLO's avatar editor has them: each one set is kept; each one left out follows the body's
+ * usual shape for its height and girths. Where each is taken: `measureDetails`, `measureUpperArm`.
+ */
+export type AvatarDetail = "inseam" | "backLength" | "shoulder" | "armLength" | "neck" | "upperArm" | "thigh";
+/** What a tape reads on a finished avatar (cm): its height and girths and every detail measurement, set or not. */
+export type AvatarMeasures = { height: number; bust: number; waist: number; hip: number } & Record<AvatarDetail, number>;
+/**
+ * Everything the user picks about the mannequin. A whole body may have its own height (cm), else what its size gives. With `girths`
+ * the avatar has a size of its own; without, it is made to the garment's measurements (the drape tests do this).
  */
 export type MannequinSettings = Figure & {
-  display: MannequinDisplay; pose: MannequinPose; height?: number; upperArm?: number; girths?: AvatarGirths; dials?: Partial<Record<AvatarDial, number>>;
+  display: MannequinDisplay; pose: MannequinPose; height?: number; girths?: AvatarGirths; details?: Partial<Record<AvatarDetail, number>>;
+  /** Build at the same measurements, MakeHuman's muscle control: 0 soft … 1 athletic; 0.5 (average) when missing. */
+  muscle?: number;
 };
 
 /** One mannequin arm (m): ball joint inside the shoulder, elbow, wrist, knuckles, and limb radii. */

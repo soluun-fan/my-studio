@@ -12,7 +12,7 @@ export const wizardText: Dictionary["wizard"] = {
   unit: "см",
   invalid: "{min}–{max} см",
   wearer: { title: "Хэнд зориулах вэ?", woman: "Эмэгтэй", man: "Эрэгтэй" },
-  body: { title: "Биеийн тойрог" },
+  body: { title: "Биеийн тойрог: аватарыг үүгээр бүтээнэ" },
   lengths: { title: "Урт", tip: "Зөвлөгөө: танд таардаг подволкоо хэмжиж болно." },
   fields: {
     bust: { label: "Хөх", where: "Хөхний хамгийн товгор хэсгээр тойруулна" },

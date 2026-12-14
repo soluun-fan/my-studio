@@ -70,7 +70,7 @@ export default function GarmentPanel({ spec, dye, material, mannequin, look = "s
   const stillText = isDetail ? `${t.studio.material.names[material]} · ${t.studio.viewer.detailHint}` : t.studio.viewer.hint;
 
   return (
-    <section aria-label={t.studio.viewer.stageLabel} aria-busy={isFitting} className="stage relative min-h-[60vh] min-w-0 flex-1 lg:min-h-0">
+    <section aria-label={t.studio.viewer.stageLabel} aria-busy={isFitting} className="studio-stage relative min-h-[60vh] min-w-0 flex-1 lg:min-h-0">
       <div className="absolute inset-0">
         <GarmentViewer
           scene={scene}

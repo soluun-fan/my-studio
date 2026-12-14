@@ -112,12 +112,12 @@ export default function StudioWorkspace({ initialSpec, initialPrompt, initialLoo
       {body.isDialogOpen && (
         <MeasureDialog
           profile={body.profile}
-          measurements={studio.spec.measurements}
-          onFinish={({ profile, measurements }) => {
-            // The wizard asks for a tee length; other garments keep their own.
-            setSpec((current) => ({ ...current, measurements: garmentKind(current) === "tee" ? measurements : { ...measurements, length: current.measurements.length } }));
-            // The person measured is the avatar too; after this, avatar and garment sizes change apart.
-            changeMannequin({ girths: { bust: measurements.chest, waist: measurements.waist, hip: measurements.hip }, ...(profile.wearer && { gender: profile.wearer === "woman" ? "female" : "male" }) });
+          measurements={{ ...studio.spec.measurements, ...(mannequin.girths && { chest: mannequin.girths.bust, waist: mannequin.girths.waist, hip: mannequin.girths.hip }) }}
+          onFinish={({ profile, measurements: { chest, waist, hip, length, sleeve } }) => {
+            // The body measured is the avatar's; the garment's size is its own (Size tab), so it takes only the lengths asked
+            // for: a tee's length and sleeve, other garments keep theirs.
+            changeMannequin({ girths: { bust: chest, waist, hip }, ...(profile.wearer && { gender: profile.wearer === "woman" ? "female" : "male" }) });
+            setSpec((current) => (garmentKind(current) === "tee" ? { ...current, measurements: { ...current.measurements, length, sleeve } } : current));
             body.save(profile);
           }}
           onSkip={body.skip}
