@@ -48,8 +48,8 @@ type Girth = keyof typeof GIRTH_TARGETS;
  * through its own measurement target, by secant steps on the tape-measured result, a few rounds because each control
  * moves the others a little.
  */
-function fitShape(model: BodyModel, wanted: BodyMeasurements, tape: BodyTape, sizeLimit: number, upperArm?: number) {
-  const shape: BodyShape = { muscle: 0.5, weight: 0.5, height: 0.5, measures: {} };
+function fitShape(model: BodyModel, wanted: BodyMeasurements, tape: BodyTape, sizeLimit: number, upperArm?: number, proportions: Record<string, number> = {}) {
+  const shape: BodyShape = { muscle: 0.5, weight: 0.5, height: 0.5, measures: { ...proportions } };
   let size = 0.5;
   const measure = () => measureBody(model, composeBody(model, shapeWeights(shape)), tape).measurements;
   const solve = (read: () => number, goal: number, get: () => number, set: (value: number) => void, low: number, high: number, bend = high) => {
@@ -89,13 +89,14 @@ function fitShape(model: BodyModel, wanted: BodyMeasurements, tape: BodyTape, si
  * Fits the body to measurements, as a statistical body model is fitted (Allen et al. 2004). First within the model's
  * own build range (weight up to 1 at average muscle); a body that runs out of it (all the weight, the belly, or a
  * measurement target at its limit) is fitted again with size free along the rest of the path, so it is made large by build (arms, neck and legs with it) and not by torso targets alone.
- * The stature left over is closed by scaling heights only, which leaves the girths as they are.
+ * The stature left over is closed by scaling heights only, which leaves the girths as they are. `proportions` are target
+ * weights held as given (an avatar's dials): the girths and height are fitted around them.
  */
-export function fitBody(model: BodyModel, wanted: BodyMeasurements, tape: BodyTape, upperArm?: number) {
-  const usual = fitShape(model, wanted, tape, 1, upperArm);
+export function fitBody(model: BodyModel, wanted: BodyMeasurements, tape: BodyTape, upperArm?: number, proportions: Record<string, number> = {}) {
+  const usual = fitShape(model, wanted, tape, 1, upperArm, proportions);
   // Out of range: all the weight there is, the belly, or a measurement target at its limit (where the shape distorts).
   const outOfRange = usual.size >= 1 || Object.entries(usual.shape.measures).some(([name, value]) => (name === BELLY ? value > 0 : name !== UPPER_ARM && Math.abs(value) >= MEASURE_LIMIT - 1e-6));
-  const { shape } = outOfRange ? fitShape(model, wanted, tape, SIZE_LIMIT, upperArm) : usual;
+  const { shape } = outOfRange ? fitShape(model, wanted, tape, SIZE_LIMIT, upperArm, proportions) : usual;
   const positions = composeBody(model, shapeWeights(shape));
   const { measurements, landmarks } = measureBody(model, positions, tape);
   const stretch = wanted.height / measurements.height;

@@ -35,7 +35,8 @@ The engine has automated tests in `tests/drape`, `tests/garment` and `tests/clot
   `solveBandContact` alternates stay and body constraints; never lock body-contact vertices for the grain stretch limit.
   That experiment diverged beside the ruffle band. `hashTriangles` now rejects nonfinite or excessively large triangles promptly.
 - **Mannequin:** `buildMannequin` and `clothFormOf` use the same fitted body surface for display and collision. A body's
-  heads and hair (`drawnHeads`, `headHair`; four looks) are drawn only: cloth never meets them.
+  heads and hair (`drawnHeads`, `headHair`; four looks) are drawn only: cloth never meets them. The avatar has its own
+  size and proportion dials (`MannequinSettings.girths`/`dials`, Avatar tab, D-42), apart from the garment's Size tab.
 - **Server simulation:** `getDrapedGarment` → `DrapeWorkerPool` → `drapeWorker`; the browser receives finished and flat geometry.
   The separate-pieces view interpolates those shapes; it is not live sewing playback.
 - **Live cloth (Simulate button):** the same solver in a browser worker, coarser: `useLiveCloth` → `LiveClothLink` → `liveClothWorker` →

@@ -1,6 +1,6 @@
 import { cellHash } from "./cellHash";
 
-const BUCKETS = 1 << 15;
+const BUCKETS = 1 << 18;
 /** Farther from the mannequin, or wider, than this (m), cloth has come apart: searching all the space between would never end. */
 const FARTHEST = 1000;
 const WIDEST = 0.25;

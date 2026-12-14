@@ -20,8 +20,17 @@ export type Figure = { kind: MannequinKind; gender: MannequinGender };
  * face, or a person with skin and hair. Cloth falls the same on all of them.
  */
 export type MannequinLook = "shop" | "sculpted" | "chrome" | "natural";
-/** Everything the user picks about the mannequin; a whole body may have its own height and upper-arm girth (cm), else what its size gives. */
-export type MannequinSettings = Figure & { display: MannequinDisplay; pose: MannequinPose; height?: number; upperArm?: number };
+/** The avatar's own girths (cm), apart from any garment's size. */
+export type AvatarGirths = { bust: number; waist: number; hip: number };
+/** Proportion dials of an avatar (−1 … 1, 0 the body model's usual): each moves one body part while height and girths stay as set. */
+export type AvatarDial = "shoulders" | "cup" | "torsoLength" | "armLength" | "legLength" | "neck" | "seat";
+/**
+ * Everything the user picks about the mannequin. A whole body may have its own height and upper-arm girth (cm), else what its size
+ * gives. With `girths` the avatar has a size of its own; without, it is made to the garment's measurements (the drape tests do this).
+ */
+export type MannequinSettings = Figure & {
+  display: MannequinDisplay; pose: MannequinPose; height?: number; upperArm?: number; girths?: AvatarGirths; dials?: Partial<Record<AvatarDial, number>>;
+};
 
 /** One mannequin arm (m): ball joint inside the shoulder, elbow, wrist, knuckles, and limb radii. */
 export type ArmRig = {

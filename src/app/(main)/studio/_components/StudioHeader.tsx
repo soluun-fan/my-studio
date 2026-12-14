@@ -24,7 +24,7 @@ type StudioHeaderProps = {
   onViewMode: (mode: ViewMode) => void;
   onToggleTheme: () => void;
   onDownloadSvg: () => void;
-  /** Left out when the garment has no tiled print (the deel): the print button and menu item are hidden. */
+  /** Left out when the garment has no tiled print: the print button and menu item are hidden. */
   onPrint?: () => void;
 };
 

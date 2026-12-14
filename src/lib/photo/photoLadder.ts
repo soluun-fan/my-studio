@@ -7,7 +7,7 @@ const SIDES = {
   shoulder: ["shoulderL", "shoulderR"], hipJoint: ["hipL", "hipR"], knee: ["kneeL", "kneeR"], ankle: ["ankleL", "ankleR"],
 } as const satisfies Record<(typeof LADDER_RUNGS)[number], [PhotoPoseName, PhotoPoseName]>;
 
-/** Rungs that must be seen; the knees and ankles may be hidden by the garment being measured, as a long dress or deel hides them. */
+/** Rungs that must be seen; the knees and ankles may be hidden by the garment being measured, as a long dress hides them. */
 const MUST_SEE = new Set(["shoulder", "hipJoint"]);
 
 /**

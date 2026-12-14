@@ -16,7 +16,7 @@ export const studioText = {
     printPdf: "Print tiled PDF",
   },
   status: { pieces: "{count} pieces", capEase: "Sleeve cap ease {ease} cm", capEaseWoven: "Sleeve cap ease {ease} cm (woven needs {min}–{max} cm)", neckTooSmall: "Neck opening {opening} cm < head {head} cm: needs a placket or zip", neckFits: "Neck opening {opening} cm ≥ head {head} cm", bandShare: "Neckband {length} cm = {share}% of neckline", seamsMatch: "Front and back seams match", seamsDiffer: "Front and back seams differ by {gap} cm", fabric: "Fabric {length} cm × {width} cm", units: "cm" },
-  tabs: { describe: "Describe", customize: "Style", measure: "Measure", sewing: "Sewing" },
+  tabs: { describe: "Describe", customize: "Style", measure: "Size", avatar: "Avatar", sewing: "Sewing" },
   describe: {
     title: "Describe your garment",
     placeholder: "e.g. Relaxed crew-neck t-shirt with short sleeves",
@@ -67,7 +67,7 @@ export const studioText = {
     crossed: "Arms crossed",
     walking: "Walking",
   },
-  measure: { title: "Your measurements", hint: "Body measurements in cm. Ease for the fit is added for you.", decrease: "Decrease", increase: "Increase", unit: "cm" },
+  measure: { title: "Garment size", hint: "The body size the pattern is drafted for, in cm; ease for the fit is added. The avatar has its own size.", decrease: "Decrease", increase: "Increase", unit: "cm" },
   measurements: { bust: "Bust", chest: "Chest", waist: "Waist", hip: "Hip", length: "Garment length", sleeve: "Sleeve length" },
   fitNames: { slim: "Slim", regular: "Regular", oversized: "Oversized" },
   necklineNames: { crew: "Crew", vneck: "V-neck", scoop: "Scoop", square: "Square", boat: "Boat", offShoulder: "Off-shoulder" },
@@ -75,7 +75,7 @@ export const studioText = {
     fit: { slim: "Slim", regular: "Relaxed", oversized: "Oversized" },
     neck: { crew: "crew-neck", vneck: "V-neck", scoop: "scoop-neck", square: "square-neck", boat: "boat-neck", offShoulder: "off-shoulder" },
     garment: { short: "tee", long: "long-sleeve tee" },
-    kind: { dress: "dress", skirt: "skirt", pants: "trousers", deel: "deel" },
+    kind: { dress: "dress", skirt: "skirt", pants: "trousers" },
   },
   tags: { fit: "Fit", neckline: "Neckline", sleeve: "Sleeve", length: "Length", knit: "Knit jersey" },
   canvas: {

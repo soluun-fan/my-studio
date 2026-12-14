@@ -1,5 +1,6 @@
 import type { Dictionary, Locale } from "@/types/i18n";
-import { deelText as enDeel } from "./en/deelText";
+import { avatarText as enAvatar } from "./en/avatarText";
+import { avatarText as mnAvatar } from "./mn/avatarText";
 import { dressText as enDress } from "./en/dressText";
 import { homeText as enHome } from "./en/homeText";
 import { photoText as enPhoto } from "./en/photoText";
@@ -9,7 +10,6 @@ import { studioText as enStudio } from "./en/studioText";
 import { studio3dText as enStudio3d } from "./en/studio3dText";
 import { wizardText as enWizard } from "./en/wizardText";
 import { workbenchText as enWorkbench } from "./en/workbenchText";
-import { deelText as mnDeel } from "./mn/deelText";
 import { dressText as mnDress } from "./mn/dressText";
 import { homeText as mnHome } from "./mn/homeText";
 import { photoText as mnPhoto } from "./mn/photoText";
@@ -21,6 +21,6 @@ import { wizardText as mnWizard } from "./mn/wizardText";
 import { workbenchText as mnWorkbench } from "./mn/workbenchText";
 
 export function getDictionary(locale: Locale): Dictionary {
-  if (locale === "en") return { home: enHome, studio: enStudio, studio3d: enStudio3d, sewing: enSewing, pattern: enPattern, wizard: enWizard, photo: enPhoto, dress: enDress, deel: enDeel, workbench: enWorkbench };
-  return { home: mnHome, studio: mnStudio, studio3d: mnStudio3d, sewing: mnSewing, pattern: mnPattern, wizard: mnWizard, photo: mnPhoto, dress: mnDress, deel: mnDeel, workbench: mnWorkbench };
+  if (locale === "en") return { home: enHome, studio: enStudio, studio3d: enStudio3d, avatar: enAvatar, sewing: enSewing, pattern: enPattern, wizard: enWizard, photo: enPhoto, dress: enDress, workbench: enWorkbench };
+  return { home: mnHome, studio: mnStudio, studio3d: mnStudio3d, avatar: mnAvatar, sewing: mnSewing, pattern: mnPattern, wizard: mnWizard, photo: mnPhoto, dress: mnDress, workbench: mnWorkbench };
 }

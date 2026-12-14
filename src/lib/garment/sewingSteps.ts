@@ -25,7 +25,7 @@ export function* sewingSteps({ design, cut, arranged, spread, trunk, worn, manne
   for (const { pieces, seconds } of stages) {
     const isArmless = !design.pieces.some((piece) => pieces.includes(piece.key) && piece.placement.round.startsWith("arm"));
     const sewing = sewGarment(design, cut, loose, "jersey", seconds, (piece) => pieces.includes(piece.key), worn);
-    const form = { field: trunk, limbs: isArmless ? [] : armLimbs(spread, design.underarmY, "full", design.coversHands), holdsSleeves: true, floorY };
+    const form = { field: trunk, limbs: isArmless ? [] : armLimbs(spread, design.underarmY, "full"), holdsSleeves: true, floorY };
     while (sewing.elapsed < seconds + HELD_SECONDS) {
       yield { positions: sewing.positions, elapsed: sewnFor + sewing.elapsed };
       stepDrape(sewing, form, SEWING_SUBSTEP);
