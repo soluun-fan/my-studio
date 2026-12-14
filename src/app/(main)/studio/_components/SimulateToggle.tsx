@@ -9,7 +9,7 @@ const button = "flex h-10 items-center gap-2 rounded-md border px-4 text-[13px] 
 export default function SimulateToggle({ isOn, onStart, onStop }: SimulateToggleProps) {
   const t = useDictionary().studio.viewer;
   return (
-    <div className="absolute right-3 bottom-14 z-10 flex gap-2">
+    <div className="absolute right-3 bottom-3 z-10 flex gap-2">
       {isOn && (
         <button type="button" onClick={onStart} className={`${button} border-line bg-surface/90 text-ink hover:bg-surface-2`}>
           <RotateCcw className="size-4" aria-hidden />
