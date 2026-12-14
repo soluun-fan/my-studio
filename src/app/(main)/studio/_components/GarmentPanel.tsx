@@ -50,6 +50,8 @@ export default function GarmentPanel({ spec, dye, material, mannequin, look = "s
   // Live cloth shows every change at once; the garment underneath is not simulated live, so a layered look waits for the server.
   const live = useLiveCloth(spec, material, mannequin, construction, { isFitting, isAllowed: !under });
   const [fitMap, setFitMap] = useState<FitMap | null>(null);
+  const [wantsPins, setIsPinning] = useState(false);
+  const isPinning = wantsPins && live.isManual;
   // A reading belongs to the garment it was taken on.
   const [read, setRead] = useState<{ on: unknown; reading: FitReading } | null>(null);
   const reading = fitMap && read?.on === scene.garment ? read.reading : null;
@@ -65,7 +67,7 @@ export default function GarmentPanel({ spec, dye, material, mannequin, look = "s
     if (isDetail) camera.showView("front");
     live.start();
   };
-  const settledText = live.isManual ? t.studio.viewer.liveHint : t.studio.viewer.liveRefining;
+  const settledText = isPinning ? t.studio.viewer.pinHint : live.isManual ? t.studio.viewer.liveHint : t.studio.viewer.liveRefining;
   const liveText = live.phase === null ? t.studio.viewer.liveStarting : live.phase === "sewing" ? t.studio.viewer.liveSewing : settledText;
   const stillText = isDetail ? `${t.studio.material.names[material]} · ${t.studio.viewer.detailHint}` : t.studio.viewer.hint;
 
@@ -75,6 +77,7 @@ export default function GarmentPanel({ spec, dye, material, mannequin, look = "s
         <GarmentViewer
           scene={scene}
           live={live.link}
+          isPinning={isPinning}
           look={look}
           material={material}
           dye={dye}
@@ -106,7 +109,7 @@ export default function GarmentPanel({ spec, dye, material, mannequin, look = "s
         {live.hasFailed && <p role="alert" className="rounded-full border border-line bg-surface/90 px-3 py-1 text-[13px] text-bad">{t.studio.viewer.liveFailed}</p>}
         {!live.isOn && <FittingStatus isFitting={isFitting} hasFailed={hasFailed} onRetry={retry} />}
       </div>
-      <ViewerToolStrip view={camera.view} onView={camera.showView} isLive={live.isOn} isDetail={isDetail} onToggleDetail={toggleDetail} isExploded={selection.isExploded} onToggleExploded={selection.toggleExploded} />
+      <ViewerToolStrip view={camera.view} onView={camera.showView} isLive={live.isOn} isPinnable={live.isManual} isPinning={isPinning} onTogglePinning={() => setIsPinning(!isPinning)} onUnpin={() => live.link?.unpin()} isDetail={isDetail} onToggleDetail={toggleDetail} isExploded={selection.isExploded} onToggleExploded={selection.toggleExploded} />
       {isTop && !live.isManual && <UnderGarmentPicker value={underKind} onChange={setUnderKind} />}
       <FitMapPicker map={fitMap} reading={reading} isLive={live.isOn} onChange={setFitMap} />
       <SimulateToggle isOn={live.isOn} onStart={simulate} onStop={live.stop} />

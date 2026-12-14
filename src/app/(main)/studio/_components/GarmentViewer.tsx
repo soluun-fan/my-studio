@@ -34,6 +34,8 @@ type GarmentViewerProps = {
   scene: { spec: GarmentSpec; mannequin: MannequinSettings; body: MannequinMesh | null; garment: DrapedGarment | null; under?: DrapeRequest["under"] };
   /** Live cloth to draw instead of the finished garment, while it is simulated. */
   live: LiveClothLink | null;
+  /** Live cloth let go of stays pinned there. */
+  isPinning: boolean;
   look: MannequinLook;
   dye: FabricDye;
   material: FabricId;
@@ -94,7 +96,7 @@ export default function GarmentViewer(props: GarmentViewerProps) {
       {!props.isExploded && !props.fitMap && <DepthShading />}
 
       {body && display !== "none" && <MannequinModel key={live ? "live" : "still"} mesh={body} live={live} gender={gender} look={props.look} />}
-      {live && cloth && rib && <LiveGarment link={live} cloth={cloth} rib={rib} isTightnessShown={props.fitMap !== null} />}
+      {live && cloth && rib && <LiveGarment link={live} cloth={cloth} rib={rib} isTightnessShown={props.fitMap !== null} isPinning={props.isPinning} />}
       {!live && garment && cloth && rib && (
         <GarmentModel
           garment={garment}

@@ -104,7 +104,8 @@ export const studioText = {
     liveRefining: "Live preview. The finer drape replaces it when ready.", liveStarting: "Laying out the pieces…", liveSewing: "The threads are pulling the pieces together", liveHint: "Drag the cloth to pull it. Drag beside it to rotate.",
     liveFailed: "Could not simulate the cloth. Try again.",
     fitting: "Fitting the garment…", fittingFailed: "Could not fit the garment.", retry: "Try again",
-    front: "Front", side: "Side", back: "Back", reset: "Reset view" },
+    front: "Front", side: "Side", back: "Back", reset: "Reset view",
+    pin: "Pin cloth", unpin: "Remove pins", pinHint: "Drag the cloth and let go: it stays pinned there." },
   save: {
     saved: "Saved",
     savedHint: "Your design is saved in this browser.",

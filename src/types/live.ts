@@ -22,7 +22,8 @@ export type LiveThreads = { a: Uint32Array; b: Uint32Array; seam: Uint32Array };
 export type LivePhase = "sewing" | "falling" | "still";
 
 /** A moment of live cloth: every piece's points (x, y, z), how tight the cloth is there (0 … 1), and the mannequin's points when its arms have moved. */
-export type LiveFrame = { phase: LivePhase; positions: Float32Array; tightness: Float32Array; body: Float32Array | null };
+/** `pins`: where each pin is (x y z per pin, world m). */
+export type LiveFrame = { phase: LivePhase; positions: Float32Array; tightness: Float32Array; body: Float32Array | null; pins: Float32Array };
 
 /** What the page tells the cloth. Points are indices into a frame's points; places are world metres. */
 export type LiveCommand =
@@ -30,7 +31,8 @@ export type LiveCommand =
   | { type: "fabric"; fabric: FabricId }
   | { type: "grab"; point: number }
   | { type: "drag"; to: [number, number, number] }
-  | { type: "release" };
+  | { type: "release"; pin?: boolean }
+  | { type: "unpin" };
 
 /** What the cloth tells the page. */
 export type LiveMessage = { type: "ready"; parts: LivePart[]; threads: LiveThreads } | ({ type: "frame" } & LiveFrame) | { type: "failed" };

@@ -12,6 +12,7 @@ import type { ArmRig } from "@/types/garment3d";
 import type { LiveFrame, LivePart, LivePhase, LiveRequest, LiveThreads } from "@/types/live";
 import { carryCloth } from "./carryCloth";
 import { ClothHand } from "./ClothHand";
+import { ClothPins } from "./ClothPins";
 import { layOutGarment } from "./layOutGarment";
 import { livePartsOf } from "./livePartsOf";
 import { liveView } from "./liveView";
@@ -44,6 +45,7 @@ export class LiveCloth {
   private fall: ReturnType<typeof prepareFall> | null = null;
   private fabric: FabricId;
   private hand: ClothHand | null = null;
+  private pins: ClothPins | null = null;
   private lookedAt: Float64Array | null = null;
   private shownArms: ArmRig[] | null = null;
   private steps = 0;
@@ -86,6 +88,7 @@ export class LiveCloth {
     const { mesh, state } = this.fall;
     const { positions, previous, moved, elapsed } = state;
     Object.assign(state, createDrapeState(mesh, FABRIC_PRESETS[fabric]), { positions, previous, moved, elapsed });
+    this.pins?.reapply();
     this.steadyBands(mesh);
     this.wake();
   }
@@ -99,7 +102,13 @@ export class LiveCloth {
   }
 
   drag(to: [number, number, number]): void { if (this.hand) this.hand.to = to; }
-  release(): void { this.letGo(); this.wake(); }
+  /** Lets go of the cloth; `pin` leaves it pinned where the hand let go (CLO's pins). */
+  release(pin = false): void {
+    if (pin && this.hand) { this.pins?.add(this.hand.pin()); this.hand = null; }
+    this.letGo(); this.wake();
+  }
+
+  clearPins(): void { this.pins?.clear(); this.wake(); }
 
   /** The cloth as it is now; the mannequin's points too when its arms have moved since the last frame. */
   frame(): LiveFrame {
@@ -110,7 +119,7 @@ export class LiveCloth {
     this.shownArms = arms;
     const body = hasMoved ? Float32Array.from(mannequin.surface.positions) : null;
     if (body) arms.forEach((arm, k) => bendArm(mannequin.surface, mannequin.arms[k], arm, body));
-    return { phase: this.phase, ...view, body };
+    return { phase: this.phase, ...view, body, pins: this.pins?.positions() ?? new Float32Array(0) };
   }
 
   /** Lets the sewn cloth fall from `loose`, `elapsed` (s) into the fall. */
@@ -118,6 +127,7 @@ export class LiveCloth {
     this.loose = loose;
     this.fall = prepareFall(this.laid, loose, this.request.wearer, this.fabric);
     this.fall.state.elapsed = elapsed;
+    this.pins = new ClothPins(this.fall.state);
     this.steadyBands(this.fall.mesh);
     this.phase = "falling";
   }
@@ -126,15 +136,9 @@ export class LiveCloth {
     if (this.fall) this.fall.state.grip = elasticGrip(mesh, this.fall.state.grain, this.fall.state.inverseMass, SUBSTEP);
   }
 
-  private letGo(): void {
-    this.hand?.letGo();
-    this.hand = null;
-  }
+  private letGo(): void { this.hand?.letGo(); this.hand = null; }
 
-  private wake(): void {
-    if (this.phase === "still") this.phase = "falling";
-    this.lookedAt = null;
-  }
+  private wake(): void { if (this.phase === "still") this.phase = "falling"; this.lookedAt = null; }
 
   private look(): void {
     const { positions, elapsed } = this.fall!.state, before = this.lookedAt;

@@ -15,10 +15,12 @@ export class ClothHand {
   to: [number, number, number];
   private readonly particles: number[];
   private readonly offsets: number[];
+  private readonly held: number;
 
   constructor(private readonly state: DrapeState, { first, panels }: CutGarment, point: number) {
     const p = state.positions, k = first.findLastIndex((start) => start <= point);
     const held = panels[k].particleOf[point - first[k]];
+    this.held = held;
     const from = (v: number) => [0, 1, 2].map((axis) => p[v * 3 + axis] - p[held * 3 + axis]);
     this.particles = [...new Set(panels[k].particleOf)].filter((v) => Math.hypot(...from(v)) < HANDFUL);
     this.offsets = this.particles.flatMap(from);
@@ -34,6 +36,11 @@ export class ClothHand {
       const share = Math.min(1, (FASTEST * dt) / (Math.hypot(...way) || 1));
       for (let axis = 0; axis < 3; axis++) { p[v * 3 + axis] += way[axis] * share; q[v * 3 + axis] += way[axis] * share; }
     });
+  }
+
+  /** Lets go and leaves the handful pinned where it is (`ClothPins`): what it weighed without the hand, and the point it was held by. */
+  pin() {
+    return { particles: this.particles, inverseMass: this.particles.map((v) => this.state.inverseMass[v] * WEIGHT), centre: this.held };
   }
 
   letGo(): void {
