@@ -115,3 +115,34 @@ Limits: fixed female/default-size construction study; not fit validated and not 
 Folds/pleats are supported as data and tested on cloth fixtures; there is no pleat editing UI or cuff preset.
 Flat and finished shapes are inspectable; live assembly/dragging remains Stage 2. Stages 4–6 were not implemented.
 The extra band-contact work costs computation; do not describe this as an interactive live solver.
+
+## Hanging stretch: measured, not fixed (2026-12-14, branch `fix/hanging-stretch`)
+
+Measured with `tests/drape/grainStretch.ts` (stretch along the grain, pattern y, per piece: mean / 99th percentile / max, %)
+after `settleGarment` (this branch has no `refineDrape`, `prepareFall`, live cloth or firm contact). Default tee.
+
+| | front | back | sleeves | neckband | underarm crossings |
+| --- | --- | --- | --- | --- | --- |
+| jersey, form (limit 8%) | 3.36 / 13.9 / 28.7 | 3.01 / 12.8 / 23.1 | 2.5 / 14 / 19.5 | −1.7 / 6.4 | 0 |
+| jersey, female body | 3.46 / 11.5 / 30.0 | 2.74 / 10.6 / 15.0 | 1.8–2.0 / 10 / 16 | −1.1 / 8.2 | 0 |
+| poplin, form (limit 1.2%) | 1.72 / 12.1 / 25.6 | 1.73 / 11.8 / 24.6 | 1.9–2.3 / 11–12 / 15.9 | −1.1 / 7.3 | 0 |
+| poplin, female body | 1.79 / 9.4 / 26.8 | 1.30 / 6.8 / 17.2 | 1.8–2.0 / 8–10 / 12 | −1.1 / 6.8 | 0 |
+| denim, form (limit 0.8%) | 1.47 / 11.3 / 25.2 | 1.53 / 11.0 / 22.5 | 1.6–1.9 / 11 / 15.3 | −0.9 / 7.3 | 0 |
+| denim, female body | 1.57 / 9.0 / 20.6 | 1.18 / 6.4 / 16.1 | 1.4–1.8 / 8–9 / 11 | −1.3 / 7.2 | 0 |
+
+- **Armpit crossings are already 0** on all six (fabric × mannequin) on this engine: nothing to fix there.
+- **Where:** by height (poplin, form, mean %): 15–20 cm above the underarm (shoulders) 2.7–5.2; the underarm 1.0; hanging
+  cloth below it 1.2–1.6 at first, falling to 0.06 at the hem. Jersey: 5.2–8.1 at the shoulders (its 8% limit), 2.1–2.9 just
+  below the underarm, 0.1 at the hem. The worst 2% of triangles are all 10–20 cm above the underarm, |x| 7.5–25.7 cm (neck to
+  past the shoulder joint at 18.6 cm, into the sleeve cap), front, back and both sleeves, all lying on the form.
+- **Tried (each reverted):**
+  - Stretch-limit passes 2 → 6: poplin mean 1.7 → 1.3, p99 12 → 8–9, max unchanged (~25%); **4 underarm crossings** in poplin.
+  - Ties (`drapeTethers` reach) at 0.25% slack instead of the fabric's limit, on all cloth: jersey front/back mean −⅓
+    (form 3.4/3.0 → 2.1/1.8; body 3.5/2.7 → 2.35/1.3); woven −0.1–0.2; **jersey sleeves on the female body 1.8 → 3.1**;
+    shoulders unchanged. A tie measures the straight line, shorter than the cloth's path over a convex shoulder, so it is
+    never taut there.
+  - The same ties on body panels only: **jersey sleeve spikes to 38–51%** where the tied body meets the untied sleeve.
+  - Rib neckband ~50× softer: no change, so the band's pull is not the cause of the shoulder stretch.
+- **Next:** the shoulder band is the main problem, not the hang. Candidates: a geodesic (over-the-body) tie or a
+  contact-aware limit for cloth lying on the form; more passes only in the top band, checked against underarm crossings.
+- New scorecard guard at today's level: jersey on the form, front and back mean along-grain stretch < 4%.
