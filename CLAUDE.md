@@ -15,12 +15,11 @@ npm run dev         # http://localhost:3000 (/ = home, /studio = the app)
 npm run lint        # eslint . (fails on any rule break below)
 npm run typecheck   # tsc --noEmit
 npm run build       # production build; run all of these before finishing
-npm test            # Vitest: tests/{dress,deel,pattern,garment,drape,cloth,body}
-npx vitest run tests/drape/drape.test.ts -t "jersey"   # one file / one test
+npm test            # Vitest (dress engine, tee drape)
 npm run shots -- <label> [url]   # tee screenshots into shots/<label>/ (app must be running)
 ```
 
-The engine has automated tests in `tests/drape`, `tests/garment` and `tests/cloth`. A canvas or landing-page change also needs a look in the browser (Playwright with `channel: "chrome"`; the bundled browser is not installed).
+The engine has automated tests in `tests/drape`, `tests/garment` and `tests/cloth`. A canvas change also needs browser screenshots.
 
 ## How the app fits together
 
@@ -28,64 +27,27 @@ The engine has automated tests in `tests/drape`, `tests/garment` and `tests/clot
 
 - **Pattern:** `src/lib/pattern/` drafts the flat pattern from `GarmentSpec`; `src/lib/dress/` remains the separate Aldrich engine.
 - **Studio:** `StudioWorkspace` composes hooks under `studio/_features/`, the pattern canvas and garment viewer. UI is in `_components/`.
-- **3D pipeline:** `designGarment` → `cutGarment` → `arrangePieces` → `sewOnMannequin` → `clothOf` → `settleGarment` → `refineDrape` (10 mm) → `drapedParts`.
+- **3D pipeline:** `designGarment` → `cutGarment` → `arrangePieces` → `sewOnMannequin` → `clothOf` → `settleGarment` → `drapedParts`.
   Tee, dress, skirt and trousers share the same solver. External seams weld; internal dart stitches retain the folded intake.
 - **Stage 3:** `construction.ts` describes internal darts, signed folds and band stays; unequal seams match arc fractions.
   `/studio?construction=ruffle` demonstrates real front/back panels, four darts, flared sleeves, a stayed band and gathered strip.
   The header and Style panel link to it. It is a construction study, not a fit-validated or exportable pattern.
   `solveBandContact` alternates stay and body constraints; never lock body-contact vertices for the grain stretch limit.
   That experiment diverged beside the ruffle band. `hashTriangles` now rejects nonfinite or excessively large triangles promptly.
-- **Deel (`/studio?garment=deel`):** `src/lib/deel/` drafts the base block from the 9th and 11th grade textbooks. Read
-  `docs/drafting/deel.md` (the method in code) and `docs/drafting/deel-textbooks.md` (everything the books say) before changing it.
-- **Mannequin:** `buildMannequin` and `clothFormOf` use the same fitted body surface for display and collision. A body's
-  heads and hair (`drawnHeads`, `headHair`; four looks) are drawn only: cloth never meets them.
+- **Mannequin:** `buildMannequin` and `clothFormOf` use the same fitted body surface for display and collision.
 - **Server simulation:** `getDrapedGarment` → `DrapeWorkerPool` → `drapeWorker`; the browser receives finished and flat geometry.
-  The separate-pieces view interpolates those shapes; it is not live sewing playback.
-- **Live cloth (Simulate button):** the same solver in a browser worker, coarser: `useLiveCloth` → `LiveClothLink` → `liveClothWorker` →
-  `LiveCloth`. Server and browser share `layOutGarment`, `sewingSteps` and `prepareFall`: change those, never one side only. `ClothHand`
-  is the dragging hand. Stopping returns to the server's garment, which stays the one to judge.
-- **Light:** `StudioLights` turns with the viewer; `DepthShading` adds shade in folds from depth, never on the cloth, and not on flat pieces or the map.
-- **Hanging length:** `drapeTethers` removes the solver's false stretch; without it cloth stands off the body instead of folding.
-- **Cloth on cloth:** `settleContact` (points on triangles, edges on edges, taking turns with the body) looks only at what `near` lists.
-  Edges are held only once the cloth has been free of crossings (`startFirmContact`); earlier, they lock a tangle in place.
-- **Tightness map:** `clothTightness` shows stretch across the grain only (round the body), never along it: see `docs/handoff-3d.md`.
-- **Autosave**: the tee design (spec + fabric colours and pattern picked by hand) is kept in browser storage (`useDesignAutosave`, checked
+  The separate-pieces view interpolates those shapes; it is not live sewing playback. Browser simulation belongs to Stage 2.
+- **Autosave**: the tee design (spec + fabric colour picked by hand) is kept in browser storage (`useDesignAutosave`, checked
   with `savedDesignSchema` on load); a `?model=`, `?fit=…` or `?prompt=` link wins over the saved design. Who the tee is for
   is kept apart (`useBodyProfile`); with nothing saved, the measurement dialog opens by itself.
-- **Photo reading** (`docs/photo-to-3d.md`): `/api/analyse-tee-photo` (`src/lib/ai/`) asks a vision model for style choices
-  only, never geometry: Claude with `ANTHROPIC_API_KEY`, else Gemini with `GEMINI_API_KEY` (`readWithGemini`, free tier, model
-  `GEMINI_VISION_MODEL` or `gemini-3.5-flash-lite`, retries Google's 503s twice), else local Ollama. The deel reader takes Claude
-  or Gemini. Lengths come from pixels in the browser (`src/lib/photo/`): MediaPipe pose, then the hem and sleeve end followed from
-  the garment's colour, sent as body positions (`hemRung`/`hemShare`/`sleeveAt`) that the studio turns into cm on the wearer's
-  figure. `npm run eval:render` + `npm run eval:photos` measure it (results in `evals/results/`). The home photo card now opens
-  the deel only (`useDeelPhoto`); the tee/dress pixel scan and review are not reachable from home until it is wired back.
+- **Photo reading**: `/api/analyse-tee-photo` (`src/lib/ai/`) asks Claude for style choices only, never geometry. It needs
+  `ANTHROPIC_API_KEY`; without it the home page shows a friendly message.
 - **i18n**: Mongolian is the default. The locale is in the `locale` cookie (`setLocale` server action). Dictionaries
   live in `src/lib/i18n/{mn,en}/`, typed by `Dictionary` in `src/types/i18n.ts`. Server components use
   `getLocale`/`getDictionary`; client components use `useDictionary` under `DictionaryProvider`. Add every new UI
   string to both languages. `constants.ts` holds numbers only, no labels.
-- **Deel** (`src/lib/deel/`, mm, from `docs/drafting/deel.md`): `draftDeel(input)` → quarter block (A = 0,0, x to the
-  sleeve, y down) plus named points, guides and checks; `deelInputSchema` holds the limits. Opened at `/studio?garment=deel`.
-- **Landing page** (`(main)/(home)/`, "The Fold"): its own editorial palette, `.uran.light.atelier` in `src/app/atelier.css`
-  (ivory/ink/gold/heritage red; `.night` for dark bands) plus a display serif and mono (`src/lib/fonts/atelierFonts.ts`).
-  All its drawings come from `draftDeel` + `_features/deelShapes.ts`, never hand-drawn shapes; the measure demo calls the
-  real engine. Keep this palette off the studio. Its hero is `ClothStory`: one screen where the cloth grid
-  (`clothBase` from `clothQuarters(draftDeel)`, posed by `posePoint`) is held at the story's last beat (the finished
-  deel, `storyState(1)`) and turns; the scroll-driven folding chapters were removed (owner, 2026-12-10). Presentation
-  only: `displayDepth` is not a body or drape, and the copy says so. No WebGL → the old `FoldHero`. Its actions lead to `/deel`.
-- **Deel generator** (`/deel`, atelier palette): photo → measurements → pattern → print. `/api/analyse-deel-photo`
-  (`analyseDeelPhoto` → `readDeelWithClaude`, structured output, `ANTHROPIC_API_KEY`, model `ANTHROPIC_DEEL_MODEL` or
-  `claude-opus-5-5`) reads design features only (`deelPhotoReadingSchema`); no key → `not_configured` and the user goes on
-  without it. `buildDeelPattern` = `draftDeel` + fit (`fitDeelInput`) + allowances (`DEEL_PATTERN_SETTINGS`, ours, not the
-  source's) → `deelPatternSheet` (pure SVG, 1 unit = 1 mm) → SVG download and print pages (1:1 sheet, A4 tiles). The photo also
-  sets `deelDesignOf` (flare, band cuff, collar) and the browser samples its colours (`photoFabricColours`); `deelGarmentPieces`
-  + `deelPieceLayout` show the whole pieces 1:1 in those colours (docs/drafting/deel.md §4b).
-  One screen: upload + five measurements (height sizes the mannequin) left, tabs "3D" | "pattern" right. The 3D deel is
-  `deelWornMesh` (src/lib/deel/fitting/): a parametric stand-in at the draft's widths on the studio mannequin, not a
-  drape, its sleeves cut in one with the body (tubes from beside the neck, along the shoulder fold, down the arm). The studio
-  shows it at once while its cloth drape runs (~90 s; the pool's stuck limit is 300 s), and the whole pieces (`deelPieceSheet`)
-  beside the block. Arm capsules include the hand and fingers, so a long sleeve falls over the hand instead of through it.
-- **Theming** (studio, dress, deel): one pro-CAD palette: colour tokens are CSS variables on `.uran.light` (bright,
-  default) / `.uran` alone (dark graphite) in `src/app/globals.css` (`--app`, `--surface`/`-2`/`-3`, `--ink`, logo-pink `--accent` (dark plum `--accent-ink` text on it, deeper rose `--accent-strong` for pink text),
+- **Theming**: one pro-CAD palette for every page: colour tokens are CSS variables on `.uran.light` (bright,
+  default) / `.uran` alone (dark graphite) in `src/app/globals.css` (`--app`, `--surface`/`-2`/`-3`, `--ink`, coral `--accent`,
   `--select`, `--ok`/`--warn`/`--bad`, `--piece-1..5`). Use them (e.g. `bg-accent`, `var(--ink)`) rather than raw
   colours. One UI font: Inter (`font-sans`, loaded in the root layout). Shared workspace shell (menu bar, tool
   buttons, window frames, panel sections, status bar) lives in `src/components/workspace/`; theme hook in
@@ -111,7 +73,7 @@ drafting maths. Work milestone by milestone (SPEC §12). M0 done; M1 in progress
 shaping, p.30/circle/gathered skirts, allowances, validation). Decisions taken where the docs are silent are in
 `docs/decisions.md` (D-n): add to it, never decide silently. Every plan (remaining M1, M2–M7, CLO-derived UI
 ideas, proposed 3D phases) is kept in `docs/roadmap.md`; update it as items land. **Start of a new session: read `docs/handoff.md`
-first when it exists** (next: the set-in sleeve); delete it once that is done.
+first** (next: the set-in sleeve); delete it once that is done.
 
 - Engine: `src/lib/dress/` (pure, deterministic, no React, **mm**; cm only at the UI boundary). Types in
   `src/types/dress.ts`. AI may only ever produce a spec, never geometry.

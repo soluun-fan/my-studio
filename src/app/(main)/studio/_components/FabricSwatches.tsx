@@ -1,13 +1,13 @@
-import { Check, Pipette } from "lucide-react";
+import { Check } from "lucide-react";
 import { FABRIC_COLORS } from "@/lib/constants";
 import type { Dictionary } from "@/types/i18n";
 
-type FabricSwatchesProps = { value: string; onChange: (hex: string) => void; names: Dictionary["studio"]["customize"]["fabricColors"]; /** Label of the swatch that opens the colour chooser. */ ownColor: string };
+type FabricSwatchesProps = { value: string; onChange: (hex: string) => void; hint: string; names: Dictionary["studio"]["customize"]["fabricColors"] };
 
-export default function FabricSwatches({ value, onChange, names, ownColor }: FabricSwatchesProps) {
-  const isOwn = !FABRIC_COLORS.some((color) => color.hex === value);
+export default function FabricSwatches({ value, onChange, hint, names }: FabricSwatchesProps) {
   return (
-    <div className="flex flex-wrap gap-2.5">
+    <div>
+      <div className="flex flex-wrap gap-2.5">
         {FABRIC_COLORS.map((color) => {
           const isActive = color.hex === value;
           return (
@@ -27,16 +27,8 @@ export default function FabricSwatches({ value, onChange, names, ownColor }: Fab
             </button>
           );
         })}
-      <label
-        title={ownColor}
-        style={isOwn ? { backgroundColor: value } : undefined}
-        className={`relative flex size-9 cursor-pointer items-center justify-center rounded-full border transition focus-within:ring-2 focus-within:ring-accent ${
-          isOwn ? "border-accent ring-2 ring-accent ring-offset-2 ring-offset-surface" : "border-dashed border-line-strong bg-surface-2 text-ink-2 hover:text-ink"
-        }`}
-      >
-        {!isOwn && <Pipette className="size-4" />}
-        <input type="color" value={value} onChange={(event) => onChange(event.target.value)} aria-label={ownColor} className="absolute inset-0 cursor-pointer opacity-0" />
-      </label>
+      </div>
+      <p className="mt-2 text-[13px] text-ink-3">{hint}</p>
     </div>
   );
 }

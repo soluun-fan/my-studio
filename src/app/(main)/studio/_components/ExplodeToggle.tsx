@@ -17,8 +17,7 @@ export default function ExplodeToggle({ isExploded, onToggle }: ExplodeTogglePro
       }`}
     >
       {isExploded ? <Shrink className="size-4" /> : <Expand className="size-4" />}
-      {/* On a phone there is room for the icon only, beside the views. */}
-      <span className="max-sm:sr-only">{isExploded ? t.assemble : t.explode}</span>
+      {isExploded ? t.assemble : t.explode}
     </button>
   );
 }

@@ -1,12 +1,7 @@
-import type { DeelInput } from "./deel";
-
-/** What the studio drafts. A spec without `kind` is a tee. The deel is drafted by its own engine (src/lib/deel) from `deel`. */
-export type GarmentKind = "tee" | "dress" | "skirt" | "pants" | "deel";
+/** What the studio drafts. A spec without `kind` is a tee. */
+export type GarmentKind = "tee" | "dress" | "skirt" | "pants";
 export type Fit = "slim" | "regular" | "oversized";
-/** Crew and V on tees and dresses; the open necklines (scoop, square, boat: ALD adaptations §3) and off-the-shoulder (D-37) on dresses. */
-export type Neckline = "crew" | "vneck" | "scoop" | "square" | "boat" | "offShoulder";
-/** A dress's skirt: one piece with the bodice (straight), or sewn on at a waist seam as a half circle (flared) or gathered (D-39). */
-export type DressSkirt = "straight" | "flared" | "gathered";
+export type Neckline = "crew" | "vneck";
 export type SeamAllowance = 1 | 1.5;
 
 export type MeasurementKey = "chest" | "waist" | "hip" | "length" | "sleeve";
@@ -17,27 +12,20 @@ export type StyleOptions = {
   fit: Fit;
   neckline: Neckline;
   seamAllowance: SeamAllowance;
-  /** Dresses only; a straight skirt when missing. */
-  skirt?: DressSkirt;
-  /** Dresses only: a tie sash over a waist seam (D-38). */
-  hasSash?: boolean;
 };
 
 export type GarmentSpec = {
   kind?: GarmentKind;
   measurements: Measurements;
   style: StyleOptions;
-  /** The deel's own measurements and choices (cm); only for kind "deel". */
-  deel?: DeelInput;
 };
 
 export type Point = { x: number; y: number };
 
 /** One edge of a pattern outline, drawn along the seam line (not the cut line). */
-/** `edge`: the garment edge the segment belongs to when the drafter names it (neck, shoulder, waist…), for sewing it in 3D. */
 export type OutlineSegment =
-  | { kind: "line"; to: Point; onFold?: boolean; isHem?: boolean; edge?: string }
-  | { kind: "cubic"; c1: Point; c2: Point; to: Point; onFold?: boolean; isHem?: boolean; edge?: string };
+  | { kind: "line"; to: Point; onFold?: boolean; isHem?: boolean }
+  | { kind: "cubic"; c1: Point; c2: Point; to: Point; onFold?: boolean; isHem?: boolean };
 
 export type Notch = { at: Point; angle: number; count: 1 | 2 };
 
@@ -46,9 +34,7 @@ export type DimensionKind = "quarterChest" | "length" | "shoulder" | "bicep" | "
 export type Dimension = { from: Point; to: Point; kind: DimensionKind; value: number; offset: number };
 
 /** Pattern pieces, shared by the 2D pattern and the 3D garment (both sleeves map to "sleeve"). */
-export type PieceId =
-  | "front" | "back" | "sleeve" | "neckband" | "skirtFront" | "skirtBack" | "pantsFront" | "pantsBack" | "waistband" | "sash" | "topBand"
-  | "deelBack" | "deelOuterFront" | "deelInnerFront" | "deelSleeve" | "deelCollar";
+export type PieceId = "front" | "back" | "sleeve" | "neckband" | "skirtFront" | "skirtBack" | "pantsFront" | "pantsBack" | "waistband";
 
 export type PieceDraft = {
   id: PieceId;
@@ -89,8 +75,6 @@ export type BodiceBlock = {
   frontNeckDepth: number;
   backNeckDepth: number;
   dropShoulder: number;
-  /** How far (cm, along the shoulder) an open neckline moves the neck point toward the shoulder tip; 0 for crew and V. */
-  neckOpen: number;
 };
 
 export type DraftedPattern = {
@@ -112,8 +96,6 @@ export type PromptTag = { field: "fit" | "neckline" | "sleeve" | "length" | "kni
 
 export type YardageEstimate = {
   fabricWidthCm: number;
-  /** How the fabric is folded for the layout measured: in half lengthwise, or both selvedges to the centre. */
-  layout: "halfFold" | "centreFolds";
   lengthCm: number;
   yards: number;
   meters: number;

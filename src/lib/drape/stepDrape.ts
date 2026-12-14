@@ -2,13 +2,11 @@ import { collideWithForm } from "@/lib/cloth/collideWithForm";
 import type { ClothForm } from "@/types/cloth";
 import type { DrapeState } from "@/types/drape";
 import { DRAPE_SEWING_SECONDS } from "@/lib/constants";
-import { calmChatter } from "./calmChatter";
 import { hashTriangles } from "./hashTriangles";
 import { solveGrain } from "./solveGrain";
 import { pullThreads } from "./pullThreads";
-import { settleContact } from "./settleContact";
+import { selfCollide } from "./selfCollide";
 import { solveHinge } from "./solveHinge";
-import { startFirmContact } from "./startFirmContact";
 import { untangle } from "./untangle";
 import { solveBandSeams } from "./solveBandSeams";
 import { solveConstructionStitches } from "./solveConstructionStitches";
@@ -22,12 +20,9 @@ const BODY_FRICTION = 0.35;
 const ARM_FRICTION = 0.6;
 /** Stretch-limit sweeps per substep: cheap, and they carry the shoulders' hold further down the cloth each substep. */
 const LIMIT_SWEEPS = 2;
-/**
- * Share of a tie's excess taken back each substep. Gravity adds 0.02 mm a substep, so a tenth holds the weight to a fraction of a
- * millimetre; taken back whole, ties fought the body wherever it stretches the cloth (the armhole) and tore at the triangles beside it.
- */
-const TIE_FIRMNESS = 0.1;
-/** Crossings are looked for every so many substeps, and less often while there are none. */
+/** Cloth-on-cloth contact runs every few substeps: cloth moves well under a millimetre in that time. */
+const CONTACT_EVERY = 2;
+/** Crossings are looked for less often than contact, and less still while there are none. */
 const UNTANGLE_EVERY = 12;
 const LOOK_EVERY = 36;
 
@@ -60,7 +55,6 @@ export function stepDrape(state: DrapeState, form: ClothForm, dt: number) {
   const sewn = Math.min(1, state.elapsed / DRAPE_SEWING_SECONDS);
   const toFlat = sewn * sewn * (3 - 2 * sewn);
   const count = w.length;
-  state.chatter.last.set(p);
   const keep = Math.exp(-state.fabric.damping * dt);
   const hardest = HARDEST_PULL * dt * dt;
   const fall = GRAVITY * state.weight * dt * dt;
@@ -92,42 +86,36 @@ export function stepDrape(state: DrapeState, form: ClothForm, dt: number) {
   if (state.stitches) pullThreads(p, w, state.stitches, state.elapsed + dt);
   // Long range attachments: no particle may hang farther from the top than the flat cloth reaches (taut only).
   const { anchor, rest, start } = state.tethers;
+  const slack = state.fabric.warpLimit;
   for (let v = 0; v < count; v++) {
     const a = anchor[v];
     if (a === v || w[v] === 0) continue;
-    const reach = start[v] > rest[v] ? start[v] + (rest[v] - start[v]) * toFlat : rest[v];
+    const reach = (start[v] > rest[v] ? start[v] + (rest[v] - start[v]) * toFlat : rest[v]) * slack;
     const i = v * 3, j = a * 3;
     const dx = p[i] - p[j], dy = p[i + 1] - p[j + 1], dz = p[i + 2] - p[j + 2];
     const distance = Math.sqrt(dx * dx + dy * dy + dz * dz);
     if (distance <= reach) continue;
-    const pull = (TIE_FIRMNESS * (distance - reach)) / distance;
+    const pull = (distance - reach) / distance;
     p[i] -= dx * pull; p[i + 1] -= dy * pull; p[i + 2] -= dz * pull;
   }
-  const passes = state.bendPasses ?? 1;
-  const held = passes > 1 ? new Float64Array(hinges.a.length) : null;
-  for (let pass = 0; pass < passes; pass++) for (let h = 0; h < hinges.a.length; h++) {
-    const total = solveHinge(p, w, hinges.a[h], hinges.b[h], hinges.c[h], hinges.d[h], hinges.compliance[h] * inverseStep, (hinges.restAngle?.[h] ?? 0) * toFlat, held ? held[h] : 0);
-    if (held) held[h] = total;
+  for (let h = 0; h < hinges.a.length; h++) {
+    solveHinge(p, w, hinges.a[h], hinges.b[h], hinges.c[h], hinges.d[h], hinges.compliance[h] * inverseStep, (hinges.restAngle?.[h] ?? 0) * toFlat);
   }
   const substep = Math.round(state.elapsed / dt);
   solveBandSeams(state, dt);
-  if (substep % (state.contact.isTangled ? UNTANGLE_EVERY : LOOK_EVERY) === 0) {
-    hashTriangles(p, state.contact.triangles, state.contact);
-    untangle(state);
-    if (!state.threads && !state.contact.isTangled && !state.contact.isFirm) startFirmContact(state.contact);
+  if (substep % CONTACT_EVERY === 0) {
+    hashTriangles(p, grain.triangles, state.contact);
+    if (substep % (state.contact.isTangled ? UNTANGLE_EVERY : LOOK_EVERY) === 0) untangle(state);
+    selfCollide(state);
   }
   for (let v = 0; v < count; v++) {
     if (w[v] === 0) continue;
     const i = v * 3;
     const bx = p[i], by = p[i + 1], bz = p[i + 2];
-    const { onBody, onArm } = collideWithForm(p, i, form, state.isBodice[v] === 1, q, !state.threads);
+    const { onBody, onArm } = collideWithForm(p, i, form, state.isBodice[v] === 1, q);
     if (onBody || onArm) rub(p, q, i, bx, by, bz, (onArm ? ARM_FRICTION : BODY_FRICTION) * state.grip[v]);
-    // The body's push and its friction together hold the cloth up.
-    if (state.load) for (let axis = 0; axis < 3; axis++) state.load[i + axis] += p[i + axis] - [bx, by, bz][axis];
   }
-  settleContact(state, form);
   solveConstructionStitches(state, form, dt);
   solveBandContact(state, form);
-  calmChatter(state);
   state.elapsed += dt;
 }

@@ -20,7 +20,7 @@ export default function PhotoDropArea({ previewUrl, onFile, onRemove, text }: Ph
 
   if (previewUrl) {
     return (
-      <div className="relative flex h-52 items-center justify-center overflow-hidden rounded-xl border border-line bg-paper-2">
+      <div className="relative flex h-52 items-center justify-center overflow-hidden rounded-xl border border-line bg-surface-2">
         {/* eslint-disable-next-line @next/next/no-img-element -- local blob preview, not an optimisable asset */}
         <img src={previewUrl} alt="" className="h-full w-full object-contain" />
         <button
@@ -28,7 +28,7 @@ export default function PhotoDropArea({ previewUrl, onFile, onRemove, text }: Ph
           onClick={onRemove}
           aria-label={text.remove}
           title={text.remove}
-          className="absolute top-2 right-2 rounded-full bg-paper p-1.5 text-ink shadow hover:bg-paper-2"
+          className="absolute top-2 right-2 rounded-full bg-surface p-1.5 text-ink shadow hover:bg-surface-3"
         >
           <X className="size-4" />
         </button>
@@ -49,9 +49,9 @@ export default function PhotoDropArea({ previewUrl, onFile, onRemove, text }: Ph
         pick(event.dataTransfer.files);
       }}
       data-over={isOver}
-      className="flex h-52 cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-line-strong bg-paper/60 px-6 text-center transition hover:border-gold data-[over=true]:border-gold data-[over=true]:bg-gold/10"
+      className="flex h-52 cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-line-strong bg-surface-2/60 px-6 text-center transition hover:border-accent data-[over=true]:border-accent data-[over=true]:bg-accent-soft"
     >
-      <ImagePlus aria-hidden className="mb-1 size-9 text-gold-ink" />
+      <ImagePlus aria-hidden className="mb-1 size-9 text-accent" />
       <span className="text-[15.5px] font-semibold text-ink">{text.drop}</span>
       <span className="max-w-sm text-[12.5px] leading-relaxed text-ink-3">{text.dropHint}</span>
       <input

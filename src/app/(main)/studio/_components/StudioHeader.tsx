@@ -24,20 +24,27 @@ type StudioHeaderProps = {
   onViewMode: (mode: ViewMode) => void;
   onToggleTheme: () => void;
   onDownloadSvg: () => void;
-  /** Left out when the garment has no tiled print (the deel): the print button and menu item are hidden. */
-  onPrint?: () => void;
+  onPrint: () => void;
 };
 
-/** Studio menu bar: Project / Export menus, the 3D · Pattern · Both switch, export buttons. */
+/** Tee studio menu bar: Project / View / Export menus, the 3D · Pattern · Both switch, export buttons. */
 export default function StudioHeader(props: StudioHeaderProps) {
   const router = useRouter();
   const studio = useDictionary().studio;
   const t = studio.header;
   const m = studio.menus;
-  const { onPrint } = props;
   const menus: MenuSpec[] = [
     { label: m.project, items: [{ label: m.home, onSelect: () => router.push("/") }, { label: m.dressStudio, onSelect: () => router.push("/dress") }] },
-    { label: m.export, items: [{ label: m.exportSvg, onSelect: props.onDownloadSvg }, ...(onPrint ? [{ label: m.printPdf, onSelect: onPrint }] : [])] },
+    {
+      label: m.view,
+      items: [
+        { label: t.view3d, checked: props.viewMode === "3d", onSelect: () => props.onViewMode("3d") },
+        { label: t.viewPattern, checked: props.viewMode === "pattern", onSelect: () => props.onViewMode("pattern") },
+        { label: t.viewSplit, checked: props.viewMode === "split", onSelect: () => props.onViewMode("split") },
+        { label: m.darkTheme, checked: props.isDark, separatorBefore: true, onSelect: props.onToggleTheme },
+      ],
+    },
+    { label: m.export, items: [{ label: m.exportSvg, onSelect: props.onDownloadSvg }, { label: m.printPdf, onSelect: props.onPrint }] },
   ];
 
   const brand = (
@@ -50,6 +57,7 @@ export default function StudioHeader(props: StudioHeaderProps) {
 
   const right = (
     <>
+      <Link href="/studio?construction=ruffle" className="rounded-md border border-line px-2 py-1 text-[12px] text-ink hover:bg-surface-2">{studio.construction.title}</Link>
       <SaveStatus status={props.saveStatus} />
       <ToolButton label={props.isDark ? t.light : t.dark} onClick={props.onToggleTheme}>
         {props.isDark ? <Sun className="size-4" aria-hidden /> : <Moon className="size-4" aria-hidden />}
@@ -59,12 +67,10 @@ export default function StudioHeader(props: StudioHeaderProps) {
           <Download className="size-4" aria-hidden />
         </ToolButton>
       </span>
-      {onPrint && (
-        <button type="button" onClick={onPrint} aria-label={t.print} className="flex h-7 items-center gap-1.5 rounded-md bg-accent px-3 text-[12px] font-semibold text-accent-ink hover:brightness-110">
-          <Printer className="size-3.5" aria-hidden />
-          <span className="hidden sm:inline">{t.print}</span>
-        </button>
-      )}
+      <button type="button" onClick={props.onPrint} aria-label={t.print} className="flex h-7 items-center gap-1.5 rounded-md bg-accent px-3 text-[12px] font-semibold text-accent-ink hover:brightness-110">
+        <Printer className="size-3.5" aria-hidden />
+        <span className="hidden sm:inline">{t.print}</span>
+      </button>
       <LanguageSwitch locale={props.locale} />
     </>
   );

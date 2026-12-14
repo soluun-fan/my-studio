@@ -1,7 +1,6 @@
 import "server-only";
 import { z } from "zod";
 import { AiError } from "./AiError";
-import { AI_SETTINGS } from "./aiSettings";
 import type { EncodedPhoto } from "./readImageField";
 import { teePhotoReadingSchema } from "./schema/teePhotoReadingSchema";
 import { TEE_PHOTO_PROMPT } from "./teePhotoPrompt";
@@ -11,7 +10,7 @@ type OllamaChatResponse = { message?: { content?: string }; error?: string };
 /** Reads the garment with the local Ollama vision model and returns its raw JSON answer. */
 export async function readWithOllama(photo: EncodedPhoto, signal?: AbortSignal): Promise<unknown> {
   const baseUrl = process.env.OLLAMA_BASE_URL?.trim() || "http://127.0.0.1:11434";
-  const model = process.env.OLLAMA_VISION_MODEL?.trim() || "qwen3-vl:4b-instruct";
+  const model = process.env.OLLAMA_VISION_MODEL?.trim() || "qwen3-vl:2b-instruct";
   let endpoint: URL;
 
   try {
@@ -21,19 +20,17 @@ export async function readWithOllama(photo: EncodedPhoto, signal?: AbortSignal):
     throw new AiError("not_configured", 503);
   }
 
-  const deadline = AbortSignal.timeout(AI_SETTINGS.visionTimeoutMs);
-  const stop = signal ? AbortSignal.any([signal, deadline]) : deadline;
   let response: Response;
   try {
     response = await fetch(endpoint, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      signal: stop,
+      signal,
       body: JSON.stringify({
         model,
         stream: false,
         format: z.toJSONSchema(teePhotoReadingSchema),
-        options: { temperature: 0, num_predict: 1024, repeat_penalty: 1.3 },
+        options: { temperature: 0, num_predict: 512, repeat_penalty: 1.3 },
         messages: [
           { role: "system", content: TEE_PHOTO_PROMPT },
           {
@@ -46,7 +43,6 @@ export async function readWithOllama(photo: EncodedPhoto, signal?: AbortSignal):
     });
   } catch (error) {
     if (signal?.aborted) throw error;
-    if (deadline.aborted) throw new AiError("busy", 503);
     throw new AiError("not_configured", 503);
   }
 

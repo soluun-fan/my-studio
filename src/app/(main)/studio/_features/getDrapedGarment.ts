@@ -17,22 +17,20 @@ const LONGEST_QUEUE = 24;
 
 const pool = new DrapeWorkerPool<DrapeRequest>(() => new Worker(new URL("./drapeWorker.ts", import.meta.url)));
 const orders = new Map<string, Order>();
-/** Garments being draped ahead now. One at a time: three beside it made the garment a visitor waits for take two thirds longer. */
-let ahead = 0;
 const queued = () => [...orders].filter(([, order]) => !order.isStarted);
 
-/** A dress form drapes the same with its body shown or hidden, so both share one garment; what is worn underneath makes another. */
-const keyOf = ({ spec, fabric, mannequin, construction, under }: DrapeRequest) => {
+/** A dress form drapes the same with its body shown or hidden, so both share one garment. */
+const keyOf = ({ spec, fabric, mannequin, construction }: DrapeRequest) => {
   const { measurements: m, style } = spec;
   const display = mannequin.kind === "form" && mannequin.display === "none" ? "shoulders" : mannequin.display;
-  return [garmentKind(spec), m.chest, m.waist, m.hip, m.length, m.sleeve, style.fit, style.neckline, style.skirt ?? "straight", Boolean(style.hasSash), style.seamAllowance, fabric, JSON.stringify({ ...mannequin, display }), construction, JSON.stringify(under ?? null), JSON.stringify(spec.deel ?? null)].join("|");
+  return [garmentKind(spec), m.chest, m.waist, m.hip, m.length, m.sleeve, style.fit, style.neckline, style.seamAllowance, fabric, mannequin.kind, mannequin.gender, display, mannequin.pose, construction].join("|");
 };
 
-/** Starts the garments visitors wait for, newest choice first; garments draped ahead leave them a free worker and most of the machine. */
+/** Starts the garments visitors wait for, newest choice first; garments draped ahead leave one worker free for them. */
 function startNext() {
   while (pool.free > 0) {
     const waiting = queued();
-    const next = waiting.findLast(([, order]) => order.waiting > 0) ?? (pool.free > 1 && ahead === 0 ? waiting[0] : undefined);
+    const next = waiting.findLast(([, order]) => order.waiting > 0) ?? (pool.free > 1 ? waiting[0] : undefined);
     if (!next) return;
     next[1].start();
   }
@@ -46,12 +44,7 @@ function placeOrder(request: DrapeRequest): Order {
   const fail = (error: unknown) => { orders.delete(key); reject(error); };
   const order: Order = {
     request, waiting: 0, isStarted: false, garment: promise,
-    start: () => {
-      const share = order.waiting > 0 ? 0 : 1;
-      order.isStarted = true;
-      ahead += share;
-      void pool.run(request).then(resolve, fail).finally(() => { ahead -= share; startNext(); });
-    },
+    start: () => { order.isStarted = true; void pool.run(request).then(resolve, fail).finally(startNext); },
     cancel: () => fail(new Error("No longer wanted")),
   };
   // A garment draped ahead has nobody listening; its failure must not bring the server down.
@@ -60,10 +53,8 @@ function placeOrder(request: DrapeRequest): Order {
   return order;
 }
 
-/** The other fabrics on the same garment and mannequin: what visitors try next, draped ahead one by one. */
+/** The other fabrics on the same garment and mannequin: what visitors try next, draped ahead on spare workers. */
 function drapeOtherFabrics(request: DrapeRequest) {
-  // A deel takes ~90 s a fabric: draping seven more ahead would hold the machine for ten minutes.
-  if (garmentKind(request.spec) === "deel") return;
   queued().forEach(([, order]) => { if (order.waiting === 0) order.cancel(); });
   (Object.keys(FABRIC_PRESETS) as FabricId[]).forEach((fabric) => placeOrder({ ...request, fabric }));
   startNext();

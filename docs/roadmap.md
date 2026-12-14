@@ -48,9 +48,6 @@ Tiled A4/Letter and A0 PDFs with test squares and assembly marks; SVG export.
 Photo upload, analysing screen, review-design screen with confidence, refusal of unsupported designs, chat edits
 with a diff preview, eval set and CI gate (≥ 85 % per-field accuracy; ≥ 90 % correct refusals).
 
-Studio (tee, dress, skirt, trousers, deel): photo → measured spec → pattern + 3D is specified step by step in
-`docs/photo-to-3d.md` (phases P0–P5, owner decisions in its §15).
-
 ## M5 — Pro mode
 
 Construction lines and points, point/curve editing, dart rotation, slash-and-spread, overrides that survive
@@ -109,22 +106,6 @@ R4 (speed, fit maps) → R5 (dress studio, needs a SPEC change). Full research a
   field collision. Baked body files in `public/body/` (`scripts/body/bakeBody.mjs`), loader and tape measure in
   `src/lib/body/`. Research and decisions still open: `docs/research/body-and-dress-form.md`.
 
-## Deel (traditional women's deel, added 2026-12-08)
-
-Drafted from the school textbooks DT9 p.25 and DT11 p.97 since 2026-12-10, first from the OYU video (`docs/drafting/deel.md`,
-`src/lib/deel/`), shown in `/studio?garment=deel` (garment picker → Дээл).
-
-- **2D in the studio (2026-12-08):** quarter block and stand collar, checks, SVG downloads; the separate `/deel` page is gone.
-- **Textbook block (2026-12-10):** wrist measurement, A1–C = wrist + 5, sleeve end = wrist, underarm 7/6/2 cm, neck template
-  R = neck ÷ 8 with the front 1 cm deeper, энгэр from neck ÷ 4 + 1 / + 2 with its 4.5/7/5 cm curve, hem rising 1.5 cm at the side,
-  collar neck ÷ 2 × (neck ÷ 10 + 1); ease and flare are options (D-25…D-28, D-41). Open: whether the adult block's lines include
-  the 1 cm seam (docs/drafting/deel.md §3); the infant баривч (DT9 Fig. 2.8) is a fixed pattern, not built.
-- **3D started (2026-12-08, CLO plan stage 6):** `deelDesign` puts back, outer front over inner front, cut-in-one sleeves and the
-  stand collar through the shared garment engine. New engine abilities, all opt-in: fold seams (`isFold`), layers
-  (`Placement.layer`), crosswise placement round an arm (`isCrosswise`), marks a seam can sew to (`GarmentPiece.marks`).
-  Assembly choices D-29…D-32 wait for a pattern-maker. Not yet: sash (бүс), cuffs, slits, seam allowance (§3 of the source doc),
-  sewing steps, a coarser particle spacing if the drape is too slow.
-
 ## Other ideas kept for later
 
 - Tee studio: adopt the dress studio's layer switches, piece colours and stats strip.
@@ -138,23 +119,3 @@ Drafted from the school textbooks DT9 p.25 and DT11 p.97 since 2026-12-10, first
 - Restored the eight deleted dress test files and two fixtures unchanged. Added stronger ruffle acceptance checks and collision-grid failure tests.
 - Browser regression matrix and validation details: `handoff-3d.md`. Known Stage 1 failures remain a release gate.
 - This does not complete live simulation, layers, fine cloth, fit maps, posing controls or deel research.
-
-## Garment engine — live cloth and tightness map (2026-12-08)
-
-- Simulate button: the garment is sewn, falls and can be dragged in the browser, with the server's solver on a coarser mesh.
-- Tightness map: where the cloth is stretched round the body, on finished and live cloth.
-- Cloth hangs at its true length and falls into folds; studio light that turns with the viewer; shade in folds worked out from depth.
-- Done 2026-12-09: edge-against-edge contact (satin trousers, short sleeves with crossed arms, live cloth).
-- Done 2026-12-09: the look of the studio (true colours, framing, seams and hems in relief, cloth edges, seven patterns, own colour, smooth dress form).
-- Done 2026-12-09: hems no longer look turned up, the form's arms fill a short sleeve, no repeating grid in linen, wool and denim.
-- Done 2026-12-09: mannequin looks (sculpted white, shop mannequin with egg head and stand, chrome, natural with face and hair); cloth surface unchanged.
-- Done 2026-12-09: the finished drape is cut again at 10 mm (smaller folds, clean seams); why folds still crumple is in the handoff.
-- Done 2026-12-09: bodies keep human proportions at every size (large sizes made by build, not torso targets; hip and waist read at their anatomical levels).
-- Done 2026-12-09: 7.5 mm final cloth; bending checked against the exact cantilever at every mesh size (two bending passes on the fine cloth); silk on the bare torso no longer tangles.
-- Done 2026-12-09: layers, a tee over trousers or a skirt (the garment underneath draped first and met as still cloth).
-- Done 2026-12-09: poses: A-pose and walking (legs posed by their skeleton, cloth sewn standing and the legs stride out under it).
-- Done 2026-12-09: pattern edits on live cloth (a change starts from the hanging cloth), fit maps (stretch, fabric limit, pressure, click to read), colourways, body height, export (picture, turntable film, .glb).
-- Done 2026-12-10: upper-arm girth for a whole body; one Save menu (picture, turntable, .glb).
-- Done 2026-12-10: no more grid of dots on the cloth (steady soft shadows, smoothed fabric mip levels). Found: cloth hangs 3–5% too long (one solver pass a substep); the cure pulls the slim tee into the armpit, which comes first (handoff, "Dots on the cloth…").
-- Next: speed (GPU solver: the XPBD step in WebGPU, checked against the CPU solver result for result), neck girth (needs landmarks; also the heavy-body collar), a catwalk. Waiting for a decision: the cutting layout turns knit bands and sleeves 90° against their grainline. Waiting for a drafting source: pockets, buttons, zips, grading, wrapped fronts, a sash, the deel. Open: folds prefer the mesh's directions; long sleeves cross themselves in the crook of a bent elbow; cloth over-stretches lengthwise under its own weight (one grain pass a substep) and the armpit pinch that blocks the cure; trousers longer than the legs pile up and cross on the floor (handoff, "Live pattern edits…").
-- Trousers pucker at the crotch on the female body: the drafted rise (26.5 cm) is about 8 cm shorter than that body. Needs a drafting source, not physics.

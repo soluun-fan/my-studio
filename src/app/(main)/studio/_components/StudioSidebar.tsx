@@ -1,9 +1,8 @@
-import type { FabricDye, FabricId } from "@/types/fabric";
-import type { Colourways } from "@/types/colourways";
-import type { MannequinLook, MannequinSettings } from "@/types/garment3d";
+import type { FabricId } from "@/types/fabric";
+import type { MannequinSettings } from "@/types/garment3d";
 import { useState } from "react";
 import { garmentKind } from "@/lib/pattern/garmentKind";
-import type { GarmentSpec, GarmentKind, MeasurementKey, PromptTag, SewingStep, StyleOptions, Wearer, YardageEstimate } from "@/types/pattern";
+import type { GarmentKind, GarmentSpec, MeasurementKey, PromptTag, SewingStep, StyleOptions, Wearer, YardageEstimate } from "@/types/pattern";
 import CustomizePanel from "./CustomizePanel";
 import MeasurePanel from "./MeasurePanel";
 import PromptAnalyzer from "./PromptAnalyzer";
@@ -14,11 +13,9 @@ type StudioSidebarProps = {
   spec: GarmentSpec;
   steps: SewingStep[];
   yardage: YardageEstimate;
-  dye: FabricDye;
-  colourways: Colourways;
+  fabricHex: string;
   material: FabricId;
   mannequin: MannequinSettings;
-  look: MannequinLook;
   analyzer: {
     prompt: string;
     tags: PromptTag[];
@@ -28,16 +25,13 @@ type StudioSidebarProps = {
     applyPreset: (spec: GarmentSpec, prompt: string) => void;
   };
   wearer: Wearer | null;
-  onKind: (garment: GarmentKind) => void;
+  onKind: (kind: GarmentKind) => void;
   onMeasurement: (key: MeasurementKey, value: number) => void;
   onOpenMeasureDialog: () => void;
   onStyle: <K extends keyof StyleOptions>(key: K, value: StyleOptions[K]) => void;
-  onDye: (change: Partial<FabricDye>) => void;
+  onFabric: (hex: string) => void;
   onMaterial: (value: FabricId) => void;
   onMannequin: (change: Partial<MannequinSettings>) => void;
-  onLook: (look: MannequinLook) => void;
-  /** The piece picked on the garment or the pattern: shown under the tabs, never over the model. */
-  pieceCard?: React.ReactNode;
 };
 
 export default function StudioSidebar(props: StudioSidebarProps) {
@@ -60,12 +54,11 @@ export default function StudioSidebar(props: StudioSidebarProps) {
           />
         )}
         {tab === "customize" && (
-          <CustomizePanel kind={kind} onKind={props.onKind} material={props.material} onMaterial={props.onMaterial} mannequin={props.mannequin} onMannequin={props.onMannequin} look={props.look} onLook={props.onLook} style={spec.style} dye={props.dye} colourways={props.colourways} onChange={props.onStyle} onDye={props.onDye} />
+          <CustomizePanel kind={kind} onKind={props.onKind} material={props.material} onMaterial={props.onMaterial} mannequin={props.mannequin} onMannequin={props.onMannequin} style={spec.style} fabricHex={props.fabricHex} onChange={props.onStyle} onFabric={props.onFabric} />
         )}
         {tab === "measure" && <MeasurePanel kind={kind} measurements={spec.measurements} wearer={props.wearer} onChange={props.onMeasurement} onOpenDialog={props.onOpenMeasureDialog} />}
         {tab === "sewing" && <SewingPanel kind={kind} steps={props.steps} yardage={props.yardage} />}
       </div>
-      {props.pieceCard}
     </aside>
   );
 }
