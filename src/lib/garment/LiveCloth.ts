@@ -1,4 +1,4 @@
-import { FABRIC_PRESETS } from "@/lib/cloth/fabricPresets";
+import { tunedFabric } from "@/lib/cloth/tunedFabric";
 import { clearTriangles } from "@/lib/drape/clearTriangles";
 import { createDrapeState } from "@/lib/drape/createDrapeState";
 import { elasticGrip } from "@/lib/drape/elasticGrip";
@@ -7,7 +7,7 @@ import { bendArm } from "@/lib/mannequin/bendArm";
 import { dressingForm } from "@/lib/mannequin/dressingForm";
 import { mannequinOfMesh } from "@/lib/mannequin/mannequinOfMesh";
 import type { DrapeMesh } from "@/types/drape";
-import type { FabricId } from "@/types/fabric";
+import type { FabricId, FabricPreset, FabricTuning } from "@/types/fabric";
 import type { ArmRig } from "@/types/garment3d";
 import type { LiveFrame, LivePart, LivePhase, LiveRequest, LiveThreads } from "@/types/live";
 import { carryCloth } from "./carryCloth";
@@ -43,7 +43,7 @@ export class LiveCloth {
   private readonly sewing: ReturnType<typeof sewingSteps>;
   private loose: Float64Array;
   private fall: ReturnType<typeof prepareFall> | null = null;
-  private fabric: FabricId;
+  private fabric: FabricPreset;
   private hand: ClothHand | null = null;
   private pins: ClothPins | null = null;
   private lookedAt: Float64Array | null = null;
@@ -53,7 +53,7 @@ export class LiveCloth {
   constructor(private readonly request: LiveRequest) {
     const { spec, wearer, body, relaxed, construction } = request;
     const mannequin = mannequinOfMesh(body);
-    this.fabric = request.fabric;
+    this.fabric = tunedFabric(request.fabric, request.tuning);
     this.laid = layOutGarment(spec, dressingForm(wearer, mannequin, body === relaxed ? mannequin : mannequinOfMesh(relaxed)), SPACING, construction);
     const { design, cut, arranged } = this.laid;
     this.sewing = sewingSteps(this.laid);
@@ -81,13 +81,13 @@ export class LiveCloth {
   }
 
   /** The same garment in another cloth, from where it hangs now. */
-  changeFabric(fabric: FabricId): void {
-    this.fabric = fabric;
+  changeFabric(fabric: FabricId, tuning?: FabricTuning): void {
+    this.fabric = tunedFabric(fabric, tuning);
     if (!this.fall) return;
     this.letGo();
     const { mesh, state } = this.fall;
     const { positions, previous, moved, elapsed } = state;
-    Object.assign(state, createDrapeState(mesh, FABRIC_PRESETS[fabric]), { positions, previous, moved, elapsed });
+    Object.assign(state, createDrapeState(mesh, this.fabric), { positions, previous, moved, elapsed });
     this.pins?.reapply();
     this.steadyBands(mesh);
     this.wake();
