@@ -11,6 +11,7 @@ import { settleGarment } from "@/lib/garment/settleGarment";
 import { drapedPartGeometry } from "@/app/(main)/studio/_features/drapedPartGeometry";
 import type { DrapeRequest } from "@/types/drape";
 import { surfaceProbe } from "../cloth/surfaceProbe";
+import { grainStretch } from "./grainStretch";
 import { underarmCrossings } from "./underarmCrossings";
 
 // Agreed visual fixes, one check each (CLAUDE.md, "Tee 3D changes: no regressions"). Never weaken one without the owner.
@@ -124,5 +125,16 @@ describe("mannequins have human shoulders (2026-12-07: they were square shelves 
     const { state } = settleGarment({ spec: DEFAULT_SPEC, fabric: "jersey", mannequin: { kind: "body", gender, display: "full", pose: "hands_on_hips" } });
     const fastest = state.positions.reduce((most, value, i) => Math.max(most, Math.abs(value - state.previous[i]) / DRAPE_SUBSTEP), 0);
     expect(fastest).toBeLessThan(0.5);
+  }, 120000);
+});
+
+describe("cloth does not stretch along the grain more than it does today (2026-12-14 baseline; see docs/handoff-3d.md)", () => {
+  // Measured on main: mean along-grain stretch 3.36% (front) and 3.01% (back) in jersey on the form. The fabric allows far
+  // less; this guards against it getting worse until the solver's false stretch is fixed.
+  it("jersey on the dress form: front and back stay under 4% on average", () => {
+    const { design, cut, state, positions } = settleGarment(REQUESTS[0][1]);
+    for (const piece of grainStretch(design, cut, state.grain, positions).filter(({ key }) => key === "front" || key === "back")) {
+      expect(piece.mean).toBeLessThan(0.04);
+    }
   }, 120000);
 });
