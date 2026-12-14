@@ -24,7 +24,8 @@ export type BandStay = { stiffness: number; stretchLimit: number };
 /** Sampled internal lines, using indices into boundary followed by these additional points. */
 export type InternalMesh = { points: Point[]; segments: [number, number][] };
 
-export type MeshFold = { a: number; b: number; angle: number; rigidity: number };
+/** A crease between particles a and b: rest `angle`, and either its own `rigidity` (N·m) or `strength` times the cloth's. */
+export type MeshFold = { a: number; b: number; angle: number; rigidity?: number; strength?: number };
 
 /** Inextensible stay segments keep both their material length and their freedom to bend. */
 export type StayLengths = { a: Uint32Array; b: Uint32Array; rest: Float64Array; limit: Float64Array };

@@ -60,6 +60,8 @@ export type DrapeMesh = {
   /** Stitches inside a piece remain constraints: welding them would collapse the dart intake. */
   stitches?: SeamThreads;
   folds?: MeshFold[];
+  /** Bending stiffness factor at each particle (strengthened pieces); absent is 1 everywhere. */
+  stiffen?: Float64Array;
   /** Optional per-triangle reinforcement; absent triangles use the selected fabric. */
   stays?: (BandStay | undefined)[];
   /** Garments worn underneath, already draped: cloth this one meets but never moves (points, then three ids per triangle). */
