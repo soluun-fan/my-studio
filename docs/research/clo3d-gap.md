@@ -45,6 +45,8 @@ comparison checked.
 2. **Finer sleeves and cuffs** (`drapePieceFineness`), once step 1 stops the hand and hip jitter.
 3. **Fold angle and strength per seam, Strengthen per piece**: built 2026-12-14 (deel collar interfaced); next, use them on cuffs and bands.
 4. **Layer order, pins, per-piece collision thickness**: sash over a deel, collar plies.
+   *Pins: built (2026-12-14).* While Simulate runs, the Pin tool in the 3D strip leaves the cloth pinned where the hand lets go
+   (`ClothPins`); "Remove pins" takes them all out. Pins hold full strength (CLO's have a strength) and end with the run.
 5. **Buckling**: sharper creases.
 6. **Point and curve editing on the 2D pattern**, kept tied to the draft (a moved point is stored as an offset from the drafted one).
 7. **Joint posing**, cloth carried across the pose change.
