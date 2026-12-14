@@ -1,4 +1,4 @@
-import type { FabricDye, FabricId } from "@/types/fabric";
+import type { FabricDye, FabricId, FabricTuning } from "@/types/fabric";
 import dynamic from "next/dynamic";
 import { useMemo, useState } from "react";
 import { UNDER_GARMENTS } from "@/lib/garment/underGarments";
@@ -29,6 +29,8 @@ type GarmentPanelProps = {
   spec: GarmentSpec;
   dye: FabricDye;
   material: FabricId;
+  /** The fabric's own physical properties (Property Editor). */
+  tuning?: FabricTuning;
   mannequin: MannequinSettings;
   look?: MannequinLook;
   construction?: "ruffle";
@@ -40,15 +42,15 @@ type GarmentPanelProps = {
   };
 };
 
-export default function GarmentPanel({ spec, dye, material, mannequin, look = "sculpted", selection, construction }: GarmentPanelProps) {
+export default function GarmentPanel({ spec, dye, material, mannequin, look = "sculpted", selection, construction, tuning }: GarmentPanelProps) {
   const t = useDictionary();
   const camera = useCameraView();
   const [underKind, setUnderKind] = useState<UnderKind | null>(null);
   const isTop = garmentKind(spec) === "tee" && !construction;
   const under = useMemo(() => (isTop && underKind ? { spec: applyGarmentKind(spec, underKind), fabric: UNDER_GARMENTS[underKind].fabric } : undefined), [isTop, underKind, spec]);
-  const { scene, isFitting, hasFailed, retry } = useDrapedGarment(spec, material, mannequin, construction, under);
+  const { scene, isFitting, hasFailed, retry } = useDrapedGarment(spec, material, mannequin, construction, under, tuning);
   // Live cloth shows every change at once; the garment underneath is not simulated live, so a layered look waits for the server.
-  const live = useLiveCloth(spec, material, mannequin, construction, { isFitting, isAllowed: !under });
+  const live = useLiveCloth(spec, material, mannequin, construction, { isFitting, isAllowed: !under }, tuning);
   const [fitMap, setFitMap] = useState<FitMap | null>(null);
   const [wantsPins, setIsPinning] = useState(false);
   const isPinning = wantsPins && live.isManual;

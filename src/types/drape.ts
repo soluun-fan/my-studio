@@ -1,5 +1,5 @@
 import type { SelfContact } from "./contact";
-import type { FabricId, FabricPreset } from "./fabric";
+import type { FabricId, FabricPreset, FabricTuning } from "./fabric";
 import type { GarmentPart, MannequinSettings } from "./garment3d";
 import type { GarmentSpec } from "./pattern";
 import type { ClothTrim } from "./trim";
@@ -10,7 +10,8 @@ import type { BandStay, InternalMesh, MeshFold, StayLengths } from "./constructi
 export type UnderKind = "pants" | "skirt";
 
 /** `under`: a garment worn underneath (trousers under a tee), draped first on the same body; this one goes on over it. */
-export type DrapeRequest = { spec: GarmentSpec; fabric: FabricId; mannequin: MannequinSettings; construction?: "ruffle"; under?: { spec: GarmentSpec; fabric: FabricId } };
+/** `tuning`: the fabric's own physical properties, set in the Property Editor. */
+export type DrapeRequest = { spec: GarmentSpec; fabric: FabricId; tuning?: FabricTuning; mannequin: MannequinSettings; construction?: "ruffle"; under?: { spec: GarmentSpec; fabric: FabricId } };
 
 /** A draped piece as sent to the browser: plain number lists (x, y, z in metres; uv in metres of fabric). */
 export type DrapedPart = Pick<GarmentPart, "key" | "pieceId" | "finish" | "offset"> & {

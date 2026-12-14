@@ -60,6 +60,9 @@ The engine has automated tests in `tests/drape`, `tests/garment` and `tests/clot
   live in `src/lib/i18n/{mn,en}/`, typed by `Dictionary` in `src/types/i18n.ts`. Server components use
   `getLocale`/`getDictionary`; client components use `useDictionary` under `DictionaryProvider`. Add every new UI
   string to both languages. `constants.ts` holds numbers only, no labels.
+- **Property Editor** (right column, as CLO's Object Browser + Property Editor): the fabric's physical properties
+  (`FabricTuning` over its preset, `tunedFabric`, limits in `FABRIC_TUNING_RANGES`) go to the server drape (`DrapeRequest.tuning`,
+  checked by `drapeRequestSchema`) and the live cloth alike. Edits belong to the preset they were made on (`useFabricTuning`).
 - **Theming**: one pro-CAD palette for every page: colour tokens are CSS variables on `.uran.light` (bright) /
   `.uran` alone (dark graphite, the default since 2026-12-14; the choice is kept in browser storage, `useTheme`) in `src/app/globals.css` (`--app`, `--surface`/`-2`/`-3`, `--ink`, logo-pink `--accent` (dark plum `--accent-ink` text on it, deeper rose `--accent-strong` for pink text),
   `--select`, `--ok`/`--warn`/`--bad`, `--piece-1..5`). Use them (e.g. `bg-accent`, `var(--ink)`) rather than raw

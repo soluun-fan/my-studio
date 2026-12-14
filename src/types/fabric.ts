@@ -58,3 +58,9 @@ export type PhotoLook = { fabric: FabricId; fabricHex: string | null; print: Fab
 
 /** A garment's colours measured in a photo: the whole cloth (`plain`), and for a print its ground and the figure on it. */
 export type PhotoColours = { plain: string; ground: string; figure: string };
+
+/** The physical properties the Property Editor changes (CLO's fabric physical properties): weight, bending, stretch, shear, damping. */
+export type FabricPhysics = Pick<FabricPreset, "gsm" | "bendingLengthCm" | "weftStiffness" | "warpStiffness" | "shearStiffness" | "damping">;
+
+/** A fabric's own physical properties where they differ from its preset. */
+export type FabricTuning = Partial<FabricPhysics>;

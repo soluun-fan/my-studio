@@ -4,6 +4,7 @@ import { avatarText as mnAvatar } from "./mn/avatarText";
 import { dressText as enDress } from "./en/dressText";
 import { homeText as enHome } from "./en/homeText";
 import { photoText as enPhoto } from "./en/photoText";
+import { propertiesText as enProperties } from "./en/propertiesText";
 import { patternText as enPattern } from "./en/patternText";
 import { sewingText as enSewing } from "./en/sewingText";
 import { studioText as enStudio } from "./en/studioText";
@@ -13,6 +14,7 @@ import { workbenchText as enWorkbench } from "./en/workbenchText";
 import { dressText as mnDress } from "./mn/dressText";
 import { homeText as mnHome } from "./mn/homeText";
 import { photoText as mnPhoto } from "./mn/photoText";
+import { propertiesText as mnProperties } from "./mn/propertiesText";
 import { patternText as mnPattern } from "./mn/patternText";
 import { sewingText as mnSewing } from "./mn/sewingText";
 import { studioText as mnStudio } from "./mn/studioText";
@@ -21,6 +23,6 @@ import { wizardText as mnWizard } from "./mn/wizardText";
 import { workbenchText as mnWorkbench } from "./mn/workbenchText";
 
 export function getDictionary(locale: Locale): Dictionary {
-  if (locale === "en") return { home: enHome, studio: enStudio, studio3d: enStudio3d, avatar: enAvatar, sewing: enSewing, pattern: enPattern, wizard: enWizard, photo: enPhoto, dress: enDress, workbench: enWorkbench };
-  return { home: mnHome, studio: mnStudio, studio3d: mnStudio3d, avatar: mnAvatar, sewing: mnSewing, pattern: mnPattern, wizard: mnWizard, photo: mnPhoto, dress: mnDress, workbench: mnWorkbench };
+  if (locale === "en") return { home: enHome, studio: enStudio, studio3d: enStudio3d, avatar: enAvatar, sewing: enSewing, pattern: enPattern, wizard: enWizard, photo: enPhoto, dress: enDress, workbench: enWorkbench, properties: enProperties };
+  return { home: mnHome, studio: mnStudio, studio3d: mnStudio3d, avatar: mnAvatar, sewing: mnSewing, pattern: mnPattern, wizard: mnWizard, photo: mnPhoto, dress: mnDress, workbench: mnWorkbench, properties: mnProperties };
 }
