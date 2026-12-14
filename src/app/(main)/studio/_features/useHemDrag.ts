@@ -1,0 +1,41 @@
+"use client";
+
+import { useRef, useState } from "react";
+
+/** Values move in half centimetres, as a tape is read. */
+const STEP = 0.5;
+
+/**
+ * Dragging a hem handle: the pointer's travel down the canvas (px ÷ `scale` px per cm) is added to the value it started
+ * from, so the handle follows the pointer even while the redrawn pattern moves the piece about. Arrow keys step 1 cm.
+ */
+export function useHemDrag(value: number, min: number, max: number, scale: number, onChange: (next: number) => void) {
+  const [isDragging, setIsDragging] = useState(false);
+  const start = useRef({ y: 0, value });
+  const set = (next: number) => onChange(Math.min(max, Math.max(min, Math.round(next / STEP) * STEP)));
+
+  return {
+    isDragging,
+    handlers: {
+      onPointerDown: (event: React.PointerEvent<SVGGElement>) => {
+        event.stopPropagation();
+        event.currentTarget.setPointerCapture(event.pointerId);
+        start.current = { y: event.clientY, value };
+        setIsDragging(true);
+      },
+      onPointerMove: (event: React.PointerEvent<SVGGElement>) => {
+        if (!event.currentTarget.hasPointerCapture(event.pointerId)) return;
+        set(start.current.value + (event.clientY - start.current.y) / scale);
+      },
+      onPointerUp: (event: React.PointerEvent<SVGGElement>) => {
+        event.currentTarget.releasePointerCapture(event.pointerId);
+        setIsDragging(false);
+      },
+      onKeyDown: (event: React.KeyboardEvent<SVGGElement>) => {
+        if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+        event.preventDefault();
+        set(value + (event.key === "ArrowDown" ? 1 : -1));
+      },
+    },
+  };
+}

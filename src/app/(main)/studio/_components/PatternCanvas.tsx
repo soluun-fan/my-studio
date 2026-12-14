@@ -1,19 +1,22 @@
 import type { RefObject } from "react";
 import { CANVAS_GAP_CM, CANVAS_PX_PER_CM } from "@/lib/constants";
 import { useDictionary } from "@/lib/i18n/useDictionary";
-import type { DraftedPattern, PieceId } from "@/types/pattern";
+import type { DraftedPattern, GarmentSpec, MeasurementKey, PieceId } from "@/types/pattern";
 import type { ExportMessageKey } from "../_features/usePatternExport";
 import { useElementWidth } from "../_features/useElementWidth";
 import { useScrollToPiece } from "../_features/useScrollToPiece";
 import CanvasLegend from "./CanvasLegend";
 import type { FabricId } from "@/types/fabric";
 import FitNote from "./FitNote";
+import HemHandles from "./HemHandles";
 import PatternPieceSvg from "@/components/pattern/PatternPieceSvg";
 import ScaleBar from "./ScaleBar";
 import ZoomControls from "./ZoomControls";
 
 type PatternCanvasProps = {
   pattern: DraftedPattern;
+  spec: GarmentSpec;
+  onMeasurement: (key: MeasurementKey, value: number) => void;
   material: FabricId;
   svgRef: RefObject<SVGSVGElement | null>;
   message: ExportMessageKey | null;
@@ -65,6 +68,7 @@ export default function PatternCanvas(props: PatternCanvasProps) {
                 onSelect={() => onSelectPiece(piece.id)}
               />
             ))}
+            <HemHandles pattern={pattern} spec={props.spec} scale={scale} onMeasurement={props.onMeasurement} />
             <ScaleBar x={CANVAS_GAP_CM} y={pattern.height - 2.5} />
           </svg>
         </div>
