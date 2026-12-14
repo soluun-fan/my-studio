@@ -412,3 +412,13 @@ The owner: folds, density and above all the look are not like real garments. Com
     in the trousers, or between them" (which passed with it).
 - Same family as "Findings, stage 1a": which contact check fails shifts with any small mesh change. Switch the table on only after
   armpit and hip contact stop circling (`docs/research/clo3d-gap.md`, step 1).
+
+## Strengthen and seam folds (2026-12-14)
+
+- `GarmentPiece.strengthen`: the piece bends that many times stiffer (CLO's Strengthen; `DrapeMesh.stiffen` per particle, used in
+  `createDrapeState`'s rigidity). `GarmentSeam.fold` (`{ angle, strength }`, CLO's fold angle and strength): `seamFolds` adds a crease on
+  every step of the sewn line. Tests: `tests/garment/strengthenAndSeamFold.test.ts` (8× strip = twice the bending length within 1°; a
+  plain seam lies flat; a 90° seam fold holds 90° ± 15°).
+- In use: the deel's stand collar is interfaced at 2.5× (`deelCollarPiece`); it stands closer to the neck instead of flaring at the front.
+  4× and 8× pushed it through the neckline (14–24 crossings in `tests/garment/deel.test.ts`). No tee piece uses either yet.
+- Still failing before and after: "no cloth passes through cloth: in the tee, in the trousers, or between them" (scorecard is 23/23).

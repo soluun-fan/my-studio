@@ -43,7 +43,7 @@ comparison checked.
 
 1. **Armpit self-contact**, then switch on the multi-pass stretch fix. Ends the stretch error (gap 1, the largest).
 2. **Finer sleeves and cuffs** (`drapePieceFineness`), once step 1 stops the hand and hip jitter.
-3. **Fold angle and strength per seam, Strengthen per piece**: neckband stands, bands fold.
+3. **Fold angle and strength per seam, Strengthen per piece**: built 2026-12-14 (deel collar interfaced); next, use them on cuffs and bands.
 4. **Layer order, pins, per-piece collision thickness**: sash over a deel, collar plies.
 5. **Buckling**: sharper creases.
 6. **Point and curve editing on the 2D pattern**, kept tied to the draft (a moved point is stored as an offset from the drafted one).

@@ -40,6 +40,8 @@ export type GarmentPiece = {
   folds?: GarmentFold[];
   /** A nonelastic stay, independent of the fabric chosen for the rest of the garment. */
   stay?: BandStay;
+  /** Bends this many times stiffer than its fabric, as if interfaced (CLO's Strengthen); absent is 1. */
+  strengthen?: number;
   /** Seam and cut line drawn on the piece when it lies flat (m). */
   lines: { points: Point[]; isCut: boolean }[];
   /** Short lines inside the piece another piece is fastened to (a button's place); seams name them `mark:<name>`. */
@@ -51,7 +53,13 @@ export type GarmentPiece = {
  * real garment, only where one cut piece was divided to be laid round the body (a shoulder fold, a sleeve cut in one with the
  * body); it is joined the same way but carries no seam allowance.
  */
-export type GarmentSeam = { a: [piece: string, edge: string]; b: [piece: string, edge: string]; isFold?: true };
+export type GarmentSeam = { a: [piece: string, edge: string]; b: [piece: string, edge: string]; isFold?: true; fold?: SeamFold };
+
+/**
+ * How the cloth lies across a seam once sewn (CLO's fold angle and strength): `angle` (radians) as a dart's, positive towards the face,
+ * 0 flat; `strength` multiplies the bending stiffness across the seam. Without it a seam folds as freely as its fabric.
+ */
+export type SeamFold = { angle: number; strength: number };
 
 /** A garment as data: what is cut, what is sewn to what, and where each piece starts on the body. */
 export type GarmentDesign = {

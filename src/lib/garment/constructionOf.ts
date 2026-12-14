@@ -2,8 +2,9 @@ import type { MeshFold } from "@/types/construction";
 import type { GarmentDesign, GarmentPiece } from "@/types/garment";
 import type { CutGarment } from "./cutGarment";
 import { constructionLines } from "./constructionLines";
+import { seamFolds } from "./seamFolds";
 
-/** Internal constraints in loose or welded particle indices; dart intake is never welded or discarded. */
+/** Internal constraints in loose or welded particle indices; dart intake is never welded or discarded. Sewn seams add their folds. */
 export function constructionOf(design: GarmentDesign, cut: CutGarment, isSewn: boolean, isUsed: (piece: GarmentPiece) => boolean) {
   const a: number[] = [], b: number[] = [], folds: MeshFold[] = [];
   design.pieces.forEach((piece, k) => {
@@ -27,5 +28,6 @@ export function constructionOf(design: GarmentDesign, cut: CutGarment, isSewn: b
       }
     }
   });
+  if (isSewn) folds.push(...seamFolds(design, cut, isUsed));
   return { stitches: { a: Uint32Array.from(a), b: Uint32Array.from(b) }, folds };
 }
