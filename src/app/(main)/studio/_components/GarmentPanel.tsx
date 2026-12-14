@@ -49,7 +49,8 @@ export default function GarmentPanel({ spec, dye, material, mannequin, look = "s
   const isTop = garmentKind(spec) === "tee" && !construction;
   const under = useMemo(() => (isTop && underKind ? { spec: applyGarmentKind(spec, underKind), fabric: UNDER_GARMENTS[underKind].fabric } : undefined), [isTop, underKind, spec]);
   const { scene, isFitting, hasFailed, retry } = useDrapedGarment(spec, material, mannequin, construction, under);
-  const live = useLiveCloth(spec, material, mannequin, construction);
+  // Live cloth shows every change at once; the garment underneath is not simulated live, so a layered look waits for the server.
+  const live = useLiveCloth(spec, material, mannequin, construction, { isFitting, isAllowed: !under });
   const [fitMap, setFitMap] = useState<FitMap | null>(null);
   // A reading belongs to the garment it was taken on.
   const [read, setRead] = useState<{ on: unknown; reading: FitReading } | null>(null);
@@ -66,7 +67,8 @@ export default function GarmentPanel({ spec, dye, material, mannequin, look = "s
     if (isDetail) camera.showView("front");
     live.start();
   };
-  const liveText = live.phase === null ? t.studio.viewer.liveStarting : live.phase === "sewing" ? t.studio.viewer.liveSewing : t.studio.viewer.liveHint;
+  const settledText = live.isManual ? t.studio.viewer.liveHint : t.studio.viewer.liveRefining;
+  const liveText = live.phase === null ? t.studio.viewer.liveStarting : live.phase === "sewing" ? t.studio.viewer.liveSewing : settledText;
   const stillText = isDetail ? `${t.studio.material.names[material]} · ${t.studio.viewer.detailHint}` : t.studio.viewer.hint;
 
   return (
@@ -107,7 +109,7 @@ export default function GarmentPanel({ spec, dye, material, mannequin, look = "s
         {!live.isOn && <FittingStatus isFitting={isFitting} hasFailed={hasFailed} onRetry={retry} />}
       </div>
       <ViewerControls active={camera.view} onSelect={camera.showView} />
-      {isTop && !live.isOn && <UnderGarmentPicker value={underKind} onChange={setUnderKind} />}
+      {isTop && !live.isManual && <UnderGarmentPicker value={underKind} onChange={setUnderKind} />}
       <FitMapPicker map={fitMap} reading={reading} isLive={live.isOn} onChange={setFitMap} />
       <SimulateToggle isOn={live.isOn} onStart={simulate} onStop={live.stop} />
       {!live.isOn && <FabricDetailToggle active={isDetail} onToggle={toggleDetail} />}
