@@ -60,7 +60,8 @@ self.onmessage = ({ data }: MessageEvent<LiveCommand>) => {
     } else if (data.type === "fabric") cloth?.changeFabric(data.fabric);
     else if (data.type === "grab") cloth?.grab(data.point);
     else if (data.type === "drag") cloth?.drag(data.to);
-    else cloth?.release();
+    else if (data.type === "unpin") cloth?.clearPins();
+    else cloth?.release(data.pin);
     wake();
   } catch {
     cloth = null;

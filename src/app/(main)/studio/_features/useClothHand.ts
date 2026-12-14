@@ -6,8 +6,9 @@ import { useEffect, useRef } from "react";
 import { Plane, Raycaster, Vector2, Vector3 } from "three";
 import type { LiveClothLink } from "./LiveClothLink";
 
-/** Pressing on live cloth takes hold of it: it follows the pointer, level with the screen, until let go. The camera keeps still meanwhile. */
-export function useClothHand(link: LiveClothLink) {
+/** Pressing on live cloth takes hold of it: it follows the pointer, level with the screen, until let go. The camera keeps still meanwhile.
+ * While `isPinning`, the cloth stays pinned where it is let go. */
+export function useClothHand(link: LiveClothLink, isPinning: boolean) {
   const get = useThree((state) => state.get);
   const letGo = useRef<(() => void) | null>(null);
   useEffect(() => () => letGo.current?.(), [link]);
@@ -33,7 +34,7 @@ export function useClothHand(link: LiveClothLink) {
       window.removeEventListener("pointercancel", end);
       if (orbit) orbit.enabled = true;
       document.body.style.cursor = "";
-      link.release();
+      link.release(isPinning);
       letGo.current = null;
     };
     letGo.current?.();
