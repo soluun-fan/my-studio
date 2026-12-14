@@ -1,5 +1,4 @@
-import type { FabricId, FabricTuning } from "@/types/fabric";
-import type { LiveCommand, LiveFrame, LiveMessage, LivePart, LivePhase, LiveRequest, LiveThreads } from "@/types/live";
+import type { LiveCommand, LiveFabric, LiveFrame, LiveMessage, LivePart, LivePhase, LiveRequest, LiveThreads } from "@/types/live";
 
 type Listener = { onReady: () => void; onPhase: (phase: LivePhase) => void; onFail: () => void };
 
@@ -26,7 +25,7 @@ export class LiveClothLink {
     this.tell({ type: "start", request });
   }
 
-  changeFabric(fabric: FabricId, tuning?: FabricTuning) { this.tell({ type: "fabric", fabric, tuning }); }
+  changeFabric(fabric: LiveFabric) { this.tell({ type: "fabric", ...fabric }); }
   grab(point: number) { this.tell({ type: "grab", point }); }
   drag(to: [number, number, number]) { this.tell({ type: "drag", to }); }
   /** Lets go; `pin` leaves the cloth pinned there. */

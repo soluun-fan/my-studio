@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { wearerOf } from "@/lib/garment/wearerOf";
+import type { PieceFabrics } from "@/types/drape";
 import type { FabricId, FabricTuning } from "@/types/fabric";
 import type { MannequinSettings } from "@/types/garment3d";
 import type { CarriedCloth, LivePhase } from "@/types/live";
@@ -24,7 +25,7 @@ type Resting = { spec: GarmentSpec; mannequin: MannequinSettings; construction?:
  * (`auto.isFitting`), and hands back to the server's finer garment once that is ready and the live cloth has come to rest.
  * Simulate keeps it running until Stop.
  */
-export function useLiveCloth(spec: GarmentSpec, fabric: FabricId, mannequin: MannequinSettings, construction: "ruffle" | undefined, auto: { isFitting: boolean; isAllowed: boolean }, tuning?: FabricTuning) {
+export function useLiveCloth(spec: GarmentSpec, fabric: FabricId, mannequin: MannequinSettings, construction: "ruffle" | undefined, auto: { isFitting: boolean; isAllowed: boolean }, tuning?: FabricTuning, pieceFabrics?: PieceFabrics) {
   const [isManual, setIsManual] = useState(false);
   const [resting, setResting] = useState<Resting | null>(null);
   const isResting = resting?.spec === spec && resting.mannequin === mannequin && resting.construction === construction && (resting.byUser || !auto.isFitting);
@@ -33,7 +34,7 @@ export function useLiveCloth(spec: GarmentSpec, fabric: FabricId, mannequin: Man
   const [link, setLink] = useState<LiveClothLink | null>(null);
   const [phase, setPhase] = useState<LivePhase | null>(null);
   const [hasFailed, setHasFailed] = useState(false);
-  const newest = useRef({ fabric, tuning });
+  const newest = useRef({ fabric, tuning, pieceFabrics });
   // The cloth as it hung when the last run stopped, and on what: a pattern edit on the same mannequin starts from it.
   const hanging = useRef<{ on: string; cloth: CarriedCloth } | null>(null);
   const isFresh = useRef(true);
@@ -42,9 +43,9 @@ export function useLiveCloth(spec: GarmentSpec, fabric: FabricId, mannequin: Man
   const dropShown = () => { shown.current?.stop(); shown.current = null; setLink(null); setPhase(null); };
 
   useEffect(() => {
-    newest.current = { fabric, tuning };
-    link?.changeFabric(fabric, tuning);
-  }, [link, fabric, tuning]);
+    newest.current = { fabric, tuning, pieceFabrics };
+    link?.changeFabric(newest.current);
+  }, [link, fabric, tuning, pieceFabrics]);
 
   useEffect(() => {
     // Handed back to the server's garment (or stopped): the live cloth stops at once and leaves the screen (it is not drawn while

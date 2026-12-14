@@ -1,5 +1,6 @@
 import { DRAPE_FINE_BEND_PASSES, DRAPE_FINE_SECONDS, DRAPE_PARTICLE_DISTANCE, DRAPE_SECONDS, DRAPE_SUBSTEP } from "@/lib/constants";
 import { stepDrape } from "@/lib/drape/stepDrape";
+import type { GarmentFabrics } from "@/types/drape";
 import type { FabricId, FabricPreset } from "@/types/fabric";
 import type { MannequinRequest } from "@/types/mannequin";
 import { carryOver } from "./carryOver";
@@ -15,7 +16,7 @@ import type { sewOnMannequin } from "./sewOnMannequin";
  * A very large garment is cut only as fine as the particle budget allows (`fineSpacing`).
  */
 export function refineDrape(
-  sewn: ReturnType<typeof sewOnMannequin>, positions: Float64Array, wearer: MannequinRequest, fabric: FabricId | FabricPreset,
+  sewn: ReturnType<typeof sewOnMannequin>, positions: Float64Array, wearer: MannequinRequest, fabric: FabricId | FabricPreset | GarmentFabrics,
   distance = fineSpacing(sewn.cut.looseCount, DRAPE_PARTICLE_DISTANCE), bendPasses = DRAPE_FINE_BEND_PASSES, beat?: () => void,
 ) {
   const cut = cutGarment(sewn.design, distance);

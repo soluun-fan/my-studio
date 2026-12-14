@@ -10,6 +10,11 @@ export const propertiesText = {
   tuned: "Edited",
   reset: "Back to preset",
   hint: "Changes show at once in Simulate; the finished drape follows.",
+  piece: "Pattern piece",
+  pieceFabric: "Fabric",
+  garmentFabric: "Garment fabric ({name})",
+  pieceHint: "Select another piece in 2D or 3D to set its fabric.",
+  usedBy: "Used by",
   names: {
     gsm: "Weight (g/m²)",
     bendingLengthCm: "Bending length (cm)",
