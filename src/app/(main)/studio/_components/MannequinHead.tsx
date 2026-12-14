@@ -9,9 +9,9 @@ import { eyeGeometry } from "../_features/eyeGeometry";
 import { MANNEQUIN_FINISHES } from "../_features/mannequinFinishes";
 import { useHeadGeometries } from "../_features/useHeadGeometries";
 
-/** A body's head in the look that was picked: a shop mannequin's egg, or the person's own face with eyes and combed hair. */
+/** A body's head in the look that was picked: a showroom or shop mannequin's egg, or the person's own face with eyes and combed hair. */
 export default function MannequinHead({ heads, gender, look, reflection }: { heads: MannequinHeads; gender: MannequinGender; look: MannequinLook; reflection: Texture | null }) {
-  const { head, hair } = useHeadGeometries(heads, gender, look === "shop");
+  const { head, hair } = useHeadGeometries(heads, gender, look === "shop" || look === "gloss");
   const eye = useMemo(() => eyeGeometry(heads.eyes.radius), [heads]);
   useEffect(() => () => eye.dispose(), [eye]);
   const finish = MANNEQUIN_FINISHES[look], isNatural = look === "natural";

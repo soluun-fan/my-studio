@@ -5,7 +5,7 @@ import PillGroup from "./PillGroup";
 
 type MannequinDisplayControlsProps = { /** Trousers only go on a whole body, whatever was picked. */ needsLegs: boolean; mannequin: MannequinSettings; look: MannequinLook; onChange: (change: Partial<MannequinSettings>) => void; onLook: (look: MannequinLook) => void };
 
-const LOOKS: MannequinLook[] = ["sculpted", "shop", "chrome", "natural"];
+const LOOKS: MannequinLook[] = ["gloss", "sculpted", "shop", "chrome", "natural"];
 
 const select = "w-full rounded-md border border-line-strong bg-surface-2 px-3 py-2 text-[13px] text-ink outline-none focus-visible:ring-2 focus-visible:ring-accent";
 const label = "block text-[12px] text-ink-2";

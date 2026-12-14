@@ -1,14 +1,18 @@
 import { RotateCcw } from "lucide-react";
 import { useId } from "react";
+import { AVATAR_DETAIL_RANGES } from "@/lib/body/avatarDetailRanges";
 import { useDictionary } from "@/lib/i18n/useDictionary";
-import type { AvatarDial, AvatarGirths, MannequinLook, MannequinSettings } from "@/types/garment3d";
+import type { AvatarDetail, AvatarGirths, MannequinLook, MannequinSettings } from "@/types/garment3d";
+import type { GarmentSpec } from "@/types/pattern";
+import { useAvatarMeasures } from "../_features/useAvatarMeasures";
 import AvatarBodyControls from "./AvatarBodyControls";
-import AvatarDialSlider from "./AvatarDialSlider";
+import AvatarDetailSlider from "./AvatarDetailSlider";
 import MannequinDisplayControls from "./MannequinDisplayControls";
 import PanelSection from "./PanelSection";
 
 type AvatarPanelProps = {
-  /** Trousers only go on a whole body, whatever was picked. */
+  /** The garment on it: it decides only how far down a dress form reaches, and that trousers need a whole body. */
+  spec: GarmentSpec;
   needsLegs: boolean;
   mannequin: MannequinSettings;
   girths: AvatarGirths;
@@ -18,29 +22,38 @@ type AvatarPanelProps = {
   onReset: () => void;
 };
 
-const DIALS: AvatarDial[] = ["shoulders", "cup", "torsoLength", "armLength", "legLength", "neck", "seat"];
-/** Dials a dress form has no use for: it is cut at the hips and its arms are a form's own. */
-const BODY_ONLY: AvatarDial[] = ["armLength", "legLength"];
-
-/** The avatar editor: what the mannequin is and how it stands, its own measurements and its proportions. Never touches the pattern. */
-export default function AvatarPanel({ needsLegs, mannequin, girths, look, onChange, onLook, onReset }: AvatarPanelProps) {
+/**
+ * The avatar editor, as CLO's: what the mannequin is and how it stands, its own height and girths, and detail measurements in cm that
+ * follow the body's usual shape until set. Never touches the pattern.
+ */
+export default function AvatarPanel({ spec, needsLegs, mannequin, girths, look, onChange, onLook, onReset }: AvatarPanelProps) {
   const id = useId();
   const { avatar: t } = useDictionary();
+  const reading = useAvatarMeasures(spec, mannequin);
   const isBody = needsLegs || mannequin.kind === "body";
-  const dials = DIALS.filter((dial) => (dial !== "cup" || mannequin.gender === "female") && (isBody || !BODY_ONLY.includes(dial)));
-  const setDial = (dial: AvatarDial, value: number) => onChange({ dials: { ...mannequin.dials, [dial]: value } });
+  const details = (Object.keys(AVATAR_DETAIL_RANGES) as AvatarDetail[]).filter((key) => isBody || !AVATAR_DETAIL_RANGES[key].isBodyOnly);
+  const setDetail = (key: AvatarDetail, value: number | undefined) => onChange({ details: { ...mannequin.details, [key]: value } });
   return (
     <>
       <PanelSection title={t.title} hint={t.hint}>
         <MannequinDisplayControls needsLegs={needsLegs} mannequin={mannequin} look={look} onChange={onChange} onLook={onLook} />
       </PanelSection>
       <PanelSection title={t.body} hint={t.bodyHint}>
-        <AvatarBodyControls mannequin={mannequin} girths={girths} isBody={isBody} onChange={onChange} />
+        <AvatarBodyControls mannequin={mannequin} girths={girths} isBody={isBody} reading={reading} onChange={onChange} />
       </PanelSection>
-      <PanelSection title={t.proportions} hint={t.proportionsHint}>
-        <div className="space-y-4">
-          {dials.map((dial) => (
-            <AvatarDialSlider key={dial} id={`${id}-${dial}`} label={t.dials[dial]} value={mannequin.dials?.[dial] ?? 0} less={t.less} more={t.more} usual={t.usual} onChange={(value) => setDial(dial, value)} />
+      <PanelSection title={t.details} hint={t.detailsHint}>
+        <div className="space-y-5">
+          {details.map((key) => (
+            <AvatarDetailSlider
+              key={key}
+              id={`${id}-${key}`}
+              label={t.detailNames[key]}
+              {...AVATAR_DETAIL_RANGES[key]}
+              pinned={mannequin.details?.[key]}
+              measured={reading.measures?.[key]}
+              isCurrent={reading.isCurrent}
+              onChange={(value) => setDetail(key, value)}
+            />
           ))}
         </div>
         <button type="button" onClick={onReset} className="mt-4 flex w-full items-center justify-center gap-2 rounded-md border border-line-strong px-3 py-2 text-[13px] font-medium text-ink hover:bg-surface-2">

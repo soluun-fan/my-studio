@@ -1,23 +1,17 @@
 import { describe, expect, it } from "vitest";
 import { DEFAULT_SPEC } from "@/lib/constants";
-import { measureBody } from "@/lib/body/measureBody";
+import type { BodyDetails } from "@/lib/body/fitBody";
 import { settleGarment } from "@/lib/garment/settleGarment";
 import { wearerOf } from "@/lib/garment/wearerOf";
 import { fitFigure } from "@/lib/mannequin/fitFigure";
-import { loadBodyModel } from "@/lib/mannequin/loadBodyModel";
-import type { AvatarDial, MannequinSettings } from "@/types/garment3d";
+import type { MannequinSettings } from "@/types/garment3d";
 import { garmentCrossings } from "./garmentCrossings";
 
 const BODY: MannequinSettings = { kind: "body", gender: "female", display: "full", pose: "relaxed" };
 const SIZE = DEFAULT_SPEC.measurements, HEIGHT = 165;
 
-/** The fitted figure with one dial turned: its tape measurements and a few skeleton spans (cm). */
-function figureWith(dial?: AvatarDial, value = 1) {
-  const body = fitFigure(SIZE, "female", HEIGHT, undefined, dial && { [dial]: value });
-  const { measurements, landmarks } = measureBody(body.model, body.positions, loadBodyModel("female").tape);
-  const span = (from: string, to: string) => body.joint(from).distanceTo(body.joint(to)) * 100;
-  return { measurements, shoulders: span("upperarm_l", "upperarm_r"), arm: span("upperarm_l", "hand_l"), knee: (body.joint("calf_l").y - landmarks.floorY) * 100 };
-}
+/** What a tape reads on the woman fitted to the usual size and height, with the given detail measurements. */
+const measuresWith = (details?: BodyDetails) => fitFigure(SIZE, "female", HEIGHT, details).measures;
 
 // The avatar has a size of its own (CLO's avatar editor): the garment is drafted in one size and tried on another (2026-12-14).
 describe("an avatar apart from the garment", () => {
@@ -32,20 +26,32 @@ describe("an avatar apart from the garment", () => {
     expect([measurements.chest, measurements.waist, measurements.hip]).toEqual([SIZE.chest, SIZE.waist, SIZE.hip]);
   });
 
-  it("each proportion dial moves its own part while the height and girths stay as set", () => {
-    const usual = figureWith();
-    const turned = { shoulders: figureWith("shoulders"), arm: figureWith("armLength"), legs: figureWith("legLength"), cup: figureWith("cup"), seat: figureWith("seat") };
-    for (const { measurements } of Object.values(turned)) {
-      expect(Math.abs(measurements.height - HEIGHT)).toBeLessThan(0.5);
-      expect(Math.abs(measurements.bust - SIZE.chest)).toBeLessThan(0.5);
-      expect(Math.abs(measurements.waist - SIZE.waist)).toBeLessThan(0.5);
-      expect(Math.abs(measurements.hip - SIZE.hip)).toBeLessThan(0.5);
-    }
-    expect(turned.shoulders.shoulders - usual.shoulders).toBeGreaterThan(1);
-    expect(turned.arm.arm - usual.arm).toBeGreaterThan(1.5);
-    expect(turned.legs.knee - usual.knee).toBeGreaterThan(1.5);
-    expect(figureWith("shoulders", -1).shoulders).toBeLessThan(usual.shoulders - 1);
-  }, 240000);
+  it("reads like a real person where it is left at usual (a 168 cm woman: ISO 8559-1 style tapes)", () => {
+    const usual = measuresWith();
+    expect(usual.inseam).toBeGreaterThan(74);
+    expect(usual.inseam).toBeLessThan(84);
+    expect(usual.shoulder).toBeGreaterThan(34);
+    expect(usual.shoulder).toBeLessThan(40);
+    expect(usual.thigh).toBeGreaterThan(50);
+    expect(usual.thigh).toBeLessThan(65);
+  }, 60000);
+
+  it.each([["inseam", 84], ["inseam", 74], ["shoulder", 40], ["shoulder", 33], ["armLength", 56], ["backLength", 38], ["neck", 33], ["thigh", 62], ["upperArm", 30]] as const)(
+    "a %s of %i cm set on its own is what the tape reads, with the height and girths kept",
+    (key, value) => {
+      const measures = measuresWith({ [key]: value });
+      expect(Math.abs(measures[key] - value)).toBeLessThan(1);
+      expect(Math.abs(measures.height - HEIGHT)).toBeLessThan(0.5);
+      for (const [girth, wanted] of [["bust", SIZE.chest], ["waist", SIZE.waist], ["hip", SIZE.hip]] as const) expect(Math.abs(measures[girth] - wanted)).toBeLessThan(0.5);
+    },
+    60000,
+  );
+
+  it("several set together are all kept", () => {
+    const wanted = { inseam: 76, backLength: 35, shoulder: 37.5, armLength: 51, neck: 31 } as const;
+    const measures = measuresWith(wanted);
+    for (const [key, value] of Object.entries(wanted) as [keyof typeof wanted, number][]) expect(Math.abs(measures[key] - value)).toBeLessThan(1);
+  }, 120000);
 
   it.each([["larger", { bust: 106, waist: 92, hip: 108 }], ["smaller", { bust: 86, waist: 70, hip: 92 }]] as const)(
     "a jersey tee drafted at 96 cm settles on a %s avatar without passing through itself",

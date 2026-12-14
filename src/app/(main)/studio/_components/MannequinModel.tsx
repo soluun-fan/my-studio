@@ -4,7 +4,7 @@ import type { LiveClothLink } from "../_features/LiveClothLink";
 import { MANNEQUIN_FINISHES } from "../_features/mannequinFinishes";
 import { useLiveArms } from "../_features/useLiveArms";
 import { useMannequinGeometry } from "../_features/useMannequinGeometry";
-import { useMetalReflection } from "../_features/useMetalReflection";
+import { useStudioReflection } from "../_features/useStudioReflection";
 import MannequinHead from "./MannequinHead";
 import MannequinStand from "./MannequinStand";
 
@@ -18,7 +18,7 @@ type MannequinModelProps = { mesh: MannequinMesh; live: LiveClothLink | null; ge
 export default function MannequinModel({ mesh, live, gender, look }: MannequinModelProps) {
   const geometry = useMannequinGeometry(mesh);
   useLiveArms(geometry, live);
-  const reflection = useMetalReflection(mesh.heads !== null && look === "chrome");
+  const reflection = useStudioReflection(mesh.heads === null ? null : look === "chrome" ? "metal" : look === "gloss" ? "gloss" : null);
   const { neckEnd, bottomEnd, heads } = mesh;
   return (
     <group>
