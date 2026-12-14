@@ -13,7 +13,15 @@ import PatternPieceSvg from "@/components/pattern/PatternPieceSvg";
 import ScaleBar from "./ScaleBar";
 import ZoomControls from "./ZoomControls";
 
+import type { InternalLine } from "@/types/patternTools";
+import { usePatternTools } from "../_features/usePatternTools";
+import PatternToolbar from "./PatternToolbar";
+import PatternInternalLines from "./PatternInternalLines";
+import PatternSewing from "./PatternSewing";
+
 type PatternCanvasProps = {
+  internalLines: InternalLine[];
+  onInternalLines: (lines: InternalLine[]) => void;
   pattern: DraftedPattern;
   spec: GarmentSpec;
   onMeasurement: (key: MeasurementKey, value: number) => void;
@@ -38,6 +46,7 @@ type PatternCanvasProps = {
 export default function PatternCanvas(props: PatternCanvasProps) {
   const { pattern, svgRef, message, isHidden, view, selectedPiece, onSelectPiece } = props;
   const t = useDictionary();
+  const { tool, setTool } = usePatternTools();
   const { element: viewport, setElement: setViewport, width: viewportWidth } = useElementWidth<HTMLDivElement>();
   useScrollToPiece(viewport, selectedPiece);
   // 100% = the whole pattern fits the panel width; zoom buttons scale from there.
@@ -46,6 +55,8 @@ export default function PatternCanvas(props: PatternCanvasProps) {
 
   return (
     <section aria-label={t.studio.header.viewPattern} className={`relative min-h-[70vh] min-w-0 flex-1 flex-col lg:min-h-0 ${isHidden ? "hidden" : "flex"}`}>
+      <PatternToolbar tool={tool} onTool={setTool} />
+      {(tool === "internal" || tool === "sew") && <p className="border-b border-line bg-surface-2 px-3 py-2 text-xs text-ink-2">{tool === "internal" ? t.tools.internalHint : t.tools.sewHint}</p>}
       <FitNote pattern={pattern} material={props.material} />
       <div ref={setViewport} className="dot-grid flex-1 overflow-auto">
         <div className="flex min-h-full w-max min-w-full items-center px-6 pt-16 pb-20">
@@ -65,10 +76,12 @@ export default function PatternCanvas(props: PatternCanvasProps) {
                 showDimensions={view.showDimensions}
                 labels={t.pattern}
                 isSelected={piece.id === selectedPiece}
-                onSelect={() => onSelectPiece(piece.id)}
+                onSelect={tool === "select" ? () => onSelectPiece(piece.id) : undefined}
               />
             ))}
-            <HemHandles pattern={pattern} spec={props.spec} scale={scale} onMeasurement={props.onMeasurement} />
+            <PatternInternalLines key={tool} pattern={pattern} lines={props.internalLines} onChange={props.onInternalLines} active={tool === "internal"} />
+            {tool === "sew" && <PatternSewing scale={scale} pattern={pattern} />}
+            {tool === "select" && <HemHandles pattern={pattern} spec={props.spec} scale={scale} onMeasurement={props.onMeasurement} />}
             <ScaleBar x={CANVAS_GAP_CM} y={pattern.height - 2.5} />
           </svg>
         </div>

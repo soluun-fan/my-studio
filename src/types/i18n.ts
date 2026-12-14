@@ -10,9 +10,12 @@ import type { studio3dText } from "@/lib/i18n/en/studio3dText";
 import type { wizardText } from "@/lib/i18n/en/wizardText";
 import type { workbenchText } from "@/lib/i18n/en/workbenchText";
 
+import type { toolsText } from "@/lib/i18n/en/toolsText";
+
 export type Locale = "mn" | "en";
 
 export type Dictionary = {
+  tools: typeof toolsText;
   home: typeof homeText;
   studio: typeof studioText;
   studio3d: typeof studio3dText;

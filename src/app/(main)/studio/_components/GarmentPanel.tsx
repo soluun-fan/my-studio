@@ -16,7 +16,7 @@ import { garmentFileName } from "../_features/garmentFileName";
 import { downloadFile } from "@/lib/projects/downloadFile";
 import GarmentDownloads from "./GarmentDownloads";
 import FittingStatus from "./FittingStatus";
-import SimulateToggle from "./SimulateToggle";
+import GarmentToolbar from "./GarmentToolbar";
 import FitMapPicker from "./FitMapPicker";
 import ViewerLoading from "./ViewerLoading";
 import ViewerToolStrip from "./ViewerToolStrip";
@@ -75,7 +75,8 @@ export default function GarmentPanel({ spec, dye, material, mannequin, look = "s
 
   return (
     <section aria-label={t.studio.viewer.stageLabel} aria-busy={isFitting} className="studio-stage relative min-h-[60vh] min-w-0 flex-1 lg:min-h-0">
-      <div className="absolute inset-0">
+      <GarmentToolbar isOn={live.isOn} isManual={live.isManual} isPinning={isPinning} onPin={setIsPinning} onUnpin={() => live.link?.unpin()} onStart={simulate} onStop={() => { setIsPinning(false); live.stop(); }} />
+      <div className="absolute inset-0 top-11">
         <GarmentViewer
           scene={scene}
           live={live.link}
@@ -99,7 +100,7 @@ export default function GarmentPanel({ spec, dye, material, mannequin, look = "s
           }}
         />
       </div>
-      <div className="pointer-events-none absolute top-3 right-3 left-3 z-10 flex flex-col items-center gap-2">
+      <div className="pointer-events-none absolute top-14 right-3 left-14 z-10 flex flex-col items-center gap-2">
         <p className="rounded-md border border-line bg-surface/85 px-3 py-1.5 text-center text-[13px] text-ink-2 backdrop-blur">
           {live.isOn ? liveText : stillText}
         </p>
@@ -111,10 +112,9 @@ export default function GarmentPanel({ spec, dye, material, mannequin, look = "s
         {live.hasFailed && <p role="alert" className="rounded-full border border-line bg-surface/90 px-3 py-1 text-[13px] text-bad">{t.studio.viewer.liveFailed}</p>}
         {!live.isOn && <FittingStatus isFitting={isFitting} hasFailed={hasFailed} onRetry={retry} />}
       </div>
-      <ViewerToolStrip view={camera.view} onView={camera.showView} isLive={live.isOn} isPinnable={live.isManual} isPinning={isPinning} onTogglePinning={() => setIsPinning(!isPinning)} onUnpin={() => live.link?.unpin()} isDetail={isDetail} onToggleDetail={toggleDetail} isExploded={selection.isExploded} onToggleExploded={selection.toggleExploded} />
+      <ViewerToolStrip view={camera.view} onView={camera.showView} isLive={live.isOn} isDetail={isDetail} onToggleDetail={toggleDetail} isExploded={selection.isExploded} onToggleExploded={selection.toggleExploded} />
       {isTop && !live.isManual && <UnderGarmentPicker value={underKind} onChange={setUnderKind} />}
       <FitMapPicker map={fitMap} reading={reading} isLive={live.isOn} onChange={setFitMap} />
-      <SimulateToggle isOn={live.isOn} onStart={simulate} onStop={live.stop} />
       {!live.isOn && scene.garment && <GarmentDownloads garment={scene.garment} dye={dye} name={name} hasFailed={capture.hasFailed} isFilming={capture.isFilming} isLow={isTop} onPicture={capture.ask} onFilm={capture.film} />}
     </section>
   );

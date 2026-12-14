@@ -13,7 +13,7 @@ export default function FitNote({ pattern, material }: { pattern: DraftedPattern
   const ease = `${capEase >= 0 ? "+" : ""}${capEase.toFixed(1)}`;
 
   return (
-    <p className="absolute top-3 left-3 z-10 max-w-[calc(100%-1.5rem)] rounded-md border border-line bg-surface/90 px-2.5 py-1 text-[12px] text-ink-2 backdrop-blur">
+    <p className="z-10 rounded-md border border-line bg-surface/90 px-2.5 py-1 text-[12px] text-ink-2 backdrop-blur">
       {fillTemplate(t.fitNote, { armhole: pattern.armholeLength.toFixed(1), cap: pattern.sleeveCapLength.toFixed(1) })}
       {" · "}
       <span className={isMatched ? "font-semibold text-ink" : "font-semibold text-warn"}>

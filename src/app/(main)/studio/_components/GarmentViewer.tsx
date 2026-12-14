@@ -96,7 +96,7 @@ export default function GarmentViewer(props: GarmentViewerProps) {
       {!props.isExploded && !props.fitMap && <DepthShading />}
 
       {body && display !== "none" && <MannequinModel key={live ? "live" : "still"} mesh={body} live={live} gender={gender} look={props.look} />}
-      {live && cloth && rib && <LiveGarment link={live} cloth={cloth} rib={rib} isTightnessShown={props.fitMap !== null} isPinning={props.isPinning} />}
+      {live && cloth && rib && <LiveGarment onPick={props.onPick} link={live} cloth={cloth} rib={rib} isTightnessShown={props.fitMap !== null} isPinning={props.isPinning} />}
       {!live && garment && cloth && rib && (
         <GarmentModel
           garment={garment}

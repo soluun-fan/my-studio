@@ -22,7 +22,10 @@ import { studio3dText as mnStudio3d } from "./mn/studio3dText";
 import { wizardText as mnWizard } from "./mn/wizardText";
 import { workbenchText as mnWorkbench } from "./mn/workbenchText";
 
+import { toolsText as enTools } from "./en/toolsText";
+import { toolsText as mnTools } from "./mn/toolsText";
+
 export function getDictionary(locale: Locale): Dictionary {
-  if (locale === "en") return { home: enHome, studio: enStudio, studio3d: enStudio3d, avatar: enAvatar, sewing: enSewing, pattern: enPattern, wizard: enWizard, photo: enPhoto, dress: enDress, workbench: enWorkbench, properties: enProperties };
-  return { home: mnHome, studio: mnStudio, studio3d: mnStudio3d, avatar: mnAvatar, sewing: mnSewing, pattern: mnPattern, wizard: mnWizard, photo: mnPhoto, dress: mnDress, workbench: mnWorkbench, properties: mnProperties };
+  if (locale === "en") return { tools: enTools, home: enHome, studio: enStudio, studio3d: enStudio3d, avatar: enAvatar, sewing: enSewing, pattern: enPattern, wizard: enWizard, photo: enPhoto, dress: enDress, workbench: enWorkbench, properties: enProperties };
+  return { tools: mnTools, home: mnHome, studio: mnStudio, studio3d: mnStudio3d, avatar: mnAvatar, sewing: mnSewing, pattern: mnPattern, wizard: mnWizard, photo: mnPhoto, dress: mnDress, workbench: mnWorkbench, properties: mnProperties };
 }

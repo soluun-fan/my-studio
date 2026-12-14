@@ -13,6 +13,7 @@ type AutosaveOptions = {
   spec: GarmentSpec;
   /** The colours and pattern picked by hand. */
   picked: PickedDye;
+  internalLines?: SavedDesign["internalLines"];
   /** False when the page opened with a preset (?model=…): the chosen model wins over the saved design. */
   shouldRestore: boolean;
   onRestore: (design: SavedDesign) => void;
@@ -23,7 +24,7 @@ type AutosaveOptions = {
  * server rendering), then saves every change after a short pause. The restore effect runs first, so the first
  * pending save is replaced by the restored design before it is written.
  */
-export function useDesignAutosave({ spec, picked, shouldRestore, onRestore }: AutosaveOptions) {
+export function useDesignAutosave({ spec, picked, internalLines, shouldRestore, onRestore }: AutosaveOptions) {
   const [status, setStatus] = useState<SaveStatus>("idle");
   const hasRestored = useRef(false);
 
@@ -35,9 +36,9 @@ export function useDesignAutosave({ spec, picked, shouldRestore, onRestore }: Au
   }, [shouldRestore, onRestore]);
 
   useEffect(() => {
-    const timer = window.setTimeout(() => setStatus(writeSavedDesign({ spec, ...picked }) ? "saved" : "error"), SAVED_DESIGN.delayMs);
+    const timer = window.setTimeout(() => setStatus(writeSavedDesign({ spec, ...picked, internalLines }) ? "saved" : "error"), SAVED_DESIGN.delayMs);
     return () => window.clearTimeout(timer);
-  }, [spec, picked]);
+  }, [spec, picked, internalLines]);
 
   return status;
 }

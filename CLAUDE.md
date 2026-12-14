@@ -155,3 +155,10 @@ src/
 ```
 
 Building or converting a page: use the `page-structure` skill.
+
+## CLO workflow tools (2026-12-14)
+
+`GarmentToolbar` owns simulation and pin controls; `ViewerToolStrip` owns views/detail/explode.
+`usePatternTools` owns 2D modes and shortcuts. `PatternInternalLines` draws autosaved piece-local cm lines in
+canvas and exports; no 3D effect. `patternSeamPairs` exposes existing sewing topology using shared
+`patternEdgeNames`; tests compare identities against `designGarment`. No user-created seams yet.

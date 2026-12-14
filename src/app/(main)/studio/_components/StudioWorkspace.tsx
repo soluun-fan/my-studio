@@ -1,4 +1,4 @@
-import { useCallback } from "react";
+import { useCallback, useState } from "react";
 import { useDictionary } from "@/lib/i18n/useDictionary";
 import type { UndraftedDetail } from "@/types/ai";
 import type { PhotoLook } from "@/types/fabric";
@@ -37,6 +37,7 @@ type StudioWorkspaceProps = {
 
 export default function StudioWorkspace({ initialSpec, initialPrompt, initialLook, showPhoto, photoDetails, restoreSaved, locale }: StudioWorkspaceProps) {
   const t = useDictionary();
+  const [internalLines, setInternalLines] = useState<NonNullable<SavedDesign["internalLines"]>>([]);
   const studio = useStudioState(initialSpec, t.sewing);
   const analyzer = usePromptAnalyzer(studio.spec, studio.setSpec, initialPrompt);
   const canvasView = useCanvasView();
@@ -50,8 +51,8 @@ export default function StudioWorkspace({ initialSpec, initialPrompt, initialLoo
   const { mannequin, changeMannequin, resetAvatar, look, setLook } = useMannequinSettings();
   const selection = usePieceSelection();
   const { setSpec } = studio, { setPicked } = fabric;
-  const restoreDesign = useCallback(({ spec, ...picked }: SavedDesign) => { setSpec(spec); setPicked(picked); }, [setSpec, setPicked]);
-  const saveStatus = useDesignAutosave({ spec: studio.spec, picked: fabric.picked, shouldRestore: restoreSaved, onRestore: restoreDesign });
+  const restoreDesign = useCallback(({ spec, internalLines, ...picked }: SavedDesign) => { setSpec(spec); setPicked(picked); setInternalLines(internalLines ?? []); }, [setSpec, setPicked]);
+  const saveStatus = useDesignAutosave({ spec: studio.spec, picked: fabric.picked, internalLines, shouldRestore: restoreSaved, onRestore: restoreDesign });
   const details = pieceDetails(studio.pattern, selection.selectedPiece);
   const body = useBodyProfile();
   const reference = photo && <PhotoReference photo={photo} details={photoDetails} look={{ spec: studio.spec, fabric: fabric.material, print: fabric.dye.print }} />;
@@ -97,6 +98,7 @@ export default function StudioWorkspace({ initialSpec, initialPrompt, initialLoo
           <div className="relative flex flex-col lg:min-h-0 lg:flex-row lg:divide-x lg:divide-line">
             {viewMode !== "pattern" && <GarmentPanel mannequin={mannequin} look={look} material={material} spec={studio.spec} dye={fabric.dye} tuning={physics.tuning} selection={selection} />}
             <PatternCanvas
+              internalLines={internalLines} onInternalLines={setInternalLines}
               pattern={studio.pattern}
               material={material} spec={studio.spec} onMeasurement={studio.setMeasurement}
               svgRef={exporter.svgRef}

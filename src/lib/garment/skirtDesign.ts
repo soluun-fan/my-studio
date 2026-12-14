@@ -1,3 +1,4 @@
+import { patternEdgeNames } from "./patternEdgeNames";
 import { WAISTBAND_FINISHED_CM } from "@/lib/constants";
 import type { GarmentDesign, GarmentPiece, GarmentSeam } from "@/types/garment";
 import type { Mannequin } from "@/types/mannequin";
@@ -7,7 +8,7 @@ import { patternPieceOf } from "./patternPieceOf";
 import { pieceEdges } from "./pieceEdges";
 import { waistbandOf } from "./waistbandOf";
 
-const PANEL = [{ name: "top" }, { name: "side" }, { name: "side" }, { name: "hem" }];
+
 
 /** A skirt: front and back joined at the sides, hanging from an elastic waistband centred on the waist. */
 export function skirtDesign(spec: GarmentSpec, pattern: DraftedPattern, { landmarks }: Mannequin): GarmentDesign {
@@ -16,7 +17,7 @@ export function skirtDesign(spec: GarmentSpec, pattern: DraftedPattern, { landma
     const piece = patternPieceOf(pattern, id);
     const isFront = id === "skirtFront";
     return {
-      key: id, pieceId: id, edges: pieceEdges(piece, PANEL), finish: "fabric", hems: ["hem"], lines: flatLines(piece),
+      key: id, pieceId: id, edges: pieceEdges(piece, patternEdgeNames(piece)), finish: "fabric", hems: ["hem"], lines: flatLines(piece),
       placement: { round: "trunk", turn: isFront ? 0 : Math.PI, at: { x: 0, y: 0 }, y: seamY, across: isFront ? 1 : -1 },
     };
   });

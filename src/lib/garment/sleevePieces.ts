@@ -1,14 +1,11 @@
+import { patternEdgeNames } from "./patternEdgeNames";
 import type { GarmentDesign, GarmentPiece, GarmentSeam } from "@/types/garment";
 import type { Mannequin } from "@/types/mannequin";
 import type { DraftedPattern } from "@/types/pattern";
 import { flatLines } from "./flatLines";
 import { pieceEdges } from "./pieceEdges";
 
-const SLEEVE = [
-  { name: "capBack", isBackwards: true, split: ["capBackTop", "capBackLow"] as [string, string] },
-  { name: "capFront", split: ["capFrontTop", "capFrontLow"] as [string, string] },
-  { name: "underarmFront" }, { name: "hem" }, { name: "underarmBack", isBackwards: true },
-];
+
 /** The cap's top starts this far (m) outside the garment's shoulder tip, for the threads to pull in. */
 const OUTSIDE_TIP = 0.02;
 
@@ -24,7 +21,7 @@ export function sleevePieces(pattern: DraftedPattern, { arms }: Mannequin, front
     // The arm's outside lies a radius off its axis; where that passes the shoulder tip, the cap begins.
     const outsideX = Math.abs(joint.x) + radii.deltoid * Math.hypot(down.y, down.z);
     pieces.push({
-      key, pieceId: "sleeve", edges: pieceEdges(piece, SLEEVE), finish: "fabric", hems: ["hem"], lines: flatLines(piece),
+      key, pieceId: "sleeve", edges: pieceEdges(piece, patternEdgeNames(piece)), finish: "fabric", hems: ["hem"], lines: flatLines(piece),
       placement: { round: side === 1 ? "armLeft" : "armRight", turn: 0, at: { x: 0, y: 0 }, y: (tipX + OUTSIDE_TIP - outsideX) / Math.abs(down.x), across: 1 },
     });
     for (const part of ["Top", "Low"]) {

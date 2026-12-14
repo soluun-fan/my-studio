@@ -422,3 +422,17 @@ The owner: folds, density and above all the look are not like real garments. Com
 - In use: the deel's stand collar is interfaced at 2.5× (`deelCollarPiece`); it stands closer to the neck instead of flaring at the front.
   4× and 8× pushed it through the neckline (14–24 crossings in `tests/garment/deel.test.ts`). No tee piece uses either yet.
 - Still failing before and after: "no cloth passes through cloth: in the tee, in the trousers, or between them" (scorecard is 23/23).
+
+## CLO workflow step 1: toolbars and 2D inspection (2026-12-14)
+
+- Horizontal 3D toolbar: Select/Move, labelled simulation controls, Pin (manual runs only) and Remove pins.
+  Clicking cloth selects it; separate-pieces remains in the side strip. Fit-map and underneath controls sit below.
+- Pattern tools: Select (V/Esc), Internal line (I), Sew (S); point tools remain disabled until step 3.
+  Internal lines store local cm, survive autosave and remain in SVG/A4 print exports; they do not affect 3D.
+  Sew inspects the draft's existing pairs, connectors, lengths and difference. Creating seams is out of scope.
+- `patternSeamPairs` shares edge naming with garment designs. Its seam identities match tee/dress/skirt/pants designs.
+- Checks: typecheck/lint pass; sewing-tools + hem-handle tests 13/13. Chromium en/mn: create/restore/delete line,
+  seam selection and Esc pass (`scripts/checks/studioTools.mjs`, screenshots `shots/clo-step1/`).
+  Screenshots exposed small seam text and overlapping Underneath/status; both corrected. Toolbar uses more vertical space.
+- Local port 3000 serves another app (login redirect); this workspace is tested on 3001.
+  `studioShots` had a pre-existing ambiguous Material selector (two controls); it now uses the first match.

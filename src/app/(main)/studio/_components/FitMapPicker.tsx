@@ -15,7 +15,7 @@ export default function FitMapPicker({ map, reading, isLive, onChange }: FitMapP
     stretch: (reading.stretch * 100).toFixed(1), limit: Math.round(reading.limit * 100).toString(), pressure: Math.round(reading.pressure).toString(),
   };
   return (
-    <div className="absolute top-16 left-3 z-10 flex flex-col items-start gap-2">
+    <div className="absolute bottom-16 left-3 z-10 flex flex-col items-start gap-2">
       <button type="button" onClick={() => onChange(map ? null : "stretch")} aria-pressed={map !== null} className={button(map !== null)}>
         <Thermometer className="size-4" aria-hidden />
         {t.title}

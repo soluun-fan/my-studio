@@ -1,3 +1,4 @@
+import { patternEdgeNames } from "./patternEdgeNames";
 import { WAISTBAND_FINISHED_CM } from "@/lib/constants";
 import { crotchHeight } from "@/lib/mannequin/crotchHeight";
 import type { GarmentDesign, GarmentPiece, GarmentSeam } from "@/types/garment";
@@ -8,7 +9,7 @@ import { patternPieceOf } from "./patternPieceOf";
 import { pieceEdges } from "./pieceEdges";
 import { waistbandOf } from "./waistbandOf";
 
-const LEG = [{ name: "top" }, { name: "side" }, { name: "hem" }, { name: "inseam" }, { name: "crotch" }];
+
 /** Gap (m) left at the centre between the two legs' crotch points. */
 const BETWEEN = 0.005;
 /** Trousers hang with their crotch this far (m) below the body's. */
@@ -22,7 +23,7 @@ export function pantsDesign(spec: GarmentSpec, pattern: DraftedPattern, { landma
   const pieces = (["pantsFront", "pantsBack"] as const).flatMap((id) => (["Left", "Right"] as const).map((side): GarmentPiece => {
     const piece = patternPieceOf(pattern, id);
     const isRight = side === "Right", isFront = id === "pantsFront";
-    const edges = pieceEdges(piece, LEG, isRight);
+    const edges = pieceEdges(piece, patternEdgeNames(piece), isRight);
     // The crotch points stand past the centre: the legs start far enough apart for them not to overlap.
     const reach = Math.max(...edges.flatMap((edge) => edge.points.map(({ x }) => (isRight ? x : -x)))) + BETWEEN;
     return {

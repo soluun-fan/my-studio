@@ -54,3 +54,9 @@ comparison checked.
 9. **Trims** (buttons, zip) and **DXF / tech pack** export.
 
 The 2D and studio UI can be redesigned in parallel with steps 1–5: none of them changes the screen.
+
+### Studio workflow, step 1 (2026-12-14)
+
+Built: separate horizontal 3D/2D toolbars; Select/Move no longer explodes pieces; simulation and pins share the 3D bar.
+2D internal lines are autosaved and exported (no 3D effect). Sew shows existing pairs, lengths and differences;
+user-created seams remain missing. Point/curve tools are reserved for step 3. See handoff for checks and limits.
