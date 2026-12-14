@@ -18,7 +18,7 @@ const LONGEST_DRAPE = 90_000;
 
 const folder = path.resolve("shots", label);
 await mkdir(folder, { recursive: true });
-const browser = await chromium.launch({ channel: "chromium", args: ["--use-angle=metal", "--enable-gpu", "--ignore-gpu-blocklist"] });
+const browser = await chromium.launch({ channel: "chrome", args: ["--use-angle=metal", "--enable-gpu", "--ignore-gpu-blocklist"] });
 const context = await browser.newContext({ viewport: { width: 1180, height: 860 } });
 await context.addCookies([{ name: "locale", value: "en", url: base }]);
 // A browser that has already answered "who is it for", so the first-visit dialog does not cover the studio.

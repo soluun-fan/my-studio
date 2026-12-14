@@ -3,7 +3,7 @@ import { resamplePolyline } from "@/lib/drape/resamplePolyline";
 import type { GarmentPiece } from "@/types/garment";
 import type { Point } from "@/types/pattern";
 
-type ConstructionLine = { name: string; points: Point[]; angle?: number; rigidity?: number };
+type ConstructionLine = { name: string; points: Point[]; angle?: number; rigidity?: number; strength?: number };
 
 /** A sewn dart's pressed intake has a crease, but its two legs remain separate material points. */
 const DART_RIGIDITY = 0.002;
@@ -28,6 +28,7 @@ export function constructionLines(piece: GarmentPiece, spacing: number): Constru
       points: resamplePolyline(fold.points, Math.max(1, Math.ceil(polylineLength(fold.points) / spacing))),
       angle: fold.angle,
       rigidity: fold.rigidity,
+      strength: fold.strength,
     });
   }
   return lines;

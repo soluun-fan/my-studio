@@ -19,7 +19,8 @@ const area = (corners: Float64Array, t: number) => {
 };
 
 /**
- * Every edge shared by two triangles becomes a bending hinge, flat at rest. Its compliance follows discrete shells
+ * Every edge shared by two triangles becomes a bending hinge, flat at rest unless a fold (a pressed line or a folded
+ * seam) gives it an angle, and a fold's strength multiplies its stiffness. Its compliance follows discrete shells
  * (Grinspun et al. 2003): stiffness ∝ B·|e|² / (A₁ + A₂) for bending rigidity B (N·m), so it does not depend on how
  * fine the mesh is. `rigidity(a, b)` gives B along the edge (more plies are stiffer).
  */
@@ -42,7 +43,7 @@ export function drapeHinges(mesh: DrapeMesh, rigidity: (a: number, b: number) =>
       // is too ill-defined to read a bend from), so it is capped.
       const shape = Math.min(MAX_SHAPE, (length * other.length) / (area(corners, t) + area(corners, other.t) || 1e-12));
       const fold = folds.get(key);
-      const stiffness = BEND_SCALE * (fold?.rigidity ?? rigidity(a, b)) * shape;
+      const stiffness = BEND_SCALE * (fold?.rigidity ?? rigidity(a, b)) * (fold?.strength ?? 1) * shape;
       hinges.a.push(a); hinges.b.push(b); hinges.c.push(other.opposite); hinges.d.push(opposite);
       hinges.compliance.push(1 / Math.max(stiffness, 1e-12));
       angles.push(fold?.angle ?? 0);

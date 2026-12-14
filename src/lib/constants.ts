@@ -120,6 +120,14 @@ export const HEM_TURN = 0.025;
  */
 export const DRAPE_SUBSTEP = 1 / 720;
 export const DRAPE_SECONDS = 2;
+/** Hinge stiffness multiplier of a fold at strength 100; strength 0–100 runs from 1 (the fabric alone) to this. */
+export const FOLD_STRENGTH_MAX_FACTOR = 12;
+/** Bending stiffness multiplier of a strengthened (interfaced) piece. */
+export const STRENGTHEN_BEND_FACTOR = 4;
+/** Neckband ↔ neckline seam on the tee: the band turns up from the body to stand round the neck (found by experiment, 2026-12-14:
+ * on jersey 120° at 60 lifts its top edge about 0.5 mm and it stays on the neck; more strength saturates near 1 mm, as the
+ * rib's own pull already holds it there). */
+export const NECKBAND_SEAM_FOLD = { angleDeg: 120, strength: 60 };
 /** First part of the drape, in which pieces are eased from their arrangement to pattern size ("sewing"); not shown. */
 export const DRAPE_SEWING_SECONDS = 0.4;
 
