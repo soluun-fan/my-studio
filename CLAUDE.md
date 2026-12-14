@@ -15,7 +15,7 @@ npm run dev         # http://localhost:3000 (/ = home, /studio = the app)
 npm run lint        # eslint . (fails on any rule break below)
 npm run typecheck   # tsc --noEmit
 npm run build       # production build; run all of these before finishing
-npm test            # Vitest: tests/{dress,deel,pattern,garment,drape,cloth,body}
+npm test            # Vitest: tests/{dress,deel,pattern,garment,drape,cloth,body,home}
 npx vitest run tests/drape/drape.test.ts -t "jersey"   # one file / one test
 npm run shots -- <label> [url]   # tee screenshots into shots/<label>/ (app must be running)
 ```
@@ -37,6 +37,8 @@ The engine has automated tests in `tests/drape`, `tests/garment` and `tests/clot
   That experiment diverged beside the ruffle band. `hashTriangles` now rejects nonfinite or excessively large triangles promptly.
 - **Deel (`/studio?garment=deel`):** `src/lib/deel/` drafts the base block from the 9th and 11th grade textbooks. Read
   `docs/drafting/deel.md` (the method in code) and `docs/drafting/deel-textbooks.md` (everything the books say) before changing it.
+  `draftDeel(input)` (mm) → quarter block (A = 0,0, x to the sleeve, y down) plus named points, guides and checks;
+  `deelInputSchema` holds the limits. `tests/garment/deel.test.ts` drapes the deel and takes ~90 s per run.
 - **Mannequin:** `buildMannequin` and `clothFormOf` use the same fitted body surface for display and collision. A body's
   heads and hair (`drawnHeads`, `headHair`; four looks) are drawn only: cloth never meets them.
 - **Server simulation:** `getDrapedGarment` → `DrapeWorkerPool` → `drapeWorker`; the browser receives finished and flat geometry.
@@ -59,12 +61,13 @@ The engine has automated tests in `tests/drape`, `tests/garment` and `tests/clot
   the garment's colour, sent as body positions (`hemRung`/`hemShare`/`sleeveAt`) that the studio turns into cm on the wearer's
   figure. `npm run eval:render` + `npm run eval:photos` measure it (results in `evals/results/`). The home photo card now opens
   the deel only (`useDeelPhoto`); the tee/dress pixel scan and review are not reachable from home until it is wired back.
+  In the studio (Describe → "From a photo", `usePhotoTryOn`) the first reading only dresses the model; the pattern stays held
+  (`PatternHold`) until a picture of the finished drape and the photo go to `/api/check-tee-try-on` (`checkTryOn`) and the
+  corrected reading comes back (D-42). The try-on is our sewn drape, never a generated image.
 - **i18n**: Mongolian is the default. The locale is in the `locale` cookie (`setLocale` server action). Dictionaries
   live in `src/lib/i18n/{mn,en}/`, typed by `Dictionary` in `src/types/i18n.ts`. Server components use
   `getLocale`/`getDictionary`; client components use `useDictionary` under `DictionaryProvider`. Add every new UI
   string to both languages. `constants.ts` holds numbers only, no labels.
-- **Deel** (`src/lib/deel/`, mm, from `docs/drafting/deel.md`): `draftDeel(input)` → quarter block (A = 0,0, x to the
-  sleeve, y down) plus named points, guides and checks; `deelInputSchema` holds the limits. Opened at `/studio?garment=deel`.
 - **Landing page** (`(main)/(home)/`, "The Fold"): its own editorial palette, `.uran.light.atelier` in `src/app/atelier.css`
   (ivory/ink/gold/heritage red; `.night` for dark bands) plus a display serif and mono (`src/lib/fonts/atelierFonts.ts`).
   All its drawings come from `draftDeel` + `_features/deelShapes.ts`, never hand-drawn shapes; the measure demo calls the
@@ -84,6 +87,9 @@ The engine has automated tests in `tests/drape`, `tests/garment` and `tests/clot
   drape, its sleeves cut in one with the body (tubes from beside the neck, along the shoulder fold, down the arm). The studio
   shows it at once while its cloth drape runs (~90 s; the pool's stuck limit is 300 s), and the whole pieces (`deelPieceSheet`)
   beside the block. Arm capsules include the hand and fingers, so a long sleeve falls over the hand instead of through it.
+  A home photo also runs the deel reader (`readDeelStyle` → `deelStyleOf` → `DeelStyle`: flare, fitted, band cuff, collar, sash,
+  length, trim colour from the pixels), carried in the studio link (`deelStyleParams` / `readDeelStyleParams`): the first entries,
+  the trim on collar and cuffs, and a sash (`sashRingMesh`) on both the preview and the drape. The drape has no band cuffs yet.
 - **Theming** (studio, dress, deel): one pro-CAD palette: colour tokens are CSS variables on `.uran.light` (bright,
   default) / `.uran` alone (dark graphite) in `src/app/globals.css` (`--app`, `--surface`/`-2`/`-3`, `--ink`, logo-pink `--accent` (dark plum `--accent-ink` text on it, deeper rose `--accent-strong` for pink text),
   `--select`, `--ok`/`--warn`/`--bad`, `--piece-1..5`). Use them (e.g. `bg-accent`, `var(--ink)`) rather than raw

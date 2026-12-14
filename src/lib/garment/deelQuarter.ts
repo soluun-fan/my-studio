@@ -17,8 +17,10 @@ export type DeelQuarter = {
   arm: Point[];
   side: Point[];
   hem: Point[];
+  /** The top of the centre line, F → 3 cm down, on both fronts: buttoned together so the энгэр closes under the collar. */
+  neckTab: Point[];
   centreInner: Point[];
-  /** Outer front opening: F → З down the centre, З → З1, the button's place З1 → 1 cm below, and on down and round to C2. */
+  /** Outer front opening: below the neck tab, F → З down the centre, З → З1, the button's place З1 → 1 cm below, and on down and round to C2. */
   engerCentre: Point[];
   engerTop: Point[];
   button: Point[];
@@ -27,6 +29,8 @@ export type DeelQuarter = {
 
 /** The button sits on this much (m) of the opening below З1. */
 const BUTTON = 0.01;
+/** The collar button holds the fronts together this far (m) down the centre from the neck. */
+const NECK_TAB = 0.03;
 
 const metres = (points: Point[]) => points.map(({ x, y }) => ({ x: x / 1000, y: y / 1000 }));
 const distinct = (points: Point[]) => points.filter((point, k) => k === 0 || Math.hypot(point.x - points[k - 1].x, point.y - points[k - 1].y) > 1e-9);
@@ -52,6 +56,7 @@ export function deelQuarter(draft: DeelDraft, splitX: number): DeelQuarter {
   const S = { x: splitX * 1000, y: 0 };
   const below = Math.min(P.Z1.y + BUTTON * 1000, draft.enger[2]?.y ?? P.Z1.y + BUTTON * 1000);
   const Z1b = { x: P.Z1.x, y: below };
+  const Fb = { x: F.x, y: F.y + NECK_TAB * 1000 };
   return {
     neckFront: metres(distinct(draft.frontNeck)),
     neckBack: metres(distinct(draft.backNeck)),
@@ -63,8 +68,9 @@ export function deelQuarter(draft: DeelDraft, splitX: number): DeelQuarter {
     arm: metres([S, curve[atC3]]),
     side: metres(distinct(outline.slice(atH, atC2 + 1).reverse())),
     hem: metres(distinct(outline.slice(1, atH + 1).reverse())),
-    centreInner: metres([F, P.B]),
-    engerCentre: metres([F, P.Z]),
+    neckTab: metres([F, Fb]),
+    centreInner: metres([Fb, P.B]),
+    engerCentre: metres([Fb, P.Z]),
     engerTop: metres([P.Z, P.Z1]),
     button: metres([P.Z1, Z1b]),
     engerLow: metres(distinct([Z1b, ...draft.enger.slice(2)])),

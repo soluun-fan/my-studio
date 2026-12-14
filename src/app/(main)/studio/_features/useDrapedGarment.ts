@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { requestWearer } from "@/lib/garment/requestWearer";
 import type { DrapedGarment, DrapeRequest } from "@/types/drape";
 import type { FabricId } from "@/types/fabric";
@@ -39,7 +39,8 @@ export function useDrapedGarment(spec: GarmentSpec, fabric: FabricId, mannequin:
         coming.catch(() => undefined);
         const body = await fetchMannequin(requestWearer(fitting));
         if (signal.aborted) return;
-        setShown((current) => (current?.garment ? current : { ...fitting, body, garment: null }));
+        // A deel is shown at once at its new measurements (the parametric preview) rather than as the stale drape.
+        setShown((current) => (current?.garment && (!spec.deel || (current.spec === spec && current.mannequin === mannequin)) ? current : { ...fitting, body, garment: null }));
         const garment = await coming;
         if (signal.aborted) return;
         setShown({ ...fitting, body, garment });
@@ -52,7 +53,10 @@ export function useDrapedGarment(spec: GarmentSpec, fabric: FabricId, mannequin:
   }, [spec, fabric, mannequin, construction, under, attempt]);
 
   const hasFailed = isAsked(failed);
-  const retry = () => { setFailed(null); setAttempt((count) => count + 1); };
+  const retry = useCallback(() => { setFailed(null); setAttempt((count) => count + 1); }, []);
   const isFitting = !(isAsked(shown) && shown?.garment) && !hasFailed;
-  return { scene: shown ?? { spec, mannequin, body: null, garment: null }, isFitting, hasFailed, retry };
+  // Until the new body arrives, a deel's changed measurements already show on the last body (no stale drape).
+  const isStaleDeel = Boolean(spec.deel) && shown !== null && (shown.spec !== spec || shown.mannequin !== mannequin);
+  const scene = shown && isStaleDeel ? { ...shown, spec, garment: null } : shown;
+  return { scene: scene ?? { spec, mannequin, body: null, garment: null }, isFitting, hasFailed, retry };
 }

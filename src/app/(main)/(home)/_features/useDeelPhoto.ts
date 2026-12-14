@@ -7,13 +7,14 @@ import { studioDeelHref } from "@/lib/pattern/studioDeelHref";
 import { keepStudioPhoto } from "@/lib/photo/keepStudioPhoto";
 import { photoColours } from "@/lib/photo/photoColours";
 import { postAiRequest } from "@/lib/photo/postAiRequest";
+import { readDeelStyle } from "@/lib/photo/readDeelStyle";
 import { usePhotoFile } from "@/lib/photo/usePhotoFile";
 import type { AiErrorCode, TeePhotoReading } from "@/types/ai";
 
 type Status = "idle" | "reading" | "opening";
 
 /**
- * Home "picture → deel pattern" card: the AI reads the picture's garment, fabric and colours, and the studio's deel opens in them,
+ * Home "picture → deel pattern" card: the AI reads the picture's garment, fabric and colours and the deel's design, and the studio's deel opens in them,
  * asking for the measurements first. A picture of something else stops with a link to a deel in the same colours.
  */
 export function useDeelPhoto() {
@@ -45,6 +46,8 @@ export function useDeelPhoto() {
     const controller = new AbortController();
     request.current = controller;
     setStatus("reading");
+    // The deel's own reader runs alongside: collar, cuff, sash, length and trim, so the studio's deel looks like the photo.
+    const style = readDeelStyle(picture, controller.signal);
     const result = await postAiRequest<{ reading: TeePhotoReading }>("/api/analyse-tee-photo", form, controller.signal);
     if (request.current !== controller) return;
     if (!result.ok) {
@@ -53,9 +56,9 @@ export function useDeelPhoto() {
       return;
     }
     const { reading } = result.data;
-    const [colours, isKept] = await Promise.all([photoColours(picture, reading.garmentBox), keepStudioPhoto(picture)]);
+    const [colours, isKept, deelStyle] = await Promise.all([photoColours(picture, reading.garmentBox), keepStudioPhoto(picture), style]);
     if (request.current !== controller) return;
-    const href = studioDeelHref(readingToLook(reading, colours), isKept);
+    const href = studioDeelHref(readingToLook(reading, colours), isKept, deelStyle);
     if (reading.garment !== "deel") {
       setStatus("idle");
       return setNotDeelHref(href);

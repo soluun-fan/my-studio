@@ -16,6 +16,7 @@ import { useDeelInput } from "../_features/useDeelInput";
 import { useFabricChoice } from "../_features/useFabricChoice";
 import { useMannequinSettings } from "../_features/useMannequinSettings";
 import { usePatternExport } from "../_features/usePatternExport";
+import { usePhotoTryOn } from "../_features/usePhotoTryOn";
 import { usePieceSelection } from "../_features/usePieceSelection";
 import { usePromptAnalyzer } from "../_features/usePromptAnalyzer";
 import { useStudioGarment } from "../_features/useStudioGarment";
@@ -28,6 +29,7 @@ import GarmentPanel from "./GarmentPanel";
 import MeasureDialog from "./MeasureDialog";
 import PatternCanvas from "./PatternCanvas";
 import PhotoReference from "./PhotoReference";
+import PhotoTryOn from "./PhotoTryOn";
 import PieceDetailPanel from "./PieceDetailPanel";
 import StudioHeader from "./StudioHeader";
 import StudioSidebar from "./StudioSidebar";
@@ -46,18 +48,16 @@ export default function StudioWorkspace({ initialSpec, initialPrompt, initialLoo
   const theme = useTheme();
   const { viewMode, setViewMode } = useViewMode();
   const fabric = useFabricChoice(initialLook);
-  const photo = useStudioPhoto(showPhoto), reference = photo && <PhotoReference photo={photo} details={photoDetails} look={{ spec: studio.spec, fabric: fabric.material, print: fabric.dye.print }} />;
+  const photo = useStudioPhoto(showPhoto);
   const { material, setMaterial } = fabric;
   const { mannequin, changeMannequin, look, setLook } = useMannequinSettings();
   const selection = usePieceSelection();
   const { setSpec } = studio, { setPicked } = fabric;
-  const restoreDesign = useCallback(
-    ({ spec, ...picked }: SavedDesign) => {
-      setSpec(spec);
-      setPicked(picked);
-    },
-    [setSpec, setPicked],
-  );
+  const restoreDesign = useCallback(({ spec, ...picked }: SavedDesign) => { setSpec(spec); setPicked(picked); }, [setSpec, setPicked]);
+  // Studio AI from a photo: the model wears the garment first, and the pattern is held back until the try-on is checked.
+  const tryOn = usePhotoTryOn(studio.spec, setSpec, fabric, () => viewMode === "pattern" && setViewMode("split"));
+  const shownPhoto = tryOn.photoUrl ?? photo, shownDetails = tryOn.photoUrl ? tryOn.details : photoDetails;
+  const reference = shownPhoto && <PhotoReference photo={shownPhoto} details={shownDetails} look={{ spec: studio.spec, fabric: fabric.material, print: fabric.dye.print }} />;
   const saveStatus = useDesignAutosave({ spec: studio.spec, picked: fabric.picked, shouldRestore: restoreSaved, onRestore: restoreDesign });
   const details = pieceDetails(studio.pattern, selection.selectedPiece);
   const body = useBodyProfile();
@@ -78,8 +78,8 @@ export default function StudioWorkspace({ initialSpec, initialPrompt, initialLoo
           viewMode={viewMode}
           onViewMode={setViewMode}
           onToggleTheme={theme.toggleTheme}
-          onDownloadSvg={garment.isDeel ? saveDeelSvgs : exporter.saveSvg}
-          onPrint={garment.isDeel ? undefined : exporter.savePdf}
+          onDownloadSvg={garment.isDeel ? saveDeelSvgs : tryOn.isHoldingPattern ? () => undefined : exporter.saveSvg}
+          onPrint={garment.isDeel || tryOn.isHoldingPattern ? undefined : exporter.savePdf}
         />
         {garment.isDeel ? (
           <DeelWorkspace
@@ -106,6 +106,7 @@ export default function StudioWorkspace({ initialSpec, initialPrompt, initialLoo
                 dye={fabric.dye}
                 colourways={fabric.colourways}
                 analyzer={analyzer}
+                tryOnCard={<PhotoTryOn {...tryOn} />}
                 wearer={body.profile?.wearer ?? null}
                 onKind={garment.chooseGarment}
                 onMeasurement={studio.setMeasurement}
@@ -115,16 +116,10 @@ export default function StudioWorkspace({ initialSpec, initialPrompt, initialLoo
                 pieceCard={details && <PieceDetailPanel details={details} onClose={() => selection.selectPiece(null)} />}
               />
               <div className="relative flex flex-col lg:min-h-0 lg:flex-row lg:divide-x lg:divide-line">
-                {viewMode !== "pattern" && <GarmentPanel mannequin={mannequin} look={look} material={material} spec={studio.spec} dye={fabric.dye} selection={selection} />}
+                {viewMode !== "pattern" && <GarmentPanel mannequin={mannequin} look={look} material={material} spec={studio.spec} dye={fabric.dye} selection={selection} tryOnShot={tryOn.shot} onDrapeFailed={tryOn.reportDrape} />}
                 <PatternCanvas
-                  pattern={studio.pattern}
-                  material={material}
-                  svgRef={exporter.svgRef}
-                  message={exporter.message}
-                  isHidden={viewMode === "3d"}
-                  view={canvasView}
-                  selectedPiece={selection.selectedPiece}
-                  onSelectPiece={selection.selectPiece}
+                  pattern={studio.pattern} material={material} svgRef={exporter.svgRef} message={exporter.message} isHidden={viewMode === "3d"}
+                  isHeld={tryOn.isHoldingPattern} view={canvasView} selectedPiece={selection.selectedPiece} onSelectPiece={selection.selectPiece}
                 />
                 {reference}
               </div>

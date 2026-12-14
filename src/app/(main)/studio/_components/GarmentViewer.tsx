@@ -10,6 +10,7 @@ import { NeutralToneMapping } from "three";
 import { FABRIC_PRESETS } from "@/lib/cloth/fabricPresets";
 import { VIEWER } from "@/lib/constants";
 import { wearerOf } from "@/lib/garment/wearerOf";
+import type { DeelStyle } from "@/types/deelPattern";
 import type { DrapedGarment, DrapeRequest } from "@/types/drape";
 import type { CameraView, FitMap, FitReading, MannequinLook, MannequinSettings } from "@/types/garment3d";
 import type { MannequinMesh } from "@/types/mannequin";
@@ -20,6 +21,7 @@ import type { LiveClothLink } from "../_features/LiveClothLink";
 import { useFabricTextures } from "../_features/useFabricTextures";
 import CameraRig from "./CameraRig";
 import DeelPreviewModel from "./DeelPreviewModel";
+import DeelSash from "./DeelSash";
 import DepthShading from "./DepthShading";
 import PictureFrame from "./PictureFrame";
 import Turntable from "./Turntable";
@@ -52,6 +54,10 @@ type GarmentViewerProps = {
   /** While on, the camera goes once round the garment and films it; the film goes to `onFilmed`. */
   isFilming: boolean;
   onFilmed: (video: Blob | null, type: string) => void;
+  /** A picture asked for the photo try-on (one per key), taken of the finished drape and sent to `onTaken`. */
+  shot?: { key: number; onTaken: (picture: Blob | null) => void } | null;
+  /** A deel's look read from a photo: trim colour on the collar, a sash, band cuffs. */
+  deelStyle?: DeelStyle | null;
 };
 
 const lowestY = (position: number[]) => { let low = Infinity; for (let i = 1; i < position.length; i += 3) low = Math.min(low, position[i]); return Math.max(0, low); };
@@ -71,8 +77,11 @@ export default function GarmentViewer(props: GarmentViewerProps) {
   }, [spec, below, kind]);
   // Drawn while the server drapes the first garment, not after it.
   const cloth = useFabricTextures(FABRIC_PRESETS[material].weave, dye);
-  // Bands are knitted plain, in the cloth's colour.
-  const rib = useFabricTextures("rib", { ...dye, print: "plain" });
+  // Bands are knitted plain, in the cloth's colour; a deel's collar takes the photo's trim colour.
+  const rib = useFabricTextures("rib", { ...dye, hex: props.deelStyle?.trimHex ?? dye.hex, print: "plain" });
+  const style = props.deelStyle ?? null;
+  // The sash goes round the draped trunk only, never the sleeves or the collar.
+  const trunkCloth = useMemo(() => (garment && style?.sash ? garment.parts.filter(({ pieceId }) => !/Sleeve|Collar/.test(pieceId)).map(({ position }) => position) : null), [garment, style]);
   const controls = useRef<ComponentRef<typeof OrbitControls>>(null);
   const centerY = (frame.topY + frame.bottomY) / 2;
   // A body mid-stride keeps its hips where they were, so its feet are lifted, and a body of its own height stands where its feet
@@ -80,6 +89,8 @@ export default function GarmentViewer(props: GarmentViewerProps) {
   const floorY = useMemo(() => ((pose === "walking" || height) && kind === "body" && body ? lowestY(body.position) : 0), [pose, height, kind, body]);
   const isDetail = view === "detail" && !props.isExploded;
   const [answered, setAnswered] = useState(0);
+  const [shotTaken, setShotTaken] = useState<number | null>(null);
+  const { shot } = props;
 
   return (
     <Canvas
@@ -91,6 +102,7 @@ export default function GarmentViewer(props: GarmentViewerProps) {
       <StudioLights />
       {props.isFilming && <Turntable controls={controls} onDone={props.onFilmed} />}
       {props.pictureAsk > answered && <PictureFrame isDrawn={!props.isExploded && !props.fitMap} onTaken={(picture) => { setAnswered(props.pictureAsk); props.onPicture(picture); }} />}
+      {shot && shot.key !== shotTaken && <PictureFrame isDrawn={!props.isExploded && !props.fitMap} onTaken={(picture) => { setShotTaken(shot.key); shot.onTaken(picture); }} />}
       {/* Pieces laid flat and the tightness map must show their own colours only. */}
       {!props.isExploded && !props.fitMap && <DepthShading />}
 
@@ -109,7 +121,8 @@ export default function GarmentViewer(props: GarmentViewerProps) {
           onPick={props.onPick}
         />
       )}
-      {!live && !garment && spec.deel && body && <DeelPreviewModel deel={spec.deel} body={body} colour={dye.hex} />}
+      {!live && !garment && spec.deel && body && <DeelPreviewModel deel={spec.deel} body={body} colour={dye.hex} style={style} />}
+      {!live && !props.isExploded && trunkCloth && body && <DeelSash clouds={trunkCloth} waistY={body.landmarks.waistY} colour={style?.trimHex ?? null} />}
       {!live && garment?.under && scene.under && !props.isExploded && <UnderGarmentModel parts={garment.under} spec={scene.under.spec} isInspecting={isDetail} />}
       <group position-y={floorY}>
         <StudioFloor />

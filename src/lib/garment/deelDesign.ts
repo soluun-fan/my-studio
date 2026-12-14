@@ -43,6 +43,8 @@ export function deelDesign(spec: GarmentSpec, mannequin: Mannequin): GarmentDesi
     seam([O, "sideLeft"], [B, "sideLeft"]),
     seam([I, "sideRight"], [B, "sideRight"]),
     seam([O, "sideRight"], [B, "sideRight"]),
+    // The collar's button: the fronts' centre edges, 3 cm down from the neck, so the collar and the энгэр close at the front.
+    seam([O, "neckTab"], [I, "neckTab"]),
     // No tack at З1 yet: sewn onto the inner front's middle, it fought the cloth-on-cloth contact and flung the cloth away.
     // The underarm button is where the opening meets the side seam (C2). DECISION(D-32).
     ...collar.seams,

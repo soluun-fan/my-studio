@@ -44,8 +44,10 @@ export function deelBodies(q: DeelQuarter): GarmentPiece[] {
     walkedEdge("button", mirrored(q.button), true),
     walkedEdge("engerTop", mirrored(q.engerTop), true),
     walkedEdge("engerCentre", mirrored(q.engerCentre), true),
+    walkedEdge("neckTab", mirrored(q.neckTab), true),
   ];
   const inner = [
+    walkedEdge("neckTab", mirrored(q.neckTab)),
     walkedEdge("centre", mirrored(q.centreInner)),
     walkedEdge("hem", reversed(mirrored(q.hem))),
     ...rightEdges(q),

@@ -37,6 +37,15 @@ export type DeelPattern = {
 /** What the photo changes in the pattern: hem flare (cm, null = the source's demo value), a band cuff, a stand collar. */
 export type DeelDesign = { hemFlare: number | null; cuffBand: boolean; collar: boolean };
 
+/** How long a deel is in a photo, by where its hem falls. */
+export type DeelLengthClass = "ankle" | "mid_calf" | "knee" | "above_knee";
+
+/**
+ * What a photo shows of a deel's design, carried to the studio so the 3D deel looks like it: the pattern's design choices, a
+ * fitted waist, a sash, how long it is and a contrasting trim colour (collar and cuffs). Never sizes: those are the wearer's.
+ */
+export type DeelStyle = DeelDesign & { fitted: boolean; sash: boolean; length: DeelLengthClass | null; trimHex: string | null };
+
 /** Fabric colours sampled from the photo (hex): the main cloth and, if there is one, a contrasting trim. */
 export type DeelColours = { main: string; accent: string | null };
 

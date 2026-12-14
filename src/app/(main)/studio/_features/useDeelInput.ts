@@ -1,15 +1,37 @@
 "use client";
 
+import { useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
 import { DEEL_DEMO_INPUT } from "@/lib/deel/deelDemoInput";
 import { deelInputSchema } from "@/lib/deel/deelInputSchema";
 import { draftDeel } from "@/lib/deel/draftDeel";
 import type { DeelInput, DeelMeasurementsCm, DeelOptions } from "@/types/deel";
+import type { DeelStyle } from "@/types/deelPattern";
+import { deelLengthOf } from "./deelLengthOf";
+import { readDeelStyleParams } from "./readDeelStyleParams";
 
-/** What the wearer typed, the last entries that passed the schema (`valid`, the same object until they change), and the deel drafted from those. */
+/** Height (cm) a photo's named length is first measured on, until the wearer's own measurements are typed. */
+const FIRST_HEIGHT = 165;
+
+/** The demo entries with what a photo's deel shows: its flare, fitted waist and length. */
+const styledInput = (style: DeelStyle | null): DeelInput => {
+  if (!style) return DEEL_DEMO_INPUT;
+  const { measurements, options } = DEEL_DEMO_INPUT;
+  return {
+    measurements: { ...measurements, length: style.length ? deelLengthOf(style.length, FIRST_HEIGHT) : measurements.length },
+    options: { ...options, hemFlare: style.hemFlare ?? options.hemFlare, fittedWaist: style.fitted || options.fittedWaist },
+  };
+};
+
+/**
+ * What the wearer typed, the last entries that passed the schema (`valid`, the same object until they change), the deel drafted
+ * from those, and the style a photo link carries (`style`, null without one), which also sets the first entries.
+ */
 export function useDeelInput() {
-  const [entry, setEntry] = useState<DeelInput>(DEEL_DEMO_INPUT);
-  const [valid, setValid] = useState<DeelInput>(DEEL_DEMO_INPUT);
+  const searchParams = useSearchParams();
+  const [style] = useState(() => readDeelStyleParams(new URLSearchParams(searchParams.toString())));
+  const [entry, setEntry] = useState<DeelInput>(() => styledInput(style));
+  const [valid, setValid] = useState<DeelInput>(entry);
 
   const update = (next: DeelInput) => {
     setEntry(next);
@@ -28,5 +50,5 @@ export function useDeelInput() {
   const draft = useMemo(() => draftDeel(valid), [valid]);
   const isEntryValid = deelInputSchema.safeParse(entry).success;
 
-  return { entry, valid, draft, isEntryValid, setMeasurement, setMeasurements, setOption };
+  return { entry, valid, draft, isEntryValid, style, setMeasurement, setMeasurements, setOption };
 }

@@ -14,3 +14,6 @@ export type AiErrorCode = "not_configured" | "bad_image" | "bad_request" | "busy
 export type AiResult<Data> = { ok: true; data: Data } | { ok: false; code: AiErrorCode | "cancelled" };
 
 export type DeelPhotoReading = z.infer<typeof deelPhotoReadingSchema>;
+
+/** What a vision model is asked: the system prompt, the zod schema its JSON answer must follow, and the line sent with the images. */
+export type VisionTask = { prompt: string; schema: z.ZodType; ask: string };

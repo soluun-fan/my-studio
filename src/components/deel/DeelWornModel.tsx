@@ -5,7 +5,7 @@ import type { DeelWornMesh } from "@/types/deelFitting";
 import type { DeelColours } from "@/types/deelPattern";
 import PlainMeshObject from "./PlainMeshObject";
 
-/** The parametric worn deel (body, sleeves, collar, band cuffs and the энгэр line) in its fabric colours. */
+/** The parametric worn deel (body, sleeves, collar, band cuffs and the энгэр line) in its fabric colours; collar and cuffs in the trim colour. */
 export default function DeelWornModel({ worn, colours }: { worn: DeelWornMesh; colours: DeelColours }) {
   const trim = colours.accent ?? colours.main;
   return (
@@ -14,7 +14,7 @@ export default function DeelWornModel({ worn, colours }: { worn: DeelWornMesh; c
       {worn.sleeves.map((sleeve, i) => (
         <PlainMeshObject key={i} mesh={sleeve} color={colours.main} roughness={0.5} />
       ))}
-      {worn.collar && <PlainMeshObject mesh={worn.collar} color={colours.main} roughness={0.5} />}
+      {worn.collar && <PlainMeshObject mesh={worn.collar} color={trim} roughness={0.45} />}
       {worn.cuffs.map((cuff, i) => (
         <PlainMeshObject key={i} mesh={cuff} color={trim} roughness={0.45} />
       ))}

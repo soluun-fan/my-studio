@@ -47,7 +47,7 @@ export default async function StudioPage({ searchParams }: StudioPageProps) {
       initialLook={photoLook}
       showPhoto={isPhotoLink && params.photo === "1"}
       photoDetails={isPhotoLink ? readDetailsParam(params.details) : []}
-      restoreSaved={!preset && !linkedSpec}
+      restoreSaved={!preset && !linkedSpec && !photoLook}
       dictionary={dictionary}
       locale={locale}
       construction={params.construction === "ruffle" ? "ruffle" : undefined}

@@ -8,6 +8,7 @@ import { useScrollToPiece } from "../_features/useScrollToPiece";
 import CanvasLegend from "./CanvasLegend";
 import type { FabricId } from "@/types/fabric";
 import FitNote from "./FitNote";
+import PatternHold from "./PatternHold";
 import PatternPieceSvg from "@/components/pattern/PatternPieceSvg";
 import ScaleBar from "./ScaleBar";
 import ZoomControls from "./ZoomControls";
@@ -18,6 +19,8 @@ type PatternCanvasProps = {
   svgRef: RefObject<SVGSVGElement | null>;
   message: ExportMessageKey | null;
   isHidden: boolean;
+  /** Covered while a photo's garment is tried on: its pattern comes only after the try-on is checked. */
+  isHeld?: boolean;
   selectedPiece: PieceId | null;
   onSelectPiece: (piece: PieceId) => void;
   view: {
@@ -77,6 +80,7 @@ export default function PatternCanvas(props: PatternCanvasProps) {
           {t.studio.exportMessages[message]}
         </p>
       )}
+      {props.isHeld && <PatternHold />}
       <CanvasLegend showDimensions={view.showDimensions} onToggleDimensions={view.toggleDimensions} />
       <ZoomControls
         zoom={view.zoom}

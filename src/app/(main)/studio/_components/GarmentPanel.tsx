@@ -1,12 +1,13 @@
 import type { FabricDye, FabricId } from "@/types/fabric";
 import dynamic from "next/dynamic";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { UNDER_GARMENTS } from "@/lib/garment/underGarments";
 import { applyGarmentKind } from "@/lib/pattern/applyGarmentKind";
 import { garmentKind } from "@/lib/pattern/garmentKind";
 import type { UnderKind } from "@/types/drape";
 import { useDictionary } from "@/lib/i18n/useDictionary";
 import type { FitMap, FitReading, MannequinLook, MannequinSettings } from "@/types/garment3d";
+import type { DeelStyle } from "@/types/deelPattern";
 import type { GarmentSpec, PieceId } from "@/types/pattern";
 import { useCameraView } from "../_features/useCameraView";
 import { useDrapedGarment } from "../_features/useDrapedGarment";
@@ -34,6 +35,12 @@ type GarmentPanelProps = {
   mannequin: MannequinSettings;
   look?: MannequinLook;
   construction?: "ruffle";
+  /** A deel's look read from a photo (trim, sash, cuffs), drawn on the 3D deel. */
+  deelStyle?: DeelStyle | null;
+  /** The photo try-on's picture request: taken once the garment is draped on the model, at rest and whole. */
+  tryOnShot?: { key: number; onTaken: (picture: Blob | null) => void } | null;
+  /** Told the drape's retry while the last drape failed, else null, so the photo try-on can say so and retry it. */
+  onDrapeFailed?: (retry: (() => void) | null) => void;
   selection: {
     selectedPiece: PieceId | null;
     isExploded: boolean;
@@ -42,13 +49,14 @@ type GarmentPanelProps = {
   };
 };
 
-export default function GarmentPanel({ spec, dye, material, mannequin, look = "sculpted", selection, construction }: GarmentPanelProps) {
+export default function GarmentPanel({ spec, dye, material, mannequin, look = "sculpted", selection, construction, deelStyle, tryOnShot, onDrapeFailed }: GarmentPanelProps) {
   const t = useDictionary();
   const camera = useCameraView();
   const [underKind, setUnderKind] = useState<UnderKind | null>(null);
   const isTop = garmentKind(spec) === "tee" && !construction;
   const under = useMemo(() => (isTop && underKind ? { spec: applyGarmentKind(spec, underKind), fabric: UNDER_GARMENTS[underKind].fabric } : undefined), [isTop, underKind, spec]);
   const { scene, isFitting, hasFailed, retry } = useDrapedGarment(spec, material, mannequin, construction, under);
+  useEffect(() => onDrapeFailed?.(hasFailed ? retry : null), [hasFailed, retry, onDrapeFailed]);
   const live = useLiveCloth(spec, material, mannequin, construction);
   const [fitMap, setFitMap] = useState<FitMap | null>(null);
   // A reading belongs to the garment it was taken on.
@@ -57,6 +65,8 @@ export default function GarmentPanel({ spec, dye, material, mannequin, look = "s
   const isDetail = camera.view === "detail" && !selection.isExploded;
   const name = t.studio.customize.kinds[garmentKind(spec)];
   const capture = useViewCapture();
+  // The try-on is pictured only once this very garment is draped and seen whole: not mid-drape, laid flat, mapped or simulated.
+  const isWorn = Boolean(scene.garment) && scene.spec === spec && !isFitting && !live.isOn && !selection.isExploded && !fitMap;
   const toggleDetail = () => {
     if (selection.isExploded) selection.toggleExploded();
     camera.showView(isDetail ? "front" : "detail");
@@ -89,6 +99,8 @@ export default function GarmentPanel({ spec, dye, material, mannequin, look = "s
           pictureAsk={capture.count}
           onPicture={(taken) => (taken ? downloadFile(taken, garmentFileName(name, "png"), "image/png") : capture.fail())}
           isFilming={capture.isFilming}
+          deelStyle={deelStyle}
+          shot={isWorn ? tryOnShot : null}
           onFilmed={(video, type) => {
             capture.filmed(video !== null);
             if (video) downloadFile(video, garmentFileName(name, type.startsWith("video/mp4") ? "mp4" : "webm"), type);

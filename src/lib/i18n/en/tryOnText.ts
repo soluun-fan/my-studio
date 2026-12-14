@@ -1,0 +1,35 @@
+/** Studio "photo → try-on → pattern": the model wears the photo's garment first, and the pattern is drafted after it is checked. */
+export const tryOnText = {
+  title: "From a photo",
+  hint: "Upload a garment photo. The model wears it first; the AI then compares the worn garment with your photo, and only then is the pattern drafted.",
+  upload: "Upload a garment photo",
+  another: "Try another photo",
+  steps: {
+    read: "Reading the photo",
+    dress: "Dressing the model",
+    check: "Comparing the worn garment with the photo",
+    pattern: "Drafting the pattern",
+  },
+  dressHint: "The garment is being sewn and draped on the model; this can take up to a minute.",
+  held: {
+    title: "The pattern comes after the try-on",
+    body: "Uran first puts your garment on the model and checks it against your photo. The pattern is drafted from that checked garment.",
+  },
+  matched: "The try-on matched your photo. The pattern is drafted from it.",
+  changed: "Corrected after the try-on: {fields}. The pattern is drafted from the corrected garment.",
+  fields: {
+    garment: "garment type",
+    fit: "fit",
+    neckline: "neckline",
+    skirt: "skirt shape",
+    sleeve: "sleeve length",
+    length: "length",
+    fabric: "fabric",
+    print: "print",
+  },
+  dressFailed: "The model couldn’t be dressed in this garment. Please try again.",
+  shotFailed: "Couldn’t take a picture of the model. Please try again.",
+  retry: "Try again",
+  cancel: "Cancel",
+  close: "Close",
+};

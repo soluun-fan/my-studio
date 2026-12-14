@@ -20,6 +20,7 @@ import { homeStoryText as mnHomeStory } from "./mn/homeStoryText";
 import { homeCatalogText as mnHomeCatalog } from "./mn/homeCatalogText";
 import { homeFeaturesText as mnHomeFeatures } from "./mn/homeFeaturesText";
 import { photoText as mnPhoto } from "./mn/photoText";
+import { tryOnText as mnTryOn } from "./mn/tryOnText";
 import { patternText as mnPattern } from "./mn/patternText";
 import { sewingText as mnSewing } from "./mn/sewingText";
 import { studioText as mnStudio } from "./mn/studioText";
@@ -33,6 +34,7 @@ import { homeStoryText as enHomeStory } from "./en/homeStoryText";
 import { homeCatalogText as enHomeCatalog } from "./en/homeCatalogText";
 import { homeFeaturesText as enHomeFeatures } from "./en/homeFeaturesText";
 import { photoText as enPhoto } from "./en/photoText";
+import { tryOnText as enTryOn } from "./en/tryOnText";
 import { patternText as enPattern } from "./en/patternText";
 import { sewingText as enSewing } from "./en/sewingText";
 import { studioText as enStudio } from "./en/studioText";
@@ -54,6 +56,7 @@ export function getDictionary(locale: Locale): Dictionary {
       pattern: enPattern,
       wizard: enWizard,
       photo: enPhoto,
+      tryOn: enTryOn,
       dress: enDress,
       deel: enDeel,
       deelSheet: enDeelSheet,
@@ -76,6 +79,7 @@ export function getDictionary(locale: Locale): Dictionary {
     pattern: mnPattern,
     wizard: mnWizard,
     photo: mnPhoto,
+    tryOn: mnTryOn,
     dress: mnDress,
     deel: mnDeel,
     deelSheet: mnDeelSheet,

@@ -1,14 +1,16 @@
 import "server-only";
 import { z } from "zod";
 import { AiError } from "./AiError";
+import type { VisionTask } from "@/types/ai";
 import type { EncodedPhoto } from "./readImageField";
-import { teePhotoReadingSchema } from "./schema/teePhotoReadingSchema";
-import { TEE_PHOTO_PROMPT } from "./teePhotoPrompt";
 
 type ClaudeResponse = { content?: { type: string; input?: unknown }[] };
 
-/** Reads the garment with a hosted Claude vision model; used when `ANTHROPIC_API_KEY` is set. It is far more accurate than the small local model. */
-export async function readWithClaude(photo: EncodedPhoto, apiKey: string, signal?: AbortSignal): Promise<unknown> {
+/**
+ * Asks a hosted Claude vision model about one or more images (in order); used when `ANTHROPIC_API_KEY` is set. It is far more
+ * accurate than the small local model. The answer is forced through a tool whose input is the task's schema.
+ */
+export async function readWithClaude(images: EncodedPhoto[], apiKey: string, task: VisionTask, signal?: AbortSignal): Promise<unknown> {
   let response: Response;
   try {
     response = await fetch("https://api.anthropic.com/v1/messages", {
@@ -18,15 +20,15 @@ export async function readWithClaude(photo: EncodedPhoto, apiKey: string, signal
       body: JSON.stringify({
         model: process.env.ANTHROPIC_VISION_MODEL?.trim() || "claude-haiku-5-5",
         max_tokens: 1024,
-        system: TEE_PHOTO_PROMPT,
-        tools: [{ name: "report_garment", description: "Report the garment read from the photo.", input_schema: z.toJSONSchema(teePhotoReadingSchema) }],
+        system: task.prompt,
+        tools: [{ name: "report_garment", description: "Report the garment read from the images.", input_schema: z.toJSONSchema(task.schema) }],
         tool_choice: { type: "tool", name: "report_garment" },
         messages: [
           {
             role: "user",
             content: [
-              { type: "image", source: { type: "base64", media_type: photo.mediaType, data: photo.data } },
-              { type: "text", text: "Read this garment." },
+              ...images.map((image) => ({ type: "image", source: { type: "base64", media_type: image.mediaType, data: image.data } })),
+              { type: "text", text: task.ask },
             ],
           },
         ],

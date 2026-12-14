@@ -22,7 +22,7 @@ export async function analyseDeelPhoto(photo: EncodedPhoto, signal?: AbortSignal
 
   const output = claudeKey
     ? await readDeelWithClaude(photo, claudeKey, signal)
-    : await readWithGemini(photo, geminiKey ?? "", { prompt: DEEL_PHOTO_PROMPT, schema: deelPhotoReadingSchema, ask: "Describe this garment's design." }, signal);
+    : await readWithGemini([photo], geminiKey ?? "", { prompt: DEEL_PHOTO_PROMPT, schema: deelPhotoReadingSchema, ask: "Describe this garment's design." }, signal);
   const reading = deelPhotoReadingSchema.safeParse(output);
   if (!reading.success) throw new AiError("unreadable", 502);
   return { ...reading.data, summaryMn: reading.data.summaryMn.slice(0, SUMMARY_LIMIT) };

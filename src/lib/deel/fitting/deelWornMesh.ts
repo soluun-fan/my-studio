@@ -98,8 +98,10 @@ export function deelWornMesh(draft: DeelDraft, mannequin: MannequinMesh, design:
     const inner = shoulder * NECK_SHARE;
     const root: Vec = [arm.side * neckHalf, neckY - 0.012 - inner, arm.joint[2]];
     const along = (a: Vec, b: Vec) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
-    const reached = along(root, start) + along(start, arm.elbow) + along(arm.elbow, arm.wrist);
-    const extra = Math.min(0.22, Math.max(0.03, sleeveCm / 100 - reached));
+    // The sleeve length is measured from the nape (centre back), over the shoulder point, to the base of the thumb.
+    const nape: Vec = [0, neckY, arm.joint[2]];
+    const reached = along(nape, start) + along(start, arm.elbow) + along(arm.elbow, arm.wrist);
+    const extra = Math.min(0.12, Math.max(0.03, sleeveCm / 100 - reached));
     const direction = arm.wrist.map((v, a) => v - arm.elbow[a]);
     const size = Math.hypot(...direction);
     const end = arm.wrist.map((v, a) => v + (direction[a] / size) * extra) as Vec;

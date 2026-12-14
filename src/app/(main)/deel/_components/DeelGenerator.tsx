@@ -3,7 +3,7 @@
 import { deelDesignOf } from "@/lib/deel/deelDesignOf";
 import type { Dictionary } from "@/types/i18n";
 import { deelColoursOf } from "../_features/deelColoursOf";
-import { photoFabricColours } from "../_features/photoFabricColours";
+import { photoFabricColours } from "@/lib/photo/photoFabricColours";
 import { suggestedFit } from "../_features/suggestedFit";
 import { useDeelGenerator } from "../_features/useDeelGenerator";
 import { useDeelPhoto } from "../_features/useDeelPhoto";

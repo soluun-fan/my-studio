@@ -65,6 +65,20 @@ sure the reading is.
 
 ---
 
+### 2a. Studio: try-on before the pattern (built 2026-12-14, D-42)
+
+In the studio (Describe tab → "From a photo") a photo goes through a virtual try-on before any pattern is drafted:
+
+```
+photo → /api/analyse-tee-photo (first reading) → draft + sew + drape on the model, photo's cloth and colours  [pattern held]
+      → picture of the finished drape (GarmentViewer `shot`) → /api/check-tee-try-on (photo + worn picture + first reading)
+      → corrected reading → readingToSpec → pattern drafted and shown, model re-draped in the corrected garment
+```
+
+Files: `studio/_features/usePhotoTryOn.ts` (the steps), `tryOnChanges.ts`, `_components/PhotoTryOn.tsx`, `TryOnSteps.tsx`,
+`PatternHold.tsx`; server `src/lib/ai/checkTryOn.ts`, `tryOnPrompt.ts`, `readGarment.ts` (provider choice, many images).
+The check answers in `teePhotoReadingSchema`, so it obeys rule 1 below like the first reading. Tests: `tests/ai/tryOn.test.ts`.
+
 ## 3. Rules that are never broken
 
 1. **The AI never outputs numbers that become geometry.** The vision model chooses from enums and gives one box. Every

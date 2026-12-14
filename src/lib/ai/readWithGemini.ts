@@ -1,6 +1,7 @@
 import "server-only";
 import { z } from "zod";
 import { AiError } from "./AiError";
+import type { VisionTask } from "@/types/ai";
 import type { EncodedPhoto } from "./readImageField";
 
 type GeminiResponse = { candidates?: { content?: { parts?: { text?: string }[] } }[] };
@@ -17,11 +18,8 @@ async function postWithRetry(url: string, apiKey: string, body: string, signal?:
   return response;
 }
 
-/** What to ask: the system prompt, the zod schema the JSON answer must follow, and the user line sent with the photo. */
-export type GeminiTask = { prompt: string; schema: z.ZodType; ask: string };
-
-/** Reads a garment photo with a Google Gemini vision model (free tier); used when `GEMINI_API_KEY` is set and no Claude key is. */
-export async function readWithGemini(photo: EncodedPhoto, apiKey: string, task: GeminiTask, signal?: AbortSignal): Promise<unknown> {
+/** Asks a Google Gemini vision model (free tier) about one or more images, in order; used when `GEMINI_API_KEY` is set and no Claude key is. */
+export async function readWithGemini(images: EncodedPhoto[], apiKey: string, task: VisionTask, signal?: AbortSignal): Promise<unknown> {
   const model = process.env.GEMINI_VISION_MODEL?.trim() || "gemini-3.5-flash-lite";
   const schema: Record<string, unknown> = { ...z.toJSONSchema(task.schema) };
   delete schema.$schema;
@@ -31,7 +29,7 @@ export async function readWithGemini(photo: EncodedPhoto, apiKey: string, task: 
     contents: [
       {
         role: "user",
-        parts: [{ inlineData: { mimeType: photo.mediaType, data: photo.data } }, { text: task.ask }],
+        parts: [...images.map((image) => ({ inlineData: { mimeType: image.mediaType, data: image.data } })), { text: task.ask }],
       },
     ],
     generationConfig: { temperature: 0, responseMimeType: "application/json", responseJsonSchema: schema },
