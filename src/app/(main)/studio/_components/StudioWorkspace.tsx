@@ -95,7 +95,7 @@ export default function StudioWorkspace({ initialSpec, initialPrompt, initialLoo
             {viewMode !== "pattern" && <GarmentPanel mannequin={mannequin} look={look} material={material} spec={studio.spec} dye={fabric.dye} selection={selection} />}
             <PatternCanvas
               pattern={studio.pattern}
-              material={material}
+              material={material} spec={studio.spec} onMeasurement={studio.setMeasurement}
               svgRef={exporter.svgRef}
               message={exporter.message}
               isHidden={viewMode === "3d"}
