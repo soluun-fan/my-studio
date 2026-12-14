@@ -1,7 +1,7 @@
 import type { WornCloth } from "./drape";
 import type { Vector3 } from "three";
 import type { BodyLandmarks, BodyModel, BodyRegion } from "./body";
-import type { ArmRig, MannequinSettings } from "./garment3d";
+import type { ArmRig, AvatarMeasures, MannequinSettings } from "./garment3d";
 import type { Measurements } from "./pattern";
 
 /** Everything a mannequin's shape depends on: the body's measurements (and the garment's length, for a form's bottom). */
@@ -15,6 +15,8 @@ export type FittedBody = {
   model: BodyModel;
   positions: Float64Array;
   landmarks: BodyLandmarks;
+  /** What a tape reads on it (before a mannequin is smoothed and padded, which keeps its girths). */
+  measures: AvatarMeasures;
   /** Centre of a skeleton joint, by the name of the bone that starts there. */
   joint: (bone: string) => Vector3;
 };
@@ -35,7 +37,7 @@ export type MannequinHeads = { bodyIndexCount: number; face: DrawnSurface; egg: 
  * A finished mannequin: the surface that is both drawn and draped on, its arms' joints for arranging sleeves, and the floor (m) cloth
  * lies on: 0, unless a whole body of its own height stands higher or lower.
  */
-export type Mannequin = { surface: Surface; arms: ArmRig[]; landmarks: BodyLandmarks; neckEnd: CutEnd | null; bottomEnd: CutEnd | null; heads: MannequinHeads | null; floorY: number };
+export type Mannequin = { surface: Surface; arms: ArmRig[]; landmarks: BodyLandmarks; measures: AvatarMeasures; neckEnd: CutEnd | null; bottomEnd: CutEnd | null; heads: MannequinHeads | null; floorY: number };
 
 /** An arm's joints as plain numbers (x, y, z). */
 export type ArmJoints = Pick<ArmRig, "side" | "radii"> & Record<"joint" | "elbow" | "wrist" | "hand", [number, number, number]>;
@@ -51,6 +53,7 @@ export type MannequinMesh = {
   region: number[];
   arms: ArmJoints[];
   landmarks: BodyLandmarks;
+  measures: AvatarMeasures;
   floorY: number;
 };
 

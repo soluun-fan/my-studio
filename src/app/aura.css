@@ -1,4 +1,6 @@
 .uran {
+  --studio-glow: #3d4654;
+  --studio-base: #14171c;
   --aura-1: #5b2a3c;
   --aura-2: #3a2d5c;
   --aura-3: #4d3327;
@@ -8,6 +10,8 @@
 }
 
 .uran.light {
+  --studio-glow: #8796ab;
+  --studio-base: #4c5869;
   --aura-1: #ffd1dc;
   --aura-2: #e4d9ff;
   --aura-3: #ffe2d0;
@@ -22,6 +26,11 @@
     radial-gradient(35% 40% at 85% 25%, var(--aura-2) 0%, transparent 70%),
     radial-gradient(45% 40% at 70% 90%, var(--aura-3) 0%, transparent 70%),
     radial-gradient(ellipse at 50% 30%, var(--stage-glow) 0%, var(--stage-base) 75%);
+}
+
+/** The 3D viewer's backdrop: a neutral blue-grey photo studio, lit from above the middle, so every dye reads true. */
+.studio-stage {
+  background: radial-gradient(70% 60% at 50% 38%, var(--studio-glow) 0%, var(--studio-base) 100%);
 }
 
 @layer components {

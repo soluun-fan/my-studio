@@ -46,7 +46,7 @@ export const studioText = {
     anatomy: "Whole body",
     needsLegs: "Trousers are fitted on a whole body: a dress form has no legs.",
     look: "Look",
-    looks: { sculpted: "Sculpted white", shop: "Shop mannequin", chrome: "Chrome", natural: "Natural" },
+    looks: { gloss: "Gloss black", sculpted: "Sculpted white", shop: "Shop mannequin", chrome: "Chrome", natural: "Natural" },
     height: "Height",
     usualHeight: "Usual (170 cm)",
     upperArm: "Upper arm",

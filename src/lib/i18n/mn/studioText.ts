@@ -47,7 +47,7 @@ export const studioText: Dictionary["studio"] = {
     anatomy: "Бүтэн бие",
     needsLegs: "Өмдийг бүтэн бие дээр өмсүүлнэ: оёдлын манекен хөлгүй.",
     look: "Харагдац",
-    looks: { sculpted: "Цагаан баримал", shop: "Дэлгүүрийн манекен", chrome: "Хром", natural: "Хүний төрх" },
+    looks: { gloss: "Хар гялгар", sculpted: "Цагаан баримал", shop: "Дэлгүүрийн манекен", chrome: "Хром", natural: "Хүний төрх" },
     height: "Өндөр",
     usualHeight: "Ердийн (170 см)",
     upperArm: "Дээд гарын тойрог",

@@ -36,8 +36,8 @@ export type BodySection = { y: number; loops: Float64Array[] };
 /** Body measurements (cm), taken as ISO 8559-1 does: horizontal girths, the tape spanning hollows. */
 export type BodyMeasurements = { height: number; bust: number; waist: number; hip: number };
 
-/** Where each measurement was taken (heights in m above the floor) and the armpit, the top of the bust search. */
-export type BodyLandmarks = { floorY: number; armpitY: number; bustY: number; waistY: number; hipY: number };
+/** Where each measurement was taken (heights in m above the floor), the armpit (the top of the bust search) and the crotch. */
+export type BodyLandmarks = { floorY: number; armpitY: number; bustY: number; waistY: number; hipY: number; crotchY: number };
 
 /**
  * Shape controls before measurement fitting (MakeHuman's macro scale, 0 … 1 with 0.5 average): muscle, weight and

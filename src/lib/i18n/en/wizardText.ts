@@ -11,7 +11,7 @@ export const wizardText = {
   unit: "cm",
   invalid: "{min}–{max} cm",
   wearer: { title: "Who is it for?", woman: "Woman", man: "Man" },
-  body: { title: "Measure round the body" },
+  body: { title: "Measure round the body: the avatar is built to it" },
   lengths: { title: "Lengths", tip: "Tip: measure a tee that fits you well." },
   fields: {
     bust: { label: "Bust", where: "Round the fullest part of the bust" },

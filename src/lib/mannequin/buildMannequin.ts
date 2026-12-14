@@ -1,6 +1,7 @@
 import { Vector3 } from "three";
 import { VIEWER } from "@/lib/constants";
-import type { ArmRig } from "@/types/garment3d";
+import { AVATAR_DETAIL_RANGES } from "@/lib/body/avatarDetailRanges";
+import type { ArmRig, AvatarDetail, MannequinSettings } from "@/types/garment3d";
 import type { CutEnd, Mannequin, MannequinRequest, Surface } from "@/types/mannequin";
 import { buildHead } from "./buildHead";
 import { closeRim } from "./closeRim";
@@ -39,6 +40,9 @@ const BELOW_HIP = 0.1;
 /** How far (degrees) relaxed arms stand away from the body: far enough for the cloth of sleeve and side between them. */
 const ARM_HANG = 32;
 
+/** The detail measurements a dress form keeps: its torso's. Its arms are a form's own and it ends at the hips. */
+const torsoDetails = (details: MannequinSettings["details"] = {}) => Object.fromEntries(Object.entries(details).filter(([key]) => !AVATAR_DETAIL_RANGES[key as AvatarDetail].isBodyOnly));
+
 const smooth = (from: number, to: number, value: number) => { const t = Math.min(1, Math.max(0, (value - from) / (to - from))); return t * t * (3 - 2 * t); };
 
 function endOf({ positions }: Surface, rim: number[], y: number): CutEnd {
@@ -52,9 +56,9 @@ function endOf({ positions }: Surface, rim: number[], y: number): CutEnd {
  * shop mannequin, its arms posed by their skeleton. A body keeps its limbs and gets a plain head; a dress form is cut at
  * the neck, below the hips and, unless it has arms, at the armholes or upper arms. The same surface is drawn and draped on.
  */
-export function buildMannequin({ measurements, mannequin: { kind, gender, display, pose, height, upperArm, dials } }: MannequinRequest): Mannequin {
-  // A whole body's own height and arms: a dress form is as tall as its stand and has a form's arms. Both take the avatar's proportions.
-  const body = kind === "body" ? fitFigure(measurements, gender, height, upperArm, dials) : fitFigure(measurements, gender, undefined, undefined, dials);
+export function buildMannequin({ measurements, mannequin: { kind, gender, display, pose, height, details, muscle } }: MannequinRequest): Mannequin {
+  // A whole body's own height and arms: a dress form is as tall as its stand and has a form's arms (no upper-arm girth or arm length).
+  const body = kind === "body" ? fitFigure(measurements, gender, height, details, muscle) : fitFigure(measurements, gender, undefined, torsoDetails(details), muscle);
   const { model, landmarks } = body;
   const unsmoothed = body.positions.slice();
   const { armpitY, hipY } = landmarks;
@@ -92,7 +96,7 @@ export function buildMannequin({ measurements, mannequin: { kind, gender, displa
   const neck = cutNeck(whole);
   if (kind === "body") {
     const heads = drawnHeads(whole, unsmoothed, neck, ["joint-l-eye", "joint-r-eye"].map((name) => model.joints[name]));
-    return { surface: buildHead(neck.surface, neck.rim, whole, crownY), arms, landmarks, neckEnd: null, bottomEnd: null, heads, floorY: height ? body.landmarks.floorY : 0 };
+    return { surface: buildHead(neck.surface, neck.rim, whole, crownY), arms, landmarks, measures: body.measures, neckEnd: null, bottomEnd: null, heads, floorY: height ? body.landmarks.floorY : 0 };
   }
 
   // The neck goes on up the way it leans, to a level top.
@@ -116,5 +120,5 @@ export function buildMannequin({ measurements, mannequin: { kind, gender, displa
   const { surface, bottomEnd } = formBase(hips.surface, hips.rim, bottomY);
   let form = surface;
   if (!hasArms) for (const arm of arms) form = cutArm(form, armpitY, arm, display === "torso" ? "armhole" : "upperArm");
-  return { surface: form, arms, landmarks, neckEnd, bottomEnd, heads: null, floorY: 0 };
+  return { surface: form, arms, landmarks, measures: body.measures, neckEnd, bottomEnd, heads: null, floorY: 0 };
 }
