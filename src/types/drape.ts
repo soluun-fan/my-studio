@@ -1,7 +1,7 @@
 import type { SelfContact } from "./contact";
 import type { FabricId, FabricPreset, FabricTuning } from "./fabric";
 import type { GarmentPart, MannequinSettings } from "./garment3d";
-import type { GarmentSpec } from "./pattern";
+import type { GarmentSpec, PieceId } from "./pattern";
 import type { ClothTrim } from "./trim";
 import type { BandStay, InternalMesh, MeshFold, StayLengths } from "./construction";
 
@@ -10,8 +10,14 @@ import type { BandStay, InternalMesh, MeshFold, StayLengths } from "./constructi
 export type UnderKind = "pants" | "skirt";
 
 /** `under`: a garment worn underneath (trousers under a tee), draped first on the same body; this one goes on over it. */
-/** `tuning`: the fabric's own physical properties, set in the Property Editor. */
-export type DrapeRequest = { spec: GarmentSpec; fabric: FabricId; tuning?: FabricTuning; mannequin: MannequinSettings; construction?: "ruffle"; under?: { spec: GarmentSpec; fabric: FabricId } };
+/** A fabric for some pieces other than the garment's own, as CLO assigns a fabric to each pattern piece. */
+export type PieceFabrics = Partial<Record<PieceId, FabricId>>;
+
+/** The garment's fabric (tuned or not) and, where they differ, its pieces'. */
+export type GarmentFabrics = { main: FabricPreset; pieces?: PieceFabrics };
+
+/** `tuning`: the fabric's own physical properties, set in the Property Editor; `pieceFabrics`: pieces cut from another fabric. */
+export type DrapeRequest = { spec: GarmentSpec; fabric: FabricId; tuning?: FabricTuning; pieceFabrics?: PieceFabrics; mannequin: MannequinSettings; construction?: "ruffle"; under?: { spec: GarmentSpec; fabric: FabricId } };
 
 /** A draped piece as sent to the browser: plain number lists (x, y, z in metres; uv in metres of fabric). */
 export type DrapedPart = Pick<GarmentPart, "key" | "pieceId" | "finish" | "offset"> & {
@@ -63,6 +69,9 @@ export type DrapeMesh = {
   folds?: MeshFold[];
   /** Bending stiffness factor at each particle (strengthened pieces); absent is 1 everywhere. */
   stiffen?: Float64Array;
+  /** Each particle's fabric (`cloth`, an index into `fabrics`) where pieces differ; absent, the whole garment is the state's fabric. */
+  fabrics?: FabricPreset[];
+  cloth?: Uint8Array;
   /** Optional per-triangle reinforcement; absent triangles use the selected fabric. */
   stays?: (BandStay | undefined)[];
   /** Garments worn underneath, already draped: cloth this one meets but never moves (points, then three ids per triangle). */

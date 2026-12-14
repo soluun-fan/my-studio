@@ -12,6 +12,11 @@ export const propertiesText: Dictionary["properties"] = {
   tuned: "Өөрчилсөн",
   reset: "Анхны утга руу",
   hint: "Өөрчлөлт «Амьдаар оёх» үед шууд харагдана; эцсийн хувилбар араас нь шинэчлэгдэнэ.",
+  piece: "Эсгүүрийн хэсэг",
+  pieceFabric: "Даавуу",
+  garmentFabric: "Хувцасны даавуу ({name})",
+  pieceHint: "Өөр хэсгийн даавууг солихдоо 2D эсвэл 3D дээр тэр хэсгийг сонгоно.",
+  usedBy: "Хэрэглэсэн:",
   names: {
     gsm: "Жин (г/м²)",
     bendingLengthCm: "Нугаралтын урт (см)",
