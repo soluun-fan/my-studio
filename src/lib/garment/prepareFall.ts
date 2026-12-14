@@ -1,12 +1,14 @@
-import { tunedFabric } from "@/lib/cloth/tunedFabric";
 import { createDrapeState } from "@/lib/drape/createDrapeState";
 import type { ClothForm } from "@/types/cloth";
+import type { GarmentFabrics } from "@/types/drape";
 import type { FabricId, FabricPreset } from "@/types/fabric";
 import type { MannequinRequest } from "@/types/mannequin";
 import { armLimbs } from "./armLimbs";
 import { clothOf } from "./clothOf";
+import { garmentFabricsOf } from "./garmentFabricsOf";
 import type { layOutGarment } from "./layOutGarment";
 import { moveArm } from "./moveArm";
+import { pieceFabricSlots } from "./pieceFabricSlots";
 import { sleeveSupport } from "./sleeveSupport";
 
 /** How long (simulated s) the dressed arms take to move into their pose. */
@@ -16,9 +18,10 @@ const POSING_SECONDS = 0.8;
  * A sewn garment ready to fall: its cloth, and what it meets at each moment. The arms (and a walking body's legs) move into
  * their pose inside it (`armsAt`); after that it meets the mannequin as it stands (`form`).
  */
-export function prepareFall({ mannequin, field, trunk, stride, spread, design, cut, worn }: ReturnType<typeof layOutGarment>, loose: Float64Array, wearer: MannequinRequest, fabric: FabricId | FabricPreset) {
-  const mesh = { ...clothOf(design, cut, loose, true), worn };
-  const state = createDrapeState(mesh, tunedFabric(fabric));
+export function prepareFall({ mannequin, field, trunk, stride, spread, design, cut, worn }: ReturnType<typeof layOutGarment>, loose: Float64Array, wearer: MannequinRequest, fabric: FabricId | FabricPreset | GarmentFabrics) {
+  const { main, pieces } = garmentFabricsOf(fabric);
+  const mesh = { ...clothOf(design, cut, loose, true), worn, ...pieceFabricSlots(design, cut, main, pieces) };
+  const state = createDrapeState(mesh, main);
   const { kind, display, pose } = wearer.mannequin;
   const isBareTorso = kind === "form" && display === "torso";
   const limbs = armLimbs(mannequin.arms, design.underarmY, kind === "body" ? "full" : display === "none" ? "shoulders" : display);

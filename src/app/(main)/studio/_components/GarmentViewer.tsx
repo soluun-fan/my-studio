@@ -10,7 +10,7 @@ import { NeutralToneMapping } from "three";
 import { FABRIC_PRESETS } from "@/lib/cloth/fabricPresets";
 import { VIEWER } from "@/lib/constants";
 import { wearerOf } from "@/lib/garment/wearerOf";
-import type { DrapedGarment, DrapeRequest } from "@/types/drape";
+import type { DrapedGarment, DrapeRequest, PieceFabrics } from "@/types/drape";
 import type { CameraView, FitMap, FitReading, MannequinLook, MannequinSettings } from "@/types/garment3d";
 import type { MannequinMesh } from "@/types/mannequin";
 import type { GarmentSpec, PieceId } from "@/types/pattern";
@@ -18,6 +18,7 @@ import { cameraPosition } from "../_features/cameraPosition";
 import { garmentFrame } from "../_features/garmentFrame";
 import type { LiveClothLink } from "../_features/LiveClothLink";
 import { useFabricTextures } from "../_features/useFabricTextures";
+import { usePieceTextures } from "../_features/usePieceTextures";
 import CameraRig from "./CameraRig";
 import DepthShading from "./DepthShading";
 import PictureFrame from "./PictureFrame";
@@ -36,6 +37,8 @@ type GarmentViewerProps = {
   live: LiveClothLink | null;
   /** Live cloth let go of stays pinned there. */
   isPinning: boolean;
+  /** Pieces cut from another fabric than `material`. */
+  pieceFabrics?: PieceFabrics;
   look: MannequinLook;
   dye: FabricDye;
   material: FabricId;
@@ -74,6 +77,7 @@ export default function GarmentViewer(props: GarmentViewerProps) {
   const cloth = useFabricTextures(FABRIC_PRESETS[material].weave, dye);
   // Bands are knitted plain, in the cloth's colour.
   const rib = useFabricTextures("rib", { ...dye, print: "plain" });
+  const pieceTextures = usePieceTextures(props.pieceFabrics, dye);
   const controls = useRef<ComponentRef<typeof OrbitControls>>(null);
   const centerY = (frame.topY + frame.bottomY) / 2;
   // A body mid-stride keeps its hips where they were, so its feet are lifted, and a body of its own height stands where its feet
@@ -96,12 +100,13 @@ export default function GarmentViewer(props: GarmentViewerProps) {
       {!props.isExploded && !props.fitMap && <DepthShading />}
 
       {body && display !== "none" && <MannequinModel key={live ? "live" : "still"} mesh={body} live={live} gender={gender} look={props.look} />}
-      {live && cloth && rib && <LiveGarment link={live} cloth={cloth} rib={rib} isTightnessShown={props.fitMap !== null} isPinning={props.isPinning} />}
+      {live && cloth && rib && <LiveGarment link={live} cloth={cloth} rib={rib} pieceTextures={pieceTextures} isTightnessShown={props.fitMap !== null} isPinning={props.isPinning} />}
       {!live && garment && cloth && rib && (
         <GarmentModel
           garment={garment}
           cloth={cloth}
           rib={rib}
+          pieceTextures={pieceTextures}
           isInspecting={isDetail}
           fitMap={props.fitMap}
           onRead={props.onRead}

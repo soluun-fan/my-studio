@@ -13,6 +13,7 @@ import { useDesignAutosave } from "../_features/useDesignAutosave";
 import { useCanvasView } from "../_features/useCanvasView";
 import { useFabricChoice } from "../_features/useFabricChoice";
 import { useFabricTuning } from "../_features/useFabricTuning";
+import { usePieceFabrics } from "../_features/usePieceFabrics";
 import { useMannequinSettings } from "../_features/useMannequinSettings";
 import { usePatternExport } from "../_features/usePatternExport";
 import { usePieceSelection } from "../_features/usePieceSelection";
@@ -47,6 +48,7 @@ export default function StudioWorkspace({ initialSpec, initialPrompt, initialLoo
   const photo = useStudioPhoto(showPhoto);
   const { material, setMaterial } = fabric;
   const physics = useFabricTuning(material);
+  const { pieceFabrics, setPieceFabric } = usePieceFabrics();
   const { mannequin, changeMannequin, resetAvatar, look, setLook } = useMannequinSettings();
   const selection = usePieceSelection();
   const { setSpec } = studio, { setPicked } = fabric;
@@ -95,7 +97,7 @@ export default function StudioWorkspace({ initialSpec, initialPrompt, initialLoo
             onDye={fabric.changeDye}
           />
           <div className="relative flex flex-col lg:min-h-0 lg:flex-row lg:divide-x lg:divide-line">
-            {viewMode !== "pattern" && <GarmentPanel mannequin={mannequin} look={look} material={material} spec={studio.spec} dye={fabric.dye} tuning={physics.tuning} selection={selection} />}
+            {viewMode !== "pattern" && <GarmentPanel mannequin={mannequin} look={look} material={material} spec={studio.spec} dye={fabric.dye} tuning={physics.tuning} pieceFabrics={pieceFabrics} selection={selection} />}
             <PatternCanvas
               pattern={studio.pattern}
               material={material} spec={studio.spec} onMeasurement={studio.setMeasurement}
@@ -109,7 +111,7 @@ export default function StudioWorkspace({ initialSpec, initialPrompt, initialLoo
             {reference}
             {details && <PieceDetailPanel details={details} onClose={() => selection.selectPiece(null)} />}
           </div>
-          <PropertyEditor material={material} dye={fabric.dye} tuning={physics.tuning} onMaterial={setMaterial} onProperty={physics.setProperty} onReset={physics.reset} />
+          <PropertyEditor material={material} dye={fabric.dye} tuning={physics.tuning} onMaterial={setMaterial} onProperty={physics.setProperty} onReset={physics.reset} pieces={{ selected: selection.selectedPiece, fabrics: pieceFabrics, onFabric: setPieceFabric }} />
         </div>
         <StudioStatusBar pattern={studio.pattern} yardage={studio.yardage} material={material} />
       </div>

@@ -68,7 +68,7 @@ describe.each<GarmentKind>(["tee", "skirt", "pants"])("live %s", (kind) => {
   }, 60000);
 
   it("changes cloth where it hangs", () => {
-    cloth.changeFabric("satin");
+    cloth.changeFabric({ fabric: "satin" });
     expect(cloth.phase).toBe("falling");
     for (let step = 0; step < 720; step++) cloth.step();
     const { positions } = cloth.frame();

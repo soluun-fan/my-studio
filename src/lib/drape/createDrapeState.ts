@@ -3,6 +3,7 @@ import type { FabricPreset } from "@/types/fabric";
 import { drapeHinges } from "./drapeHinges";
 import { drapeTethers } from "./drapeTethers";
 import { elasticGrip } from "./elasticGrip";
+import { fabricAt } from "./fabricAt";
 import { grainConstraints } from "./grainConstraints";
 import { meshEdges } from "./meshEdges";
 import { meshRings } from "./meshRings";
@@ -46,10 +47,12 @@ export function createDrapeState(mesh: DrapeMesh, fabric: FabricPreset, threads?
     const area = Math.abs((x(1) - x(0)) * (y(2) - y(0)) - (y(1) - y(0)) * (x(2) - x(0))) / 2;
     for (let k = 0; k < 3; k++) {
       const particle = triangles[t * 3 + k];
-      mass[particle] += (area * (fabric.gsm / 1000) * layers[particle]) / 3;
+      mass[particle] += (area * (fabricAt(mesh, fabric, particle).gsm / 1000) * layers[particle]) / 3;
     }
   }
-  const rigidity = (fabric.gsm / 1000) * GRAVITY * (fabric.bendingLengthCm / 100) ** 3;
+  const rigidityOf = ({ gsm, bendingLengthCm }: FabricPreset) => (gsm / 1000) * GRAVITY * (bendingLengthCm / 100) ** 3;
+  // Pieces of other fabrics bend as their own; across a seam between two, halfway.
+  const rigidity = (a: number, b: number) => (rigidityOf(fabricAt(mesh, fabric, a)) + rigidityOf(fabricAt(mesh, fabric, b))) / 2;
   const plies = (a: number, b: number) => (layers[a] + layers[b]) / 2;
   const inverseMass = mass.map((m) => (m > 0 ? 1 / m : 0));
   const rings = meshRings(touchable, count, ringDepth(corners, Boolean(threads ?? mesh.stitches)), threads ?? mesh.stitches);
@@ -72,7 +75,7 @@ export function createDrapeState(mesh: DrapeMesh, fabric: FabricPreset, threads?
     grip: elasticGrip(mesh, grain, inverseMass),
     tethers: drapeTethers(mesh, fabric),
     chatter: { last: positions.slice(), drift: new Float64Array(count * 3), pace: new Float64Array(count) },
-    hinges: drapeHinges(mesh, (a, b) => rigidity * plies(a, b) ** 2 * (mesh.stiffen ? (mesh.stiffen[a] + mesh.stiffen[b]) / 2 : 1)),
+    hinges: drapeHinges(mesh, (a, b) => rigidity(a, b) * plies(a, b) ** 2 * (mesh.stiffen ? (mesh.stiffen[a] + mesh.stiffen[b]) / 2 : 1)),
     contact,
     fabric,
     threads: null,
