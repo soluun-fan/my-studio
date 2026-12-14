@@ -17,6 +17,7 @@ export const studioText: Dictionary["studio"] = {
   },
   status: { pieces: "{count} хэсэг", capEase: "Ханцуйн толгойн чөлөө {ease} см", capEaseWoven: "Ханцуйн толгойн чөлөө {ease} см (нэхмэлд {min}–{max} см)", neckTooSmall: "Хүзүүний нүх {opening} см < толгой {head} см: товчтой энгэр эсвэл цахилгаан хэрэгтэй", neckFits: "Хүзүүний нүх {opening} см ≥ толгой {head} см", bandShare: "Зах {length} см = хүзүүний {share}%", seamsMatch: "Урд, арын оёдол тэнцүү", seamsDiffer: "Урд, арын оёдол {gap} см зөрүүтэй", fabric: "Даавуу {length} см × {width} см", units: "см" },
   tabs: { describe: "Тайлбар", customize: "Загвар", measure: "Хэмжээ", sewing: "Оёх" },
+  pieceBrowser: { title: "Хэсгүүд", total: "{count} хэсэг", count: "×{count}", fabric: "Даавуу" },
   describe: {
     title: "Хувцсаа тайлбарлах",
     placeholder: "Жишээ: сул, дугуй захтай, богино ханцуйтай подволк",

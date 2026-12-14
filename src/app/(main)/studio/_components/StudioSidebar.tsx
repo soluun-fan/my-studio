@@ -2,15 +2,19 @@ import type { FabricId } from "@/types/fabric";
 import type { MannequinSettings } from "@/types/garment3d";
 import { useState } from "react";
 import { garmentKind } from "@/lib/pattern/garmentKind";
-import type { GarmentKind, GarmentSpec, MeasurementKey, PromptTag, SewingStep, StyleOptions, Wearer, YardageEstimate } from "@/types/pattern";
+import type { DraftedPattern, GarmentKind, GarmentSpec, PieceId, MeasurementKey, PromptTag, SewingStep, StyleOptions, Wearer, YardageEstimate } from "@/types/pattern";
 import CustomizePanel from "./CustomizePanel";
 import MeasurePanel from "./MeasurePanel";
+import PieceBrowser from "./PieceBrowser";
 import PromptAnalyzer from "./PromptAnalyzer";
 import SewingPanel from "./SewingPanel";
 import SidebarTabs, { type SidebarTab } from "./SidebarTabs";
 
 type StudioSidebarProps = {
   spec: GarmentSpec;
+  pattern: DraftedPattern;
+  selectedPiece: PieceId | null;
+  onSelectPiece: (piece: PieceId | null) => void;
   steps: SewingStep[];
   yardage: YardageEstimate;
   fabricHex: string;
@@ -41,6 +45,9 @@ export default function StudioSidebar(props: StudioSidebarProps) {
 
   return (
     <aside className="flex flex-col border-line bg-surface lg:min-h-0 lg:border-r">
+      <div className="shrink-0">
+        <PieceBrowser pattern={props.pattern} material={props.material} fabricHex={props.fabricHex} selectedPiece={props.selectedPiece} onSelectPiece={props.onSelectPiece} />
+      </div>
       <SidebarTabs active={tab} onSelect={setTab} />
       <div role="tabpanel" className="lg:flex-1 lg:overflow-y-auto">
         {tab === "describe" && (

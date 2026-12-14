@@ -70,6 +70,9 @@ export default function StudioWorkspace({ initialSpec, initialPrompt, restoreSav
         <div className="flex flex-1 flex-col-reverse lg:grid lg:min-h-0 lg:grid-cols-[320px_minmax(0,1fr)]">
           <StudioSidebar
             spec={studio.spec}
+            pattern={studio.pattern}
+            selectedPiece={selection.selectedPiece}
+            onSelectPiece={selection.selectPiece}
             steps={studio.steps}
             yardage={studio.yardage}
             material={material}
