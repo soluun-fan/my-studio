@@ -1,14 +1,12 @@
 import { useState } from "react";
-import { Info, Ruler } from "lucide-react";
+import { Info } from "lucide-react";
 import { useDictionary } from "@/lib/i18n/useDictionary";
-
-type CanvasLegendProps = { showDimensions: boolean; onToggleDimensions: () => void };
 
 const pillBase = "flex h-8 items-center gap-2 rounded-md border px-3.5 text-[12.5px] font-semibold backdrop-blur transition";
 const pill = `${pillBase} border-line bg-surface/90 text-ink hover:bg-surface-2`;
-const pillActive = `${pillBase} border-accent bg-accent text-accent-ink`;
 
-export default function CanvasLegend({ showDimensions, onToggleDimensions }: CanvasLegendProps) {
+/** What each kind of line on the pattern means. Dimensions are switched on from the 2D toolbar. */
+export default function CanvasLegend() {
   const [isOpen, setIsOpen] = useState(false);
   const t = useDictionary().studio.canvas;
   const items = [
@@ -37,10 +35,6 @@ export default function CanvasLegend({ showDimensions, onToggleDimensions }: Can
           {t.legend}
         </button>
       </div>
-      <button type="button" onClick={onToggleDimensions} aria-pressed={showDimensions} className={showDimensions ? pillActive : pill}>
-        <Ruler className="size-4" />
-        {t.dimensions}
-      </button>
     </div>
   );
 }
