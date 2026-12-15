@@ -7,6 +7,7 @@ import type { EditPart } from "./editHistoryStep";
 import type { SavedPieceLayout } from "./pieceLayoutSchema";
 import type { PickedDye } from "./savedDesignSchema";
 import type { OutfitGarment } from "@/types/outfit";
+import type { PieceFlags } from "@/types/pieceFlags";
 
 /** Everything the user has made in the studio, as one value: what Undo and Redo step through. */
 export type StudioSnapshot = {
@@ -18,6 +19,8 @@ export type StudioSnapshot = {
   layout?: SavedPieceLayout | null;
   /** Garments worn under this one, innermost first (plan D12). */
   outfit?: OutfitGarment[];
+  /** Pieces hidden or locked (A5). */
+  pieceFlags?: PieceFlags;
 };
 
 const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
@@ -27,6 +30,7 @@ export function editPartOf(before: StudioSnapshot, after: StudioSnapshot): EditP
   const { freePieces: drawnBefore, pointMoves: movedBefore, outlineEdits: editedBefore, measurements: sizeBefore, pieceScales: scaledBefore, ...styleBefore } = before.spec;
   const { freePieces: drawnAfter, pointMoves: movedAfter, outlineEdits: editedAfter, measurements: sizeAfter, pieceScales: scaledAfter, ...styleAfter } = after.spec;
   if (!same(before.outfit ?? [], after.outfit ?? [])) return "outfit";
+  if (!same(before.pieceFlags ?? {}, after.pieceFlags ?? {})) return "pieceFlags";
   if (!same(drawnBefore, drawnAfter)) return "pieces";
   if (!same(movedBefore, movedAfter)) return "points";
   if (!same(editedBefore, editedAfter)) return "curves";

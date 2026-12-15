@@ -1,6 +1,7 @@
 "use client";
 
 import type { ClothPieceId } from "@/types/freePiece";
+import type { PieceFlags } from "@/types/pieceFlags";
 import type { FabricDye, FabricId, FabricLooks } from "@/types/fabric";
 import { ContactShadows, OrbitControls } from "@react-three/drei";
 import { Canvas } from "@react-three/fiber";
@@ -63,7 +64,7 @@ type GarmentViewerProps = {
   /** While on, the camera goes once round the garment and films it; the film goes to `onFilmed`. */
   isFilming: boolean;
   onFilmed: (video: Blob | null, type: string) => void;
-  /** The 3D pen, while it is on. */ pen: Pen3D | null;
+  /** The 3D pen, while it is on; pieces hidden in the Object Browser. */ pen: Pen3D | null; pieceFlags?: PieceFlags;
 };
 
 const lowestY = (position: number[]) => { let low = Infinity; for (let i = 1; i < position.length; i += 3) low = Math.min(low, position[i]); return Math.max(0, low); };
@@ -119,7 +120,7 @@ export default function GarmentViewer(props: GarmentViewerProps) {
           fitMap={props.fitMap}
           onRead={props.onRead}
           isExploded={props.isExploded}
-          selectedPiece={props.selectedPiece}
+          selectedPiece={props.selectedPiece} flags={props.pieceFlags}
           onPick={props.onPick}
         />
       )}

@@ -18,6 +18,7 @@ export const historyText = {
     pieceFabric: "fabric per piece",
     layer: "layer or collision thickness",
     outfit: "outfit",
+    pieceFlags: "hide or lock a piece",
     look: "fabric look",
     avatar: "avatar change",
     pose: "pose change",

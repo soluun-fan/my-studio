@@ -1,4 +1,5 @@
 import type { ClothPieceId } from "@/types/freePiece";
+import type { PieceFlags } from "@/types/pieceFlags";
 import type { DrapedGarment } from "@/types/drape";
 import type { FabricLooks, FabricTextures } from "@/types/fabric";
 import type { FitMap, FitReading } from "@/types/garment3d";
@@ -23,15 +24,17 @@ type GarmentModelProps = {
   selectedPiece: ClothPieceId | null;
   onPick: (piece: PieceId) => void;
   onRead: (reading: FitReading) => void;
+  /** Pieces hidden in the Object Browser: still simulated, not drawn. */
+  flags?: PieceFlags;
 };
 
 /** The draped garment in its fabric, with the neckband in rib and some pieces, maybe, in fabrics of their own. */
-export default function GarmentModel({ garment, cloth, rib, pieceTextures, looks, isInspecting, fitMap, isExploded, selectedPiece, onPick, onRead }: GarmentModelProps) {
+export default function GarmentModel({ garment, cloth, rib, pieceTextures, looks, isInspecting, fitMap, isExploded, selectedPiece, onPick, onRead, flags }: GarmentModelProps) {
   const parts = useGarmentParts(garment);
 
   return (
     <group>
-      {parts.map((part) => (
+      {parts.filter((part) => !flags?.[part.pieceId]?.hidden).map((part) => (
         <ExplodablePart key={part.key} offset={part.offset} isExploded={isExploded}>
           <GarmentPartMesh {...fabricLookOf((isFreePieceId(part.pieceId) ? undefined : pieceTextures[part.pieceId]) ?? (part.finish === "band" ? rib : cloth), looks)} part={part} isInspecting={isInspecting} fitMap={fitMap} isSelected={part.pieceId === selectedPiece} onPick={onPick} onRead={onRead} />
         </ExplodablePart>
