@@ -3,6 +3,7 @@ import type { OutlineSegmentAt } from "@/lib/pattern/outlineSegments";
 import { segmentLength } from "@/lib/pattern/segmentLength";
 import type { PatternPiece, PiecePlacement, Point } from "@/types/pattern";
 import { placementTransform } from "../_features/placementTransform";
+import { alongSegment } from "../_features/alongSegment";
 import { useSegmentDrag } from "../_features/useSegmentDrag";
 
 type SegmentHandleProps = {
@@ -17,6 +18,8 @@ type SegmentHandleProps = {
   placement?: PiecePlacement;
   onPointMove: (point: string, offset: Point | null) => void;
   onSelect: () => void;
+  /** Double-click: a point added where the edge was clicked (how far along it, 0–1). */
+  onAddPoint: (along: number) => void;
 };
 
 const STILL: Point = { x: 0, y: 0 };
@@ -34,7 +37,7 @@ function middleOf({ from, segment }: OutlineSegmentAt): Point {
  * One edge of a piece's outline under the edit tool: drag it and both its end points move together (a point on the fold only
  * along the fold); click it to pick it, so its length can be typed. Its length shows while it is dragged or picked. UI only.
  */
-export default function SegmentHandle({ piece, at, offsets, scale, label, isSelected, placement, onPointMove, onSelect }: SegmentHandleProps) {
+export default function SegmentHandle({ piece, at, offsets, scale, label, isSelected, placement, onPointMove, onSelect, onAddPoint }: SegmentHandleProps) {
   const grabbed = useRef({ start: STILL, end: STILL });
   const { isDragging, handlers } = useSegmentDrag(scale, {
     onGrab: () => { grabbed.current = { start: offsets?.[at.start.name] ?? STILL, end: offsets?.[at.end.name] ?? STILL }; },
@@ -53,7 +56,13 @@ export default function SegmentHandle({ piece, at, offsets, scale, label, isSele
   return (
     <g data-ui="true" transform={placementTransform(piece, placement)}>
       <g transform={`translate(${origin.x - bounds.minX} ${origin.y - bounds.minY})`}>
-        <g role="button" tabIndex={0} aria-label={label} aria-pressed={isSelected} style={{ cursor: "grab", touchAction: "none", outline: "none" }} className="group" {...handlers}>
+        <g role="button" tabIndex={0} aria-label={label} aria-pressed={isSelected} style={{ cursor: "grab", touchAction: "none", outline: "none" }} className="group" {...handlers}
+          onDoubleClick={(event) => {
+            const frame = event.currentTarget.getScreenCTM();
+            if (!frame) return;
+            const local = new DOMPoint(event.clientX, event.clientY).matrixTransform(frame.inverse());
+            onAddPoint(alongSegment(at.from, segment, { x: local.x, y: local.y }));
+          }}>
           <title>{label}</title>
           <path d={d} fill="none" stroke="transparent" strokeWidth={GRAB_PX / scale} />
           <path d={d} fill="none" strokeWidth={LINE_PX / scale} strokeLinecap="round"

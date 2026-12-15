@@ -14,7 +14,10 @@ export type OutlineVertex = {
 const near = (a: Point, b: Point) => Math.hypot(a.x - b.x, a.y - b.y) < 1e-4;
 const labelOf = (segment: OutlineSegment, k: number) => segment.edge ?? (segment.onFold ? "fold" : segment.isHem ? "hem" : `s${k}`);
 
-/** The corner points of a piece's outline (cm, the piece's own frame): where its segments meet, named by the edges they join. */
+/**
+ * The corner points of a piece's outline (cm, the piece's own frame): where its segments meet, named by the edges they join (or
+ * by `pointNames`, once outline edits are applied, so drafted points keep their names beside added ones).
+ */
 export function outlineVertices(draft: PieceDraft): OutlineVertex[] {
   const { outline, start } = draft;
   const n = outline.length;
@@ -28,6 +31,7 @@ export function outlineVertices(draft: PieceDraft): OutlineVertex[] {
     const repeat = (seen.get(base) ?? 0) + 1;
     seen.set(base, repeat);
     const isOnFold = Boolean((incoming !== null && outline[incoming].onFold) || (outgoing !== null && outline[outgoing].onFold));
-    return { name: repeat > 1 ? `${base}#${repeat}` : base, at: k === 0 ? start : outline[k - 1].to, incoming, outgoing, isOnFold };
+    const name = draft.pointNames?.[k] ?? (repeat > 1 ? `${base}#${repeat}` : base);
+    return { name, at: k === 0 ? start : outline[k - 1].to, incoming, outgoing, isOnFold };
   });
 }

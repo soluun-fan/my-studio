@@ -9,7 +9,6 @@ export type DressSkirt = "straight" | "flared" | "gathered";
 export type SeamAllowance = 1 | 1.5;
 
 export type MeasurementKey = "chest" | "waist" | "hip" | "length" | "sleeve";
-
 export type Measurements = Record<MeasurementKey, number>;
 
 export type StyleOptions = {
@@ -31,10 +30,10 @@ export type GarmentSpec = {
   /** Pieces drawn by hand (`FreePiece`, at most 24, checked by `freePiecesSchema`). */ freePieces?: import("./freePiece").FreePiece[];
   /** Pieces scaled by hand (CLO's Transform Pattern), 1 = as drafted; applied with the point moves, so 3D is cut from them. */
   pieceScales?: Partial<Record<PieceId, number>>;
+  /** Points added, edges bent or straightened by hand (CLO's Edit Curve Point), after `pointMoves`. */ outlineEdits?: import("./outlineEdits").OutlineEdits;
 };
 
 export type Point = { x: number; y: number };
-
 /**
  * Outline points moved by hand (CLO's Edit Pattern): per piece, each point's name (`outlineVertices`) and how far (cm) it moved
  * from where the draft puts it. Kept as offsets, so the garment re-drafted to other measurements keeps the edit.
@@ -51,14 +50,13 @@ export type PieceLayout = Partial<Record<PieceId, PiecePlacement>>;
 
 /** One edge of a pattern outline, drawn along the seam line (not the cut line). */
 /** `edge`: the garment edge the segment belongs to when the drafter names it (neck, shoulder, waist…), for sewing it in 3D. */
+/** `continues`: a point was added at its end, so the next segment is the same edge (one seam, one name in 3D). */
 export type OutlineSegment =
-  | { kind: "line"; to: Point; onFold?: boolean; isHem?: boolean; edge?: string }
-  | { kind: "cubic"; c1: Point; c2: Point; to: Point; onFold?: boolean; isHem?: boolean; edge?: string };
+  | { kind: "line"; to: Point; onFold?: boolean; isHem?: boolean; edge?: string; continues?: boolean }
+  | { kind: "cubic"; c1: Point; c2: Point; to: Point; onFold?: boolean; isHem?: boolean; edge?: string; continues?: boolean };
 
 export type Notch = { at: Point; angle: number; count: 1 | 2 };
-
 export type DimensionKind = "quarterChest" | "length" | "shoulder" | "bicep" | "cap" | "bandLength" | "bandWidth" | "quarterHip" | "legWidth";
-
 export type Dimension = { from: Point; to: Point; kind: DimensionKind; value: number; offset: number };
 
 /** Pattern pieces, shared by the 2D pattern and the 3D garment (both sleeves map to "sleeve"). */
@@ -76,6 +74,8 @@ export type PieceDraft = {
   grainline: { from: Point; to: Point };
   labelAt: Point;
   dimensions: Dimension[];
+  /** Set by outline edits: each corner's name (drafted, or `<segment key>+<n>` added) and each segment's part key. */
+  pointNames?: string[]; partKeys?: string[];
 };
 
 export type Bounds = { minX: number; minY: number; maxX: number; maxY: number };

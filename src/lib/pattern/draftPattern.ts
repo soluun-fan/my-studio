@@ -9,7 +9,7 @@ import { garmentKind } from "./garmentKind";
 /** Drafts and lays out every piece of the spec's garment (cm), with the outline points moved and pieces scaled by hand. */
 export function draftPattern(spec: GarmentSpec): DraftedPattern {
   const drafted = draftKind(spec);
-  return spec.pointMoves || spec.pieceScales ? editedPattern(drafted, spec.pointMoves ?? {}, spec.pieceScales) : drafted;
+  return spec.pointMoves || spec.pieceScales || spec.outlineEdits ? editedPattern(drafted, spec.pointMoves ?? {}, spec.pieceScales, spec.outlineEdits) : drafted;
 }
 
 function draftKind(spec: GarmentSpec): DraftedPattern {

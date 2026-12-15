@@ -64,8 +64,21 @@ What has landed from `clo-master-plan.md`, newest last, and what is next. Update
   update); undo takes back the drag alone, a second undo the typed length (13 cm again); no console errors. Edge names: a piece
   with two edges of one kind numbers them ("Side seam 1", "Side seam 2"), UI only (`segmentName`, `tests/garment/segmentName.test.ts`).
   Sleeve and band edges are untagged in the draft, so they read "Edge n"; tagging them would rename their points (saved point moves,
-  3D seam lookup), so it waits for C1 sewing. B2 remaining: bend a segment (curve points), add/delete points, straight ↔ curve,
-  length readout while dragging a corner point.
+  3D seam lookup), so it waits for C1 sewing.
+  Part 3 (2026-12-15): `GarmentSpec.outlineEdits` (`src/types/outlineEdits.ts`, checked by `outlineEditsSchema`), applied after the
+  point moves by `outlineEditedDraft`: points added on a drafted segment (`t` along it + an offset, so a re-draft keeps them) and
+  parts bent (handles from the chord's thirds) or straightened. Added parts keep the edge tag and carry `continues`, so 3D still
+  sews one edge (`taggedEdgeNames`, `pieceEdges`' positional names, `edgeEndIndex` for the cap length, pants rise and waistband:
+  the smallest change in lane 2's `src/lib/garment`). Edited pieces carry `pointNames` / `partKeys`, so drafted points keep their
+  names and saved point moves. UI: the picked edge shows two curve grips (`CurveHandles`), its panel Add point / Make curve /
+  Make straight / Drafted shape / Delete start or end point; double-click an edge adds a point where clicked; double-click or
+  Delete on an added point removes it; a dragged corner shows both edge lengths. Undo names it "curve edit". Drafted corners
+  cannot be deleted (3D reads the draft's corners). Tests: `tests/garment/outlineEdits.test.ts` (outline unchanged by an added
+  point, 3D edge names the same with points on sleeve cap and side, move and delete back to the draft, bend and straighten,
+  schema). Browser-checked (en, 1600 px, Playwright): add on the front side seam (23 → 24 points), bend by a grip ("Make
+  straight" then offered; the 3D re-sews, seam warning updates), real double-click on the back hem adds one, undo, delete back
+  to 23, Edit menu "Undo curve edit", no console errors. Fixed on the way: the grips' guide lines took the second click of a
+  double-click.
 
 ## Next (this session's line, owner's order 2026-12-15: what changes the screen first)
 
@@ -82,6 +95,12 @@ A second session now runs lane 2 (engine): see "Two sessions at once: lanes" in 
 Owner, 2026-12-15: the two sessions agree between themselves who does what first. Read this after every pull.
 
 **Lane 1 is doing now, in this order:** B1 transform pattern → B2 edit segments / curves → B3 draw new pieces → A7 layouts.
+
+**Shared types changed by lane 1 (B2, 2026-12-15):** `GarmentSpec.outlineEdits?` (`OutlineEdits` in `src/types/outlineEdits.ts`);
+`OutlineSegment.continues?` (a drafted segment split by an added point: the next segment is the same edge); `PieceDraft.pointNames?`
+/ `partKeys?`. In your `src/lib/garment`: `taggedEdgeNames` skips `continues` segments, `pieceEdges`' `drawnEdges` advances its
+positional name only after a segment that does not continue, `pantsDesign` and `waistbandOf` find their edge end with
+`edgeEndIndex`. Anything new that reads an outline by position should use `edgeEndIndex` too.
 
 **Lane 1 will touch, smallest change, so you know:**
 - B1: `src/lib/pattern/editedPattern.ts` and `draftPattern.ts` (a per-piece scale, `GarmentSpec.pieceScales`, applied with the
