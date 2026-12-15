@@ -160,6 +160,13 @@ What has landed from `clo-master-plan.md`, newest last, and what is next. Update
   browser storage (`uran.studio.layout.v1`). Browser-checked: drag 503 → 703 px, both panels folded 1116 px, kept after a
   reload, reset back to 503 px, no console errors. Full screen not checkable headless.
 
+- **A9 Settings, part 1** (84d96db, 2026-12-15). Settings menu Units (cm / in), Grid, Snapping now work (were greyed):
+  `useSettingsState` (browser storage, registers the commands) → `StudioSettingsContext` → `useStudioSettings`. Inches in the
+  2D window: edge lengths while dragging a point, the picked edge's label and typed length (1/8 in steps), status bar unit.
+  Grid: `SheetGrid` behind the pieces (1 cm, darker every 10 cm; with inches 1 in / 4 in). Snapping: dragged points move in
+  0.5 cm steps. Browser-checked: "8.00 in · 7.48 in" while dragging, offset +7.5, +0.5, status bar "in", no console errors.
+  Left: inches in every other label (status checks, Size tab, panels, point offset readout), simulation quality default.
+
 ## Open issues (anyone may pick these up; write findings here or in your own log)
 
 - ~~Live cloth: two dark dots through the tee's chest~~ fixed 2026-12-15: they were the female body's bust points, up to

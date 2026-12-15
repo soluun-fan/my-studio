@@ -119,6 +119,8 @@ AI reads style choices only, never geometry (CLAUDE.md rule).
 - [ ] A8 **Selection everywhere**: click, shift-click, marquee and lasso in 2D; click and shift-click in 3D; Ctrl+A; Esc clears.
       Copy / paste / duplicate / delete pieces (Ctrl+C/V/D, Del), mirror paste.
 - [ ] A9 **Settings**: units (cm/in), grid, snapping, simulation quality default, language, theme.
+      - *Part 1* (84d96db): units in the 2D window, cm grid, snapping, kept in storage; theme and language were there.
+        Left: inches in every other label (status checks, Size tab, panels), simulation quality default.
 
 ## Phase B — 2D pattern window
 
