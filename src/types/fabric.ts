@@ -15,13 +15,14 @@ export type FabricPrint = "plain" | "stripes" | "pinstripe" | "gingham" | "tarta
 export type FabricDye = { hex: string; print: FabricPrint; printHex: string };
 
 /** Surface structure drawn into the fabric textures ("rib" is the 1×1 rib knit of the neckband). */
-export type FabricWeave = "knit" | "rib" | "poplin" | "linen" | "twill" | "flannel" | "silk" | "satin" | "crepe" | "leather" | "suede";
+export type FabricWeave = "knit" | "rib" | "poplin" | "linen" | "twill" | "flannel" | "silk" | "satin" | "crepe" | "leather" | "suede" | "corduroy" | "velvet" | "net" | "mesh";
 
 /**
  * One point of the cloth surface: yarn height (0 valley … 1 crest), brightness of the dyed yarn (×), how much
- * undyed weft shows instead (0 … 1, denim), and a roughness factor (×, multiplies the preset's roughness).
+ * undyed weft shows instead (0 … 1, denim), a roughness factor (×, multiplies the preset's roughness), and how open the cloth is
+ * there (0 yarn … 1 a hole in a net; absent: closed).
  */
-export type FabricSurface = { height: number; tone: number; weft: number; rough: number };
+export type FabricSurface = { height: number; tone: number; weft: number; rough: number; open?: number };
 
 export type FabricPreset = {
   construction: FabricConstruction;
