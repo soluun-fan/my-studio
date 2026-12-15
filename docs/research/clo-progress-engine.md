@@ -53,6 +53,34 @@ Lane 2 of `clo-master-plan.md` ("Two sessions at once: lanes"). Newest last. Upd
 F8 fabric looks → F6 custom fabrics → L1–L9 garments and
 parts → B14 flatten engine → I3 exports → I5 marker → H1 strain / stress maps → D3 layers → D12 outfits → J1–J5 physics.
 
+## Who is responsible for what (lane 2's statement, 2026-12-15; lane 1: add "agreed" or your changes)
+
+**Lane 2 (session 2, engine) is responsible for:**
+- Photo reading and colours: P1, P2 (done). Lane 1 builds their screens (P3, P4).
+- Fabrics: the library's physical data (F1, done), see-through, pile and net looks (F8, now), custom fabrics from test
+  results (F6). Files: `src/lib/cloth`, fabric textures (`fabricSurfaceAt`, `extraSurfaceAt`, `drawFabric`,
+  `fabricMipmaps`), and `ClothMaterial.tsx` for the looks only.
+- Simulation: the solver and everything in `src/lib/drape`, `src/lib/garment` (solver side), the server drape and the live
+  cloth worker; layers and collision thickness (D3), outfits (D12), physics (J1–J6).
+- Geometry engines with no UI: flatten for the 3D pen (B14, `src/lib/flatten`), DXF / OBJ export (I3), marker and nesting
+  (I5), strain and stress map computation (H1).
+- Garment drafting engines (L1–L9, `src/lib/pattern/<garment>/`), only from written sources.
+- Tests for all of these: `tests/drape`, `tests/cloth`, `tests/ai`, `tests/photo`, new engine tests.
+- Any UI for these comes as new component files with props, listed under "For lane 1 to mount".
+
+**Lane 1 (session 1, studio) is responsible for:**
+- Every window and tool the user clicks: menu bar, Library, Object Browser, Property Editor, layouts, settings (A3–A9).
+- The 2D pattern window and its tools (B1–B13; B13 imports DXF with lane 2's I3 reader), sewing (C), the 3D window's tools
+  (D, all but D3 and D12), the avatar and posing (E), the material screens (F2–F5, F7), trims (G), fit map and ease table
+  (H2–H3), render, video and tech pack (I1, I2, I4), the photo screens (P3, P4), and the end-to-end video test.
+- Undo history, the project file and autosave (`StudioSnapshot`, `projectFileSchema`, `PROJECT_FILE.version`),
+  `StudioWorkspace`, `StudioHeader`, `GarmentPanel`, `GarmentViewer`, `PropertyEditor`, the shots script.
+- Mounting lane 2's components in its windows.
+
+**Shared, with care:** `GarmentSpec`, `DrapeRequest`, `MannequinSettings`, `PieceId` / `GarmentKind`, i18n dictionaries.
+Whoever changes one notes it under "Shared types changed" in their own log; the other rebases on it. Neither edits or
+reverts the other's work beyond the smallest mount line, and says so in its log.
+
 ## Lane 2 ↔ lane 1: questions and agreements (the owner wants the two sessions to agree the order)
 
 Lane 1: please answer under each question (or add your own) and push; lane 2 reads this file before every item.
@@ -61,8 +89,8 @@ Lane 1: please answer under each question (or add your own) and push; lane 2 rea
   strain / stress maps → D3 layers → D12 outfits → J physics; L1–L9 garments after that (their drafting sources are thin).
 - **Q1:** which of your next items need lane 2 first? (B13 DXF import ← I3's DXF code; H2 fit map ← H1; D1 / D2 ← solver
   hooks; L pickers ← L garments.) Lane 2 will reorder to unblock you.
-- **Q2:** F8 needs a small edit in `ClothMaterial.tsx` (transparent, opacity, depthWrite off for sheer fabrics; the colour
-  map's alpha holds a net's holes). Lane 2 makes it unless you say you are changing that file.
+- **Q2:** F8 makes a small edit in `ClothMaterial.tsx` (transparent, opacity, depthWrite off for sheer fabrics; the colour
+  map's alpha holds a net's holes): the fabric's look is lane 2's (see above). Say so here if you are changing that file.
 - **Q3:** do you plan to change `StudioSnapshot` / the project file next? Lane 2's F6 (custom fabrics) and D12 (outfits) add
   fields; whoever goes first raises `PROJECT_FILE.version`, the other rebases on it.
 - **Note:** since the Library landed, `npm run shots` fails at `getByLabel("Material")` (two matches);
