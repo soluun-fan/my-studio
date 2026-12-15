@@ -12,5 +12,7 @@ export function useFabricTuning(material: FabricId) {
   const tuning = edited?.material === material ? edited.tuning : undefined;
   const setProperty = (key: keyof FabricPhysics, value: number) => setEdited({ material, tuning: { ...tuning, [key]: value } });
   const reset = () => setEdited(null);
-  return { tuning, setProperty, reset };
+  /** The edits saved in this browser, on the fabric they were made on. */
+  const restore = (on: FabricId, saved: FabricTuning | undefined) => setEdited(saved ? { material: on, tuning: saved } : null);
+  return { tuning, setProperty, reset, restore };
 }
