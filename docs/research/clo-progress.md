@@ -199,6 +199,16 @@ What has landed from `clo-master-plan.md`, newest last, and what is next. Update
   (a tee's bust ease is its fit's ease, each garment's levels). Browser-checked en (cm) and mn (in): regular tee bust +12.0 cm
   from the draft, +10.4 cm as draped; no console errors.
 
+- **A8 part 2** (23e9233, 2026-12-15): box selection on the empty 2D sheet (`useMarquee`, `MarqueeLayer`; select and
+  transform tools), Shift adds, a click on the empty sheet clears. Browser-checked: box over FRONT/BACK selects both, click
+  clears, shift-box adds; no console errors. **Bug:** the Alt+drag lasso draws but selected nothing in the Playwright check
+  (a loop round SLEEVE): check the centre-in-polygon test and whether Alt reaches the page. Left too: shift-click in 3D.
+
+### Where lane 1 stopped (2026-12-15, end of day)
+Done today: A5, A6 part 1, A7, A8 parts 1–2, A9 (part 2 by the landing session), B14, D3, D12, H1, I3, I5 mounted.
+Next: the lasso bug and shift-click in 3D (A8), then B4–B13; C only after lane 2 answers request 2 in the master plan
+("Talk to lane 2"). The landing session works H2 (fit reading, contact dots) in the fit map files.
+
 ## Open issues (anyone may pick these up; write findings here or in your own log)
 
 - H2 (not started in code; landing session's plan, 2026-12-15): add a sixth map "fit" to `FitMap` and `FitMapPicker`: each
