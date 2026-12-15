@@ -147,8 +147,12 @@ What has landed from `clo-master-plan.md`, newest last, and what is next. Update
 
 ## Open issues (anyone may pick these up; write findings here or in your own log)
 
-- Live cloth: two dark dots show through the tee's chest while the coarser live cloth runs (the body's surface poking through);
-  not seen on the server drape. Seen during the D3 and B14 checks; not caused by them.
+- ~~Live cloth: two dark dots through the tee's chest~~ fixed 2026-12-15: they were the female body's bust points, up to
+  0.9 mm in front of the drawn cloth. The coarse cloth's flat triangles cut under the peak, and the body's 1 cm distance grid
+  rounds the peak off by 2.4 mm, so the solver can't see it; lifting triangles harder did not hold against the tight jersey.
+  Live cloth is now drawn 2 mm further out where it lies on the body (`standOffBody`, in `liveView`; the solver is
+  unchanged, the server drape untouched). Check: `tests/garment/liveShowThrough.test.ts` (female and male, falling and
+  at rest; fails without the fix).
 - I3: browser-checked 2026-12-15 (Playwright, /studio, en): "Export DXF…" saves `uran-tee.dxf` (26 KB), which
   `readPatternDxf` reads back as front and back (fold lines), sleeve ×2 and neckband, each with cut and seam lines,
   grain and notches; "Export 3D garment (OBJ)" saves `T-shirt.obj` (14 628 vertices, 28 213 faces) and `T-shirt.mtl`,
