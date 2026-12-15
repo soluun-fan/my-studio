@@ -17,6 +17,7 @@ export const historyText = {
     physics: "fabric property",
     pieceFabric: "fabric per piece",
     layer: "layer or collision thickness",
+    outfit: "outfit",
     look: "fabric look",
     avatar: "avatar change",
     pose: "pose change",
