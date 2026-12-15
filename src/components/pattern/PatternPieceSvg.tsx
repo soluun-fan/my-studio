@@ -67,7 +67,7 @@ export default function PatternPieceSvg({ piece, showDimensions, labels, isSelec
           <DimensionLine
             key={dimension.kind}
             dimension={dimension}
-            label={fillTemplate(labels.dims[dimension.kind], { value: dimension.value.toFixed(1) })}
+            label={fillTemplate(labels.dims[dimension.kind], { value: dimension.value.toFixed(1), unit: labels.units.cm })}
           />
         ))}
     </g>

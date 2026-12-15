@@ -9,6 +9,8 @@ import { pieceLabel } from "@/lib/pattern/pieceLabel";
 import type { FabricId } from "@/types/fabric";
 import type { PatternPiece } from "@/types/pattern";
 import { useMarkerLayout } from "../_features/useMarkerLayout";
+import { lengthValue } from "../_features/lengthValue";
+import { useStudioSettings } from "../_features/useStudioSettings";
 import MarkerSettingsForm from "./MarkerSettingsForm";
 
 type MarkerDialogProps = { pieces: PatternPiece[]; material: FabricId; onClose: () => void };
@@ -23,7 +25,8 @@ export default function MarkerDialog({ pieces, material, onClose }: MarkerDialog
   const dialog = useRef<HTMLDialogElement>(null);
   useEffect(() => { dialog.current?.showModal(); }, []);
   const unplaced = [...new Set(marker.unplaced)].map((id) => pieceLabel(pieces.find((piece) => piece.id === id) ?? { id }, t.pattern.pieces)).join(", ");
-  const length = Math.ceil(marker.lengthCm);
+  const { units } = useStudioSettings(), unit = t.pattern.units[units];
+  const length = lengthValue(Math.ceil(marker.lengthCm), units, 0), width = lengthValue(marker.widthCm, units, 0);
   return (
     <dialog ref={dialog} onClose={onClose} aria-label={t.marker.title}
       className="m-auto max-h-[90vh] w-[min(960px,94vw)] overflow-y-auto rounded-lg border border-line bg-surface p-5 text-[13px] text-ink backdrop:bg-black/50">
@@ -36,10 +39,10 @@ export default function MarkerDialog({ pieces, material, onClose }: MarkerDialog
       <p className="mb-4 text-[12px] text-ink-3">{t.marker.hint}</p>
       <MarkerSettingsForm settings={settings} onChange={change} />
       <div className="my-4 aspect-[3/1] w-full rounded border border-line bg-app p-2">
-        <MarkerSheet marker={marker} label={fillTemplate(t.marker.sheet, { count: marker.placements.length, width: marker.widthCm, length })} />
+        <MarkerSheet marker={marker} label={fillTemplate(t.marker.sheet, { count: marker.placements.length, width, length, unit })} />
       </div>
       <p className="flex flex-wrap gap-x-6 gap-y-1 text-[13px] font-medium tabular-nums" aria-live="polite">
-        <span>{fillTemplate(t.marker.length, { cm: length, m: (marker.lengthCm / 100).toFixed(2) })}</span>
+        <span>{fillTemplate(t.marker.length, { cm: length, unit, m: (marker.lengthCm / 100).toFixed(2) })}</span>
         <span>{fillTemplate(t.marker.efficiency, { percent: (marker.efficiency * 100).toFixed(1) })}</span>
       </p>
       {unplaced && (
