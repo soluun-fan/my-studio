@@ -3,7 +3,8 @@ import type { FabricWeave } from "@/types/fabric";
 import { evenTone } from "./evenTone";
 import { fabricSurfaceAt } from "./fabricSurfaceAt";
 
-export type FabricSurfaceGrid = { tone: Float32Array; weft: Float32Array; height: Uint8ClampedArray; rough: Uint8ClampedArray };
+/** `open`: how much light passes (255 a hole in a net, 0 closed cloth). */
+export type FabricSurfaceGrid = { tone: Float32Array; weft: Float32Array; height: Uint8ClampedArray; rough: Uint8ClampedArray; open: Uint8ClampedArray };
 
 const grids = new Map<FabricWeave, FabricSurfaceGrid>();
 
@@ -20,6 +21,7 @@ export function fabricSurfaceGrid(weave: FabricWeave): FabricSurfaceGrid {
     weft: new Float32Array(size * size),
     height: new Uint8ClampedArray(size * size),
     rough: new Uint8ClampedArray(size * size),
+    open: new Uint8ClampedArray(size * size),
   };
   const mmPerPixel = FABRIC_TILE_MM / size;
   for (let y = 0; y < size; y++) {
@@ -30,6 +32,7 @@ export function fabricSurfaceGrid(weave: FabricWeave): FabricSurfaceGrid {
       grid.weft[i] = surface.weft;
       grid.height[i] = 255 * surface.height;
       grid.rough[i] = 255 * surface.rough;
+      grid.open[i] = 255 * (surface.open ?? 0);
     }
   }
   grid.tone = evenTone(grid.tone, size, mmPerPixel);

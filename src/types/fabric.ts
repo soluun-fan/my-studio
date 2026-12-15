@@ -1,6 +1,12 @@
 import type { Texture } from "three";
 
-export type FabricId = "jersey" | "poplin" | "linen" | "denim" | "wool" | "silk" | "satin";
+export type FabricId =
+  | "jersey" | "poplin" | "linen" | "denim" | "wool" | "silk" | "satin"
+  | "ribKnit" | "interlock" | "fleece" | "mesh" | "chiffon" | "georgette" | "organza" | "tulle" | "charmeuse"
+  | "suiting" | "denimHeavy" | "corduroy" | "velvet" | "suede" | "fauxLeather";
+
+/** How a cloth is made: knitted loops (stretch), woven yarns, an open net or lace, or a sheet that is neither (coated, bonded). */
+export type FabricConstruction = "knit" | "woven" | "net" | "nonwoven";
 
 /** A cloth's pattern in its second colour. "meander" is the Mongolian alkhan khee (hammer ornament). */
 export type FabricPrint = "plain" | "stripes" | "pinstripe" | "gingham" | "tartan" | "dots" | "meander";
@@ -9,15 +15,17 @@ export type FabricPrint = "plain" | "stripes" | "pinstripe" | "gingham" | "tarta
 export type FabricDye = { hex: string; print: FabricPrint; printHex: string };
 
 /** Surface structure drawn into the fabric textures ("rib" is the 1×1 rib knit of the neckband). */
-export type FabricWeave = "knit" | "rib" | "poplin" | "linen" | "twill" | "flannel" | "silk" | "satin";
+export type FabricWeave = "knit" | "rib" | "poplin" | "linen" | "twill" | "flannel" | "silk" | "satin" | "crepe" | "leather" | "suede" | "corduroy" | "velvet" | "net" | "mesh";
 
 /**
  * One point of the cloth surface: yarn height (0 valley … 1 crest), brightness of the dyed yarn (×), how much
- * undyed weft shows instead (0 … 1, denim), and a roughness factor (×, multiplies the preset's roughness).
+ * undyed weft shows instead (0 … 1, denim), a roughness factor (×, multiplies the preset's roughness), and how open the cloth is
+ * there (0 yarn … 1 a hole in a net; absent: closed).
  */
-export type FabricSurface = { height: number; tone: number; weft: number; rough: number };
+export type FabricSurface = { height: number; tone: number; weft: number; rough: number; open?: number };
 
 export type FabricPreset = {
+  construction: FabricConstruction;
   weave: FabricWeave;
   /** Fabric weight, g/m². */
   gsm: number;
@@ -50,14 +58,26 @@ export type FabricPixels = Record<"color" | "height" | "roughness", Uint8Clamped
 /** Each map of a fabric with all its smaller versions (mip levels), largest first. */
 export type FabricMipmaps = Record<keyof FabricPixels, Uint8ClampedArray<ArrayBuffer>[]>;
 
-/** A fabric's maps ready to render, and the weave and dye they show. */
-export type FabricTextures = Record<"color" | "height" | "roughness", Texture> & { weave: FabricWeave; hex: string };
+/** A fabric's maps ready to render, and the weave, dye and fabric they show (null: no fabric of the library, the rib bands). */
+export type FabricTextures = Record<"color" | "height" | "roughness", Texture> & { weave: FabricWeave; hex: string; fabric: FabricId | null };
 
-/** How a garment read from a photo is made up: its fabric, and its colours where they could be seen (null: the fabric's own). */
-export type PhotoLook = { fabric: FabricId; fabricHex: string | null; print: FabricPrint; printHex: string | null };
+/**
+ * How a garment read from a photo is made up: its fabric, and its colours where they could be seen (null: the fabric's own), and a
+ * second colour seen on part of it (`accent`, for the pieces `accentPieces` names).
+ */
+export type PhotoLook = { fabric: FabricId; fabricHex: string | null; print: FabricPrint; printHex: string | null; accent?: PhotoAccent };
 
-/** A garment's colours measured in a photo: the whole cloth (`plain`), and for a print its ground and the figure on it. */
-export type PhotoColours = { plain: string; ground: string; figure: string };
+/** Where a second colour sits on a garment in a photo: round the neck, on the sleeves, round the waist, or a panel of the body. */
+export type AccentPlace = "neck" | "sleeves" | "waist" | "body";
+
+/** A second cloth colour seen in a photo (a contrast neckband, sleeves, a waist band) and where it sits. */
+export type PhotoAccent = { hex: string; at: AccentPlace };
+
+/**
+ * A garment's colours measured in a photo: the whole cloth (`plain`), and for a print its ground and the figure on it; whether its
+ * pixels show a print (`isPrinted`), and a second colour that is not a print (`accent`).
+ */
+export type PhotoColours = { plain: string; ground: string; figure: string; isPrinted: boolean; accent: PhotoAccent | null };
 
 /** The physical properties the Property Editor changes (CLO's fabric physical properties): weight, bending, stretch, shear, damping. */
 export type FabricPhysics = Pick<FabricPreset, "gsm" | "bendingLengthCm" | "weftStiffness" | "warpStiffness" | "shearStiffness" | "damping">;

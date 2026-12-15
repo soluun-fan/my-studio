@@ -1,0 +1,22 @@
+import type { OutlineSegment, PieceId, Point } from "./pattern";
+
+/** A piece drawn by hand in the 2D window (CLO's free pieces), not drafted; cut, sewn and simulated like drafted ones. */
+export type FreePiece = {
+  /** free-1, free-2 … never reused within a design. */
+  id: `free-${number}`;
+  /** cm, the piece's own frame (y down, as drafted pieces). */
+  start: Point;
+  /** Closed, the same segments as drafted pieces (line / cubic), so finishPiece works. */
+  outline: OutlineSegment[];
+  /** pair = cut twice, mirrored. */
+  cut: "single" | "pair";
+  /** Degrees from the sheet's vertical; 0 = straight grain. */
+  grainAngle: number;
+  /** cm */
+  allowance: number;
+};
+
+export type FreePieceId = FreePiece["id"];
+
+/** Any piece that becomes cloth: drafted (`PieceId`, a closed list) or drawn by hand (`FreePieceId`). */
+export type ClothPieceId = PieceId | FreePieceId;

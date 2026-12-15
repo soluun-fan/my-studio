@@ -10,7 +10,7 @@ import type { FabricId } from "@/types/fabric";
 type FabricSelectorProps = { value: FabricId; onChange: (value: FabricId) => void; isKnitPattern?: boolean; patternHint?: string };
 
 export default function FabricSelector({ value, onChange, isKnitPattern = true, patternHint }: FabricSelectorProps) {
-  const isWarned = isKnitPattern && !patternHint && FABRIC_PRESETS[value].weave !== "knit";
+  const isWarned = isKnitPattern && !patternHint && FABRIC_PRESETS[value].construction !== "knit";
   const id = useId();
   const t = useDictionary().studio.material;
   return (

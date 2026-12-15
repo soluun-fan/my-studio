@@ -1,8 +1,7 @@
 import { Worker } from "node:worker_threads";
-import { FABRIC_PRESETS } from "@/lib/cloth/fabricPresets";
+import { EVERYDAY_FABRICS } from "@/lib/cloth/everydayFabrics";
 import { garmentKind } from "@/lib/pattern/garmentKind";
 import type { DrapeRequest } from "@/types/drape";
-import type { FabricId } from "@/types/fabric";
 import { DrapeWorkerPool } from "./DrapeWorkerPool";
 // Not called here (the worker runs it): it ties this module to the cloth engine, so while developing, an edit to the
 // engine reloads this module and forgets the garments draped by the old one.
@@ -30,7 +29,7 @@ const queued = () => [...orders].filter(([, order]) => !order.isStarted);
 const keyOf = ({ spec, fabric, tuning, pieceFabrics, mannequin, construction, under }: DrapeRequest) => {
   const { measurements: m, style } = spec;
   const display = mannequin.kind === "form" && mannequin.display === "none" ? "shoulders" : mannequin.display;
-  return [garmentKind(spec), m.chest, m.waist, m.hip, m.length, m.sleeve, style.fit, style.neckline, style.skirt ?? "straight", Boolean(style.hasSash), style.seamAllowance, JSON.stringify(spec.pointMoves ?? null), fabric, JSON.stringify(tuning ?? null), JSON.stringify(pieceFabrics ?? null), JSON.stringify({ ...mannequin, display }), construction, JSON.stringify(under ?? null)].join("|");
+  return [garmentKind(spec), m.chest, m.waist, m.hip, m.length, m.sleeve, style.fit, style.neckline, style.skirt ?? "straight", Boolean(style.hasSash), style.seamAllowance, JSON.stringify(spec.pointMoves ?? null), JSON.stringify(spec.pieceScales ?? null), fabric, JSON.stringify(tuning ?? null), JSON.stringify(pieceFabrics ?? null), JSON.stringify({ ...mannequin, display }), construction, JSON.stringify(under ?? null)].join("|");
 };
 
 /** Starts the garments visitors wait for, newest choice first; garments draped ahead leave them a free worker and most of the machine. */
@@ -68,10 +67,10 @@ function placeOrder(request: DrapeRequest): Order {
   return order;
 }
 
-/** The other fabrics on the same garment and mannequin: what visitors try next, draped ahead one by one. */
+/** The other everyday fabrics on the same garment and mannequin: what visitors try next, draped ahead one by one. */
 function drapeOtherFabrics(request: DrapeRequest) {
   queued().forEach(([, order]) => { if (order.waiting === 0) order.cancel(); });
-  (Object.keys(FABRIC_PRESETS) as FabricId[]).forEach((fabric) => placeOrder({ ...request, fabric, tuning: undefined }));
+  EVERYDAY_FABRICS.forEach((fabric) => placeOrder({ ...request, fabric, tuning: undefined }));
   startNext();
 }
 

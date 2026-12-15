@@ -14,4 +14,11 @@ export const UNEVEN_DYE: Record<FabricWeave, [warp: number, weft: number, mottle
   poplin: [0.02, 0.02, 0.01],
   silk: [0.02, 0.03, 0],
   satin: [0, 0, 0],
+  crepe: [0, 0, 0.01],
+  leather: [0, 0, 0.06],
+  suede: [0, 0, 0.1],
+  corduroy: [0.03, 0, 0.04],
+  velvet: [0, 0, 0.08],
+  net: [0, 0, 0],
+  mesh: [0, 0, 0],
 };

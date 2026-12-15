@@ -13,7 +13,7 @@ const SHARE_SLACK = 0.002;
  * band's length) must pass over the head. This tee has no placket or zip, so a woven neck that is too small is an error.
  */
 export function patternChecks(pattern: DraftedPattern, material: FabricId) {
-  const isKnit = FABRIC_PRESETS[material].weave === "knit";
+  const isKnit = FABRIC_PRESETS[material].construction === "knit";
   const capEase = pattern.sleeveCapLength - pattern.armholeLength;
   const easeRange = isKnit ? CAP_EASE_OK_CM : CAP_EASE_WOVEN_OK_CM;
   const bandShare = pattern.necklineLength > 0 ? pattern.neckbandLength / pattern.necklineLength : 0;

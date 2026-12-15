@@ -1,17 +1,16 @@
 import { constructionText } from "./constructionText";
 import { customizeText } from "./customizeText";
+import { fabricDescriptions } from "./fabricDescriptions";
+import { fabricNames } from "./fabricNames";
 
 export const studioText = {
   construction: constructionText,
   header: { back: "Home", light: "Light", dark: "Dark", svg: "Download SVG (1:1)", print: "Print", view3d: "3D", viewPattern: "Pattern", viewSplit: "Both" },
   a11y: { patternPieces: "Sewing pattern pieces: front, back, sleeve and neckband", tabs: "Studio panels", loading: "Loading", viewMode: "View", menu: "Menu", dragHem: "Drag the hem up or down to change: {name}" },
   menus: {
-    project: "Project",
     view: "View",
-    export: "Export",
     home: "Back to home",
     dressStudio: "Open the dress studio",
-    darkTheme: "Dark theme",
     exportSvg: "Export SVG (1:1)",
     printPdf: "Print tiled PDF",
   },
@@ -31,13 +30,8 @@ export const studioText = {
     label: "Material",
     hint: "Drape preview only. This sewing pattern is drafted for knits; woven fabrics need a different pattern.",
     wovenWarning: "Woven fabric does not stretch: sewn from this pattern, the head will not pass the neckline, nor the hips the waistband. The 3D shows the drape only. To sew it in a woven, add a zip or an opening.",
-    names: { jersey: "Cotton jersey", poplin: "Cotton poplin", linen: "Linen", denim: "Denim", wool: "Wool", silk: "Silk", satin: "Polyester satin" },
-    descriptions: {
-      jersey: "Soft and stretchy, with a matte knitted surface.", poplin: "Light, crisp cotton with a smooth plain weave.",
-      linen: "Dry, textured fabric with more structured folds.", denim: "Heavy twill that holds its shape and resists bending.",
-      wool: "Soft, weighty folds with a fuzzy, matte finish.", silk: "Light and fluid, with fine folds and a soft lustre.",
-      satin: "Fluid drape with a smooth, glossy surface.",
-    },
+    names: fabricNames,
+    descriptions: fabricDescriptions,
   },
   mannequin: {
     label: "Mannequin",

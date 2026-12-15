@@ -5,11 +5,11 @@ import { garmentKind } from "./garmentKind";
 /**
  * Switches the spec to another garment; the length restarts at that garment's usual length (a tee's 70 cm is no skirt).
  * Only a dress has the open necklines (scoop, square, boat, off the shoulder); any other garment takes the crew neck instead.
- * Points moved by hand belong to the garment they were moved on, so they are left behind.
+ * Points moved and pieces scaled by hand belong to the garment they were changed on, so they are left behind.
  */
 export function applyGarmentKind(spec: GarmentSpec, kind: GarmentKind): GarmentSpec {
   if (garmentKind(spec) === kind) return spec;
   const isTeeNeck = spec.style.neckline === "crew" || spec.style.neckline === "vneck";
   const neckline = kind !== "dress" && !isTeeNeck ? "crew" : spec.style.neckline;
-  return { ...spec, pointMoves: undefined, kind, style: { ...spec.style, neckline }, measurements: { ...spec.measurements, length: KIND_DEFAULT_LENGTH_CM[kind] } };
+  return { ...spec, pointMoves: undefined, pieceScales: undefined, kind, style: { ...spec.style, neckline }, measurements: { ...spec.measurements, length: KIND_DEFAULT_LENGTH_CM[kind] } };
 }

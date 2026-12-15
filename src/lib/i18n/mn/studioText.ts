@@ -1,18 +1,17 @@
 import type { Dictionary } from "@/types/i18n";
 import { constructionText } from "./constructionText";
 import { customizeText } from "./customizeText";
+import { fabricDescriptions } from "./fabricDescriptions";
+import { fabricNames } from "./fabricNames";
 
 export const studioText: Dictionary["studio"] = {
   construction: constructionText,
   header: { back: "Нүүр", light: "Цайвар", dark: "Бараан", svg: "SVG татах (1:1)", print: "Хэвлэх", view3d: "3D", viewPattern: "Эсгүүр", viewSplit: "Хоёулаа" },
   a11y: { patternPieces: "Оёдлын эсгүүрийн хэсгүүд: урд, ар, ханцуй, зах", tabs: "Студийн самбарууд", loading: "Ачаалж байна", viewMode: "Харагдац", menu: "Цэс", dragHem: "Захыг дээш доош чирж өөрчилнө: {name}" },
   menus: {
-    project: "Төсөл",
     view: "Харах",
-    export: "Гаргах",
     home: "Нүүр хуудас руу",
     dressStudio: "Даашинзны студи нээх",
-    darkTheme: "Бараан горим",
     exportSvg: "SVG гаргах (1:1)",
     printPdf: "Хуудаслан PDF хэвлэх",
   },
@@ -32,13 +31,8 @@ export const studioText: Dictionary["studio"] = {
     label: "Даавууны төрөл",
     hint: "Зөвхөн унжилтын харагдац. Энэ эсгүүр сүлжмэл даавуунд зориулагдсан; нэхмэл даавуунд өөр эсгүүр хэрэгтэй.",
     wovenWarning: "Нэхмэл даавуу сунадаггүй: энэ эсгүүрээр оёвол хүзүүний нүхээр толгой, бүсээр ташаа гарахгүй. 3D нь зөвхөн унжилтыг харуулна. Нэхмэлээр оёх бол цахилгаан эсвэл ангархай нэмнэ.",
-    names: { jersey: "Хөвөн сүлжмэл", poplin: "Хөвөн поплин", linen: "Маалинга", denim: "Жийнс", wool: "Ноос", silk: "Торго", satin: "Полиэстер сатин" },
-    descriptions: {
-      jersey: "Зөөлөн, сунадаг, гялбаагүй сүлжмэл гадаргуутай.", poplin: "Хөнгөн, хэлбэрээ хадгалдаг, жигд нэхээстэй хөвөн.",
-      linen: "Барзгар гадаргуутай, тод нугалаас үүсгэдэг.", denim: "Зузаан, ташуу нэхээстэй, хэлбэрээ сайн хадгалдаг.",
-      wool: "Зөөлөн, жинтэй нугалаас, хөвсгөр гадаргуутай.", silk: "Хөнгөн, уян унжилттай, зөөлөн гялбаатай.",
-      satin: "Уян унжилттай, толигор, гялалзсан гадаргуутай.",
-    },
+    names: fabricNames,
+    descriptions: fabricDescriptions,
   },
   mannequin: {
     label: "Манекен",

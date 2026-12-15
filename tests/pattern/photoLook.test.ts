@@ -45,7 +45,7 @@ describe("photo look: fabric and colours from a photo", () => {
   });
 
   it("a reading and its measured colours become the studio's fabric and dye", () => {
-    const colours = { plain: "#808080", ground: "#f0eee6", figure: "#283552" };
+    const colours = { plain: "#808080", ground: "#f0eee6", figure: "#283552", isPrinted: true, accent: null };
     expect(readingToLook(READING, colours)).toEqual({ fabric: "silk", print: "dots", fabricHex: "#f0eee6", printHex: "#283552" });
     expect(readingToLook({ ...READING, print: seen("plain") }, colours)).toEqual({ fabric: "silk", print: "plain", fabricHex: "#808080", printHex: null });
     expect(readingToLook(READING, null)).toEqual({ fabric: "silk", print: "dots", fabricHex: null, printHex: null });
@@ -53,12 +53,32 @@ describe("photo look: fabric and colours from a photo", () => {
 
   it("the studio link carries garment, fabric and colours, and the studio reads back the same", () => {
     const spec = readingToSpec(READING, DEFAULT_SPEC);
-    const look = readingToLook(READING, { plain: "#808080", ground: "#F0EEE6", figure: "#283552" });
+    const look = readingToLook(READING, { plain: "#808080", ground: "#F0EEE6", figure: "#283552", isPrinted: true, accent: null });
     const params = Object.fromEntries(new URLSearchParams(studioSpecHref(spec, look, true).split("?")[1]));
     expect(params.photo).toBe("1");
     expect(readSpecParams(params)).toEqual(spec);
     expect(readLookParams(params)).toEqual({ ...look, fabricHex: "#f0eee6" });
     expect(readLookParams({ ...params, fabric: "cotton" })).toBeUndefined();
     expect(readLookParams({ ...params, hex: "red" })).toBeUndefined();
+  });
+});
+
+describe("photo look: plain or printed and the second colour", () => {
+  const guessed = <Value>(value: Value) => ({ value, confidence: "medium" as const, source: "detected" as const });
+  const measured = { plain: "#203060", ground: "#203060", figure: "#e0c020", isPrinted: false, accent: { hex: "#c81e28", at: "neck" as const } };
+
+  it("the pixels settle plain or printed when the AI is not sure, never when it is", () => {
+    expect(readingToLook({ ...READING, print: guessed("dots") }, measured).print).toBe("plain");
+    expect(readingToLook({ ...READING, print: guessed("plain") }, { ...measured, isPrinted: true }).print).toBe("meander");
+    expect(readingToLook(READING, measured).print).toBe("dots");
+  });
+
+  it("a plain garment's second colour travels in the studio link and is read back", () => {
+    const look = readingToLook({ ...READING, print: guessed("plain") }, measured);
+    expect(look.accent).toEqual({ hex: "#c81e28", at: "neck" });
+    const params = Object.fromEntries(new URLSearchParams(studioSpecHref(readingToSpec(READING, DEFAULT_SPEC), look).split("?")[1]));
+    expect(readLookParams(params)).toEqual(look);
+    expect(readLookParams({ ...params, accentAt: "pocket" })).toBeUndefined();
+    expect(readingToLook(READING, measured).accent).toBeUndefined();
   });
 });

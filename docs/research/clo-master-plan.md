@@ -83,14 +83,14 @@ CLO advice from the same research: simulate without seam allowances (they resist
 The 3D comes from our own engine, not from an image-to-3D model, so the only possible running cost is the optional server drape.
 AI reads style choices only, never geometry (CLAUDE.md rule).
 
-- [ ] P1 **Free photo reader**: order of readers Claude (if `ANTHROPIC_API_KEY`) → **Gemini** free tier (`GEMINI_API_KEY`,
+- [x] P1 (2a28a13) **Free photo reader**: order of readers Claude (if `ANTHROPIC_API_KEY`) → **Gemini** free tier (`GEMINI_API_KEY`,
       model `GEMINI_VISION_MODEL` or `gemini-3.5-flash-lite`, retry Google's 503s twice) → **Groq** free tier (`GROQ_API_KEY`,
       a vision model from Groq's current list, `GROQ_VISION_MODEL`) → local Ollama. Same structured answer and zod schema
       as `readWithClaude`; a reader that fails or hits its limit passes to the next. Port Gemini from
       `docs/research/reference/readWithGemini.ts.txt` (from the Uran codebase). Check each provider's current free limits and
       model ids on its own pricing page first. Add the key names to `.env.example`; never read `.env*`.
       Tests: the fallback order with mocked readers; a bad answer is rejected by the schema.
-- [ ] P2 **Colours and print from the photo**, sampled in the browser (no AI, no upload): main colour, second colour,
+- [x] P2 (60b68c2) **Colours and print from the photo**, sampled in the browser (no AI, no upload): main colour, second colour,
       plain or printed. Port from `docs/research/reference/photoFabricColours.ts.txt`. Fills the dye and the per-piece colours.
 - [ ] P3 **Photo → garment flow** in the studio: upload or drop a photo → style read (P1) → colours (P2) → pattern drafted
       from the saved measurements → 3D shown at once in the **browser's live cloth** (free: runs on the visitor's computer).
@@ -103,13 +103,13 @@ AI reads style choices only, never geometry (CLAUDE.md rule).
 
 ## Phase A — the workspace CLO users touch every minute
 
-- [x] A1 **Undo / redo** (Ctrl/Cmd+Z, Ctrl/Cmd+Shift+Z, Ctrl+Y) over every edit: spec, point moves, fabrics, looks, pose,
+- [x] A1 (7773323) **Undo / redo** (Ctrl/Cmd+Z, Ctrl/Cmd+Shift+Z, Ctrl+Y) over every edit: spec, point moves, fabrics, looks, pose,
       sewing, trims, piece states. One history store; a slider drag or a handle drag is one step. Menu items show what will be undone.
-- [ ] A2 **Project file**: New / Open / Save / Save As (JSON, versioned, zod-checked; a broken file gives a friendly message).
+- [x] A2 (7773323) **Project file**: New / Open / Save / Save As (JSON, versioned, zod-checked; a broken file gives a friendly message).
       Holds everything the user made. Recent projects list in storage.
-- [ ] A3 **Menu bar**: File, Edit, 2D Pattern, 3D Garment, Avatar, Materials, Sewing, Render, Animation, Settings, Help.
+- [x] A3 (fc9a9ee) **Menu bar**: File, Edit, 2D Pattern, 3D Garment, Avatar, Materials, Sewing, Render, Animation, Settings, Help.
       Every command with its shortcut; greyed when not available. A shortcut sheet (?) lists them all.
-- [ ] A4 **Library window** (left, like CLO 2025): tabs Garments, Avatars, Poses, Fabrics, Trims, Projects. Thumbnails rendered
+- [x] A4 (bcb45b9) **Library window** (left, like CLO 2025): tabs Garments, Avatars, Poses, Fabrics, Trims, Projects. Thumbnails rendered
       by the real engine (mannequin, draped garment, fabric swatch), never drawn by hand. Drag or double-click to load.
 - [ ] A5 **Object Browser** (right, exists): tabs Fabric, Pattern pieces, Avatars, Trims, Sewing, Colourways; select here selects
       in 2D and 3D; rename, hide, lock.
@@ -202,11 +202,11 @@ AI reads style choices only, never geometry (CLAUDE.md rule).
 
 ## Phase F — materials
 
-- [ ] F1 **Fabric library**: add knits (jersey, rib, fleece, scuba, interlock) and wovens (chiffon, georgette, wool suiting,
+- [x] F1 (d106c08; 15 of 21 fabrics, the rest wait for sources) **Fabric library**: add knits (jersey, rib, fleece, scuba, interlock) and wovens (chiffon, georgette, wool suiting,
       canvas, corduroy, leather-like, linen, silk charmeuse, velvet, organza, tulle, lace, mesh, neoprene, faux fur, suede,
       denim light and heavy, quilted / puffer), each with physical data from a cited source; each drapes visibly differently
       (a drape test per fabric).
-- [ ] F8 **Looks that need more than a texture**: see-through fabrics (chiffon, organza, tulle, lace, mesh: opacity and the
+- [x] F8 (d7a3ad6; fur and quilting wait for sources) **Looks that need more than a texture**: see-through fabrics (chiffon, organza, tulle, lace, mesh: opacity and the
       body showing through), pile (velvet, corduroy, faux fur: sheen that changes with the viewing angle, fur strands),
       quilting (stitched channels with puffed fill, linked to D7 pressure). Render only; the drape stays physical.
 - [ ] F2 **Fabric look** (Phase 0) plus **normal / displacement map from the weave or a print**, **colour / texture upload**.

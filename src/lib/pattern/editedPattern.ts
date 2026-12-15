@@ -1,9 +1,10 @@
-import type { DraftedPattern, PatternPiece, PieceId, PointMoves } from "@/types/pattern";
+import type { DraftedPattern, GarmentSpec, PatternPiece, PieceId, PointMoves } from "@/types/pattern";
 import { edgeLength } from "./edgeLength";
 import { finishPiece } from "./finishPiece";
 import { flattenOutline } from "./flattenOutline";
 import { movedDraft } from "./movedDraft";
 import { polylineLength } from "./polylineLength";
+import { scaledDraft } from "./scaledDraft";
 
 /** Pieces sewn to each other, and the edges they are sewn along. */
 const PAIRS: [PieceId, PieceId][] = [["front", "back"], ["skirtFront", "skirtBack"], ["pantsFront", "pantsBack"]];
@@ -29,12 +30,15 @@ const capLength = (sleeve: PatternPiece) => polylineLength(flattenOutline(sleeve
  * The drafted pattern with outline points moved by hand (`PointMoves`): each moved piece re-finished (cut line, bounds) where it
  * lay, and the seam checks measured again on the moved pieces, so an edit that leaves sewn seams unequal is reported rather
  * than hidden: `seamMismatch` grows by how far the edit put front and back seams out from the draft (a difference the draft
- * meant, as a trouser back's longer inside leg, is not counted), and armhole and sleeve cap are measured again.
+ * meant, as a trouser back's longer inside leg, is not counted), and armhole and sleeve cap are measured again. Pieces scaled
+ * by hand (`scales`) are scaled after their points are moved, and checked the same way.
  */
-export function editedPattern(pattern: DraftedPattern, moves: PointMoves): DraftedPattern {
-  const moved = (id: PieceId) => Object.keys(moves[id] ?? {}).length > 0;
+export function editedPattern(pattern: DraftedPattern, moves: PointMoves, scales: GarmentSpec["pieceScales"] = {}): DraftedPattern {
+  const scaleOf = (id: PieceId) => scales[id] ?? 1;
+  const moved = (id: PieceId) => Object.keys(moves[id] ?? {}).length > 0 || scaleOf(id) !== 1;
   if (!pattern.pieces.some((piece) => moved(piece.id))) return pattern;
-  const reshaped = pattern.pieces.map((piece) => (moved(piece.id) ? { ...finishPiece(movedDraft(piece, moves[piece.id]!), piece.allowance), origin: piece.origin } : piece));
+  const reshape = (piece: PatternPiece) => scaledDraft(movedDraft(piece, moves[piece.id] ?? {}), scaleOf(piece.id));
+  const reshaped = pattern.pieces.map((piece) => (moved(piece.id) ? { ...finishPiece(reshape(piece), piece.allowance), origin: piece.origin } : piece));
   const pieces = spreadOut(pattern.pieces, reshaped);
   const before = (id: PieceId) => pattern.pieces.find((piece) => piece.id === id);
   const after = (id: PieceId) => pieces.find((piece) => piece.id === id);

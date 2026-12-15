@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { FABRIC_IDS } from "@/lib/cloth/fabricIds";
+import { EVERYDAY_FABRICS } from "@/lib/cloth/everydayFabrics";
 import { FABRIC_PRINTS } from "@/lib/cloth/fabricPrints";
 import { UNDRAFTED_DETAILS } from "../undraftedDetails";
 import { readingField } from "./readingField";
@@ -20,7 +20,7 @@ export const teePhotoReadingSchema = z.object({
   sleeve: readingField(z.enum(["short", "three_quarter", "long"])),
   bodyLength: readingField(z.enum(["cropped", "regular", "longline"])),
   lengthClass: readingField(z.enum(["short", "medium", "long"])),
-  fabric: readingField(z.enum(FABRIC_IDS)),
+  fabric: readingField(z.enum(EVERYDAY_FABRICS)),
   print: readingField(z.enum(FABRIC_PRINTS)),
   /** Where the garment lies in the photo, in thousandths of its width (left, right) and height (top, bottom). */
   garmentBox: z.object({ left: share, top: share, right: share, bottom: share }),

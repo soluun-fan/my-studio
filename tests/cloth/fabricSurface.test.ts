@@ -7,7 +7,7 @@ import type { FabricId, FabricWeave } from "@/types/fabric";
 import { fabricSurfaceAt } from "@/app/(main)/studio/_features/fabricSurfaceAt";
 import { tileNoise } from "@/app/(main)/studio/_features/tileNoise";
 
-const WEAVES: FabricWeave[] = ["knit", "rib", "poplin", "linen", "twill", "flannel", "silk", "satin"];
+const WEAVES: FabricWeave[] = ["knit", "rib", "poplin", "linen", "twill", "flannel", "silk", "satin", "crepe", "leather", "suede", "corduroy", "velvet", "net", "mesh"];
 
 /** Two triangles sharing an edge: the smallest cloth that bends. */
 const HINGE: DrapeMesh = {
