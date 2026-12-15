@@ -241,6 +241,8 @@ AI reads style choices only, never geometry (CLAUDE.md rule).
 - [ ] I2 **Turntable / animation video** with length and quality options.
 - [ ] I3 **Export**: DXF (AAMA/ASTM) with allowances and notches, OBJ and GLB of the draped garment (GLB exists),
       pattern PDF (exists in part).
+      - *Engine side landed* (lane 2, 2026-12-15): `patternDxf` / `readPatternDxf` (AAMA / ASTM layers), `garmentObj` +
+        `garmentMtl`. Left: the menu commands (lane 1), graded sizes.
 - [ ] I4 **Tech pack** (PDF): flats from the pattern, POM table, BOM (fabrics, trims, yardage), colourways, sewing notes.
 - [ ] I5 **Marker / nesting** for cutting: pieces laid on the fabric width, efficiency %, shrinkage allowance.
 
