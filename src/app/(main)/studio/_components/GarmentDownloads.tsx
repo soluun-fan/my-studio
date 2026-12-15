@@ -7,15 +7,15 @@ import type { FabricDye } from "@/types/fabric";
 import { garmentFileName } from "../_features/garmentFileName";
 import { garmentGlb } from "../_features/garmentGlb";
 
-type GarmentDownloadsProps = { garment: DrapedGarment; dye: FabricDye; name: string; hasFailed: boolean; isFilming: boolean; /** Below the picker of what is worn underneath, which tops have. */ isLow: boolean; onPicture: () => void; onFilm: () => void };
+type GarmentDownloadsProps = { garment: DrapedGarment; dye: FabricDye; name: string; hasFailed: boolean; isFilming: boolean; /** Below the picker of what is worn underneath, which tops have. */ isLow: boolean; onPicture: () => void; onFilm: () => void; /** The .obj and its .mtl. */ onObj: () => void };
 
 const item = "flex w-full items-start gap-2.5 rounded px-2.5 py-2 text-left hover:bg-surface-2";
 
 /**
  * One "Save" button that opens a short menu, so the garment stays clear: a picture of the view (.png), a film of it going once round
- * (turntable), or a 3D file other programs open (.glb).
+ * (turntable), or a 3D file other programs open (.glb, or .obj with its .mtl).
  */
-export default function GarmentDownloads({ garment, dye, name, hasFailed, isFilming, isLow, onPicture, onFilm }: GarmentDownloadsProps) {
+export default function GarmentDownloads({ garment, dye, name, hasFailed, isFilming, isLow, onPicture, onFilm, onObj }: GarmentDownloadsProps) {
   const t = useDictionary().studio3d.download;
   const [isOpen, setIsOpen] = useState(false);
   const [hasModelFailed, setHasModelFailed] = useState(false);
@@ -31,6 +31,7 @@ export default function GarmentDownloads({ garment, dye, name, hasFailed, isFilm
     { icon: ImageDown, label: t.picture, hint: t.pictureHint, run: onPicture },
     { icon: RotateCw, label: t.turntable, hint: t.turntableHint, run: onFilm },
     { icon: Box, label: t.label, hint: t.hint, run: saveModel },
+    { icon: Box, label: t.obj, hint: t.objHint, run: onObj },
   ];
   return (
     <div className={`absolute ${isLow ? "top-28" : "top-16"} right-3 z-10 flex flex-col items-end gap-1`}>

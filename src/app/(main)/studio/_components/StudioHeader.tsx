@@ -38,6 +38,7 @@ type StudioHeaderProps = {
   onViewMode: (mode: ViewMode) => void;
   onToggleTheme: () => void;
   onDownloadSvg: () => void;
+  onDownloadDxf: () => void;
   /** Left out when the garment has no tiled print: the print button and menu item are hidden. */
   onPrint?: () => void;
 };
@@ -52,8 +53,8 @@ export default function StudioHeader(props: StudioHeaderProps) {
   const [isSheetOpen, setIsSheetOpen] = useState(false);
   const store = useCommandStore();
   const states = useCommandStates();
-  useRegisterCommands({ "help.shortcuts": { run: () => setIsSheetOpen(true), isEnabled: true } });
-  const exports = [{ label: m.exportSvg, onSelect: props.onDownloadSvg }, ...(onPrint ? [{ label: m.printPdf, onSelect: onPrint }] : [])];
+  useRegisterCommands({ "help.shortcuts": { run: () => setIsSheetOpen(true), isEnabled: true }, "export.dxf": { run: props.onDownloadDxf, isEnabled: true } });
+  const exports = [{ label: m.exportSvg, onSelect: props.onDownloadSvg }, { label: m.exportDxf, onSelect: props.onDownloadDxf }, ...(onPrint ? [{ label: m.printPdf, onSelect: onPrint }] : [])];
   const links = [{ label: m.home, onSelect: () => router.push("/") }, { label: m.dressStudio, onSelect: () => router.push("/dress") }];
   const menus: MenuSpec[] = [
     fileMenu(props.project, dictionary.project, [...exports, ...links.map((link, k) => ({ ...link, separatorBefore: k === 0 }))]),

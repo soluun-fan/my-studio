@@ -14,7 +14,7 @@ import { useCameraView } from "../_features/useCameraView";
 import { useDrapedGarment } from "../_features/useDrapedGarment";
 import { useLiveCloth } from "../_features/useLiveCloth";
 import { useGarmentCommands } from "../_features/useGarmentCommands";
-import { garmentGlb } from "../_features/garmentGlb";
+import { garmentSavers } from "../_features/garmentSavers";
 import { useViewCapture } from "../_features/useViewCapture";
 import { garmentFileName } from "../_features/garmentFileName";
 import { downloadFile } from "@/lib/projects/downloadFile";
@@ -86,12 +86,12 @@ export default function GarmentPanel({ spec, dye, material, mannequin, look = "s
     if (isDetail) camera.showView("front");
     live.start();
   };
-  const garment = !live.isOn ? scene.garment : null;
+  const garment = !live.isOn ? scene.garment : null, savers = garment && garmentSavers(garment, dye, { pieceFabrics, pieceColours }, name, capture.fail);
   useGarmentCommands({
     live: { isOn: live.isOn, isManual: live.isManual, start: simulate, stop: live.stop, unpin: () => live.link?.unpin() }, pins: { isPinning, setIsPinning },
     pose: { isOn: isPosing, canPose, toggle: () => setWantsPose(!wantsPose) }, camera: { view: camera.view, showView: camera.showView, isDetail, toggleDetail },
     explode: { isOn: selection.isExploded, toggle: selection.toggleExploded },
-    outputs: garment ? { picture: capture.ask, turntable: capture.film, isFilming: capture.isFilming, glb: () => void garmentGlb(garment, dye, name).then((glb) => downloadFile(glb, garmentFileName(name, "glb"), "model/gltf-binary"), capture.fail) } : null,
+    outputs: savers && { picture: capture.ask, turntable: capture.film, isFilming: capture.isFilming, ...savers },
   });
   const settledText = isPosing ? t.toolbar.poseHint : isPinning ? t.studio.viewer.pinHint : live.isManual ? t.studio.viewer.liveHint : t.studio.viewer.liveRefining;
   const liveText = live.phase === null ? t.studio.viewer.liveStarting : live.phase === "sewing" ? t.studio.viewer.liveSewing : settledText;
@@ -142,7 +142,7 @@ export default function GarmentPanel({ spec, dye, material, mannequin, look = "s
       <ViewerToolStrip view={camera.view} onView={camera.showView} isLive={live.isOn} isDetail={isDetail} onToggleDetail={toggleDetail} isExploded={selection.isExploded} onToggleExploded={selection.toggleExploded} />
       {isTop && !live.isManual && <UnderGarmentPicker value={underKind} onChange={setUnderKind} />}
       <FitMapPicker map={fitMap} reading={reading} isLive={live.isOn} onChange={setFitMap} />
-      {!live.isOn && scene.garment && <GarmentDownloads garment={scene.garment} dye={dye} name={name} hasFailed={capture.hasFailed} isFilming={capture.isFilming} isLow={isTop} onPicture={capture.ask} onFilm={capture.film} />}
+      {!live.isOn && scene.garment && <GarmentDownloads garment={scene.garment} dye={dye} name={name} hasFailed={capture.hasFailed} isFilming={capture.isFilming} isLow={isTop} onPicture={capture.ask} onFilm={capture.film} onObj={() => savers?.obj()} />}
       </div>
     </section>
   );
