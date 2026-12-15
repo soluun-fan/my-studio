@@ -10,6 +10,7 @@ describe("saved fabric choices", () => {
     tuning: { gsm: 210, bendingLengthCm: 2.4 },
     pieceFabrics: { sleeve: "denim", neckband: "silk" },
     colours: { denim: "#2a3b5c" },
+    looks: { linen: { relief: 1.5, scale: 2 } },
   };
 
   it("read back as they were saved", () => {
@@ -28,11 +29,17 @@ describe("saved fabric choices", () => {
 
   it("an unknown piece or a colour that is not #rrggbb is dropped on its own", () => {
     const read = savedFabricsSchema.parse({ ...saved, pieceFabrics: { collar: "silk" }, colours: { denim: "navy" } });
-    expect(read).toEqual({ material: "linen", tuning: saved.tuning, pieceFabrics: {}, colours: {} });
+    expect(read).toEqual({ material: "linen", tuning: saved.tuning, pieceFabrics: {}, colours: {}, looks: saved.looks });
   });
 
   it("a save from before per-piece fabrics opens with none", () => {
-    expect(savedFabricsSchema.parse({ material: "jersey" })).toEqual({ material: "jersey", pieceFabrics: {}, colours: {} });
+    expect(savedFabricsSchema.parse({ material: "jersey" })).toEqual({ material: "jersey", pieceFabrics: {}, colours: {}, looks: {} });
+  });
+
+  it("a look outside its slider's range is dropped with the other looks, the rest still opens", () => {
+    const read = savedFabricsSchema.parse({ ...saved, looks: { linen: { scale: 40 } } });
+    expect(read.looks).toEqual({});
+    expect(read.tuning).toEqual(saved.tuning);
   });
 
   it("what is restored is what the drape service accepts", () => {

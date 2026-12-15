@@ -1,6 +1,6 @@
 "use client";
 
-import type { FabricDye, FabricId } from "@/types/fabric";
+import type { FabricDye, FabricId, FabricLooks } from "@/types/fabric";
 
 import { ContactShadows, OrbitControls } from "@react-three/drei";
 import { Canvas } from "@react-three/fiber";
@@ -45,6 +45,8 @@ type GarmentViewerProps = {
   pieceFabrics?: PieceFabrics;
   /** Their fabrics' own colours (#rrggbb). */
   pieceColours: Partial<Record<FabricId, string>>;
+  /** Each fabric's look set by hand in the Property Editor (render only). */
+  fabricLooks: FabricLooks;
   look: MannequinLook;
   dye: FabricDye;
   material: FabricId;
@@ -103,13 +105,14 @@ export default function GarmentViewer(props: GarmentViewerProps) {
 
       {body && display !== "none" && <MannequinModel key={live ? "live" : "still"} mesh={body} live={live} gender={gender} look={props.look} />}
       {props.posing && body && <JointHandles arms={body.arms} armPose={props.posing.armPose} onPose={props.posing.onPose} />}
-      {live && cloth && rib && <LiveGarment link={live} cloth={cloth} rib={rib} pieceTextures={pieceTextures} isTightnessShown={props.fitMap !== null} isPinning={props.isPinning} />}
+      {live && cloth && rib && <LiveGarment link={live} cloth={cloth} rib={rib} pieceTextures={pieceTextures} looks={props.fabricLooks} isTightnessShown={props.fitMap !== null} isPinning={props.isPinning} />}
       {!live && garment && cloth && rib && (
         <GarmentModel
           garment={garment}
           cloth={cloth}
           rib={rib}
           pieceTextures={pieceTextures}
+          looks={props.fabricLooks}
           isInspecting={isDetail}
           fitMap={props.fitMap}
           onRead={props.onRead}

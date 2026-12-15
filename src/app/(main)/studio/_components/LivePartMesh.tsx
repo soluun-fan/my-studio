@@ -11,17 +11,19 @@ type LivePartMeshProps = {
   part: LivePart;
   fabric: FabricPreset;
   textures: FabricTextures;
+  /** The texture drawn this many times its real size. */
+  textureScale: number;
   isTightnessShown: boolean;
   onGrab: (event: ThreeEvent<PointerEvent>, first: number) => void;
 };
 
 /** One piece of live cloth, which can be taken hold of. */
-export default function LivePartMesh({ link, part, fabric, textures, isTightnessShown, onGrab }: LivePartMeshProps) {
+export default function LivePartMesh({ link, part, fabric, textures, textureScale, isTightnessShown, onGrab }: LivePartMeshProps) {
   const geometry = useLiveGeometry(link, part);
   const point = (cursor: string) => () => { if (document.body.style.cursor !== "grabbing") document.body.style.cursor = cursor; };
   return (
     <mesh geometry={geometry} frustumCulled={false} castShadow receiveShadow onPointerDown={(event) => onGrab(event, part.first)} onPointerOver={point("grab")} onPointerOut={point("")}>
-      {isTightnessShown ? <TightnessMaterial /> : <ClothMaterial fabric={fabric} textures={textures} isBand={part.finish === "band"} />}
+      {isTightnessShown ? <TightnessMaterial /> : <ClothMaterial fabric={fabric} textures={textures} textureScale={textureScale} isBand={part.finish === "band"} />}
     </mesh>
   );
 }

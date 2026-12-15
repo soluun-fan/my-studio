@@ -15,6 +15,8 @@ type GarmentPartMeshProps = {
   part: GarmentPart;
   fabric: FabricPreset;
   textures: FabricTextures;
+  /** The texture drawn this many times its real size. */
+  textureScale: number;
   isSelected: boolean;
   isInspecting: boolean;
   /** The fit map shown, if any: the piece is coloured by it, and a click reads it instead of picking the piece. */
@@ -34,7 +36,7 @@ const THREAD_OFFSET = -30;
 const DRAG_TOLERANCE_PX = 5;
 
 /** One clickable fabric part with a hover/selected outline, its stitching (sewn) and its seam/cut lines (flat). */
-export default function GarmentPartMesh({ part, fabric, textures, isInspecting, fitMap, isSelected, onPick, onRead }: GarmentPartMeshProps) {
+export default function GarmentPartMesh({ part, fabric, textures, textureScale, isInspecting, fitMap, isSelected, onPick, onRead }: GarmentPartMeshProps) {
   const [isHovered, setIsHovered] = useState(false);
   const shares = useMemo(() => (fitMap ? fitMapShares(part, fitMap) : part.tightness), [part, fitMap]);
   useTightnessColors(part.geometry, shares, fitMap !== null);
@@ -71,7 +73,7 @@ export default function GarmentPartMesh({ part, fabric, textures, isInspecting, 
   return (
     <group>
       <mesh geometry={part.geometry} onUpdate={(mesh) => mesh.updateMorphTargets()} castShadow receiveShadow onClick={pick} onPointerOver={hover(true)} onPointerOut={hover(false)}>
-        {fitMap ? <TightnessMaterial /> : <ClothMaterial fabric={fabric} textures={textures} isBand={part.finish === "band"} />}
+        {fitMap ? <TightnessMaterial /> : <ClothMaterial fabric={fabric} textures={textures} textureScale={textureScale} isBand={part.finish === "band"} />}
         {/* angle 0 shares the piece's own geometry. Thickness is along the surface normal
             (world space), so the shell lies behind the cloth's inside: a screen-space shell stays at the cloth's own depth
             and showed through the inside of the shirt (neck, sleeves, hem) as dark patches. */}

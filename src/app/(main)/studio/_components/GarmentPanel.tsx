@@ -1,4 +1,4 @@
-import type { FabricDye, FabricId, FabricTuning } from "@/types/fabric";
+import type { FabricDye, FabricId, FabricLooks, FabricTuning } from "@/types/fabric";
 import dynamic from "next/dynamic";
 import { useMemo, useState } from "react";
 import { UNDER_GARMENTS } from "@/lib/garment/underGarments";
@@ -35,6 +35,8 @@ type GarmentPanelProps = {
   /** Pieces cut from other fabrics. */
   pieceFabrics?: PieceFabrics;
   pieceColours?: Partial<Record<FabricId, string>>;
+  /** Each fabric's look set by hand (render only). */
+  fabricLooks?: FabricLooks;
   mannequin: MannequinSettings;
   /** Changes the avatar: the arms posed by dragging their joints. */
   onMannequin?: (change: Partial<MannequinSettings>) => void;
@@ -48,10 +50,10 @@ type GarmentPanelProps = {
   };
 };
 
-/** Without other fabrics, nothing has a colour of its own. */
-const NO_COLOURS = {};
+/** Without other fabrics nothing has a colour of its own; without changes every fabric looks as its preset. */
+const NONE = {};
 
-export default function GarmentPanel({ spec, dye, material, mannequin, look = "sculpted", selection, construction, tuning, pieceFabrics, pieceColours = NO_COLOURS, onMannequin }: GarmentPanelProps) {
+export default function GarmentPanel({ spec, dye, material, mannequin, look = "sculpted", selection, construction, tuning, pieceFabrics, pieceColours = NONE, fabricLooks = NONE, onMannequin }: GarmentPanelProps) {
   const t = useDictionary();
   const camera = useCameraView();
   const [underKind, setUnderKind] = useState<UnderKind | null>(null);
@@ -99,6 +101,7 @@ export default function GarmentPanel({ spec, dye, material, mannequin, look = "s
           posing={isPosing && onMannequin ? { armPose: mannequin.armPose, onPose: (armPose) => onMannequin({ armPose }) } : null}
           pieceFabrics={pieceFabrics}
           pieceColours={pieceColours}
+          fabricLooks={fabricLooks}
           look={look}
           material={material}
           dye={dye}

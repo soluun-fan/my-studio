@@ -64,3 +64,12 @@ export type FabricPhysics = Pick<FabricPreset, "gsm" | "bendingLengthCm" | "weft
 
 /** A fabric's own physical properties where they differ from its preset. */
 export type FabricTuning = Partial<FabricPhysics>;
+
+/**
+ * How a fabric looks, apart from how it hangs (render only, as CLO's texture and material settings): its relief (× the preset's
+ * bump, the strength of the yarn surface's shading), sheen and roughness (0–1), and the texture's scale (× real yarn size).
+ */
+export type FabricLook = { relief: number; sheen: number; roughness: number; scale: number };
+
+/** Each fabric's look where it differs from its preset. */
+export type FabricLooks = Partial<Record<FabricId, Partial<FabricLook>>>;
