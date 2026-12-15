@@ -133,9 +133,17 @@ What has landed from `clo-master-plan.md`, newest last, and what is next. Update
 - **D12 Outfits, part 1** (2ca77c4, 2026-12-15): state (`useOutfit`, up to three garments under the edited one, kept in
   browser storage), undo ("outfit"), project file (`outfit`, optional, version stays 2), `wornAsEdited` (take one up to edit:
   it swaps with the garment being edited), `outfitSchema` shared with the drape request. **Not done yet (next):** the
-  Object Browser list (add, fabric, in / out, remove, edit), passing `outfit` to `useDrapedGarment` (the body must then
-  come from `outfitWearer`, not `requestWearer`), drawing `DrapedGarment.outfit` (one model per garment, in its fabric),
-  the live cloth over it (`worn: wornOfParts`), and hiding the old "Underneath" picker while an outfit is worn.
+  Object Browser list etc.: done in part 2 below.
+
+- **D12 Outfits, part 2** (d6fc658, 2026-12-15). Object Browser "Garments": the edited garment on top, those underneath
+  outermost first with fabric, layer out / in, edit (swap, `wornAsEdited`, one undo step) and take off; add underneath
+  (trousers, skirt, tee, dress in the wearer's size, ≤ 3). `useDrapedGarment` sends `outfit`, body from `outfitWearer`;
+  `GarmentViewer` draws `DrapedGarment.outfit` in each garment's fabric (`outfitColour` by kind), frames the lowest one
+  (`sceneWearer`); Simulate sews over `wornOfParts` once the server's outfit is there (auto live cloth off with an outfit).
+  The old "Underneath" picker hides while an outfit is worn. Tests: `tests/garment/outfitStudio.test.ts`. Browser-checked:
+  tee over denim trousers on a full body (124 s on a busy machine), swap to edit the trousers and undo, Edit menu "Undo
+  outfit", no console errors. Not yet: a colour per outfit garment (by kind for now); live cloth over an outfit not yet
+  looked at in the browser.
 
 ## Open issues (anyone may pick these up; write findings here or in your own log)
 
