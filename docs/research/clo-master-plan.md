@@ -51,7 +51,7 @@ CLO advice from the same research: simulate without seam allowances (they resist
 
 ## Phase 0 — finish what is in progress
 
-- [ ] Fabric look in the Property Editor (relief, sheen, roughness, texture scale; render only). See WIP commit 2d92c5d.
+- [x] Fabric look in the Property Editor (2d92c5d; checked 2026-12-15) (relief, sheen, roughness, texture scale; render only). See WIP commit 2d92c5d.
 
 ## Phase P — photo to 3D garment, almost free (right after Phase 0)
 
@@ -78,7 +78,7 @@ AI reads style choices only, never geometry (CLAUDE.md rule).
 
 ## Phase A — the workspace CLO users touch every minute
 
-- [ ] A1 **Undo / redo** (Ctrl/Cmd+Z, Ctrl/Cmd+Shift+Z, Ctrl+Y) over every edit: spec, point moves, fabrics, looks, pose,
+- [x] A1 **Undo / redo** (Ctrl/Cmd+Z, Ctrl/Cmd+Shift+Z, Ctrl+Y) over every edit: spec, point moves, fabrics, looks, pose,
       sewing, trims, piece states. One history store; a slider drag or a handle drag is one step. Menu items show what will be undone.
 - [ ] A2 **Project file**: New / Open / Save / Save As (JSON, versioned, zod-checked; a broken file gives a friendly message).
       Holds everything the user made. Recent projects list in storage.

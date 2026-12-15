@@ -21,6 +21,8 @@ import { usePatternExport } from "../_features/usePatternExport";
 import { usePieceSelection } from "../_features/usePieceSelection";
 import { usePromptAnalyzer } from "../_features/usePromptAnalyzer";
 import { useStudioPhoto } from "../_features/useStudioPhoto";
+import { useProjectFile } from "../_features/useProjectFile";
+import { useStudioHistory } from "../_features/useStudioHistory";
 import { useStudioState } from "../_features/useStudioState";
 import { useTheme } from "@/lib/theme/useTheme";
 import { useViewMode } from "../_features/useViewMode";
@@ -51,7 +53,7 @@ export default function StudioWorkspace({ initialSpec, initialPrompt, initialLoo
   const { material, setMaterial } = fabric;
   const physics = useFabricTuning(material);
   const { pieceFabrics, setPieceFabric, colours, setFabricColour, restore: restorePieces } = usePieceFabrics();
-  const { mannequin, changeMannequin, resetAvatar, look, setLook } = useMannequinSettings();
+  const { mannequin, changeMannequin, resetAvatar, look, setLook, restoreMannequin } = useMannequinSettings();
   const fabricLooks = useFabricLooks();
   const selection = usePieceSelection();
   const { setSpec } = studio, { setPicked } = fabric;
@@ -60,6 +62,11 @@ export default function StudioWorkspace({ initialSpec, initialPrompt, initialLoo
   useFabricsAutosave({ material, tuning: physics.tuning, pieceFabrics, colours, looks: fabricLooks.looks, shouldRestore: restoreSaved, onRestore: (saved) => {
     setMaterial(saved.material); physics.restore(saved.material, saved.tuning); restorePieces(saved); fabricLooks.restoreLooks(saved.looks);
   } });
+  const history = useStudioHistory({
+    spec: studio.spec, setSpec, picked: fabric.picked, setPicked, material, tuning: physics.tuning,
+    restoreFabric: (on, tuning) => { setMaterial(on); physics.restore(on, tuning); }, pieceFabrics, colours, restorePieces,
+    looks: fabricLooks.looks, restoreLooks: fabricLooks.restoreLooks, mannequin, restoreMannequin,
+  }), project = useProjectFile(history, t.project);
   const details = pieceDetails(studio.pattern, selection.selectedPiece);
   const body = useBodyProfile();
   const reference = photo && <PhotoReference photo={photo} details={photoDetails} look={{ spec: studio.spec, fabric: fabric.material, print: fabric.dye.print }} />;
@@ -69,10 +76,11 @@ export default function StudioWorkspace({ initialSpec, initialPrompt, initialLoo
       {/* While the measurement dialog is open, the studio behind it is out of reach for Tab and screen readers. */}
       <div inert={body.isDialogOpen} className="contents">
         <StudioHeader
-          title={garmentTitle(studio.spec, t.studio.title)}
+          title={`${project.name} · ${garmentTitle(studio.spec, t.studio.title)}`}
           locale={locale}
           isDark={theme.isDark}
           saveStatus={saveStatus}
+          history={history} project={project}
           viewMode={viewMode}
           onViewMode={setViewMode}
           onToggleTheme={theme.toggleTheme}
