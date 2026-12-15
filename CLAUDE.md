@@ -58,6 +58,9 @@ The engine has automated tests in `tests/drape`, `tests/garment` and `tests/clot
   is kept apart (`useBodyProfile`); with nothing saved, the measurement dialog opens by itself. The fabric choices (fabric,
   Property Editor tuning, fabric per piece, their colours) are kept apart too (`useFabricsAutosave`, `savedFabricsSchema`); the
   avatar with its arm pose in `useMannequinSettings`.
+- **Undo and project file** (CLO plan A1–A2): `useStudioHistory` keeps one undo history over `StudioSnapshot` (everything
+  the user edits; one step per pointer press or key burst, `currentGesture`). New editable state goes into `StudioSnapshot`, its
+  restore, and `projectFileSchema`/`projectFileOf`/`snapshotOfProject` (raise `PROJECT_FILE.version` if the file's shape changes).
 - **Photo reading** (`docs/photo-to-3d.md`): `/api/analyse-tee-photo` (`src/lib/ai/`) asks the local Ollama vision model
   (or Claude when `ANTHROPIC_API_KEY` is set) for style choices only, never geometry. Lengths come from pixels in the browser
   (`src/lib/photo/`): MediaPipe pose, then the hem and sleeve end followed from the garment's colour, sent as body positions
