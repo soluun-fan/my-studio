@@ -1,4 +1,5 @@
 import { pieceLabel } from "@/lib/pattern/pieceLabel";
+import type { PickedSegment } from "@/types/outlineEdits";
 import { fillTemplate } from "@/lib/i18n/fillTemplate";
 import { useDictionary } from "@/lib/i18n/useDictionary";
 import { outlineSegments } from "@/lib/pattern/outlineSegments";
@@ -10,8 +11,6 @@ import { segmentName } from "../_features/segmentName";
 import SegmentHandle from "./SegmentHandle";
 
 /** The outline edge picked with the edit tool: which piece, and which segment of its outline. */
-export type PickedSegment = { piece: ClothPieceId; index: number };
-
 type SegmentHandlesProps = {
   pattern: DraftedPattern;
   spec: GarmentSpec;

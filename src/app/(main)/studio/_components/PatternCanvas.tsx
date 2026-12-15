@@ -20,11 +20,13 @@ import FitNote from "./FitNote";
 import Pattern2DToolbar from "./Pattern2DToolbar";
 import type { PatternTool } from "./Pattern2DToolbar";
 import PatternSheet from "./PatternSheet";
-import type { PickedSegment } from "./SegmentHandles";
+import type { PickedSegment } from "@/types/outlineEdits";
 import PatternToolPanels from "./PatternToolPanels";
 import ZoomControls from "./ZoomControls";
 
 type PatternCanvasProps = {
+  /** The outline edge picked with the edit tool, shared with the Property Editor. */
+  edge: { picked: PickedSegment | null; onPick: (edge: PickedSegment | null) => void };
   /** Pieces hidden or locked in the Object Browser. */
   flags?: PieceFlags;
   pattern: DraftedPattern;
@@ -64,7 +66,7 @@ export default function PatternCanvas(props: PatternCanvasProps) {
   useScrollToPiece(viewport, selectedPiece);
   // As in CLO, a piece's shape is changed only with the edit tool: its outline points and hem handles show then.
   const [tool, setTool] = useState<PatternTool>("select");
-  const [segment, setSegment] = useState<PickedSegment | null>(null);
+  const { picked: segment, onPick: setSegment } = props.edge;
   const drawTool = tool === "polygon" || tool === "rectangle" || tool === "ellipse" ? tool : null;
   const hasMovedPoints = Boolean(props.spec.pointMoves || props.spec.outlineEdits);
   usePatternCommands({ tool, setTool, hasMovedPoints, resetPoints: props.points.onReset, view });

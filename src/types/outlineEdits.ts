@@ -13,4 +13,7 @@ export type PartShape = { kind: "curve"; c1: Point; c2: Point } | { kind: "line"
  */
 export type PieceOutlineEdits = { added?: Record<string, AddedPoint[]>; shapes?: Record<string, PartShape> };
 
+/** An outline edge picked with the edit tool: its piece and its place in the piece's outline (`outlineSegments`). */
+export type PickedSegment = { piece: ClothPieceId; index: number };
+
 export type OutlineEdits = Partial<Record<ClothPieceId, PieceOutlineEdits>>;
