@@ -21,8 +21,10 @@ type SegmentHandlesProps = {
 /** Every edge of every piece's outline as a grab band for the edit tool (drawn under the corner points). */
 export default function SegmentHandles({ pattern, pointMoves, scale, layout, picked, onPick, onPointMove }: SegmentHandlesProps) {
   const t = useDictionary();
-  return pattern.pieces.flatMap((piece) =>
-    outlineSegments(piece).map((at) => (
+  return pattern.pieces.flatMap((piece) => {
+    const segments = outlineSegments(piece);
+    const outline = segments.map((at) => at.segment);
+    return segments.map((at) => (
       <SegmentHandle
         key={`${piece.id}/${at.index}`}
         piece={piece}
@@ -30,11 +32,11 @@ export default function SegmentHandles({ pattern, pointMoves, scale, layout, pic
         offsets={pointMoves?.[piece.id]}
         scale={scale}
         placement={layout[piece.id]}
-        label={fillTemplate(t.segments.dragSegment, { edge: segmentName(at.segment, at.index, t.segments), piece: t.pattern.pieces[piece.id] })}
+        label={fillTemplate(t.segments.dragSegment, { edge: segmentName(outline, at.index, t.segments), piece: t.pattern.pieces[piece.id] })}
         isSelected={picked?.piece === piece.id && picked.index === at.index}
         onPointMove={(point, offset) => onPointMove(piece.id, point, offset)}
         onSelect={() => onPick({ piece: piece.id, index: at.index })}
       />
-    )),
-  );
+    ));
+  });
 }

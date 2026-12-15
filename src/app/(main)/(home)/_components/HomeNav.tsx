@@ -8,23 +8,23 @@ type HomeNavProps = { text: Dictionary["home"]["nav"]; locale: Locale };
 
 export default function HomeNav({ text, locale }: HomeNavProps) {
   const links = [
-    { href: "#models", label: text.models },
-    { href: "#features", label: text.features },
+    { href: "#showcase", label: text.showcase },
     { href: "#how", label: text.how },
+    { href: "#models", label: text.models },
     { href: "/dress", label: text.dress },
   ];
 
   return (
-    <header className="glass sticky top-0 z-20 border-x-0 border-t-0">
-      <div className="mx-auto flex h-14 max-w-[1280px] items-center justify-between gap-3 px-4 sm:px-8">
+    <header className="absolute inset-x-0 top-0 z-30 bg-gradient-to-b from-black/70 to-transparent">
+      <div className="mx-auto flex h-14 max-w-[1440px] items-center justify-between gap-3 px-4 sm:px-8">
         <div className="flex items-center gap-6">
           <Link href="/" className="flex items-center gap-2.5">
             <BrandLogo className="size-8" />
             <span className="text-[15px] font-semibold tracking-tight">Uran</span>
           </Link>
-          <nav className="hidden items-center gap-0.5 text-[13px] text-ink-2 lg:flex">
+          <nav className="hidden items-center gap-0.5 text-[13px] text-white/70 lg:flex">
             {links.map((link) => (
-              <Link key={link.href} href={link.href} className="rounded-lg px-3 py-2 transition hover:bg-surface/70 hover:text-ink">
+              <Link key={link.href} href={link.href} className="rounded-lg px-3 py-2 transition hover:bg-white/10 hover:text-white">
                 {link.label}
               </Link>
             ))}
@@ -34,7 +34,7 @@ export default function HomeNav({ text, locale }: HomeNavProps) {
           <LanguageSwitch locale={locale} />
           <Link
             href="/studio"
-            className="flex h-8 items-center gap-1.5 rounded-md bg-accent px-3 text-[13px] font-semibold text-accent-ink transition hover:brightness-110"
+            className="flex h-8 items-center gap-1.5 rounded-full bg-ivory px-4 text-[13px] font-semibold text-ink-black transition hover:bg-white"
           >
             <Plus className="size-4" />
             <span className="hidden sm:inline">{text.newPattern}</span>

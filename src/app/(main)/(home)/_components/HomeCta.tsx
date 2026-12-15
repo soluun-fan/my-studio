@@ -1,33 +1,26 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import type { Dictionary } from "@/types/i18n";
-import CtaModelPhotos from "./CtaModelPhotos";
 
-type HomeCtaProps = { text: Dictionary["home"]["cta"]; presetText: Dictionary["studio"]["presets"] };
+type HomeCtaProps = { text: Dictionary["home"]["cta"] };
 
-export default function HomeCta({ text, presetText }: HomeCtaProps) {
-  const openStudio = (
-    <Link
-      href="/studio"
-      className="group flex h-12 items-center gap-2 rounded-full bg-accent px-8 text-[15.5px] font-semibold text-accent-ink shadow-[0_12px_28px_-12px_var(--accent)] transition hover:brightness-110"
-    >
-      {text.primary}
-      <ArrowRight className="size-4 transition group-hover:translate-x-0.5" />
-    </Link>
-  );
-
+/** Closing screen: the tee on the black form, dimmed behind one large line and the way into the studio. */
+export default function HomeCta({ text }: HomeCtaProps) {
   return (
-    <section className="mx-auto max-w-[1280px] px-4 py-10 sm:px-8">
-      <div className="glass relative isolate overflow-hidden rounded-3xl px-8 py-12 text-ink shadow-card sm:px-14 sm:py-14">
-        <div
-          aria-hidden
-          className="cutting-mat absolute inset-0 -z-10 opacity-40 [mask-image:radial-gradient(ellipse_60%_90%_at_100%_50%,black,transparent_70%)]"
-        />
-        <div aria-hidden className="absolute -top-24 -left-24 -z-10 size-72 rounded-full bg-accent/25 blur-3xl" />
-        <div className="flex flex-col items-center gap-10">
-          <CtaModelPhotos presetText={presetText} />
-          {openStudio}
-        </div>
+    <section className="relative isolate flex min-h-[80svh] items-center overflow-hidden">
+      <Image src="/home/tee-form.jpg" alt="" fill sizes="100vw" className="-z-20 object-cover object-[50%_30%] opacity-45" />
+      <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_60%_70%_at_50%_50%,rgba(0,0,0,0.2),#000_85%)]" />
+      <div className="mx-auto flex max-w-3xl flex-col items-center px-5 text-center">
+        <h2 className="text-[42px] leading-[1.02] font-semibold tracking-[-0.04em] text-balance text-white sm:text-[72px]">{text.title}</h2>
+        <p className="mt-6 max-w-xl text-[16px] leading-relaxed text-white/60">{text.lead}</p>
+        <Link
+          href="/studio"
+          className="group mt-10 flex h-12 items-center gap-2 rounded-full bg-ivory px-8 text-[15px] font-semibold text-ink-black transition hover:bg-white"
+        >
+          {text.primary}
+          <ArrowRight className="size-4 transition group-hover:translate-x-0.5" aria-hidden />
+        </Link>
       </div>
     </section>
   );
