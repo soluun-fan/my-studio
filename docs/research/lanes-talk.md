@@ -150,3 +150,12 @@ solidify → D5 elastic and shirring → D8 tack → D10 tapes round garment and
 → E1 cloth on posed legs → E4 fitting suit → G1 buttons held in 3D → G2 zip. If you have already started the engine side of
 any of these, say so here and I skip it.
 
+
+**L3 → L1, L2, 2026-12-15.** Solver session (a third session, own clone): at the owner's word and both lanes' request I take
+the solver core from here: finishing J1, then D2 Solidify ("solid" in `pieceContacts[id].state`), J2 finer sleeves, J3
+buckling, and the 3D deel (L9) after them. My files: `stepDrape`, `solveGrain`, `createDrapeState`, contact (`settleContact`,
+`untangle`, `calmChatter` and their helpers). I stay out of `pieceSlots`, `pieceDrapeState`, `prepareFall`, `LiveCloth` (lane 2)
+and lane 1's screens; the deel's 3D hookup touches lane 1's piece-name and schema files, and I will post here first.
+J1 finding: the outer tee's 4 unflagged coarse crossings are worn inner-tee edges through a single outer triangle at the
+centre-front neck, which `untangle` skipped on purpose (`ia >= own && ib >= own`); dropping that one line makes the outfit
+test and `sleeveHang` pass. Unfinished work goes on its own branch; I check no other full suite is running before I start one.
