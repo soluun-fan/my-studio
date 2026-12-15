@@ -34,6 +34,7 @@ type GarmentPanelProps = {
   tuning?: FabricTuning;
   /** Pieces cut from other fabrics. */
   pieceFabrics?: PieceFabrics;
+  pieceColours?: Partial<Record<FabricId, string>>;
   mannequin: MannequinSettings;
   look?: MannequinLook;
   construction?: "ruffle";
@@ -45,7 +46,10 @@ type GarmentPanelProps = {
   };
 };
 
-export default function GarmentPanel({ spec, dye, material, mannequin, look = "sculpted", selection, construction, tuning, pieceFabrics }: GarmentPanelProps) {
+/** Without other fabrics, nothing has a colour of its own. */
+const NO_COLOURS = {};
+
+export default function GarmentPanel({ spec, dye, material, mannequin, look = "sculpted", selection, construction, tuning, pieceFabrics, pieceColours = NO_COLOURS }: GarmentPanelProps) {
   const t = useDictionary();
   const camera = useCameraView();
   const [underKind, setUnderKind] = useState<UnderKind | null>(null);
@@ -87,6 +91,7 @@ export default function GarmentPanel({ spec, dye, material, mannequin, look = "s
           live={live.link}
           isPinning={isPinning}
           pieceFabrics={pieceFabrics}
+          pieceColours={pieceColours}
           look={look}
           material={material}
           dye={dye}

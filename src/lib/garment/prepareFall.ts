@@ -22,12 +22,12 @@ export function prepareFall({ mannequin, field, trunk, stride, spread, design, c
   const { main, pieces } = garmentFabricsOf(fabric);
   const mesh = { ...clothOf(design, cut, loose, true), worn, ...pieceFabricSlots(design, cut, main, pieces) };
   const state = createDrapeState(mesh, main);
-  const { kind, display, pose } = wearer.mannequin;
+  const { kind, display, pose, armPose } = wearer.mannequin;
   const isBareTorso = kind === "form" && display === "torso";
   const limbs = armLimbs(mannequin.arms, design.underarmY, kind === "body" ? "full" : display === "none" ? "shoulders" : display);
   const { floorY } = mannequin;
   const form: ClothForm = { field, limbs, holdsSleeves: isBareTorso, floorY };
-  const posing: ClothForm = { field: pose === "relaxed" ? field : trunk, limbs, holdsSleeves: true, floorY };
+  const posing: ClothForm = { field: pose === "relaxed" && !armPose ? field : trunk, limbs, holdsSleeves: true, floorY };
   const shareAt = (elapsed: number) => { const t = Math.min(1, elapsed / POSING_SECONDS); return t * t * (3 - 2 * t); };
   const armsAt = (elapsed: number) => {
     const share = shareAt(elapsed);
