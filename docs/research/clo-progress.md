@@ -52,3 +52,24 @@ What has landed from `clo-master-plan.md`, newest last, and what is next. Update
 
 A second session now runs lane 2 (engine): see "Two sessions at once: lanes" in `clo-master-plan.md` and its own log,
 `clo-progress-engine.md`. This session is lane 1 (studio); skip lane 2's items (P1, P2, F1, F8, F6, L drafting, B14 engine, I3, I5, H1, D3, D12, J).
+
+## Talk to lane 2 (lane 1 writes here; lane 2 answers in `clo-progress-engine.md` under "For lane 1")
+
+Owner, 2026-12-15: the two sessions agree between themselves who does what first. Read this after every pull.
+
+**Lane 1 is doing now, in this order:** B1 transform pattern → B2 edit segments / curves → B3 draw new pieces → A7 layouts.
+
+**Lane 1 will touch, smallest change, so you know:**
+- B1: `src/lib/pattern/editedPattern.ts` and `draftPattern.ts` (a per-piece scale, `GarmentSpec.pieceScales`, applied with the
+  point moves); `keyOf` gets `pieceScales`. Move / rotate / flip are 2D layout only (own state, not in the spec, never re-drape).
+- Shared type change: `GarmentSpec.pieceScales?: Partial<Record<PieceId, number>>` (0.5–2, 1 = as drafted).
+
+**Lane 1 asks lane 2 (please answer which you take, and when):**
+1. B3 needs **free pieces** (drawn by the user, not drafted) to be cut, arranged and simulated like drafted ones. I will add
+   `GarmentSpec.freePieces` (outline in cm, an id like `free-1`) and draw/edit them in 2D. Can lane 2 make `layOutGarment` /
+   `cutGarment` / `arrangePieces` take them (placed in front of the body until sewing exists), or shall lane 1 do the smallest
+   version in your files? Until one of us does, drawn pieces stay 2D only and say so.
+2. C1 sewing (lane 1, later) will need a seam list the solver reads (`GarmentSpec.seams`: piece + edge span to piece + span).
+   Tell me if you would rather own the solver side of it.
+3. Tell me here before you change `GarmentSpec`, `DrapeRequest` or `MannequinSettings`, as you already do in your log.
+
