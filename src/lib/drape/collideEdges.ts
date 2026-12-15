@@ -12,10 +12,12 @@ const PARALLEL = 0.01;
  * shared by inverse mass, so momentum is kept. Looks only at the pairs `listNearCloth` found.
  */
 export function collideEdges({ positions: p, previous: q, inverseMass: w, contact }: DrapeState) {
-  const { distance, tangled, touched, edges, near } = contact;
+  const { distance, tangled, touched, edges, near, layers } = contact;
   for (let pair = 0; pair < near.edgeCount; pair += 2) {
     const ia = edges.a[near.edges[pair]], ib = edges.b[near.edges[pair]], ic = edges.a[near.edges[pair + 1]], id = edges.b[near.edges[pair + 1]];
     if (tangled[ia] || tangled[ib] || tangled[ic] || tangled[id]) continue;
+    // Edges of two layers are kept apart by the outer layer's points (`collidePoints`), which know the right side.
+    if (layers && Math.max(layers.layer[ia], layers.layer[ib]) !== Math.max(layers.layer[ic], layers.layer[id])) continue;
     const a = ia * 3, b = ib * 3, c = ic * 3, d = id * 3;
     const ux = p[b] - p[a], uy = p[b + 1] - p[a + 1], uz = p[b + 2] - p[a + 2];
     const vx = p[d] - p[c], vy = p[d + 1] - p[c + 1], vz = p[d + 2] - p[c + 2];
@@ -32,12 +34,14 @@ export function collideEdges({ positions: p, previous: q, inverseMass: w, contac
     const was = (k: number) => q[c + k] * (1 - t) + q[d + k] * t - q[a + k] * (1 - s) - q[b + k] * s;
     const side = was(0) * nx + was(1) * ny + was(2) * nz >= 0 ? 1 : -1;
     const gap = side * (rx * nx + ry * ny + rz * nz);
-    if (gap >= distance || gap < -DEEPEST) continue;
+    // Pieces made thicker (D3) are held that much farther apart.
+    const apart = layers ? distance + (layers.extra[ia] + layers.extra[ib] + layers.extra[ic] + layers.extra[id]) / 2 : distance;
+    if (gap >= apart || gap < -DEEPEST) continue;
     const wa = w[ia] * (1 - s), wb = w[ib] * s, wc = w[ic] * (1 - t), wd = w[id] * t;
     const total = wa * (1 - s) + wb * s + wc * (1 - t) + wd * t;
     if (total === 0) continue;
     touched[ia] = touched[ib] = touched[ic] = touched[id] = 1;
-    const lambda = (side * (distance - gap)) / total;
+    const lambda = (side * (apart - gap)) / total;
     const push = (i: number, share: number) => { p[i] += nx * share; p[i + 1] += ny * share; p[i + 2] += nz * share; };
     push(a, -wa * lambda); push(b, -wb * lambda); push(c, wc * lambda); push(d, wd * lambda);
   }

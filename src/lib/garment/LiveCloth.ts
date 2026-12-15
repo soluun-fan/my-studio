@@ -17,6 +17,7 @@ import { layOutGarment } from "./layOutGarment";
 import { pieceFabricSlots } from "./pieceFabricSlots";
 import { livePartsOf } from "./livePartsOf";
 import { liveView } from "./liveView";
+import { pieceContactSlots } from "./pieceContactSlots";
 import { prepareFall } from "./prepareFall";
 import { seamOfThreads } from "./seamOfThreads";
 import { sewingSteps } from "./sewingSteps";
@@ -54,7 +55,7 @@ export class LiveCloth {
   constructor(private readonly request: LiveRequest) {
     const { spec, wearer, body, relaxed, construction } = request;
     const mannequin = mannequinOfMesh(body);
-    this.fabric = { main: tunedFabric(request.fabric, request.tuning), pieces: request.pieceFabrics };
+    this.fabric = { main: tunedFabric(request.fabric, request.tuning), pieces: request.pieceFabrics, contacts: request.pieceContacts };
     this.laid = layOutGarment(spec, dressingForm(wearer, mannequin, body === relaxed ? mannequin : mannequinOfMesh(relaxed)), SPACING, construction);
     const { design, cut, arranged } = this.laid;
     this.sewing = sewingSteps(this.laid);
@@ -82,12 +83,12 @@ export class LiveCloth {
   }
 
   /** The same garment in other cloth (pieces too), from where it hangs now. */
-  changeFabric({ fabric, tuning, pieceFabrics }: LiveFabric): void {
-    this.fabric = { main: tunedFabric(fabric, tuning), pieces: pieceFabrics };
+  changeFabric({ fabric, tuning, pieceFabrics, pieceContacts }: LiveFabric): void {
+    this.fabric = { main: tunedFabric(fabric, tuning), pieces: pieceFabrics, contacts: pieceContacts };
     if (!this.fall) return;
     this.letGo();
     const { mesh, state } = this.fall, { positions, previous, moved, elapsed } = state;
-    Object.assign(mesh, { fabrics: undefined, cloth: undefined }, pieceFabricSlots(this.laid.design, this.laid.cut, this.fabric.main, pieceFabrics));
+    Object.assign(mesh, { fabrics: undefined, cloth: undefined, contactLayers: pieceContactSlots(this.laid.design, this.laid.cut, pieceContacts) }, pieceFabricSlots(this.laid.design, this.laid.cut, this.fabric.main, pieceFabrics));
     Object.assign(state, createDrapeState(mesh, this.fabric.main), { positions, previous, moved, elapsed });
     this.pins?.reapply();
     this.steadyBands(mesh);

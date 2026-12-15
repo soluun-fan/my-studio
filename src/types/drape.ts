@@ -1,4 +1,5 @@
 import type { SelfContact } from "./contact";
+import type { ClothLayers, PieceContacts } from "./layers";
 import type { FabricId, FabricPreset, FabricTuning } from "./fabric";
 import type { GarmentPart, MannequinSettings } from "./garment3d";
 import type { GarmentSpec, PieceId } from "./pattern";
@@ -14,10 +15,10 @@ export type UnderKind = "pants" | "skirt";
 export type PieceFabrics = Partial<Record<PieceId, FabricId>>;
 
 /** The garment's fabric (tuned or not) and, where they differ, its pieces'. */
-export type GarmentFabrics = { main: FabricPreset; pieces?: PieceFabrics };
+export type GarmentFabrics = { main: FabricPreset; pieces?: PieceFabrics; /** Layers and extra contact thickness per piece (D3). */ contacts?: PieceContacts };
 
 /** `tuning`: the fabric's own physical properties, set in the Property Editor; `pieceFabrics`: pieces cut from another fabric. */
-export type DrapeRequest = { spec: GarmentSpec; fabric: FabricId; tuning?: FabricTuning; pieceFabrics?: PieceFabrics; mannequin: MannequinSettings; construction?: "ruffle"; under?: { spec: GarmentSpec; fabric: FabricId } };
+export type DrapeRequest = { spec: GarmentSpec; fabric: FabricId; tuning?: FabricTuning; pieceFabrics?: PieceFabrics; pieceContacts?: PieceContacts; mannequin: MannequinSettings; construction?: "ruffle"; under?: { spec: GarmentSpec; fabric: FabricId } };
 
 /** A draped piece as sent to the browser: plain number lists (x, y, z in metres; uv in metres of fabric). */
 export type DrapedPart = Pick<GarmentPart, "key" | "pieceId" | "finish" | "offset"> & {
@@ -58,10 +59,9 @@ export type DrapeMesh = {
   layers: Float64Array;
   /** 1 for particles of the body panels (between arm and body below the underarm), 0 for sleeves. */
   isBodice: Uint8Array;
-  /** 1 for particles on a seam (shared by two pieces): the cloth folds freely along a seam line. */
-  isSeam: Uint8Array;
-  /** 1 for particles of the rib neckband, which stretches far more easily than the body fabric. */
-  isRib: Uint8Array;
+  /** 1 for particles on a seam (shared by two pieces): the cloth folds freely along a seam line. */ isSeam: Uint8Array;
+  /** 1 for particles of the rib neckband, which stretches far more easily than the body fabric. */ isRib: Uint8Array;
+  /** Each particle's layer and extra contact thickness, when any piece has them (D3); absent, contact is as it always was. */ contactLayers?: ClothLayers;
   /** 1 for particles of a band with elastic inside, which holds the garment up by its own pull. */
   isElastic?: Uint8Array;
   /** Stitches inside a piece remain constraints: welding them would collapse the dart intake. */

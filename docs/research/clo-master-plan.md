@@ -176,6 +176,8 @@ AI reads style choices only, never geometry (CLAUDE.md rule).
       distance** in the Property Editor (code exists: `drapePieceFineness`).
 - [ ] D2 Per-piece states: **Freeze**, **Deactivate**, **Solidify**, **Strengthen** (exists in code), **Hide**.
 - [ ] D3 **Layers** per piece (outer layers stay outside inner ones) and per-piece **additional collision thickness**.
+      - *Engine side landed* (lane 2, 2026-12-15): `pieceContacts` in the drape request and live cloth, layer and thickness
+        in cloth-on-cloth contact. Left: the Property Editor fields and saving them (lane 1).
 - [ ] D4 **Fold angle and fold strength** per seam and internal line (exists in construction code: expose it); **fold
       arrangement** to fold collars, cuffs and pleats before simulating.
 - [ ] D5 **Elastic / shirring** on an edge or internal line (ratio, strength): gathers in 3D.
