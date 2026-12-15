@@ -71,7 +71,6 @@ export default function PhotoPatternCard({ text, examples }: PhotoPatternCardPro
       )}
 
       <ExampleChips label={text.examples} examples={examples} />
-      <p className="text-[12.5px] leading-relaxed text-ink-3">{text.note}</p>
     </form>
   );
 }
