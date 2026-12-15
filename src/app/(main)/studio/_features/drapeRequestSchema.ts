@@ -2,6 +2,7 @@ import { z } from "zod";
 import { fabricIdSchema } from "@/lib/cloth/fabricIdSchema";
 import { fabricTuningSchema } from "@/lib/cloth/fabricTuningSchema";
 import { pieceFabricsSchema } from "@/lib/cloth/pieceFabricsSchema";
+import { pieceContactsSchema } from "@/lib/drape/pieceContactsSchema";
 import type { DrapeRequest } from "@/types/drape";
 import { mannequinSettingsSchema } from "./mannequinSettingsSchema";
 import { specSchema } from "./specSchema";
@@ -12,7 +13,13 @@ export const drapeRequestSchema: z.ZodType<DrapeRequest> = z.object({
   fabric: fabricIdSchema,
   tuning: fabricTuningSchema.optional(),
   pieceFabrics: pieceFabricsSchema.optional(),
+  pieceContacts: pieceContactsSchema.optional(),
   mannequin: mannequinSettingsSchema,
   construction: z.literal("ruffle").optional(),
   under: z.object({ spec: specSchema, fabric: fabricIdSchema }).optional(),
+  // Outfit (D12): up to three garments underneath, innermost first; each takes a full drape on the server.
+  outfit: z.array(z.object({
+    spec: specSchema, fabric: fabricIdSchema, tuning: fabricTuningSchema.optional(), pieceFabrics: pieceFabricsSchema.optional(),
+    pieceContacts: pieceContactsSchema.optional(), construction: z.literal("ruffle").optional(),
+  })).max(3).optional(),
 });

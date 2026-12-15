@@ -176,6 +176,8 @@ AI reads style choices only, never geometry (CLAUDE.md rule).
       distance** in the Property Editor (code exists: `drapePieceFineness`).
 - [ ] D2 Per-piece states: **Freeze**, **Deactivate**, **Solidify**, **Strengthen** (exists in code), **Hide**.
 - [ ] D3 **Layers** per piece (outer layers stay outside inner ones) and per-piece **additional collision thickness**.
+      - *Engine side landed* (lane 2, 2026-12-15): `pieceContacts` in the drape request and live cloth, layer and thickness
+        in cloth-on-cloth contact. Left: the Property Editor fields and saving them (lane 1).
 - [ ] D4 **Fold angle and fold strength** per seam and internal line (exists in construction code: expose it); **fold
       arrangement** to fold collars, cuffs and pleats before simulating.
 - [ ] D5 **Elastic / shirring** on an edge or internal line (ratio, strength): gathers in 3D.
@@ -188,6 +190,8 @@ AI reads style choices only, never geometry (CLAUDE.md rule).
 
 - [ ] D12 **Outfits**: several garments worn at once (shirt under jacket over jeans), each with its own pattern, fabric and
       layer, draped together (server and live cloth); add, remove and reorder garments in the Object Browser. Builds on D3.
+      - *Engine side landed* (lane 2, 2026-12-15): `DrapeRequest.outfit` (innermost first), each garment draped over those
+        inside it and kept outside them; live cloth over the outfit. Left: the Object Browser list and saving it (lane 1).
 
 ## Phase E — avatar
 
@@ -231,6 +235,8 @@ AI reads style choices only, never geometry (CLAUDE.md rule).
 
 - [ ] H1 **Strain map** (stretch in any direction) and **stress / pressure map**, CLO-style bands and legend. Keep
       `clothTightness` as it is (read docs/handoff-3d.md); add new maps next to it.
+      - *Engine side landed* (lane 2, 2026-12-15): `clothStrainStress` (strain any way, stress N/m; statics along the grain),
+        `ClothFit.strain` / `.stress`, `FIT_MAP_SCALES`. Left: the picker and banded key (lane 1).
 - [ ] H2 **Fit map** (tight / loose / ok), **contact points** shown as dots.
 - [ ] H3 **Ease table**: garment minus body at bust, waist, hip, etc.
 

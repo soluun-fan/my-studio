@@ -8,6 +8,7 @@ import { clothOf } from "./clothOf";
 import { garmentFabricsOf } from "./garmentFabricsOf";
 import type { layOutGarment } from "./layOutGarment";
 import { moveArm } from "./moveArm";
+import { pieceContactSlots } from "./pieceContactSlots";
 import { pieceFabricSlots } from "./pieceFabricSlots";
 import { sleeveSupport } from "./sleeveSupport";
 
@@ -19,8 +20,9 @@ const POSING_SECONDS = 0.8;
  * their pose inside it (`armsAt`); after that it meets the mannequin as it stands (`form`).
  */
 export function prepareFall({ mannequin, field, trunk, stride, spread, design, cut, worn }: ReturnType<typeof layOutGarment>, loose: Float64Array, wearer: MannequinRequest, fabric: FabricId | FabricPreset | GarmentFabrics) {
-  const { main, pieces } = garmentFabricsOf(fabric);
-  const mesh = { ...clothOf(design, cut, loose, true), worn, ...pieceFabricSlots(design, cut, main, pieces) };
+  const { main, pieces, contacts } = garmentFabricsOf(fabric);
+  const contactLayers = pieceContactSlots(design, cut, contacts);
+  const mesh = { ...clothOf(design, cut, loose, true), worn, ...pieceFabricSlots(design, cut, main, pieces), ...(contactLayers ? { contactLayers } : {}) };
   const state = createDrapeState(mesh, main);
   const { kind, display, pose, armPose } = wearer.mannequin;
   const isBareTorso = kind === "form" && display === "torso";
