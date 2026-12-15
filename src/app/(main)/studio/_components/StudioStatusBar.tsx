@@ -6,13 +6,14 @@ import { HEAD_GIRTH_CM } from "@/lib/constants";
 import type { FabricId } from "@/types/fabric";
 import type { DraftedPattern, YardageEstimate } from "@/types/pattern";
 import { patternChecks } from "../_features/patternChecks";
+import MarkerWindow from "./MarkerWindow";
 import StatusCheck from "./StatusCheck";
 
 type StudioStatusBarProps = { pattern: DraftedPattern; yardage: YardageEstimate; material: FabricId };
 
 /**
  * Studio status: piece count, the fit checks for the chosen fabric (cap ease; rib band share for knits, neck opening
- * over the head for wovens; seams that match) and fabric needed.
+ * over the head for wovens; seams that match) and fabric needed; the marker window (2D Pattern ▸ Marker) is kept here.
  */
 export default function StudioStatusBar({ pattern, yardage, material }: StudioStatusBarProps) {
   const t = useDictionary().studio.status;
@@ -53,6 +54,7 @@ export default function StudioStatusBar({ pattern, yardage, material }: StudioSt
       </span>
       <span className="flex-1" />
       <span>{t.units}</span>
+      <MarkerWindow pieces={pattern.pieces} material={material} />
     </StatusBar>
   );
 }

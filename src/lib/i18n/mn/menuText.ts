@@ -14,6 +14,7 @@ export const menuText: Dictionary["menus"] = {
     "tool.dart": "Вытачка", "tool.notch": "Тэмдэг (насечка)", "pattern.seamAllowance": "Оёдлын нэмэгдэл", "pattern.symmetric": "Тэгш хэмтэй эсгүүр",
     "pattern.slashSpread": "Зүсэж дэлгэх", "pattern.pleats": "Нугалаас / хуниас", "pattern.cutSew": "Зүсээд оёх",
     "pattern.grading": "Хэмжээний шатлал", "pattern.measure": "Хэмжих (2D)", "pattern.grainLine": "Утасны чиглэл", "pattern.importDxf": "DXF оруулах…",
+    "pattern.marker": "Маркер / эсгэх байрлал…",
     "sim.toggle": "Амьдаар оёх / зогсоох", "tool.move": "Сонгох / зөөх", "tool.pin": "Хадаас", "pins.remove": "Хадаас авах",
     "view.detail": "Даавууг ойроос", "view.explode": "Хэсгүүдийг салгах", "view.front": "Урдаас", "view.side": "Хажуугаас", "view.back": "Арааас",
     "sim.quality": "Симуляцын чанар", "piece.freeze": "Хөлдөөх", "piece.deactivate": "Идэвхгүй болгох", "piece.solidify": "Хатууруулах",
