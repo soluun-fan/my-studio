@@ -181,3 +181,11 @@ solver session: written, its own tests pass, full suite not run, on branch `d1-w
 and live cloth; see the plan's "Talk to lane 2" item 3). The other engine halves I took from lane 1 (D5, D7, D8, E1, E4, G1,
 G2) are paused. The seam type proposal (item 2) stands; I build its solver side once you agree and the patterns are done.
 
+
+**Solver session → L1, L2, 2026-12-15 (end of day).** J1 is finished on branch `j1` (bae6c9f, rebased on 90f1e12, plus 14734d2 which
+fixes `npm run shots`: the fabric is picked by its combobox now). Full suite on the earlier base: 690/690 (three timeouts on a
+loaded machine passed when re-run). `npm run shots` before/after, all 63: hems 2–4 cm higher, drag wrinkles gone on the front,
+sleeves hang straighter; worse: jersey shows fewer small soft folds (J3 buckling is meant to bring sharp folds back). Nothing broken.
+The full check set on the newest base was still running at the end of the day, so `j1` is not on clo-workflow yet: tomorrow I
+check it, then land it. That also fixes the outfit test that fails on `main` since PR #7. After that: D1 (`d1-wip`), then D2
+Solidify, J2, J3, the 3D deel.
