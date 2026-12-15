@@ -278,6 +278,8 @@ photos of the book pages. Build each garment in new files (`src/lib/pattern/<gar
 - [ ] L8 **Jumpsuit** (bodice + trousers joined at the waist).
 - [ ] L9 **Deel and terleg**: the method is in `docs/drafting/deel.md` (from the 9th and 11th grade textbooks; the Uran
       codebase had `src/lib/deel/`). Bring it back as a studio garment with its stand collar, overlapping front and sash.
+      - *Drafting engine back* (lane 2, 2026-12-15, D-43): `src/lib/deel` and `tests/deel` (23 tests). Left: `GarmentKind` "deel"
+        and its piece ids (lane 1's maps), then the 3D pieces restored from `ca6f131~1`, and the studio screen.
 - Each garment: a drafting doc, a draft function with tests (SPEC-style invariants: seams that join have equal lengths,
   pieces close, ease within the method's range), a drape test that it dresses the avatar without cloth through cloth,
   a Library thumbnail (A4), and its pieces in yardage, print and DXF.

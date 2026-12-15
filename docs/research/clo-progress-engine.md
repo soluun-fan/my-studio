@@ -190,6 +190,14 @@ Lane 2 of `clo-master-plan.md` ("Two sessions at once: lanes"). Newest last. Upd
   underneath is a full drape (about 25 s on this machine). Not done: garments draped together (inner ones do not give under the
   outer's weight), tucking in.
 
+- **L9 deel, step 1: drafting engine back** (this commit, 2026-12-15, D-43). While the J1 solver work is analysed on `j1-wip`,
+  a job that touches no solver file: `src/lib/deel` (`draftDeel`, `deelCollar`, `deelGarmentPieces`, `buildDeelPattern`, rules,
+  input schema, demo input), `src/types/deel.ts`, `src/types/deelPattern.ts` and `tests/deel` restored from `ca6f131~1`, as they
+  were before D-41; `docs/drafting/deel.md` is unchanged since, so the draft still follows it. 23 tests pass, typecheck and lint
+  clean. Not restored: the 3D side. Adding "deel" to `GarmentKind` and its five piece ids breaks about fifteen of lane 1's
+  files (piece names, fabrics per piece, garment titles, outfit fabrics, saved-design schemas), and the drape result carries the
+  piece id into lane 1's 3D views, so it waits for lane 1 (mount note below). `deelSpecOf` left out with it.
+
 ## Next
 
 Seams in the solver (for lane 1's C1, once the type is agreed; with it shared pen lines → seams) → J1–J5 physics
@@ -301,6 +309,13 @@ H2) → D3 layers → D12 outfits → J physics → L garments.
   selected garment is the request's own, the others its outfit), shown from `DrapedGarment.outfit` (one model per garment, as
   `under` today). For the live cloth pass `worn: wornOfParts(draped.outfit, key)` in the start request. Keep the outfit in
   `StudioSnapshot` and the project file. `useDrapedGarment` needs `outfit` beside `under`.
+
+- L9 deel: when you add the deel to the studio, add "deel" to `GarmentKind` and `"deelBack" | "deelOuterFront" |
+  "deelInnerFront" | "deelSleeve" | "deelCollar"` to `PieceId` with your maps (names in both languages, outfit fabric, titles,
+  `savedDesignSchema`/`projectFileSchema` kind enums), and `deel?: DeelInput` on `GarmentSpec`. Then tell me: I restore the 3D
+  side from `ca6f131~1` (`deelDesign`, `deelQuarter`, `deelBodies`, `deelSleeves`, `deelCollarPiece`, `mirrored`, `walkedEdge`,
+  `walkedOutline`, `coversHands` in `armLimbs`/`armSegments`, `deelSpecOf`, `tests/garment/deel*.test.ts`) and run its drape tests.
+  The old deel screen (`DeelWorkspace`, `DeelForm`, …) is in the same commit if you want it back.
 
 ## Shared types changed
 
