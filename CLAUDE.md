@@ -1,5 +1,9 @@
 # CLAUDE.md
 
+> **Current work (branch `clo-workflow`): the CLO studio plan.** Before anything else read `START-HERE.md` (the full brief,
+> rules and prompt), then `docs/research/clo-master-plan.md` (the checklist) and `docs/research/clo-progress.md` (what landed,
+> what is next). "Continue the plan" means: build the next unticked item there.
+
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
 Uran: a parametric sewing-pattern studio with a 2D pattern canvas and a shared 3D garment engine.
@@ -26,6 +30,7 @@ The engine has automated tests in `tests/drape`, `tests/garment` and `tests/clot
 **Read `docs/handoff-3d.md` first for current validation and remaining defects.**
 
 - **Pattern:** `src/lib/pattern/` drafts the flat pattern from `GarmentSpec`; `src/lib/dress/` remains the separate Aldrich engine.
+  Outline corners dragged in 2D (Edit, Z) are `spec.pointMoves`, offsets applied after drafting (`editedPattern`), so 2D and 3D share them.
 - **Studio:** `StudioWorkspace` composes hooks under `studio/_features/`, the pattern canvas and garment viewer. UI is in `_components/`.
 - **3D pipeline:** `designGarment` → `cutGarment` → `arrangePieces` → `sewOnMannequin` → `clothOf` → `settleGarment` → `refineDrape` (10 mm) → `drapedParts`.
   Tee, dress, skirt and trousers share the same solver. External seams weld; internal dart stitches retain the folded intake.
@@ -50,7 +55,12 @@ The engine has automated tests in `tests/drape`, `tests/garment` and `tests/clot
 - **Tightness map:** `clothTightness` shows stretch across the grain only (round the body), never along it: see `docs/handoff-3d.md`.
 - **Autosave**: the tee design (spec + fabric colours and pattern picked by hand) is kept in browser storage (`useDesignAutosave`, checked
   with `savedDesignSchema` on load); a `?model=`, `?fit=…` or `?prompt=` link wins over the saved design. Who the tee is for
-  is kept apart (`useBodyProfile`); with nothing saved, the measurement dialog opens by itself.
+  is kept apart (`useBodyProfile`); with nothing saved, the measurement dialog opens by itself. The fabric choices (fabric,
+  Property Editor tuning, fabric per piece, their colours) are kept apart too (`useFabricsAutosave`, `savedFabricsSchema`); the
+  avatar with its arm pose in `useMannequinSettings`.
+- **Undo and project file** (CLO plan A1–A2): `useStudioHistory` keeps one undo history over `StudioSnapshot` (everything
+  the user edits; one step per pointer press or key burst, `currentGesture`). New editable state goes into `StudioSnapshot`, its
+  restore, and `projectFileSchema`/`projectFileOf`/`snapshotOfProject` (raise `PROJECT_FILE.version` if the file's shape changes).
 - **Photo reading** (`docs/photo-to-3d.md`): `/api/analyse-tee-photo` (`src/lib/ai/`) asks the local Ollama vision model
   (or Claude when `ANTHROPIC_API_KEY` is set) for style choices only, never geometry. Lengths come from pixels in the browser
   (`src/lib/photo/`): MediaPipe pose, then the hem and sleeve end followed from the garment's colour, sent as body positions

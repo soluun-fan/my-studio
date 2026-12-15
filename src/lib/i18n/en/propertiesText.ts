@@ -16,6 +16,9 @@ export const propertiesText = {
   pieceHint: "Select another piece in 2D or 3D to set its fabric.",
   colour: "Colour of {name}",
   usedBy: "Used by",
+  look: "Look (render only)",
+  lookHint: "Changes only how the cloth looks, never how it hangs.",
+  lookNames: { relief: "Relief (surface shading)", sheen: "Sheen", roughness: "Roughness", scale: "Texture scale (×)" },
   names: {
     gsm: "Weight (g/m²)",
     bendingLengthCm: "Bending length (cm)",

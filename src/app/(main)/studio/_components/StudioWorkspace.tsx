@@ -12,13 +12,17 @@ import type { SavedDesign } from "../_features/savedDesignSchema";
 import { useDesignAutosave } from "../_features/useDesignAutosave";
 import { useCanvasView } from "../_features/useCanvasView";
 import { useFabricChoice } from "../_features/useFabricChoice";
+import { useFabricLooks } from "../_features/useFabricLooks";
 import { useFabricTuning } from "../_features/useFabricTuning";
+import { useFabricsAutosave } from "../_features/useFabricsAutosave";
 import { usePieceFabrics } from "../_features/usePieceFabrics";
 import { useMannequinSettings } from "../_features/useMannequinSettings";
 import { usePatternExport } from "../_features/usePatternExport";
 import { usePieceSelection } from "../_features/usePieceSelection";
 import { usePromptAnalyzer } from "../_features/usePromptAnalyzer";
 import { useStudioPhoto } from "../_features/useStudioPhoto";
+import { useProjectFile } from "../_features/useProjectFile";
+import { useStudioHistory } from "../_features/useStudioHistory";
 import { useStudioState } from "../_features/useStudioState";
 import { useTheme } from "@/lib/theme/useTheme";
 import { useViewMode } from "../_features/useViewMode";
@@ -48,12 +52,21 @@ export default function StudioWorkspace({ initialSpec, initialPrompt, initialLoo
   const photo = useStudioPhoto(showPhoto);
   const { material, setMaterial } = fabric;
   const physics = useFabricTuning(material);
-  const { pieceFabrics, setPieceFabric, colours, setFabricColour } = usePieceFabrics();
-  const { mannequin, changeMannequin, resetAvatar, look, setLook } = useMannequinSettings();
+  const { pieceFabrics, setPieceFabric, colours, setFabricColour, restore: restorePieces } = usePieceFabrics();
+  const { mannequin, changeMannequin, resetAvatar, look, setLook, restoreMannequin } = useMannequinSettings();
+  const fabricLooks = useFabricLooks();
   const selection = usePieceSelection();
   const { setSpec } = studio, { setPicked } = fabric;
   const restoreDesign = useCallback(({ spec, ...picked }: SavedDesign) => { setSpec(spec); setPicked(picked); }, [setSpec, setPicked]);
   const saveStatus = useDesignAutosave({ spec: studio.spec, picked: fabric.picked, shouldRestore: restoreSaved, onRestore: restoreDesign });
+  useFabricsAutosave({ material, tuning: physics.tuning, pieceFabrics, colours, looks: fabricLooks.looks, shouldRestore: restoreSaved, onRestore: (saved) => {
+    setMaterial(saved.material); physics.restore(saved.material, saved.tuning); restorePieces(saved); fabricLooks.restoreLooks(saved.looks);
+  } });
+  const history = useStudioHistory({
+    spec: studio.spec, setSpec, picked: fabric.picked, setPicked, material, tuning: physics.tuning,
+    restoreFabric: (on, tuning) => { setMaterial(on); physics.restore(on, tuning); }, pieceFabrics, colours, restorePieces,
+    looks: fabricLooks.looks, restoreLooks: fabricLooks.restoreLooks, mannequin, restoreMannequin,
+  }), project = useProjectFile(history, t.project);
   const details = pieceDetails(studio.pattern, selection.selectedPiece);
   const body = useBodyProfile();
   const reference = photo && <PhotoReference photo={photo} details={photoDetails} look={{ spec: studio.spec, fabric: fabric.material, print: fabric.dye.print }} />;
@@ -63,10 +76,11 @@ export default function StudioWorkspace({ initialSpec, initialPrompt, initialLoo
       {/* While the measurement dialog is open, the studio behind it is out of reach for Tab and screen readers. */}
       <div inert={body.isDialogOpen} className="contents">
         <StudioHeader
-          title={garmentTitle(studio.spec, t.studio.title)}
+          title={`${project.name} · ${garmentTitle(studio.spec, t.studio.title)}`}
           locale={locale}
           isDark={theme.isDark}
           saveStatus={saveStatus}
+          history={history} project={project}
           viewMode={viewMode}
           onViewMode={setViewMode}
           onToggleTheme={theme.toggleTheme}
@@ -97,10 +111,11 @@ export default function StudioWorkspace({ initialSpec, initialPrompt, initialLoo
             onDye={fabric.changeDye}
           />
           <div className="relative flex flex-col lg:min-h-0 lg:flex-row lg:divide-x lg:divide-line">
-            {viewMode !== "pattern" && <GarmentPanel mannequin={mannequin} onMannequin={changeMannequin} look={look} material={material} spec={studio.spec} dye={fabric.dye} tuning={physics.tuning} pieceFabrics={pieceFabrics} pieceColours={colours} selection={selection} />}
+            {viewMode !== "pattern" && <GarmentPanel mannequin={mannequin} onMannequin={changeMannequin} look={look} material={material} spec={studio.spec} dye={fabric.dye} tuning={physics.tuning} pieceFabrics={pieceFabrics} pieceColours={colours} fabricLooks={fabricLooks.looks} selection={selection} />}
             <PatternCanvas
               pattern={studio.pattern}
               material={material} spec={studio.spec} onMeasurement={studio.setMeasurement}
+              points={{ onMove: studio.movePoint, onReset: studio.resetPoints }}
               svgRef={exporter.svgRef}
               message={exporter.message}
               isHidden={viewMode === "3d"}
@@ -111,7 +126,8 @@ export default function StudioWorkspace({ initialSpec, initialPrompt, initialLoo
             {reference}
             {details && <PieceDetailPanel details={details} onClose={() => selection.selectPiece(null)} />}
           </div>
-          <PropertyEditor material={material} dye={fabric.dye} tuning={physics.tuning} onMaterial={setMaterial} onProperty={physics.setProperty} onReset={physics.reset} pieces={{ selected: selection.selectedPiece, fabrics: pieceFabrics, onFabric: setPieceFabric, colours, onColour: setFabricColour }} />
+          <PropertyEditor material={material} dye={fabric.dye} tuning={physics.tuning} onMaterial={setMaterial} onProperty={physics.setProperty} onReset={physics.reset} pieces={{ selected: selection.selectedPiece, fabrics: pieceFabrics, onFabric: setPieceFabric, colours, onColour: setFabricColour }}
+            looks={{ all: fabricLooks.looks, onChange: (key, value) => fabricLooks.setLook(material, key, value), onReset: () => fabricLooks.resetLook(material) }} />
         </div>
         <StudioStatusBar pattern={studio.pattern} yardage={studio.yardage} material={material} />
       </div>

@@ -12,9 +12,12 @@ export const toolbarText = {
   unpin: "Remove pins",
   needsSimulate: "Start Simulate to pull or pin the cloth",
   select: "Select piece",
-  edit: "Edit pattern: drag a hem to change length",
+  edit: "Edit pattern: drag a point to reshape, a hem to change length",
   dimensions: "Dimensions",
   pose: "Pose: drag the elbows and wrists",
   needsArms: "Pose needs an avatar with arms",
   poseHint: "Drag an elbow to turn the arm at the shoulder, a wrist to bend the elbow",
+  dragPoint: "Point {n} of {piece}: drag to move, double-click to put it back",
+  resetPoints: "Put moved points back",
+  seamGap: "Seams sewn together differ by {gap} cm",
 };

@@ -9,9 +9,8 @@ const hemSets = (kind: GarmentKind, piece: PatternPiece["id"]): MeasurementKey |
 };
 
 /**
- * Where on a piece (its own cm, y down) a hem handle sits, at the middle of its hem, and the measurement it drives. The pattern
- * stays drafted from measurements: a handle edits a measurement, as a slider does, so the draft redraws whole (CLO lets any
- * point move freely; Uran keeps its drafting rules, docs/research/clo3d.md "Where we deliberately differ").
+ * Where on a piece (its own cm, y down) a hem handle sits, at the middle of its hem, and the measurement it drives. A handle
+ * edits a measurement, as a slider does, so the draft redraws whole; the corner points beside it move freely (`PointMoves`).
  */
 export function hemHandle(piece: PatternPiece, kind: GarmentKind): { at: Point; key: MeasurementKey } | null {
   const key = hemSets(kind, piece.id);

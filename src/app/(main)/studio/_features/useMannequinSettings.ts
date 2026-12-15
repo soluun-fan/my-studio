@@ -50,5 +50,5 @@ export function useMannequinSettings() {
     });
   /** Back to the usual size and figure; the type, display and pose stay. */
   const resetAvatar = () => setMannequin(({ kind, gender, display, pose }) => ({ kind, gender, display, pose, girths: USUAL_GIRTHS }));
-  return { mannequin, changeMannequin, resetAvatar, look, setLook };
+  return { mannequin, changeMannequin, resetAvatar, look, setLook, restoreMannequin: setMannequin };
 }
