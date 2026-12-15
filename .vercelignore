@@ -13,3 +13,4 @@
 /evals/photos
 .omc/
 .claude/settings.local.json
+.vercel
