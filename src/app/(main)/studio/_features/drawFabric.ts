@@ -11,6 +11,7 @@ const rgbOf = (hex: string) => [1, 3, 5].map((at) => parseInt(hex.slice(at, at +
  * Colour, height and roughness pixels (RGBA) of one fabric, drawn yarn by yarn at true scale in a single pass and dyed
  * with the chosen colours. The colour is baked in (rather than tinting a grey map) so denim's white weft
  * and the paler slubs of linen keep their own colour instead of being multiplied by the dye, and a pattern sits in the yarns.
+ * The colour map's alpha is the cloth itself: transparent in the holes of a net.
  */
 export function drawFabric(weave: FabricWeave, { hex, print, printHex }: FabricDye): FabricPixels {
   const size = FABRIC_TEXTURE_PX, mmPerPixel = FABRIC_TILE_MM / size;
@@ -29,7 +30,9 @@ export function drawFabric(weave: FabricWeave, { hex, print, printHex }: FabricD
       height[i + c] = grid.height[pixel];
       roughness[i + c] = grid.rough[pixel];
     }
-    color[i + 3] = height[i + 3] = roughness[i + 3] = 255;
+    height[i + 3] = roughness[i + 3] = 255;
+    // A net's holes let the light (and the body) through: the colour map's alpha.
+    color[i + 3] = 255 - grid.open[pixel];
   }
   return { color, height, roughness };
 }
