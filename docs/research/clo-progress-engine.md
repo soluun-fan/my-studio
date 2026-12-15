@@ -86,7 +86,7 @@ Lane 2 of `clo-master-plan.md` ("Two sessions at once: lanes"). Newest last. Upd
   page errors. Not mounted: lane 1's (see below). Not done: the lock-up stretch (`weftLimit` / `warpLimit`) is not set from
   the tests (it needs the 500 gf/cm EMT, not part of the form) and stays the base fabric's.
 
-- **B14 flatten engine, 3D pen side** (ee99be8, 1839ae0, part 3 in this commit; 2026-12-15). Pure, `src/lib/flatten/`, no
+- **B14 flatten engine, 3D pen side** (ee99be8, 1839ae0, 62a889f; 2026-12-15). Pure, `src/lib/flatten/`, no
   React. `flattenPatch(patch, { ease, rounds })`: LSCM start (`lscmFlatten`), 40 ARAP rounds (`arapFlatten`, own sparse matrix
   and conjugate gradient), then the ease (−0.1 cuts a stretch fit 10 % small); the side seen from outside stays up.
   `flatDistortion` per triangle (area, longest and shortest edge over 3D), `distortionBands` (true within ±3 %, stretched,
@@ -104,7 +104,7 @@ Lane 2 of `clo-master-plan.md` ("Two sessions at once: lanes"). Newest last. Upd
   (needs lane 1's C1 seam type), ease from the fabric's stretch (a default for lane 1's ease box: I add it with the pen UI's
   first use), the legging "done when" (needs lane 1's pen UI and seams). Not checked in the browser: no UI mounts it yet.
 
-- **I3 DXF and OBJ export, engine side** (this commit, 2026-12-15). `patternDxf(pattern, style)` writes the drafted pattern
+- **I3 DXF and OBJ export, engine side** (5423377, 2026-12-15). `patternDxf(pattern, style)` writes the drafted pattern
   as an AAMA / ASTM D6673 DXF: ASCII, R12 entities (POLYLINE, LINE, POINT, TEXT: what every pattern CAD reads; ASTM
   names R13, which adds nothing these pieces need), millimetres (`$INSUNITS` 4, "Units: METRIC"), y up. One BLOCK per piece,
   each placed (INSERT) as on the 2D sheet: boundary = cut line (layer 1) with turn points (2, a turn over 20°) and curve
