@@ -1,7 +1,6 @@
 "use client";
 
-import type { OrbitControls } from "@react-three/drei";
-import type { ComponentRef, RefObject } from "react";
+import { useThree } from "@react-three/fiber";
 import { Vector3 } from "three";
 import { armAnglesOf } from "@/lib/mannequin/armAnglesOf";
 import type { ArmAngles, MannequinSettings } from "@/types/garment3d";
@@ -12,7 +11,6 @@ type ArmPose = NonNullable<MannequinSettings["armPose"]>;
 type JointHandlesProps = {
   arms: ArmJoints[];
   armPose: MannequinSettings["armPose"];
-  controls: RefObject<ComponentRef<typeof OrbitControls> | null>;
   onPose: (armPose: ArmPose) => void;
 };
 
@@ -24,9 +22,14 @@ const anglesOfJoints = (arm: ArmJoints): ArmAngles => {
 };
 
 /** CLO's joint posing in 3D: each arm's joints drawn through the cloth, dragged to pose it; the other arm keeps its pose. */
-export default function JointHandles({ arms, armPose, controls, onPose }: JointHandlesProps) {
+export default function JointHandles({ arms, armPose, onPose }: JointHandlesProps) {
+  const get = useThree((state) => state.get);
   const anglesOf = (arm: ArmJoints) => armPose?.[sideOf(arm)] ?? anglesOfJoints(arm);
-  const hold = (isHolding: boolean) => { if (controls.current) controls.current.enabled = !isHolding; };
+  // The camera must not turn while a joint is held (the viewer's OrbitControls are its default controls).
+  const hold = (isHolding: boolean) => {
+    const orbit = get().controls as { enabled: boolean } | null;
+    if (orbit) orbit.enabled = !isHolding;
+  };
   const pose = (moved: ArmJoints, angles: ArmAngles) => {
     const both = Object.fromEntries(arms.map((arm) => [sideOf(arm), arm === moved ? angles : anglesOf(arm)])) as ArmPose;
     onPose(both);

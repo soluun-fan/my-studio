@@ -29,7 +29,7 @@ this branch. CLO facts came mostly through search snippets (its help site was bl
 | Placement | Arrangement points round the avatar; drag pieces to them | Automatic shells round trunk and arms | Manual placement |
 | Construction | Fold angle/strength, Strengthen, Solidify, Freeze, Elastic, Shirring, pins with strength, tack | Darts, signed folds, band stays only in the ruffle study | All per-line and per-piece states |
 | Trims | Buttons, buttonholes, zippers, topstitch, puckering, seam taping | Stitch lines drawn on the tee | Functional trims |
-| Avatar | Editor by measurements; many avatars; poses and joints; motion | Mannequin from measurements (form or body, female or male); preset poses; four drawn heads | Joint posing; motion; tape measures on the body |
+| Avatar | Editor by measurements; many avatars; poses and joints; motion | Mannequin from measurements (form or body, female or male); preset poses; four drawn heads; arms posed by sliders and by dragging their joints in 3D | Leg joints; motion; tape measures on the body |
 | Fit | Strain, stress, pressure and fit maps (8 colour bands); measuring tape | Tightness round the body only | Strain along the grain; pressure; tapes |
 | Fabric look | PBR maps (normal, displacement, roughness), U3M/ZFAB, colourways | Drawn yarn texture at 64 mm tiles, prints, dyes, close-up | Normal map from a print; rendered thickness; colourways per garment |
 | Render | Real-time viewer plus ray-traced render (V-Ray style), turntable | Real-time viewer, depth shade in folds, picture, turntable film | Offline render (not needed on the web) |
@@ -51,6 +51,8 @@ comparison checked.
 5. **Buckling**: sharper creases.
 6. **Point and curve editing on the 2D pattern**, kept tied to the draft (a moved point is stored as an offset from the drafted one).
 7. **Joint posing**, cloth carried across the pose change.
+   *Arms: built (2026-12-15).* Pose tool (E) in the 3D strip shows shoulder, elbow and wrist through the cloth; the elbow turns
+   the arm at the shoulder, the wrist bends the elbow; letting go re-sews the garment on the new pose. Legs still to do.
 8. **Strain and pressure maps**, once step 1 makes along-grain stretch honest.
 9. **Trims** (buttons, zip) and **DXF / tech pack** export.
 
