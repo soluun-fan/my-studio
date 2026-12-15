@@ -6,7 +6,7 @@ import type { DraftedPattern, GarmentSpec, MeasurementKey, PieceId, Point } from
 import type { ExportMessageKey } from "../_features/usePatternExport";
 import { useElementWidth } from "../_features/useElementWidth";
 import { useScrollToPiece } from "../_features/useScrollToPiece";
-import { useShortcuts } from "../_features/useShortcuts";
+import { usePatternCommands } from "../_features/usePatternCommands";
 import CanvasLegend from "./CanvasLegend";
 import type { FabricId } from "@/types/fabric";
 import FitNote from "./FitNote";
@@ -49,7 +49,7 @@ export default function PatternCanvas(props: PatternCanvasProps) {
   useScrollToPiece(viewport, selectedPiece);
   // As in CLO, a piece's shape is changed only with the edit tool: its outline points and hem handles show then.
   const [tool, setTool] = useState<PatternTool>("select");
-  useShortcuts({ a: () => setTool("select"), z: () => setTool("edit") });
+  usePatternCommands({ tool, setTool, hasMovedPoints: Boolean(props.spec.pointMoves), resetPoints: props.points.onReset, view });
   // 100% = the whole pattern fits the panel width; zoom buttons scale from there.
   const fitScale = viewportWidth > 0 ? Math.min(CANVAS_PX_PER_CM, (viewportWidth - 48) / pattern.width) : CANVAS_PX_PER_CM;
   const scale = fitScale * view.zoom;

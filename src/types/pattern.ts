@@ -28,6 +28,9 @@ export type GarmentSpec = {
   style: StyleOptions;
   /** Outline points moved by hand in the 2D pattern, kept over the draft (`PointMoves`). */
   pointMoves?: PointMoves;
+  /** Pieces drawn by hand (`FreePiece`, at most 24, checked by `freePiecesSchema`). */ freePieces?: import("./freePiece").FreePiece[];
+  /** Pieces scaled by hand (CLO's Transform Pattern), 1 = as drafted; applied with the point moves, so 3D is cut from them. */
+  pieceScales?: Partial<Record<PieceId, number>>;
 };
 
 export type Point = { x: number; y: number };
@@ -37,6 +40,14 @@ export type Point = { x: number; y: number };
  * from where the draft puts it. Kept as offsets, so the garment re-drafted to other measurements keeps the edit.
  */
 export type PointMoves = Partial<Record<PieceId, Record<string, Point>>>;
+
+/**
+ * Where a piece lies on the 2D sheet when moved by hand (CLO's Transform Pattern): cm from where the layout put it, degrees
+ * turned about its centre, and mirrored left to right. Layout only: the grain turns with the piece and the 3D garment is the same.
+ */
+export type PiecePlacement = { x: number; y: number; rotation: number; flip: boolean };
+
+export type PieceLayout = Partial<Record<PieceId, PiecePlacement>>;
 
 /** One edge of a pattern outline, drawn along the seam line (not the cut line). */
 /** `edge`: the garment edge the segment belongs to when the drafter names it (neck, shoulder, waist…), for sewing it in 3D. */

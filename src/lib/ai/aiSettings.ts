@@ -7,6 +7,8 @@ export const AI_SETTINGS = {
   photoLongEdgePx: 1568,
   /** The local vision model answers in about 20 s; past this the reading is reported as busy instead of hanging. */
   visionTimeoutMs: 120_000,
+  /** A hosted reader (Gemini, Groq) slower than this passes the photo to the next reader. */
+  hostedTimeoutMs: 40_000,
   /** Pose finding is a bonus for the hem length; it never holds up the reading for longer than this. */
   poseTimeoutMs: 20_000,
 } as const;

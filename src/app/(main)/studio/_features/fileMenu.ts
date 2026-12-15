@@ -21,7 +21,7 @@ export function fileMenu(commands: FileCommands, text: Dictionary["project"], mo
       { label: text.save, shortcut: "Ctrl+S", onSelect: commands.save },
       { label: text.saveAs, shortcut: "Ctrl+Shift+S", onSelect: commands.saveAs },
       ...recent,
-      ...more.map((item, k) => ({ ...item, separatorBefore: k === 0 })),
+      ...more.map((item, k) => ({ ...item, separatorBefore: k === 0 || item.separatorBefore })),
     ],
   };
 }

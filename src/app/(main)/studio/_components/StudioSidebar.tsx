@@ -3,9 +3,12 @@ import type { Colourways } from "@/types/colourways";
 import type { AvatarGirths, MannequinLook, MannequinSettings } from "@/types/garment3d";
 import { useState } from "react";
 import { garmentKind } from "@/lib/pattern/garmentKind";
+import type { LibraryItem } from "../_features/libraryItemSchema";
+import type { ProjectFile } from "../_features/projectFileSchema";
 import type { GarmentSpec, GarmentKind, MeasurementKey, PromptTag, SewingStep, StyleOptions, Wearer, YardageEstimate } from "@/types/pattern";
 import AvatarPanel from "./AvatarPanel";
 import CustomizePanel from "./CustomizePanel";
+import LibraryPanel from "./LibraryPanel";
 import MeasurePanel from "./MeasurePanel";
 import PromptAnalyzer from "./PromptAnalyzer";
 import SewingPanel from "./SewingPanel";
@@ -39,6 +42,7 @@ type StudioSidebarProps = {
   onResetAvatar: () => void;
   onSizeToAvatar: (girths: AvatarGirths) => void;
   onLook: (look: MannequinLook) => void;
+  library: { recent: ProjectFile[]; load: (item: LibraryItem) => void };
 };
 
 export default function StudioSidebar(props: StudioSidebarProps) {
@@ -48,12 +52,13 @@ export default function StudioSidebar(props: StudioSidebarProps) {
   const { chest, waist, hip } = spec.measurements;
   // Only the girths the garment is drafted from count: a skirt has no chest.
   const fitsAvatar = (kind === "skirt" || kind === "pants" || chest === girths.bust) && waist === girths.waist && hip === girths.hip;
-  const [tab, setTab] = useState<SidebarTab>("measure");
+  const [tab, setTab] = useState<SidebarTab>("library");
 
   return (
     <aside className="flex flex-col border-line bg-surface lg:min-h-0 lg:border-r">
       <SidebarTabs active={tab} onSelect={setTab} />
       <div role="tabpanel" className="lg:flex-1 lg:overflow-y-auto">
+        {tab === "library" && <LibraryPanel spec={spec} material={props.material} mannequin={props.mannequin} dye={props.dye} library={props.library} />}
         {tab === "describe" && (
           <PromptAnalyzer
             prompt={analyzer.prompt}

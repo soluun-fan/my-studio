@@ -77,7 +77,7 @@ export default function GarmentViewer(props: GarmentViewerProps) {
   // Arms posed by hand may reach past the garment: the camera takes them in.
   const frame = useViewerFrame(spec, live ? undefined : scene.under?.spec, kind, armPose && body ? body.arms : null);
   // Drawn while the server drapes the first garment, not after it.
-  const cloth = useFabricTextures(FABRIC_PRESETS[material].weave, dye);
+  const cloth = useFabricTextures(FABRIC_PRESETS[material].weave, dye, material);
   // Bands are knitted plain, in the cloth's colour.
   const rib = useFabricTextures("rib", { ...dye, print: "plain" });
   const pieceTextures = usePieceTextures(props.pieceFabrics, dye, props.pieceColours);

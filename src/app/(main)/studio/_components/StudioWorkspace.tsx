@@ -3,7 +3,6 @@ import { useDictionary } from "@/lib/i18n/useDictionary";
 import type { UndraftedDetail } from "@/types/ai";
 import type { PhotoLook } from "@/types/fabric";
 import type { Locale } from "@/types/i18n";
-import { garmentKind } from "@/lib/pattern/garmentKind";
 import type { GarmentSpec } from "@/types/pattern";
 import { garmentTitle } from "../_features/garmentTitle";
 import { pieceDetails } from "../_features/pieceDetails";
@@ -22,12 +21,15 @@ import { usePieceSelection } from "../_features/usePieceSelection";
 import { usePromptAnalyzer } from "../_features/usePromptAnalyzer";
 import { useStudioPhoto } from "../_features/useStudioPhoto";
 import { useProjectFile } from "../_features/useProjectFile";
+import { useLibraryLoader } from "../_features/useLibraryLoader";
 import { useStudioHistory } from "../_features/useStudioHistory";
+import { useWorkspaceCommands } from "../_features/useWorkspaceCommands";
 import { useStudioState } from "../_features/useStudioState";
 import { useTheme } from "@/lib/theme/useTheme";
 import { useViewMode } from "../_features/useViewMode";
 import GarmentPanel from "./GarmentPanel";
-import MeasureDialog from "./MeasureDialog";
+import LibraryDropZone from "./LibraryDropZone";
+import StudioMeasureDialog from "./StudioMeasureDialog";
 import PatternCanvas from "./PatternCanvas";
 import PhotoReference from "./PhotoReference";
 import PieceDetailPanel from "./PieceDetailPanel";
@@ -67,6 +69,10 @@ export default function StudioWorkspace({ initialSpec, initialPrompt, initialLoo
     restoreFabric: (on, tuning) => { setMaterial(on); physics.restore(on, tuning); }, pieceFabrics, colours, restorePieces,
     looks: fabricLooks.looks, restoreLooks: fabricLooks.restoreLooks, mannequin, restoreMannequin,
   }), project = useProjectFile(history, t.project);
+  useWorkspaceCommands({ theme, locale, avatar: { mannequin, change: changeMannequin, reset: resetAvatar }, fabric: {
+    isTuned: Boolean(physics.tuning), resetPhysics: physics.reset, hasLook: Boolean(fabricLooks.looks[material]), resetLook: () => fabricLooks.resetLook(material),
+    canAddColourway: fabric.colourways.canAdd, addColourway: fabric.colourways.add } });
+  const library = useLibraryLoader({ setKind: studio.setKind, applyPreset: analyzer.applyPreset, presets: t.studio.presets, changeMannequin, setMaterial, recent: project.recent, openRecent: project.openRecent });
   const details = pieceDetails(studio.pattern, selection.selectedPiece);
   const body = useBodyProfile();
   const reference = photo && <PhotoReference photo={photo} details={photoDetails} look={{ spec: studio.spec, fabric: fabric.material, print: fabric.dye.print }} />;
@@ -109,8 +115,9 @@ export default function StudioWorkspace({ initialSpec, initialPrompt, initialLoo
             onOpenMeasureDialog={body.openDialog}
             onStyle={studio.setStyle}
             onDye={fabric.changeDye}
+            library={library}
           />
-          <div className="relative flex flex-col lg:min-h-0 lg:flex-row lg:divide-x lg:divide-line">
+          <LibraryDropZone onLoad={library.load} className="relative flex flex-col lg:min-h-0 lg:flex-row lg:divide-x lg:divide-line">
             {viewMode !== "pattern" && <GarmentPanel mannequin={mannequin} onMannequin={changeMannequin} look={look} material={material} spec={studio.spec} dye={fabric.dye} tuning={physics.tuning} pieceFabrics={pieceFabrics} pieceColours={colours} fabricLooks={fabricLooks.looks} selection={selection} />}
             <PatternCanvas
               pattern={studio.pattern}
@@ -125,26 +132,13 @@ export default function StudioWorkspace({ initialSpec, initialPrompt, initialLoo
             />
             {reference}
             {details && <PieceDetailPanel details={details} onClose={() => selection.selectPiece(null)} />}
-          </div>
+          </LibraryDropZone>
           <PropertyEditor material={material} dye={fabric.dye} tuning={physics.tuning} onMaterial={setMaterial} onProperty={physics.setProperty} onReset={physics.reset} pieces={{ selected: selection.selectedPiece, fabrics: pieceFabrics, onFabric: setPieceFabric, colours, onColour: setFabricColour }}
             looks={{ all: fabricLooks.looks, onChange: (key, value) => fabricLooks.setLook(material, key, value), onReset: () => fabricLooks.resetLook(material) }} />
         </div>
         <StudioStatusBar pattern={studio.pattern} yardage={studio.yardage} material={material} />
       </div>
-      {body.isDialogOpen && (
-        <MeasureDialog
-          profile={body.profile}
-          measurements={{ ...studio.spec.measurements, ...(mannequin.girths && { chest: mannequin.girths.bust, waist: mannequin.girths.waist, hip: mannequin.girths.hip }) }}
-          onFinish={({ profile, measurements: { chest, waist, hip, length, sleeve } }) => {
-            // The body measured is the avatar's; the garment's size is its own (Size tab), so it takes only the lengths asked
-            // for: a tee's length and sleeve, other garments keep theirs.
-            changeMannequin({ girths: { bust: chest, waist, hip }, ...(profile.wearer && { gender: profile.wearer === "woman" ? "female" : "male" }) });
-            setSpec((current) => (garmentKind(current) === "tee" ? { ...current, measurements: { ...current.measurements, length, sleeve } } : current));
-            body.save(profile);
-          }}
-          onSkip={body.skip}
-        />
-      )}
+      {body.isDialogOpen && <StudioMeasureDialog body={body} spec={studio.spec} setSpec={setSpec} mannequin={mannequin} changeMannequin={changeMannequin} />}
     </div>
   );
 }

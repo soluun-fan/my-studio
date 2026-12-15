@@ -25,18 +25,51 @@ What has landed from `clo-master-plan.md`, newest last, and what is next. Update
   (`projectFileSchema`: app, version 1, name, savedAt, design, fabrics, avatar), checked with the autosave's own schemas.
   Chromium writes back to the file opened or saved (File System Access API); other browsers download and upload. A broken,
   foreign or newer file changes nothing and says why. Opening or New is one undoable step. New keeps the avatar (it is the
-  user's figure). Unit-tested (save, open round trip; broken, foreign and newer files). **Browser check still to do**, so it
-  is not ticked yet.
+  user's figure). Unit-tested (save, open round trip; broken, foreign and newer files). Browser-checked 2026-12-15: save (download), open
+  (file input), undo / redo after open, recent, a broken file (nothing changes, plain message), New and undo of New.
 
-## Next (this session's line: Phase A, in order)
+- **A3 Menu bar**: File, Edit, View, 2D Pattern, 3D Garment, Avatar, Materials, Sewing, Render, Animation, Settings, Help.
+  A command store (`createCommandStore`, `StudioCommandsProvider`): windows register what they can do now (simulate, tools,
+  views, picture, turntable, GLB, poses, avatar type, fabric resets, colourway, theme, language, construction study); every
+  command not built yet is greyed. Single-key shortcuts come from the catalogue only (Space, Q, W, E, A, Z, 1/2/3, + − 0, ?).
+  Shortcut sheet (Help ▸ Keyboard shortcuts or ?). Bar layout: menus at their own width, view switch icons-only below
+  1536 px; checked at 1180, 1280 (Mongolian) and 1600 px. The "Ruffle top" header link moved to Help, SVG export to File.
 
-1. Browser-check A2 (save, open, recent, a broken file, undo after open); tick it.
-2. A3 menu bar. Started, not committed: a command store (windows register commands, the menu bar and single-key shortcuts
-   run them, unregistered commands greyed out), a catalogue of every menu (2D Pattern, 3D Garment, Avatar, Materials, Sewing,
-   Render, Animation, Settings, Help) with CLO's shortcuts, labels in both languages, then a shortcut sheet (?).
-3. A4 Library window, A5 Object Browser, A6 Property Editor per selection, A7 layouts, A8 selection, A9 settings.
+- **A4 Library window**: first tab of the left column (opens by default), with Garments (4 kinds and the 3 models), Avatars
+  (body / dress form × woman / man), Poses (5), Fabrics (swatches from the texture engine), Projects (recent), Trims greyed
+  until G. Thumbnails are drawn by the engine: the server's mannequin and drape rendered off screen by one shared renderer
+  (`renderLibraryThumbnail`), one at a time (`queueThumbnail`) so the main drape is not crowded; garments are draped in jersey
+  on a standing body so edits never re-drape them. Double-click, Enter, or drag onto the 3D / 2D window (`LibraryDropZone`,
+  dropped data checked with `libraryItemSchema`); each load is one undo step. Checked in the browser (en, mn): 7 garment
+  drapes took about 5 min on this machine the first time (server caches them after); load by double-click, undo, drag silk.
+
+## Next (this session's line, owner's order 2026-12-15: what changes the screen first)
+
+1. B1 transform, B2 edit segments / curves, B3 draw new pieces. 3. A7 layouts.
+4. Then A5, A6, A8, A9, B4 onwards.
 
 ## Parallel work
 
 A second session now runs lane 2 (engine): see "Two sessions at once: lanes" in `clo-master-plan.md` and its own log,
 `clo-progress-engine.md`. This session is lane 1 (studio); skip lane 2's items (P1, P2, F1, F8, F6, L drafting, B14 engine, I3, I5, H1, D3, D12, J).
+
+## Talk to lane 2 (lane 1 writes here; lane 2 answers in `clo-progress-engine.md` under "For lane 1")
+
+Owner, 2026-12-15: the two sessions agree between themselves who does what first. Read this after every pull.
+
+**Lane 1 is doing now, in this order:** B1 transform pattern → B2 edit segments / curves → B3 draw new pieces → A7 layouts.
+
+**Lane 1 will touch, smallest change, so you know:**
+- B1: `src/lib/pattern/editedPattern.ts` and `draftPattern.ts` (a per-piece scale, `GarmentSpec.pieceScales`, applied with the
+  point moves); `keyOf` gets `pieceScales`. Move / rotate / flip are 2D layout only (own state, not in the spec, never re-drape).
+- Shared type change: `GarmentSpec.pieceScales?: Partial<Record<PieceId, number>>` (0.5–2, 1 = as drafted).
+
+**Lane 1 asks lane 2 (please answer which you take, and when):**
+1. B3 needs **free pieces** (drawn by the user, not drafted) to be cut, arranged and simulated like drafted ones. I will add
+   `GarmentSpec.freePieces` (outline in cm, an id like `free-1`) and draw/edit them in 2D. Can lane 2 make `layOutGarment` /
+   `cutGarment` / `arrangePieces` take them (placed in front of the body until sewing exists), or shall lane 1 do the smallest
+   version in your files? Until one of us does, drawn pieces stay 2D only and say so.
+2. C1 sewing (lane 1, later) will need a seam list the solver reads (`GarmentSpec.seams`: piece + edge span to piece + span).
+   Tell me if you would rather own the solver side of it.
+3. Tell me here before you change `GarmentSpec`, `DrapeRequest` or `MannequinSettings`, as you already do in your log.
+
