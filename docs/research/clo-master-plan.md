@@ -1,0 +1,161 @@
+# Master plan: a working web CLO3D in /studio
+
+Owner: Soluun. Written 2026-12-15 as the single checklist for every session that continues this work, whoever runs it.
+Read this file, then `docs/research/clo-progress.md` (what has landed, what is next), then build the next unticked item.
+
+"Replicate CLO" means: the same windows, tools, workflow, shortcuts feel and cloth behaviour, built by us. Never copy CLO's
+name, logo, icons, avatars, text or screen design. Every item must **work fully** (real geometry and simulation, saved, undoable,
+in both languages): no mock-ups, no buttons that do nothing. An item that cannot work yet stays greyed out in the menu.
+
+Sources for CLO's feature set: `reports/CLO3D cloth garment and avatar engine.md` (engine, fabrics, avatar),
+`docs/research/clo3d-gap.md` (what differs), CLO's manual and feature pages (support.clo3d.com, clo3d.com/en/clo/features),
+CLO 2025.0–2025.2 release notes (Library window, keyframe animation, seamless blocking, knit swatch editor, notch grading).
+
+## How every item is done
+
+1. Build it as data over the draft wherever it changes the pattern (as `spec.pointMoves` does), so re-drafting from
+   measurements keeps the user's edits. Validate new saved shapes with zod.
+2. A change that alters the garment also goes into `keyOf` (`_features/getDrapedGarment.ts`) and into the live cloth
+   (server and browser share `layOutGarment`, `sewingSteps`, `prepareFall`).
+3. Undoable (once A1 exists), saved in the project file (once A2 exists) and in autosave where the user expects it.
+4. Tests: unit tests for logic; a drape test for cloth behaviour; a scorecard check for any agreed visual fix.
+5. Typecheck, lint, the touched tests; the full set at the end of each phase. Look at it in the browser as a CLO user would.
+6. One feature per commit (author Soluun, no Claude mention, no Co-Authored-By), push to `origin clo-workflow`, tick it
+   here (`- [x]` with the commit hash) and log it in `clo-progress.md`.
+
+## Phase 0 — finish what is in progress
+
+- [ ] Fabric look in the Property Editor (relief, sheen, roughness, texture scale; render only). See WIP commit 2d92c5d.
+
+## Phase A — the workspace CLO users touch every minute
+
+- [ ] A1 **Undo / redo** (Ctrl/Cmd+Z, Ctrl/Cmd+Shift+Z, Ctrl+Y) over every edit: spec, point moves, fabrics, looks, pose,
+      sewing, trims, piece states. One history store; a slider drag or a handle drag is one step. Menu items show what will be undone.
+- [ ] A2 **Project file**: New / Open / Save / Save As (JSON, versioned, zod-checked; a broken file gives a friendly message).
+      Holds everything the user made. Recent projects list in storage.
+- [ ] A3 **Menu bar**: File, Edit, 2D Pattern, 3D Garment, Avatar, Materials, Sewing, Render, Animation, Settings, Help.
+      Every command with its shortcut; greyed when not available. A shortcut sheet (?) lists them all.
+- [ ] A4 **Library window** (left, like CLO 2025): tabs Garments, Avatars, Poses, Fabrics, Trims, Projects. Thumbnails rendered
+      by the real engine (mannequin, draped garment, fabric swatch), never drawn by hand. Drag or double-click to load.
+- [ ] A5 **Object Browser** (right, exists): tabs Fabric, Pattern pieces, Avatars, Trims, Sewing, Colourways; select here selects
+      in 2D and 3D; rename, hide, lock.
+- [ ] A6 **Property Editor** (exists): shows the properties of whatever is selected: fabric, piece, edge, internal line, seam,
+      trim, avatar, joint. Multi-select edits all.
+- [ ] A7 **Layouts**: 3D only, 2D only, split, plus resizable and collapsible panels; kept in storage. Full-screen 3D.
+- [ ] A8 **Selection everywhere**: click, shift-click, marquee and lasso in 2D; click and shift-click in 3D; Ctrl+A; Esc clears.
+      Copy / paste / duplicate / delete pieces (Ctrl+C/V/D, Del), mirror paste.
+- [ ] A9 **Settings**: units (cm/in), grid, snapping, simulation quality default, language, theme.
+
+## Phase B — 2D pattern window
+
+- [ ] B1 **Transform pattern**: move, rotate (15° snap with Shift), scale, flip; numeric input.
+- [ ] B2 **Edit pattern**: points (done, a9c9390) plus **segments** (move an edge), **curve points** (bend a segment), add or
+      delete points, convert straight ↔ curve. Length readout while dragging; type an exact length.
+- [ ] B3 **Draw new pieces**: polygon (click points, Ctrl for curves), rectangle, ellipse, with numeric size. New pieces are
+      free pieces (not drafted), simulated like any other.
+- [ ] B4 **Internal lines and shapes**: internal polygon / line, internal rectangle and ellipse; offset as internal line;
+      used for folds, pockets, elastic, stitch placement. Delete, edit like outlines.
+- [ ] B5 **Darts** (user-drawn: legs on an edge, apex inside) and **notches** on edges (also on internal lines); notches match
+      across seams.
+- [ ] B6 **Seam allowance** per edge (width, corner style); shown dashed; used by yardage, print and DXF.
+- [ ] B7 **Symmetry**: symmetric pattern (edit one half, the other follows), unfold a half piece, mirror copy.
+- [ ] B8 **Slash and spread** (flare, add fullness) and **fold pattern / pleats**: knife, box, inverted pleats on a piece, folded
+      in 3D by fold arrangement.
+- [ ] B9 **Cut and sew**: cut a piece along an internal line into two pieces, sewn back automatically.
+- [ ] B10 **Grading**: sizes XS–XL (and the measurement tables' sizes); size picker; graded nest view; notch grading per size.
+- [ ] B11 **2D measuring**: segment length, distance between points, piece area; a POM list per garment.
+- [ ] B12 **Grain line** per piece (rotate it; fabric grain in 3D follows it) and **pattern annotations** (name, size, cut count).
+- [ ] B13 **Trace / import**: DXF (AAMA/ASTM) import into free pieces.
+
+## Phase C — sewing
+
+- [ ] C1 **Segment sewing** (edge to edge) and **free sewing** (any span to any span), with direction (flip twist).
+- [ ] C2 **M:N sewing**: one edge to several, several to one; gathers form when lengths differ.
+- [ ] C3 Sewing shown as coloured pairs in 2D and threads in 3D; select a seam to see both sides; delete; seam types (flat,
+      turned) via fold angle.
+- [ ] C4 **Check sewing lengths**: difference per seam, a warning colour above a tolerance; list in the Object Browser.
+- [ ] C5 Automatic seams from the draft stay, editable like user seams.
+- [ ] C6 **Arrangement points** round the avatar (body, arms, legs, neck); click a piece then a point; arrangement bounding
+      volumes follow the avatar's size and pose; "reset 3D arrangement".
+
+## Phase D — 3D garment window
+
+- [ ] D1 **Simulation quality**: fast (coarse, live) / normal / fitting (fine, for the final look); per-piece **particle
+      distance** in the Property Editor (code exists: `drapePieceFineness`).
+- [ ] D2 Per-piece states: **Freeze**, **Deactivate**, **Solidify**, **Strengthen** (exists in code), **Hide**.
+- [ ] D3 **Layers** per piece (outer layers stay outside inner ones) and per-piece **additional collision thickness**.
+- [ ] D4 **Fold angle and fold strength** per seam and internal line (exists in construction code: expose it); **fold
+      arrangement** to fold collars, cuffs and pleats before simulating.
+- [ ] D5 **Elastic / shirring** on an edge or internal line (ratio, strength): gathers in 3D.
+- [ ] D6 **Shrinkage** weft / warp per piece (%).
+- [ ] D7 **Pressure** per piece (padding, quilted look), **steam** (relax), **glue / bond** pieces flat together.
+- [ ] D8 **Pins** (exist): pin strength, pins kept after Stop and saved; **tack** (cloth to cloth, cloth to avatar).
+- [ ] D9 **Move garment / pieces in 3D**: drag a piece, rotate it, "reset" a piece to its arranged place.
+- [ ] D10 **3D measuring**: circumference tape round garment or avatar at any height; garment length point to point.
+- [ ] D11 Display toggles: 3D pattern outlines, seams, stitches, internal lines, mesh, avatar, X-ray (garment see-through).
+
+## Phase E — avatar
+
+- [ ] E1 **Leg posing** (hips, knees) like the arm posing; collision follows the posed legs (check with trousers).
+- [ ] E2 **Joint posing for the torso, neck and head** (X-ray joints), plus a **pose library** (A-pose, T-pose, walk, sit, hands
+      on hips, crossed); save a pose.
+- [ ] E3 **Avatar editor** (exists in part): every measurement with its tape drawn on the body; presets by size; save avatars.
+- [ ] E4 **Fitting suit** (a tight base layer that smooths the avatar) and **skin offset** setting.
+- [ ] E5 **Motion and keyframe animation**: a timeline; poses as keyframes; walk cycle; the cloth simulated frame by frame on
+      the server with progress; playback and video export.
+- [ ] E6 Shoes, hair, faces: drawn only (cloth never meets hair, as today); shoe height lifts the body.
+
+## Phase F — materials
+
+- [ ] F1 **Fabric library**: add knits (jersey, rib, fleece, scuba) and wovens (chiffon, georgette, wool suiting, canvas,
+      corduroy, leather-like), each with physical data from a cited source; each drapes visibly differently (drape test).
+- [ ] F2 **Fabric look** (Phase 0) plus **normal / displacement map from the weave or a print**, **colour / texture upload**.
+- [ ] F3 **Colourways**: several fabric-and-colour sets per garment; switch; thumbnail per colourway; in project and tech pack.
+- [ ] F4 **Graphics / logos / prints**: upload an image, place, scale, rotate and repeat it on a piece in 2D; seen on the cloth.
+- [ ] F5 **Seamless blocking**: two fabrics inside one piece without a seam (a region on the piece).
+- [ ] F6 **Fabric physical presets and the Fabric Kit idea**: enter test results (bending length, stretch, weight) to make a
+      fabric; save custom fabrics.
+- [ ] F7 **Knit swatch editor** (CLO 2025.2) — only after F1–F6: stitch type and yarn thickness drive the knit texture.
+
+## Phase G — trims and details
+
+- [ ] G1 **Buttons and buttonholes**: place on pieces, link button to hole, buttoned in 3D (held to each other).
+- [ ] G2 **Zipper** along two edges: puller, tape, open / closed.
+- [ ] G3 **Topstitch**: single, double, triple, stitch length, thread colour and thickness, distance from edge; on seams and lines.
+- [ ] G4 **Puckering** along a seam (intensity); **seam taping**, **binding** and **piping** along an edge.
+- [ ] G5 **Trims (3D objects)**: place a simple trim (label, rivet, eyelet) on the cloth; it moves with the cloth.
+
+## Phase H — fit analysis
+
+- [ ] H1 **Strain map** (stretch in any direction) and **stress / pressure map**, CLO-style bands and legend. Keep
+      `clothTightness` as it is (read docs/handoff-3d.md); add new maps next to it.
+- [ ] H2 **Fit map** (tight / loose / ok), **contact points** shown as dots.
+- [ ] H3 **Ease table**: garment minus body at bust, waist, hip, etc.
+
+## Phase I — render, animation output, export
+
+- [ ] I1 **Render**: high-quality still (2K / 4K, soft shadows, no UI, transparent background option), lights presets,
+      camera views; download PNG.
+- [ ] I2 **Turntable / animation video** with length and quality options.
+- [ ] I3 **Export**: DXF (AAMA/ASTM) with allowances and notches, OBJ and GLB of the draped garment (GLB exists),
+      pattern PDF (exists in part).
+- [ ] I4 **Tech pack** (PDF): flats from the pattern, POM table, BOM (fabrics, trims, yardage), colourways, sewing notes.
+- [ ] I5 **Marker / nesting** for cutting: pieces laid on the fabric width, efficiency %, shrinkage allowance.
+
+## Phase J — physics (largest gap; read clo3d-gap.md §1 and the report)
+
+Each step: scorecard green, `npm run shots` before and after (app running), every image looked at, report better AND worse.
+
+- [ ] J1 Armpit self-contact, then switch on the multi-pass stretch fix.
+- [ ] J2 Finer sleeves and cuffs once J1 holds.
+- [ ] J3 Buckling (softer bending once a fold starts): sharper creases.
+- [ ] J4 Static and kinetic friction per fabric and for the avatar.
+- [ ] J5 GPU or faster solver path for the live cloth (WebGPU where available; fall back to the worker).
+- [ ] J6 Study a global / implicit solve for long hanging cloth only after J1–J4.
+
+## Stop and ask the owner only when
+
+- a scorecard check would have to change, or cloth gets visibly worse and cannot be fixed;
+- a feature needs a paid service, a key, a database or a new server;
+- a large existing feature would be deleted or rewritten;
+- anything would go anywhere but `origin clo-workflow`.
