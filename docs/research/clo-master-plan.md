@@ -115,6 +115,8 @@ AI reads style choices only, never geometry (CLAUDE.md rule).
       in 2D and 3D; rename, hide, lock.
 - [ ] A6 **Property Editor** (exists): shows the properties of whatever is selected: fabric, piece, edge, internal line, seam,
       trim, avatar, joint. Multi-select edits all.
+      - *Part 1* (5d14844): Selection section for garment, piece and picked edge. Left: internal line, seam, trim, avatar,
+        joint (they come with B, C, E, G), multi-select (A8).
 - [x] A7 (62b60ca) **Layouts**: 3D only, 2D only, split, plus resizable and collapsible panels; kept in storage. Full-screen 3D.
 - [ ] A8 **Selection everywhere**: click, shift-click, marquee and lasso in 2D; click and shift-click in 3D; Ctrl+A; Esc clears.
       Copy / paste / duplicate / delete pieces (Ctrl+C/V/D, Del), mirror paste.
