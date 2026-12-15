@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import PanelSection from "@/components/workspace/PanelSection";
 import { FABRIC_PRESETS } from "@/lib/cloth/fabricPresets";
 import { FABRIC_TUNING_RANGES } from "@/lib/cloth/fabricTuningRanges";
@@ -18,6 +19,8 @@ import FabricSwatch from "./FabricSwatch";
 import PieceFabricSection from "./PieceFabricSection";
 
 type PropertyEditorProps = {
+  /** What the Object Browser lists above the fabrics: the garments worn (outfit). */
+  objects?: ReactNode;
   material: FabricId; dye: FabricDye; tuning?: FabricTuning;
   onMaterial: (material: FabricId) => void; onProperty: (key: keyof FabricPhysics, value: number) => void; onReset: () => void;
   /** Each fabric's look set by hand (render only), changed for the fabric shown. */
@@ -36,13 +39,14 @@ const PROPERTIES = Object.keys(FABRIC_TUNING_RANGES) as (keyof FabricPhysics)[];
  * The right-hand column, laid out as CLO's: the Object Browser lists what the garment is made of, the Property Editor below shows
  * the selected fabric, its preset and its physical properties, which the drape uses as soon as they change.
  */
-export default function PropertyEditor({ material, dye, tuning, onMaterial, onProperty, onReset, pieces, looks }: PropertyEditorProps) {
+export default function PropertyEditor({ objects, material, dye, tuning, onMaterial, onProperty, onReset, pieces, looks }: PropertyEditorProps) {
   const t = useDictionary(), p = t.properties;
   const others = Object.entries(pieces.fabrics ?? {}).reduce<Partial<Record<FabricId, PieceId[]>>>((used, [piece, id]) => ({ ...used, [id]: [...(used[id] ?? []), piece as PieceId] }), {});
   const preset = FABRIC_PRESETS[material];
   const { selected } = pieces, drafted = selected && !isFreePieceId(selected) ? selected : null;
   return (
     <aside aria-label={p.label} className="flex min-h-0 flex-col overflow-y-auto border-l border-line bg-surface">
+      {objects}
       <PanelSection title={p.objects} meta={p.fabrics}>
         <ul className="space-y-1 text-[13px]">
           <li aria-current="true" className="flex items-center gap-2 rounded-md bg-select/15 px-2 py-1.5 text-ink ring-1 ring-select/60">
