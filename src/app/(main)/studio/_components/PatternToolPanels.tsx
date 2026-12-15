@@ -8,7 +8,7 @@ import type { FreePieceChange } from "../_features/useFreePieces";
 import { pieceOffsetsOf } from "../_features/pieceOffsetsOf";
 import FreePiecePanel from "./FreePiecePanel";
 import type { PatternTool } from "./Pattern2DToolbar";
-import type { PickedSegment } from "./SegmentHandles";
+import type { PickedSegment } from "@/types/outlineEdits";
 import SegmentPanel from "./SegmentPanel";
 import ShapeSizePanel from "./ShapeSizePanel";
 import TransformPanel from "./TransformPanel";

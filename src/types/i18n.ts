@@ -20,6 +20,7 @@ import type { drawingText } from "@/lib/i18n/en/drawingText";
 import type { penText } from "@/lib/i18n/en/penText";
 import type { outfitText } from "@/lib/i18n/en/outfitText";
 import type { browserText } from "@/lib/i18n/en/browserText";
+import type { selectionText } from "@/lib/i18n/en/selectionText";
 import type { wizardText } from "@/lib/i18n/en/wizardText";
 import type { workbenchText } from "@/lib/i18n/en/workbenchText";
 
@@ -49,5 +50,6 @@ export type Dictionary = {
   pen: typeof penText;
   outfit: typeof outfitText;
   browser: typeof browserText;
+  selection: typeof selectionText;
   marker: typeof markerText;
 };
