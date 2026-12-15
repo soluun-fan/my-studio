@@ -11,7 +11,8 @@ import type { GarmentSpec, PieceId } from "@/types/pattern";
 import { useCameraView } from "../_features/useCameraView";
 import { useDrapedGarment } from "../_features/useDrapedGarment";
 import { useLiveCloth } from "../_features/useLiveCloth";
-import { useShortcuts } from "../_features/useShortcuts";
+import { useGarmentCommands } from "../_features/useGarmentCommands";
+import { garmentGlb } from "../_features/garmentGlb";
 import { useViewCapture } from "../_features/useViewCapture";
 import { garmentFileName } from "../_features/garmentFileName";
 import { downloadFile } from "@/lib/projects/downloadFile";
@@ -83,7 +84,13 @@ export default function GarmentPanel({ spec, dye, material, mannequin, look = "s
     if (isDetail) camera.showView("front");
     live.start();
   };
-  useShortcuts({ " ": live.isOn ? live.stop : simulate, q: () => setIsPinning(false), w: () => setIsPinning(true), e: () => setWantsPose(!wantsPose) });
+  const garment = !live.isOn ? scene.garment : null;
+  useGarmentCommands({
+    live: { isOn: live.isOn, isManual: live.isManual, start: simulate, stop: live.stop, unpin: () => live.link?.unpin() }, pins: { isPinning, setIsPinning },
+    pose: { isOn: isPosing, canPose, toggle: () => setWantsPose(!wantsPose) }, camera: { view: camera.view, showView: camera.showView, isDetail, toggleDetail },
+    explode: { isOn: selection.isExploded, toggle: selection.toggleExploded },
+    outputs: garment ? { picture: capture.ask, turntable: capture.film, isFilming: capture.isFilming, glb: () => void garmentGlb(garment, dye, name).then((glb) => downloadFile(glb, garmentFileName(name, "glb"), "model/gltf-binary"), capture.fail) } : null,
+  });
   const settledText = isPosing ? t.toolbar.poseHint : isPinning ? t.studio.viewer.pinHint : live.isManual ? t.studio.viewer.liveHint : t.studio.viewer.liveRefining;
   const liveText = live.phase === null ? t.studio.viewer.liveStarting : live.phase === "sewing" ? t.studio.viewer.liveSewing : settledText;
   const stillText = isDetail ? `${t.studio.material.names[material]} · ${t.studio.viewer.detailHint}` : isPosing ? t.toolbar.poseHint : t.studio.viewer.hint;

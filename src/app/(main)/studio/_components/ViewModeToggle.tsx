@@ -22,13 +22,15 @@ export default function ViewModeToggle({ value, onChange }: ViewModeToggleProps)
           type="button"
           role="radio"
           aria-checked={mode === value}
+          aria-label={label}
+          title={label}
           onClick={() => onChange(mode)}
-          className={`flex h-6 items-center gap-1.5 rounded px-3 text-[12px] font-medium transition ${
+          className={`flex h-6 items-center gap-1.5 rounded px-2 text-[12px] 2xl:px-3 font-medium transition ${
             mode === value ? "bg-surface-3 text-ink shadow-sm" : "text-ink-2 hover:text-ink"
           } ${mode === "split" ? "hidden lg:flex" : ""}`}
         >
           <Icon className="size-3.5" aria-hidden />
-          <span className="hidden sm:inline">{label}</span>
+          <span className="hidden 2xl:inline">{label}</span>
         </button>
       ))}
     </div>
