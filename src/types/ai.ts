@@ -1,5 +1,6 @@
 import type { z } from "zod";
 import type { teePhotoReadingSchema } from "@/lib/ai/schema/teePhotoReadingSchema";
+import type { EncodedPhoto } from "@/lib/ai/readImageField";
 import type { UNDRAFTED_DETAILS } from "@/lib/ai/undraftedDetails";
 
 export type TeePhotoReading = z.infer<typeof teePhotoReadingSchema>;
@@ -11,3 +12,6 @@ export type UndraftedDetail = (typeof UNDRAFTED_DETAILS)[number];
 export type AiErrorCode = "not_configured" | "bad_image" | "bad_request" | "busy" | "refused" | "unreadable" | "failed";
 
 export type AiResult<Data> = { ok: true; data: Data } | { ok: false; code: AiErrorCode | "cancelled" };
+
+/** One vision backend that reads a garment photo; its raw answer is checked by the schema before use. */
+export type PhotoReader = { name: "claude" | "gemini" | "groq" | "ollama"; read: (photo: EncodedPhoto, signal?: AbortSignal) => Promise<unknown> };
