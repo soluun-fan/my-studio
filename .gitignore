@@ -16,3 +16,4 @@ next-env.d.ts
 
 # oh-my-claudecode plugin state (per machine, per session)
 .omc/
+.vercel
