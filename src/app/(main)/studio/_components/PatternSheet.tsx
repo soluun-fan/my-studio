@@ -17,7 +17,7 @@ import PieceTurnHandle from "./PieceTurnHandle";
 import PlacedPiece from "./PlacedPiece";
 import PointHandles from "./PointHandles";
 import SegmentHandles from "./SegmentHandles";
-import type { PickedSegment } from "./SegmentHandles";
+import type { PickedSegment } from "@/types/outlineEdits";
 import ScaleBar from "./ScaleBar";
 import SheetGrid from "./SheetGrid";
 import { useStudioSettings } from "../_features/useStudioSettings";

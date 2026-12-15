@@ -22,6 +22,8 @@ import PieceFabricSection from "./PieceFabricSection";
 type PropertyEditorProps = {
   /** The Object Browser's other lists (A5): the garments worn (outfit), the pattern pieces, the colourways. */
   browser?: { garments: ReactNode; pieces: ReactNode; colourways: ReactNode };
+  /** What is selected and its properties (A6), at the top of the Property Editor. */
+  selection?: ReactNode;
   material: FabricId; dye: FabricDye; tuning?: FabricTuning;
   onMaterial: (material: FabricId) => void; onProperty: (key: keyof FabricPhysics, value: number) => void; onReset: () => void;
   /** Each fabric's look set by hand (render only), changed for the fabric shown. */
@@ -40,7 +42,7 @@ const PROPERTIES = Object.keys(FABRIC_TUNING_RANGES) as (keyof FabricPhysics)[];
  * The right-hand column, laid out as CLO's: the Object Browser lists what the garment is made of, the Property Editor below shows
  * the selected fabric, its preset and its physical properties, which the drape uses as soon as they change.
  */
-export default function PropertyEditor({ browser, material, dye, tuning, onMaterial, onProperty, onReset, pieces, looks }: PropertyEditorProps) {
+export default function PropertyEditor({ browser, selection, material, dye, tuning, onMaterial, onProperty, onReset, pieces, looks }: PropertyEditorProps) {
   const t = useDictionary(), p = t.properties;
   const others = Object.entries(pieces.fabrics ?? {}).reduce<Partial<Record<FabricId, PieceId[]>>>((used, [piece, id]) => ({ ...used, [id]: [...(used[id] ?? []), piece as PieceId] }), {});
   const preset = FABRIC_PRESETS[material];
@@ -77,6 +79,7 @@ export default function PropertyEditor({ browser, material, dye, tuning, onMater
       <PanelSection title={p.objects}>
         <div className="-mx-3 -mb-3"><ObjectBrowserTabs tabs={tabs} label={b.label} /></div>
       </PanelSection>
+      {selection}
       {drafted && <PieceFabricSection piece={drafted} material={material} fabric={pieces.fabrics?.[drafted]} onFabric={(fabric) => pieces.onFabric(drafted, fabric)} />}
       {selected && <PieceContactSection key={selected} label={pieceLabel({ id: selected, name: pieces.drawn?.find(({ id }) => id === selected)?.name }, t.pattern.pieces)}
         contact={pieces.contacts?.[selected]} onChange={(change) => pieces.onContact(selected, change)} />}

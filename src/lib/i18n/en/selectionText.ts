@@ -1,0 +1,20 @@
+/** The Property Editor's top section: what is selected, and its properties (plan A6). */
+export const selectionText = {
+  title: "Selection",
+  garment: "Garment",
+  piece: "Piece",
+  edge: "Edge",
+  kind: "Kind",
+  fabric: "Fabric",
+  size: "Size",
+  cut: "Cut",
+  area: "Fabric used",
+  areaValue: "{area} m²",
+  onPiece: "On",
+  length: "Length",
+  shape: "Shape",
+  curve: "Curve",
+  straight: "Straight",
+  hint: "Select a piece in 2D, 3D or the Object Browser to see and set its properties; with the edit tool, pick an edge.",
+  edgeHint: "Type an exact length or change its shape in the edge panel on the 2D window.",
+};
