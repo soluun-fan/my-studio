@@ -111,6 +111,13 @@ What has landed from `clo-master-plan.md`, newest last, and what is next. Update
   points on the chest → two mirrored loops → two 15.6 × 15.4 cm pieces, all "true" on the map → Flat 1, Flat 2 on the sheet
   and falling in 3D; one undo removes both; no console errors. Fixed on the way: pieces added at once shared an id.
 
+- **D3 Layer and collision thickness mounted** (17b6840 on lane 2's fb1ccf7, 2026-12-15). Property Editor section "Layer and
+  collision" for the selected piece (drafted or drawn): Layer 0…9, additional thickness 0…5 mm; sent as
+  `DrapeRequest.pieceContacts` and to the live cloth; undo names it "layer or collision thickness"; kept in autosave and the
+  project file (`fabrics.pieceContacts`, optional, so version stays 2; bad values drop the contacts only). 3D Garment menu
+  "Layer" steps the selected piece out one layer (9 wraps to 0). Tests: projectFile, savedFabrics, editHistory. Browser-checked:
+  Front set to layer 2, 3 mm → the redrape request carries them; Edit menu names the undo; no console errors.
+
 ## Next (this session's line, owner's order 2026-12-15: what changes the screen first)
 
 1. B2 edit segments / curves, B3 draw new pieces. 3. A7 layouts.
