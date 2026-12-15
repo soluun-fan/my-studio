@@ -63,7 +63,8 @@ The engine has automated tests in `tests/drape`, `tests/garment` and `tests/clot
   the user edits; one step per pointer press or key burst, `currentGesture`). New editable state goes into `StudioSnapshot`, its
   restore, and `projectFileSchema`/`projectFileOf`/`snapshotOfProject` (raise `PROJECT_FILE.version` if the file's shape changes).
 - **Photo reading** (`docs/photo-to-3d.md`): `/api/analyse-tee-photo` (`src/lib/ai/`) asks the first reader that answers (Claude →
-  Gemini free tier → Groq free plan → local Ollama, each only with its key; `photoReaders`, `readWithFallback`) for style choices only, never geometry. Lengths come from pixels in the browser
+  Gemini free tier → Groq free plan → local Ollama, each only with its key; `photoReaders`, `readWithFallback`) for style choices only, never geometry. Colours, plain or printed and a second colour with where it sits
+  (`photoColours`, `photoPalette`) and lengths come from pixels in the browser
   (`src/lib/photo/`): MediaPipe pose, then the hem and sleeve end followed from the garment's colour, sent as body positions
   (`hemRung`/`hemShare`/`sleeveAt`) that the studio turns into cm on the wearer's figure. `npm run eval:render` +
   `npm run eval:photos` measure it (results in `evals/results/`).

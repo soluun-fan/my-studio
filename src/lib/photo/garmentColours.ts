@@ -19,7 +19,7 @@ const distance = (a: number[], b: number[]) => (a[0] - b[0]) ** 2 + (a[1] - b[1]
  * A garment's colours from its pixels (RGBA, inside the garment): the median of all for plain cloth, and for a print the two
  * colours it splits into (k-means from its darkest and lightest tenth), the larger share the ground. Null without opaque pixels.
  */
-export function garmentColours(pixels: Uint8ClampedArray): PhotoColours | null {
+export function garmentColours(pixels: Uint8ClampedArray): Pick<PhotoColours, "plain" | "ground" | "figure"> | null {
   const colours: number[][] = [];
   for (let i = 0; i + 3 < pixels.length; i += 4) if (pixels[i + 3] >= 128) colours.push([pixels[i], pixels[i + 1], pixels[i + 2]]);
   if (colours.length === 0) return null;

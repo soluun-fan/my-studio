@@ -53,11 +53,23 @@ export type FabricMipmaps = Record<keyof FabricPixels, Uint8ClampedArray<ArrayBu
 /** A fabric's maps ready to render, and the weave and dye they show. */
 export type FabricTextures = Record<"color" | "height" | "roughness", Texture> & { weave: FabricWeave; hex: string };
 
-/** How a garment read from a photo is made up: its fabric, and its colours where they could be seen (null: the fabric's own). */
-export type PhotoLook = { fabric: FabricId; fabricHex: string | null; print: FabricPrint; printHex: string | null };
+/**
+ * How a garment read from a photo is made up: its fabric, and its colours where they could be seen (null: the fabric's own), and a
+ * second colour seen on part of it (`accent`, for the pieces `accentPieces` names).
+ */
+export type PhotoLook = { fabric: FabricId; fabricHex: string | null; print: FabricPrint; printHex: string | null; accent?: PhotoAccent };
 
-/** A garment's colours measured in a photo: the whole cloth (`plain`), and for a print its ground and the figure on it. */
-export type PhotoColours = { plain: string; ground: string; figure: string };
+/** Where a second colour sits on a garment in a photo: round the neck, on the sleeves, round the waist, or a panel of the body. */
+export type AccentPlace = "neck" | "sleeves" | "waist" | "body";
+
+/** A second cloth colour seen in a photo (a contrast neckband, sleeves, a waist band) and where it sits. */
+export type PhotoAccent = { hex: string; at: AccentPlace };
+
+/**
+ * A garment's colours measured in a photo: the whole cloth (`plain`), and for a print its ground and the figure on it; whether its
+ * pixels show a print (`isPrinted`), and a second colour that is not a print (`accent`).
+ */
+export type PhotoColours = { plain: string; ground: string; figure: string; isPrinted: boolean; accent: PhotoAccent | null };
 
 /** The physical properties the Property Editor changes (CLO's fabric physical properties): weight, bending, stretch, shear, damping. */
 export type FabricPhysics = Pick<FabricPreset, "gsm" | "bendingLengthCm" | "weftStiffness" | "warpStiffness" | "shearStiffness" | "damping">;
