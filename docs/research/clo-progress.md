@@ -154,6 +154,12 @@ What has landed from `clo-master-plan.md`, newest last, and what is next. Update
   restore, colourway added, no console errors. Not yet: hidden pieces also leave the SVG / PDF print (the print is the
   sheet as drawn); renaming drafted pieces.
 
+- **A7 Layouts** (62b60ca, 2026-12-15). `useWorkspaceLayout` (replaces `useViewMode`): 3D / Pattern / Both, Library and
+  Object Browser columns shown or folded (View menu), a divider between the 3D and 2D windows (`SplitHandle`: drag, arrow
+  keys, double-click evens; 25–75 %), full-screen 3D (the browser's full screen of the 3D window), Reset layout; kept in
+  browser storage (`uran.studio.layout.v1`). Browser-checked: drag 503 → 703 px, both panels folded 1116 px, kept after a
+  reload, reset back to 503 px, no console errors. Full screen not checkable headless.
+
 ## Open issues (anyone may pick these up; write findings here or in your own log)
 
 - ~~Live cloth: two dark dots through the tee's chest~~ fixed 2026-12-15: they were the female body's bust points, up to
