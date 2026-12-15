@@ -135,7 +135,7 @@ What has landed from `clo-master-plan.md`, newest last, and what is next. Update
   it swaps with the garment being edited), `outfitSchema` shared with the drape request. **Not done yet (next):** the
   Object Browser list etc.: done in part 2 below.
 
-- **D12 Outfits, part 2** (d6fc658, 2026-12-15). Object Browser "Garments": the edited garment on top, those underneath
+- **D12 Outfits, part 2** (419a174, 2026-12-15). Object Browser "Garments": the edited garment on top, those underneath
   outermost first with fabric, layer out / in, edit (swap, `wornAsEdited`, one undo step) and take off; add underneath
   (trousers, skirt, tee, dress in the wearer's size, ≤ 3). `useDrapedGarment` sends `outfit`, body from `outfitWearer`;
   `GarmentViewer` draws `DrapedGarment.outfit` in each garment's fabric (`outfitColour` by kind), frames the lowest one
@@ -144,6 +144,15 @@ What has landed from `clo-master-plan.md`, newest last, and what is next. Update
   tee over denim trousers on a full body (124 s on a busy machine), swap to edit the trousers and undo, Edit menu "Undo
   outfit", no console errors. Not yet: a colour per outfit garment (by kind for now); live cloth over an outfit not yet
   looked at in the browser.
+
+- **A5 Object Browser** (6f95c5a, 2026-12-15). Tabs Garments (D12's outfit), Fabrics (as before), Pieces, Colourways; Trims
+  and Sewing greyed until G and C. Pieces: click selects in 2D and 3D; a drawn piece is renamed in place (drafted pieces
+  keep the drafting's names); hide (`PieceFlags.hidden`: off the 2D sheet and the 3D view, still cut and simulated) and lock
+  (`locked`: no edit, transform or turn handles). Flags: `usePieceFlags` (browser storage), snapshot + undo ("hide or lock a
+  piece"), project file (`pieceFlags`, optional). Colourways: show, add a copy, delete. Tests:
+  `tests/garment/objectBrowser.test.ts`. Browser-checked: sleeve hidden in 2D and 3D, Front locked (no handles), two undos
+  restore, colourway added, no console errors. Not yet: hidden pieces also leave the SVG / PDF print (the print is the
+  sheet as drawn); renaming drafted pieces.
 
 ## Open issues (anyone may pick these up; write findings here or in your own log)
 
