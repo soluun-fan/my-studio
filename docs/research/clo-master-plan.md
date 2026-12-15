@@ -213,7 +213,7 @@ AI reads style choices only, never geometry (CLAUDE.md rule).
 - [ ] F3 **Colourways**: several fabric-and-colour sets per garment; switch; thumbnail per colourway; in project and tech pack.
 - [ ] F4 **Graphics / logos / prints**: upload an image, place, scale, rotate and repeat it on a piece in 2D; seen on the cloth.
 - [ ] F5 **Seamless blocking**: two fabrics inside one piece without a seam (a region on the piece).
-- [ ] F6 **Fabric physical presets and the Fabric Kit idea**: enter test results (bending length, stretch, weight) to make a
+- [x] F6 (26d6b60) **Fabric physical presets and the Fabric Kit idea**: enter test results (bending length, stretch, weight) to make a
       fabric; save custom fabrics.
 - [ ] F7 **Knit swatch editor** (CLO 2025.2) — only after F1–F6: stitch type and yarn thickness drive the knit texture.
 
