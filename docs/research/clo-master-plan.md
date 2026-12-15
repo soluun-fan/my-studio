@@ -109,7 +109,7 @@ AI reads style choices only, never geometry (CLAUDE.md rule).
       Holds everything the user made. Recent projects list in storage.
 - [x] A3 (fc9a9ee) **Menu bar**: File, Edit, 2D Pattern, 3D Garment, Avatar, Materials, Sewing, Render, Animation, Settings, Help.
       Every command with its shortcut; greyed when not available. A shortcut sheet (?) lists them all.
-- [ ] A4 **Library window** (left, like CLO 2025): tabs Garments, Avatars, Poses, Fabrics, Trims, Projects. Thumbnails rendered
+- [x] A4 (1994161) **Library window** (left, like CLO 2025): tabs Garments, Avatars, Poses, Fabrics, Trims, Projects. Thumbnails rendered
       by the real engine (mannequin, draped garment, fabric swatch), never drawn by hand. Drag or double-click to load.
 - [ ] A5 **Object Browser** (right, exists): tabs Fabric, Pattern pieces, Avatars, Trims, Sewing, Colourways; select here selects
       in 2D and 3D; rename, hide, lock.
