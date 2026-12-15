@@ -1,4 +1,3 @@
-import { isFreePieceId } from "@/lib/pattern/isFreePieceId";
 import { useCallback } from "react";
 import { useDictionary } from "@/lib/i18n/useDictionary";
 import type { UndraftedDetail } from "@/types/ai";
@@ -16,6 +15,7 @@ import { useFabricLooks } from "../_features/useFabricLooks";
 import { useFabricTuning } from "../_features/useFabricTuning";
 import { useFabricsAutosave } from "../_features/useFabricsAutosave";
 import { usePieceFabrics } from "../_features/usePieceFabrics";
+import { usePieceContacts } from "../_features/usePieceContacts";
 import { useMannequinSettings } from "../_features/useMannequinSettings";
 import { usePatternExport } from "../_features/usePatternExport";
 import { usePieceSelection } from "../_features/usePieceSelection";
@@ -58,19 +58,19 @@ export default function StudioWorkspace({ initialSpec, initialPrompt, initialLoo
   const photo = useStudioPhoto(showPhoto);
   const { material, setMaterial } = fabric;
   const physics = useFabricTuning(material);
-  const { pieceFabrics, setPieceFabric, colours, setFabricColour, restore: restorePieces } = usePieceFabrics();
+  const { pieceFabrics, setPieceFabric, colours, setFabricColour, restore: restorePieces } = usePieceFabrics(), contacts = usePieceContacts();
   const { mannequin, changeMannequin, resetAvatar, look, setLook, restoreMannequin } = useMannequinSettings();
   const fabricLooks = useFabricLooks();
   const selection = usePieceSelection();
   const { setSpec } = studio, { setPicked } = fabric, pieceLayout = usePieceLayout(garmentKind(studio.spec), restoreSaved);
   const restoreDesign = useCallback(({ spec, ...picked }: SavedDesign) => { setSpec(spec); setPicked(picked); }, [setSpec, setPicked]);
   const saveStatus = useDesignAutosave({ spec: studio.spec, picked: fabric.picked, shouldRestore: restoreSaved, onRestore: restoreDesign });
-  useFabricsAutosave({ material, tuning: physics.tuning, pieceFabrics, colours, looks: fabricLooks.looks, shouldRestore: restoreSaved, onRestore: (saved) => {
-    setMaterial(saved.material); physics.restore(saved.material, saved.tuning); restorePieces(saved); fabricLooks.restoreLooks(saved.looks);
+  useFabricsAutosave({ material, tuning: physics.tuning, pieceFabrics, pieceContacts: contacts.pieceContacts, colours, looks: fabricLooks.looks, shouldRestore: restoreSaved, onRestore: (saved) => {
+    setMaterial(saved.material); physics.restore(saved.material, saved.tuning); restorePieces(saved); contacts.restore(saved.pieceContacts); fabricLooks.restoreLooks(saved.looks);
   } });
   const history = useStudioHistory({
     spec: studio.spec, setSpec, picked: fabric.picked, setPicked, material, tuning: physics.tuning,
-    restoreFabric: (on, tuning) => { setMaterial(on); physics.restore(on, tuning); }, pieceFabrics, colours, restorePieces,
+    restoreFabric: (on, tuning) => { setMaterial(on); physics.restore(on, tuning); }, pieceFabrics, colours, restorePieces, pieceContacts: contacts.pieceContacts, restoreContacts: contacts.restore,
     looks: fabricLooks.looks, restoreLooks: fabricLooks.restoreLooks, mannequin, restoreMannequin, layout: pieceLayout.saved, restoreLayout: pieceLayout.restoreLayout,
   }), project = useProjectFile(history, t.project);
   useWorkspaceCommands({ theme, locale, avatar: { mannequin, change: changeMannequin, reset: resetAvatar }, fabric: {
@@ -123,7 +123,7 @@ export default function StudioWorkspace({ initialSpec, initialPrompt, initialLoo
             library={library}
           />
           <LibraryDropZone onLoad={library.load} className="relative flex flex-col lg:min-h-0 lg:flex-row lg:divide-x lg:divide-line">
-            {viewMode !== "pattern" && <GarmentPanel mannequin={mannequin} onMannequin={changeMannequin} look={look} material={material} spec={studio.spec} dye={fabric.dye} tuning={physics.tuning} pieceFabrics={pieceFabrics} pieceColours={colours} fabricLooks={fabricLooks.looks} selection={selection} penTarget={{ addAll: studio.freePieces.addAll, sheetRight: studio.pattern.width }} />}
+            {viewMode !== "pattern" && <GarmentPanel mannequin={mannequin} onMannequin={changeMannequin} look={look} material={material} spec={studio.spec} dye={fabric.dye} tuning={physics.tuning} pieceFabrics={pieceFabrics} pieceContacts={contacts.pieceContacts} pieceColours={colours} fabricLooks={fabricLooks.looks} selection={selection} penTarget={{ addAll: studio.freePieces.addAll, sheetRight: studio.pattern.width }} />}
             <PatternCanvas
               pattern={studio.pattern}
               material={material} spec={studio.spec} onMeasurement={studio.setMeasurement}
@@ -139,7 +139,7 @@ export default function StudioWorkspace({ initialSpec, initialPrompt, initialLoo
             {reference}
             {details && <PieceDetailPanel details={details} onClose={() => selection.selectPiece(null)} />}
           </LibraryDropZone>
-          <PropertyEditor material={material} dye={fabric.dye} tuning={physics.tuning} onMaterial={setMaterial} onProperty={physics.setProperty} onReset={physics.reset} pieces={{ selected: selection.selectedPiece && !isFreePieceId(selection.selectedPiece) ? selection.selectedPiece : null, fabrics: pieceFabrics, onFabric: setPieceFabric, colours, onColour: setFabricColour }}
+          <PropertyEditor material={material} dye={fabric.dye} tuning={physics.tuning} onMaterial={setMaterial} onProperty={physics.setProperty} onReset={physics.reset} pieces={{ selected: selection.selectedPiece, drawn: studio.spec.freePieces, fabrics: pieceFabrics, onFabric: setPieceFabric, contacts: contacts.pieceContacts, onContact: contacts.setPieceContact, colours, onColour: setFabricColour }}
             looks={{ all: fabricLooks.looks, onChange: (key, value) => fabricLooks.setLook(material, key, value), onReset: () => fabricLooks.resetLook(material) }} />
         </div>
         <StudioStatusBar pattern={studio.pattern} yardage={studio.yardage} material={material} />

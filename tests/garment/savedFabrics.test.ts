@@ -42,10 +42,18 @@ describe("saved fabric choices", () => {
     expect(read.tuning).toEqual(saved.tuning);
   });
 
+  it("keeps each piece's layer and collision thickness, and drops them alone when out of range", () => {
+    const pieceContacts = { sleeve: { layer: 2, thicknessMm: 1.5 }, "free-1": { thicknessMm: 5 } };
+    expect(savedFabricsSchema.parse({ ...saved, pieceContacts }).pieceContacts).toEqual(pieceContacts);
+    const read = savedFabricsSchema.parse({ ...saved, pieceContacts: { sleeve: { layer: 10 } } });
+    expect(read.pieceContacts).toBeUndefined();
+    expect(read.pieceFabrics).toEqual(saved.pieceFabrics);
+  });
+
   it("what is restored is what the drape service accepts", () => {
-    const read = savedFabricsSchema.parse(saved);
+    const read = savedFabricsSchema.parse({ ...saved, pieceContacts: { sleeve: { layer: 1, thicknessMm: 2 } } });
     const mannequin = { kind: "body", gender: "female", display: "full", pose: "relaxed" } as const;
-    const request = { spec: DEFAULT_SPEC, fabric: read.material, tuning: read.tuning, pieceFabrics: read.pieceFabrics, mannequin };
+    const request = { spec: DEFAULT_SPEC, fabric: read.material, tuning: read.tuning, pieceFabrics: read.pieceFabrics, pieceContacts: read.pieceContacts, mannequin };
     expect(drapeRequestSchema.safeParse(request).success).toBe(true);
   });
 });
