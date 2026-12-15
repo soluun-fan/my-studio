@@ -1,27 +1,26 @@
-import type { FabricDye, FabricId } from "@/types/fabric";
+import type { FabricDye, FabricId, FabricTuning } from "@/types/fabric";
 import dynamic from "next/dynamic";
 import { useMemo, useState } from "react";
 import { UNDER_GARMENTS } from "@/lib/garment/underGarments";
 import { applyGarmentKind } from "@/lib/pattern/applyGarmentKind";
 import { garmentKind } from "@/lib/pattern/garmentKind";
-import type { UnderKind } from "@/types/drape";
+import type { PieceFabrics, UnderKind } from "@/types/drape";
 import { useDictionary } from "@/lib/i18n/useDictionary";
 import type { FitMap, FitReading, MannequinLook, MannequinSettings } from "@/types/garment3d";
 import type { GarmentSpec, PieceId } from "@/types/pattern";
 import { useCameraView } from "../_features/useCameraView";
 import { useDrapedGarment } from "../_features/useDrapedGarment";
 import { useLiveCloth } from "../_features/useLiveCloth";
+import { useShortcuts } from "../_features/useShortcuts";
 import { useViewCapture } from "../_features/useViewCapture";
 import { garmentFileName } from "../_features/garmentFileName";
 import { downloadFile } from "@/lib/projects/downloadFile";
 import GarmentDownloads from "./GarmentDownloads";
-import ExplodeToggle from "./ExplodeToggle";
 import FittingStatus from "./FittingStatus";
-import SimulateToggle from "./SimulateToggle";
+import Garment3DToolbar from "./Garment3DToolbar";
 import FitMapPicker from "./FitMapPicker";
-import ViewerControls from "./ViewerControls";
 import ViewerLoading from "./ViewerLoading";
-import FabricDetailToggle from "./FabricDetailToggle";
+import ViewerToolStrip from "./ViewerToolStrip";
 import UnderGarmentPicker from "./UnderGarmentPicker";
 
 // three.js is large and browser-only: load it on the client, after the page is interactive.
@@ -31,7 +30,14 @@ type GarmentPanelProps = {
   spec: GarmentSpec;
   dye: FabricDye;
   material: FabricId;
+  /** The fabric's own physical properties (Property Editor). */
+  tuning?: FabricTuning;
+  /** Pieces cut from other fabrics. */
+  pieceFabrics?: PieceFabrics;
+  pieceColours?: Partial<Record<FabricId, string>>;
   mannequin: MannequinSettings;
+  /** Changes the avatar: the arms posed by dragging their joints. */
+  onMannequin?: (change: Partial<MannequinSettings>) => void;
   look?: MannequinLook;
   construction?: "ruffle";
   selection: {
@@ -42,15 +48,24 @@ type GarmentPanelProps = {
   };
 };
 
-export default function GarmentPanel({ spec, dye, material, mannequin, look = "sculpted", selection, construction }: GarmentPanelProps) {
+/** Without other fabrics, nothing has a colour of its own. */
+const NO_COLOURS = {};
+
+export default function GarmentPanel({ spec, dye, material, mannequin, look = "sculpted", selection, construction, tuning, pieceFabrics, pieceColours = NO_COLOURS, onMannequin }: GarmentPanelProps) {
   const t = useDictionary();
   const camera = useCameraView();
   const [underKind, setUnderKind] = useState<UnderKind | null>(null);
   const isTop = garmentKind(spec) === "tee" && !construction;
   const under = useMemo(() => (isTop && underKind ? { spec: applyGarmentKind(spec, underKind), fabric: UNDER_GARMENTS[underKind].fabric } : undefined), [isTop, underKind, spec]);
-  const { scene, isFitting, hasFailed, retry } = useDrapedGarment(spec, material, mannequin, construction, under);
-  const live = useLiveCloth(spec, material, mannequin, construction);
+  const { scene, isFitting, hasFailed, retry } = useDrapedGarment(spec, material, mannequin, construction, under, tuning, pieceFabrics);
+  // Live cloth shows every change at once; the garment underneath is not simulated live, so a layered look waits for the server.
+  const live = useLiveCloth(spec, material, mannequin, construction, { isFitting, isAllowed: !under }, tuning, pieceFabrics);
   const [fitMap, setFitMap] = useState<FitMap | null>(null);
+  const [wantsPins, setIsPinning] = useState(false);
+  const isPinning = wantsPins && live.isManual;
+  const [wantsPose, setWantsPose] = useState(false);
+  const canPose = Boolean(onMannequin) && (mannequin.kind === "body" || mannequin.display === "full") && !selection.isExploded;
+  const isPosing = wantsPose && canPose;
   // A reading belongs to the garment it was taken on.
   const [read, setRead] = useState<{ on: unknown; reading: FitReading } | null>(null);
   const reading = fitMap && read?.on === scene.garment ? read.reading : null;
@@ -66,15 +81,24 @@ export default function GarmentPanel({ spec, dye, material, mannequin, look = "s
     if (isDetail) camera.showView("front");
     live.start();
   };
-  const liveText = live.phase === null ? t.studio.viewer.liveStarting : live.phase === "sewing" ? t.studio.viewer.liveSewing : t.studio.viewer.liveHint;
-  const stillText = isDetail ? `${t.studio.material.names[material]} · ${t.studio.viewer.detailHint}` : t.studio.viewer.hint;
+  useShortcuts({ " ": live.isOn ? live.stop : simulate, q: () => setIsPinning(false), w: () => setIsPinning(true), e: () => setWantsPose(!wantsPose) });
+  const settledText = isPosing ? t.toolbar.poseHint : isPinning ? t.studio.viewer.pinHint : live.isManual ? t.studio.viewer.liveHint : t.studio.viewer.liveRefining;
+  const liveText = live.phase === null ? t.studio.viewer.liveStarting : live.phase === "sewing" ? t.studio.viewer.liveSewing : settledText;
+  const stillText = isDetail ? `${t.studio.material.names[material]} · ${t.studio.viewer.detailHint}` : isPosing ? t.toolbar.poseHint : t.studio.viewer.hint;
 
   return (
-    <section aria-label={t.studio.viewer.stageLabel} aria-busy={isFitting} className="studio-stage relative min-h-[60vh] min-w-0 flex-1 lg:min-h-0">
+    <section aria-label={t.studio.viewer.stageLabel} aria-busy={isFitting} className="studio-stage flex min-h-[60vh] min-w-0 flex-1 flex-col lg:min-h-0">
+      <Garment3DToolbar isLive={live.isOn} isRunning={live.isManual} isPinning={isPinning} onSimulate={simulate} onStop={live.stop} onPinning={setIsPinning} onUnpin={() => live.link?.unpin()}
+        posing={{ isOn: isPosing, canPose, onToggle: () => setWantsPose(!wantsPose) }} />
+      <div className="relative min-h-0 flex-1">
       <div className="absolute inset-0">
         <GarmentViewer
           scene={scene}
           live={live.link}
+          isPinning={isPinning}
+          posing={isPosing && onMannequin ? { armPose: mannequin.armPose, onPose: (armPose) => onMannequin({ armPose }) } : null}
+          pieceFabrics={pieceFabrics}
+          pieceColours={pieceColours}
           look={look}
           material={material}
           dye={dye}
@@ -106,13 +130,11 @@ export default function GarmentPanel({ spec, dye, material, mannequin, look = "s
         {live.hasFailed && <p role="alert" className="rounded-full border border-line bg-surface/90 px-3 py-1 text-[13px] text-bad">{t.studio.viewer.liveFailed}</p>}
         {!live.isOn && <FittingStatus isFitting={isFitting} hasFailed={hasFailed} onRetry={retry} />}
       </div>
-      <ViewerControls active={camera.view} onSelect={camera.showView} />
-      {isTop && !live.isOn && <UnderGarmentPicker value={underKind} onChange={setUnderKind} />}
+      <ViewerToolStrip view={camera.view} onView={camera.showView} isLive={live.isOn} isDetail={isDetail} onToggleDetail={toggleDetail} isExploded={selection.isExploded} onToggleExploded={selection.toggleExploded} />
+      {isTop && !live.isManual && <UnderGarmentPicker value={underKind} onChange={setUnderKind} />}
       <FitMapPicker map={fitMap} reading={reading} isLive={live.isOn} onChange={setFitMap} />
-      <SimulateToggle isOn={live.isOn} onStart={simulate} onStop={live.stop} />
-      {!live.isOn && <FabricDetailToggle active={isDetail} onToggle={toggleDetail} />}
       {!live.isOn && scene.garment && <GarmentDownloads garment={scene.garment} dye={dye} name={name} hasFailed={capture.hasFailed} isFilming={capture.isFilming} isLow={isTop} onPicture={capture.ask} onFilm={capture.film} />}
-      {!live.isOn && <ExplodeToggle isExploded={selection.isExploded} onToggle={selection.toggleExploded} />}
+      </div>
     </section>
   );
 }

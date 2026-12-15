@@ -12,6 +12,8 @@ import type { SavedDesign } from "../_features/savedDesignSchema";
 import { useDesignAutosave } from "../_features/useDesignAutosave";
 import { useCanvasView } from "../_features/useCanvasView";
 import { useFabricChoice } from "../_features/useFabricChoice";
+import { useFabricTuning } from "../_features/useFabricTuning";
+import { usePieceFabrics } from "../_features/usePieceFabrics";
 import { useMannequinSettings } from "../_features/useMannequinSettings";
 import { usePatternExport } from "../_features/usePatternExport";
 import { usePieceSelection } from "../_features/usePieceSelection";
@@ -25,6 +27,7 @@ import MeasureDialog from "./MeasureDialog";
 import PatternCanvas from "./PatternCanvas";
 import PhotoReference from "./PhotoReference";
 import PieceDetailPanel from "./PieceDetailPanel";
+import PropertyEditor from "./PropertyEditor";
 import StudioHeader from "./StudioHeader";
 import StudioSidebar from "./StudioSidebar";
 import StudioStatusBar from "./StudioStatusBar";
@@ -44,6 +47,8 @@ export default function StudioWorkspace({ initialSpec, initialPrompt, initialLoo
   const fabric = useFabricChoice(initialLook);
   const photo = useStudioPhoto(showPhoto);
   const { material, setMaterial } = fabric;
+  const physics = useFabricTuning(material);
+  const { pieceFabrics, setPieceFabric, colours, setFabricColour } = usePieceFabrics();
   const { mannequin, changeMannequin, resetAvatar, look, setLook } = useMannequinSettings();
   const selection = usePieceSelection();
   const { setSpec } = studio, { setPicked } = fabric;
@@ -68,7 +73,7 @@ export default function StudioWorkspace({ initialSpec, initialPrompt, initialLoo
           onDownloadSvg={exporter.saveSvg}
           onPrint={exporter.savePdf}
         />
-        <div className="flex flex-1 flex-col-reverse lg:grid lg:min-h-0 lg:grid-cols-[320px_minmax(0,1fr)]">
+        <div className="flex flex-1 flex-col-reverse lg:grid lg:min-h-0 lg:grid-cols-[320px_minmax(0,1fr)_272px]">
           <StudioSidebar
             spec={studio.spec}
             steps={studio.steps}
@@ -92,10 +97,10 @@ export default function StudioWorkspace({ initialSpec, initialPrompt, initialLoo
             onDye={fabric.changeDye}
           />
           <div className="relative flex flex-col lg:min-h-0 lg:flex-row lg:divide-x lg:divide-line">
-            {viewMode !== "pattern" && <GarmentPanel mannequin={mannequin} look={look} material={material} spec={studio.spec} dye={fabric.dye} selection={selection} />}
+            {viewMode !== "pattern" && <GarmentPanel mannequin={mannequin} onMannequin={changeMannequin} look={look} material={material} spec={studio.spec} dye={fabric.dye} tuning={physics.tuning} pieceFabrics={pieceFabrics} pieceColours={colours} selection={selection} />}
             <PatternCanvas
               pattern={studio.pattern}
-              material={material}
+              material={material} spec={studio.spec} onMeasurement={studio.setMeasurement}
               svgRef={exporter.svgRef}
               message={exporter.message}
               isHidden={viewMode === "3d"}
@@ -106,6 +111,7 @@ export default function StudioWorkspace({ initialSpec, initialPrompt, initialLoo
             {reference}
             {details && <PieceDetailPanel details={details} onClose={() => selection.selectPiece(null)} />}
           </div>
+          <PropertyEditor material={material} dye={fabric.dye} tuning={physics.tuning} onMaterial={setMaterial} onProperty={physics.setProperty} onReset={physics.reset} pieces={{ selected: selection.selectedPiece, fabrics: pieceFabrics, onFabric: setPieceFabric, colours, onColour: setFabricColour }} />
         </div>
         <StudioStatusBar pattern={studio.pattern} yardage={studio.yardage} material={material} />
       </div>

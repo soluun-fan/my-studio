@@ -12,12 +12,12 @@ export function clothFormOf(request: MannequinRequest): DressingForm {
   const { measurements: { chest, waist, hip, length }, mannequin: settings } = request;
   // Every mannequin setting shapes the body: all of them are in the key (height was once left out, and every height got one body).
   const key = [chest, waist, hip, length, JSON.stringify(settings)].join("|");
-  const { kind, display, pose } = settings;
+  const { kind, display, pose, armPose } = settings;
   const known = ready.get(key);
   if (known) return known;
   const mannequin = buildMannequin(request);
   const isArmless = kind === "form" && display === "torso";
-  const relaxed = isArmless || pose === "relaxed" ? mannequin : buildMannequin({ ...request, mannequin: { ...request.mannequin, pose: "relaxed" } });
+  const relaxed = isArmless || (pose === "relaxed" && !armPose) ? mannequin : buildMannequin({ ...request, mannequin: { ...request.mannequin, pose: "relaxed", armPose: undefined } });
   const form = dressingForm(request, mannequin, relaxed);
   for (const oldest of ready.keys()) { if (ready.size < REMEMBERED) break; ready.delete(oldest); }
   ready.set(key, form);

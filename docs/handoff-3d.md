@@ -388,3 +388,37 @@ The owner: folds, density and above all the look are not like real garments. Com
 - **Folds prefer the mesh, measured at 7.5 mm:** strips cut 30–45° to the grain droop 69.7° where the elastica gives 75.4° (0°: 74.9°).
   More lattice jitter (0.08 → 0.5) changes nothing; only an irregular mesh would.
 - The raking main light stays (agreed 2026-12-08). Real product photos are lit more from the front; not changed.
+
+## Off-grain bending: the "folds prefer the mesh" fault was the test rig (2026-12-14)
+
+- After CLO research (`reports/CLO3D cloth garment and avatar engine.md`), an irregular CLO-like mesh (Poisson-disk points, smoothed)
+  was built to cure the recorded fault above. Measuring first showed the fault itself was not real: a strip turned off the grain was
+  clamped at a ragged edge (lattice or scattered points do not lie on the clamp line once the strip is turned), so it overhung more
+  or less than intended. With the clamp edge meshed as a line (`tests/drape/offGrainDroop.ts`), the square lattice bends within
+  3.2° of the elastica at every cut 0–90° (bending length 2.5 cm, overhang 10 cm: 74.0–75.8° coarse, 74.4–75.8° fine, exact 77.2°;
+  overhang 15 cm: 82.6–84.5°, exact 83.9°). The irregular mesh measured the same (74.4–76.5°), so it was not adopted: it would only
+  risk the clean vertical folds the lattice was chosen for. Guard: `tests/drape/offGrainBending.test.ts`.
+- Not measured: whether the lattice biases the direction of buckling folds (cloth under compression), as opposed to a single smooth bend.
+
+## Per-piece mesh fineness: built, switched off (2026-12-14)
+
+- `cutGarment(design, spacing, fineness)` meshes each piece at its own share of the spacing (`DRAPE_PIECE_FINENESS`, by piece id), as CLO
+  sets the particle distance per piece. Seams already share point counts, so a fine piece sews to a coarse one; `weldPanels` takes a
+  spacing per piece. `tests/garment/pieceFineness.test.ts` checks the meshing with sleeves at 0.75 and the neckband at 0.5.
+- The studio's table is **empty** (no change to any garment), because both settings tried broke checks:
+  - sleeves 0.75 (with bands 0.5): scorecard "cloth between hand and hip lies still (female, hands on hips)" fastest point 0.87 m/s (limit 0.5);
+  - bands only (neckband, waistband, deel collar 0.5): scorecard 23/23, but `tests/garment` failed "tee in satin", the ruffle study and "a jersey pants
+    on a … body rests without passing through itself". The same run without the change fails only "no cloth passes through cloth: in the tee,
+    in the trousers, or between them" (which passed with it).
+- Same family as "Findings, stage 1a": which contact check fails shifts with any small mesh change. Switch the table on only after
+  armpit and hip contact stop circling (`docs/research/clo3d-gap.md`, step 1).
+
+## Strengthen and seam folds (2026-12-14)
+
+- `GarmentPiece.strengthen`: the piece bends that many times stiffer (CLO's Strengthen; `DrapeMesh.stiffen` per particle, used in
+  `createDrapeState`'s rigidity). `GarmentSeam.fold` (`{ angle, strength }`, CLO's fold angle and strength): `seamFolds` adds a crease on
+  every step of the sewn line. Tests: `tests/garment/strengthenAndSeamFold.test.ts` (8× strip = twice the bending length within 1°; a
+  plain seam lies flat; a 90° seam fold holds 90° ± 15°).
+- In use: the deel's stand collar is interfaced at 2.5× (`deelCollarPiece`); it stands closer to the neck instead of flaring at the front.
+  4× and 8× pushed it through the neckline (14–24 crossings in `tests/garment/deel.test.ts`). No tee piece uses either yet.
+- Still failing before and after: "no cloth passes through cloth: in the tee, in the trousers, or between them" (scorecard is 23/23).

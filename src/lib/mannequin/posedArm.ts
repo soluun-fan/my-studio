@@ -1,5 +1,6 @@
 import { Vector3 } from "three";
-import type { ArmRig, MannequinPose } from "@/types/garment3d";
+import type { ArmAngles, ArmRig, MannequinPose } from "@/types/garment3d";
+import { armFromAngles } from "./armFromAngles";
 import { limbClearsBody } from "./limbClearsBody";
 import { solveTwoBoneArm } from "./solveTwoBoneArm";
 
@@ -22,9 +23,10 @@ const hangingOf = (pose: MannequinPose, side: 1 | -1, hang: number) => {
 
 /**
  * Where an arm's joints go in a pose. `rest` gives its shoulder, bone lengths and thickness; `torso` the body's points the
- * arm must stay clear of. `hang` is how far (degrees) a relaxed arm stands away from hanging straight down.
+ * arm must stay clear of. `hang` is how far (degrees) a relaxed arm stands away from hanging straight down. `angles`, when given,
+ * pose the arm by hand instead (CLO's joint posing).
  */
-export function posedArm(rest: ArmRig, torso: Vector3[], waistY: number, pose: MannequinPose, hang: number): ArmRig {
+export function posedArm(rest: ArmRig, torso: Vector3[], waistY: number, pose: MannequinPose, hang: number, angles?: ArmAngles): ArmRig {
   const { side, joint, radii } = rest;
   const upper = joint.distanceTo(rest.elbow), lower = rest.elbow.distanceTo(rest.wrist), hand = rest.wrist.distanceTo(rest.hand);
   const rigOf = (elbow: Vector3, wrist: Vector3, pointing: Vector3): ArmRig =>
@@ -32,6 +34,17 @@ export function posedArm(rest: ArmRig, torso: Vector3[], waistY: number, pose: M
   const isClear = ({ elbow, wrist, hand: knuckles }: ArmRig) =>
     limbClearsBody(torso, joint, elbow, radii.bicep, GAP, 0.5) && limbClearsBody(torso, elbow, wrist, radii.forearm, GAP)
     && limbClearsBody(torso, wrist, wrist.clone().lerp(knuckles, FINGERTIPS), HAND_RADIUS, GAP);
+
+  if (angles) {
+    // Raised and swung as asked, the forearm bent forward and a little in; raised further only while it would touch the body.
+    const { raise, swing, elbow: bend } = angles;
+    for (let angle = raise; ; angle++) {
+      const { along, forearm } = armFromAngles(side, { raise: angle, swing, elbow: bend });
+      const elbow = joint.clone().addScaledVector(along, upper);
+      const rig = rigOf(elbow, elbow.clone().addScaledVector(forearm, lower), forearm);
+      if (isClear(rig) || angle >= Math.max(raise + 25, 120)) return rig;
+    }
+  }
 
   if (pose === "hands_on_hips") {
     // The wrist rests on the side of the waist, elbow out and a little back.

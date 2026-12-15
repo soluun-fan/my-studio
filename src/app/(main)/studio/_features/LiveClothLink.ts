@@ -1,5 +1,4 @@
-import type { FabricId } from "@/types/fabric";
-import type { LiveCommand, LiveFrame, LiveMessage, LivePart, LivePhase, LiveRequest, LiveThreads } from "@/types/live";
+import type { LiveCommand, LiveFabric, LiveFrame, LiveMessage, LivePart, LivePhase, LiveRequest, LiveThreads } from "@/types/live";
 
 type Listener = { onReady: () => void; onPhase: (phase: LivePhase) => void; onFail: () => void };
 
@@ -26,10 +25,12 @@ export class LiveClothLink {
     this.tell({ type: "start", request });
   }
 
-  changeFabric(fabric: FabricId) { this.tell({ type: "fabric", fabric }); }
+  changeFabric(fabric: LiveFabric) { this.tell({ type: "fabric", ...fabric }); }
   grab(point: number) { this.tell({ type: "grab", point }); }
   drag(to: [number, number, number]) { this.tell({ type: "drag", to }); }
-  release() { this.tell({ type: "release" }); }
+  /** Lets go; `pin` leaves the cloth pinned there. */
+  release(pin = false) { this.tell({ type: "release", pin }); }
+  unpin() { this.tell({ type: "unpin" }); }
   stop() { this.worker.terminate(); }
 
   private tell(command: LiveCommand) { this.worker.postMessage(command); }

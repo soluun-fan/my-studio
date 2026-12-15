@@ -2,11 +2,11 @@ import type { MeshedPanel, PanelOutline, SeamLink } from "@/types/drape";
 import { meshPolygon } from "./meshPolygon";
 
 /**
- * Meshes every flat piece and sews them into one cloth: matching seam points become a single particle, so seams can
+ * Meshes every flat piece (each at its own spacing, m) and sews them into one cloth: matching seam points become a single particle, so seams can
  * never pull apart and the cloth bends across them like real sewn fabric.
  */
-export function weldPanels(outlines: PanelOutline[], seams: SeamLink[], spacing: number): { panels: MeshedPanel[]; particleCount: number } {
-  const meshes = outlines.map((outline) => meshPolygon(outline.boundary, spacing, outline.internal));
+export function weldPanels(outlines: PanelOutline[], seams: SeamLink[], spacings: number[]): { panels: MeshedPanel[]; particleCount: number } {
+  const meshes = outlines.map((outline, k) => meshPolygon(outline.boundary, spacings[k], outline.internal));
   const offsets: number[] = [];
   let total = 0;
   for (const mesh of meshes) { offsets.push(total); total += mesh.points.length; }

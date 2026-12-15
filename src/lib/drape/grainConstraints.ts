@@ -1,5 +1,6 @@
 import type { DrapeMesh, GrainConstraints } from "@/types/drape";
 import type { FabricPreset } from "@/types/fabric";
+import { fabricAt } from "./fabricAt";
 import { grainStrain } from "./grainStrain";
 
 /**
@@ -16,8 +17,8 @@ const ELASTIC_WEFT_LIMIT = 1.8;
  * Builds the per-triangle grain constraints from the flat pattern. Compliance is 1 / (stiffness × area × plies), the
  * XPBD form of an energy ½·k·A·C², so the cloth behaves the same at any particle distance.
  */
-export function grainConstraints(mesh: DrapeMesh, fabric: FabricPreset): GrainConstraints {
-  const { triangles, corners, layers, isRib, isElastic, positions } = mesh;
+export function grainConstraints(mesh: DrapeMesh, main: FabricPreset): GrainConstraints {
+  const { triangles, corners, layers, isRib, isElastic, positions, cloth: slots } = mesh;
   const count = triangles.length / 3;
   const restInverse = new Float64Array(count * 4);
   const compliance = new Float64Array(count * 3);
@@ -43,6 +44,8 @@ export function grainConstraints(mesh: DrapeMesh, fabric: FabricPreset): GrainCo
     const rib = isRib[i0] && isRib[i1] && isRib[i2];
     const elastic = isElastic && isElastic[i0] && isElastic[i1] && isElastic[i2];
     const stay = mesh.stays?.[t];
+    // A triangle stretches as the piece it belongs to (all three corners but a seam point are of that piece).
+    const fabric = fabricAt(mesh, main, slots ? [i0, i1, i2].sort((a, b) => slots[a] - slots[b])[1] : i0);
     const weft = stay?.stiffness ?? (elastic ? ELASTIC_WEFT_STIFFNESS : rib ? RIB_WEFT_STIFFNESS : fabric.weftStiffness);
     compliance.set([weft, fabric.warpStiffness, fabric.shearStiffness].map((k) => 1 / (k * area * plies)), t * 3);
     start.set(grainStrain(positions, i0, i1, i2, restInverse, t * 4), t * 3);

@@ -1,4 +1,4 @@
-import { FABRIC_PRESETS } from "@/lib/cloth/fabricPresets";
+import { tunedFabric } from "@/lib/cloth/tunedFabric";
 import { clearTriangles } from "@/lib/drape/clearTriangles";
 import { createDrapeState } from "@/lib/drape/createDrapeState";
 import { elasticGrip } from "@/lib/drape/elasticGrip";
@@ -7,12 +7,14 @@ import { bendArm } from "@/lib/mannequin/bendArm";
 import { dressingForm } from "@/lib/mannequin/dressingForm";
 import { mannequinOfMesh } from "@/lib/mannequin/mannequinOfMesh";
 import type { DrapeMesh } from "@/types/drape";
-import type { FabricId } from "@/types/fabric";
 import type { ArmRig } from "@/types/garment3d";
-import type { LiveFrame, LivePart, LivePhase, LiveRequest, LiveThreads } from "@/types/live";
+import type { GarmentFabrics } from "@/types/drape";
+import type { LiveFabric, LiveFrame, LivePart, LivePhase, LiveRequest, LiveThreads } from "@/types/live";
 import { carryCloth } from "./carryCloth";
 import { ClothHand } from "./ClothHand";
+import { ClothPins } from "./ClothPins";
 import { layOutGarment } from "./layOutGarment";
+import { pieceFabricSlots } from "./pieceFabricSlots";
 import { livePartsOf } from "./livePartsOf";
 import { liveView } from "./liveView";
 import { prepareFall } from "./prepareFall";
@@ -42,8 +44,9 @@ export class LiveCloth {
   private readonly sewing: ReturnType<typeof sewingSteps>;
   private loose: Float64Array;
   private fall: ReturnType<typeof prepareFall> | null = null;
-  private fabric: FabricId;
+  private fabric: GarmentFabrics;
   private hand: ClothHand | null = null;
+  private pins: ClothPins | null = null;
   private lookedAt: Float64Array | null = null;
   private shownArms: ArmRig[] | null = null;
   private steps = 0;
@@ -51,7 +54,7 @@ export class LiveCloth {
   constructor(private readonly request: LiveRequest) {
     const { spec, wearer, body, relaxed, construction } = request;
     const mannequin = mannequinOfMesh(body);
-    this.fabric = request.fabric;
+    this.fabric = { main: tunedFabric(request.fabric, request.tuning), pieces: request.pieceFabrics };
     this.laid = layOutGarment(spec, dressingForm(wearer, mannequin, body === relaxed ? mannequin : mannequinOfMesh(relaxed)), SPACING, construction);
     const { design, cut, arranged } = this.laid;
     this.sewing = sewingSteps(this.laid);
@@ -78,14 +81,15 @@ export class LiveCloth {
     if (++this.steps % LOOK_EVERY === 0) this.look();
   }
 
-  /** The same garment in another cloth, from where it hangs now. */
-  changeFabric(fabric: FabricId): void {
-    this.fabric = fabric;
+  /** The same garment in other cloth (pieces too), from where it hangs now. */
+  changeFabric({ fabric, tuning, pieceFabrics }: LiveFabric): void {
+    this.fabric = { main: tunedFabric(fabric, tuning), pieces: pieceFabrics };
     if (!this.fall) return;
     this.letGo();
-    const { mesh, state } = this.fall;
-    const { positions, previous, moved, elapsed } = state;
-    Object.assign(state, createDrapeState(mesh, FABRIC_PRESETS[fabric]), { positions, previous, moved, elapsed });
+    const { mesh, state } = this.fall, { positions, previous, moved, elapsed } = state;
+    Object.assign(mesh, { fabrics: undefined, cloth: undefined }, pieceFabricSlots(this.laid.design, this.laid.cut, this.fabric.main, pieceFabrics));
+    Object.assign(state, createDrapeState(mesh, this.fabric.main), { positions, previous, moved, elapsed });
+    this.pins?.reapply();
     this.steadyBands(mesh);
     this.wake();
   }
@@ -99,7 +103,13 @@ export class LiveCloth {
   }
 
   drag(to: [number, number, number]): void { if (this.hand) this.hand.to = to; }
-  release(): void { this.letGo(); this.wake(); }
+  /** Lets go of the cloth; `pin` leaves it pinned where the hand let go (CLO's pins). */
+  release(pin = false): void {
+    if (pin && this.hand) { this.pins?.add(this.hand.pin()); this.hand = null; }
+    this.letGo(); this.wake();
+  }
+
+  clearPins(): void { this.pins?.clear(); this.wake(); }
 
   /** The cloth as it is now; the mannequin's points too when its arms have moved since the last frame. */
   frame(): LiveFrame {
@@ -110,7 +120,7 @@ export class LiveCloth {
     this.shownArms = arms;
     const body = hasMoved ? Float32Array.from(mannequin.surface.positions) : null;
     if (body) arms.forEach((arm, k) => bendArm(mannequin.surface, mannequin.arms[k], arm, body));
-    return { phase: this.phase, ...view, body };
+    return { phase: this.phase, ...view, body, pins: this.pins?.positions() ?? new Float32Array(0) };
   }
 
   /** Lets the sewn cloth fall from `loose`, `elapsed` (s) into the fall. */
@@ -118,23 +128,16 @@ export class LiveCloth {
     this.loose = loose;
     this.fall = prepareFall(this.laid, loose, this.request.wearer, this.fabric);
     this.fall.state.elapsed = elapsed;
+    this.pins = new ClothPins(this.fall.state);
     this.steadyBands(this.fall.mesh);
     this.phase = "falling";
   }
 
-  private steadyBands(mesh: DrapeMesh): void {
-    if (this.fall) this.fall.state.grip = elasticGrip(mesh, this.fall.state.grain, this.fall.state.inverseMass, SUBSTEP);
-  }
+  private steadyBands(mesh: DrapeMesh): void { if (this.fall) this.fall.state.grip = elasticGrip(mesh, this.fall.state.grain, this.fall.state.inverseMass, SUBSTEP); }
 
-  private letGo(): void {
-    this.hand?.letGo();
-    this.hand = null;
-  }
+  private letGo(): void { this.hand?.letGo(); this.hand = null; }
 
-  private wake(): void {
-    if (this.phase === "still") this.phase = "falling";
-    this.lookedAt = null;
-  }
+  private wake(): void { if (this.phase === "still") this.phase = "falling"; this.lookedAt = null; }
 
   private look(): void {
     const { positions, elapsed } = this.fall!.state, before = this.lookedAt;
