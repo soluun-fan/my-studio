@@ -6,6 +6,8 @@ import type { GarmentSpec, OutlineSegment, Point } from "@/types/pattern";
 import { nextFreePieceId } from "./nextFreePieceId";
 import { withoutFreePiece } from "./withoutFreePiece";
 
+type Shape = { start: Point; outline: OutlineSegment[] };
+
 /** What the user can change on a drawn piece in its panel. */
 export type FreePieceChange = Partial<Pick<FreePiece, "name" | "cut" | "grainAngle" | "allowance">>;
 
@@ -15,14 +17,19 @@ export type FreePieceChange = Partial<Pick<FreePiece, "name" | "cut" | "grainAng
  * Each is one spec change, so one undo step; `add` returns the new piece's id so it can be selected.
  */
 export function useFreePieces(spec: GarmentSpec, setSpec: Dispatch<SetStateAction<GarmentSpec>>) {
-  const add = (shape: { start: Point; outline: OutlineSegment[] }, nameOf: (n: number) => string): FreePieceId => {
-    const id = nextFreePieceId(spec.freePieces);
-    const piece: FreePiece = { id, ...shape, cut: "single", grainAngle: 0, allowance: spec.style.seamAllowance, name: nameOf(Number(id.slice(5))) };
-    setSpec((prev) => ({ ...prev, freePieces: [...(prev.freePieces ?? []), piece] }));
-    return id;
+  // Several at once (the 3D pen's flattened regions) are one spec change, each with its own id.
+  const addAll = (shapes: Shape[], nameOf: (n: number) => string): FreePieceId[] => {
+    const pieces: FreePiece[] = [];
+    for (const shape of shapes) {
+      const id = nextFreePieceId([...(spec.freePieces ?? []), ...pieces]);
+      pieces.push({ id, ...shape, cut: "single", grainAngle: 0, allowance: spec.style.seamAllowance, name: nameOf(Number(id.slice(5))) });
+    }
+    setSpec((prev) => ({ ...prev, freePieces: [...(prev.freePieces ?? []), ...pieces] }));
+    return pieces.map(({ id }) => id);
   };
+  const add = (shape: Shape, nameOf: (n: number) => string): FreePieceId => addAll([shape], nameOf)[0];
   const change = (id: FreePieceId, patch: FreePieceChange) =>
     setSpec((prev) => ({ ...prev, freePieces: prev.freePieces?.map((piece) => (piece.id === id ? { ...piece, ...patch } : piece)) }));
   const remove = (id: FreePieceId) => setSpec((prev) => withoutFreePiece(prev, id));
-  return { add, change, remove };
+  return { add, addAll, change, remove };
 }

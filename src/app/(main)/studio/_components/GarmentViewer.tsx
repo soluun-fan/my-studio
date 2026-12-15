@@ -30,6 +30,8 @@ import JointHandles from "./JointHandles";
 import UnderGarmentModel from "./UnderGarmentModel";
 import LiveGarment from "./LiveGarment";
 import MannequinModel from "./MannequinModel";
+import PenLayer3D from "./PenLayer3D";
+import type { Pen3D } from "../_features/usePen3D";
 import StudioFloor from "./StudioFloor";
 import StudioLights from "./StudioLights";
 
@@ -65,6 +67,7 @@ type GarmentViewerProps = {
   /** While on, the camera goes once round the garment and films it; the film goes to `onFilmed`. */
   isFilming: boolean;
   onFilmed: (video: Blob | null, type: string) => void;
+  /** The 3D pen, while it is on. */ pen: Pen3D | null;
 };
 
 const lowestY = (position: number[]) => { let low = Infinity; for (let i = 1; i < position.length; i += 3) low = Math.min(low, position[i]); return Math.max(0, low); };
@@ -105,6 +108,7 @@ export default function GarmentViewer(props: GarmentViewerProps) {
       {!props.isExploded && !props.fitMap && <DepthShading />}
 
       {body && display !== "none" && <MannequinModel key={live ? "live" : "still"} mesh={body} live={live} gender={gender} look={props.look} />}
+      {props.pen && body && <PenLayer3D body={body} pen={props.pen} />}
       {props.posing && body && <JointHandles arms={body.arms} armPose={props.posing.armPose} onPose={props.posing.onPose} />}
       {live && cloth && rib && <LiveGarment link={live} cloth={cloth} rib={rib} pieceTextures={pieceTextures} looks={props.fabricLooks} isTightnessShown={props.fitMap !== null} isPinning={props.isPinning} />}
       {!live && garment && cloth && rib && (

@@ -8,6 +8,7 @@ import { applyGarmentKind } from "@/lib/pattern/applyGarmentKind";
 import { garmentKind } from "@/lib/pattern/garmentKind";
 import type { PieceFabrics, UnderKind } from "@/types/drape";
 import { useDictionary } from "@/lib/i18n/useDictionary";
+import { fillTemplate } from "@/lib/i18n/fillTemplate";
 import type { FitMap, FitReading, MannequinLook, MannequinSettings } from "@/types/garment3d";
 import type { GarmentSpec, PieceId } from "@/types/pattern";
 import { useCameraView } from "../_features/useCameraView";
@@ -16,6 +17,8 @@ import { useLiveCloth } from "../_features/useLiveCloth";
 import { useGarmentCommands } from "../_features/useGarmentCommands";
 import { garmentSavers } from "../_features/garmentSavers";
 import { useViewCapture } from "../_features/useViewCapture";
+import { usePen3D } from "../_features/usePen3D";
+import type { PenTarget } from "../_features/usePen3D";
 import { garmentFileName } from "../_features/garmentFileName";
 import { downloadFile } from "@/lib/projects/downloadFile";
 import GarmentDownloads from "./GarmentDownloads";
@@ -25,6 +28,7 @@ import FitMapPicker from "./FitMapPicker";
 import ViewerLoading from "./ViewerLoading";
 import ViewerToolStrip from "./ViewerToolStrip";
 import UnderGarmentPicker from "./UnderGarmentPicker";
+import PenPanel from "./PenPanel";
 
 // three.js is large and browser-only: load it on the client, after the page is interactive.
 const GarmentViewer = dynamic(() => import("./GarmentViewer"), { ssr: false, loading: ViewerLoading });
@@ -33,30 +37,24 @@ type GarmentPanelProps = {
   spec: GarmentSpec;
   dye: FabricDye;
   material: FabricId;
-  /** The fabric's own physical properties (Property Editor). */
-  tuning?: FabricTuning;
-  /** Pieces cut from other fabrics. */
-  pieceFabrics?: PieceFabrics;
+  /** The fabric's own physical properties (Property Editor), and pieces cut from other fabrics. */
+  tuning?: FabricTuning; pieceFabrics?: PieceFabrics;
   pieceColours?: Partial<Record<FabricId, string>>;
-  /** Each fabric's look set by hand (render only). */
-  fabricLooks?: FabricLooks;
+  /** Each fabric's look set by hand (render only). */ fabricLooks?: FabricLooks;
   mannequin: MannequinSettings;
   /** Changes the avatar: the arms posed by dragging their joints. */
   onMannequin?: (change: Partial<MannequinSettings>) => void;
   look?: MannequinLook;
   construction?: "ruffle";
-  selection: {
-    selectedPiece: ClothPieceId | null;
-    isExploded: boolean;
-    clickGarmentPiece: (piece: PieceId) => void;
-    toggleExploded: () => void;
-  };
+  selection: { selectedPiece: ClothPieceId | null; isExploded: boolean; clickGarmentPiece: (piece: PieceId) => void; toggleExploded: () => void };
+  /** Where the 3D pen's flattened pieces are added (the 2D pattern's free pieces). */
+  penTarget?: PenTarget;
 };
 
 /** Without other fabrics nothing has a colour of its own; without changes every fabric looks as its preset. */
 const NONE = {};
 
-export default function GarmentPanel({ spec, dye, material, mannequin, look = "sculpted", selection, construction, tuning, pieceFabrics, pieceColours = NONE, fabricLooks = NONE, onMannequin }: GarmentPanelProps) {
+export default function GarmentPanel({ spec, dye, material, mannequin, look = "sculpted", selection, construction, tuning, pieceFabrics, pieceColours = NONE, fabricLooks = NONE, onMannequin, penTarget }: GarmentPanelProps) {
   const t = useDictionary();
   const camera = useCameraView();
   const [underKind, setUnderKind] = useState<UnderKind | null>(null);
@@ -66,6 +64,7 @@ export default function GarmentPanel({ spec, dye, material, mannequin, look = "s
   // Live cloth shows every change at once; the garment underneath is not simulated live, so a layered look waits for the server.
   const live = useLiveCloth(spec, material, mannequin, construction, { isFitting, isAllowed: !under }, tuning, pieceFabrics);
   const [fitMap, setFitMap] = useState<FitMap | null>(null);
+  const pen = usePen3D(live.isOn ? null : scene.body, penTarget, (n) => fillTemplate(t.pen.pieceName, { n: String(n) }));
   const [wantsPins, setIsPinning] = useState(false);
   const isPinning = wantsPins && live.isManual;
   const [wantsPose, setWantsPose] = useState(false);
@@ -100,10 +99,10 @@ export default function GarmentPanel({ spec, dye, material, mannequin, look = "s
   return (
     <section aria-label={t.studio.viewer.stageLabel} aria-busy={isFitting} className="studio-stage flex min-h-[60vh] min-w-0 flex-1 flex-col lg:min-h-0">
       <Garment3DToolbar isLive={live.isOn} isRunning={live.isManual} isPinning={isPinning} onSimulate={simulate} onStop={live.stop} onPinning={setIsPinning} onUnpin={() => live.link?.unpin()}
-        posing={{ isOn: isPosing, canPose, onToggle: () => setWantsPose(!wantsPose) }} />
+        posing={{ isOn: isPosing, canPose, onToggle: () => setWantsPose(!wantsPose) }} pen={{ isOn: pen.isOn, canPen: Boolean(pen.surface), onToggle: pen.toggle }} />
       <div className="relative min-h-0 flex-1">
       <div className="absolute inset-0">
-        <GarmentViewer
+        <GarmentViewer pen={pen.isOn ? pen : null}
           scene={scene}
           live={live.link}
           isPinning={isPinning}
@@ -141,6 +140,7 @@ export default function GarmentPanel({ spec, dye, material, mannequin, look = "s
       </div>
       <ViewerToolStrip view={camera.view} onView={camera.showView} isLive={live.isOn} isDetail={isDetail} onToggleDetail={toggleDetail} isExploded={selection.isExploded} onToggleExploded={selection.toggleExploded} />
       {isTop && !live.isManual && <UnderGarmentPicker value={underKind} onChange={setUnderKind} />}
+      {pen.isOn && <PenPanel pen={pen} />}
       <FitMapPicker map={fitMap} reading={reading} isLive={live.isOn} onChange={setFitMap} />
       {!live.isOn && scene.garment && <GarmentDownloads garment={scene.garment} dye={dye} name={name} hasFailed={capture.hasFailed} isFilming={capture.isFilming} isLow={isTop} onPicture={capture.ask} onFilm={capture.film} onObj={() => savers?.obj()} />}
       </div>

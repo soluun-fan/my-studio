@@ -18,7 +18,7 @@ export const STUDIO_MENUS: { key: StudioMenuKey; entries: StudioMenuEntry[] }[] 
   { key: "garment3d", entries: [
     { id: "sim.toggle", shortcut: "Space" }, { id: "sim.quality" },
     { id: "tool.move", shortcut: "Q", separatorBefore: true }, { id: "tool.pin", shortcut: "W" }, { id: "pins.remove" }, { id: "tool.foldArrange" },
-    { id: "tool.tack" }, { id: "garment.measure" }, { id: "arrange.reset" },
+    { id: "tool.tack" }, { id: "garment.measure" }, { id: "arrange.reset" }, { id: "tool.pen3d", separatorBefore: true }, { id: "pen.flatten" },
     { id: "piece.freeze", separatorBefore: true }, { id: "piece.deactivate" }, { id: "piece.solidify" }, { id: "piece.strengthen" },
     { id: "piece.hide" }, { id: "piece.layer" },
     { id: "view.front", shortcut: "1", separatorBefore: true }, { id: "view.side", shortcut: "3" }, { id: "view.back", shortcut: "2" },

@@ -19,6 +19,7 @@ export const menuText: Dictionary["menus"] = {
     "sim.quality": "Симуляцын чанар", "piece.freeze": "Хөлдөөх", "piece.deactivate": "Идэвхгүй болгох", "piece.solidify": "Хатууруулах",
     "piece.strengthen": "Бэхжүүлэх", "piece.hide": "Хэсэг нуух", "piece.layer": "Давхарга", "tool.foldArrange": "Нугалж байрлуулах",
     "tool.tack": "Түр холбох", "garment.measure": "Хэмжих (3D)", "display.xray": "Рентген", "display.mesh": "Тор харуулах", "arrange.reset": "3D байрлалыг буцаах",
+    "tool.pen3d": "3D үзэг (аватар дээр зурах)", "pen.flatten": "Үзгийн хэсгийг дэлгэх",
     "tool.pose": "Гарын байрлал (үе)", "pose.relaxed": "Байрлал: чөлөөтэй", "pose.a_pose": "Байрлал: A", "pose.hands_on_hips": "Байрлал: гараа ташаандаа",
     "pose.crossed": "Байрлал: гараа эвхсэн", "pose.walking": "Байрлал: алхаж буй", "avatar.reset": "Аватарыг ердийн хэмжээнд",
     "avatar.form": "Манекен", "avatar.body": "Бие", "avatar.legPose": "Хөлийн байрлал", "avatar.savePose": "Байрлал хадгалах…",
