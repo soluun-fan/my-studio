@@ -19,6 +19,8 @@ import PointHandles from "./PointHandles";
 import SegmentHandles from "./SegmentHandles";
 import type { PickedSegment } from "./SegmentHandles";
 import ScaleBar from "./ScaleBar";
+import SheetGrid from "./SheetGrid";
+import { useStudioSettings } from "../_features/useStudioSettings";
 import type { PieceFlags } from "@/types/pieceFlags";
 import { withoutFlagged } from "../_features/withoutFlagged";
 
@@ -57,7 +59,7 @@ export default function PatternSheet(props: PatternSheetProps) {
   const { spec, layout, tool, scale, showDimensions, svgRef, selectedPiece, onSelectPiece, onPlace, onPointMove, onMeasurement, segment, flags } = props;
   const pattern = withoutFlagged(props.pattern, flags, "hidden"), editable = withoutFlagged(pattern, flags, "locked");
   const picked = tool === "edit" ? editable.pieces.find((piece) => piece.id === segment.picked?.piece) : undefined;
-  const t = useDictionary();
+  const t = useDictionary(), settings = useStudioSettings();
   const drafted = sheetBoxOf(pattern, layout);
   // While drawing, the sheet gets room beside and below the pieces to draw new ones in.
   const box = props.draw ? { ...drafted, width: drafted.width + DRAW_ROOM_CM, height: drafted.height + DRAW_ROOM_CM } : drafted;
@@ -72,6 +74,7 @@ export default function PatternSheet(props: PatternSheetProps) {
       aria-label={t.studio.a11y.patternPieces}
       className="mx-auto shrink-0 text-[color:var(--piece-stroke)]"
     >
+      {settings.grid && <SheetGrid box={box} inches={settings.units === "in"} />}
       {pattern.pieces.map((piece) => (
         <PlacedPiece
           key={piece.id}
