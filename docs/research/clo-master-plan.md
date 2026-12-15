@@ -83,7 +83,7 @@ CLO advice from the same research: simulate without seam allowances (they resist
 The 3D comes from our own engine, not from an image-to-3D model, so the only possible running cost is the optional server drape.
 AI reads style choices only, never geometry (CLAUDE.md rule).
 
-- [ ] P1 **Free photo reader**: order of readers Claude (if `ANTHROPIC_API_KEY`) → **Gemini** free tier (`GEMINI_API_KEY`,
+- [x] P1 (2a28a13) **Free photo reader**: order of readers Claude (if `ANTHROPIC_API_KEY`) → **Gemini** free tier (`GEMINI_API_KEY`,
       model `GEMINI_VISION_MODEL` or `gemini-3.5-flash-lite`, retry Google's 503s twice) → **Groq** free tier (`GROQ_API_KEY`,
       a vision model from Groq's current list, `GROQ_VISION_MODEL`) → local Ollama. Same structured answer and zod schema
       as `readWithClaude`; a reader that fails or hits its limit passes to the next. Port Gemini from
