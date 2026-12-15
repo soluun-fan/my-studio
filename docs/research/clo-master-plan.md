@@ -19,13 +19,15 @@ touched tests, push again. Never force-push. Never edit or revert the other lane
 files, keep it minimal and note it in your progress file.
 
 **Lane 1, Studio (session 1, already running):** the workspace and tools the user clicks. Progress: `clo-progress.md`.
-Order: A3–A9 → B1–B13 → C → D (all but D3) → E → F2–F5, F7 → G → H2–H3 → I1, I2, I4 → P3, P4 (the photo flow's screens,
+Order: A3–A9 → B1–B13 → C → D (all but D3, D12) → E (with E7) → L pickers (garments and parts in the Library and
+Property Editor, as lane 2 lands them) → F2–F5, F7 → G → H2–H3 → I1, I2, I4 → P3, P4 (the photo flow's screens,
 on top of lane 2's P1–P2) → the video end-to-end test.
 Owns: `StudioHeader`, `StudioWorkspace`, `GarmentPanel`, `GarmentViewer`, `PropertyEditor`, menus, history and project
 files, Library, Object Browser, 2D canvas and toolbars, layouts.
 
 **Lane 2, Engine (session 2):** pure logic, data and simulation, each with tests. Progress: `clo-progress-engine.md`.
-Order: P1 → P2 → F1 → F6 → B14 engine (`src/lib/flatten/`) → I3 → I5 → H1 (maps' computation) → D3 → J1–J5.
+Order: P1 → P2 → F1 → F8 → F6 → L1–L9 drafting engines → B14 engine (`src/lib/flatten/`) → I3 → I5 → H1 (maps'
+computation) → D3 → D12 → J1–J5. (A third session can take L1–L9 alone: it lives in `src/lib/pattern/<garment>/`.)
 Owns: `src/lib/cloth`, `src/lib/drape`, `src/lib/garment` (solver side), `src/lib/ai`, `src/app/api`, `src/lib/flatten`,
 export code, fabric data and textures, `tests/drape`, `tests/cloth`, new test files.
 UI for lane 2's items: build it as **new component files** that take props (e.g. `FlattenTool.tsx`, `StrainMapLegend.tsx`,
@@ -182,11 +184,16 @@ AI reads style choices only, never geometry (CLAUDE.md rule).
 - [ ] D10 **3D measuring**: circumference tape round garment or avatar at any height; garment length point to point.
 - [ ] D11 Display toggles: 3D pattern outlines, seams, stitches, internal lines, mesh, avatar, X-ray (garment see-through).
 
+- [ ] D12 **Outfits**: several garments worn at once (shirt under jacket over jeans), each with its own pattern, fabric and
+      layer, draped together (server and live cloth); add, remove and reorder garments in the Object Browser. Builds on D3.
+
 ## Phase E — avatar
 
 - [ ] E1 **Leg posing** (hips, knees) like the arm posing; collision follows the posed legs (check with trousers).
 - [ ] E2 **Joint posing for the torso, neck and head** (X-ray joints), plus a **pose library** (A-pose, T-pose, walk, sit, hands
       on hips, crossed); save a pose.
+- [ ] E7 **More bodies and size charts**: children (by age), plus-size and tall/petite figures; size charts for Mongolia,
+      EU, US and Asia (cited sources in `docs/drafting/measurements.md`); pick a chart size or enter measurements.
 - [ ] E3 **Avatar editor** (exists in part): every measurement with its tape drawn on the body; presets by size; save avatars.
 - [ ] E4 **Fitting suit** (a tight base layer that smooths the avatar) and **skin offset** setting.
 - [ ] E5 **Motion and keyframe animation**: a timeline; poses as keyframes; walk cycle; the cloth simulated frame by frame on
@@ -195,8 +202,13 @@ AI reads style choices only, never geometry (CLAUDE.md rule).
 
 ## Phase F — materials
 
-- [ ] F1 **Fabric library**: add knits (jersey, rib, fleece, scuba) and wovens (chiffon, georgette, wool suiting, canvas,
-      corduroy, leather-like), each with physical data from a cited source; each drapes visibly differently (drape test).
+- [ ] F1 **Fabric library**: add knits (jersey, rib, fleece, scuba, interlock) and wovens (chiffon, georgette, wool suiting,
+      canvas, corduroy, leather-like, linen, silk charmeuse, velvet, organza, tulle, lace, mesh, neoprene, faux fur, suede,
+      denim light and heavy, quilted / puffer), each with physical data from a cited source; each drapes visibly differently
+      (a drape test per fabric).
+- [ ] F8 **Looks that need more than a texture**: see-through fabrics (chiffon, organza, tulle, lace, mesh: opacity and the
+      body showing through), pile (velvet, corduroy, faux fur: sheen that changes with the viewing angle, fur strands),
+      quilting (stitched channels with puffed fill, linked to D7 pressure). Render only; the drape stays physical.
 - [ ] F2 **Fabric look** (Phase 0) plus **normal / displacement map from the weave or a print**, **colour / texture upload**.
 - [ ] F3 **Colourways**: several fabric-and-colour sets per garment; switch; thumbnail per colourway; in project and tech pack.
 - [ ] F4 **Graphics / logos / prints**: upload an image, place, scale, rotate and repeat it on a piece in 2D; seen on the cloth.
@@ -230,6 +242,34 @@ AI reads style choices only, never geometry (CLAUDE.md rule).
 - [ ] I4 **Tech pack** (PDF): flats from the pattern, POM table, BOM (fabrics, trims, yardage), colourways, sewing notes.
 - [ ] I5 **Marker / nesting** for cutting: pieces laid on the fabric width, efficiency %, shrinkage allowance.
 
+## Phase L — garment and parts library
+
+Today only four garments are drafted (`GarmentKind`: tee, dress, skirt, pants). CLO users make anything; here every garment is
+**drafted from measurements by a written method** and fully sewable.
+
+**Source rule (CLAUDE.md):** drafting comes only from `docs/drafting/` (Aldrich and the other books listed in its README,
+the owner's Mongolian textbooks), restated step by step with page references and `VERIFY` / `TODO(pattern-maker)` markers.
+Never invent drafting maths. If a garment's method is not yet written in `docs/drafting/` and its source is not available to
+the session, **skip that garment, add it to "Sources needed" in your log, and go on with the next**; the owner will provide
+photos of the book pages. Build each garment in new files (`src/lib/pattern/<garment>/…`); touching `GarmentKind`,
+`draftPattern` and `PIECE_IDS` is the shared part: note it under "Shared types changed".
+
+- [ ] L1 **Parts library** on any garment, mix and match: collars (shirt with stand, mandarin, Peter Pan, hood, lapel),
+      sleeves (set-in exists; raglan, puff, bishop, cap, two-piece), pockets (patch, welt, side-seam), cuffs and bands,
+      closures (buttons G1, zip G2, ties). A part knows the edges it joins and sews itself on.
+- [ ] L2 **Shirt / blouse**: collar and stand, yoke, button placket, cuffs with plackets.
+- [ ] L3 **Hoodie and sweatshirt** (knit): hood, kangaroo pocket, rib cuffs and hem.
+- [ ] L4 **Jacket / blazer**: lapel and collar, two-piece sleeve, lining (a second layer), front closure.
+- [ ] L5 **Coat** and **vest / waistcoat**; **puffer** with quilting (F8, D7).
+- [ ] L6 **Jeans** (fly, back yoke, front and back pockets, waistband), **shorts**, **leggings** (also via B14 flatten).
+- [ ] L7 **Polo**, **tank top**, **cardigan**.
+- [ ] L8 **Jumpsuit** (bodice + trousers joined at the waist).
+- [ ] L9 **Deel and terleg**: the method is in `docs/drafting/deel.md` (from the 9th and 11th grade textbooks; the Uran
+      codebase had `src/lib/deel/`). Bring it back as a studio garment with its stand collar, overlapping front and sash.
+- Each garment: a drafting doc, a draft function with tests (SPEC-style invariants: seams that join have equal lengths,
+  pieces close, ease within the method's range), a drape test that it dresses the avatar without cloth through cloth,
+  a Library thumbnail (A4), and its pieces in yardage, print and DXF.
+
 ## Phase J — physics (largest gap; read clo3d-gap.md §1 and the report)
 
 Each step: scorecard green, `npm run shots` before and after (app running), every image looked at, report better AND worse.
@@ -255,3 +295,4 @@ Each step: scorecard green, `npm run shots` before and after (app running), ever
 - a feature needs a paid service, a key, a database or a new server;
 - a large existing feature would be deleted or rewritten;
 - anything would go anywhere but `origin clo-workflow`.
+- a garment needs drafting pages nobody has written up yet (list it under "Sources needed" and carry on with other items).

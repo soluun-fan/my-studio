@@ -5,8 +5,8 @@ Two sessions work at the same time on branch `clo-workflow`, each in its own lan
 
 | Lane | Who | Builds | Progress log |
 |---|---|---|---|
-| 1, Studio | session 1 | the windows and tools the user clicks (A3 → B → C → D → E → F2–F5, F7 → G → H2–H3 → I1, I2, I4 → P3, P4) | `docs/research/clo-progress.md` |
-| 2, Engine | session 2 | logic, data and simulation (P1 → P2 → F1 → F6 → B14 engine → I3 → I5 → H1 → D3 → J) | `docs/research/clo-progress-engine.md` |
+| 1, Studio | session 1 | the windows and tools the user clicks (A3 → B → C → D → E → L pickers → F2–F5, F7 → G → H2–H3 → I1, I2, I4 → P3, P4) | `docs/research/clo-progress.md` |
+| 2, Engine | session 2 | logic, data and simulation (P1 → P2 → F1 → F8 → F6 → L garments → B14 engine → I3 → I5 → H1 → D3 → D12 → J) | `docs/research/clo-progress-engine.md` |
 
 How to start a session: use a separate clone per session, `cd` into it, run `claude`, paste that lane's prompt below.
 Shift+Tab switches to auto-accept edits for a long run. To resume later: run `claude` in the same clone and say
@@ -53,7 +53,7 @@ READ FIRST, IN ORDER:
 3. docs/research/clo-master-plan.md: "How every item is done", "Two sessions at once: lanes", "The owner's CLO video" (the end-to-end test the finished studio must pass).
 4. docs/research/clo-progress.md (your log: update it after every item) and docs/research/clo-progress-engine.md (lane 2's log: read it, don't edit it; mount what it lists under "For lane 1 to mount" when you reach that window, and follow "Shared types changed").
 
-THEN: first browser-check A2 (save, open, recent, a broken file, undo after open) and tick it. Then build lane 1 in order: A3 menu bar → A4–A9 → B1–B13 → C → D (all but D3) → E → F2–F5, F7 → G → H2–H3 → I1, I2, I4 → P3, P4 → the video end-to-end test as a Playwright script. Skip lane 2's items: P1, P2, F1, F6, the B14 engine, I3, I5, H1, D3, J. Don't stop between items.
+THEN: first browser-check A2 (save, open, recent, a broken file, undo after open) and tick it. Then build lane 1 in order: A3 menu bar → A4–A9 → B1–B13 → C → D (all but D3, D12) → E (with E7) → L pickers (as lane 2 lands each garment) → F2–F5, F7 → G → H2–H3 → I1, I2, I4 → P3, P4 → the video end-to-end test as a Playwright script. Skip lane 2's items: P1, P2, F1, F8, F6, the L drafting engines, the B14 engine, I3, I5, H1, D3, D12, J. Don't stop between items.
 
 Stay out of lane 2's files (src/lib/cloth, src/lib/drape, src/lib/ai, src/lib/flatten, src/app/api, export code, fabric data) except for the smallest change your item needs, noted in your log.
 ```
@@ -74,7 +74,7 @@ READ FIRST, IN ORDER:
 4. docs/research/clo-progress-engine.md: your log. Update it after every item, including "For lane 1 to mount" (new components for lane 1 to place) and "Shared types changed" (GarmentSpec, DrapeRequest, MannequinSettings, StudioSnapshot, the project file). Read docs/research/clo-progress.md (lane 1's log) but don't edit it.
 5. As needed: docs/research/clo3d-gap.md, reports/CLO3D cloth garment and avatar engine.md, docs/handoff-3d.md, docs/research/reference/ (code to port for P1 and P2).
 
-THEN: build lane 2 in order, without stopping between items: P1 free photo reader (Claude → Gemini → Groq → Ollama; check each provider's current free limits and model ids on its own pricing page first) → P2 photo colours → F1 fabric library (cited physical data, a drape test per fabric) → F6 custom fabrics → B14 flatten engine (src/lib/flatten) → I3 DXF and OBJ export → I5 marker / nesting → H1 strain and stress maps (computation; keep clothTightness as it is) → D3 layers and collision thickness → J1–J5 physics (scorecard green, npm run shots before and after, report better AND worse).
+THEN: build lane 2 in order, without stopping between items: P1 free photo reader (Claude → Gemini → Groq → Ollama; check each provider's current free limits and model ids on its own pricing page first) → P2 photo colours → F1 fabric library (cited physical data, a drape test per fabric) → F8 see-through, pile and quilted looks → F6 custom fabrics → L1–L9 garment and parts drafting (only from methods written in docs/drafting/; a garment without its source is skipped and listed under "Sources needed" in your log) → B14 flatten engine (src/lib/flatten) → I3 DXF and OBJ export → I5 marker / nesting → H1 strain and stress maps (computation; keep clothTightness as it is) → D3 layers and collision thickness → D12 outfits → J1–J5 physics (scorecard green, npm run shots before and after, report better AND worse).
 
 Lane 1 owns StudioHeader, StudioWorkspace, GarmentPanel, GarmentViewer, PropertyEditor, menus, history and project files, Library, Object Browser, 2D canvas and toolbars, layouts. Don't edit them except for the smallest mount line or snapshot/project-file field your item needs, noted in your log. Build UI for your items as NEW component files with props and list them under "For lane 1 to mount".
 ```
