@@ -154,7 +154,7 @@ Lane 2 of `clo-master-plan.md` ("Two sessions at once: lanes"). Newest last. Upd
   finished drape carries both, finite). No change to the drape itself, so no screenshots (and `npm run shots` needs a fix and
   Playwright's browser, missing in this clone). Not shown yet: the map picker is lane 1's (H2).
 
-- **D3 layers and collision thickness, engine side** (this commit, 2026-12-15). `PieceContact` (`src/types/layers.ts`): a piece's
+- **D3 layers and collision thickness, engine side** (fb1ccf7, 2026-12-15). `PieceContact` (`src/types/layers.ts`): a piece's
   `layer` (0 … 9) and extra contact `thicknessMm` (0 … 5), as CLO's Layer and Additional Thickness – Collision. Carried as
   `DrapeRequest.pieceContacts` / `LiveFabric.pieceContacts` → `GarmentFabrics.contacts` (beside the fabric per piece, through
   settle, refine and live cloth alike) → `pieceContactSlots` (per particle; a seam point takes the higher layer and the thicker
