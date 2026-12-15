@@ -18,6 +18,8 @@ export const studio3dText = {
     save: "Save",
     label: "3D file (.glb)",
     hint: "The draped garment as a .glb file, for Blender and other 3D programs.",
+    obj: "3D file (.obj)",
+    objHint: "The draped garment as .obj with its colours (.mtl), for almost any 3D program.",
     picture: "Picture",
     pictureHint: "This view of the garment as a .png picture.",
     turntable: "Turntable",

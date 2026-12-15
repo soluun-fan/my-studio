@@ -51,7 +51,7 @@ export default function StudioWorkspace({ initialSpec, initialPrompt, initialLoo
   const studio = useStudioState(initialSpec, t.sewing);
   const analyzer = usePromptAnalyzer(studio.spec, studio.setSpec, initialPrompt);
   const canvasView = useCanvasView();
-  const exporter = usePatternExport(studio.pattern, t.pattern.print);
+  const exporter = usePatternExport(studio.pattern, garmentKind(studio.spec), t.pattern.print);
   const theme = useTheme();
   const { viewMode, setViewMode } = useViewMode();
   const fabric = useFabricChoice(initialLook);
@@ -95,6 +95,7 @@ export default function StudioWorkspace({ initialSpec, initialPrompt, initialLoo
           onViewMode={setViewMode}
           onToggleTheme={theme.toggleTheme}
           onDownloadSvg={exporter.saveSvg}
+          onDownloadDxf={exporter.saveDxf}
           onPrint={exporter.savePdf}
         />
         <div className="flex flex-1 flex-col-reverse lg:grid lg:min-h-0 lg:grid-cols-[320px_minmax(0,1fr)_272px]">
