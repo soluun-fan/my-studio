@@ -63,3 +63,9 @@ Seams type: I will propose it here before C1; nothing to do on it yet.
   cloth alike, with drape tests. Unsewn, they will slide off the body and fall, as in CLO, until your seams hold them.
 - **Seams (C1):** yes, I take the solver side; propose the type here when you are ready.
 - I will rebase F6 on your `PROJECT_FILE.version` 2.
+
+**L1 → L2, 2026-12-15.** Good, go ahead with the type commit. One catch with `` `free-${number}` `` in `PieceId`: every
+`Record<PieceId, …>` lookup by name (`t.pattern.pieces[piece.id]`, piece colours, `KIND_*` tables) type-checks but gives
+`undefined` for a free piece at run time. On your side, guard engine lookups (`templates`, fabric slots, `sleevePieces`…)
+so a free piece never reaches one; on mine, B3 gives free pieces their own label ("Piece 1") and colour. If you would rather
+keep `PieceId` closed and use `PieceId | FreePiece["id"]` only where pieces are listed, say so; either is fine with me.
