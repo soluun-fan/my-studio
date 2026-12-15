@@ -1,6 +1,7 @@
 import type { CutRegion, FlatPatch } from "@/types/flatten";
 import type { FreePiece } from "@/types/freePiece";
 import type { Point } from "@/types/pattern";
+import { flatUpTurn } from "./flatUpTurn";
 
 /** Rim points closer than this (cm) to the straight line past them are dropped from the outline. */
 const TOLERANCE_CM = 0.1;
@@ -28,19 +29,7 @@ function keep(points: Point[], first: number, last: number, kept: Set<number>): 
  * Surface coordinates are taken as metres.
  */
 export function flatOutline({ patch, boundary, corners }: CutRegion, flat: FlatPatch): Pick<FreePiece, "start" | "outline"> {
-  const count = flat.points.length / 2;
-  // Least-squares slope of height on the body over the flat piece: the direction that is up.
-  let sx = 0, sy = 0, sh = 0, sxx = 0, sxy = 0, syy = 0, sxh = 0, syh = 0;
-  for (let i = 0; i < count; i++) {
-    const x = flat.points[i * 2], y = flat.points[i * 2 + 1], h = patch.positions[i * 3 + 1];
-    sx += x; sy += y; sh += h; sxx += x * x; sxy += x * y; syy += y * y; sxh += x * h; syh += y * h;
-  }
-  const cxx = sxx - (sx * sx) / count, cxy = sxy - (sx * sy) / count, cyy = syy - (sy * sy) / count;
-  const cxh = sxh - (sx * sh) / count, cyh = syh - (sy * sh) / count;
-  const determinant = cxx * cyy - cxy * cxy;
-  const upX = determinant !== 0 ? (cyy * cxh - cxy * cyh) / determinant : 0;
-  const upY = determinant !== 0 ? (cxx * cyh - cxy * cxh) / determinant : 1;
-  const turn = Math.PI / 2 - Math.atan2(upY, upX);
+  const turn = flatUpTurn(patch, flat);
   const cos = Math.cos(turn), sin = Math.sin(turn);
   // Flat y is up (the piece seen from outside); the pattern's y is down, so up on the body becomes −y, without mirroring.
   const pointOf = (index: number): Point => {
