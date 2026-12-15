@@ -51,12 +51,12 @@ type GarmentPanelProps = {
   selection: { selectedPiece: ClothPieceId | null; isExploded: boolean; clickGarmentPiece: (piece: PieceId) => void; toggleExploded: () => void };
   /** Where the 3D pen's flattened pieces are added (the 2D pattern's free pieces). */
   penTarget?: PenTarget;
-  /** Garments worn under this one (D12), innermost first; while there are any, the old "Underneath" pick is off. */ outfit?: OutfitGarment[];
+  /** Garments worn under this one (D12), innermost first; while there are any, the old "Underneath" pick is off. */ outfit?: OutfitGarment[]; pieceFlags?: import("@/types/pieceFlags").PieceFlags;
 };
 
 /** Without other fabrics nothing has a colour of its own; without changes every fabric looks as its preset. */
 const NONE = {};
-export default function GarmentPanel({ spec, dye, material, mannequin, look = "sculpted", selection, construction, tuning, pieceFabrics, pieceContacts, pieceColours = NONE, fabricLooks = NONE, onMannequin, penTarget, outfit }: GarmentPanelProps) {
+export default function GarmentPanel({ spec, dye, material, mannequin, look = "sculpted", selection, construction, tuning, pieceFabrics, pieceContacts, pieceColours = NONE, fabricLooks = NONE, onMannequin, penTarget, outfit, pieceFlags }: GarmentPanelProps) {
   const t = useDictionary();
   const camera = useCameraView();
   const [underKind, setUnderKind] = useState<UnderKind | null>(null);
@@ -103,7 +103,7 @@ export default function GarmentPanel({ spec, dye, material, mannequin, look = "s
         posing={{ isOn: isPosing, canPose, onToggle: () => setWantsPose(!wantsPose) }} pen={{ isOn: pen.isOn, canPen: Boolean(pen.surface), onToggle: pen.toggle }} />
       <div className="relative min-h-0 flex-1">
       <div className="absolute inset-0">
-        <GarmentViewer pen={pen.isOn ? pen : null}
+        <GarmentViewer pen={pen.isOn ? pen : null} pieceFlags={pieceFlags}
           scene={scene}
           live={live.link}
           isPinning={isPinning}

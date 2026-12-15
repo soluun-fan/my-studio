@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { ArrowDown, ArrowUp, PenLine, X } from "lucide-react";
-import PanelSection from "@/components/workspace/PanelSection";
 import { FABRIC_PRESETS } from "@/lib/cloth/fabricPresets";
 import { GARMENT_KINDS } from "@/lib/constants";
 import { fillTemplate } from "@/lib/i18n/fillTemplate";
@@ -33,7 +32,7 @@ export default function OutfitSection({ edited, outfit, canAdd, onAdd, onFabric,
   // Shown outermost first, as worn; the outfit itself is innermost first.
   const rows = outfit.map((garment, index) => ({ garment, index })).reverse();
   return (
-    <PanelSection title={o.title} meta={o.meta}>
+    <div className="p-2">
       <ul className="space-y-1 text-[12.5px]">
         <li aria-current="true" className="flex items-center gap-2 rounded-md bg-select/15 px-2 py-1.5 ring-1 ring-select/60">
           <span className="flex-1 truncate font-medium">{kinds[garmentKind(edited)]}</span>
@@ -66,6 +65,6 @@ export default function OutfitSection({ edited, outfit, canAdd, onAdd, onFabric,
         <button type="button" disabled={!canAdd} onClick={() => onAdd(adding)} className="rounded-md border border-line bg-surface-2 px-2 py-1 text-[12px] font-medium hover:bg-surface-3 disabled:opacity-40">{o.add}</button>
       </div>
       <p className="mt-1 px-2 text-[11px] text-ink-3">{canAdd ? (rows.length > 0 ? o.slow : "") : o.full}</p>
-    </PanelSection>
+    </div>
   );
 }
