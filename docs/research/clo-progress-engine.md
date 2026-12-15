@@ -198,7 +198,7 @@ Lane 2 of `clo-master-plan.md` ("Two sessions at once: lanes"). Newest last. Upd
   files (piece names, fabrics per piece, garment titles, outfit fabrics, saved-design schemas), and the drape result carries the
   piece id into lane 1's 3D views, so it waits for lane 1 (mount note below). `deelSpecOf` left out with it.
 
-- **D6 shrinkage per piece, engine side** (this commit, 2026-12-15). CLO's Shrinkage Weft / Warp: `PieceContact` (the per-piece
+- **D6 shrinkage per piece, engine side** (30a6915, 2026-12-15). CLO's Shrinkage Weft / Warp: `PieceContact` (the per-piece
   settings D3 began, `src/types/layers.ts`) gains `weftPct` / `warpPct`, the size in % (80 … 120, 100 by default) a piece's cloth
   takes across and along the grain; `pieceContactsSchema` checks them, so the drape request, its cache key and the live cloth
   already carry them. `pieceSlots` (new, used by `prepareFall` and `LiveCloth.changeFabric` in place of the two slot calls) scales
