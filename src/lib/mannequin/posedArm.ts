@@ -1,5 +1,6 @@
 import { Vector3 } from "three";
 import type { ArmAngles, ArmRig, MannequinPose } from "@/types/garment3d";
+import { armFromAngles } from "./armFromAngles";
 import { limbClearsBody } from "./limbClearsBody";
 import { solveTwoBoneArm } from "./solveTwoBoneArm";
 
@@ -38,11 +39,8 @@ export function posedArm(rest: ArmRig, torso: Vector3[], waistY: number, pose: M
     // Raised and swung as asked, the forearm bent forward and a little in; raised further only while it would touch the body.
     const { raise, swing, elbow: bend } = angles;
     for (let angle = raise; ; angle++) {
-      const along = new Vector3(side * Math.sin(degrees(angle)), -Math.cos(degrees(angle)) * Math.cos(degrees(swing)), Math.cos(degrees(angle)) * Math.sin(degrees(swing)));
+      const { along, forearm } = armFromAngles(side, { raise: angle, swing, elbow: bend });
       const elbow = joint.clone().addScaledVector(along, upper);
-      const toward = new Vector3(-side * 0.35, 0, 1);
-      const across = toward.addScaledVector(along, -toward.dot(along)).normalize();
-      const forearm = along.clone().multiplyScalar(Math.cos(degrees(bend))).addScaledVector(across, Math.sin(degrees(bend)));
       const rig = rigOf(elbow, elbow.clone().addScaledVector(forearm, lower), forearm);
       if (isClear(rig) || angle >= Math.max(raise + 25, 120)) return rig;
     }

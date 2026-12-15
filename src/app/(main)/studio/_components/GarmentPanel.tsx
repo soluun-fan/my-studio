@@ -36,6 +36,8 @@ type GarmentPanelProps = {
   pieceFabrics?: PieceFabrics;
   pieceColours?: Partial<Record<FabricId, string>>;
   mannequin: MannequinSettings;
+  /** Changes the avatar: the arms posed by dragging their joints. */
+  onMannequin?: (change: Partial<MannequinSettings>) => void;
   look?: MannequinLook;
   construction?: "ruffle";
   selection: {
@@ -49,7 +51,7 @@ type GarmentPanelProps = {
 /** Without other fabrics, nothing has a colour of its own. */
 const NO_COLOURS = {};
 
-export default function GarmentPanel({ spec, dye, material, mannequin, look = "sculpted", selection, construction, tuning, pieceFabrics, pieceColours = NO_COLOURS }: GarmentPanelProps) {
+export default function GarmentPanel({ spec, dye, material, mannequin, look = "sculpted", selection, construction, tuning, pieceFabrics, pieceColours = NO_COLOURS, onMannequin }: GarmentPanelProps) {
   const t = useDictionary();
   const camera = useCameraView();
   const [underKind, setUnderKind] = useState<UnderKind | null>(null);
@@ -61,6 +63,9 @@ export default function GarmentPanel({ spec, dye, material, mannequin, look = "s
   const [fitMap, setFitMap] = useState<FitMap | null>(null);
   const [wantsPins, setIsPinning] = useState(false);
   const isPinning = wantsPins && live.isManual;
+  const [wantsPose, setWantsPose] = useState(false);
+  const canPose = Boolean(onMannequin) && (mannequin.kind === "body" || mannequin.display === "full") && !selection.isExploded;
+  const isPosing = wantsPose && canPose;
   // A reading belongs to the garment it was taken on.
   const [read, setRead] = useState<{ on: unknown; reading: FitReading } | null>(null);
   const reading = fitMap && read?.on === scene.garment ? read.reading : null;
@@ -76,20 +81,22 @@ export default function GarmentPanel({ spec, dye, material, mannequin, look = "s
     if (isDetail) camera.showView("front");
     live.start();
   };
-  useShortcuts({ " ": live.isOn ? live.stop : simulate, q: () => setIsPinning(false), w: () => setIsPinning(true) });
-  const settledText = isPinning ? t.studio.viewer.pinHint : live.isManual ? t.studio.viewer.liveHint : t.studio.viewer.liveRefining;
+  useShortcuts({ " ": live.isOn ? live.stop : simulate, q: () => setIsPinning(false), w: () => setIsPinning(true), e: () => setWantsPose(!wantsPose) });
+  const settledText = isPosing ? t.toolbar.poseHint : isPinning ? t.studio.viewer.pinHint : live.isManual ? t.studio.viewer.liveHint : t.studio.viewer.liveRefining;
   const liveText = live.phase === null ? t.studio.viewer.liveStarting : live.phase === "sewing" ? t.studio.viewer.liveSewing : settledText;
-  const stillText = isDetail ? `${t.studio.material.names[material]} · ${t.studio.viewer.detailHint}` : t.studio.viewer.hint;
+  const stillText = isDetail ? `${t.studio.material.names[material]} · ${t.studio.viewer.detailHint}` : isPosing ? t.toolbar.poseHint : t.studio.viewer.hint;
 
   return (
     <section aria-label={t.studio.viewer.stageLabel} aria-busy={isFitting} className="studio-stage flex min-h-[60vh] min-w-0 flex-1 flex-col lg:min-h-0">
-      <Garment3DToolbar isLive={live.isOn} isRunning={live.isManual} isPinning={isPinning} onSimulate={simulate} onStop={live.stop} onPinning={setIsPinning} onUnpin={() => live.link?.unpin()} />
+      <Garment3DToolbar isLive={live.isOn} isRunning={live.isManual} isPinning={isPinning} onSimulate={simulate} onStop={live.stop} onPinning={setIsPinning} onUnpin={() => live.link?.unpin()}
+        posing={{ isOn: isPosing, canPose, onToggle: () => setWantsPose(!wantsPose) }} />
       <div className="relative min-h-0 flex-1">
       <div className="absolute inset-0">
         <GarmentViewer
           scene={scene}
           live={live.link}
           isPinning={isPinning}
+          posing={isPosing && onMannequin ? { armPose: mannequin.armPose, onPose: (armPose) => onMannequin({ armPose }) } : null}
           pieceFabrics={pieceFabrics}
           pieceColours={pieceColours}
           look={look}
