@@ -123,7 +123,7 @@ AI reads style choices only, never geometry (CLAUDE.md rule).
 ## Phase B — 2D pattern window
 
 - [x] B1 **Transform pattern**: move, rotate (15° snap with Shift), scale, flip; numeric input.
-- [x] B2 (B2-HASH) **Edit pattern**: points (done, a9c9390) plus **segments** (move an edge), **curve points** (bend a segment), add or
+- [x] B2 (72872e7) **Edit pattern**: points (done, a9c9390) plus **segments** (move an edge), **curve points** (bend a segment), add or
       delete points, convert straight ↔ curve. Length readout while dragging; type an exact length.
 - [ ] B3 **Draw new pieces**: polygon (click points, Ctrl for curves), rectangle, ellipse, with numeric size. New pieces are
       free pieces (not drafted), simulated like any other.
