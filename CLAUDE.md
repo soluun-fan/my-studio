@@ -1,8 +1,9 @@
 # CLAUDE.md
 
-> **Current work (branch `clo-workflow`): the CLO studio plan.** Before anything else read `START-HERE.md` (the full brief,
-> rules and prompt), then `docs/research/clo-master-plan.md` (the checklist) and `docs/research/clo-progress.md` (what landed,
-> what is next). "Continue the plan" means: build the next unticked item there.
+> **Current work (branch `clo-workflow`): the CLO studio plan, two sessions in two lanes.** Before anything else read
+> `START-HERE.md` (rules, checks and each lane's prompt), then `docs/research/clo-master-plan.md` (the checklist and the lanes)
+> and your lane's log: `docs/research/clo-progress.md` (lane 1, studio) or `docs/research/clo-progress-engine.md` (lane 2,
+> engine). "Continue lane 1/2" means: build the next unticked item of that lane.
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
