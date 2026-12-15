@@ -16,6 +16,7 @@ import type { studio3dText } from "@/lib/i18n/en/studio3dText";
 import type { toolbarText } from "@/lib/i18n/en/toolbarText";
 import type { segmentText } from "@/lib/i18n/en/segmentText";
 import type { drawingText } from "@/lib/i18n/en/drawingText";
+import type { penText } from "@/lib/i18n/en/penText";
 import type { wizardText } from "@/lib/i18n/en/wizardText";
 import type { workbenchText } from "@/lib/i18n/en/workbenchText";
 
@@ -42,4 +43,5 @@ export type Dictionary = {
   fabricKit: typeof fabricKitText;
   segments: typeof segmentText;
   drawing: typeof drawingText;
+  pen: typeof penText;
 };
