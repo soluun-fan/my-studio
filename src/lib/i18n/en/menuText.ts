@@ -12,6 +12,7 @@ export const menuText = {
     "tool.dart": "Dart", "tool.notch": "Notch", "pattern.seamAllowance": "Seam allowance", "pattern.symmetric": "Symmetric pattern",
     "pattern.slashSpread": "Slash and spread", "pattern.pleats": "Fold pattern / pleats", "pattern.cutSew": "Cut and sew",
     "pattern.grading": "Grading", "pattern.measure": "Measure (2D)", "pattern.grainLine": "Grain line", "pattern.importDxf": "Import DXF…",
+    "pattern.marker": "Marker / cutting layout…",
     "sim.toggle": "Simulate / stop", "tool.move": "Select / move", "tool.pin": "Pin", "pins.remove": "Remove pins",
     "view.detail": "Fabric close-up", "view.explode": "Pieces apart", "view.front": "Front view", "view.side": "Side view", "view.back": "Back view",
     "sim.quality": "Simulation quality", "piece.freeze": "Freeze", "piece.deactivate": "Deactivate", "piece.solidify": "Solidify",

@@ -12,6 +12,7 @@ export const STUDIO_MENUS: { key: StudioMenuKey; entries: StudioMenuEntry[] }[] 
     { id: "tool.internalLine", shortcut: "G" }, { id: "tool.dart" }, { id: "tool.notch" },
     { id: "pattern.seamAllowance", separatorBefore: true }, { id: "pattern.symmetric" }, { id: "pattern.slashSpread" }, { id: "pattern.pleats" },
     { id: "pattern.cutSew" }, { id: "pattern.grainLine" }, { id: "pattern.grading" }, { id: "pattern.measure" }, { id: "pattern.importDxf" },
+    { id: "pattern.marker", separatorBefore: true },
     { id: "pattern.dimensions", separatorBefore: true }, { id: "pattern.zoomIn", shortcut: "+" }, { id: "pattern.zoomOut", shortcut: "-" },
     { id: "pattern.zoomFit", shortcut: "0" },
   ] },
