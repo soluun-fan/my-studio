@@ -118,6 +118,34 @@ What has landed from `clo-master-plan.md`, newest last, and what is next. Update
   "Layer" steps the selected piece out one layer (9 wraps to 0). Tests: projectFile, savedFabrics, editHistory. Browser-checked:
   Front set to layer 2, 3 mm → the redrape request carries them; Edit menu names the undo; no console errors.
 
+- **H1 Strain and stress maps mounted** (d7d5db3 on lane 2's d22504b, 2026-12-15). Fit map picker: Stretch, Strain, Fabric
+  limit, Stress, Pressure, each with a banded key (title, unit, five bands, six edge values; `FIT_MAP_SCALES`); a click reads
+  all five. Live cloth shows stretch only, as before. Tests: `tests/garment/fitMapKey.test.ts`. Browser-checked: strain and
+  stress maps and keys on the tee, no console errors. **Open question (lane 2):** on a relaxed jersey tee the strain map is
+  near the top band (≥ 10 %) over most of the front and sleeves; is that the cloth's real strain or does the scale need to be
+  wider for knits?
+
+- **I5 Marker window mounted** (ad50201 on lane 2's f0069a9, 2026-12-15). 2D Pattern menu "Marker / cutting layout…" opens
+  a dialog: fabric width (cm), shrinkage along and across the grain (%), nap / one-way (on by default for velvet, corduroy,
+  suede); the marker drawn to scale, length, efficiency, and the pieces too wide named. The rib-band rule is shared with
+  the yardage estimate (`withoutRibBands`). Tests: `tests/marker`. Browser-checked: tee at 150 cm → 93 cm, 63.8 %.
+
+- **D12 Outfits, part 1** (2ca77c4, 2026-12-15): state (`useOutfit`, up to three garments under the edited one, kept in
+  browser storage), undo ("outfit"), project file (`outfit`, optional, version stays 2), `wornAsEdited` (take one up to edit:
+  it swaps with the garment being edited), `outfitSchema` shared with the drape request. **Not done yet (next):** the
+  Object Browser list (add, fabric, in / out, remove, edit), passing `outfit` to `useDrapedGarment` (the body must then
+  come from `outfitWearer`, not `requestWearer`), drawing `DrapedGarment.outfit` (one model per garment, in its fabric),
+  the live cloth over it (`worn: wornOfParts`), and hiding the old "Underneath" picker while an outfit is worn.
+
+## Open issues (anyone may pick these up; write findings here or in your own log)
+
+- Live cloth: two dark dots show through the tee's chest while the coarser live cloth runs (the body's surface poking through);
+  not seen on the server drape. Seen during the D3 and B14 checks; not caused by them.
+- I3: the DXF and OBJ downloads are unit-tested but not yet tried as real downloads in a browser.
+- H1: strain map reads ≥ 10 % over most of a relaxed jersey tee (see above).
+- Lane 1 commits now end with a `Co-Authored-By: Claude …` line (owner's instruction, 2026-12-15), replacing the earlier
+  "never mention Claude" rule.
+
 ## Next (this session's line, owner's order 2026-12-15: what changes the screen first)
 
 1. B2 edit segments / curves, B3 draw new pieces. 3. A7 layouts.
