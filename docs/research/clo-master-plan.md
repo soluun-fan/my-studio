@@ -233,7 +233,7 @@ AI reads style choices only, never geometry (CLAUDE.md rule).
 
 ## Phase H — fit analysis
 
-- [ ] H1 **Strain map** (stretch in any direction) and **stress / pressure map**, CLO-style bands and legend. Keep
+- [x] H1 (engine d22504b; studio d7d5db3) **Strain map** (stretch in any direction) and **stress / pressure map**, CLO-style bands and legend. Keep
       `clothTightness` as it is (read docs/handoff-3d.md); add new maps next to it.
       - *Engine side landed* (lane 2, 2026-12-15): `clothStrainStress` (strain any way, stress N/m; statics along the grain),
         `ClothFit.strain` / `.stress`, `FIT_MAP_SCALES`. Left: the picker and banded key (lane 1).
@@ -250,7 +250,7 @@ AI reads style choices only, never geometry (CLAUDE.md rule).
       - *Engine side landed* (lane 2, 2026-12-15): `patternDxf` / `readPatternDxf` (AAMA / ASTM layers), `garmentObj` +
         `garmentMtl`. Left: the menu commands (lane 1), graded sizes.
 - [ ] I4 **Tech pack** (PDF): flats from the pattern, POM table, BOM (fabrics, trims, yardage), colourways, sewing notes.
-- [ ] I5 **Marker / nesting** for cutting: pieces laid on the fabric width, efficiency %, shrinkage allowance.
+- [x] I5 (engine f0069a9; studio ad50201) **Marker / nesting** for cutting: pieces laid on the fabric width, efficiency %, shrinkage allowance.
       - *Engine side landed* (lane 2, 2026-12-15): `layMarker` (single ply, pairs mirrored, folds opened, grain, nap,
         shrinkage, efficiency) and `MarkerSheet`. Left: the marker window (lane 1).
 
