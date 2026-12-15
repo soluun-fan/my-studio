@@ -58,7 +58,7 @@ export default function StudioWorkspace({ initialSpec, initialPrompt, initialLoo
   const studio = useStudioState(initialSpec, t.sewing);
   const analyzer = usePromptAnalyzer(studio.spec, studio.setSpec, initialPrompt);
   const canvasView = useCanvasView();
-  const exporter = usePatternExport(studio.pattern, garmentKind(studio.spec), t.pattern.print);
+  const exporter = usePatternExport(studio.pattern, garmentKind(studio.spec), t.studio.customize.kinds[garmentKind(studio.spec)], t.pattern.print);
   const theme = useTheme();
   const { viewMode, setViewMode } = useViewMode();
   const fabric = useFabricChoice(initialLook);

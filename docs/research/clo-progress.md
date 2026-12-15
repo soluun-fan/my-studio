@@ -165,7 +165,8 @@ What has landed from `clo-master-plan.md`, newest last, and what is next. Update
 - I3: browser-checked 2026-12-15 (Playwright, /studio, en): "Export DXF…" saves `uran-tee.dxf` (26 KB), which
   `readPatternDxf` reads back as front and back (fold lines), sleeve ×2 and neckband, each with cut and seam lines,
   grain and notches; "Export 3D garment (OBJ)" saves `T-shirt.obj` (14 628 vertices, 28 213 faces) and `T-shirt.mtl`,
-  whose four materials match the `usemtl` lines. Left: the two file names differ (`uran-tee` vs `T-shirt`); and the
+  whose four materials match the `usemtl` lines. The pattern downloads (DXF, SVG) are now named after the garment
+  like its 3D files, picture and video (`T-shirt.dxf`, rechecked in the browser). Left: the
   OBJ is two downloads in a row, which a normal Chrome may stop with its "download multiple files" prompt the first time.
 - H1: strain map reads ≥ 10 % over most of a relaxed jersey tee (see above).
 - Lane 1 commits now end with a `Co-Authored-By: Claude …` line (owner's instruction, 2026-12-15), replacing the earlier
