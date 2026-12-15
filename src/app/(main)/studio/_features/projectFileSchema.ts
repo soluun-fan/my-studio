@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { mannequinSettingsSchema } from "./mannequinSettingsSchema";
+import { pieceLayoutSchema } from "./pieceLayoutSchema";
 import { PROJECT_FILE } from "./projectFileSettings";
 import { savedDesignSchema } from "./savedDesignSchema";
 import { savedFabricsSchema } from "./savedFabricsSchema";
@@ -10,12 +11,15 @@ import { savedFabricsSchema } from "./savedFabricsSchema";
  */
 export const projectFileSchema = z.object({
   app: z.literal(PROJECT_FILE.app),
-  version: z.literal(PROJECT_FILE.version),
+  // Files from older studios open too: every field added since is optional.
+  version: z.number().int().min(1).max(PROJECT_FILE.version),
   name: z.string().trim().min(1).max(PROJECT_FILE.nameMax),
   savedAt: z.string(),
   design: savedDesignSchema,
   fabrics: savedFabricsSchema,
   avatar: mannequinSettingsSchema,
+  /** Since version 2: pieces moved, turned or flipped on the 2D sheet. */
+  layout: pieceLayoutSchema.nullable().optional().catch(null),
 });
 
 export type ProjectFile = z.infer<typeof projectFileSchema>;

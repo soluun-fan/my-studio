@@ -1,8 +1,9 @@
 import { useState } from "react";
 import type { RefObject } from "react";
-import { CANVAS_GAP_CM, CANVAS_PX_PER_CM } from "@/lib/constants";
+import { CANVAS_PX_PER_CM } from "@/lib/constants";
 import { useDictionary } from "@/lib/i18n/useDictionary";
-import type { DraftedPattern, GarmentSpec, MeasurementKey, PieceId, Point } from "@/types/pattern";
+import type { DraftedPattern, GarmentSpec, MeasurementKey, PieceId, PieceLayout, PiecePlacement, Point } from "@/types/pattern";
+import { sheetBoxOf } from "../_features/sheetBoxOf";
 import type { ExportMessageKey } from "../_features/usePatternExport";
 import { useElementWidth } from "../_features/useElementWidth";
 import { useScrollToPiece } from "../_features/useScrollToPiece";
@@ -10,12 +11,10 @@ import { usePatternCommands } from "../_features/usePatternCommands";
 import CanvasLegend from "./CanvasLegend";
 import type { FabricId } from "@/types/fabric";
 import FitNote from "./FitNote";
-import HemHandles from "./HemHandles";
 import Pattern2DToolbar from "./Pattern2DToolbar";
-import PointHandles from "./PointHandles";
 import type { PatternTool } from "./Pattern2DToolbar";
-import PatternPieceSvg from "@/components/pattern/PatternPieceSvg";
-import ScaleBar from "./ScaleBar";
+import PatternSheet from "./PatternSheet";
+import TransformPanel from "./TransformPanel";
 import ZoomControls from "./ZoomControls";
 
 type PatternCanvasProps = {
@@ -24,6 +23,8 @@ type PatternCanvasProps = {
   onMeasurement: (key: MeasurementKey, value: number) => void;
   /** Outline points dragged with the edit tool (null puts one back), and all of them put back. */
   points: { onMove: (piece: PieceId, point: string, offset: Point | null) => void; onReset: () => void };
+  /** Pieces moved, turned or flipped on the sheet with the transform tool, and pieces scaled. */
+  layout: { pieces: PieceLayout; onPlace: (piece: PieceId, placement: PiecePlacement | null) => void; onScale: (piece: PieceId, scale: number | null) => void };
   material: FabricId;
   svgRef: RefObject<SVGSVGElement | null>;
   message: ExportMessageKey | null;
@@ -51,7 +52,8 @@ export default function PatternCanvas(props: PatternCanvasProps) {
   const [tool, setTool] = useState<PatternTool>("select");
   usePatternCommands({ tool, setTool, hasMovedPoints: Boolean(props.spec.pointMoves), resetPoints: props.points.onReset, view });
   // 100% = the whole pattern fits the panel width; zoom buttons scale from there.
-  const fitScale = viewportWidth > 0 ? Math.min(CANVAS_PX_PER_CM, (viewportWidth - 48) / pattern.width) : CANVAS_PX_PER_CM;
+  const sheetWidth = sheetBoxOf(pattern, props.layout.pieces).width;
+  const fitScale = viewportWidth > 0 ? Math.min(CANVAS_PX_PER_CM, (viewportWidth - 48) / sheetWidth) : CANVAS_PX_PER_CM;
   const scale = fitScale * view.zoom;
 
   return (
@@ -60,31 +62,17 @@ export default function PatternCanvas(props: PatternCanvasProps) {
         hasMovedPoints={Boolean(props.spec.pointMoves)} onResetPoints={props.points.onReset} />
       <div className="relative flex min-h-0 flex-1 flex-col">
       <FitNote pattern={pattern} material={props.material} />
+      {tool === "transform" && (
+        <TransformPanel piece={selectedPiece} placement={selectedPiece ? props.layout.pieces[selectedPiece] : undefined}
+          pieceScale={selectedPiece ? props.spec.pieceScales?.[selectedPiece] ?? 1 : 1}
+          onPlace={(next) => selectedPiece && props.layout.onPlace(selectedPiece, next)}
+          onScale={(next) => selectedPiece && props.layout.onScale(selectedPiece, next)} />
+      )}
       <div ref={setViewport} className="dot-grid flex-1 overflow-auto">
         <div className="flex min-h-full w-max min-w-full items-center px-6 pt-16 pb-20">
-          <svg
-            ref={svgRef}
-            viewBox={`0 0 ${pattern.width} ${pattern.height}`}
-            width={pattern.width * scale}
-            height={pattern.height * scale}
-            role="img"
-            aria-label={t.studio.a11y.patternPieces}
-            className="mx-auto shrink-0 text-[color:var(--piece-stroke)]"
-          >
-            {pattern.pieces.map((piece) => (
-              <PatternPieceSvg
-                key={piece.id}
-                piece={piece}
-                showDimensions={view.showDimensions}
-                labels={t.pattern}
-                isSelected={piece.id === selectedPiece}
-                onSelect={() => onSelectPiece(piece.id)}
-              />
-            ))}
-            {tool === "edit" && <PointHandles pattern={pattern} pointMoves={props.spec.pointMoves} scale={scale} onPointMove={props.points.onMove} />}
-            {tool === "edit" && <HemHandles pattern={pattern} spec={props.spec} scale={scale} onMeasurement={props.onMeasurement} />}
-            <ScaleBar x={CANVAS_GAP_CM} y={pattern.height - 2.5} />
-          </svg>
+          <PatternSheet pattern={pattern} spec={props.spec} layout={props.layout.pieces} tool={tool} scale={scale} showDimensions={view.showDimensions}
+            svgRef={svgRef} selectedPiece={selectedPiece} onSelectPiece={onSelectPiece} onPlace={props.layout.onPlace}
+            onPointMove={props.points.onMove} onMeasurement={props.onMeasurement} />
         </div>
       </div>
       {message && (

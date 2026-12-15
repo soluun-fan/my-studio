@@ -6,7 +6,7 @@ import type { StudioMenuEntry, StudioMenuKey } from "@/types/studioCommands";
  */
 export const STUDIO_MENUS: { key: StudioMenuKey; entries: StudioMenuEntry[] }[] = [
   { key: "pattern2d", entries: [
-    { id: "tool.select", shortcut: "A" }, { id: "tool.edit", shortcut: "Z" }, { id: "tool.transform" }, { id: "tool.curvePoint", shortcut: "V" },
+    { id: "tool.select" }, { id: "tool.edit", shortcut: "Z" }, { id: "tool.transform", shortcut: "A" }, { id: "tool.curvePoint", shortcut: "V" },
     { id: "tool.addPoint", shortcut: "X" }, { id: "points.reset" },
     { id: "tool.polygon", shortcut: "H", separatorBefore: true }, { id: "tool.rectangle", shortcut: "S" }, { id: "tool.ellipse" },
     { id: "tool.internalLine", shortcut: "G" }, { id: "tool.dart" }, { id: "tool.notch" },
