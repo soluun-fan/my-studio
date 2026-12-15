@@ -11,6 +11,32 @@ Sources for CLO's feature set: `reports/CLO3D cloth garment and avatar engine.md
 `docs/research/clo3d-gap.md` (what differs), CLO's manual and feature pages (support.clo3d.com, clo3d.com/en/clo/features),
 CLO 2025.0–2025.2 release notes (Library window, keyframe animation, seamless blocking, knit swatch editor, notch grading).
 
+## The owner's CLO video: the end-to-end test of the whole plan
+
+The owner sent a long CLO screen recording (analysed in `reports/CLO3D cloth garment and avatar engine.md`, "What the video
+shows", with timestamps) plus screenshots of CLO's screen. When the phases are done, a user must be able to do **all of this in
+/studio, start to finish, with no workaround**; record it as a Playwright script (`scripts/` or `tests/e2e/`) and keep it passing:
+
+1. Screen as in the screenshots: Library on the left, 3D window and 2D window side by side, each with its toolbar on top,
+   Object Browser and Property Editor on the right, menu bar across the top, dark CAD theme.
+2. Draw four flat body panels (B3), mirror them with **Symmetric Pattern (with sewing)** (B7), sew them into a sleeveless top
+   (C1). Pieces stay flat 2D shapes; 3D form comes only from sewing and simulation.
+3. **Edit in 2D while 3D keeps running**: bend a curve, split a piece; the 3D garment updates in place without starting over.
+4. Set in sleeves: sewing threads fan from cap to armhole (C3); place pieces with arrangement points (C6).
+5. Stand collar: it first flops, then is made to stand: Strengthen as temporary starch, then Solidify, pins at the tips,
+   Bond / fusing on the collar (D2, D7, D8), fold angle and fold strength on its line (D4; also **Turned** seams and a
+   **variable fold angle** tapering along a line).
+6. Lower **particle distance on the selected sleeve and collar only** (D1); raise **additional collision thickness** on a piece
+   (D3).
+7. A sleeve wider than its cuff **gathers into puffed folds** when sewn to it (C2 M:N).
+8. A **belt through belt loops**, held with pins, with a higher **Layer** so it sits outside the jacket (D3, D8).
+9. Final simulation at fine particle distance (D1, "fitting" quality).
+10. Final render: fabric colour and texture, a printed graphic, buttons, red topstitch lines (F2, F4, G1, G3, I1).
+
+Also from the owner, on top of the video: real-looking **fabric textures** (F2), **fabric behaviour** that differs per fabric
+(F1, J), and **moving the mannequin's limbs** by dragging its joints (arms done; E1–E2 legs, torso, head, pose library).
+CLO advice from the same research: simulate without seam allowances (they resist folding); seam taping stops edges sagging.
+
 ## How every item is done
 
 1. Build it as data over the draft wherever it changes the pattern (as `spec.pointMoves` does), so re-drafting from
