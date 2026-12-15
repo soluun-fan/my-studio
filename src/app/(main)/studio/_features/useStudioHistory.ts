@@ -5,6 +5,7 @@ import type { FabricId, FabricLooks, FabricTuning } from "@/types/fabric";
 import type { MannequinSettings } from "@/types/garment3d";
 import type { GarmentSpec } from "@/types/pattern";
 import { editPartOf, type StudioSnapshot } from "./editPartOf";
+import type { SavedPieceLayout } from "./pieceLayoutSchema";
 import type { PickedDye } from "./savedDesignSchema";
 import { useEditHistory } from "./useEditHistory";
 import { useUndoShortcuts } from "./useUndoShortcuts";
@@ -18,16 +19,17 @@ type StudioParts = {
   restorePieces: (saved: { pieceFabrics: PieceFabrics; colours: Partial<Record<FabricId, string>> }) => void;
   looks: FabricLooks; restoreLooks: (looks: FabricLooks) => void;
   mannequin: MannequinSettings; restoreMannequin: (mannequin: MannequinSettings) => void;
+  layout: SavedPieceLayout | null; restoreLayout: (layout: SavedPieceLayout | null) => void;
 };
 
 /**
  * One undo history over every edit in the studio: the garment (style, size, moved points), its fabric with the physical
- * properties and look set by hand, fabric per piece, colours, and the avatar with its pose. Ctrl/Cmd+Z and Shift+Z or Ctrl+Y.
+ * properties and look set by hand, pieces moved on the 2D sheet, fabric per piece, colours, and the avatar with its pose. Ctrl/Cmd+Z and Shift+Z or Ctrl+Y.
  */
 export function useStudioHistory(parts: StudioParts) {
   const snapshot: StudioSnapshot = {
     spec: parts.spec, picked: parts.picked, material: parts.material, tuning: parts.tuning, pieceFabrics: parts.pieceFabrics,
-    colours: parts.colours, looks: parts.looks, mannequin: parts.mannequin,
+    colours: parts.colours, looks: parts.looks, mannequin: parts.mannequin, layout: parts.layout,
   };
   const restore = (saved: StudioSnapshot) => {
     parts.setSpec(saved.spec);
@@ -36,6 +38,7 @@ export function useStudioHistory(parts: StudioParts) {
     parts.restorePieces({ pieceFabrics: saved.pieceFabrics ?? {}, colours: saved.colours });
     parts.restoreLooks(saved.looks);
     parts.restoreMannequin(saved.mannequin);
+    parts.restoreLayout(saved.layout ?? null);
   };
   const history = useEditHistory(snapshot, restore, editPartOf);
   useUndoShortcuts(history.undo, history.redo);

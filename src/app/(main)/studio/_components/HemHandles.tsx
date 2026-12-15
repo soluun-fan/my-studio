@@ -2,18 +2,20 @@ import { useDictionary } from "@/lib/i18n/useDictionary";
 import { garmentKind } from "@/lib/pattern/garmentKind";
 import { hemHandle } from "@/lib/pattern/hemHandle";
 import { KIND_MEASUREMENT_FIELDS } from "@/lib/pattern/kindMeasurementFields";
-import type { DraftedPattern, GarmentSpec, MeasurementKey } from "@/types/pattern";
+import type { DraftedPattern, PieceLayout, GarmentSpec, MeasurementKey } from "@/types/pattern";
 import HemHandle from "./HemHandle";
 
 type HemHandlesProps = {
   pattern: DraftedPattern;
   spec: GarmentSpec;
   scale: number;
+  /** Pieces moved, turned or flipped on the sheet. */
+  layout: PieceLayout;
   onMeasurement: (key: MeasurementKey, value: number) => void;
 };
 
 /** One drag grip on each hem that a measurement sets (tee body and sleeve, skirt, trousers). */
-export default function HemHandles({ pattern, spec, scale, onMeasurement }: HemHandlesProps) {
+export default function HemHandles({ pattern, spec, scale, onMeasurement, layout }: HemHandlesProps) {
   const t = useDictionary();
   const kind = garmentKind(spec);
   const fields = KIND_MEASUREMENT_FIELDS[kind];
@@ -25,6 +27,7 @@ export default function HemHandles({ pattern, spec, scale, onMeasurement }: HemH
     return (
       <HemHandle
         key={piece.id}
+        placement={layout[piece.id]}
         piece={piece}
         at={handle.at}
         value={spec.measurements[handle.key]}

@@ -1,4 +1,5 @@
-import type { PatternPiece, Point } from "@/types/pattern";
+import type { PatternPiece, PiecePlacement, Point } from "@/types/pattern";
+import { placementTransform } from "../_features/placementTransform";
 import { useHemDrag } from "../_features/useHemDrag";
 
 type HemHandleProps = {
@@ -12,6 +13,8 @@ type HemHandleProps = {
   name: string;
   unit: string;
   label: string;
+  /** Where the piece was moved, turned or flipped on the sheet: the handle goes with it. */
+  placement?: PiecePlacement;
   onChange: (next: number) => void;
 };
 
@@ -22,12 +25,13 @@ const RADIUS_PX = 9, TEXT_PX = 12;
  * A grip at the middle of a piece's hem: drag it down or up and the measurement it stands for changes, the pattern redraws and
  * the live 3D cloth follows (as dragging a pattern edge does in CLO). UI only: `data-ui` keeps it out of saved SVG and print.
  */
-export default function HemHandle({ piece, at, value, min, max, scale, name, unit, label, onChange }: HemHandleProps) {
-  const { isDragging, handlers } = useHemDrag(value, min, max, scale, onChange);
+export default function HemHandle({ piece, at, value, min, max, scale, name, unit, label, onChange, placement }: HemHandleProps) {
+  const { isDragging, handlers } = useHemDrag(value, min, max, scale, onChange, placement);
   const { origin, bounds } = piece;
   const r = RADIUS_PX / scale, text = TEXT_PX / scale, arrow = r * 0.45;
   return (
-    <g data-ui="true" transform={`translate(${origin.x - bounds.minX + at.x} ${origin.y - bounds.minY + at.y})`}>
+    <g data-ui="true" transform={placementTransform(piece, placement)}>
+    <g transform={`translate(${origin.x - bounds.minX + at.x} ${origin.y - bounds.minY + at.y})`}>
       <g
         role="slider"
         tabIndex={0}
@@ -51,6 +55,7 @@ export default function HemHandle({ piece, at, value, min, max, scale, name, uni
           {`${name} ${value} ${unit}`}
         </text>
       )}
+    </g>
     </g>
   );
 }
