@@ -6,12 +6,14 @@ import type { DraftedPattern, GarmentKind } from "@/types/pattern";
 import { patternDxf } from "@/lib/dxf/patternDxf";
 import { downloadFile } from "@/lib/projects/downloadFile";
 import { downloadSvg } from "./downloadSvg";
+import { garmentFileName } from "./garmentFileName";
 import { exportTiledPdf } from "./exportTiledPdf";
 
 export type ExportMessageKey = keyof Dictionary["studio"]["exportMessages"];
 
-/** Holds the canvas <svg> ref and runs the SVG / DXF downloads and the A4 print export. Shows a short status message. */
-export function usePatternExport(pattern: DraftedPattern, kind: GarmentKind, printText: Dictionary["pattern"]["print"]) {
+/** Holds the canvas <svg> ref and runs the SVG / DXF downloads (named after the garment, `name`, as its 3D files are) and the A4
+ * print export. Shows a short status message. */
+export function usePatternExport(pattern: DraftedPattern, kind: GarmentKind, name: string, printText: Dictionary["pattern"]["print"]) {
   const svgRef = useRef<SVGSVGElement>(null);
   const [message, setMessageState] = useState<ExportMessageKey | null>(null);
   const hideTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -25,7 +27,7 @@ export function usePatternExport(pattern: DraftedPattern, kind: GarmentKind, pri
   const saveSvg = () => {
     if (!svgRef.current) return;
     try {
-      downloadSvg(svgRef.current, pattern, "uran-tee-pattern.svg");
+      downloadSvg(svgRef.current, pattern, garmentFileName(name, "svg"));
       setMessage("svgDone");
     } catch {
       setMessage("svgError");
@@ -38,7 +40,7 @@ export function usePatternExport(pattern: DraftedPattern, kind: GarmentKind, pri
   };
 
   // The pattern as the canvas shows it (hand edits and drawn pieces included), in mm for CAD programs (plan I3).
-  const saveDxf = () => downloadFile(patternDxf(pattern, kind), `uran-${kind}.dxf`, "application/dxf");
+  const saveDxf = () => downloadFile(patternDxf(pattern, kind), garmentFileName(name, "dxf"), "application/dxf");
 
   return { svgRef, message, saveSvg, savePdf, saveDxf };
 }
