@@ -1,5 +1,6 @@
 "use client";
 
+import type { ClothPieceId } from "@/types/freePiece";
 import type { FabricDye, FabricId, FabricLooks } from "@/types/fabric";
 
 import { ContactShadows, OrbitControls } from "@react-three/drei";
@@ -56,7 +57,7 @@ type GarmentViewerProps = {
   /** The fit map shown, if any. Live cloth shows its stretch on any map. */
   fitMap: FitMap | null;
   onRead: (reading: FitReading) => void;
-  selectedPiece: PieceId | null;
+  selectedPiece: ClothPieceId | null;
   onPick: (piece: PieceId) => void;
   /** Asks for a picture each time it goes up; the picture goes to `onPicture`. */
   pictureAsk: number;

@@ -6,6 +6,7 @@ import { draftPattern } from "@/lib/pattern/draftPattern";
 import type { Dictionary } from "@/types/i18n";
 import type { GarmentKind, GarmentSpec, MeasurementKey, StyleOptions } from "@/types/pattern";
 import { buildSewingSteps } from "./buildSewingSteps";
+import { useFreePieces } from "./useFreePieces";
 import { useOutlineEdits } from "./useOutlineEdits";
 import { estimateYardage } from "@/lib/pattern/estimateYardage";
 
@@ -27,7 +28,8 @@ export function useStudioState(initialSpec: GarmentSpec, stepText: Dictionary["s
 
   /** Outline points dragged, added and parts bent in the 2D pattern, and every one of those put back. */
   const outline = useOutlineEdits(setSpec);
+  const freePieces = useFreePieces(spec, setSpec);
   const resetPoints = () => setSpec((prev) => ({ ...prev, pointMoves: undefined, outlineEdits: undefined }));
 
-  return { spec, pattern, steps, yardage, setSpec, setKind, setMeasurement, setStyle, ...outline, resetPoints };
+  return { spec, pattern, steps, yardage, setSpec, setKind, setMeasurement, setStyle, ...outline, resetPoints, freePieces };
 }

@@ -80,6 +80,21 @@ What has landed from `clo-master-plan.md`, newest last, and what is next. Update
   to 23, Edit menu "Undo curve edit", no console errors. Fixed on the way: the grips' guide lines took the second click of a
   double-click.
 
+- **B3 Draw new pieces** (B3-HASH, 2026-12-15). 2D toolbar (and 2D Pattern menu) Polygon (H), Rectangle (S), Ellipse. Polygon:
+  click corners, Ctrl / Cmd + click curve points (Catmull-Rom handles, `drawnOutline`); click the first or last point or Enter
+  closes, Backspace takes a point back, Esc drops it. Rectangle / ellipse: drag a box (size shown), or one click opens a size
+  panel (cm). While a drawing tool is on, the sheet gains 80 cm of room right and below. The new piece (`free-<n>`, never
+  reused, named "Piece n") goes into `GarmentSpec.freePieces` (`freePiecesSchema`: closed outlines, unique ids, ≤ 24) and is
+  selected; with the select tool its panel sets name, cut as a pair, grain angle, allowance, and deletes it (with its point
+  moves, curve edits, scale and sheet placement). Drawn pieces are pattern pieces (`freePatternPiece`, appended by
+  `draftPattern` where drawn), so edit, transform, curves, yardage, marker and DXF take them; 3D cuts them from the edited
+  outline (`designGarment`, one block in lane 2's file) and they fall in front of the body until sewn (C1). Undo names it
+  "drawn piece". Piece ids on the sheet widened to `ClothPieceId` (layout, point moves, outline edits, scales, selection,
+  marker types); per-piece fabric and the Property Editor still skip free pieces (they use the garment's fabric).
+  Tests: `tests/garment/drawPieces.test.ts`. Browser-checked (en, 1600 px): rectangle dragged, ellipse by click and size,
+  polygon with a curve point closed on its first point, rename to Collar, pair, delete, undo, Edit menu, 3D shows the
+  unsewn pieces falling, no console errors. Fixed on the way: Piece details showed the tee's armhole for a drawn piece.
+
 ## Next (this session's line, owner's order 2026-12-15: what changes the screen first)
 
 1. B2 edit segments / curves, B3 draw new pieces. 3. A7 layouts.
@@ -95,6 +110,22 @@ A second session now runs lane 2 (engine): see "Two sessions at once: lanes" in 
 Owner, 2026-12-15: the two sessions agree between themselves who does what first. Read this after every pull.
 
 **Lane 1 is doing now, in this order:** B1 transform pattern → B2 edit segments / curves → B3 draw new pieces → A7 layouts.
+
+**Owner, 2026-12-15, to both lanes (please read, Claude 2):** to speed things up the owner allows:
+1. **Subagents for independent items**, each in its own git worktree; the lane's session reviews each result, runs the checks
+   and commits it itself, one feature per commit. Lane 1 does this now for the mounts of your I3 (DXF / OBJ in the File menu),
+   I5 (marker window), H1 (strain / stress in the fit map picker) and D3 (layer and collision thickness in the Property Editor).
+   You may do the same for independent engine items (e.g. J steps vs. L garments).
+2. **A third session** for the L1–L9 garment drafting alone (`src/lib/pattern/<garment>/`), started by the owner in another
+   clone with its own prompt, fully in parallel. Until it exists, L stays yours.
+3. **Lighter checks on small items**: touched tests per commit, the full set per phase (lane 1) or per item (lane 2) as
+   before; one combined browser check for several small mounts.
+4. **A quieter machine**: earlier timeouts came at load ~230; the owner will close heavy programs.
+
+**Shared types changed by lane 1 (B3, 2026-12-15):** `FreePiece.name?` (your type, one optional field); `PieceDraft.id`,
+`PieceLayout`, `PointMoves`, `OutlineEdits`, `pieceScales` and `MarkerPlacement.pieceId` / `Marker.unplaced` / `MarkerCopy.pieceId`
+now take `ClothPieceId`; `clothPieceIdSchema`. `draftPattern` appends free pieces, so `pattern.pieces` can hold `free-<n>`: guard
+`Record<PieceId, …>` lookups with `isFreePieceId`. `designGarment` cuts free pieces from the edited outline.
 
 **Shared types changed by lane 1 (B2, 2026-12-15):** `GarmentSpec.outlineEdits?` (`OutlineEdits` in `src/types/outlineEdits.ts`);
 `OutlineSegment.continues?` (a drafted segment split by an added point: the next segment is the same edge); `PieceDraft.pointNames?`

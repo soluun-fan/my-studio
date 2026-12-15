@@ -1,3 +1,4 @@
+import { isFreePieceId } from "@/lib/pattern/isFreePieceId";
 import { useCallback } from "react";
 import { useDictionary } from "@/lib/i18n/useDictionary";
 import type { UndraftedDetail } from "@/types/ai";
@@ -125,7 +126,7 @@ export default function StudioWorkspace({ initialSpec, initialPrompt, initialLoo
             <PatternCanvas
               pattern={studio.pattern}
               material={material} spec={studio.spec} onMeasurement={studio.setMeasurement}
-              points={{ onMove: studio.movePoint, onReset: studio.resetPoints, onAdd: studio.addPoint, onShape: studio.shapePart }}
+              points={{ onMove: studio.movePoint, onReset: studio.resetPoints, onAdd: studio.addPoint, onShape: studio.shapePart }} drawn={studio.freePieces}
               layout={{ pieces: pieceLayout.layout, onPlace: pieceLayout.place, onScale: (piece, scale) => setSpec((current) => withPieceScale(current, piece, scale)) }}
               svgRef={exporter.svgRef}
               message={exporter.message}
@@ -137,7 +138,7 @@ export default function StudioWorkspace({ initialSpec, initialPrompt, initialLoo
             {reference}
             {details && <PieceDetailPanel details={details} onClose={() => selection.selectPiece(null)} />}
           </LibraryDropZone>
-          <PropertyEditor material={material} dye={fabric.dye} tuning={physics.tuning} onMaterial={setMaterial} onProperty={physics.setProperty} onReset={physics.reset} pieces={{ selected: selection.selectedPiece, fabrics: pieceFabrics, onFabric: setPieceFabric, colours, onColour: setFabricColour }}
+          <PropertyEditor material={material} dye={fabric.dye} tuning={physics.tuning} onMaterial={setMaterial} onProperty={physics.setProperty} onReset={physics.reset} pieces={{ selected: selection.selectedPiece && !isFreePieceId(selection.selectedPiece) ? selection.selectedPiece : null, fabrics: pieceFabrics, onFabric: setPieceFabric, colours, onColour: setFabricColour }}
             looks={{ all: fabricLooks.looks, onChange: (key, value) => fabricLooks.setLook(material, key, value), onReset: () => fabricLooks.resetLook(material) }} />
         </div>
         <StudioStatusBar pattern={studio.pattern} yardage={studio.yardage} material={material} />

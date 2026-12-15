@@ -1,4 +1,6 @@
-import type { Dimension, DraftedPattern, PatternPiece, PieceId, Point } from "@/types/pattern";
+import { isFreePieceId } from "@/lib/pattern/isFreePieceId";
+import type { Dimension, DraftedPattern, PatternPiece, Point } from "@/types/pattern";
+import type { ClothPieceId } from "@/types/freePiece";
 
 export type PieceDetails = {
   piece: PatternPiece;
@@ -19,7 +21,7 @@ const shoelaceArea = (points: Point[]) =>
   }, 0)) / 2;
 
 /** Everything the detail panel shows for one piece, read from the drafted pattern (no new drafting maths). */
-export function pieceDetails(pattern: DraftedPattern, pieceId: PieceId | null): PieceDetails | null {
+export function pieceDetails(pattern: DraftedPattern, pieceId: ClothPieceId | null): PieceDetails | null {
   const piece = pattern.pieces.find((candidate) => candidate.id === pieceId);
   if (!piece) return null;
   const halfWidth = piece.bounds.maxX - piece.bounds.minX;
@@ -27,7 +29,7 @@ export function pieceDetails(pattern: DraftedPattern, pieceId: PieceId | null): 
   const seams: PieceDetails["seams"] =
     piece.id === "neckband"
       ? { kind: "neckline", length: pattern.necklineLength }
-      : pattern.sleeveCapLength > 0
+      : pattern.sleeveCapLength > 0 && !isFreePieceId(piece.id)
         ? { kind: "armholeAndCap", armhole: pattern.armholeLength, cap: pattern.sleeveCapLength }
         : { kind: "none" };
 

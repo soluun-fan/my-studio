@@ -1,3 +1,4 @@
+import { pieceLabel } from "@/lib/pattern/pieceLabel";
 import { fillTemplate } from "@/lib/i18n/fillTemplate";
 import type { Dictionary } from "@/types/i18n";
 import type { PatternPiece } from "@/types/pattern";
@@ -23,7 +24,7 @@ export default function PatternPieceSvg({ piece, showDimensions, labels, isSelec
         role: "button",
         tabIndex: 0,
         "aria-pressed": isSelected,
-        "aria-label": labels.pieces[piece.id],
+        "aria-label": pieceLabel(piece, labels.pieces),
         onClick: onSelect,
         onKeyDown: (event: React.KeyboardEvent) => {
           if (event.key === "Enter" || event.key === " ") onSelect();
@@ -51,7 +52,7 @@ export default function PatternPieceSvg({ piece, showDimensions, labels, isSelec
 
       <g fill="currentColor" textAnchor="middle">
         <text x={labelAt.x} y={labelAt.y} fontSize={2} fontWeight={700} letterSpacing={0.08}>
-          {labels.pieces[piece.id]}
+          {pieceLabel(piece, labels.pieces)}
         </text>
         <text x={labelAt.x} y={labelAt.y + 1.5} fontSize={0.95} fontWeight={600}>
           {labels.cut[piece.cut]}

@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { pieceIdSchema } from "./pieceIdSchema";
+import { clothPieceIdSchema } from "./clothPieceIdSchema";
 
 /** Furthest (cm) an added point or a handle may be moved, and how many points or shaped parts one piece may have. */
 const MOST_CM = 60, MOST = 64;
@@ -10,7 +10,7 @@ const few = (record: Record<string, unknown>) => Object.keys(record).length <= M
 
 /** Points added and parts bent or straightened by hand (`OutlineEdits`), checked wherever a spec comes in. */
 export const outlineEditsSchema = z.partialRecord(
-  pieceIdSchema,
+  clothPieceIdSchema,
   z.object({
     added: z.record(z.string().max(48), z.array(added).max(16)).refine(few).optional(),
     shapes: z.record(z.string().max(56), shape).refine(few).optional(),

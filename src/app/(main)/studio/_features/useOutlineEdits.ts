@@ -6,7 +6,8 @@ import { addedPointNameOf } from "@/lib/pattern/addedPointNameOf";
 import { addedPointPlaced } from "@/lib/pattern/addedPointPlaced";
 import { addedPointRemoved } from "@/lib/pattern/addedPointRemoved";
 import { draftPattern } from "@/lib/pattern/draftPattern";
-import type { GarmentSpec, PieceId, Point } from "@/types/pattern";
+import type { GarmentSpec, Point } from "@/types/pattern";
+import type { ClothPieceId } from "@/types/freePiece";
 import type { PartShape } from "@/types/outlineEdits";
 import { withPieceOutlineEdits } from "./withPieceOutlineEdits";
 import { withPointMoved } from "./withPointMoved";
@@ -17,17 +18,17 @@ import { withPointMoved } from "./withPointMoved";
  * clicked, and bend, straighten or reset a part. Each is one spec change, so one undo step.
  */
 export function useOutlineEdits(setSpec: Dispatch<SetStateAction<GarmentSpec>>) {
-  const movePoint = (piece: PieceId, point: string, offset: Point | null) => setSpec((prev) => {
+  const movePoint = (piece: ClothPieceId, point: string, offset: Point | null) => setSpec((prev) => {
     if (!addedPointNameOf(point)) return withPointMoved(prev, piece, point, offset);
     const own = prev.outlineEdits?.[piece];
     return withPieceOutlineEdits(prev, piece, offset ? addedPointMoved(own, point, offset) : addedPointRemoved(own, point));
   });
-  const addPoint = (piece: PieceId, partKey: string, along: number) => setSpec((prev) => {
+  const addPoint = (piece: ClothPieceId, partKey: string, along: number) => setSpec((prev) => {
     // The piece with its points moved but neither its outline edited nor its size scaled: what the edits are measured on.
     const base = draftPattern({ ...prev, outlineEdits: undefined, pieceScales: undefined }).pieces.find(({ id }) => id === piece);
     return base ? withPieceOutlineEdits(prev, piece, addedPointPlaced(base, prev.outlineEdits?.[piece], partKey, along)) : prev;
   });
-  const shapePart = (piece: PieceId, partKey: string, shape: PartShape | null) => setSpec((prev) => {
+  const shapePart = (piece: ClothPieceId, partKey: string, shape: PartShape | null) => setSpec((prev) => {
     const own = prev.outlineEdits?.[piece];
     const shapes = { ...own?.shapes };
     if (shape) shapes[partKey] = shape;

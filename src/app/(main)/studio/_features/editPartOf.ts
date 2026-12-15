@@ -18,8 +18,9 @@ const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b)
 
 /** What kind of edit turned `before` into `after`: the first part that differs, in the order a user would name it. */
 export function editPartOf(before: StudioSnapshot, after: StudioSnapshot): EditPart {
-  const { pointMoves: movedBefore, outlineEdits: editedBefore, measurements: sizeBefore, pieceScales: scaledBefore, ...styleBefore } = before.spec;
-  const { pointMoves: movedAfter, outlineEdits: editedAfter, measurements: sizeAfter, pieceScales: scaledAfter, ...styleAfter } = after.spec;
+  const { freePieces: drawnBefore, pointMoves: movedBefore, outlineEdits: editedBefore, measurements: sizeBefore, pieceScales: scaledBefore, ...styleBefore } = before.spec;
+  const { freePieces: drawnAfter, pointMoves: movedAfter, outlineEdits: editedAfter, measurements: sizeAfter, pieceScales: scaledAfter, ...styleAfter } = after.spec;
+  if (!same(drawnBefore, drawnAfter)) return "pieces";
   if (!same(movedBefore, movedAfter)) return "points";
   if (!same(editedBefore, editedAfter)) return "curves";
   if (!same(scaledBefore, scaledAfter) || !same(before.layout ?? null, after.layout ?? null)) return "transform";

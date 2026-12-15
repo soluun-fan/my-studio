@@ -3,8 +3,10 @@
 import type { StudioCommand, StudioCommandId } from "@/types/studioCommands";
 import { useRegisterCommands } from "./useRegisterCommands";
 
+type PatternTool = "select" | "transform" | "edit" | "polygon" | "rectangle" | "ellipse";
+
 type PatternWindow = {
-  tool: "select" | "transform" | "edit"; setTool: (tool: "select" | "transform" | "edit") => void;
+  tool: PatternTool; setTool: (tool: PatternTool) => void;
   hasMovedPoints: boolean; resetPoints: () => void;
   view: { showDimensions: boolean; toggleDimensions: () => void; canZoomIn: boolean; canZoomOut: boolean; zoomIn: () => void; zoomOut: () => void; resetZoom: () => void };
 };
@@ -17,6 +19,12 @@ export function usePatternCommands({ tool, setTool, hasMovedPoints, resetPoints,
     "tool.select": on(() => setTool("select"), true, tool === "select"),
     "tool.transform": on(() => setTool("transform"), true, tool === "transform"),
     "tool.edit": on(() => setTool("edit"), true, tool === "edit"),
+    // Curve points and added points are handled by the edit tool (its curve grips, double-click to add).
+    "tool.curvePoint": on(() => setTool("edit")),
+    "tool.addPoint": on(() => setTool("edit")),
+    "tool.polygon": on(() => setTool("polygon"), true, tool === "polygon"),
+    "tool.rectangle": on(() => setTool("rectangle"), true, tool === "rectangle"),
+    "tool.ellipse": on(() => setTool("ellipse"), true, tool === "ellipse"),
     "points.reset": on(resetPoints, hasMovedPoints),
     "pattern.dimensions": on(view.toggleDimensions, true, view.showDimensions),
     "pattern.zoomIn": on(view.zoomIn, view.canZoomIn),

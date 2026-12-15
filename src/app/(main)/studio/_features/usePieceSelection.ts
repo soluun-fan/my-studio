@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import type { PieceId } from "@/types/pattern";
+import type { ClothPieceId } from "@/types/freePiece";
 
 /**
  * Shared between the 3D garment and the 2D pattern.
@@ -9,10 +9,10 @@ import type { PieceId } from "@/types/pattern";
  * clicking a 2D piece only selects it.
  */
 export function usePieceSelection() {
-  const [selectedPiece, setSelectedPiece] = useState<PieceId | null>(null);
+  const [selectedPiece, setSelectedPiece] = useState<ClothPieceId | null>(null);
   const [isExploded, setIsExploded] = useState(false);
 
-  const clickGarmentPiece = (piece: PieceId) => {
+  const clickGarmentPiece = (piece: ClothPieceId) => {
     setSelectedPiece(piece);
     setIsExploded((exploded) => !exploded);
   };

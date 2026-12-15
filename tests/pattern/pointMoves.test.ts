@@ -8,10 +8,11 @@ import { applyGarmentKind } from "@/lib/pattern/applyGarmentKind";
 import { draftPattern } from "@/lib/pattern/draftPattern";
 import { edgeLength } from "@/lib/pattern/edgeLength";
 import { outlineVertices } from "@/lib/pattern/outlineVertices";
-import type { GarmentSpec, PieceId, PointMoves } from "@/types/pattern";
+import type { GarmentSpec, PointMoves } from "@/types/pattern";
+import type { ClothPieceId } from "@/types/freePiece";
 
-const pieceOf = (spec: GarmentSpec, id: PieceId) => draftPattern(spec).pieces.find((piece) => piece.id === id)!;
-const pointsOf = (spec: GarmentSpec, id: PieceId) => Object.fromEntries(outlineVertices(pieceOf(spec, id)).map((vertex) => [vertex.name, vertex.at]));
+const pieceOf = (spec: GarmentSpec, id: ClothPieceId) => draftPattern(spec).pieces.find((piece) => piece.id === id)!;
+const pointsOf = (spec: GarmentSpec, id: ClothPieceId) => Object.fromEntries(outlineVertices(pieceOf(spec, id)).map((vertex) => [vertex.name, vertex.at]));
 const moved = (spec: GarmentSpec, pointMoves: PointMoves): GarmentSpec => ({ ...spec, pointMoves });
 
 // CLO's Edit Pattern: outline points dragged in 2D, kept as offsets over the draft (2026-12-15).
