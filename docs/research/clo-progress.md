@@ -65,7 +65,7 @@ What has landed from `clo-master-plan.md`, newest last, and what is next. Update
   with two edges of one kind numbers them ("Side seam 1", "Side seam 2"), UI only (`segmentName`, `tests/garment/segmentName.test.ts`).
   Sleeve and band edges are untagged in the draft, so they read "Edge n"; tagging them would rename their points (saved point moves,
   3D seam lookup), so it waits for C1 sewing.
-  Part 3 (2026-12-15): `GarmentSpec.outlineEdits` (`src/types/outlineEdits.ts`, checked by `outlineEditsSchema`), applied after the
+  Part 3 (72872e7, 2026-12-15): `GarmentSpec.outlineEdits` (`src/types/outlineEdits.ts`, checked by `outlineEditsSchema`), applied after the
   point moves by `outlineEditedDraft`: points added on a drafted segment (`t` along it + an offset, so a re-draft keeps them) and
   parts bent (handles from the chord's thirds) or straightened. Added parts keep the edge tag and carry `continues`, so 3D still
   sews one edge (`taggedEdgeNames`, `pieceEdges`' positional names, `edgeEndIndex` for the cap length, pants rise and waistband:
