@@ -141,7 +141,11 @@ What has landed from `clo-master-plan.md`, newest last, and what is next. Update
 
 - Live cloth: two dark dots show through the tee's chest while the coarser live cloth runs (the body's surface poking through);
   not seen on the server drape. Seen during the D3 and B14 checks; not caused by them.
-- I3: the DXF and OBJ downloads are unit-tested but not yet tried as real downloads in a browser.
+- I3: browser-checked 2026-12-15 (Playwright, /studio, en): "Export DXF…" saves `uran-tee.dxf` (26 KB), which
+  `readPatternDxf` reads back as front and back (fold lines), sleeve ×2 and neckband, each with cut and seam lines,
+  grain and notches; "Export 3D garment (OBJ)" saves `T-shirt.obj` (14 628 vertices, 28 213 faces) and `T-shirt.mtl`,
+  whose four materials match the `usemtl` lines. Left: the two file names differ (`uran-tee` vs `T-shirt`); and the
+  OBJ is two downloads in a row, which a normal Chrome may stop with its "download multiple files" prompt the first time.
 - H1: strain map reads ≥ 10 % over most of a relaxed jersey tee (see above).
 - Lane 1 commits now end with a `Co-Authored-By: Claude …` line (owner's instruction, 2026-12-15), replacing the earlier
   "never mention Claude" rule.
