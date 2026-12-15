@@ -90,7 +90,7 @@ AI reads style choices only, never geometry (CLAUDE.md rule).
       `docs/research/reference/readWithGemini.ts.txt` (from the Uran codebase). Check each provider's current free limits and
       model ids on its own pricing page first. Add the key names to `.env.example`; never read `.env*`.
       Tests: the fallback order with mocked readers; a bad answer is rejected by the schema.
-- [ ] P2 **Colours and print from the photo**, sampled in the browser (no AI, no upload): main colour, second colour,
+- [x] P2 (60b68c2) **Colours and print from the photo**, sampled in the browser (no AI, no upload): main colour, second colour,
       plain or printed. Port from `docs/research/reference/photoFabricColours.ts.txt`. Fills the dye and the per-piece colours.
 - [ ] P3 **Photo → garment flow** in the studio: upload or drop a photo → style read (P1) → colours (P2) → pattern drafted
       from the saved measurements → 3D shown at once in the **browser's live cloth** (free: runs on the visitor's computer).
