@@ -207,7 +207,7 @@ Lane 2 of `clo-master-plan.md` ("Two sessions at once: lanes"). Newest last. Upd
   stage uses the cut size. Test `tests/garment/shrinkage.test.ts`: corners and mass; schema; the regular tee's front set to 90 %
   along the grain hangs at 0.927 of its cut length (median warp; 1.016 plain, its weight stretching it).
 
-- **D2 Freeze and Deactivate per piece, engine side** (D2 commit, 2026-12-15). `PieceContact.state`: `frozen` (CLO's Freeze)
+- **D2 Freeze and Deactivate per piece, engine side** (fb29bfb, 2026-12-15). `PieceContact.state`: `frozen` (CLO's Freeze)
   holds the piece where it is, with no mass to move, while the rest of the cloth still meets it (`pieceDrapeState`, used by
   `prepareFall` and `LiveCloth.changeFabric`); `off` (Deactivate) leaves its triangles out of the cloth (`clothOf`'s `isUsed`), so
   nothing meets it and its points stay where they were. In the live cloth Freeze changes at once; Off takes effect at the next
@@ -217,7 +217,7 @@ Lane 2 of `clo-master-plan.md` ("Two sessions at once: lanes"). Newest last. Upd
   pass a substep already holds jersey about as stiff as the solver can, so the stiffer springs changed nothing, and on the arm the
   body's push beat the limit (90th-percentile stretch 9 %, plain 11 %). A rigid piece needs J1's extra passes; taken out.
 
-- **D10 tapes and H3 ease table, engine side** (this commit, 2026-12-15). `garmentGirthAt(parts, y)`: a taut tape round the
+- **D10 tapes and H3 ease table, engine side** (95a22c0, 2026-12-15). `garmentGirthAt(parts, y)`: a taut tape round the
   draped garment's trunk pieces at a height (sleeves left out); `bodyGirthAt(mannequin, y)`: round the avatar's trunk (legs below
   the crotch), never the arms; both the convex hull of the section, as a tape spans hollows (`girthAt`). `easeTable(parts,
   mannequin)`: bust, waist and hip from the avatar's landmarks, body and garment in cm and the ease between (`EaseRow`,
