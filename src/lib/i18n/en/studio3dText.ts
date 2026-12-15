@@ -31,9 +31,10 @@ export const studio3dText = {
   },
   easeTable: {
     title: "Ease table",
-    hint: "The garment's room over the body: girths from the draft (before points moved by hand), the body's from the avatar as built.",
+    hint: "The garment's room over the body: girths from the draft (before points moved by hand), the body's from the avatar as built. The last column tapes the finished drape on the avatar.",
     level: "Where", body: "Body", garment: "Garment", ease: "Ease", share: "Ease %",
     levels: { bust: "Bust / chest", waist: "Waist", hip: "Hip", hem: "Hem (on the hip)", upperArm: "Upper arm", neck: "Neck" },
+    draped: "Ease as draped",
     measuring: "Measuring the avatar…",
     close: "Close",
   },
