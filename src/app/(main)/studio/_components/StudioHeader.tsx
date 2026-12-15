@@ -11,8 +11,14 @@ import { useDictionary } from "@/lib/i18n/useDictionary";
 import type { ViewMode } from "@/types/garment3d";
 import type { Locale } from "@/types/i18n";
 import type { MenuSpec } from "@/types/workspace";
+import type { HistoryControls } from "../_features/editHistoryStep";
+import { editMenu } from "../_features/editMenu";
+import { fileMenu } from "../_features/fileMenu";
+import type { useProjectFile } from "../_features/useProjectFile";
 import type { SaveStatus as Status } from "../_features/useDesignAutosave";
+import ProjectNotice from "./ProjectNotice";
 import SaveStatus from "./SaveStatus";
+import UndoRedoButtons from "./UndoRedoButtons";
 import ViewModeToggle from "./ViewModeToggle";
 
 type StudioHeaderProps = {
@@ -20,6 +26,8 @@ type StudioHeaderProps = {
   locale: Locale;
   isDark: boolean;
   saveStatus: Status;
+  history: HistoryControls;
+  project: ReturnType<typeof useProjectFile>;
   viewMode: ViewMode;
   onViewMode: (mode: ViewMode) => void;
   onToggleTheme: () => void;
@@ -31,12 +39,13 @@ type StudioHeaderProps = {
 /** Tee studio menu bar: Project / View / Export menus, the 3D · Pattern · Both switch, export buttons. */
 export default function StudioHeader(props: StudioHeaderProps) {
   const router = useRouter();
-  const studio = useDictionary().studio;
+  const dictionary = useDictionary(), studio = dictionary.studio;
   const t = studio.header;
   const m = studio.menus;
   const { onPrint } = props;
   const menus: MenuSpec[] = [
-    { label: m.project, items: [{ label: m.home, onSelect: () => router.push("/") }, { label: m.dressStudio, onSelect: () => router.push("/dress") }] },
+    fileMenu(props.project, dictionary.project, [{ label: m.home, onSelect: () => router.push("/") }, { label: m.dressStudio, onSelect: () => router.push("/dress") }]),
+    editMenu(props.history, dictionary.history),
     {
       label: m.view,
       items: [
@@ -60,6 +69,8 @@ export default function StudioHeader(props: StudioHeaderProps) {
   const right = (
     <>
       <Link href="/studio?construction=ruffle" className="rounded-md border border-line px-2 py-1 text-[12px] text-ink hover:bg-surface-2">{studio.construction.title}</Link>
+      <ProjectNotice notice={props.project.notice} onDismiss={props.project.dismissNotice} />
+      <UndoRedoButtons history={props.history} />
       <SaveStatus status={props.saveStatus} />
       <ToolButton label={props.isDark ? t.light : t.dark} onClick={props.onToggleTheme}>
         {props.isDark ? <Sun className="size-4" aria-hidden /> : <Moon className="size-4" aria-hidden />}
