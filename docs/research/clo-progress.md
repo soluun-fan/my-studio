@@ -39,4 +39,4 @@ What has landed from `clo-master-plan.md`, newest last, and what is next. Update
 ## Parallel work
 
 A second session now runs lane 2 (engine): see "Two sessions at once: lanes" in `clo-master-plan.md` and its own log,
-`clo-progress-engine.md`. This session is lane 1 (studio); skip lane 2's items (P1, P2, F1, F6, B14 engine, I3, I5, H1, D3, J).
+`clo-progress-engine.md`. This session is lane 1 (studio); skip lane 2's items (P1, P2, F1, F8, F6, L drafting, B14 engine, I3, I5, H1, D3, D12, J).
