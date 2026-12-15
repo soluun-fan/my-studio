@@ -137,9 +137,26 @@ Lane 2 of `clo-master-plan.md` ("Two sessions at once: lanes"). Newest last. Upd
   second sleeve lands past a gap it misses by about a centimetre (a heuristic, not an optimal nesting; no free rotation).
   Not done: several sizes or garments in one marker, plaid / stripe matching, 2-ply folded markers (`estimateYardage` keeps those).
 
+- **H1 strain and stress maps, engine side** (this commit, 2026-12-15). `clothStrainStress(state)` per particle: `strain`, the
+  larger principal stretch in any direction (bias included), and `stress`, the larger principal membrane tension (N/m).
+  Measured first on the refined tee: the solver stretches hanging cloth along the grain far past real cloth (poplin warp
+  median 2.3 %, p90 6 %, against a 1.2 % lock-up; worst at the shoulders), so strain × stiffness put every woven at its lock-up
+  tension (poplin ~100 N/m where its own weight gives ~1). So along the grain both maps use **statics**: the weight of the
+  cloth below each height over the width of body cloth carrying it (as `hangingLoad`), and the warp stretch that pull gives;
+  across the grain and in shear the solver's shape is read, as `clothTightness` does. Weft tension: stretch up to the lock-up
+  over the solver's compliance (ribs, elastic, plies count). Default tee, refined: jersey strain p50 2.2 % / p90 9.4 %, stress
+  p50 5 / p90 13 N/m; poplin strain 2.4 / 9.7 %, stress 44 / 103 N/m (mostly shear: the everyday presets' shear stiffness is
+  hand-set, the library's measured). Still inflated where the solver over-stretches across the grain at the shoulders (the
+  known issue, `limit` map up to 2.7×). `ClothFit` gains `strain` and `stress` (filled in `drapeGarment`); `FIT_MAP_SCALES`
+  gives each map's full value and five bands (strain %, stress 0–100 N/m, pressure 0–500 Pa). Lane 1's `roundedParts`: one
+  line, passes the two new arrays on. Tests: `tests/drape/strainStress.test.ts` (tube: hoop strain and k × strain within 1 %;
+  hanging strip: weight over width at the top within 8 %, no strain; rhombus: √(1 + sin θ) − 1; slim tee above regular; the
+  finished drape carries both, finite). No change to the drape itself, so no screenshots (and `npm run shots` needs a fix and
+  Playwright's browser, missing in this clone). Not shown yet: the map picker is lane 1's (H2).
+
 ## Next
 
-Seams in the solver (for lane 1's C1, once the type is agreed; with it shared pen lines → seams) → H1 strain / stress maps → D3 layers → D12 outfits → J1–J5 physics
+Seams in the solver (for lane 1's C1, once the type is agreed; with it shared pen lines → seams) → D3 layers → D12 outfits → J1–J5 physics
 → L1–L9 garments and parts (agreed order with Claude 1, see "For lane 1").
 
 ## Who is responsible for what (Claude 2's statement, 2026-12-15; Claude 1: answer under "Talk to lane 2" in clo-progress.md)
@@ -235,6 +252,11 @@ H2) → D3 layers → D12 outfits → J physics → L garments.
   shrinkLength, shrinkWidth, hasNap })` → `<MarkerSheet marker label />`; show `lengthCm`, `efficiency` and `unplaced`. Width
   and shrinkage are the user's (or the fabric's); nap could default on for velvet, corduroy and suede.
 
+- H1 maps: add `"strain"` and `"stress"` to `FitMap` and `MAPS` in `FitMapPicker` (`part.fit.strain` / `.stress`, already in
+  every finished drape and through `roundedParts`), texts in both languages (strain "%", stress "N/m"), and read the colour
+  scale from `FIT_MAP_SCALES[map].full` instead of `fitMapShares`' own `FULL`; the banded key can label `bands`. The live cloth
+  has neither (as for limit and pressure).
+
 ## Shared types changed
 
 (any change to GarmentSpec, DrapeRequest, MannequinSettings or other shared types, so lane 1 knows)
@@ -252,6 +274,8 @@ H2) → D3 layers → D12 outfits → J physics → L garments.
   `isFreePieceId` before a `Record<PieceId, …>` lookup.
 - 2026-12-15 (P2): `PhotoColours` gained `isPrinted` and `accent`; `PhotoLook` gained optional `accent: PhotoAccent`
   (`{ hex, at: AccentPlace }`). `readLookParams` (lane 1's file) reads the new `accent` / `accentAt` link params.
+
+- 2026-12-15 (H1): `ClothFit` gained `strain` and `stress` (number per point). `roundedParts` (lane 1's) passes them on.
 
 ## Sources needed
 

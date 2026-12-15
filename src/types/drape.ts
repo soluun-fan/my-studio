@@ -38,7 +38,7 @@ export type DrapedPart = Pick<GarmentPart, "key" | "pieceId" | "finish" | "offse
  * How the garment fits at each point, for the fit maps: stretch across the grain (round body, arm or leg; 0.05 is 5%), the larger
  * stretch of the two grains as a share of what the fabric allows (1 at its limit), and how hard the cloth presses on the body (Pa).
  */
-export type ClothFit = { stretch: number[]; limit: number[]; pressure: number[] };
+export type ClothFit = { stretch: number[]; limit: number[]; pressure: number[]; /** Largest stretch any way (H1). */ strain: number[]; /** Largest membrane tension, N/m (H1). */ stress: number[] };
 
 /** `under`: the pieces of the garment worn underneath, draped first. */
 export type DrapedGarment = { parts: DrapedPart[]; under?: DrapedPart[] };

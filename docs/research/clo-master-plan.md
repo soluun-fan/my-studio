@@ -231,6 +231,8 @@ AI reads style choices only, never geometry (CLAUDE.md rule).
 
 - [ ] H1 **Strain map** (stretch in any direction) and **stress / pressure map**, CLO-style bands and legend. Keep
       `clothTightness` as it is (read docs/handoff-3d.md); add new maps next to it.
+      - *Engine side landed* (lane 2, 2026-12-15): `clothStrainStress` (strain any way, stress N/m; statics along the grain),
+        `ClothFit.strain` / `.stress`, `FIT_MAP_SCALES`. Left: the picker and banded key (lane 1).
 - [ ] H2 **Fit map** (tight / loose / ok), **contact points** shown as dots.
 - [ ] H3 **Ease table**: garment minus body at bust, waist, hip, etc.
 
