@@ -167,6 +167,13 @@ What has landed from `clo-master-plan.md`, newest last, and what is next. Update
   0.5 cm steps. Browser-checked: "8.00 in · 7.48 in" while dragging, offset +7.5, +0.5, status bar "in", no console errors.
   Left: inches in every other label (status checks, Size tab, panels, point offset readout), simulation quality default.
 
+- **A6 Property Editor follows the selection, part 1** (5d14844, 2026-12-15). `SelectionSection` at the top of the Property
+  Editor: the garment (kind, fabric, chest, length) with nothing selected, the piece (cut, size, fabric used), or the edge picked
+  with the edit tool (piece, name, length, straight/curved). The picked edge (`PickedSegment`, now in `types/outlineEdits.ts`)
+  lives in `usePieceSelection` beside the piece. Browser-checked: nothing → T-shirt/Cotton jersey/96/70 cm; BACK → cut on fold,
+  57.4 × 73.8 cm, 0.37 m²; Shoulder of BACK → 13.0 cm, straight; no console errors. Left: internal lines, seams, trims, avatar
+  and joints get their rows when those items land (B, C, E, G); multi-select with A8.
+
 ## Open issues (anyone may pick these up; write findings here or in your own log)
 
 - ~~Live cloth: two dark dots through the tee's chest~~ fixed 2026-12-15: they were the female body's bust points, up to
