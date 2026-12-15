@@ -1,4 +1,4 @@
-import { useCallback } from "react";
+import { type CSSProperties, useCallback } from "react";
 import { useDictionary } from "@/lib/i18n/useDictionary";
 import type { UndraftedDetail } from "@/types/ai";
 import type { PhotoLook } from "@/types/fabric";
@@ -30,7 +30,8 @@ import { useStudioHistory } from "../_features/useStudioHistory";
 import { useWorkspaceCommands } from "../_features/useWorkspaceCommands";
 import { useStudioState } from "../_features/useStudioState";
 import { useTheme } from "@/lib/theme/useTheme";
-import { useViewMode } from "../_features/useViewMode";
+import { useWorkspaceLayout } from "../_features/useWorkspaceLayout";
+import SplitHandle from "./SplitHandle";
 import GarmentPanel from "./GarmentPanel";
 import LibraryDropZone from "./LibraryDropZone";
 import StudioMeasureDialog from "./StudioMeasureDialog";
@@ -60,7 +61,7 @@ export default function StudioWorkspace({ initialSpec, initialPrompt, initialLoo
   const canvasView = useCanvasView();
   const exporter = usePatternExport(studio.pattern, garmentKind(studio.spec), t.studio.customize.kinds[garmentKind(studio.spec)], t.pattern.print);
   const theme = useTheme();
-  const { viewMode, setViewMode } = useViewMode();
+  const layout = useWorkspaceLayout(), { viewMode } = layout;
   const fabric = useFabricChoice(initialLook);
   const photo = useStudioPhoto(showPhoto);
   const { material, setMaterial } = fabric;
@@ -99,22 +100,22 @@ export default function StudioWorkspace({ initialSpec, initialPrompt, initialLoo
           isDark={theme.isDark}
           saveStatus={saveStatus}
           history={history} project={project}
-          viewMode={viewMode}
-          onViewMode={setViewMode}
+          layout={layout}
           onToggleTheme={theme.toggleTheme}
           onDownloadSvg={exporter.saveSvg}
           onDownloadDxf={exporter.saveDxf}
           onPrint={exporter.savePdf}
         />
-        <div className="flex flex-1 flex-col-reverse lg:grid lg:min-h-0 lg:grid-cols-[320px_minmax(0,1fr)_272px]">
-          <StudioSidebar spec={studio.spec} steps={studio.steps} yardage={studio.yardage} material={material} mannequin={mannequin}
+        <div className="flex flex-1 flex-col-reverse lg:grid lg:min-h-0" style={{ gridTemplateColumns: `${layout.showLibrary ? "320px " : ""}minmax(0,1fr)${layout.showProperties ? " 272px" : ""}` }}>
+          {layout.showLibrary && <StudioSidebar spec={studio.spec} steps={studio.steps} yardage={studio.yardage} material={material} mannequin={mannequin}
             onMaterial={setMaterial} onMannequin={changeMannequin} onResetAvatar={resetAvatar}
             onSizeToAvatar={({ bust, waist, hip }) => setSpec((current) => ({ ...current, measurements: { ...current.measurements, chest: bust, waist, hip } }))}
             look={look} onLook={setLook} dye={fabric.dye} colourways={fabric.colourways} analyzer={analyzer} wearer={body.profile?.wearer ?? null}
             onKind={studio.setKind} onMeasurement={studio.setMeasurement} onOpenMeasureDialog={body.openDialog} onStyle={studio.setStyle}
-            onDye={fabric.changeDye} library={library} />
+            onDye={fabric.changeDye} library={library} />}
           <LibraryDropZone onLoad={library.load} className="relative flex flex-col lg:min-h-0 lg:flex-row lg:divide-x lg:divide-line">
-            {viewMode !== "pattern" && <GarmentPanel mannequin={mannequin} onMannequin={changeMannequin} look={look} material={material} spec={studio.spec} dye={fabric.dye} tuning={physics.tuning} pieceFabrics={pieceFabrics} pieceContacts={contacts.pieceContacts} pieceColours={colours} fabricLooks={fabricLooks.looks} selection={selection} pieceFlags={flags.flags} outfit={outfit.outfit.length > 0 ? outfit.outfit : undefined} penTarget={{ addAll: studio.freePieces.addAll, sheetRight: studio.pattern.width }} />}
+            {viewMode !== "pattern" && <div style={{ "--split": `${layout.split * 100}%` } as CSSProperties} className={`flex min-w-0 flex-col lg:min-h-0 ${viewMode === "split" ? "flex-1 lg:shrink-0 lg:grow-0 lg:basis-(--split)" : "flex-1"}`}><GarmentPanel mannequin={mannequin} onMannequin={changeMannequin} look={look} material={material} spec={studio.spec} dye={fabric.dye} tuning={physics.tuning} pieceFabrics={pieceFabrics} pieceContacts={contacts.pieceContacts} pieceColours={colours} fabricLooks={fabricLooks.looks} selection={selection} pieceFlags={flags.flags} outfit={outfit.outfit.length > 0 ? outfit.outfit : undefined} penTarget={{ addAll: studio.freePieces.addAll, sheetRight: studio.pattern.width }} /></div>}
+            {viewMode === "split" && <SplitHandle split={layout.split} label={t.studio.header.split} onSplit={layout.setSplit} />}
             <PatternCanvas
               pattern={studio.pattern}
               material={material} spec={studio.spec} onMeasurement={studio.setMeasurement}
@@ -130,10 +131,10 @@ export default function StudioWorkspace({ initialSpec, initialPrompt, initialLoo
             {reference}
             {details && <PieceDetailPanel details={details} onClose={() => selection.selectPiece(null)} />}
           </LibraryDropZone>
-          <PropertyEditor browser={{ pieces: <PieceList pieces={studio.pattern.pieces} selected={selection.selectedPiece} onSelect={selection.selectPiece} flags={flags.flags} onHide={flags.toggleHidden} onLock={flags.toggleLocked} onRename={(id, name) => studio.freePieces.change(id as FreePieceId, { name })} />,
+          {layout.showProperties && <PropertyEditor browser={{ pieces: <PieceList pieces={studio.pattern.pieces} selected={selection.selectedPiece} onSelect={selection.selectPiece} flags={flags.flags} onHide={flags.toggleHidden} onLock={flags.toggleLocked} onRename={(id, name) => studio.freePieces.change(id as FreePieceId, { name })} />,
             colourways: <ColourwayList dyes={fabric.colourways.dyes} shown={fabric.colourways.shown} canAdd={fabric.colourways.canAdd} onShow={fabric.colourways.show} onAdd={fabric.colourways.add} onRemove={fabric.colourways.remove} />, garments: <OutfitSection edited={studio.spec} outfit={outfit.outfit} canAdd={outfit.canAdd} onAdd={(kind) => outfit.add(kind, studio.spec)} onFabric={outfit.setFabric}
             onMove={outfit.move} onRemove={outfit.remove} onEdit={(index) => history.apply(wornAsEdited(history.snapshot, index), "outfit")} /> }} material={material} dye={fabric.dye} tuning={physics.tuning} onMaterial={setMaterial} onProperty={physics.setProperty} onReset={physics.reset} pieces={{ selected: selection.selectedPiece, drawn: studio.spec.freePieces, fabrics: pieceFabrics, onFabric: setPieceFabric, contacts: contacts.pieceContacts, onContact: contacts.setPieceContact, colours, onColour: setFabricColour }}
-            looks={{ all: fabricLooks.looks, onChange: (key, value) => fabricLooks.setLook(material, key, value), onReset: () => fabricLooks.resetLook(material) }} />
+            looks={{ all: fabricLooks.looks, onChange: (key, value) => fabricLooks.setLook(material, key, value), onReset: () => fabricLooks.resetLook(material) }} />}
         </div>
         <StudioStatusBar pattern={studio.pattern} yardage={studio.yardage} material={material} />
       </div>
