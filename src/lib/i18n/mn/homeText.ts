@@ -85,7 +85,6 @@ export const homeText: Dictionary["home"] = {
     primary: "Бүтээж эхлэх",
   },
   footer: {
-    tagline: "Таны хэмжээгээр зурсан эсгүүрийг бүтээж, 3D‑ээр тааруулж, хэвлэ.",
     productTitle: "Бүтээгдэхүүн",
     learnTitle: "Мэдээлэл",
     tee: "Подволкны студи",
