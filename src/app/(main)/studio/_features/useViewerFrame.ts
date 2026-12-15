@@ -1,0 +1,24 @@
+"use client";
+
+import { useMemo } from "react";
+import type { MannequinKind, ViewerFrame } from "@/types/garment3d";
+import type { ArmJoints } from "@/types/mannequin";
+import type { GarmentSpec } from "@/types/pattern";
+import { armReach } from "./armReach";
+import { framedWithArms } from "./framedWithArms";
+import { garmentFrame } from "./garmentFrame";
+
+/**
+ * What the viewer's camera frames: the garment (and one worn under it, framed together) on this mannequin, grown to take in
+ * arms posed by hand (`posedArms`, null when the arms keep their preset pose).
+ */
+export function useViewerFrame(spec: GarmentSpec, below: GarmentSpec | undefined, kind: MannequinKind, posedArms: ArmJoints[] | null): ViewerFrame {
+  const reach = posedArms ? armReach(posedArms) : null;
+  const [halfWidth, topY] = reach ? [reach.halfWidth, reach.topY] : [0, -Infinity];
+  return useMemo(() => {
+    const own = garmentFrame(spec, kind);
+    const under = below ? garmentFrame(below, kind) : null;
+    const both = under ? { ...own, bottomY: Math.min(own.bottomY, under.bottomY), width: Math.max(own.width, under.width) } : own;
+    return framedWithArms(both, { halfWidth, topY });
+  }, [spec, below, kind, halfWidth, topY]);
+}

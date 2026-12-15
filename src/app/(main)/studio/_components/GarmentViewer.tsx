@@ -15,11 +15,11 @@ import type { CameraView, FitMap, FitReading, MannequinLook, MannequinSettings }
 import type { MannequinMesh } from "@/types/mannequin";
 import type { GarmentSpec, PieceId } from "@/types/pattern";
 import { cameraPosition } from "../_features/cameraPosition";
-import { garmentFrame } from "../_features/garmentFrame";
 import { handlesFirst } from "../_features/handlesFirst";
 import type { LiveClothLink } from "../_features/LiveClothLink";
 import { useFabricTextures } from "../_features/useFabricTextures";
 import { usePieceTextures } from "../_features/usePieceTextures";
+import { useViewerFrame } from "../_features/useViewerFrame";
 import CameraRig from "./CameraRig";
 import DepthShading from "./DepthShading";
 import PictureFrame from "./PictureFrame";
@@ -71,14 +71,9 @@ export default function GarmentViewer(props: GarmentViewerProps) {
   const { garment } = scene;
   const { spec, body } = live?.request ?? scene;
   // With a garment underneath, both are on the mannequin that one needs (trousers need legs), and framed together.
-  const { display, kind, gender, pose, height } = live?.request.wearer.mannequin ?? (scene.under ? wearerOf(scene.under.spec, scene.mannequin).mannequin : scene.mannequin);
-  const below = live ? undefined : scene.under?.spec;
-  const frame = useMemo(() => {
-    const own = garmentFrame(spec, kind);
-    if (!below) return own;
-    const under = garmentFrame(below, kind);
-    return { ...own, bottomY: Math.min(own.bottomY, under.bottomY), width: Math.max(own.width, under.width) };
-  }, [spec, below, kind]);
+  const { display, kind, gender, pose, height, armPose } = live?.request.wearer.mannequin ?? (scene.under ? wearerOf(scene.under.spec, scene.mannequin).mannequin : scene.mannequin);
+  // Arms posed by hand may reach past the garment: the camera takes them in.
+  const frame = useViewerFrame(spec, live ? undefined : scene.under?.spec, kind, armPose && body ? body.arms : null);
   // Drawn while the server drapes the first garment, not after it.
   const cloth = useFabricTextures(FABRIC_PRESETS[material].weave, dye);
   // Bands are knitted plain, in the cloth's colour.
