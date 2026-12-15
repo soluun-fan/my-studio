@@ -19,5 +19,7 @@ export function usePieceFabrics() {
     else delete next[piece];
     return next;
   });
-  return { pieceFabrics: Object.keys(chosen).length > 0 ? chosen : undefined, setPieceFabric, colours, setFabricColour };
+  /** The choices saved in this browser. */
+  const restore = (saved: { pieceFabrics: PieceFabrics; colours: Partial<Record<FabricId, string>> }) => { setChosen(saved.pieceFabrics); setColours(saved.colours); };
+  return { pieceFabrics: Object.keys(chosen).length > 0 ? chosen : undefined, setPieceFabric, colours, setFabricColour, restore };
 }

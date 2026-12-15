@@ -50,7 +50,9 @@ The engine has automated tests in `tests/drape`, `tests/garment` and `tests/clot
 - **Tightness map:** `clothTightness` shows stretch across the grain only (round the body), never along it: see `docs/handoff-3d.md`.
 - **Autosave**: the tee design (spec + fabric colours and pattern picked by hand) is kept in browser storage (`useDesignAutosave`, checked
   with `savedDesignSchema` on load); a `?model=`, `?fit=…` or `?prompt=` link wins over the saved design. Who the tee is for
-  is kept apart (`useBodyProfile`); with nothing saved, the measurement dialog opens by itself.
+  is kept apart (`useBodyProfile`); with nothing saved, the measurement dialog opens by itself. The fabric choices (fabric,
+  Property Editor tuning, fabric per piece, their colours) are kept apart too (`useFabricsAutosave`, `savedFabricsSchema`); the
+  avatar with its arm pose in `useMannequinSettings`.
 - **Photo reading** (`docs/photo-to-3d.md`): `/api/analyse-tee-photo` (`src/lib/ai/`) asks the local Ollama vision model
   (or Claude when `ANTHROPIC_API_KEY` is set) for style choices only, never geometry. Lengths come from pixels in the browser
   (`src/lib/photo/`): MediaPipe pose, then the hem and sleeve end followed from the garment's colour, sent as body positions
