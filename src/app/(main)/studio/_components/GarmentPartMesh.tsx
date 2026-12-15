@@ -3,6 +3,7 @@ import { Line, Outlines } from "@react-three/drei";
 import type { ThreeEvent } from "@react-three/fiber";
 import { useEffect, useMemo, useState } from "react";
 import { Color } from "three";
+import { isFreePieceId } from "@/lib/pattern/isFreePieceId";
 import type { PieceId } from "@/types/pattern";
 import type { FitMap, FitReading, GarmentPart } from "@/types/garment3d";
 import { fitMapShares } from "../_features/fitMapShares";
@@ -61,7 +62,8 @@ export default function GarmentPartMesh({ part, fabric, textures, textureScale, 
       onRead({ stretch: fit.stretch[at], limit: fit.limit[at], pressure: fit.pressure[at] });
       return;
     }
-    onPick(part.pieceId);
+    // A piece drawn by hand is picked once the studio can select it (B3, lane 1).
+    if (!isFreePieceId(part.pieceId)) onPick(part.pieceId);
   };
 
   const hover = (isOver: boolean) => (event: ThreeEvent<PointerEvent>) => {

@@ -1,3 +1,4 @@
+import { isFreePieceId } from "@/lib/pattern/isFreePieceId";
 import { DRAPE_PIECE_FINENESS } from "./drapePieceFineness";
 import type { MeshedPanel, SeamThreads } from "@/types/drape";
 import type { GarmentDesign, GarmentPiece } from "@/types/garment";
@@ -15,7 +16,7 @@ export type CutGarment = { panels: MeshedPanel[]; first: number[]; looseCount: n
  * a seam is a thread from point to point, and a long edge on a short one gathers evenly.
  */
 export function cutGarment({ pieces, seams }: GarmentDesign, spacing: number, fineness = DRAPE_PIECE_FINENESS): CutGarment {
-  const spacingOf = (piece: GarmentPiece) => spacing * (fineness[piece.pieceId] ?? 1);
+  const spacingOf = ({ pieceId }: GarmentPiece) => spacing * ((isFreePieceId(pieceId) ? undefined : fineness[pieceId]) ?? 1);
   const counts = new Map<string, number>();
   for (const piece of pieces) {
     const own = spacingOf(piece);

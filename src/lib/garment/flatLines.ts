@@ -3,7 +3,7 @@ import type { GarmentPiece } from "@/types/garment";
 import type { PatternPiece, Point } from "@/types/pattern";
 
 /** Seam line and cut line (m) of a cut piece: a piece on the fold opened out, the second of a pair mirrored. */
-export function flatLines(piece: PatternPiece, isMirrored = false): GarmentPiece["lines"] {
+export function flatLines(piece: Pick<PatternPiece, "start" | "outline" | "cut" | "cutPoints">, isMirrored = false): GarmentPiece["lines"] {
   const { points, edgeKinds } = flattenOutline(piece.start, piece.outline);
   const metres = (line: Point[], mirror: 1 | -1) => line.map((point) => ({ x: (point.x * mirror) / 100, y: point.y / 100 }));
   const closed = (line: Point[]): Point[] => {

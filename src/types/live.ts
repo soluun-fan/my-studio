@@ -1,7 +1,8 @@
+import type { ClothPieceId } from "./freePiece";
 import type { PieceFabrics } from "./drape";
 import type { FabricId, FabricTuning } from "./fabric";
 import type { MannequinMesh, MannequinRequest } from "./mannequin";
-import type { GarmentSpec, PieceId } from "./pattern";
+import type { GarmentSpec } from "./pattern";
 import type { ClothTrim } from "./trim";
 
 /**
@@ -17,7 +18,7 @@ export type LiveRequest = LiveFabric & { spec: GarmentSpec; wearer: MannequinReq
 export type CarriedCloth = { parts: Pick<LivePart, "key" | "first" | "count" | "index" | "uv">[]; positions: Float32Array };
 
 /** One piece of live cloth: which of the streamed points are its own (`first`, `count`) and the triangles over them. */
-export type LivePart = { key: string; pieceId: PieceId; finish: "fabric" | "band"; first: number; count: number; index: number[]; uv: number[]; trim: ClothTrim };
+export type LivePart = { key: string; pieceId: ClothPieceId; finish: "fabric" | "band"; first: number; count: number; index: number[]; uv: number[]; trim: ClothTrim };
 
 /** The sewing threads: point a[i] is drawn to point b[i], and the seam each belongs to. */
 export type LiveThreads = { a: Uint32Array; b: Uint32Array; seam: Uint32Array };
