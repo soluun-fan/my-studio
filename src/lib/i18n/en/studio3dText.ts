@@ -29,4 +29,12 @@ export const studio3dText = {
     filming: "Filming…",
     failed: "Could not save the file. Try again.",
   },
+  easeTable: {
+    title: "Ease table",
+    hint: "The garment's room over the body: girths from the draft (before points moved by hand), the body's from the avatar as built.",
+    level: "Where", body: "Body", garment: "Garment", ease: "Ease", share: "Ease %",
+    levels: { bust: "Bust / chest", waist: "Waist", hip: "Hip", hem: "Hem (on the hip)", upperArm: "Upper arm", neck: "Neck" },
+    measuring: "Measuring the avatar…",
+    close: "Close",
+  },
 };

@@ -2,7 +2,6 @@
 export const selectionText = {
   title: "Selection",
   copyName: "{name} copy",
-  count: "{count} pieces",
   garment: "Garment",
   piece: "Piece",
   edge: "Edge",

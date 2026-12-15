@@ -24,6 +24,7 @@ import type { PenTarget } from "../_features/usePen3D";
 import { garmentFileName } from "../_features/garmentFileName";
 import { downloadFile } from "@/lib/projects/downloadFile";
 import GarmentDownloads from "./GarmentDownloads";
+import EaseWindow from "./EaseWindow";
 import FittingStatus from "./FittingStatus";
 import Garment3DToolbar from "./Garment3DToolbar";
 import FitMapPicker from "./FitMapPicker";
@@ -34,7 +35,6 @@ import PenPanel from "./PenPanel";
 
 // three.js is large and browser-only: load it on the client, after the page is interactive.
 const GarmentViewer = dynamic(() => import("./GarmentViewer"), { ssr: false, loading: ViewerLoading });
-
 type GarmentPanelProps = {
   spec: GarmentSpec;
   dye: FabricDye;
@@ -143,7 +143,7 @@ export default function GarmentPanel({ spec, dye, material, mannequin, look = "s
       {isTop && !live.isManual && <UnderGarmentPicker value={underKind} onChange={setUnderKind} />}
       {pen.isOn && <PenPanel pen={pen} />}
       <FitMapPicker map={fitMap} reading={reading} isLive={live.isOn} onChange={setFitMap} />
-      {!live.isOn && scene.garment && <GarmentDownloads garment={scene.garment} dye={dye} name={name} hasFailed={capture.hasFailed} isFilming={capture.isFilming} isLow={isTop} onPicture={capture.ask} onFilm={capture.film} onObj={() => savers?.obj()} />}
+      <EaseWindow spec={spec} mannequin={mannequin} />{!live.isOn && scene.garment && <GarmentDownloads garment={scene.garment} dye={dye} name={name} hasFailed={capture.hasFailed} isFilming={capture.isFilming} isLow={isTop} onPicture={capture.ask} onFilm={capture.film} onObj={() => savers?.obj()} />}
       </div>
     </section>
   );
