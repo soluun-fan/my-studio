@@ -191,6 +191,14 @@ What has landed from `clo-master-plan.md`, newest last, and what is next. Update
   → Ctrl+D → 6 pieces → Del → 4 → undo → 6; Ctrl+A 6, Esc none; SLEEVE mirror paste; no console errors.
   Left: marquee and lasso, shift-click in 3D. Pasted pieces are unsewn in 3D (as every drawn piece) until C.
 
+- **H3 Ease table** (landing session for lane 1, 2026-12-15). 3D Garment ▸ Ease table… (`garment.ease`, `EaseWindow` in
+  `GarmentPanel`, `EaseTable`): body, garment, ease and ease % at bust, waist, hip, hem (on the hip), upper arm and neck, for
+  tee, dress, skirt and trousers (each shows the levels it has). Garment girths from the draft blocks (`easeRows`; before
+  points moved by hand), the body's from the avatar as built (`useAvatarMeasures`); a last column tapes the finished drape on
+  the avatar with lane 2's `easeTable` (bust, waist, hip). Lengths follow Settings ▸ Units. Tests: `tests/garment/easeRows.test.ts`
+  (a tee's bust ease is its fit's ease, each garment's levels). Browser-checked en (cm) and mn (in): regular tee bust +12.0 cm
+  from the draft, +10.4 cm as draped; no console errors.
+
 ## Open issues (anyone may pick these up; write findings here or in your own log)
 
 - ~~Live cloth: two dark dots through the tee's chest~~ fixed 2026-12-15: they were the female body's bust points, up to
