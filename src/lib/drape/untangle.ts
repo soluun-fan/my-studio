@@ -52,8 +52,9 @@ export function untangle({ positions: p, previous: q, inverseMass: w, contact }:
   }
   for (let edge = 0; edge < edges.a.length; edge++) {
     const ia = edges.a[edge], ib = edges.b[edge], a = ia * 3, b = ib * 3;
-    // An edge of cloth worn underneath: where this garment crosses it, this garment's own edges cross that cloth too.
-    if (ia >= contact.own && ib >= contact.own) continue;
+    // Edges of cloth worn underneath are looked at too: a worn point poking through the middle of one of this garment's
+    // triangles crosses it with none of this garment's edges through worn cloth (J1: an inner tee's neckline through an outer
+    // tee's). Worn points have no mass, so only this garment moves.
     const ex = p[b] - p[a], ey = p[b + 1] - p[a + 1], ez = p[b + 2] - p[a + 2];
     // Edges are shorter than a cell: the cells of three points along one cover it.
     let last0 = -1, last1 = -1;

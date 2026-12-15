@@ -13,7 +13,7 @@ const COMPRESSION_SOFTNESS = 50;
  * lock-up stretch along each grain, hard. The triangle is measured once and its three constraints share that measurement (a
  * block-diagonal step the many substeps converge); stretch gradients are n·d, so |∇C|² is just d².
  */
-export function solveGrain(p: Float64Array, w: Float64Array, grain: GrainConstraints, t: number, toFlat: number, inverseStep: number, isLimit: boolean) {
+export function solveGrain(p: Float64Array, w: Float64Array, grain: GrainConstraints, t: number, toFlat: number, inverseStep: number, isLimit: boolean, held?: Float64Array, isStretchOnly = false) {
   const { triangles, restInverse: d, compliance, start, limit } = grain;
   const a = triangles[t * 3] * 3, b = triangles[t * 3 + 1] * 3, c = triangles[t * 3 + 2] * 3;
   const d00 = d[t * 4], d01 = d[t * 4 + 1], d10 = d[t * 4 + 2], d11 = d[t * 4 + 3];
@@ -34,7 +34,7 @@ export function solveGrain(p: Float64Array, w: Float64Array, grain: GrainConstra
     const length = axis === 0 ? lu : lv;
     const target = start[t * 3 + axis] + (1 - start[t * 3 + axis]) * toFlat;
     const value = length - target * (isLimit ? limit[t * 2 + axis] : 1);
-    if (isLimit && value <= 0) continue;
+    if ((isLimit || isStretchOnly) && value <= 0) continue;
     const k1 = axis === 0 ? d00 : d01, k2 = axis === 0 ? d10 : d11, k0 = -k1 - k2;
     const softness = isLimit ? 0 : compliance[t * 3 + axis] * inverseStep * (value < 0 ? COMPRESSION_SOFTNESS : 1);
     const denominator = wa * k0 * k0 + wb * k1 * k1 + wc * k2 * k2 + softness;
@@ -43,13 +43,16 @@ export function solveGrain(p: Float64Array, w: Float64Array, grain: GrainConstra
     // hardly changes this grain. No corner moves further than the best-placed one would need to (|value| / its weight in the
     // grain). Never binding when all three corners are free and alike.
     const reach = isLimit ? Math.max(wa * Math.abs(k0), wb * Math.abs(k1), wc * Math.abs(k2)) * Math.max(Math.abs(k0), Math.abs(k1), Math.abs(k2)) / denominator : 0;
-    const lambda = (-value / denominator / length) * (reach > 1 ? 1 / reach : 1);
+    // With `held` (several passes, XPBD) the constraint's λ so far is carried: its compliance term counts what it already gave.
+    const step = held ? (-value - softness * held[t * 3 + axis]) / denominator : -value / denominator;
+    if (held) held[t * 3 + axis] += step;
+    const lambda = (step / length) * (reach > 1 ? 1 / reach : 1);
     const nx = (axis === 0 ? ux : vx) * lambda, ny = (axis === 0 ? uy : vy) * lambda, nz = (axis === 0 ? uz : vz) * lambda;
     p[a] += wa * k0 * nx; p[a + 1] += wa * k0 * ny; p[a + 2] += wa * k0 * nz;
     p[b] += wb * k1 * nx; p[b + 1] += wb * k1 * ny; p[b + 2] += wb * k1 * nz;
     p[c] += wc * k2 * nx; p[c + 1] += wc * k2 * ny; p[c + 2] += wc * k2 * nz;
   }
-  if (isLimit) return;
+  if (isLimit || isStretchOnly) return;
 
   const cosine = (ux * vx + uy * vy + uz * vz) / (lu * lv);
   // ∂cos/∂u and ∂cos/∂v, then the corner gradients through d.
@@ -61,7 +64,9 @@ export function solveGrain(p: Float64Array, w: Float64Array, grain: GrainConstra
   const denominator = wa * (g0x * g0x + g0y * g0y + g0z * g0z) + wb * (g1x * g1x + g1y * g1y + g1z * g1z)
     + wc * (g2x * g2x + g2y * g2y + g2z * g2z) + compliance[t * 3 + 2] * inverseStep;
   if (denominator < 1e-20) return;
-  const lambda = -(cosine - start[t * 3 + 2] * (1 - toFlat)) / denominator;
+  const shear = compliance[t * 3 + 2] * inverseStep;
+  const lambda = (-(cosine - start[t * 3 + 2] * (1 - toFlat)) - (held ? shear * held[t * 3 + 2] : 0)) / denominator;
+  if (held) held[t * 3 + 2] += lambda;
   p[a] += wa * lambda * g0x; p[a + 1] += wa * lambda * g0y; p[a + 2] += wa * lambda * g0z;
   p[b] += wb * lambda * g1x; p[b + 1] += wb * lambda * g1y; p[b + 2] += wb * lambda * g1z;
   p[c] += wc * lambda * g2x; p[c + 1] += wc * lambda * g2y; p[c + 2] += wc * lambda * g2z;
