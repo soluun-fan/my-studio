@@ -1,6 +1,5 @@
 import { tunedFabric } from "@/lib/cloth/tunedFabric";
 import { clearTriangles } from "@/lib/drape/clearTriangles";
-import { createDrapeState } from "@/lib/drape/createDrapeState";
 import { elasticGrip } from "@/lib/drape/elasticGrip";
 import { stepDrape } from "@/lib/drape/stepDrape";
 import { bendArm } from "@/lib/mannequin/bendArm";
@@ -16,6 +15,7 @@ import { ClothPins } from "./ClothPins";
 import { layOutGarment } from "./layOutGarment";
 import { livePartsOf } from "./livePartsOf";
 import { liveView } from "./liveView";
+import { pieceDrapeState } from "./pieceDrapeState";
 import { pieceSlots } from "./pieceSlots";
 import { prepareFall } from "./prepareFall";
 import { seamOfThreads } from "./seamOfThreads";
@@ -88,7 +88,7 @@ export class LiveCloth {
     this.letGo();
     const { mesh, state } = this.fall, { positions, previous, moved, elapsed } = state;
     Object.assign(mesh, pieceSlots(this.laid.design, this.laid.cut, this.fabric.main, pieceFabrics, pieceContacts));
-    Object.assign(state, createDrapeState(mesh, this.fabric.main), { positions, previous, moved, elapsed });
+    Object.assign(state, pieceDrapeState(mesh, this.fabric.main, this.laid.design, this.laid.cut, pieceContacts), { positions, previous, moved, elapsed });
     this.pins?.reapply();
     this.steadyBands(mesh);
     this.wake();

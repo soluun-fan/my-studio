@@ -207,6 +207,16 @@ Lane 2 of `clo-master-plan.md` ("Two sessions at once: lanes"). Newest last. Upd
   stage uses the cut size. Test `tests/garment/shrinkage.test.ts`: corners and mass; schema; the regular tee's front set to 90 %
   along the grain hangs at 0.927 of its cut length (median warp; 1.016 plain, its weight stretching it).
 
+- **D2 Freeze and Deactivate per piece, engine side** (this commit, 2026-12-15). `PieceContact.state`: `frozen` (CLO's Freeze)
+  holds the piece where it is, with no mass to move, while the rest of the cloth still meets it (`pieceDrapeState`, used by
+  `prepareFall` and `LiveCloth.changeFabric`); `off` (Deactivate) leaves its triangles out of the cloth (`clothOf`'s `isUsed`), so
+  nothing meets it and its points stay where they were. In the live cloth Freeze changes at once; Off takes effect at the next
+  Simulate. `pieceContactsSchema` checks it. Test `tests/garment/pieceStates.test.ts` (a frozen sleeve moves 0 while the plain one
+  moves centimetres; off sleeves lose their triangles and the tee still drapes). Hide is display only (lane 1).
+  **Solidify not done:** tried as a far stiffer fabric (stretch ×100, bending length ×3) with a hard 0.5 % stretch limit. One
+  pass a substep already holds jersey about as stiff as the solver can, so the stiffer springs changed nothing, and on the arm the
+  body's push beat the limit (90th-percentile stretch 9 %, plain 11 %). A rigid piece needs J1's extra passes; taken out.
+
 ## Next
 
 Seams in the solver (for lane 1's C1, once the type is agreed; with it shared pen lines → seams) → J1–J5 physics
@@ -330,6 +340,9 @@ H2) → D3 layers → D12 outfits → J physics → L garments.
   into `pieceContacts[pieceId].weftPct` / `.warpPct` (the same record as Layer and Thickness). Kept in `StudioSnapshot` and the
   project file with the rest of `pieceContacts`.
 
+- D2 piece states: in the Property Editor's piece section (or the Object Browser's right-click), Freeze / Deactivate into
+  `pieceContacts[pieceId].state` = `"frozen"` / `"off"` (absent = normal). Hide stays a display toggle of yours. Solidify: not yet.
+
 ## Shared types changed
 
 (any change to GarmentSpec, DrapeRequest, MannequinSettings or other shared types, so lane 1 knows)
@@ -358,6 +371,8 @@ H2) → D3 layers → D12 outfits → J physics → L garments.
   `OutfitGarment` (`src/types/outfit.ts`). Lane 1's files: `drapeRequestSchema` (the `outfit` field), `keyOf` (one entry).
 
 - 2026-12-15 (D6): `PieceContact.weftPct?` / `warpPct?`; `pieceContactsSchema` allows them.
+
+- 2026-12-15 (D2): `PieceContact.state?` (`PieceState` = "frozen" | "off").
 
 ## Sources needed
 
