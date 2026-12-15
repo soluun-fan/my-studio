@@ -8,9 +8,9 @@ import type { DraftedPattern, GarmentSpec } from "@/types/pattern";
 /** Where garment and body are compared. "hem" is the garment's hem against the body's hip. */
 export type EaseLevel = "bust" | "waist" | "hip" | "hem" | "upperArm" | "neck";
 /** One line of the ease table (cm): the body there, the garment there, and the garment's room over the body. */
-export type EaseRow = { level: EaseLevel; body: number; garment: number; ease: number; share: number };
+export type EaseLine = { level: EaseLevel; body: number; garment: number; ease: number; share: number };
 
-const row = (level: EaseLevel, body: number, garment: number): EaseRow => ({ level, body, garment, ease: garment - body, share: body > 0 ? (garment - body) / body : 0 });
+const row = (level: EaseLevel, body: number, garment: number): EaseLine => ({ level, body, garment, ease: garment - body, share: body > 0 ? (garment - body) / body : 0 });
 
 /** The garment's girths (cm) from its draft, at the levels it has: whole round, both halves of a fold or pair counted. */
 function garmentGirths(spec: GarmentSpec, pattern: DraftedPattern): Partial<Record<EaseLevel, number>> {
@@ -38,7 +38,7 @@ function garmentGirths(spec: GarmentSpec, pattern: DraftedPattern): Partial<Reco
  * The ease table (plan H3): garment minus body at bust, waist, hip, hem, upper arm and neck, wherever the garment has that
  * level. Garment girths come from the draft (before points moved by hand); the body's from the avatar as built.
  */
-export function easeRows(spec: GarmentSpec, pattern: DraftedPattern, body: AvatarMeasures): EaseRow[] {
+export function easeRows(spec: GarmentSpec, pattern: DraftedPattern, body: AvatarMeasures): EaseLine[] {
   const garment = garmentGirths(spec, pattern);
   const bodyAt: Record<EaseLevel, number> = { bust: body.bust, waist: body.waist, hip: body.hip, hem: body.hip, upperArm: body.upperArm, neck: body.neck };
   return (["bust", "waist", "hip", "hem", "upperArm", "neck"] as const)
