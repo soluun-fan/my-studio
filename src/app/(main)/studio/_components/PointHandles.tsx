@@ -1,4 +1,6 @@
 import { pieceLabel } from "@/lib/pattern/pieceLabel";
+import { lengthIn } from "../_features/lengthIn";
+import { useStudioSettings } from "../_features/useStudioSettings";
 import { fillTemplate } from "@/lib/i18n/fillTemplate";
 import { useDictionary } from "@/lib/i18n/useDictionary";
 import { outlineVertices } from "@/lib/pattern/outlineVertices";
@@ -22,12 +24,12 @@ const STILL: Point = { x: 0, y: 0 };
 
 /** A grip on every corner of every piece's outline, for CLO's Edit Pattern: drag one to reshape the piece. */
 export default function PointHandles({ pattern, spec, scale, onPointMove, layout }: PointHandlesProps) {
-  const t = useDictionary();
+  const t = useDictionary(), { units } = useStudioSettings();
   return pattern.pieces.flatMap((piece) => {
     const offsets = pieceOffsetsOf(spec, piece.id);
     const segments = outlineSegments(piece);
     // The lengths of the two edges meeting at a point, read while it is dragged (CLO shows them beside the pointer).
-    const lengthAt = (index: number | null) => (index === null ? null : `${segmentLength(segments[index].from, segments[index].segment).toFixed(1)}`);
+    const lengthAt = (index: number | null) => (index === null ? null : lengthIn(segmentLength(segments[index].from, segments[index].segment), units));
     return outlineVertices(piece).map((vertex, k) => {
       const offset = offsets[vertex.name];
       const lengths = [lengthAt(vertex.incoming), lengthAt(vertex.outgoing)].filter(Boolean).join(" · ");
@@ -42,7 +44,7 @@ export default function PointHandles({ pattern, spec, scale, onPointMove, layout
           isMoved={Boolean(offset)}
           scale={scale}
           label={label}
-          lengths={`${lengths} cm`}
+          lengths={lengths}
           onMove={(next) => onPointMove(piece.id, vertex.name, next)}
         />
       );

@@ -1,4 +1,5 @@
 import { Layers, Ruler } from "lucide-react";
+import { useStudioSettings } from "../_features/useStudioSettings";
 import StatusBar from "@/components/workspace/StatusBar";
 import { useDictionary } from "@/lib/i18n/useDictionary";
 import { fillTemplate } from "@/lib/i18n/fillTemplate";
@@ -16,7 +17,7 @@ type StudioStatusBarProps = { pattern: DraftedPattern; yardage: YardageEstimate;
  * over the head for wovens; seams that match) and fabric needed; the marker window (2D Pattern ▸ Marker) is kept here.
  */
 export default function StudioStatusBar({ pattern, yardage, material }: StudioStatusBarProps) {
-  const t = useDictionary().studio.status;
+  const t = useDictionary().studio.status, { units } = useStudioSettings();
   const checks = patternChecks(pattern, material);
   const ease = `${checks.capEase >= 0 ? "+" : ""}${checks.capEase.toFixed(1)}`;
   const neck = { opening: checks.neckOpening.toFixed(1), head: HEAD_GIRTH_CM };
@@ -53,7 +54,7 @@ export default function StudioStatusBar({ pattern, yardage, material }: StudioSt
         {fillTemplate(t.fabric, { length: Math.ceil(yardage.lengthCm), width: yardage.fabricWidthCm })}
       </span>
       <span className="flex-1" />
-      <span>{t.units}</span>
+      <span>{units === "in" ? "in" : t.units}</span>
       <MarkerWindow pieces={pattern.pieces} material={material} />
     </StatusBar>
   );

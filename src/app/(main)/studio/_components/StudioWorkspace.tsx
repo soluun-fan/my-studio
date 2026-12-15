@@ -32,6 +32,8 @@ import { useStudioState } from "../_features/useStudioState";
 import { useTheme } from "@/lib/theme/useTheme";
 import { useWorkspaceLayout } from "../_features/useWorkspaceLayout";
 import SplitHandle from "./SplitHandle";
+import { StudioSettingsContext } from "../_features/StudioSettingsContext";
+import { useSettingsState } from "../_features/useSettingsState";
 import GarmentPanel from "./GarmentPanel";
 import LibraryDropZone from "./LibraryDropZone";
 import StudioMeasureDialog from "./StudioMeasureDialog";
@@ -61,7 +63,7 @@ export default function StudioWorkspace({ initialSpec, initialPrompt, initialLoo
   const canvasView = useCanvasView();
   const exporter = usePatternExport(studio.pattern, garmentKind(studio.spec), t.studio.customize.kinds[garmentKind(studio.spec)], t.pattern.print);
   const theme = useTheme();
-  const layout = useWorkspaceLayout(), { viewMode } = layout;
+  const layout = useWorkspaceLayout(), { viewMode } = layout, settings = useSettingsState();
   const fabric = useFabricChoice(initialLook);
   const photo = useStudioPhoto(showPhoto);
   const { material, setMaterial } = fabric;
@@ -93,6 +95,7 @@ export default function StudioWorkspace({ initialSpec, initialPrompt, initialLoo
   return (
     <div className={`uran ${theme.isDark ? "" : "light"} flex min-h-screen flex-col bg-app font-sans text-ink lg:h-screen lg:overflow-hidden`}>
       {/* While the measurement dialog is open, the studio behind it is out of reach for Tab and screen readers. */}
+      <StudioSettingsContext value={settings}>
       <div inert={body.isDialogOpen} className="contents">
         <StudioHeader
           title={`${project.name} · ${garmentTitle(studio.spec, t.studio.title)}`}
@@ -138,6 +141,7 @@ export default function StudioWorkspace({ initialSpec, initialPrompt, initialLoo
         </div>
         <StudioStatusBar pattern={studio.pattern} yardage={studio.yardage} material={material} />
       </div>
+      </StudioSettingsContext>
       {body.isDialogOpen && <StudioMeasureDialog body={body} spec={studio.spec} setSpec={setSpec} mannequin={mannequin} changeMannequin={changeMannequin} />}
     </div>
   );
