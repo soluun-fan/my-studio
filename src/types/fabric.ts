@@ -1,6 +1,12 @@
 import type { Texture } from "three";
 
-export type FabricId = "jersey" | "poplin" | "linen" | "denim" | "wool" | "silk" | "satin";
+export type FabricId =
+  | "jersey" | "poplin" | "linen" | "denim" | "wool" | "silk" | "satin"
+  | "ribKnit" | "interlock" | "fleece" | "mesh" | "chiffon" | "georgette" | "organza" | "tulle" | "charmeuse"
+  | "suiting" | "denimHeavy" | "corduroy" | "velvet" | "suede" | "fauxLeather";
+
+/** How a cloth is made: knitted loops (stretch), woven yarns, an open net or lace, or a sheet that is neither (coated, bonded). */
+export type FabricConstruction = "knit" | "woven" | "net" | "nonwoven";
 
 /** A cloth's pattern in its second colour. "meander" is the Mongolian alkhan khee (hammer ornament). */
 export type FabricPrint = "plain" | "stripes" | "pinstripe" | "gingham" | "tartan" | "dots" | "meander";
@@ -9,7 +15,7 @@ export type FabricPrint = "plain" | "stripes" | "pinstripe" | "gingham" | "tarta
 export type FabricDye = { hex: string; print: FabricPrint; printHex: string };
 
 /** Surface structure drawn into the fabric textures ("rib" is the 1×1 rib knit of the neckband). */
-export type FabricWeave = "knit" | "rib" | "poplin" | "linen" | "twill" | "flannel" | "silk" | "satin";
+export type FabricWeave = "knit" | "rib" | "poplin" | "linen" | "twill" | "flannel" | "silk" | "satin" | "crepe" | "leather" | "suede";
 
 /**
  * One point of the cloth surface: yarn height (0 valley … 1 crest), brightness of the dyed yarn (×), how much
@@ -18,6 +24,7 @@ export type FabricWeave = "knit" | "rib" | "poplin" | "linen" | "twill" | "flann
 export type FabricSurface = { height: number; tone: number; weft: number; rough: number };
 
 export type FabricPreset = {
+  construction: FabricConstruction;
   weave: FabricWeave;
   /** Fabric weight, g/m². */
   gsm: number;
@@ -50,8 +57,8 @@ export type FabricPixels = Record<"color" | "height" | "roughness", Uint8Clamped
 /** Each map of a fabric with all its smaller versions (mip levels), largest first. */
 export type FabricMipmaps = Record<keyof FabricPixels, Uint8ClampedArray<ArrayBuffer>[]>;
 
-/** A fabric's maps ready to render, and the weave and dye they show. */
-export type FabricTextures = Record<"color" | "height" | "roughness", Texture> & { weave: FabricWeave; hex: string };
+/** A fabric's maps ready to render, and the weave, dye and fabric they show (null: no fabric of the library, the rib bands). */
+export type FabricTextures = Record<"color" | "height" | "roughness", Texture> & { weave: FabricWeave; hex: string; fabric: FabricId | null };
 
 /**
  * How a garment read from a photo is made up: its fabric, and its colours where they could be seen (null: the fabric's own), and a
