@@ -11,7 +11,8 @@ const alike = (material: MeshPhysicalMaterialParameters): Finish => ({ skin: mat
  */
 export const MANNEQUIN_FINISHES: Record<MannequinLook, Finish> = {
   gloss: alike({ color: "#0b0b0d", roughness: 0.22, clearcoat: 1, clearcoatRoughness: 0.05 }),
-  shop: alike({ color: "#ece9e4", roughness: 0.38, clearcoat: 0.6, clearcoatRoughness: 0.18 }),
+  // Matte white lacquer, as a display mannequin in a store: soft light, no mirror shine.
+  shop: alike({ color: "#f2f0ec", roughness: 0.62, clearcoat: 0.15, clearcoatRoughness: 0.45 }),
   sculpted: alike({ color: "#e9e7e4", roughness: 0.52 }),
   chrome: alike({ color: "#d3d6db", metalness: 1, roughness: 0.16 }),
   natural: {

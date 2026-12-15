@@ -66,7 +66,8 @@ type GarmentViewerProps = {
   onFilmed: (video: Blob | null, type: string) => void;
 };
 
-const lowestY = (position: number[]) => { let low = Infinity; for (let i = 1; i < position.length; i += 3) low = Math.min(low, position[i]); return Math.max(0, low); };
+/** Where the floor goes: to the feet, though never above 0 for a body that only lifts them (a stride). */
+const lowestY = (position: number[], canSink: boolean) => { let low = Infinity; for (let i = 1; i < position.length; i += 3) low = Math.min(low, position[i]); return canSink ? low : Math.max(0, low); };
 
 export default function GarmentViewer(props: GarmentViewerProps) {
   const { scene, live, dye, material, view, viewRequest } = props;
@@ -85,7 +86,7 @@ export default function GarmentViewer(props: GarmentViewerProps) {
   const centerY = (frame.topY + frame.bottomY) / 2;
   // A body mid-stride keeps its hips where they were, so its feet are lifted, and a body of its own height stands where its feet
   // reach: the floor goes to them.
-  const floorY = useMemo(() => ((pose === "walking" || height) && kind === "body" && body ? lowestY(body.position) : 0), [pose, height, kind, body]);
+  const floorY = useMemo(() => ((pose === "walking" || height) && kind === "body" && body ? lowestY(body.position, !!height) : 0), [pose, height, kind, body]);
   const isDetail = view === "detail" && !props.isExploded;
   const [answered, setAnswered] = useState(0);
 
@@ -103,7 +104,7 @@ export default function GarmentViewer(props: GarmentViewerProps) {
       {/* Pieces laid flat and the tightness map must show their own colours only. */}
       {!props.isExploded && !props.fitMap && <DepthShading />}
 
-      {body && display !== "none" && <MannequinModel key={live ? "live" : "still"} mesh={body} live={live} gender={gender} look={props.look} />}
+      {body && display !== "none" && <MannequinModel key={live ? "live" : "still"} mesh={body} live={live} gender={gender} look={props.look} floorY={floorY} />}
       {props.posing && body && <JointHandles arms={body.arms} armPose={props.posing.armPose} onPose={props.posing.onPose} />}
       {live && cloth && rib && <LiveGarment link={live} cloth={cloth} rib={rib} pieceTextures={pieceTextures} looks={props.fabricLooks} isTightnessShown={props.fitMap !== null} isPinning={props.isPinning} />}
       {!live && garment && cloth && rib && (
