@@ -12,8 +12,8 @@ type UnderGarmentModelProps = { parts: DrapedPart[]; spec: GarmentSpec; isInspec
 const ignore = () => undefined;
 
 /** The garment worn underneath, in its own cloth and colour; it is not picked or taken apart with the garment over it. */
-/** The garment underneath is one fabric throughout. */
-const NO_PIECE_TEXTURES = {};
+/** The garment underneath is one fabric throughout, in its preset's look. */
+const NO_PIECE_TEXTURES = {}, PRESET_LOOKS = {};
 
 export default function UnderGarmentModel({ parts, spec, isInspecting }: UnderGarmentModelProps) {
   const { fabric, hex } = UNDER_GARMENTS[garmentKind(spec) as UnderKind] ?? UNDER_GARMENTS.pants;
@@ -21,5 +21,5 @@ export default function UnderGarmentModel({ parts, spec, isInspecting }: UnderGa
   const rib = useFabricTextures("rib", { hex, print: "plain", printHex: hex });
   const garment = useMemo(() => ({ parts }), [parts]);
   if (!cloth || !rib) return null;
-  return <GarmentModel garment={garment} cloth={cloth} rib={rib} pieceTextures={NO_PIECE_TEXTURES} isInspecting={isInspecting} fitMap={null} isExploded={false} selectedPiece={null} onPick={ignore} onRead={ignore} />;
+  return <GarmentModel garment={garment} cloth={cloth} rib={rib} pieceTextures={NO_PIECE_TEXTURES} looks={PRESET_LOOKS} isInspecting={isInspecting} fitMap={null} isExploded={false} selectedPiece={null} onPick={ignore} onRead={ignore} />;
 }
