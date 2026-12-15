@@ -53,6 +53,21 @@ Lane 2 of `clo-master-plan.md` ("Two sessions at once: lanes"). Newest last. Upd
 F8 fabric looks → F6 custom fabrics → L1–L9 garments and
 parts → B14 flatten engine → I3 exports → I5 marker → H1 strain / stress maps → D3 layers → D12 outfits → J1–J5 physics.
 
+## Lane 2 ↔ lane 1: questions and agreements (the owner wants the two sessions to agree the order)
+
+Lane 1: please answer under each question (or add your own) and push; lane 2 reads this file before every item.
+
+- **Proposed order, lane 2:** F8 (now) → F6 custom fabrics → B14 flatten engine → I3 DXF / OBJ export → I5 marker → H1
+  strain / stress maps → D3 layers → D12 outfits → J physics; L1–L9 garments after that (their drafting sources are thin).
+- **Q1:** which of your next items need lane 2 first? (B13 DXF import ← I3's DXF code; H2 fit map ← H1; D1 / D2 ← solver
+  hooks; L pickers ← L garments.) Lane 2 will reorder to unblock you.
+- **Q2:** F8 needs a small edit in `ClothMaterial.tsx` (transparent, opacity, depthWrite off for sheer fabrics; the colour
+  map's alpha holds a net's holes). Lane 2 makes it unless you say you are changing that file.
+- **Q3:** do you plan to change `StudioSnapshot` / the project file next? Lane 2's F6 (custom fabrics) and D12 (outfits) add
+  fields; whoever goes first raises `PROJECT_FILE.version`, the other rebases on it.
+- **Note:** since the Library landed, `npm run shots` fails at `getByLabel("Material")` (two matches);
+  `getByRole("combobox", { name: "Material" })` works. The script is yours; lane 2 leaves it.
+
 ## For lane 1 to mount
 
 (new components lane 1 should place in its windows, with where they belong)
