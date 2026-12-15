@@ -192,6 +192,7 @@ AI reads style choices only, never geometry (CLAUDE.md rule).
 - [ ] D8 **Pins** (exist): pin strength, pins kept after Stop and saved; **tack** (cloth to cloth, cloth to avatar).
 - [ ] D9 **Move garment / pieces in 3D**: drag a piece, rotate it, "reset" a piece to its arranged place.
 - [ ] D10 **3D measuring**: circumference tape round garment or avatar at any height; garment length point to point.
+      - *Engine side landed* (lane 2, 2026-12-15): `garmentGirthAt`, `bodyGirthAt` (m, at any height); left: the tape tool.
 - [ ] D11 Display toggles: 3D pattern outlines, seams, stitches, internal lines, mesh, avatar, X-ray (garment see-through).
 
 - [x] D12 (engine 2f426fd; studio 2ca77c4, 419a174) **Outfits**: several garments worn at once (shirt under jacket over jeans), each with its own pattern, fabric and
@@ -245,6 +246,7 @@ AI reads style choices only, never geometry (CLAUDE.md rule).
         `ClothFit.strain` / `.stress`, `FIT_MAP_SCALES`. Left: the picker and banded key (lane 1).
 - [ ] H2 **Fit map** (tight / loose / ok), **contact points** shown as dots.
 - [ ] H3 **Ease table**: garment minus body at bust, waist, hip, etc.
+      - *Engine side landed* (lane 2, 2026-12-15): `easeTable(parts, mannequin)` (bust, waist, hip); left: the table on screen.
 
 ## Phase I — render, animation output, export
 
