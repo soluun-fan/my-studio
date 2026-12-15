@@ -20,6 +20,7 @@ export const historyText: Dictionary["history"] = {
     pieceFabric: "хэсгийн даавуу",
     layer: "давхарга, мөргөлдөөний зузаан",
     outfit: "хувцасны иж бүрдэл",
+    pieceFlags: "хэсгийг нуух, түгжих",
     look: "даавууны харагдац",
     avatar: "аватар өөрчилсөн",
     pose: "байрлал өөрчилсөн",

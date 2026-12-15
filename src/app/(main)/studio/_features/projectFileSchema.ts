@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { mannequinSettingsSchema } from "./mannequinSettingsSchema";
 import { outfitSchema } from "./outfitSchema";
+import { pieceFlagsSchema } from "@/lib/pattern/pieceFlagsSchema";
 import { pieceLayoutSchema } from "./pieceLayoutSchema";
 import { PROJECT_FILE } from "./projectFileSettings";
 import { savedDesignSchema } from "./savedDesignSchema";
@@ -23,6 +24,8 @@ export const projectFileSchema = z.object({
   layout: pieceLayoutSchema.nullable().optional().catch(null),
   /** Garments worn under the one edited (D12), innermost first; one that no longer reads is left off. */
   outfit: outfitSchema.optional().catch(undefined),
+  /** Pieces hidden or locked (A5). */
+  pieceFlags: pieceFlagsSchema.optional().catch(undefined),
 });
 
 export type ProjectFile = z.infer<typeof projectFileSchema>;

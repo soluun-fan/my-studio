@@ -12,6 +12,7 @@ import type { PieceContact, PieceContacts } from "@/types/layers";
 import { isFreePieceId } from "@/lib/pattern/isFreePieceId";
 import { pieceLabel } from "@/lib/pattern/pieceLabel";
 import PieceContactSection from "./PieceContactSection";
+import ObjectBrowserTabs from "./ObjectBrowserTabs";
 import FabricPropertySlider from "./FabricPropertySlider";
 import FabricLibrary from "./FabricLibrary";
 import FabricLookSection from "./FabricLookSection";
@@ -19,8 +20,8 @@ import FabricSwatch from "./FabricSwatch";
 import PieceFabricSection from "./PieceFabricSection";
 
 type PropertyEditorProps = {
-  /** What the Object Browser lists above the fabrics: the garments worn (outfit). */
-  objects?: ReactNode;
+  /** The Object Browser's other lists (A5): the garments worn (outfit), the pattern pieces, the colourways. */
+  browser?: { garments: ReactNode; pieces: ReactNode; colourways: ReactNode };
   material: FabricId; dye: FabricDye; tuning?: FabricTuning;
   onMaterial: (material: FabricId) => void; onProperty: (key: keyof FabricPhysics, value: number) => void; onReset: () => void;
   /** Each fabric's look set by hand (render only), changed for the fabric shown. */
@@ -39,34 +40,42 @@ const PROPERTIES = Object.keys(FABRIC_TUNING_RANGES) as (keyof FabricPhysics)[];
  * The right-hand column, laid out as CLO's: the Object Browser lists what the garment is made of, the Property Editor below shows
  * the selected fabric, its preset and its physical properties, which the drape uses as soon as they change.
  */
-export default function PropertyEditor({ objects, material, dye, tuning, onMaterial, onProperty, onReset, pieces, looks }: PropertyEditorProps) {
+export default function PropertyEditor({ browser, material, dye, tuning, onMaterial, onProperty, onReset, pieces, looks }: PropertyEditorProps) {
   const t = useDictionary(), p = t.properties;
   const others = Object.entries(pieces.fabrics ?? {}).reduce<Partial<Record<FabricId, PieceId[]>>>((used, [piece, id]) => ({ ...used, [id]: [...(used[id] ?? []), piece as PieceId] }), {});
   const preset = FABRIC_PRESETS[material];
   const { selected } = pieces, drafted = selected && !isFreePieceId(selected) ? selected : null;
+  const fabrics = (
+    <ul className="space-y-1 p-2 text-[13px]">
+      <li aria-current="true" className="flex items-center gap-2 rounded-md bg-select/15 px-2 py-1.5 text-ink ring-1 ring-select/60">
+        <FabricSwatch weave={preset.weave} dye={dye} />
+        <span className="flex-1 truncate">{t.studio.material.names[material]}</span>
+        {tuning && <span className="text-[11px] text-accent-strong">{p.tuned}</span>}
+      </li>
+      {(Object.entries(others) as [FabricId, PieceId[]][]).map(([id, used]) => (
+        <li key={id} className="flex items-center gap-2 px-2 py-1.5 text-ink">
+          <FabricSwatch weave={FABRIC_PRESETS[id].weave} dye={{ ...dye, hex: pieces.colours[id] ?? dye.hex }} />
+          <span className="flex-1 truncate">{t.studio.material.names[id]}</span>
+          <input type="color" value={pieces.colours[id] ?? dye.hex} onChange={(event) => pieces.onColour(id, event.target.value)} aria-label={p.colour.replace("{name}", t.studio.material.names[id])} className="size-5 shrink-0 cursor-pointer rounded border-0 bg-transparent p-0" />
+          <span className="truncate text-[11px] text-ink-3">{p.usedBy} {used.map((piece) => t.pattern.pieces[piece]).join(", ")}</span>
+        </li>
+      ))}
+      <li className="flex items-center gap-2 px-2 py-1.5 text-ink-3">
+        <FabricSwatch weave="rib" dye={{ ...dye, print: "plain" }} />
+        <span className="flex-1 truncate">{p.bands}</span>
+      </li>
+    </ul>
+  );
+  const b = t.browser, later = { content: null, disabledHint: b.notYet };
+  const tabs = [
+    { id: "garments", label: b.tabs.garments, content: browser?.garments ?? null }, { id: "fabrics", label: b.tabs.fabrics, content: fabrics },
+    { id: "pieces", label: b.tabs.pieces, content: browser?.pieces ?? null }, { id: "colourways", label: b.tabs.colourways, content: browser?.colourways ?? null },
+    { id: "trims", label: b.tabs.trims, ...later }, { id: "sewing", label: b.tabs.sewing, ...later },
+  ];
   return (
     <aside aria-label={p.label} className="flex min-h-0 flex-col overflow-y-auto border-l border-line bg-surface">
-      {objects}
-      <PanelSection title={p.objects} meta={p.fabrics}>
-        <ul className="space-y-1 text-[13px]">
-          <li aria-current="true" className="flex items-center gap-2 rounded-md bg-select/15 px-2 py-1.5 text-ink ring-1 ring-select/60">
-            <FabricSwatch weave={preset.weave} dye={dye} />
-            <span className="flex-1 truncate">{t.studio.material.names[material]}</span>
-            {tuning && <span className="text-[11px] text-accent-strong">{p.tuned}</span>}
-          </li>
-          {(Object.entries(others) as [FabricId, PieceId[]][]).map(([id, used]) => (
-            <li key={id} className="flex items-center gap-2 px-2 py-1.5 text-ink">
-              <FabricSwatch weave={FABRIC_PRESETS[id].weave} dye={{ ...dye, hex: pieces.colours[id] ?? dye.hex }} />
-              <span className="flex-1 truncate">{t.studio.material.names[id]}</span>
-              <input type="color" value={pieces.colours[id] ?? dye.hex} onChange={(event) => pieces.onColour(id, event.target.value)} aria-label={p.colour.replace("{name}", t.studio.material.names[id])} className="size-5 shrink-0 cursor-pointer rounded border-0 bg-transparent p-0" />
-              <span className="truncate text-[11px] text-ink-3">{p.usedBy} {used.map((piece) => t.pattern.pieces[piece]).join(", ")}</span>
-            </li>
-          ))}
-          <li className="flex items-center gap-2 px-2 py-1.5 text-ink-3">
-            <FabricSwatch weave="rib" dye={{ ...dye, print: "plain" }} />
-            <span className="flex-1 truncate">{p.bands}</span>
-          </li>
-        </ul>
+      <PanelSection title={p.objects}>
+        <div className="-mx-3 -mb-3"><ObjectBrowserTabs tabs={tabs} label={b.label} /></div>
       </PanelSection>
       {drafted && <PieceFabricSection piece={drafted} material={material} fabric={pieces.fabrics?.[drafted]} onFabric={(fabric) => pieces.onFabric(drafted, fabric)} />}
       {selected && <PieceContactSection key={selected} label={pieceLabel({ id: selected, name: pieces.drawn?.find(({ id }) => id === selected)?.name }, t.pattern.pieces)}

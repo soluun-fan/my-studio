@@ -19,6 +19,8 @@ import PointHandles from "./PointHandles";
 import SegmentHandles from "./SegmentHandles";
 import type { PickedSegment } from "./SegmentHandles";
 import ScaleBar from "./ScaleBar";
+import type { PieceFlags } from "@/types/pieceFlags";
+import { withoutFlagged } from "../_features/withoutFlagged";
 
 /** Free sheet (cm) added right of and below the pieces while a drawing tool is in use. */
 const DRAW_ROOM_CM = 80;
@@ -43,6 +45,8 @@ type PatternSheetProps = {
   segment: { picked: PickedSegment | null; onPick: (picked: PickedSegment) => void };
   /** A drawing tool in use and what is drawn so far (`useShapeDraw`); none for the other tools. */
   draw: (Omit<ComponentProps<typeof DrawLayer>, "sheet" | "scale">) | null;
+  /** Pieces hidden (not drawn) or locked (no edit, transform or turn handles), from the Object Browser. */
+  flags?: PieceFlags;
 };
 
 /**
@@ -50,13 +54,14 @@ type PatternSheetProps = {
  * edit tool's edges, points and hems, the transform tool's turn knob). The sheet grows to take in pieces moved off it.
  */
 export default function PatternSheet(props: PatternSheetProps) {
-  const { pattern, spec, layout, tool, scale, showDimensions, svgRef, selectedPiece, onSelectPiece, onPlace, onPointMove, onMeasurement, segment } = props;
-  const picked = tool === "edit" ? pattern.pieces.find((piece) => piece.id === segment.picked?.piece) : undefined;
+  const { spec, layout, tool, scale, showDimensions, svgRef, selectedPiece, onSelectPiece, onPlace, onPointMove, onMeasurement, segment, flags } = props;
+  const pattern = withoutFlagged(props.pattern, flags, "hidden"), editable = withoutFlagged(pattern, flags, "locked");
+  const picked = tool === "edit" ? editable.pieces.find((piece) => piece.id === segment.picked?.piece) : undefined;
   const t = useDictionary();
   const drafted = sheetBoxOf(pattern, layout);
   // While drawing, the sheet gets room beside and below the pieces to draw new ones in.
   const box = props.draw ? { ...drafted, width: drafted.width + DRAW_ROOM_CM, height: drafted.height + DRAW_ROOM_CM } : drafted;
-  const selected = tool === "transform" ? pattern.pieces.find((piece) => piece.id === selectedPiece) : undefined;
+  const selected = tool === "transform" ? editable.pieces.find((piece) => piece.id === selectedPiece) : undefined;
   return (
     <svg
       ref={svgRef}
@@ -72,7 +77,7 @@ export default function PatternSheet(props: PatternSheetProps) {
           key={piece.id}
           piece={piece}
           placement={layout[piece.id]}
-          isMovable={tool === "transform"}
+          isMovable={tool === "transform" && !flags?.[piece.id]?.locked}
           scale={scale}
           showDimensions={showDimensions}
           isSelected={piece.id === selectedPiece}
@@ -81,14 +86,14 @@ export default function PatternSheet(props: PatternSheetProps) {
         />
       ))}
       {tool === "edit" && (
-        <SegmentHandles pattern={pattern} layout={layout} spec={spec} scale={scale} picked={segment.picked} onPick={segment.onPick} onPointMove={onPointMove} onAddPoint={props.onAddPoint} />
+        <SegmentHandles pattern={editable} layout={layout} spec={spec} scale={scale} picked={segment.picked} onPick={segment.onPick} onPointMove={onPointMove} onAddPoint={props.onAddPoint} />
       )}
       {picked && segment.picked && (
         <CurveHandles piece={picked} index={segment.picked.index} scale={scale} placement={layout[picked.id]} onShape={(key, shape) => props.onShape(picked.id, key, shape)}
           edge={segmentName(outlineSegments(picked).map((at) => at.segment), segment.picked.index, t.segments)} />
       )}
-      {tool === "edit" && <PointHandles pattern={pattern} layout={layout} spec={spec} scale={scale} onPointMove={onPointMove} />}
-      {tool === "edit" && <HemHandles pattern={pattern} layout={layout} spec={spec} scale={scale} onMeasurement={onMeasurement} />}
+      {tool === "edit" && <PointHandles pattern={editable} layout={layout} spec={spec} scale={scale} onPointMove={onPointMove} />}
+      {tool === "edit" && <HemHandles pattern={editable} layout={layout} spec={spec} scale={scale} onMeasurement={onMeasurement} />}
       {selected && (
         <PieceTurnHandle
           piece={selected}
