@@ -12,9 +12,9 @@ export function draftSkirtPiece(block: SkirtBlock, side: "front" | "back"): Piec
     cut: "fold",
     start: { x: 0, y: 0 },
     outline: [
-      { kind: "line", to: { x: topQuarter, y: 0 } },
-      { kind: "line", to: hip },
-      { kind: "line", to: hem },
+      { kind: "line", to: { x: topQuarter, y: 0 }, edge: "top" },
+      { kind: "line", to: hip, edge: "side" },
+      { kind: "line", to: hem, edge: "side" },
       { kind: "line", to: { x: 0, y: length }, isHem: true },
       { kind: "line", to: { x: 0, y: 0 }, onFold: true },
     ],

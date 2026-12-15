@@ -1,0 +1,17 @@
+import type { StudioSnapshot } from "./editPartOf";
+import type { ProjectFile } from "./projectFileSchema";
+import { PROJECT_FILE } from "./projectFileSettings";
+
+/** The project file for the studio as it is now, under `name`, stamped with the time it was saved. */
+export function projectFileOf(snapshot: StudioSnapshot, name: string, savedAt: Date): ProjectFile {
+  const { spec, picked, material, tuning, pieceFabrics, colours, looks, mannequin } = snapshot;
+  return {
+    app: PROJECT_FILE.app,
+    version: PROJECT_FILE.version,
+    name,
+    savedAt: savedAt.toISOString(),
+    design: { spec, ...picked },
+    fabrics: { material, tuning, pieceFabrics: pieceFabrics ?? {}, colours, looks },
+    avatar: mannequin,
+  };
+}

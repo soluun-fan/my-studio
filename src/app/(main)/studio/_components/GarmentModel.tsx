@@ -1,5 +1,5 @@
 import type { DrapedGarment } from "@/types/drape";
-import type { FabricTextures } from "@/types/fabric";
+import type { FabricLooks, FabricTextures } from "@/types/fabric";
 import type { FitMap, FitReading } from "@/types/garment3d";
 import type { PieceId } from "@/types/pattern";
 import { fabricLookOf } from "../_features/fabricLookOf";
@@ -13,6 +13,8 @@ type GarmentModelProps = {
   rib: FabricTextures;
   /** Pieces cut from another fabric than the garment's. */
   pieceTextures: Partial<Record<PieceId, FabricTextures>>;
+  /** Each fabric's look set by hand (render only). */
+  looks: FabricLooks;
   isInspecting: boolean;
   fitMap: FitMap | null;
   isExploded: boolean;
@@ -22,14 +24,14 @@ type GarmentModelProps = {
 };
 
 /** The draped garment in its fabric, with the neckband in rib and some pieces, maybe, in fabrics of their own. */
-export default function GarmentModel({ garment, cloth, rib, pieceTextures, isInspecting, fitMap, isExploded, selectedPiece, onPick, onRead }: GarmentModelProps) {
+export default function GarmentModel({ garment, cloth, rib, pieceTextures, looks, isInspecting, fitMap, isExploded, selectedPiece, onPick, onRead }: GarmentModelProps) {
   const parts = useGarmentParts(garment);
 
   return (
     <group>
       {parts.map((part) => (
         <ExplodablePart key={part.key} offset={part.offset} isExploded={isExploded}>
-          <GarmentPartMesh {...fabricLookOf(pieceTextures[part.pieceId] ?? (part.finish === "band" ? rib : cloth))} part={part} isInspecting={isInspecting} fitMap={fitMap} isSelected={part.pieceId === selectedPiece} onPick={onPick} onRead={onRead} />
+          <GarmentPartMesh {...fabricLookOf(pieceTextures[part.pieceId] ?? (part.finish === "band" ? rib : cloth), looks)} part={part} isInspecting={isInspecting} fitMap={fitMap} isSelected={part.pieceId === selectedPiece} onPick={onPick} onRead={onRead} />
         </ExplodablePart>
       ))}
     </group>
