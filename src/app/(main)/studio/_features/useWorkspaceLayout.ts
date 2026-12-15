@@ -1,0 +1,56 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { z } from "zod";
+import { SAVED_DESIGN } from "@/lib/constants";
+
+/** Share of the middle given to the 3D window when both windows show; the divider stays between these. */
+const SPLIT = { min: 0.25, max: 0.75, first: 0.5 };
+
+const layoutSchema = z.object({
+  viewMode: z.enum(["3d", "pattern", "split"]),
+  showLibrary: z.boolean(),
+  showProperties: z.boolean(),
+  split: z.number().min(SPLIT.min).max(SPLIT.max),
+});
+
+export type WorkspaceLayout = z.infer<typeof layoutSchema>;
+
+const FIRST: WorkspaceLayout = { viewMode: "split", showLibrary: true, showProperties: true, split: SPLIT.first };
+
+/**
+ * The studio's layout (plan A7, CLO's window layouts): 3D only, 2D only or both side by side with a divider dragged between
+ * them, the Library (left) and Object Browser (right) panels shown or folded away. Kept in this browser; Reset brings the
+ * first layout back. The full-screen 3D view is the browser's own full screen, so it is not kept.
+ */
+export function useWorkspaceLayout() {
+  const [layout, setLayout] = useState<WorkspaceLayout>(FIRST);
+  const hasRestored = useRef(false);
+  useEffect(() => {
+    if (hasRestored.current) return;
+    hasRestored.current = true;
+    try {
+      const saved = layoutSchema.safeParse(JSON.parse(window.localStorage.getItem(SAVED_DESIGN.layoutKey) ?? "null"));
+      if (saved.success) { const found = saved.data; window.setTimeout(() => setLayout(found)); }
+    } catch {
+      // Unreadable storage: the first layout.
+    }
+  }, []);
+  useEffect(() => {
+    try { window.localStorage.setItem(SAVED_DESIGN.layoutKey, JSON.stringify(layout)); } catch { /* storage full or blocked */ }
+  }, [layout]);
+
+  const change = (patch: Partial<WorkspaceLayout>) => setLayout((now) => ({ ...now, ...patch }));
+  return {
+    ...layout,
+    setViewMode: (viewMode: WorkspaceLayout["viewMode"]) => change({ viewMode }),
+    toggleLibrary: () => change({ showLibrary: !layout.showLibrary }),
+    toggleProperties: () => change({ showProperties: !layout.showProperties }),
+    setSplit: (split: number) => change({ split: Math.min(SPLIT.max, Math.max(SPLIT.min, split)) }),
+    reset: () => setLayout(FIRST),
+    /** The 3D window alone, filling the screen (Esc leaves). */
+    fullScreen3d: () => void document.querySelector(".studio-stage")?.requestFullscreen?.().catch(() => undefined),
+  };
+}
+
+export type StudioLayout = ReturnType<typeof useWorkspaceLayout>;

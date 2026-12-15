@@ -9,7 +9,7 @@ import LanguageSwitch from "@/components/i18n/LanguageSwitch";
 import MenuBar from "@/components/workspace/MenuBar";
 import ToolButton from "@/components/workspace/ToolButton";
 import { useDictionary } from "@/lib/i18n/useDictionary";
-import type { ViewMode } from "@/types/garment3d";
+import type { StudioLayout } from "../_features/useWorkspaceLayout";
 import type { Locale } from "@/types/i18n";
 import type { MenuSpec } from "@/types/workspace";
 import type { HistoryControls } from "../_features/editHistoryStep";
@@ -34,8 +34,8 @@ type StudioHeaderProps = {
   saveStatus: Status;
   history: HistoryControls;
   project: ReturnType<typeof useProjectFile>;
-  viewMode: ViewMode;
-  onViewMode: (mode: ViewMode) => void;
+  /** The window layout (A7): which windows show, the side panels, full-screen 3D. */
+  layout: StudioLayout;
   onToggleTheme: () => void;
   onDownloadSvg: () => void;
   onDownloadDxf: () => void;
@@ -49,7 +49,7 @@ export default function StudioHeader(props: StudioHeaderProps) {
   const dictionary = useDictionary(), studio = dictionary.studio;
   const t = studio.header;
   const m = studio.menus;
-  const { onPrint } = props;
+  const { onPrint, layout } = props;
   const [isSheetOpen, setIsSheetOpen] = useState(false);
   const store = useCommandStore();
   const states = useCommandStates();
@@ -62,9 +62,13 @@ export default function StudioHeader(props: StudioHeaderProps) {
     {
       label: m.view,
       items: [
-        { label: t.view3d, checked: props.viewMode === "3d", onSelect: () => props.onViewMode("3d") },
-        { label: t.viewPattern, checked: props.viewMode === "pattern", onSelect: () => props.onViewMode("pattern") },
-        { label: t.viewSplit, checked: props.viewMode === "split", onSelect: () => props.onViewMode("split") },
+        { label: t.view3d, checked: layout.viewMode === "3d", onSelect: () => layout.setViewMode("3d") },
+        { label: t.viewPattern, checked: layout.viewMode === "pattern", onSelect: () => layout.setViewMode("pattern") },
+        { label: t.viewSplit, checked: layout.viewMode === "split", onSelect: () => layout.setViewMode("split") },
+        { label: t.showLibrary, checked: layout.showLibrary, onSelect: layout.toggleLibrary, separatorBefore: true },
+        { label: t.showProperties, checked: layout.showProperties, onSelect: layout.toggleProperties },
+        { label: t.fullScreen3d, onSelect: () => { if (layout.viewMode === "pattern") layout.setViewMode("split"); layout.fullScreen3d(); }, separatorBefore: true },
+        { label: t.resetLayout, onSelect: layout.reset },
       ],
     },
     ...studioMenuSpecs(states, (id) => store.run(id), dictionary.menus),
@@ -98,7 +102,7 @@ export default function StudioHeader(props: StudioHeaderProps) {
 
   return (
     <>
-      <MenuBar brand={brand} menus={menus} label={studio.a11y.menu} center={<ViewModeToggle value={props.viewMode} onChange={props.onViewMode} />} right={right} />
+      <MenuBar brand={brand} menus={menus} label={studio.a11y.menu} center={<ViewModeToggle value={layout.viewMode} onChange={layout.setViewMode} />} right={right} />
       {isSheetOpen && <ShortcutSheet states={states} onClose={() => setIsSheetOpen(false)} />}
     </>
   );
