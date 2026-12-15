@@ -182,6 +182,7 @@ AI reads style choices only, never geometry (CLAUDE.md rule).
       arrangement** to fold collars, cuffs and pleats before simulating.
 - [ ] D5 **Elastic / shirring** on an edge or internal line (ratio, strength): gathers in 3D.
 - [ ] D6 **Shrinkage** weft / warp per piece (%).
+      - *Engine side landed* (lane 2, 2026-12-15): `weftPct` / `warpPct` per piece in `pieceContacts`; left: the two fields.
 - [ ] D7 **Pressure** per piece (padding, quilted look), **steam** (relax), **glue / bond** pieces flat together.
 - [ ] D8 **Pins** (exist): pin strength, pins kept after Stop and saved; **tack** (cloth to cloth, cloth to avatar).
 - [ ] D9 **Move garment / pieces in 3D**: drag a piece, rotate it, "reset" a piece to its arranged place.

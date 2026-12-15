@@ -198,6 +198,15 @@ Lane 2 of `clo-master-plan.md` ("Two sessions at once: lanes"). Newest last. Upd
   files (piece names, fabrics per piece, garment titles, outfit fabrics, saved-design schemas), and the drape result carries the
   piece id into lane 1's 3D views, so it waits for lane 1 (mount note below). `deelSpecOf` left out with it.
 
+- **D6 shrinkage per piece, engine side** (this commit, 2026-12-15). CLO's Shrinkage Weft / Warp: `PieceContact` (the per-piece
+  settings D3 began, `src/types/layers.ts`) gains `weftPct` / `warpPct`, the size in % (80 … 120, 100 by default) a piece's cloth
+  takes across and along the grain; `pieceContactsSchema` checks them, so the drape request, its cache key and the live cloth
+  already carry them. `pieceSlots` (new, used by `prepareFall` and `LiveCloth.changeFabric` in place of the two slot calls) scales
+  the piece's flat rest shape; its fibres stay, so its fabric is made heavier per m² by the same share (and bends that much
+  stiffer, as shrunk cloth does). Without shrinkage the cloth is as before, to the bit. Applied from the fall on; the sewing
+  stage uses the cut size. Test `tests/garment/shrinkage.test.ts`: corners and mass; schema; the regular tee's front set to 90 %
+  along the grain hangs at 0.927 of its cut length (median warp; 1.016 plain, its weight stretching it).
+
 ## Next
 
 Seams in the solver (for lane 1's C1, once the type is agreed; with it shared pen lines → seams) → J1–J5 physics
@@ -317,6 +326,10 @@ H2) → D3 layers → D12 outfits → J physics → L garments.
   `walkedOutline`, `coversHands` in `armLimbs`/`armSegments`, `deelSpecOf`, `tests/garment/deel*.test.ts`) and run its drape tests.
   The old deel screen (`DeelWorkspace`, `DeelForm`, …) is in the same commit if you want it back.
 
+- D6 shrinkage: in the Property Editor's piece section, "Shrinkage weft (%)" and "Shrinkage warp (%)", 80 … 120, default 100,
+  into `pieceContacts[pieceId].weftPct` / `.warpPct` (the same record as Layer and Thickness). Kept in `StudioSnapshot` and the
+  project file with the rest of `pieceContacts`.
+
 ## Shared types changed
 
 (any change to GarmentSpec, DrapeRequest, MannequinSettings or other shared types, so lane 1 knows)
@@ -343,6 +356,8 @@ H2) → D3 layers → D12 outfits → J physics → L garments.
 
 - 2026-12-15 (D12): `DrapeRequest.outfit?`, `DrapedGarment.outfit?`, `WornCloth.isBelow?`, `LiveRequest.worn?`; new
   `OutfitGarment` (`src/types/outfit.ts`). Lane 1's files: `drapeRequestSchema` (the `outfit` field), `keyOf` (one entry).
+
+- 2026-12-15 (D6): `PieceContact.weftPct?` / `warpPct?`; `pieceContactsSchema` allows them.
 
 ## Sources needed
 
