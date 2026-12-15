@@ -107,7 +107,7 @@ AI reads style choices only, never geometry (CLAUDE.md rule).
       sewing, trims, piece states. One history store; a slider drag or a handle drag is one step. Menu items show what will be undone.
 - [x] A2 (7773323) **Project file**: New / Open / Save / Save As (JSON, versioned, zod-checked; a broken file gives a friendly message).
       Holds everything the user made. Recent projects list in storage.
-- [x] A3 (2a8fc4d) **Menu bar**: File, Edit, 2D Pattern, 3D Garment, Avatar, Materials, Sewing, Render, Animation, Settings, Help.
+- [x] A3 (fc9a9ee) **Menu bar**: File, Edit, 2D Pattern, 3D Garment, Avatar, Materials, Sewing, Render, Animation, Settings, Help.
       Every command with its shortcut; greyed when not available. A shortcut sheet (?) lists them all.
 - [ ] A4 **Library window** (left, like CLO 2025): tabs Garments, Avatars, Poses, Fabrics, Trims, Projects. Thumbnails rendered
       by the real engine (mannequin, draped garment, fabric swatch), never drawn by hand. Drag or double-click to load.
