@@ -1,4 +1,3 @@
-import { createDrapeState } from "@/lib/drape/createDrapeState";
 import type { ClothForm } from "@/types/cloth";
 import type { GarmentFabrics } from "@/types/drape";
 import type { FabricId, FabricPreset } from "@/types/fabric";
@@ -8,6 +7,7 @@ import { clothOf } from "./clothOf";
 import { garmentFabricsOf } from "./garmentFabricsOf";
 import type { layOutGarment } from "./layOutGarment";
 import { moveArm } from "./moveArm";
+import { pieceDrapeState } from "./pieceDrapeState";
 import { pieceSlots } from "./pieceSlots";
 import { sleeveSupport } from "./sleeveSupport";
 
@@ -20,8 +20,9 @@ const POSING_SECONDS = 0.8;
  */
 export function prepareFall({ mannequin, field, trunk, stride, spread, design, cut, worn }: ReturnType<typeof layOutGarment>, loose: Float64Array, wearer: MannequinRequest, fabric: FabricId | FabricPreset | GarmentFabrics) {
   const { main, pieces, contacts } = garmentFabricsOf(fabric);
-  const mesh = { ...clothOf(design, cut, loose, true), worn, ...pieceSlots(design, cut, main, pieces, contacts) };
-  const state = createDrapeState(mesh, main);
+  // A piece switched off (D2, CLO's Deactivate) keeps its points but is not cloth while the garment drapes.
+  const mesh = { ...clothOf(design, cut, loose, true, (piece) => contacts?.[piece.pieceId]?.state !== "off"), worn, ...pieceSlots(design, cut, main, pieces, contacts) };
+  const state = pieceDrapeState(mesh, main, design, cut, contacts);
   const { kind, display, pose, armPose } = wearer.mannequin;
   const isBareTorso = kind === "form" && display === "torso";
   const limbs = armLimbs(mannequin.arms, design.underarmY, kind === "body" ? "full" : display === "none" ? "shoulders" : display);
