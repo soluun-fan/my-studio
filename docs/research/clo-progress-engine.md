@@ -60,9 +60,20 @@ Lane 2 of `clo-master-plan.md` ("Two sessions at once: lanes"). Newest last. Upd
   Worse: transparent pieces are not depth-sorted among themselves, so where a sheer sleeve overlaps the sheer body the
   order may flicker while turning.
 
+- **Free pieces in the drape** (for lane 1's B3, 2026-12-15). `designGarment` appends `freeGarmentPieces(spec.freePieces)`: each
+  outline segment is an edge of its own (`s1`, `s2` …, for seams to name), the outline turned so the grain line runs down the
+  piece (the solver lays the warp along pattern y), a `pair` cut twice with the second mirrored (`free-<n>-pair`). They lie flat
+  side by side in front of the body, one layer out, tops at the neck; unsewn, they slide off and fall, as in CLO. Server drape
+  and live cloth alike (shared `designGarment` / `layOutGarment`). `GarmentPiece`, `GarmentPart`, `LivePart` `pieceId` widen to
+  `ClothPieceId`; lookups by `PieceId` are guarded with `isFreePieceId` (fineness, fabric slots: a free piece is cut from the
+  garment's fabric for now). Lane 1's files, type guard only, drafted behaviour unchanged: `GarmentModel`, `LiveGarment`
+  (no per-piece texture for a free piece), `GarmentPartMesh` (a free piece is not picked until B3 can select it).
+  Tests: `tests/garment/freePieces.test.ts` (edges, pair, grain turn, side by side, server drape falls while the tee stays,
+  live cloth). Not reachable from the browser yet: needs lane 1's `freePiecesSchema` and `keyOf` (B3).
+
 ## Next
 
-Free pieces in the drape (for lane 1's B3) → seams in the solver (for lane 1's C1, once the type is agreed) → F6 custom
+Seams in the solver (for lane 1's C1, once the type is agreed) → F6 custom
 fabrics → B14 flatten engine → I3 exports → I5 marker → H1 strain / stress maps → D3 layers → D12 outfits → J1–J5 physics
 → L1–L9 garments and parts (agreed order with Claude 1, see "For lane 1").
 
@@ -144,6 +155,9 @@ H2) → D3 layers → D12 outfits → J physics → L garments.
   fabric), FabricSelector and patternChecks (knit by construction), useFabricChoice (heavy denim is indigo too),
   getDrapedGarment (drapes ahead only the everyday seven). Fabric names / descriptions moved to `fabricNames.ts` /
   `fabricDescriptions.ts` per language. Lane 1: the Library's Fabrics tab may group by `construction`.
+- 2026-12-15 (free pieces): `FreePiece`, `FreePieceId`, `ClothPieceId` in `src/types/freePiece.ts`; `GarmentSpec.freePieces?`
+  (68b968c). `GarmentPiece.pieceId`, `GarmentPart.pieceId`, `LivePart.pieceId` are now `ClothPieceId`: narrow with
+  `isFreePieceId` before a `Record<PieceId, …>` lookup.
 - 2026-12-15 (P2): `PhotoColours` gained `isPrinted` and `accent`; `PhotoLook` gained optional `accent: PhotoAccent`
   (`{ hex, at: AccentPlace }`). `readLookParams` (lane 1's file) reads the new `accent` / `accentAt` link params.
 

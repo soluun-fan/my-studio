@@ -1,6 +1,6 @@
-import type { ClothFit } from "./drape";
 import type { BufferGeometry, Vector3 } from "three";
-import type { PieceId } from "./pattern";
+import type { ClothFit } from "./drape";
+import type { ClothPieceId } from "./freePiece";
 
 /** What is shown: a dress form's bare `torso`, with its upper arms (`shoulders`) or whole arms (`full`); or the garment alone (`none`). */
 export type MannequinDisplay = "torso" | "shoulders" | "full" | "none";
@@ -70,7 +70,7 @@ export type PatternLine = { points: Vector3[]; isCut: boolean };
 /** One piece of the 3D garment as drawn: sewn shape in `position`, the flat 2D pattern in morph target 0. */
 export type GarmentPart = {
   key: string;
-  pieceId: PieceId;
+  pieceId: ClothPieceId;
   geometry: BufferGeometry;
   /** Where the part moves to (m) in the exploded view, while it unfolds flat. */
   offset: [number, number, number];

@@ -6,6 +6,7 @@ import { fabricLookOf } from "../_features/fabricLookOf";
 import { useGarmentParts } from "../_features/useGarmentParts";
 import ExplodablePart from "./ExplodablePart";
 import GarmentPartMesh from "./GarmentPartMesh";
+import { isFreePieceId } from "@/lib/pattern/isFreePieceId";
 
 type GarmentModelProps = {
   garment: DrapedGarment;
@@ -31,7 +32,7 @@ export default function GarmentModel({ garment, cloth, rib, pieceTextures, looks
     <group>
       {parts.map((part) => (
         <ExplodablePart key={part.key} offset={part.offset} isExploded={isExploded}>
-          <GarmentPartMesh {...fabricLookOf(pieceTextures[part.pieceId] ?? (part.finish === "band" ? rib : cloth), looks)} part={part} isInspecting={isInspecting} fitMap={fitMap} isSelected={part.pieceId === selectedPiece} onPick={onPick} onRead={onRead} />
+          <GarmentPartMesh {...fabricLookOf((isFreePieceId(part.pieceId) ? undefined : pieceTextures[part.pieceId]) ?? (part.finish === "band" ? rib : cloth), looks)} part={part} isInspecting={isInspecting} fitMap={fitMap} isSelected={part.pieceId === selectedPiece} onPick={onPick} onRead={onRead} />
         </ExplodablePart>
       ))}
     </group>
