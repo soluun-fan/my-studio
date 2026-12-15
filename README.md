@@ -1,5 +1,7 @@
 # Uran
 
+> **Continuing the CLO studio work?** Read [START-HERE.md](START-HERE.md): it holds the plan and the prompt to start a session.
+
 Uran turns a T-shirt photo into a made-to-measure sewing pattern. A vision model identifies the tee style; Uran's drafting engine generates the pattern pieces, which can be printed as a tiled PDF from the studio.
 
 ## Local setup
