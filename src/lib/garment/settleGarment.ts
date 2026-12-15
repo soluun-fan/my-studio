@@ -1,4 +1,5 @@
 import { DRAPE_SECONDS, DRAPE_SUBSTEP } from "@/lib/constants";
+import { tunedFabric } from "@/lib/cloth/tunedFabric";
 import { stepDrape } from "@/lib/drape/stepDrape";
 import type { DrapeRequest, WornCloth } from "@/types/drape";
 import { prepareFall } from "./prepareFall";
@@ -11,10 +12,10 @@ import { requestWearer } from "./requestWearer";
  * the same cloth.
  */
 export function settleGarment(request: DrapeRequest, watch?: (positions: Float64Array, elapsed: number) => void, worn?: WornCloth) {
-  const { spec, fabric, construction } = request;
+  const { spec, fabric, tuning, pieceFabrics, construction } = request;
   const wearer = requestWearer(request);
   const sewn = sewnGarmentOf(spec, wearer, construction, worn);
-  const { mesh, state, form, formAt } = prepareFall(sewn, sewn.loose, wearer, fabric);
+  const { mesh, state, form, formAt } = prepareFall(sewn, sewn.loose, wearer, { main: tunedFabric(fabric, tuning), pieces: pieceFabrics });
   while (state.elapsed < DRAPE_SECONDS) {
     watch?.(state.positions, state.elapsed);
     stepDrape(state, formAt(state.elapsed), DRAPE_SUBSTEP);

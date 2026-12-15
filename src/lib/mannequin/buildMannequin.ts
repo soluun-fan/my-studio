@@ -56,7 +56,7 @@ function endOf({ positions }: Surface, rim: number[], y: number): CutEnd {
  * shop mannequin, its arms posed by their skeleton. A body keeps its limbs and gets a plain head; a dress form is cut at
  * the neck, below the hips and, unless it has arms, at the armholes or upper arms. The same surface is drawn and draped on.
  */
-export function buildMannequin({ measurements, mannequin: { kind, gender, display, pose, height, details, muscle } }: MannequinRequest): Mannequin {
+export function buildMannequin({ measurements, mannequin: { kind, gender, display, pose, height, details, muscle, armPose } }: MannequinRequest): Mannequin {
   // A whole body's own height and arms: a dress form is as tall as its stand and has a form's arms (no upper-arm girth or arm length).
   const body = kind === "body" ? fitFigure(measurements, gender, height, details, muscle) : fitFigure(measurements, gender, undefined, torsoDetails(details), muscle);
   const { model, landmarks } = body;
@@ -87,7 +87,7 @@ export function buildMannequin({ measurements, mannequin: { kind, gender, displa
   if (kind === "body" && pose === "walking") strideLegs(body);
   const torso: Vector3[] = [];
   for (let v = 0; v < count; v++) if (part(v) === "torso" || part(v).startsWith("leg")) torso.push(new Vector3().fromArray(body.positions, v * 3));
-  const arms = rest.map((arm): ArmRig => posedArm(arm, torso, landmarks.waistY, hasArms ? pose : "relaxed", ARM_HANG));
+  const arms = rest.map((arm): ArmRig => posedArm(arm, torso, landmarks.waistY, hasArms ? pose : "relaxed", ARM_HANG, hasArms ? armPose?.[arm.side === 1 ? "left" : "right"] : undefined));
   arms.forEach((arm, k) => poseArm(body, rest[k], arm));
   // Lowering the arms draws in the skin beside the chest.
   restoreGirths(body.positions, tape, landmarks, measurements);

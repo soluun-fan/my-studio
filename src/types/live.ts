@@ -1,4 +1,5 @@
-import type { FabricId } from "./fabric";
+import type { PieceFabrics } from "./drape";
+import type { FabricId, FabricTuning } from "./fabric";
 import type { MannequinMesh, MannequinRequest } from "./mannequin";
 import type { GarmentSpec, PieceId } from "./pattern";
 import type { ClothTrim } from "./trim";
@@ -7,7 +8,10 @@ import type { ClothTrim } from "./trim";
  * Everything the browser needs to sew and drape a garment by itself. `relaxed` is the same mannequin with its arms hanging. `carried`:
  * the cloth of the pattern before an edit, which the new pattern starts from instead of being sewn again.
  */
-export type LiveRequest = { spec: GarmentSpec; fabric: FabricId; wearer: MannequinRequest; body: MannequinMesh; relaxed: MannequinMesh; construction?: "ruffle"; carried?: CarriedCloth };
+/** What the live cloth is made of: the garment's fabric, its own physical properties, and pieces cut from other fabrics. */
+export type LiveFabric = { fabric: FabricId; tuning?: FabricTuning; pieceFabrics?: PieceFabrics };
+
+export type LiveRequest = LiveFabric & { spec: GarmentSpec; wearer: MannequinRequest; body: MannequinMesh; relaxed: MannequinMesh; construction?: "ruffle"; carried?: CarriedCloth };
 
 /** Live cloth as it hangs: its pieces (their points' places in the pattern and triangles) and where every point of them is. */
 export type CarriedCloth = { parts: Pick<LivePart, "key" | "first" | "count" | "index" | "uv">[]; positions: Float32Array };
@@ -22,15 +26,17 @@ export type LiveThreads = { a: Uint32Array; b: Uint32Array; seam: Uint32Array };
 export type LivePhase = "sewing" | "falling" | "still";
 
 /** A moment of live cloth: every piece's points (x, y, z), how tight the cloth is there (0 … 1), and the mannequin's points when its arms have moved. */
-export type LiveFrame = { phase: LivePhase; positions: Float32Array; tightness: Float32Array; body: Float32Array | null };
+/** `pins`: where each pin is (x y z per pin, world m). */
+export type LiveFrame = { phase: LivePhase; positions: Float32Array; tightness: Float32Array; body: Float32Array | null; pins: Float32Array };
 
 /** What the page tells the cloth. Points are indices into a frame's points; places are world metres. */
 export type LiveCommand =
   | { type: "start"; request: LiveRequest }
-  | { type: "fabric"; fabric: FabricId }
+  | ({ type: "fabric" } & LiveFabric)
   | { type: "grab"; point: number }
   | { type: "drag"; to: [number, number, number] }
-  | { type: "release" };
+  | { type: "release"; pin?: boolean }
+  | { type: "unpin" };
 
 /** What the cloth tells the page. */
 export type LiveMessage = { type: "ready"; parts: LivePart[]; threads: LiveThreads } | ({ type: "frame" } & LiveFrame) | { type: "failed" };

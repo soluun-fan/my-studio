@@ -4,7 +4,7 @@ import { customizeText } from "./customizeText";
 export const studioText = {
   construction: constructionText,
   header: { back: "Home", light: "Light", dark: "Dark", svg: "Download SVG (1:1)", print: "Print", view3d: "3D", viewPattern: "Pattern", viewSplit: "Both" },
-  a11y: { patternPieces: "Sewing pattern pieces: front, back, sleeve and neckband", tabs: "Studio panels", loading: "Loading", viewMode: "View", menu: "Menu" },
+  a11y: { patternPieces: "Sewing pattern pieces: front, back, sleeve and neckband", tabs: "Studio panels", loading: "Loading", viewMode: "View", menu: "Menu", dragHem: "Drag the hem up or down to change: {name}" },
   menus: {
     project: "Project",
     view: "View",
@@ -100,11 +100,11 @@ export const studioText = {
     explode: "Separate pieces",
     assemble: "Put together",
     wornUnder: "Underneath", wornNothing: "Nothing",
-    simulate: "Simulate", stopSimulation: "Stop", sewAgain: "Sew again",
-    liveStarting: "Laying out the pieces…", liveSewing: "The threads are pulling the pieces together", liveHint: "Drag the cloth to pull it. Drag beside it to rotate.",
+    liveRefining: "Live preview. The finer drape replaces it when ready.", liveStarting: "Laying out the pieces…", liveSewing: "The threads are pulling the pieces together", liveHint: "Drag the cloth to pull it. Drag beside it to rotate.",
     liveFailed: "Could not simulate the cloth. Try again.",
     fitting: "Fitting the garment…", fittingFailed: "Could not fit the garment.", retry: "Try again",
-    front: "Front", side: "Side", back: "Back", reset: "Reset view" },
+    front: "Front", side: "Side", back: "Back", reset: "Reset view",
+    pinHint: "Drag the cloth and let go: it stays pinned there." },
   save: {
     saved: "Saved",
     savedHint: "Your design is saved in this browser.",
