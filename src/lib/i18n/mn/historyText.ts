@@ -9,6 +9,7 @@ export const historyText: Dictionary["history"] = {
   redoWhat: "Дахин хийх: {part}",
   parts: {
     points: "цэг зөөсөн",
+    curves: "муруй засварласан",
     transform: "хэсэг хувиргасан",
     size: "хэмжээ өөрчилсөн",
     style: "загвар өөрчилсөн",

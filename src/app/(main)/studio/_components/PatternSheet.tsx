@@ -3,6 +3,10 @@ import { CANVAS_GAP_CM } from "@/lib/constants";
 import { fillTemplate } from "@/lib/i18n/fillTemplate";
 import { useDictionary } from "@/lib/i18n/useDictionary";
 import type { DraftedPattern, GarmentSpec, MeasurementKey, PieceId, PieceLayout, PiecePlacement, Point } from "@/types/pattern";
+import type { PartShape } from "@/types/outlineEdits";
+import { outlineSegments } from "@/lib/pattern/outlineSegments";
+import { segmentName } from "../_features/segmentName";
+import CurveHandles from "./CurveHandles";
 import { sheetBoxOf } from "../_features/sheetBoxOf";
 import HemHandles from "./HemHandles";
 import type { PatternTool } from "./Pattern2DToolbar";
@@ -26,6 +30,8 @@ type PatternSheetProps = {
   onSelectPiece: (piece: PieceId) => void;
   onPlace: (piece: PieceId, placement: PiecePlacement | null) => void;
   onPointMove: (piece: PieceId, point: string, offset: Point | null) => void;
+  onAddPoint: (piece: PieceId, partKey: string, along: number) => void;
+  onShape: (piece: PieceId, partKey: string, shape: PartShape | null) => void;
   onMeasurement: (key: MeasurementKey, value: number) => void;
   /** The outline edge picked with the edit tool. */
   segment: { picked: PickedSegment | null; onPick: (picked: PickedSegment) => void };
@@ -37,6 +43,7 @@ type PatternSheetProps = {
  */
 export default function PatternSheet(props: PatternSheetProps) {
   const { pattern, spec, layout, tool, scale, showDimensions, svgRef, selectedPiece, onSelectPiece, onPlace, onPointMove, onMeasurement, segment } = props;
+  const picked = tool === "edit" ? pattern.pieces.find((piece) => piece.id === segment.picked?.piece) : undefined;
   const t = useDictionary();
   const box = sheetBoxOf(pattern, layout);
   const selected = tool === "transform" ? pattern.pieces.find((piece) => piece.id === selectedPiece) : undefined;
@@ -64,9 +71,13 @@ export default function PatternSheet(props: PatternSheetProps) {
         />
       ))}
       {tool === "edit" && (
-        <SegmentHandles pattern={pattern} layout={layout} pointMoves={spec.pointMoves} scale={scale} picked={segment.picked} onPick={segment.onPick} onPointMove={onPointMove} />
+        <SegmentHandles pattern={pattern} layout={layout} spec={spec} scale={scale} picked={segment.picked} onPick={segment.onPick} onPointMove={onPointMove} onAddPoint={props.onAddPoint} />
       )}
-      {tool === "edit" && <PointHandles pattern={pattern} layout={layout} pointMoves={spec.pointMoves} scale={scale} onPointMove={onPointMove} />}
+      {picked && segment.picked && (
+        <CurveHandles piece={picked} index={segment.picked.index} scale={scale} placement={layout[picked.id]} onShape={(key, shape) => props.onShape(picked.id, key, shape)}
+          edge={segmentName(outlineSegments(picked).map((at) => at.segment), segment.picked.index, t.segments)} />
+      )}
+      {tool === "edit" && <PointHandles pattern={pattern} layout={layout} spec={spec} scale={scale} onPointMove={onPointMove} />}
       {tool === "edit" && <HemHandles pattern={pattern} layout={layout} spec={spec} scale={scale} onMeasurement={onMeasurement} />}
       {selected && (
         <PieceTurnHandle

@@ -11,5 +11,5 @@ export function applyGarmentKind(spec: GarmentSpec, kind: GarmentKind): GarmentS
   if (garmentKind(spec) === kind) return spec;
   const isTeeNeck = spec.style.neckline === "crew" || spec.style.neckline === "vneck";
   const neckline = kind !== "dress" && !isTeeNeck ? "crew" : spec.style.neckline;
-  return { ...spec, pointMoves: undefined, pieceScales: undefined, kind, style: { ...spec.style, neckline }, measurements: { ...spec.measurements, length: KIND_DEFAULT_LENGTH_CM[kind] } };
+  return { ...spec, pointMoves: undefined, pieceScales: undefined, outlineEdits: undefined, kind, style: { ...spec.style, neckline }, measurements: { ...spec.measurements, length: KIND_DEFAULT_LENGTH_CM[kind] } };
 }

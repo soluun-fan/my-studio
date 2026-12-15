@@ -4,9 +4,9 @@ import { useMemo, useState } from "react";
 import { applyGarmentKind } from "@/lib/pattern/applyGarmentKind";
 import { draftPattern } from "@/lib/pattern/draftPattern";
 import type { Dictionary } from "@/types/i18n";
-import type { GarmentKind, GarmentSpec, MeasurementKey, PieceId, Point, StyleOptions } from "@/types/pattern";
+import type { GarmentKind, GarmentSpec, MeasurementKey, StyleOptions } from "@/types/pattern";
 import { buildSewingSteps } from "./buildSewingSteps";
-import { withPointMoved } from "./withPointMoved";
+import { useOutlineEdits } from "./useOutlineEdits";
 import { estimateYardage } from "@/lib/pattern/estimateYardage";
 
 /** Garment spec plus everything derived from it (pattern, steps, yardage), recalculated live. */
@@ -25,9 +25,9 @@ export function useStudioState(initialSpec: GarmentSpec, stepText: Dictionary["s
   const setStyle = <K extends keyof StyleOptions>(key: K, value: StyleOptions[K]) =>
     setSpec((prev) => ({ ...prev, style: { ...prev.style, [key]: value } }));
 
-  /** An outline point dragged in the 2D pattern (null puts it back), and every moved point put back. */
-  const movePoint = (piece: PieceId, point: string, offset: Point | null) => setSpec((prev) => withPointMoved(prev, piece, point, offset));
-  const resetPoints = () => setSpec((prev) => ({ ...prev, pointMoves: undefined }));
+  /** Outline points dragged, added and parts bent in the 2D pattern, and every one of those put back. */
+  const outline = useOutlineEdits(setSpec);
+  const resetPoints = () => setSpec((prev) => ({ ...prev, pointMoves: undefined, outlineEdits: undefined }));
 
-  return { spec, pattern, steps, yardage, setSpec, setKind, setMeasurement, setStyle, movePoint, resetPoints };
+  return { spec, pattern, steps, yardage, setSpec, setKind, setMeasurement, setStyle, ...outline, resetPoints };
 }

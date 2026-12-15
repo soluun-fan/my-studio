@@ -12,6 +12,8 @@ type PointHandleProps = {
   /** Canvas pixels per cm, so the handle keeps one size on screen at any zoom. */
   scale: number;
   label: string;
+  /** The lengths of the edges meeting here, shown while it is dragged. */
+  lengths?: string;
   /** Where the piece was moved, turned or flipped on the sheet: the handle goes with it. */
   placement?: PiecePlacement;
   onMove: (next: Point | null) => void;
@@ -24,7 +26,7 @@ const HALF_PX = 4.5, TEXT_PX = 11;
  * A square grip on a corner of a piece's outline, as CLO's Edit Pattern points: drag it and the outline follows, the pattern
  * redraws and the 3D cloth re-drapes. Moved points are filled. UI only: `data-ui` keeps it out of saved SVG and print.
  */
-export default function PointHandle({ piece, at, offset, isMoved, scale, label, onMove, placement }: PointHandleProps) {
+export default function PointHandle({ piece, at, offset, isMoved, scale, label, lengths, onMove, placement }: PointHandleProps) {
   const { isDragging, handlers } = usePointDrag(offset, scale, onMove, placement);
   const { origin, bounds } = piece;
   const half = HALF_PX / scale, text = TEXT_PX / scale;
@@ -45,6 +47,7 @@ export default function PointHandle({ piece, at, offset, isMoved, scale, label, 
       {isDragging && (
         <text y={-half * 3} textAnchor="middle" fontSize={text} fontWeight={600} style={{ fill: "var(--ink)", paintOrder: "stroke", stroke: "var(--surface)" }} strokeWidth={text * 0.3}>
           {reading}
+          {lengths && <tspan x={0} dy={-text * 1.2}>{lengths}</tspan>}
         </text>
       )}
     </g>
