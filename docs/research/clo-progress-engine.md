@@ -171,7 +171,7 @@ Lane 2 of `clo-master-plan.md` ("Two sessions at once: lanes"). Newest last. Upd
   green, scorecard included. No screenshots: with nothing set the drape is unchanged to the bit, and Playwright's browser is not
   installed in this clone. Not done: layers between garments (D12 outfits), thickness against the body.
 
-- **D12 outfits, engine side** (this commit, 2026-12-15). `DrapeRequest.outfit` (`OutfitGarment[]`, `src/types/outfit.ts`):
+- **D12 outfits, engine side** (2f426fd, 2026-12-15). `DrapeRequest.outfit` (`OutfitGarment[]`, `src/types/outfit.ts`):
   garments worn under the request's own, innermost first, each with its own pattern, fabric, tuning, fabric per piece and piece
   layers; the order is the layering. `drapeOutfit` (from `drapeGarment` when `outfit` is set) drapes them from the body out on
   one body (`outfitWearer`: a whole body if any are trousers, as far down as the longest), each over the finished cloth of those
