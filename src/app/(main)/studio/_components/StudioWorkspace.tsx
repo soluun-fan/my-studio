@@ -12,6 +12,7 @@ import type { SavedDesign } from "../_features/savedDesignSchema";
 import { useDesignAutosave } from "../_features/useDesignAutosave";
 import { useCanvasView } from "../_features/useCanvasView";
 import { useFabricChoice } from "../_features/useFabricChoice";
+import { useFabricLooks } from "../_features/useFabricLooks";
 import { useFabricTuning } from "../_features/useFabricTuning";
 import { useFabricsAutosave } from "../_features/useFabricsAutosave";
 import { usePieceFabrics } from "../_features/usePieceFabrics";
@@ -51,12 +52,13 @@ export default function StudioWorkspace({ initialSpec, initialPrompt, initialLoo
   const physics = useFabricTuning(material);
   const { pieceFabrics, setPieceFabric, colours, setFabricColour, restore: restorePieces } = usePieceFabrics();
   const { mannequin, changeMannequin, resetAvatar, look, setLook } = useMannequinSettings();
+  const fabricLooks = useFabricLooks();
   const selection = usePieceSelection();
   const { setSpec } = studio, { setPicked } = fabric;
   const restoreDesign = useCallback(({ spec, ...picked }: SavedDesign) => { setSpec(spec); setPicked(picked); }, [setSpec, setPicked]);
   const saveStatus = useDesignAutosave({ spec: studio.spec, picked: fabric.picked, shouldRestore: restoreSaved, onRestore: restoreDesign });
-  useFabricsAutosave({ material, tuning: physics.tuning, pieceFabrics, colours, shouldRestore: restoreSaved, onRestore: (saved) => {
-    setMaterial(saved.material); physics.restore(saved.material, saved.tuning); restorePieces(saved);
+  useFabricsAutosave({ material, tuning: physics.tuning, pieceFabrics, colours, looks: fabricLooks.looks, shouldRestore: restoreSaved, onRestore: (saved) => {
+    setMaterial(saved.material); physics.restore(saved.material, saved.tuning); restorePieces(saved); fabricLooks.restoreLooks(saved.looks);
   } });
   const details = pieceDetails(studio.pattern, selection.selectedPiece);
   const body = useBodyProfile();
@@ -101,7 +103,7 @@ export default function StudioWorkspace({ initialSpec, initialPrompt, initialLoo
             onDye={fabric.changeDye}
           />
           <div className="relative flex flex-col lg:min-h-0 lg:flex-row lg:divide-x lg:divide-line">
-            {viewMode !== "pattern" && <GarmentPanel mannequin={mannequin} onMannequin={changeMannequin} look={look} material={material} spec={studio.spec} dye={fabric.dye} tuning={physics.tuning} pieceFabrics={pieceFabrics} pieceColours={colours} selection={selection} />}
+            {viewMode !== "pattern" && <GarmentPanel mannequin={mannequin} onMannequin={changeMannequin} look={look} material={material} spec={studio.spec} dye={fabric.dye} tuning={physics.tuning} pieceFabrics={pieceFabrics} pieceColours={colours} fabricLooks={fabricLooks.looks} selection={selection} />}
             <PatternCanvas
               pattern={studio.pattern}
               material={material} spec={studio.spec} onMeasurement={studio.setMeasurement}
@@ -116,7 +118,8 @@ export default function StudioWorkspace({ initialSpec, initialPrompt, initialLoo
             {reference}
             {details && <PieceDetailPanel details={details} onClose={() => selection.selectPiece(null)} />}
           </div>
-          <PropertyEditor material={material} dye={fabric.dye} tuning={physics.tuning} onMaterial={setMaterial} onProperty={physics.setProperty} onReset={physics.reset} pieces={{ selected: selection.selectedPiece, fabrics: pieceFabrics, onFabric: setPieceFabric, colours, onColour: setFabricColour }} />
+          <PropertyEditor material={material} dye={fabric.dye} tuning={physics.tuning} onMaterial={setMaterial} onProperty={physics.setProperty} onReset={physics.reset} pieces={{ selected: selection.selectedPiece, fabrics: pieceFabrics, onFabric: setPieceFabric, colours, onColour: setFabricColour }}
+            looks={{ all: fabricLooks.looks, onChange: (key, value) => fabricLooks.setLook(material, key, value), onReset: () => fabricLooks.resetLook(material) }} />
         </div>
         <StudioStatusBar pattern={studio.pattern} yardage={studio.yardage} material={material} />
       </div>

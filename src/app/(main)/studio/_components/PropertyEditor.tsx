@@ -3,16 +3,20 @@ import { FABRIC_PRESETS } from "@/lib/cloth/fabricPresets";
 import { FABRIC_TUNING_RANGES } from "@/lib/cloth/fabricTuningRanges";
 import { useDictionary } from "@/lib/i18n/useDictionary";
 import type { PieceFabrics } from "@/types/drape";
-import type { FabricDye, FabricId, FabricPhysics, FabricTuning } from "@/types/fabric";
+import { fabricLookOfPreset } from "@/lib/cloth/fabricLookOfPreset";
+import type { FabricDye, FabricId, FabricLook, FabricLooks, FabricPhysics, FabricTuning } from "@/types/fabric";
 import type { PieceId } from "@/types/pattern";
 import FabricPropertySlider from "./FabricPropertySlider";
 import FabricLibrary from "./FabricLibrary";
+import FabricLookSection from "./FabricLookSection";
 import FabricSwatch from "./FabricSwatch";
 import PieceFabricSection from "./PieceFabricSection";
 
 type PropertyEditorProps = {
   material: FabricId; dye: FabricDye; tuning?: FabricTuning;
   onMaterial: (material: FabricId) => void; onProperty: (key: keyof FabricPhysics, value: number) => void; onReset: () => void;
+  /** Each fabric's look set by hand (render only), changed for the fabric shown. */
+  looks: { all: FabricLooks; onChange: (key: keyof FabricLook, value: number) => void; onReset: () => void };
   /** The selected pattern piece, and the pieces cut from other fabrics. */
   pieces: {
     selected: PieceId | null; fabrics?: PieceFabrics; onFabric: (piece: PieceId, fabric: FabricId | null) => void;
@@ -26,7 +30,7 @@ const PROPERTIES = Object.keys(FABRIC_TUNING_RANGES) as (keyof FabricPhysics)[];
  * The right-hand column, laid out as CLO's: the Object Browser lists what the garment is made of, the Property Editor below shows
  * the selected fabric, its preset and its physical properties, which the drape uses as soon as they change.
  */
-export default function PropertyEditor({ material, dye, tuning, onMaterial, onProperty, onReset, pieces }: PropertyEditorProps) {
+export default function PropertyEditor({ material, dye, tuning, onMaterial, onProperty, onReset, pieces, looks }: PropertyEditorProps) {
   const t = useDictionary(), p = t.properties;
   const others = Object.entries(pieces.fabrics ?? {}).reduce<Partial<Record<FabricId, PieceId[]>>>((used, [piece, id]) => ({ ...used, [id]: [...(used[id] ?? []), piece as PieceId] }), {});
   const preset = FABRIC_PRESETS[material];
@@ -70,6 +74,7 @@ export default function PropertyEditor({ material, dye, tuning, onMaterial, onPr
             ))}
             <p className="text-[11px] leading-relaxed text-ink-3">{p.hint}</p>
           </div>
+          <FabricLookSection look={fabricLookOfPreset(preset, looks.all[material])} isEdited={Boolean(looks.all[material])} onChange={looks.onChange} onReset={looks.onReset} />
         </div>
       </PanelSection>
     </aside>

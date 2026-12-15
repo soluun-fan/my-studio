@@ -18,6 +18,9 @@ export const propertiesText: Dictionary["properties"] = {
   pieceHint: "Өөр хэсгийн даавууг солихдоо 2D эсвэл 3D дээр тэр хэсгийг сонгоно.",
   colour: "{name} даавууны өнгө",
   usedBy: "Хэрэглэсэн:",
+  look: "Харагдац (зөвхөн дүрслэл)",
+  lookHint: "Даавууны харагдах байдлыг л өөрчилнө, унжилтыг өөрчлөхгүй.",
+  lookNames: { relief: "Гадаргын товойлт", sheen: "Гялбаа", roughness: "Барзгар", scale: "Бүтцийн хэмжээ (×)" },
   names: {
     gsm: "Жин (г/м²)",
     bendingLengthCm: "Нугаралтын урт (см)",
