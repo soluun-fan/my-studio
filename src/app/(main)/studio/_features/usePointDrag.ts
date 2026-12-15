@@ -3,10 +3,12 @@
 import { useRef, useState } from "react";
 import type { PiecePlacement, Point } from "@/types/pattern";
 import { toPieceFrame } from "./toPieceFrame";
+import { useStudioSettings } from "./useStudioSettings";
 
 /** Points move in millimetres (offsets kept in cm to one decimal); arrow keys step half a centimetre. */
 const KEY_STEP = 0.5;
-const snap = (value: number) => Math.round(value * 10) / 10;
+/** Offsets kept to a millimetre; with snapping on (Settings), to half a centimetre. */
+const snapTo = (step: number) => (value: number) => Math.round(value / step) * step;
 const ARROWS: Record<string, Point> = { ArrowLeft: { x: -1, y: 0 }, ArrowRight: { x: 1, y: 0 }, ArrowUp: { x: 0, y: -1 }, ArrowDown: { x: 0, y: 1 } };
 
 /**
@@ -17,7 +19,8 @@ const ARROWS: Record<string, Point> = { ArrowLeft: { x: -1, y: 0 }, ArrowRight: 
 export function usePointDrag(offset: Point, scale: number, onMove: (next: Point | null) => void, placement?: PiecePlacement) {
   const [isDragging, setIsDragging] = useState(false);
   const start = useRef({ x: 0, y: 0, offset });
-  const move = (next: Point) => onMove({ x: snap(next.x), y: snap(next.y) });
+  const snap = snapTo(useStudioSettings().snap ? KEY_STEP : 0.1);
+  const move = (next: Point) => onMove({ x: Math.round(snap(next.x) * 10) / 10, y: Math.round(snap(next.y) * 10) / 10 });
 
   return {
     isDragging,

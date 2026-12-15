@@ -3,6 +3,7 @@ export const segmentText = {
   dragSegment: "{edge} of {piece}: drag to move the edge, click to type its length",
   panel: "{edge} of {piece}",
   length: "Length (cm)",
+  lengthInches: "Length (in)",
   lengthNote: "The end point slides along the edge; a point on the fold stays on it.",
   pickSegment: "Click an edge to see its length or type an exact one. Drag an edge or a point to reshape the piece.",
   unreachable: "That length cannot be reached by moving the end point.",

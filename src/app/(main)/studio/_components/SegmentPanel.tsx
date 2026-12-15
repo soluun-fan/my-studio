@@ -1,4 +1,5 @@
 import { pieceLabel } from "@/lib/pattern/pieceLabel";
+import { useStudioSettings } from "../_features/useStudioSettings";
 import { useState } from "react";
 import { fillTemplate } from "@/lib/i18n/fillTemplate";
 import { useDictionary } from "@/lib/i18n/useDictionary";
@@ -33,6 +34,7 @@ const STILL: Point = { x: 0, y: 0 };
 export default function SegmentPanel({ piece, index, offsets, shapes, onPointMove, onAddPoint, onShape }: SegmentPanelProps) {
   const t = useDictionary();
   const text = t.segments;
+  const inches = useStudioSettings().units === "in", perUnit = inches ? 2.54 : 1;
   const [isUnreachable, setIsUnreachable] = useState(false);
   const box = "absolute top-3 left-3 z-10 w-56 rounded-lg border border-line bg-surface/95 p-3 text-[12px] shadow-lg backdrop-blur";
   const segments = piece ? outlineSegments(piece) : [];
@@ -49,7 +51,8 @@ export default function SegmentPanel({ piece, index, offsets, shapes, onPointMov
   return (
     <section aria-label={title} className={box}>
       <h3 className="mb-2 font-semibold">{title}</h3>
-      <TransformField label={text.length} value={segmentLength(at.from, at.segment)} step={0.5} min={0.5} max={300} onChange={typeLength} />
+      <TransformField label={inches ? text.lengthInches : text.length} value={segmentLength(at.from, at.segment) / perUnit} step={inches ? 0.125 : 0.5} min={0.5 / perUnit} max={300 / perUnit}
+        onChange={(typed) => typeLength(typed * perUnit)} />
       <p className="mt-2 text-[11px] text-ink/60">{text.lengthNote}</p>
       {isUnreachable && <p role="alert" className="mt-1 text-[11px] text-bad">{text.unreachable}</p>}
       <SegmentShapeButtons at={at} shape={shapes?.[partKeyAt(piece, index)]} onAdd={() => onAddPoint(partKeyAt(piece, index), 0.5)}
