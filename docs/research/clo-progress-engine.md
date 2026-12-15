@@ -122,7 +122,7 @@ Lane 2 of `clo-master-plan.md` ("Two sessions at once: lanes"). Newest last. Upd
   block with its layers. Not done: graded sizes (we draft one size), free pieces in the DXF (they are not in `DraftedPattern`
   yet: lane 1's B3 decides where they live; `patternDxf` takes them once they are `PatternPiece`s), PDF (exists, lane 1).
 
-- **I5 marker for cutting, engine side** (this commit, 2026-12-15). `layMarker(pieces, { widthCm, shrinkLength, shrinkWidth,
+- **I5 marker for cutting, engine side** (f0069a9, 2026-12-15). `layMarker(pieces, { widthCm, shrinkLength, shrinkWidth,
   hasNap, gapCm, cellCm })` lays a single-ply marker: `markerCopies` gives every copy (a pair twice, the second mirrored; a
   fold piece opened out, its cut line and its mirror in the fold; grain turned along the fabric; shrinkage s added as
   1 / (1 − s) along and across); then bottom-left fill on a conservative grid (`rasterShape`, 0.5 cm cells, a cell taken if
