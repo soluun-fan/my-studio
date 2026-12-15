@@ -104,8 +104,8 @@ export const BODY_PROFILE = { storageKey: "uran.studio.body.v1" };
 /** Sleeve length (cm) from which the tee counts as long-sleeved (title, sleeve measuring hint). */
 export const LONG_SLEEVE_MIN_CM = 40;
 
-/** Tee studio autosave: browser storage key (bump the version when the saved shape changes) and the pause before saving. */
-export const SAVED_DESIGN = { storageKey: "uran.studio.design.v1", delayMs: 600 };
+/** Tee studio autosave: storage keys (bump the version when a saved shape changes) of the design and of the fabric choices; pause. */
+export const SAVED_DESIGN = { storageKey: "uran.studio.design.v1", fabricsKey: "uran.studio.fabrics.v1", delayMs: 600 };
 /** Most colourways one design keeps. */
 export const COLOURWAYS_MAX = 6;
 

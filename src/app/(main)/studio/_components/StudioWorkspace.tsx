@@ -13,6 +13,7 @@ import { useDesignAutosave } from "../_features/useDesignAutosave";
 import { useCanvasView } from "../_features/useCanvasView";
 import { useFabricChoice } from "../_features/useFabricChoice";
 import { useFabricTuning } from "../_features/useFabricTuning";
+import { useFabricsAutosave } from "../_features/useFabricsAutosave";
 import { usePieceFabrics } from "../_features/usePieceFabrics";
 import { useMannequinSettings } from "../_features/useMannequinSettings";
 import { usePatternExport } from "../_features/usePatternExport";
@@ -48,12 +49,15 @@ export default function StudioWorkspace({ initialSpec, initialPrompt, initialLoo
   const photo = useStudioPhoto(showPhoto);
   const { material, setMaterial } = fabric;
   const physics = useFabricTuning(material);
-  const { pieceFabrics, setPieceFabric, colours, setFabricColour } = usePieceFabrics();
+  const { pieceFabrics, setPieceFabric, colours, setFabricColour, restore: restorePieces } = usePieceFabrics();
   const { mannequin, changeMannequin, resetAvatar, look, setLook } = useMannequinSettings();
   const selection = usePieceSelection();
   const { setSpec } = studio, { setPicked } = fabric;
   const restoreDesign = useCallback(({ spec, ...picked }: SavedDesign) => { setSpec(spec); setPicked(picked); }, [setSpec, setPicked]);
   const saveStatus = useDesignAutosave({ spec: studio.spec, picked: fabric.picked, shouldRestore: restoreSaved, onRestore: restoreDesign });
+  useFabricsAutosave({ material, tuning: physics.tuning, pieceFabrics, colours, shouldRestore: restoreSaved, onRestore: (saved) => {
+    setMaterial(saved.material); physics.restore(saved.material, saved.tuning); restorePieces(saved);
+  } });
   const details = pieceDetails(studio.pattern, selection.selectedPiece);
   const body = useBodyProfile();
   const reference = photo && <PhotoReference photo={photo} details={photoDetails} look={{ spec: studio.spec, fabric: fabric.material, print: fabric.dye.print }} />;
