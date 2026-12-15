@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { garmentKind } from "@/lib/pattern/garmentKind";
+import { pointMovesSchema } from "@/lib/pattern/pointMovesSchema";
 import { styleSchema } from "@/lib/pattern/styleSchema";
 import { KIND_MEASUREMENT_FIELDS } from "@/lib/pattern/kindMeasurementFields";
 import type { GarmentSpec } from "@/types/pattern";
@@ -10,5 +11,6 @@ export const specSchema: z.ZodType<GarmentSpec> = z.object({
   kind: z.enum(["tee", "dress", "skirt", "pants"]).optional(),
   measurements: measurementsSchema.extend({ length: z.number() }),
   style: styleSchema,
+  pointMoves: pointMovesSchema.optional(),
 })
   .refine((spec) => KIND_MEASUREMENT_FIELDS[garmentKind(spec)].every(({ key, min, max }) => spec.measurements[key] >= min && spec.measurements[key] <= max));

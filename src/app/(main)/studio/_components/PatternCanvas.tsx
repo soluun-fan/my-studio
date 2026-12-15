@@ -2,7 +2,7 @@ import { useState } from "react";
 import type { RefObject } from "react";
 import { CANVAS_GAP_CM, CANVAS_PX_PER_CM } from "@/lib/constants";
 import { useDictionary } from "@/lib/i18n/useDictionary";
-import type { DraftedPattern, GarmentSpec, MeasurementKey, PieceId } from "@/types/pattern";
+import type { DraftedPattern, GarmentSpec, MeasurementKey, PieceId, Point } from "@/types/pattern";
 import type { ExportMessageKey } from "../_features/usePatternExport";
 import { useElementWidth } from "../_features/useElementWidth";
 import { useScrollToPiece } from "../_features/useScrollToPiece";
@@ -12,6 +12,7 @@ import type { FabricId } from "@/types/fabric";
 import FitNote from "./FitNote";
 import HemHandles from "./HemHandles";
 import Pattern2DToolbar from "./Pattern2DToolbar";
+import PointHandles from "./PointHandles";
 import type { PatternTool } from "./Pattern2DToolbar";
 import PatternPieceSvg from "@/components/pattern/PatternPieceSvg";
 import ScaleBar from "./ScaleBar";
@@ -21,6 +22,8 @@ type PatternCanvasProps = {
   pattern: DraftedPattern;
   spec: GarmentSpec;
   onMeasurement: (key: MeasurementKey, value: number) => void;
+  /** Outline points dragged with the edit tool (null puts one back), and all of them put back. */
+  points: { onMove: (piece: PieceId, point: string, offset: Point | null) => void; onReset: () => void };
   material: FabricId;
   svgRef: RefObject<SVGSVGElement | null>;
   message: ExportMessageKey | null;
@@ -44,7 +47,7 @@ export default function PatternCanvas(props: PatternCanvasProps) {
   const t = useDictionary();
   const { element: viewport, setElement: setViewport, width: viewportWidth } = useElementWidth<HTMLDivElement>();
   useScrollToPiece(viewport, selectedPiece);
-  // As in CLO, a piece's shape is changed only with the edit tool: its hem handles show then.
+  // As in CLO, a piece's shape is changed only with the edit tool: its outline points and hem handles show then.
   const [tool, setTool] = useState<PatternTool>("select");
   useShortcuts({ a: () => setTool("select"), z: () => setTool("edit") });
   // 100% = the whole pattern fits the panel width; zoom buttons scale from there.
@@ -53,7 +56,8 @@ export default function PatternCanvas(props: PatternCanvasProps) {
 
   return (
     <section aria-label={t.studio.header.viewPattern} className={`relative min-h-[70vh] min-w-0 flex-1 flex-col lg:min-h-0 ${isHidden ? "hidden" : "flex"}`}>
-      <Pattern2DToolbar tool={tool} onTool={setTool} showDimensions={view.showDimensions} onToggleDimensions={view.toggleDimensions} />
+      <Pattern2DToolbar tool={tool} onTool={setTool} showDimensions={view.showDimensions} onToggleDimensions={view.toggleDimensions}
+        hasMovedPoints={Boolean(props.spec.pointMoves)} onResetPoints={props.points.onReset} />
       <div className="relative flex min-h-0 flex-1 flex-col">
       <FitNote pattern={pattern} material={props.material} />
       <div ref={setViewport} className="dot-grid flex-1 overflow-auto">
@@ -77,6 +81,7 @@ export default function PatternCanvas(props: PatternCanvasProps) {
                 onSelect={() => onSelectPiece(piece.id)}
               />
             ))}
+            {tool === "edit" && <PointHandles pattern={pattern} pointMoves={props.spec.pointMoves} scale={scale} onPointMove={props.points.onMove} />}
             {tool === "edit" && <HemHandles pattern={pattern} spec={props.spec} scale={scale} onMeasurement={props.onMeasurement} />}
             <ScaleBar x={CANVAS_GAP_CM} y={pattern.height - 2.5} />
           </svg>
