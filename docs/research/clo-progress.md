@@ -201,6 +201,15 @@ What has landed from `clo-master-plan.md`, newest last, and what is next. Update
 
 ## Open issues (anyone may pick these up; write findings here or in your own log)
 
+- H2 (not started in code; landing session's plan, 2026-12-15): add a sixth map "fit" to `FitMap` and `FitMapPicker`: each
+  point loose (share 0), OK (0.5) or tight (1). Tight = near the fabric's lock-up (`fit.limit` ≥ about 0.6, fabric-aware, so
+  jersey is not called tight as the H1 strain map suggests); OK = touching (`fit.pressure` > a small Pa) and not tight; loose =
+  the rest. Set both thresholds from real numbers first: drape a slim/regular/oversized jersey tee with `drapeOn` and print the
+  limit and pressure percentiles (was being run when usage ran out). Contact dots: points with pressure > 0 as small dots,
+  a toggle in the fit map box. Stay in the fit map files; `fitMapShares` needs a branch for "fit" (`FIT_MAP_SCALES` is lane 2's).
+- 2D lasso (Alt+drag, `useMarquee.ts`) draws its outline but selects nothing (lane 1, a lasso round SLEEVE): check the
+  centre test or Alt being swallowed.
+
 - ~~Live cloth: two dark dots through the tee's chest~~ fixed 2026-12-15: they were the female body's bust points, up to
   0.9 mm in front of the drawn cloth. The coarse cloth's flat triangles cut under the peak, and the body's 1 cm distance grid
   rounds the peak off by 2.4 mm, so the solver can't see it; lifting triangles harder did not hold against the tight jersey.
