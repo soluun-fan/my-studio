@@ -12,3 +12,12 @@ export type FlatDistortion = { area: Float64Array; longest: Float64Array; shorte
 
 /** Options of `flattenPatch`: ease (fraction, −0.2 … 0.2: −0.1 cuts the piece 10 % smaller for a stretch fit) and ARAP rounds. */
 export type FlattenOptions = { ease?: number; rounds?: number };
+
+/** A point on a surface, as the 3D pen gives it: inside triangle `triangle`, at `weights` (barycentric, summing to 1) of its corners. */
+export type SurfacePoint = { triangle: number; weights: [number, number, number] };
+
+/**
+ * A region cut from a surface along a closed pen loop: the patch (its own points), its rim in order (patch point indices,
+ * counter-clockwise round the region seen from outside), and the patch point each pen point became (`corners`, in loop order).
+ */
+export type CutRegion = { patch: SurfacePatch; boundary: number[]; corners: number[] };
