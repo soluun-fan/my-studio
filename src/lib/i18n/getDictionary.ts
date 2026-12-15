@@ -22,6 +22,8 @@ import { studioText as enStudio } from "./en/studioText";
 import { studio3dText as enStudio3d } from "./en/studio3dText";
 import { toolbarText as enToolbar } from "./en/toolbarText";
 import { toolbarText as mnToolbar } from "./mn/toolbarText";
+import { segmentText as enSegments } from "./en/segmentText";
+import { segmentText as mnSegments } from "./mn/segmentText";
 import { wizardText as enWizard } from "./en/wizardText";
 import { workbenchText as enWorkbench } from "./en/workbenchText";
 import { dressText as mnDress } from "./mn/dressText";
@@ -37,6 +39,6 @@ import { wizardText as mnWizard } from "./mn/wizardText";
 import { workbenchText as mnWorkbench } from "./mn/workbenchText";
 
 export function getDictionary(locale: Locale): Dictionary {
-  if (locale === "en") return { home: enHome, studio: enStudio, studio3d: enStudio3d, avatar: enAvatar, sewing: enSewing, pattern: enPattern, wizard: enWizard, photo: enPhoto, dress: enDress, workbench: enWorkbench, properties: enProperties, toolbar: enToolbar, posing: enPosing, history: enHistory, project: enProject, menus: enMenus, library: enLibrary, fabricKit: enFabricKit };
-  return { home: mnHome, studio: mnStudio, studio3d: mnStudio3d, avatar: mnAvatar, sewing: mnSewing, pattern: mnPattern, wizard: mnWizard, photo: mnPhoto, dress: mnDress, workbench: mnWorkbench, properties: mnProperties, toolbar: mnToolbar, posing: mnPosing, history: mnHistory, project: mnProject, menus: mnMenus, library: mnLibrary, fabricKit: mnFabricKit };
+  if (locale === "en") return { home: enHome, studio: enStudio, studio3d: enStudio3d, avatar: enAvatar, sewing: enSewing, pattern: enPattern, wizard: enWizard, photo: enPhoto, dress: enDress, workbench: enWorkbench, properties: enProperties, toolbar: enToolbar, posing: enPosing, history: enHistory, project: enProject, menus: enMenus, library: enLibrary, fabricKit: enFabricKit, segments: enSegments };
+  return { home: mnHome, studio: mnStudio, studio3d: mnStudio3d, avatar: mnAvatar, sewing: mnSewing, pattern: mnPattern, wizard: mnWizard, photo: mnPhoto, dress: mnDress, workbench: mnWorkbench, properties: mnProperties, toolbar: mnToolbar, posing: mnPosing, history: mnHistory, project: mnProject, menus: mnMenus, library: mnLibrary, fabricKit: mnFabricKit, segments: mnSegments };
 }

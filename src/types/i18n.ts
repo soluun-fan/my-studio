@@ -14,6 +14,7 @@ import type { sewingText } from "@/lib/i18n/en/sewingText";
 import type { studioText } from "@/lib/i18n/en/studioText";
 import type { studio3dText } from "@/lib/i18n/en/studio3dText";
 import type { toolbarText } from "@/lib/i18n/en/toolbarText";
+import type { segmentText } from "@/lib/i18n/en/segmentText";
 import type { wizardText } from "@/lib/i18n/en/wizardText";
 import type { workbenchText } from "@/lib/i18n/en/workbenchText";
 
@@ -38,4 +39,5 @@ export type Dictionary = {
   menus: typeof menuText;
   library: typeof libraryText;
   fabricKit: typeof fabricKitText;
+  segments: typeof segmentText;
 };
