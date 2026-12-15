@@ -6,10 +6,10 @@ import { draftTeePattern } from "./draftTeePattern";
 import { editedPattern } from "./editedPattern";
 import { garmentKind } from "./garmentKind";
 
-/** Drafts and lays out every piece of the spec's garment (cm), with the outline points moved by hand moved. */
+/** Drafts and lays out every piece of the spec's garment (cm), with the outline points moved and pieces scaled by hand. */
 export function draftPattern(spec: GarmentSpec): DraftedPattern {
   const drafted = draftKind(spec);
-  return spec.pointMoves ? editedPattern(drafted, spec.pointMoves) : drafted;
+  return spec.pointMoves || spec.pieceScales ? editedPattern(drafted, spec.pointMoves ?? {}, spec.pieceScales) : drafted;
 }
 
 function draftKind(spec: GarmentSpec): DraftedPattern {
