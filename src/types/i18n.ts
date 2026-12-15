@@ -1,5 +1,6 @@
 import type { avatarText } from "@/lib/i18n/en/avatarText";
 import type { dressText } from "@/lib/i18n/en/dressText";
+import type { fabricKitText } from "@/lib/i18n/en/fabricKitText";
 import type { historyText } from "@/lib/i18n/en/historyText";
 import type { homeText } from "@/lib/i18n/en/homeText";
 import type { libraryText } from "@/lib/i18n/en/libraryText";
@@ -36,4 +37,5 @@ export type Dictionary = {
   project: typeof projectText;
   menus: typeof menuText;
   library: typeof libraryText;
+  fabricKit: typeof fabricKitText;
 };

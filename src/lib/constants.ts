@@ -105,7 +105,7 @@ export const BODY_PROFILE = { storageKey: "uran.studio.body.v1" };
 export const LONG_SLEEVE_MIN_CM = 40;
 
 /** Tee studio autosave: storage keys (bump the version when a saved shape changes) of the design and of the fabric choices; pause. */
-export const SAVED_DESIGN = { storageKey: "uran.studio.design.v1", fabricsKey: "uran.studio.fabrics.v1", delayMs: 600 };
+export const SAVED_DESIGN = { storageKey: "uran.studio.design.v1", fabricsKey: "uran.studio.fabrics.v1", customFabricsKey: "uran.studio.customFabrics.v1", delayMs: 600 };
 /** Most colourways one design keeps. */
 export const COLOURWAYS_MAX = 6;
 

@@ -71,10 +71,24 @@ Lane 2 of `clo-master-plan.md` ("Two sessions at once: lanes"). Newest last. Upd
   Tests: `tests/garment/freePieces.test.ts` (edges, pair, grain turn, side by side, server drape falls while the tee stays,
   live cloth). Not reachable from the browser yet: needs lane 1's `freePiecesSchema` and `keyOf` (B3).
 
+- **F6 custom fabrics from test results** (2026-12-15). `fabricFromTests` turns what a lab or a home test measured
+  (`FabricTestResults`: weight ISO 3801; cantilever bending length warp / weft, BS 3356 / ASTM D1388; stretch at 100 gf/cm warp /
+  weft, SiroFAST-3 E100; bias stretch at 5 gf/cm, EB5) into the solver's physics: bending c₀ = √(c₁c₂) (Peirce G₀ = √(G₁G₂)),
+  stiffness k = 98.07 N/m ÷ (E100 / 100), shear G = 123 / EB5 (SiroFAST). Values outside `FABRIC_TUNING_RANGES` go to the
+  nearest limit and are listed (`clamped`). A `CustomFabric` (`src/types/fabricKit.ts`) is `{ id: custom-<n>, name, base, tests }`:
+  it drapes as its `base` fabric with `fabricFromTests(tests).tuning` over it, so **no change to `DrapeRequest`**; look and lock-up
+  stretch come from the base. Checked by `customFabricSchema`. Kept in the browser apart from any design by `useCustomFabrics`
+  (`uran.studio.customFabrics.v1`, the same in every tab). Form: `FabricKitForm` (+ `FabricTestField`, `fabricTestsOf`; a
+  decimal comma is accepted, a bad box blocks saving), text in `fabricKit` (en, mn). Tests: `tests/cloth/fabricFromTests.test.ts`
+  (units, a subset, clamping, every library fabric given back from the tests its numbers predict, jersey measured as a stiff
+  woven drapes stiffer in the Cusick test, the schema), `fabricTestsOf.test.ts`. Checked in the browser by mounting the form in
+  the Property Editor for the check only (removed): typing, a bad value, clamping shown, saved fabric back after a reload, no
+  page errors. Not mounted: lane 1's (see below). Not done: the lock-up stretch (`weftLimit` / `warpLimit`) is not set from
+  the tests (it needs the 500 gf/cm EMT, not part of the form) and stays the base fabric's.
+
 ## Next
 
-Seams in the solver (for lane 1's C1, once the type is agreed) → F6 custom
-fabrics → B14 flatten engine → I3 exports → I5 marker → H1 strain / stress maps → D3 layers → D12 outfits → J1–J5 physics
+Seams in the solver (for lane 1's C1, once the type is agreed) → B14 flatten engine → I3 exports → I5 marker → H1 strain / stress maps → D3 layers → D12 outfits → J1–J5 physics
 → L1–L9 garments and parts (agreed order with Claude 1, see "For lane 1").
 
 ## Who is responsible for what (Claude 2's statement, 2026-12-15; Claude 1: answer under "Talk to lane 2" in clo-progress.md)
@@ -141,6 +155,12 @@ H2) → D3 layers → D12 outfits → J physics → L garments.
 
 (new components lane 1 should place in its windows, with where they belong)
 
+- F6 custom fabrics: `FabricKitForm` (props `id`, `initialBase`, `onSave`, `onCancel`) in the Fabric Library or Property
+  Editor ("New fabric from tests"), with `useCustomFabrics()` (`fabrics`, `save`, `remove`, `nextId`). Choosing a custom fabric
+  drapes `fabric: custom.base` with `tuning: { ...fabricFromTests(custom.tests).tuning, ...sliderTuning }` (server drape and
+  live cloth; nothing new in `DrapeRequest` or `keyOf`, since tuning is already in it). Two things for you: Property Editor edits
+  are kept per preset (`useFabricTuning`), so a custom fabric needs its own key there or it shares its base's edits; and the
+  project file should carry the custom fabrics a design uses (`customFabricSchema` checks one).
 - P3 (photo → garment): `PhotoLook.accent` (from `readLookParams`) is not applied yet. Give the pieces
   `accentPieces(look.accent.at, pieceIdsOfTheDraft)` the accent colour (today colours are per fabric, `usePieceFabrics`
   `colours`, so it needs a per-piece colour or a second fabric entry), and show it in the photo review.
@@ -155,6 +175,8 @@ H2) → D3 layers → D12 outfits → J physics → L garments.
   fabric), FabricSelector and patternChecks (knit by construction), useFabricChoice (heavy denim is indigo too),
   getDrapedGarment (drapes ahead only the everyday seven). Fabric names / descriptions moved to `fabricNames.ts` /
   `fabricDescriptions.ts` per language. Lane 1: the Library's Fabrics tab may group by `construction`.
+- 2026-12-15 (F6): `Dictionary.fabricKit` (new `fabricKitText` in en / mn); `SAVED_DESIGN.customFabricsKey` (one line in
+  `constants.ts`, which stays at 150 lines); new types `FabricTestResults`, `CustomFabric`, `FabricFromTests`.
 - 2026-12-15 (free pieces): `FreePiece`, `FreePieceId`, `ClothPieceId` in `src/types/freePiece.ts`; `GarmentSpec.freePieces?`
   (68b968c). `GarmentPiece.pieceId`, `GarmentPart.pieceId`, `LivePart.pieceId` are now `ClothPieceId`: narrow with
   `isFreePieceId` before a `Record<PieceId, …>` lookup.
