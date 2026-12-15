@@ -225,6 +225,24 @@ Lane 2 of `clo-master-plan.md` ("Two sessions at once: lanes"). Newest last. Upd
   and empty heights; the avatar's bust tape reads its chest (96 cm); bust ease on the male form 6.2 (slim) < 8.3 (regular) < 14.7
   cm (oversized), coarse drape. Point-to-point garment length is left to the UI (a straight distance or a path the user clicks).
 
+## Pattern accuracy review (owner's priority from 2026-12-15; in progress, resume here)
+
+Lane 2 works only on this now. D1 is on branch `d1-wip` for the solver session; D5, D7, D8, E1, E4, G1, G2 paused.
+Measured so far (default measurements, all three fits, `draftPattern`):
+- **Sources:** `docs/drafting/` covers only the woven `/dress` engine (Aldrich). The studio's knit tee, skirt and trousers have
+  no drafting source, so only seam trueing, notches, allowances and steps can be fixed there; drafting maths needs book pages.
+- **Tee, good:** shoulders and sides match (mismatch 0); sleeve cap over armhole +0.4 / +0.8 / +0.4 cm (slim / regular /
+  oversized); rib neckband 85 % of the neckline (33.7 / 39.7 cm); armhole notches front 8 cm, back 9 cm from the underarm on
+  bodice and sleeve alike; hem allowance 2.5 cm, seams 1 cm.
+- **Trousers:** side seams match (1.4 mm); the **back inseam is 1 cm shorter** than the front (71.6 / 72.6 cm, from the back's
+  1.2 cm lower crotch), all of it between knee notch and crotch, but the step "Sew the inseams" does not say to stretch the back
+  to match. Fix: the step text (mn and en), not the draft.
+- **Sleeveless dress (studio):** the armhole step offers "bind it with a narrow strip" but there is no strip piece or length.
+- **Skirt:** front and back match; waistband 88 % of the top edge, elastic 90 % of the waist.
+- **Next:** sweep the `/dress` engine (`assembleDress`) over every fit × sleeve × skirt × length × the ALD chart sizes
+  (`tests/dress/fixtures/aldChartProfiles.ts`) and list failing `checks`; check hem allowances on flared hems (turned-up hem
+  narrower than the skirt); then fix and write the seamstress report (in Mongolian).
+
 ## Next
 
 Seams in the solver (for lane 1's C1, once the type is agreed; with it shared pen lines → seams) → J1–J5 physics
