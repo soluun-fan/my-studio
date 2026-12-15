@@ -1,6 +1,7 @@
 "use client";
 
 import type { PieceFabrics } from "@/types/drape";
+import type { PieceContacts } from "@/types/layers";
 import type { FabricId, FabricLooks, FabricTuning } from "@/types/fabric";
 import type { MannequinSettings } from "@/types/garment3d";
 import type { GarmentSpec } from "@/types/pattern";
@@ -17,6 +18,7 @@ type StudioParts = {
   material: FabricId; tuning?: FabricTuning; restoreFabric: (material: FabricId, tuning: FabricTuning | undefined) => void;
   pieceFabrics?: PieceFabrics; colours: Partial<Record<FabricId, string>>;
   restorePieces: (saved: { pieceFabrics: PieceFabrics; colours: Partial<Record<FabricId, string>> }) => void;
+  pieceContacts?: PieceContacts; restoreContacts: (contacts: PieceContacts | undefined) => void;
   looks: FabricLooks; restoreLooks: (looks: FabricLooks) => void;
   mannequin: MannequinSettings; restoreMannequin: (mannequin: MannequinSettings) => void;
   layout: SavedPieceLayout | null; restoreLayout: (layout: SavedPieceLayout | null) => void;
@@ -24,11 +26,11 @@ type StudioParts = {
 
 /**
  * One undo history over every edit in the studio: the garment (style, size, moved points), its fabric with the physical
- * properties and look set by hand, pieces moved on the 2D sheet, fabric per piece, colours, and the avatar with its pose. Ctrl/Cmd+Z and Shift+Z or Ctrl+Y.
+ * properties and look set by hand, pieces moved on the 2D sheet, fabric per piece, layers, colours, and the avatar with its pose. Ctrl/Cmd+Z and Shift+Z or Ctrl+Y.
  */
 export function useStudioHistory(parts: StudioParts) {
   const snapshot: StudioSnapshot = {
-    spec: parts.spec, picked: parts.picked, material: parts.material, tuning: parts.tuning, pieceFabrics: parts.pieceFabrics,
+    spec: parts.spec, picked: parts.picked, material: parts.material, tuning: parts.tuning, pieceFabrics: parts.pieceFabrics, pieceContacts: parts.pieceContacts,
     colours: parts.colours, looks: parts.looks, mannequin: parts.mannequin, layout: parts.layout,
   };
   const restore = (saved: StudioSnapshot) => {
@@ -36,6 +38,7 @@ export function useStudioHistory(parts: StudioParts) {
     parts.setPicked(saved.picked);
     parts.restoreFabric(saved.material, saved.tuning);
     parts.restorePieces({ pieceFabrics: saved.pieceFabrics ?? {}, colours: saved.colours });
+    parts.restoreContacts(saved.pieceContacts);
     parts.restoreLooks(saved.looks);
     parts.restoreMannequin(saved.mannequin);
     parts.restoreLayout(saved.layout ?? null);

@@ -7,6 +7,7 @@ import { UNDER_GARMENTS } from "@/lib/garment/underGarments";
 import { applyGarmentKind } from "@/lib/pattern/applyGarmentKind";
 import { garmentKind } from "@/lib/pattern/garmentKind";
 import type { PieceFabrics, UnderKind } from "@/types/drape";
+import type { PieceContacts } from "@/types/layers";
 import { useDictionary } from "@/lib/i18n/useDictionary";
 import { fillTemplate } from "@/lib/i18n/fillTemplate";
 import type { FitMap, FitReading, MannequinLook, MannequinSettings } from "@/types/garment3d";
@@ -37,8 +38,8 @@ type GarmentPanelProps = {
   spec: GarmentSpec;
   dye: FabricDye;
   material: FabricId;
-  /** The fabric's own physical properties (Property Editor), and pieces cut from other fabrics. */
-  tuning?: FabricTuning; pieceFabrics?: PieceFabrics;
+  /** The fabric's own physical properties (Property Editor), pieces cut from other fabrics, each piece's layer and collision thickness. */
+  tuning?: FabricTuning; pieceFabrics?: PieceFabrics; pieceContacts?: PieceContacts;
   pieceColours?: Partial<Record<FabricId, string>>;
   /** Each fabric's look set by hand (render only). */ fabricLooks?: FabricLooks;
   mannequin: MannequinSettings;
@@ -54,15 +55,15 @@ type GarmentPanelProps = {
 /** Without other fabrics nothing has a colour of its own; without changes every fabric looks as its preset. */
 const NONE = {};
 
-export default function GarmentPanel({ spec, dye, material, mannequin, look = "sculpted", selection, construction, tuning, pieceFabrics, pieceColours = NONE, fabricLooks = NONE, onMannequin, penTarget }: GarmentPanelProps) {
+export default function GarmentPanel({ spec, dye, material, mannequin, look = "sculpted", selection, construction, tuning, pieceFabrics, pieceContacts, pieceColours = NONE, fabricLooks = NONE, onMannequin, penTarget }: GarmentPanelProps) {
   const t = useDictionary();
   const camera = useCameraView();
   const [underKind, setUnderKind] = useState<UnderKind | null>(null);
   const isTop = garmentKind(spec) === "tee" && !construction;
   const under = useMemo(() => (isTop && underKind ? { spec: applyGarmentKind(spec, underKind), fabric: UNDER_GARMENTS[underKind].fabric } : undefined), [isTop, underKind, spec]);
-  const { scene, isFitting, hasFailed, retry } = useDrapedGarment(spec, material, mannequin, construction, under, tuning, pieceFabrics);
+  const { scene, isFitting, hasFailed, retry } = useDrapedGarment(spec, material, mannequin, construction, under, tuning, pieceFabrics, pieceContacts);
   // Live cloth shows every change at once; the garment underneath is not simulated live, so a layered look waits for the server.
-  const live = useLiveCloth(spec, material, mannequin, construction, { isFitting, isAllowed: !under }, tuning, pieceFabrics);
+  const live = useLiveCloth(spec, material, mannequin, construction, { isFitting, isAllowed: !under }, tuning, pieceFabrics, pieceContacts);
   const [fitMap, setFitMap] = useState<FitMap | null>(null);
   const pen = usePen3D(live.isOn ? null : scene.body, penTarget, (n) => fillTemplate(t.pen.pieceName, { n: String(n) }));
   const [wantsPins, setIsPinning] = useState(false);

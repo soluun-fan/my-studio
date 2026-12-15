@@ -6,6 +6,11 @@ import type { PieceFabrics } from "@/types/drape";
 import { fabricLookOfPreset } from "@/lib/cloth/fabricLookOfPreset";
 import type { FabricDye, FabricId, FabricLook, FabricLooks, FabricPhysics, FabricTuning } from "@/types/fabric";
 import type { PieceId } from "@/types/pattern";
+import type { ClothPieceId, FreePiece } from "@/types/freePiece";
+import type { PieceContact, PieceContacts } from "@/types/layers";
+import { isFreePieceId } from "@/lib/pattern/isFreePieceId";
+import { pieceLabel } from "@/lib/pattern/pieceLabel";
+import PieceContactSection from "./PieceContactSection";
 import FabricPropertySlider from "./FabricPropertySlider";
 import FabricLibrary from "./FabricLibrary";
 import FabricLookSection from "./FabricLookSection";
@@ -17,9 +22,10 @@ type PropertyEditorProps = {
   onMaterial: (material: FabricId) => void; onProperty: (key: keyof FabricPhysics, value: number) => void; onReset: () => void;
   /** Each fabric's look set by hand (render only), changed for the fabric shown. */
   looks: { all: FabricLooks; onChange: (key: keyof FabricLook, value: number) => void; onReset: () => void };
-  /** The selected pattern piece, and the pieces cut from other fabrics. */
+  /** The selected piece (drafted or drawn, `drawn` names the latter), the pieces cut from other fabrics, and each piece's layer. */
   pieces: {
-    selected: PieceId | null; fabrics?: PieceFabrics; onFabric: (piece: PieceId, fabric: FabricId | null) => void;
+    selected: ClothPieceId | null; drawn?: FreePiece[]; fabrics?: PieceFabrics; onFabric: (piece: PieceId, fabric: FabricId | null) => void;
+    contacts?: PieceContacts; onContact: (piece: ClothPieceId, change: PieceContact) => void;
     colours: Partial<Record<FabricId, string>>; onColour: (fabric: FabricId, hex: string) => void;
   };
 };
@@ -34,6 +40,7 @@ export default function PropertyEditor({ material, dye, tuning, onMaterial, onPr
   const t = useDictionary(), p = t.properties;
   const others = Object.entries(pieces.fabrics ?? {}).reduce<Partial<Record<FabricId, PieceId[]>>>((used, [piece, id]) => ({ ...used, [id]: [...(used[id] ?? []), piece as PieceId] }), {});
   const preset = FABRIC_PRESETS[material];
+  const { selected } = pieces, drafted = selected && !isFreePieceId(selected) ? selected : null;
   return (
     <aside aria-label={p.label} className="flex min-h-0 flex-col overflow-y-auto border-l border-line bg-surface">
       <PanelSection title={p.objects} meta={p.fabrics}>
@@ -57,7 +64,9 @@ export default function PropertyEditor({ material, dye, tuning, onMaterial, onPr
           </li>
         </ul>
       </PanelSection>
-      {pieces.selected && <PieceFabricSection piece={pieces.selected} material={material} fabric={pieces.fabrics?.[pieces.selected]} onFabric={(fabric) => pieces.selected && pieces.onFabric(pieces.selected, fabric)} />}
+      {drafted && <PieceFabricSection piece={drafted} material={material} fabric={pieces.fabrics?.[drafted]} onFabric={(fabric) => pieces.onFabric(drafted, fabric)} />}
+      {selected && <PieceContactSection key={selected} label={pieceLabel({ id: selected, name: pieces.drawn?.find(({ id }) => id === selected)?.name }, t.pattern.pieces)}
+        contact={pieces.contacts?.[selected]} onChange={(change) => pieces.onContact(selected, change)} />}
       <PanelSection title={p.editor}>
         <div className="space-y-4">
           <div className="space-y-1">
