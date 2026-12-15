@@ -4,6 +4,7 @@ import type { fabricKitText } from "@/lib/i18n/en/fabricKitText";
 import type { historyText } from "@/lib/i18n/en/historyText";
 import type { homeText } from "@/lib/i18n/en/homeText";
 import type { libraryText } from "@/lib/i18n/en/libraryText";
+import type { markerText } from "@/lib/i18n/en/markerText";
 import type { menuText } from "@/lib/i18n/en/menuText";
 import type { posingText } from "@/lib/i18n/en/posingText";
 import type { projectText } from "@/lib/i18n/en/projectText";
@@ -44,4 +45,5 @@ export type Dictionary = {
   segments: typeof segmentText;
   drawing: typeof drawingText;
   pen: typeof penText;
+  marker: typeof markerText;
 };
