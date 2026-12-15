@@ -4,21 +4,35 @@ import type { FabricId } from "@/types/fabric";
 import type { DraftedPattern } from "@/types/pattern";
 import { patternChecks } from "../_features/patternChecks";
 
-/** Floating note: armhole vs sleeve-cap length, so the user can see the sleeve fits (judged for the chosen fabric). */
+/**
+ * Floating note: armhole vs sleeve-cap length, so the user can see the sleeve fits (judged for the chosen fabric), and a warning
+ * when seams sewn together are no longer the same length (points moved by hand).
+ */
 export default function FitNote({ pattern, material }: { pattern: DraftedPattern; material: FabricId }) {
-  const t = useDictionary().studio.canvas;
+  const t = useDictionary();
+  const { capEase, isCapEaseOk: isMatched, seamGap, isSeamOk } = patternChecks(pattern, material);
   // Garments without a sleeve have no cap to compare with the armhole.
-  if (pattern.sleeveCapLength === 0) return null;
-  const { capEase, isCapEaseOk: isMatched } = patternChecks(pattern, material);
+  const hasSleeve = pattern.sleeveCapLength > 0;
+  if (!hasSleeve && isSeamOk) return null;
   const ease = `${capEase >= 0 ? "+" : ""}${capEase.toFixed(1)}`;
 
   return (
     <p className="absolute top-3 left-3 z-10 max-w-[calc(100%-1.5rem)] rounded-md border border-line bg-surface/90 px-2.5 py-1 text-[12px] text-ink-2 backdrop-blur">
-      {fillTemplate(t.fitNote, { armhole: pattern.armholeLength.toFixed(1), cap: pattern.sleeveCapLength.toFixed(1) })}
-      {" · "}
-      <span className={isMatched ? "font-semibold text-ink" : "font-semibold text-warn"}>
-        {fillTemplate(t.ease, { ease })} {isMatched ? "✓" : "!"}
-      </span>
+      {hasSleeve && (
+        <>
+          {fillTemplate(t.studio.canvas.fitNote, { armhole: pattern.armholeLength.toFixed(1), cap: pattern.sleeveCapLength.toFixed(1) })}
+          {" · "}
+          <span className={isMatched ? "font-semibold text-ink" : "font-semibold text-warn"}>
+            {fillTemplate(t.studio.canvas.ease, { ease })} {isMatched ? "✓" : "!"}
+          </span>
+        </>
+      )}
+      {!isSeamOk && (
+        <span role="status" className="font-semibold text-warn">
+          {hasSleeve && " · "}
+          {fillTemplate(t.toolbar.seamGap, { gap: seamGap.toFixed(1) })} !
+        </span>
+      )}
     </p>
   );
 }

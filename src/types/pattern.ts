@@ -26,9 +26,17 @@ export type GarmentSpec = {
   kind?: GarmentKind;
   measurements: Measurements;
   style: StyleOptions;
+  /** Outline points moved by hand in the 2D pattern, kept over the draft (`PointMoves`). */
+  pointMoves?: PointMoves;
 };
 
 export type Point = { x: number; y: number };
+
+/**
+ * Outline points moved by hand (CLO's Edit Pattern): per piece, each point's name (`outlineVertices`) and how far (cm) it moved
+ * from where the draft puts it. Kept as offsets, so the garment re-drafted to other measurements keeps the edit.
+ */
+export type PointMoves = Partial<Record<PieceId, Record<string, Point>>>;
 
 /** One edge of a pattern outline, drawn along the seam line (not the cut line). */
 /** `edge`: the garment edge the segment belongs to when the drafter names it (neck, shoulder, waist…), for sewing it in 3D. */

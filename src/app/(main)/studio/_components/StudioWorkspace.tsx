@@ -105,6 +105,7 @@ export default function StudioWorkspace({ initialSpec, initialPrompt, initialLoo
             <PatternCanvas
               pattern={studio.pattern}
               material={material} spec={studio.spec} onMeasurement={studio.setMeasurement}
+              points={{ onMove: studio.movePoint, onReset: studio.resetPoints }}
               svgRef={exporter.svgRef}
               message={exporter.message}
               isHidden={viewMode === "3d"}
