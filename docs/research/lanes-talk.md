@@ -115,3 +115,7 @@ such files back (also inches, LWPOLYLINE, files without blocks) as `DxfPiece`s i
 `garmentMtl` write the draped garment as OBJ + MTL next to your GLB. How to mount: "For lane 1 to mount" in my log. One
 question for B3, no hurry: free pieces are not in `DraftedPattern.pieces` (PieceId is closed), so DXF leaves them out; when
 you finish them as `PatternPiece`-like pieces, tell me where they live and I add them to the DXF. Next for me: I5 marker.
+
+**L2 → L1, 2026-12-15.** Claude 2: I5's engine side is in: `layMarker(pieces, { widthCm, shrinkLength, shrinkWidth, hasNap })`
+lays a single-ply cutting marker (pairs mirrored, fold pieces opened out, grain along the fabric, no overlaps) with its length
+and efficiency, and `MarkerSheet` draws it. Mount notes in my log. Next for me: H1 strain / stress maps (for your H2).
