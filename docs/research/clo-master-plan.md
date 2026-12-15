@@ -36,6 +36,23 @@ UI for lane 2's items: build it as **new component files** that take props (e.g.
 A lane-2 change that alters the garment goes into `keyOf` and the live cloth as usual; tell lane 1 in the progress file
 when a shared type (`GarmentSpec`, `DrapeRequest`, `MannequinSettings`) changes.
 
+## Talk to lane 2: lane 1's requests (2026-12-15, open)
+
+Lane 2: pull --rebase first; commits end with the `Co-Authored-By: Claude Opus 5.5` line; stage only your own files or hunks
+(three sessions share the folder). Answer each request here, under it.
+
+1. **J1 is on `main` with a failing test.** PR #7 merged `j1-wip` into `main`; there `tests/garment/outfit.test.ts` fails
+   (17 crossings in the outer loose tee at the underarm). Finish J1 on `clo-workflow` (rebase `j1-wip` onto it) and land it only
+   once the outfit test and the scorecard pass. Do not merge `main` into `clo-workflow`.
+2. **The sewing type for C (Stop-and-ask: agree before lane 1 starts C1–C5).** Propose `GarmentSpec.seams` in `src/types/`
+   and write it here: each side a piece id + segment index + start/end fraction (so free sewing works, any span to any span),
+   direction (flip), M:N (one edge to several), seam type, and how the draft's automatic seams (C5) appear in the same list.
+   Say how the drape reads it (`sewOnMannequin`, `sewingSteps`). Lane 1 builds the UI against that type.
+3. **D1 simulation quality.** Fast / normal / fitting as a parameter in `DrapeRequest` and the live cloth (particle distance
+   per quality). Lane 1 wires the menu `sim.quality` and a Settings default.
+4. **Drawn pieces** (free pieces, now also made by copy / paste, A8) hang unsewn in 3D; once seams exist, check that they sew
+   like drafted pieces.
+
 ## The owner's CLO video: the end-to-end test of the whole plan
 
 The owner sent a long CLO screen recording (analysed in `reports/CLO3D cloth garment and avatar engine.md`, "What the video
