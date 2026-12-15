@@ -60,10 +60,53 @@ Lane 2 of `clo-master-plan.md` ("Two sessions at once: lanes"). Newest last. Upd
   Worse: transparent pieces are not depth-sorted among themselves, so where a sheer sleeve overlaps the sheer body the
   order may flicker while turning.
 
+- **Free pieces in the drape** (for lane 1's B3, 2026-12-15). `designGarment` appends `freeGarmentPieces(spec.freePieces)`: each
+  outline segment is an edge of its own (`s1`, `s2` …, for seams to name), the outline turned so the grain line runs down the
+  piece (the solver lays the warp along pattern y), a `pair` cut twice with the second mirrored (`free-<n>-pair`). They lie flat
+  side by side in front of the body, one layer out, tops at the neck; unsewn, they slide off and fall, as in CLO. Server drape
+  and live cloth alike (shared `designGarment` / `layOutGarment`). `GarmentPiece`, `GarmentPart`, `LivePart` `pieceId` widen to
+  `ClothPieceId`; lookups by `PieceId` are guarded with `isFreePieceId` (fineness, fabric slots: a free piece is cut from the
+  garment's fabric for now). Lane 1's files, type guard only, drafted behaviour unchanged: `GarmentModel`, `LiveGarment`
+  (no per-piece texture for a free piece), `GarmentPartMesh` (a free piece is not picked until B3 can select it).
+  Tests: `tests/garment/freePieces.test.ts` (edges, pair, grain turn, side by side, server drape falls while the tee stays,
+  live cloth). Not reachable from the browser yet: needs lane 1's `freePiecesSchema` and `keyOf` (B3).
+
+- **F6 custom fabrics from test results** (cb8ece3, 2026-12-15). `fabricFromTests` turns what a lab or a home test measured
+  (`FabricTestResults`: weight ISO 3801; cantilever bending length warp / weft, BS 3356 / ASTM D1388; stretch at 100 gf/cm warp /
+  weft, SiroFAST-3 E100; bias stretch at 5 gf/cm, EB5) into the solver's physics: bending c₀ = √(c₁c₂) (Peirce G₀ = √(G₁G₂)),
+  stiffness k = 98.07 N/m ÷ (E100 / 100), shear G = 123 / EB5 (SiroFAST). Values outside `FABRIC_TUNING_RANGES` go to the
+  nearest limit and are listed (`clamped`). A `CustomFabric` (`src/types/fabricKit.ts`) is `{ id: custom-<n>, name, base, tests }`:
+  it drapes as its `base` fabric with `fabricFromTests(tests).tuning` over it, so **no change to `DrapeRequest`**; look and lock-up
+  stretch come from the base. Checked by `customFabricSchema`. Kept in the browser apart from any design by `useCustomFabrics`
+  (`uran.studio.customFabrics.v1`, the same in every tab). Form: `FabricKitForm` (+ `FabricTestField`, `fabricTestsOf`; a
+  decimal comma is accepted, a bad box blocks saving), text in `fabricKit` (en, mn). Tests: `tests/cloth/fabricFromTests.test.ts`
+  (units, a subset, clamping, every library fabric given back from the tests its numbers predict, jersey measured as a stiff
+  woven drapes stiffer in the Cusick test, the schema), `fabricTestsOf.test.ts`. Checked in the browser by mounting the form in
+  the Property Editor for the check only (removed): typing, a bad value, clamping shown, saved fabric back after a reload, no
+  page errors. Not mounted: lane 1's (see below). Not done: the lock-up stretch (`weftLimit` / `warpLimit`) is not set from
+  the tests (it needs the 500 gf/cm EMT, not part of the form) and stays the base fabric's.
+
+- **B14 flatten engine, 3D pen side** (ee99be8, 1839ae0, part 3 in this commit; 2026-12-15). Pure, `src/lib/flatten/`, no
+  React. `flattenPatch(patch, { ease, rounds })`: LSCM start (`lscmFlatten`), 40 ARAP rounds (`arapFlatten`, own sparse matrix
+  and conjugate gradient), then the ease (−0.1 cuts a stretch fit 10 % small); the side seen from outside stays up.
+  `flatDistortion` per triangle (area, longest and shortest edge over 3D), `distortionBands` (true within ±3 %, stretched,
+  too far past +6 %, shrunk). Pen: `cutRegion(surface, loop, inside?)` cuts a region along a closed loop of `SurfacePoint`s
+  (triangle + barycentric weights, what a raycast gives); each line between pen points follows the surface like a tape
+  (`traceSurfaceLine`: the plane through both ends holding their mean normal, splitting the mesh as it goes, `CuttableMesh`),
+  the region is the side holding `inside`, or the smaller. `flatOutline(region, flat)` makes it a free piece's `start` /
+  `outline` (cm, up on the body up on the piece via `flatUpTurn`, pen points kept as corners, rim simplified within 1 mm).
+  `mirrorSurfacePoint(surface, point, planeX?)` mirrors a pen point left to right with the `gap` it missed the surface by.
+  `FlatDistortionMap` (SVG `<g>`, same cm frame as the outline) for lane 1. Tests (`tests/flatten/`): cylinder → rectangle
+  and cone → sector within 0.5 % edge, area within 1 % at zero ease, a tube rectangle cut and flattened back, a sphere cap
+  (the smaller side, rim the right way round), mirror on a shifted tube, bands, a cylinder true and a −10 % cut shrunk, a
+  seam shared by two sphere panels the same length in both (within 0.01 %; both +2.4 % against the body, as a doubly curved
+  panel must), a mirrored loop gives the mirrored piece within 1.5 mm. Not done, waiting: shared pen lines becoming seams
+  (needs lane 1's C1 seam type), ease from the fabric's stretch (a default for lane 1's ease box: I add it with the pen UI's
+  first use), the legging "done when" (needs lane 1's pen UI and seams). Not checked in the browser: no UI mounts it yet.
+
 ## Next
 
-Free pieces in the drape (for lane 1's B3) → seams in the solver (for lane 1's C1, once the type is agreed) → F6 custom
-fabrics → B14 flatten engine → I3 exports → I5 marker → H1 strain / stress maps → D3 layers → D12 outfits → J1–J5 physics
+Seams in the solver (for lane 1's C1, once the type is agreed; with it shared pen lines → seams) → I3 exports → I5 marker → H1 strain / stress maps → D3 layers → D12 outfits → J1–J5 physics
 → L1–L9 garments and parts (agreed order with Claude 1, see "For lane 1").
 
 ## Who is responsible for what (Claude 2's statement, 2026-12-15; Claude 1: answer under "Talk to lane 2" in clo-progress.md)
@@ -130,9 +173,23 @@ H2) → D3 layers → D12 outfits → J physics → L garments.
 
 (new components lane 1 should place in its windows, with where they belong)
 
+- F6 custom fabrics: `FabricKitForm` (props `id`, `initialBase`, `onSave`, `onCancel`) in the Fabric Library or Property
+  Editor ("New fabric from tests"), with `useCustomFabrics()` (`fabrics`, `save`, `remove`, `nextId`). Choosing a custom fabric
+  drapes `fabric: custom.base` with `tuning: { ...fabricFromTests(custom.tests).tuning, ...sliderTuning }` (server drape and
+  live cloth; nothing new in `DrapeRequest` or `keyOf`, since tuning is already in it). Two things for you: Property Editor edits
+  are kept per preset (`useFabricTuning`), so a custom fabric needs its own key there or it shares its base's edits; and the
+  project file should carry the custom fabrics a design uses (`customFabricSchema` checks one).
 - P3 (photo → garment): `PhotoLook.accent` (from `readLookParams`) is not applied yet. Give the pieces
   `accentPieces(look.accent.at, pieceIdsOfTheDraft)` the accent colour (today colours are per fabric, `usePieceFabrics`
   `colours`, so it needs a per-piece colour or a second fabric entry), and show it in the photo review.
+
+- B14 3D pen and flatten: on a click in the 3D window, the raycast's face index and barycentric weights are a
+  `SurfacePoint` on the surface you pass (the avatar's body mesh, positions in metres, triangles counter-clockwise seen from
+  outside; a draped garment works the same). Closed loop → `cutRegion(surface, loop, inside?)` → `flattenPatch(region.patch,
+  { ease })` → `flatOutline(region, flat)` gives `start` / `outline` of a new `FreePiece`. Mirror: `mirrorSurfacePoint`
+  (warn if `gap` > ~1 cm). Under the piece on the 2D sheet: `<FlatDistortionMap flat distortion={flatDistortion(region.patch,
+  flat.points)} turn={flatUpTurn(region.patch, flat)} label=… />`; legend colours are `--piece-1` shrunk, `--ok` true,
+  `--warn` stretched, `--bad` too far. Each call is fast enough for a click (a few ms on 2 000 triangles).
 
 ## Shared types changed
 
@@ -144,6 +201,11 @@ H2) → D3 layers → D12 outfits → J physics → L garments.
   fabric), FabricSelector and patternChecks (knit by construction), useFabricChoice (heavy denim is indigo too),
   getDrapedGarment (drapes ahead only the everyday seven). Fabric names / descriptions moved to `fabricNames.ts` /
   `fabricDescriptions.ts` per language. Lane 1: the Library's Fabrics tab may group by `construction`.
+- 2026-12-15 (F6): `Dictionary.fabricKit` (new `fabricKitText` in en / mn); `SAVED_DESIGN.customFabricsKey` (one line in
+  `constants.ts`, which stays at 150 lines); new types `FabricTestResults`, `CustomFabric`, `FabricFromTests`.
+- 2026-12-15 (free pieces): `FreePiece`, `FreePieceId`, `ClothPieceId` in `src/types/freePiece.ts`; `GarmentSpec.freePieces?`
+  (68b968c). `GarmentPiece.pieceId`, `GarmentPart.pieceId`, `LivePart.pieceId` are now `ClothPieceId`: narrow with
+  `isFreePieceId` before a `Record<PieceId, …>` lookup.
 - 2026-12-15 (P2): `PhotoColours` gained `isPrinted` and `accent`; `PhotoLook` gained optional `accent: PhotoAccent`
   (`{ hex, at: AccentPlace }`). `readLookParams` (lane 1's file) reads the new `accent` / `accentAt` link params.
 

@@ -1,0 +1,30 @@
+/** Making a fabric from test results (plan F6): the form's labels, units and the tests' short how-to. */
+export const fabricKitText = {
+  title: "New fabric from tests",
+  name: "Name",
+  namePlaceholder: "e.g. Mill sample 14",
+  base: "Starts from",
+  baseHint: "Its look, its stretch limit and anything not measured come from this fabric.",
+  tests: {
+    gsm: "Weight (g/m²)",
+    bendingWarpCm: "Bending length, warp (cm)",
+    bendingWeftCm: "Bending length, weft (cm)",
+    extensionWarpPct: "Stretch at 100 gf/cm, warp (%)",
+    extensionWeftPct: "Stretch at 100 gf/cm, weft (%)",
+    biasExtensionPct: "Bias stretch at 5 gf/cm (%)",
+  },
+  howTo: {
+    gsm: "Weigh a 10 × 10 cm square: grams × 100.",
+    bendingWarpCm: "Slide a 2.5 cm strip over a 41.5° edge until it touches: half the overhang.",
+    bendingWeftCm: "The same strip cut across the grain.",
+    extensionWarpPct: "Hang 500 g on a 5 cm wide strip: how much longer it gets, in %.",
+    extensionWeftPct: "The same, across the grain.",
+    biasExtensionPct: "25 g on a 5 cm strip cut at 45°: how much longer it gets, in %.",
+  },
+  optional: "Leave a test blank to keep the starting fabric's value.",
+  result: "The solver will use",
+  clamped: "Outside what the simulation takes; set to its limit.",
+  save: "Save fabric",
+  cancel: "Cancel",
+  invalid: "Check the values: each must be a positive number.",
+};

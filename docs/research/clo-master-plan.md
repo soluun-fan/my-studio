@@ -122,7 +122,7 @@ AI reads style choices only, never geometry (CLAUDE.md rule).
 
 ## Phase B — 2D pattern window
 
-- [ ] B1 **Transform pattern**: move, rotate (15° snap with Shift), scale, flip; numeric input.
+- [x] B1 **Transform pattern**: move, rotate (15° snap with Shift), scale, flip; numeric input.
 - [ ] B2 **Edit pattern**: points (done, a9c9390) plus **segments** (move an edge), **curve points** (bend a segment), add or
       delete points, convert straight ↔ curve. Length readout while dragging; type an exact length.
 - [ ] B3 **Draw new pieces**: polygon (click points, Ctrl for curves), rectangle, ellipse, with numeric size. New pieces are
@@ -156,6 +156,8 @@ AI reads style choices only, never geometry (CLAUDE.md rule).
         area kept within 1 % for zero ease; paired seam edges equal; mirrored lines give mirrored pieces.
       - Done when: drawing a legging's lines on the avatar and flattening gives pieces that sew and drape back onto the
         body with a smooth fit.
+      - *Engine side landed* (lane 2, 2026-12-15): flatten, distortion and bands, pen loop cut, outline for a free piece,
+        mirror, `FlatDistortionMap`. Left: the pen UI and flatten tool (lane 1), shared lines → seams (after C1).
 
 ## Phase C — sewing
 
@@ -213,7 +215,7 @@ AI reads style choices only, never geometry (CLAUDE.md rule).
 - [ ] F3 **Colourways**: several fabric-and-colour sets per garment; switch; thumbnail per colourway; in project and tech pack.
 - [ ] F4 **Graphics / logos / prints**: upload an image, place, scale, rotate and repeat it on a piece in 2D; seen on the cloth.
 - [ ] F5 **Seamless blocking**: two fabrics inside one piece without a seam (a region on the piece).
-- [ ] F6 **Fabric physical presets and the Fabric Kit idea**: enter test results (bending length, stretch, weight) to make a
+- [x] F6 (cb8ece3) **Fabric physical presets and the Fabric Kit idea**: enter test results (bending length, stretch, weight) to make a
       fabric; save custom fabrics.
 - [ ] F7 **Knit swatch editor** (CLO 2025.2) — only after F1–F6: stitch type and yarn thickness drive the knit texture.
 

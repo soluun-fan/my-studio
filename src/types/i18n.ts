@@ -1,5 +1,6 @@
 import type { avatarText } from "@/lib/i18n/en/avatarText";
 import type { dressText } from "@/lib/i18n/en/dressText";
+import type { fabricKitText } from "@/lib/i18n/en/fabricKitText";
 import type { historyText } from "@/lib/i18n/en/historyText";
 import type { homeText } from "@/lib/i18n/en/homeText";
 import type { libraryText } from "@/lib/i18n/en/libraryText";
@@ -13,6 +14,7 @@ import type { sewingText } from "@/lib/i18n/en/sewingText";
 import type { studioText } from "@/lib/i18n/en/studioText";
 import type { studio3dText } from "@/lib/i18n/en/studio3dText";
 import type { toolbarText } from "@/lib/i18n/en/toolbarText";
+import type { segmentText } from "@/lib/i18n/en/segmentText";
 import type { wizardText } from "@/lib/i18n/en/wizardText";
 import type { workbenchText } from "@/lib/i18n/en/workbenchText";
 
@@ -36,4 +38,6 @@ export type Dictionary = {
   project: typeof projectText;
   menus: typeof menuText;
   library: typeof libraryText;
+  fabricKit: typeof fabricKitText;
+  segments: typeof segmentText;
 };
