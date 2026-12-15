@@ -7,6 +7,7 @@ import { isFreePieceId } from "@/lib/pattern/isFreePieceId";
 import type { PieceId } from "@/types/pattern";
 import type { FitMap, FitReading, GarmentPart } from "@/types/garment3d";
 import { fitMapShares } from "../_features/fitMapShares";
+import { fitReadingOf } from "../_features/fitReadingOf";
 import { nearestCorner } from "../_features/nearestCorner";
 import { useTightnessColors } from "../_features/useTightnessColors";
 import ClothMaterial from "./ClothMaterial";
@@ -58,8 +59,7 @@ export default function GarmentPartMesh({ part, fabric, textures, textureScale, 
     // A drag (orbiting the camera) is not a click.
     if (event.delta > DRAG_TOLERANCE_PX) return;
     if (fitMap && part.fit && event.face) {
-      const { fit } = part, at = nearestCorner(part.geometry, event.face, event.point);
-      onRead({ stretch: fit.stretch[at], limit: fit.limit[at], pressure: fit.pressure[at] });
+      onRead(fitReadingOf(part.fit, nearestCorner(part.geometry, event.face, event.point)));
       return;
     }
     // A piece drawn by hand is picked once the studio can select it (B3, lane 1).
