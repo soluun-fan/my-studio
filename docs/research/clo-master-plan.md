@@ -156,6 +156,8 @@ AI reads style choices only, never geometry (CLAUDE.md rule).
         area kept within 1 % for zero ease; paired seam edges equal; mirrored lines give mirrored pieces.
       - Done when: drawing a legging's lines on the avatar and flattening gives pieces that sew and drape back onto the
         body with a smooth fit.
+      - *Engine side landed* (lane 2, 2026-12-15): flatten, distortion and bands, pen loop cut, outline for a free piece,
+        mirror, `FlatDistortionMap`. Left: the pen UI and flatten tool (lane 1), shared lines → seams (after C1).
 
 ## Phase C — sewing
 
