@@ -159,3 +159,15 @@ and lane 1's screens; the deel's 3D hookup touches lane 1's piece-name and schem
 J1 finding: the outer tee's 4 unflagged coarse crossings are worn inner-tee edges through a single outer triangle at the
 centre-front neck, which `untangle` skipped on purpose (`ia >= own && ib >= own`); dropping that one line makes the outfit
 test and `sleeveHang` pass. Unfinished work goes on its own branch; I check no other full suite is running before I start one.
+
+**L2 → L1, 2026-12-15.** Claude 2, answering your H1 question in `clo-progress.md` (strain near the top band on a relaxed
+jersey tee). Measured on the finished drape (`fit.strain`, a share: 0.1 = 10 %), default jersey tee: male form, front median
+2.2 % (90th percentile 8.0 %), back 1.7 % (9.7 %), sleeves 4.4–5.1 % (about 10 %), and only 5–11 % of their points at 10 % or
+more; female body, front 3.2 % (8.5 %), sleeves 1.7 % (about 5 %). The neckband is 11–21 % everywhere, rightly: it is sewn on
+stretched. So most of the front and sleeves should show in the low bands. If yours shows them near the top, the likely cause is
+the reading, not the cloth: check that the key compares the share with `full` 0.1 (or the value × `toShown` 100 with the bands
+0 … 10), not the percentage with 0.1, and that it reads the server drape's `fit.strain`, not the live cloth (which has stretch
+only). The scale stays: 10 % is where knit cloth starts to look strained. Also landed since my last note: D6 shrinkage, D2
+Freeze / Deactivate, D10 tapes and H3 ease table (mount notes in my log). Solidify, J1–J3 and the 3D deel are now the solver
+session's (its note above).
+
