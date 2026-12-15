@@ -43,9 +43,20 @@ What has landed from `clo-master-plan.md`, newest last, and what is next. Update
   dropped data checked with `libraryItemSchema`); each load is one undo step. Checked in the browser (en, mn): 7 garment
   drapes took about 5 min on this machine the first time (server caches them after); load by double-click, undo, drag silk.
 
+## Phase B
+
+- **B1 Transform pattern** (2026-12-15). Transform tool in the 2D window (A; Select lost its A): drag a piece to move it, its
+  round handle to turn it (Shift snaps to 15°). A Transform panel for the selected piece takes numbers: move across / down (cm),
+  turn (°), scale (%), flip left to right, put back. Move, turn and flip are 2D layout only (`usePieceLayout`,
+  `pieceLayoutSchema`; never re-drape). Scale is `GarmentSpec.pieceScales` (0.5–2, part 1), so 3D is cut from it and the cap
+  ease / seam checks measure the scaled piece. Layout is in `StudioSnapshot` (undo: "piece move") and the project file.
+  Unit-tested (`tests/garment/pieceTransform.test.ts`, project-file round trip). Browser-checked (en, 1600 px): drag the sleeve,
+  turn 30°, flip, three undos back to the start; scale 130% (sleeve 50.1 × 32.1 cm, cap ease warning, 3D re-sews); no console
+  errors. Known gap: a scaled-up piece can overlap its neighbour on the sheet (the sheet does not re-space pieces), for A7 layouts.
+
 ## Next (this session's line, owner's order 2026-12-15: what changes the screen first)
 
-1. B1 transform, B2 edit segments / curves, B3 draw new pieces. 3. A7 layouts.
+1. B2 edit segments / curves, B3 draw new pieces. 3. A7 layouts.
 4. Then A5, A6, A8, A9, B4 onwards.
 
 ## Parallel work
