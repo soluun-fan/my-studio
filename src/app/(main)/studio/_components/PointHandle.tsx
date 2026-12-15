@@ -1,6 +1,8 @@
 import type { PatternPiece, PiecePlacement, Point } from "@/types/pattern";
 import { placementTransform } from "../_features/placementTransform";
 import { usePointDrag } from "../_features/usePointDrag";
+import { lengthValue } from "../_features/lengthValue";
+import { useStudioSettings } from "../_features/useStudioSettings";
 
 type PointHandleProps = {
   piece: PatternPiece;
@@ -30,7 +32,8 @@ export default function PointHandle({ piece, at, offset, isMoved, scale, label, 
   const { isDragging, handlers } = usePointDrag(offset, scale, onMove, placement);
   const { origin, bounds } = piece;
   const half = HALF_PX / scale, text = TEXT_PX / scale;
-  const reading = `${offset.x >= 0 ? "+" : ""}${offset.x.toFixed(1)}, ${offset.y >= 0 ? "+" : ""}${offset.y.toFixed(1)}`;
+  const { units } = useStudioSettings(), signed = (cm: number) => `${cm >= 0 ? "+" : ""}${lengthValue(cm, units)}`;
+  const reading = `${signed(offset.x)}, ${signed(offset.y)}`;
   return (
     <g data-ui="true" transform={placementTransform(piece, placement)}>
     <g transform={`translate(${origin.x - bounds.minX + at.x} ${origin.y - bounds.minY + at.y})`}>

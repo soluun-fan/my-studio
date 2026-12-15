@@ -166,6 +166,13 @@ What has landed from `clo-master-plan.md`, newest last, and what is next. Update
   Grid: `SheetGrid` behind the pieces (1 cm, darker every 10 cm; with inches 1 in / 4 in). Snapping: dragged points move in
   0.5 cm steps. Browser-checked: "8.00 in · 7.48 in" while dragging, offset +7.5, +0.5, status bar "in", no console errors.
   Left: inches in every other label (status checks, Size tab, panels, point offset readout), simulation quality default.
+- **A9 Settings, part 2: inches everywhere** (landing session for lane 1, 2026-12-15). Settings ▸ Units now also drives the status
+  bar checks, the fit note, Piece details, the 3D panel's chest/length, the Size and Avatar sliders (shown, stepped by ½ in
+  and typed in inches, handed back in cm), the marker window and its fabric-width field, the point offset readout, and the
+  typed shape size, move X/Y and seam allowance. Everything is still stored in cm. Texts carry a `{unit}` placeholder
+  (`pattern.units` cm/см, in/инч; `status.inches`); `lengthValue` gives the number. The canvas' printed dimension labels
+  (`PatternPieceSvg`) stay in cm. Browser-checked en and mn, cm and in: "Sleeve cap ease +0.31 in", "Зах 13.28 инч",
+  "Chest (in, 27.56–59.06) = 37.8", no console errors. Full phase run (body, pattern, garment, cloth, scorecard): 427/427.
 
 - **A6 Property Editor follows the selection, part 1** (5d14844, 2026-12-15). `SelectionSection` at the top of the Property
   Editor: the garment (kind, fabric, chest, length) with nothing selected, the piece (cut, size, fabric used), or the edge picked
