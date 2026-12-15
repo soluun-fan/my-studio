@@ -11,6 +11,29 @@ Sources for CLO's feature set: `reports/CLO3D cloth garment and avatar engine.md
 `docs/research/clo3d-gap.md` (what differs), CLO's manual and feature pages (support.clo3d.com, clo3d.com/en/clo/features),
 CLO 2025.0–2025.2 release notes (Library window, keyframe animation, seamless blocking, knit swatch editor, notch grading).
 
+## Two sessions at once: lanes (added 2026-12-15)
+
+Two sessions work on `clo-workflow` at the same time. Each builds only its own lane, so they rarely touch the same files.
+Both: `git pull --rebase origin clo-workflow` before every commit and push; if a push is refused, pull --rebase, re-run the
+touched tests, push again. Never force-push. Never edit or revert the other lane's work; if you need a small change in its
+files, keep it minimal and note it in your progress file.
+
+**Lane 1, Studio (session 1, already running):** the workspace and tools the user clicks. Progress: `clo-progress.md`.
+Order: A3–A9 → B1–B13 → C → D (all but D3) → E → F2–F5, F7 → G → H2–H3 → I1, I2, I4 → P3, P4 (the photo flow's screens,
+on top of lane 2's P1–P2) → the video end-to-end test.
+Owns: `StudioHeader`, `StudioWorkspace`, `GarmentPanel`, `GarmentViewer`, `PropertyEditor`, menus, history and project
+files, Library, Object Browser, 2D canvas and toolbars, layouts.
+
+**Lane 2, Engine (session 2):** pure logic, data and simulation, each with tests. Progress: `clo-progress-engine.md`.
+Order: P1 → P2 → F1 → F6 → B14 engine (`src/lib/flatten/`) → I3 → I5 → H1 (maps' computation) → D3 → J1–J5.
+Owns: `src/lib/cloth`, `src/lib/drape`, `src/lib/garment` (solver side), `src/lib/ai`, `src/app/api`, `src/lib/flatten`,
+export code, fabric data and textures, `tests/drape`, `tests/cloth`, new test files.
+UI for lane 2's items: build it as **new component files** that take props (e.g. `FlattenTool.tsx`, `StrainMapLegend.tsx`,
+`ExportDxfButton.tsx`) and mount them with the smallest possible edit in lane 1's files, or leave a note in
+`clo-progress-engine.md` under "For lane 1 to mount" and lane 1 places them when it reaches that window.
+A lane-2 change that alters the garment goes into `keyOf` and the live cloth as usual; tell lane 1 in the progress file
+when a shared type (`GarmentSpec`, `DrapeRequest`, `MannequinSettings`) changes.
+
 ## The owner's CLO video: the end-to-end test of the whole plan
 
 The owner sent a long CLO screen recording (analysed in `reports/CLO3D cloth garment and avatar engine.md`, "What the video
