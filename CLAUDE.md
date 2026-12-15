@@ -26,6 +26,7 @@ The engine has automated tests in `tests/drape`, `tests/garment` and `tests/clot
 **Read `docs/handoff-3d.md` first for current validation and remaining defects.**
 
 - **Pattern:** `src/lib/pattern/` drafts the flat pattern from `GarmentSpec`; `src/lib/dress/` remains the separate Aldrich engine.
+  Outline corners dragged in 2D (Edit, Z) are `spec.pointMoves`, offsets applied after drafting (`editedPattern`), so 2D and 3D share them.
 - **Studio:** `StudioWorkspace` composes hooks under `studio/_features/`, the pattern canvas and garment viewer. UI is in `_components/`.
 - **3D pipeline:** `designGarment` → `cutGarment` → `arrangePieces` → `sewOnMannequin` → `clothOf` → `settleGarment` → `refineDrape` (10 mm) → `drapedParts`.
   Tee, dress, skirt and trousers share the same solver. External seams weld; internal dart stitches retain the folded intake.

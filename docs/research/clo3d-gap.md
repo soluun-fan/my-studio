@@ -24,7 +24,7 @@ this branch. CLO facts came mostly through search snippets (its help site was bl
 
 | Area | CLO3D | Uran today | Missing |
 |---|---|---|---|
-| 2D pattern | Draw and edit any point and curve; internal lines; darts; notches; seam allowance; symmetric editing; grading to sizes | Drafted from measurements; drag a hem to change length or sleeve; select a piece | Free point/curve editing; internal lines; user darts and notches; seam-allowance editing; sizes |
+| 2D pattern | Draw and edit any point and curve; internal lines; darts; notches; seam allowance; symmetric editing; grading to sizes | Drafted from measurements; drag a hem to change length or sleeve; drag any outline corner (kept as an offset over the draft); select a piece | Curve editing (bend a segment); internal lines; user darts and notches; seam-allowance editing; sizes |
 | Sewing | The user sews edge to edge (also M:N); sewing shown as lines | Seams come from the draft automatically; Simulate shows threads pull shut | User-made seams |
 | Placement | Arrangement points round the avatar; drag pieces to them | Automatic shells round trunk and arms | Manual placement |
 | Construction | Fold angle/strength, Strengthen, Solidify, Freeze, Elastic, Shirring, pins with strength, tack | Darts, signed folds, band stays only in the ruffle study | All per-line and per-piece states |
@@ -50,6 +50,9 @@ comparison checked.
    (`ClothPins`); "Remove pins" takes them all out. Pins hold full strength (CLO's have a strength) and end with the run.
 5. **Buckling**: sharper creases.
 6. **Point and curve editing on the 2D pattern**, kept tied to the draft (a moved point is stored as an offset from the drafted one).
+   *Points: built (2026-12-15).* Edit (Z) shows a square on every outline corner; dragging, arrow keys or Delete move or put it
+   back (`PointMoves` in the spec, named by the edges they join). Re-drafting keeps them; front/back seams left unequal show in
+   the fit note and status bar; the 3D garment is cut from the edited pattern. Curves (bending a segment) still to do.
 7. **Joint posing**, cloth carried across the pose change.
    *Arms: built (2026-12-15).* Pose tool (E) in the 3D strip shows shoulder, elbow and wrist through the cloth; the elbow turns
    the arm at the shoulder, the wrist bends the elbow; letting go re-sews the garment on the new pose. Legs still to do.

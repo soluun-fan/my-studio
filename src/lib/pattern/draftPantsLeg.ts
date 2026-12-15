@@ -27,11 +27,11 @@ export function draftPantsLeg(block: PantsBlock, side: "front" | "back"): PieceD
     cut: "pair",
     start: { x: 0, y: 0 },
     outline: [
-      { kind: "line", to: { x: width, y: 0 } },
-      { kind: "line", to: hemRight },
+      { kind: "line", to: { x: width, y: 0 }, edge: "top" },
+      { kind: "line", to: hemRight, edge: "side" },
       { kind: "line", to: hemLeft, isHem: true },
-      { kind: "line", to: crotch },
-      { kind: "cubic", c1: { x: -extension * 0.95, y: rise * 0.62 }, c2: { x: 0, y: rise * 0.5 }, to: { x: 0, y: 0 } },
+      { kind: "line", to: crotch, edge: "inseam" },
+      { kind: "cubic", c1: { x: -extension * 0.95, y: rise * 0.62 }, c2: { x: 0, y: rise * 0.5 }, to: { x: 0, y: 0 }, edge: "crotch" },
     ],
     notches: [
       { at: { x: width, y: rise }, angle: Math.PI / 2, count: isFront ? 1 : 2 },

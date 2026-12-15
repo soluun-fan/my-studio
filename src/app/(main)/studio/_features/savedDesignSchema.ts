@@ -3,6 +3,7 @@ import { FABRIC_PRINTS } from "@/lib/cloth/fabricPrints";
 import { COLOURWAYS_MAX, GARMENT_KINDS } from "@/lib/constants";
 import { styleSchema } from "@/lib/pattern/styleSchema";
 import { KIND_MEASUREMENT_FIELDS } from "@/lib/pattern/kindMeasurementFields";
+import { pointMovesSchema } from "@/lib/pattern/pointMovesSchema";
 import type { MeasurementKey } from "@/types/pattern";
 
 /** A measurement inside the same range the sliders allow, so a stale or edited save can never break drafting. */
@@ -32,6 +33,8 @@ export const savedDesignSchema = z.object({
       sleeve: measurement("sleeve"),
     }),
     style: styleSchema,
+    // Points moved by hand; a save whose moves no longer read opens as drafted.
+    pointMoves: pointMovesSchema.optional().catch(undefined),
   }),
   ...dye,
   colourways: z.array(z.object(dye)).max(COLOURWAYS_MAX).default([]),

@@ -1,0 +1,49 @@
+"use client";
+
+import { useRef, useState } from "react";
+import type { Point } from "@/types/pattern";
+
+/** Points move in millimetres (offsets kept in cm to one decimal); arrow keys step half a centimetre. */
+const KEY_STEP = 0.5;
+const snap = (value: number) => Math.round(value * 10) / 10;
+const ARROWS: Record<string, Point> = { ArrowLeft: { x: -1, y: 0 }, ArrowRight: { x: 1, y: 0 }, ArrowUp: { x: 0, y: -1 }, ArrowDown: { x: 0, y: 1 } };
+
+/**
+ * Dragging an outline point: the pointer's travel (px ÷ `scale` px per cm) is added to the offset the point had when it was
+ * grabbed, so it follows the pointer while the redrawn piece moves about. Double-click or Delete puts the point back where the
+ * draft has it (`onMove(null)`).
+ */
+export function usePointDrag(offset: Point, scale: number, onMove: (next: Point | null) => void) {
+  const [isDragging, setIsDragging] = useState(false);
+  const start = useRef({ x: 0, y: 0, offset });
+  const move = (next: Point) => onMove({ x: snap(next.x), y: snap(next.y) });
+
+  return {
+    isDragging,
+    handlers: {
+      onPointerDown: (event: React.PointerEvent<SVGGElement>) => {
+        event.stopPropagation();
+        event.currentTarget.setPointerCapture(event.pointerId);
+        start.current = { x: event.clientX, y: event.clientY, offset };
+        setIsDragging(true);
+      },
+      onPointerMove: (event: React.PointerEvent<SVGGElement>) => {
+        if (!event.currentTarget.hasPointerCapture(event.pointerId)) return;
+        const { x, y, offset: from } = start.current;
+        move({ x: from.x + (event.clientX - x) / scale, y: from.y + (event.clientY - y) / scale });
+      },
+      onPointerUp: (event: React.PointerEvent<SVGGElement>) => {
+        event.currentTarget.releasePointerCapture(event.pointerId);
+        setIsDragging(false);
+      },
+      onDoubleClick: () => onMove(null),
+      onKeyDown: (event: React.KeyboardEvent<SVGGElement>) => {
+        if (event.key === "Delete" || event.key === "Backspace") { event.preventDefault(); onMove(null); return; }
+        const arrow = ARROWS[event.key];
+        if (!arrow) return;
+        event.preventDefault();
+        move({ x: offset.x + arrow.x * KEY_STEP, y: offset.y + arrow.y * KEY_STEP });
+      },
+    },
+  };
+}
