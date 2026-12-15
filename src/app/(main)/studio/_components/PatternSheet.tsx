@@ -20,6 +20,7 @@ import SegmentHandles from "./SegmentHandles";
 import type { PickedSegment } from "@/types/outlineEdits";
 import ScaleBar from "./ScaleBar";
 import SheetGrid from "./SheetGrid";
+import MarqueeLayer from "./MarqueeLayer";
 import { useStudioSettings } from "../_features/useStudioSettings";
 import type { PieceFlags } from "@/types/pieceFlags";
 import { withoutFlagged } from "../_features/withoutFlagged";
@@ -40,6 +41,8 @@ type PatternSheetProps = {
   onSelectPiece: (piece: ClothPieceId, isAdding?: boolean) => void;
   /** Every piece selected (shift-click); `selectedPiece` is the last of them. */
   selectedPieces: ClothPieceId[];
+  /** Pieces picked with a box or lasso on the empty sheet (none: a click there clears the selection). */
+  onPickPieces: (pieces: ClothPieceId[], isAdding: boolean) => void;
   onPlace: (piece: ClothPieceId, placement: PiecePlacement | null) => void;
   onPointMove: (piece: ClothPieceId, point: string, offset: Point | null) => void;
   onAddPoint: (piece: ClothPieceId, partKey: string, along: number) => void;
@@ -77,6 +80,7 @@ export default function PatternSheet(props: PatternSheetProps) {
       className="mx-auto shrink-0 text-[color:var(--piece-stroke)]"
     >
       {settings.grid && <SheetGrid box={box} inches={settings.units === "in"} />}
+      {(tool === "select" || tool === "transform") && <MarqueeLayer box={box} scale={scale} onPick={props.onPickPieces} />}
       {pattern.pieces.map((piece) => (
         <PlacedPiece
           key={piece.id}
