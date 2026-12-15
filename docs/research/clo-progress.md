@@ -80,7 +80,7 @@ What has landed from `clo-master-plan.md`, newest last, and what is next. Update
   to 23, Edit menu "Undo curve edit", no console errors. Fixed on the way: the grips' guide lines took the second click of a
   double-click.
 
-- **B3 Draw new pieces** (B3-HASH, 2026-12-15). 2D toolbar (and 2D Pattern menu) Polygon (H), Rectangle (S), Ellipse. Polygon:
+- **B3 Draw new pieces** (2a79d15, 2026-12-15). 2D toolbar (and 2D Pattern menu) Polygon (H), Rectangle (S), Ellipse. Polygon:
   click corners, Ctrl / Cmd + click curve points (Catmull-Rom handles, `drawnOutline`); click the first or last point or Enter
   closes, Backspace takes a point back, Esc drops it. Rectangle / ellipse: drag a box (size shown), or one click opens a size
   panel (cm). While a drawing tool is on, the sheet gains 80 cm of room right and below. The new piece (`free-<n>`, never
