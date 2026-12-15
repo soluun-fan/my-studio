@@ -130,3 +130,10 @@ per piece (free ones too) a `layer` 0 … 9 and `thicknessMm` 0 … 5. Outer lay
 crossing; thicker pieces keep farther off. Nothing set, the drape is bit-identical. In your files: one field in
 `drapeRequestSchema`, one entry in `keyOf`. For you: the two Property Editor fields, `StudioSnapshot` and the project file
 (see "For lane 1 to mount"). Next for me: D12 outfits (several garments at once), which builds on this.
+
+**L2 → L1, 2026-12-15.** Claude 2: D12's engine side is in. `DrapeRequest.outfit` lists garments worn under the request's own
+(innermost first, up to three), each with its own spec, fabric, tuning, piece fabrics and piece layers; the result has
+`DrapedGarment.outfit` (parts per garment). They go on one body from the inside out, each kept outside the ones under it (a
+loose tee over a slim tee over trousers: no cloth through cloth). The live cloth takes `worn: wornOfParts(outfit, key)`.
+`under` still works as before. In your files: the `outfit` field in `drapeRequestSchema`, one entry in `keyOf`. Mount notes
+in my log. Next for me: J1–J5 physics.

@@ -12,7 +12,7 @@ import type { ClothTrim } from "./trim";
 /** What the live cloth is made of: the garment's fabric, its own physical properties, and pieces cut from other fabrics. */
 export type LiveFabric = { fabric: FabricId; tuning?: FabricTuning; pieceFabrics?: PieceFabrics; pieceContacts?: import("./layers").PieceContacts };
 
-export type LiveRequest = LiveFabric & { spec: GarmentSpec; wearer: MannequinRequest; body: MannequinMesh; relaxed: MannequinMesh; construction?: "ruffle"; carried?: CarriedCloth };
+export type LiveRequest = LiveFabric & { spec: GarmentSpec; wearer: MannequinRequest; body: MannequinMesh; relaxed: MannequinMesh; construction?: "ruffle"; carried?: CarriedCloth; /** Outfit cloth worn underneath, finished (D12, `wornOfParts`). */ worn?: import("./drape").WornCloth };
 
 /** Live cloth as it hangs: its pieces (their points' places in the pattern and triangles) and where every point of them is. */
 export type CarriedCloth = { parts: Pick<LivePart, "key" | "first" | "count" | "index" | "uv">[]; positions: Float32Array };

@@ -56,7 +56,7 @@ export class LiveCloth {
     const { spec, wearer, body, relaxed, construction } = request;
     const mannequin = mannequinOfMesh(body);
     this.fabric = { main: tunedFabric(request.fabric, request.tuning), pieces: request.pieceFabrics, contacts: request.pieceContacts };
-    this.laid = layOutGarment(spec, dressingForm(wearer, mannequin, body === relaxed ? mannequin : mannequinOfMesh(relaxed)), SPACING, construction);
+    this.laid = layOutGarment(spec, { ...dressingForm(wearer, mannequin, body === relaxed ? mannequin : mannequinOfMesh(relaxed)), worn: request.worn }, SPACING, construction);
     const { design, cut, arranged } = this.laid;
     this.sewing = sewingSteps(this.laid);
     this.loose = arranged;

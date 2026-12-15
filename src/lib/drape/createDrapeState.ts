@@ -57,8 +57,13 @@ export function createDrapeState(mesh: DrapeMesh, fabric: FabricPreset, threads?
   const inverseMass = mass.map((m) => (m > 0 ? 1 / m : 0));
   const rings = meshRings(touchable, count, ringDepth(corners, Boolean(threads ?? mesh.stitches)), threads ?? mesh.stitches);
   const edges = meshEdges(touchable);
-  // Layers (D3): worn cloth underneath is layer 0 with no extra thickness. Thicker pieces look farther round them.
-  const clothLayers = mesh.contactLayers && { layer: Int8Array.from({ length: count }, (_, v) => mesh.contactLayers?.layer[v] ?? 0), extra: Float64Array.from({ length: count }, (_, v) => mesh.contactLayers?.extra[v] ?? 0) };
+  // Layers (D3): worn cloth underneath is layer 0 with no extra thickness; in an outfit (D12) this garment lies one layer over it.
+  // Thicker pieces look farther round them.
+  const over = worn?.isBelow ? 1 : 0;
+  const clothLayers = (mesh.contactLayers || over) ? {
+    layer: Int8Array.from({ length: count }, (_, v) => (v < own ? (mesh.contactLayers?.layer[v] ?? 0) + over : 0)),
+    extra: Float64Array.from({ length: count }, (_, v) => mesh.contactLayers?.extra[v] ?? 0),
+  } : undefined;
   const reach = CONTACT_REACH + 2 * (clothLayers ? clothLayers.extra.reduce((most, value) => Math.max(most, value), 0) : 0);
   const contact = {
     triangles: touchable, own, ringStart: rings.start, ringList: rings.list, ringNearest: rings.nearest, distance: CONTACT_DISTANCE, reach, cellSize: CONTACT_CELL, ...(clothLayers ? { layers: clothLayers } : {}),

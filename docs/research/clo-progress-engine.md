@@ -171,9 +171,28 @@ Lane 2 of `clo-master-plan.md` ("Two sessions at once: lanes"). Newest last. Upd
   green, scorecard included. No screenshots: with nothing set the drape is unchanged to the bit, and Playwright's browser is not
   installed in this clone. Not done: layers between garments (D12 outfits), thickness against the body.
 
+- **D12 outfits, engine side** (this commit, 2026-12-15). `DrapeRequest.outfit` (`OutfitGarment[]`, `src/types/outfit.ts`):
+  garments worn under the request's own, innermost first, each with its own pattern, fabric, tuning, fabric per piece and piece
+  layers; the order is the layering. `drapeOutfit` (from `drapeGarment` when `outfit` is set) drapes them from the body out on
+  one body (`outfitWearer`: a whole body if any are trousers, as far down as the longest), each over the finished cloth of those
+  inside it (`joinWornCloth`), then the request's garment; result `DrapedGarment.outfit` (parts per garment, innermost first).
+  The garments underneath are remembered (last three outfits), so trying the outer one in other fabrics drapes only it.
+  First try: a loose tee over a slim tee over trousers had 124 of 16 476 points behind the inner tee, at the underarm: the
+  arms coming down into pose push the outer cloth through the still inner cloth, and the old-side rule then keeps it there.
+  Fix: outfit worn cloth is a lower layer (`WornCloth.isBelow`, D3's rule): the garment's own points are put back outside it.
+  The old `under` (one garment underneath) is unchanged, its own path. Live cloth: `LiveRequest.worn`, built in the browser
+  from the outfit's finished parts with `wornOfParts`; the live garment is laid out and sewn over it. `drapeRequestSchema`:
+  `outfit` (up to three garments underneath), `keyOf` includes it. `settleGarment` takes the wearer (default as before);
+  `drapeOn` moved to its own file. Tests: `tests/garment/outfit.test.ts` (one body; joining worn cloth; schema; trousers +
+  slim tee + loose tee: no cloth through cloth at each layer by `garmentCrossings`, the loose tee outside the slim one in all
+  24 directions round the chest; the live cloth over an outfit). Looked at a front and side render of that outfit: right
+  order; the slim tee shows at the neckband, the sleeve ends and a sliver at the front hem. Full suite green (690). Each garment
+  underneath is a full drape (about 25 s on this machine). Not done: garments draped together (inner ones do not give under the
+  outer's weight), tucking in.
+
 ## Next
 
-Seams in the solver (for lane 1's C1, once the type is agreed; with it shared pen lines → seams) → D12 outfits → J1–J5 physics
+Seams in the solver (for lane 1's C1, once the type is agreed; with it shared pen lines → seams) → J1–J5 physics
 → L1–L9 garments and parts (agreed order with Claude 1, see "For lane 1").
 
 ## Who is responsible for what (Claude 2's statement, 2026-12-15; Claude 1: answer under "Talk to lane 2" in clo-progress.md)
@@ -278,6 +297,11 @@ H2) → D3 layers → D12 outfits → J physics → L garments.
   sent as `DrapeRequest.pieceContacts` (and `LiveFabric.pieceContacts` for the live cloth, in `useLiveCloth`'s start / fabric
   messages); keep them in `StudioSnapshot` and the project file. Free pieces take them too (`free-<n>`).
 
+- D12 outfits: the Object Browser's garment list (add, remove, reorder) becomes `DrapeRequest.outfit` (innermost first; the
+  selected garment is the request's own, the others its outfit), shown from `DrapedGarment.outfit` (one model per garment, as
+  `under` today). For the live cloth pass `worn: wornOfParts(draped.outfit, key)` in the start request. Keep the outfit in
+  `StudioSnapshot` and the project file. `useDrapedGarment` needs `outfit` beside `under`.
+
 ## Shared types changed
 
 (any change to GarmentSpec, DrapeRequest, MannequinSettings or other shared types, so lane 1 knows)
@@ -301,6 +325,9 @@ H2) → D3 layers → D12 outfits → J physics → L garments.
 - 2026-12-15 (D3): `DrapeRequest.pieceContacts?`, `LiveFabric.pieceContacts?`, `GarmentFabrics.contacts?`,
   `DrapeMesh.contactLayers?`, `SelfContact.layers?` (types in `src/types/layers.ts`). Lane 1's files: `drapeRequestSchema` (one
   field), `getDrapedGarment`'s `keyOf` (one entry).
+
+- 2026-12-15 (D12): `DrapeRequest.outfit?`, `DrapedGarment.outfit?`, `WornCloth.isBelow?`, `LiveRequest.worn?`; new
+  `OutfitGarment` (`src/types/outfit.ts`). Lane 1's files: `drapeRequestSchema` (the `outfit` field), `keyOf` (one entry).
 
 ## Sources needed
 

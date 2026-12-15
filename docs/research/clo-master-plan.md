@@ -190,6 +190,8 @@ AI reads style choices only, never geometry (CLAUDE.md rule).
 
 - [ ] D12 **Outfits**: several garments worn at once (shirt under jacket over jeans), each with its own pattern, fabric and
       layer, draped together (server and live cloth); add, remove and reorder garments in the Object Browser. Builds on D3.
+      - *Engine side landed* (lane 2, 2026-12-15): `DrapeRequest.outfit` (innermost first), each garment draped over those
+        inside it and kept outside them; live cloth over the outfit. Left: the Object Browser list and saving it (lane 1).
 
 ## Phase E — avatar
 
