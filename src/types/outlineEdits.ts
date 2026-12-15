@@ -1,4 +1,5 @@
-import type { PieceId, Point } from "./pattern";
+import type { ClothPieceId } from "./freePiece";
+import type { Point } from "./pattern";
 
 /** A point added on a drafted outline segment (CLO's Add Point): `t` of the way along it (0–1), then moved `by` cm. */
 export type AddedPoint = { t: number; by: Point };
@@ -12,4 +13,4 @@ export type PartShape = { kind: "curve"; c1: Point; c2: Point } | { kind: "line"
  */
 export type PieceOutlineEdits = { added?: Record<string, AddedPoint[]>; shapes?: Record<string, PartShape> };
 
-export type OutlineEdits = Partial<Record<PieceId, PieceOutlineEdits>>;
+export type OutlineEdits = Partial<Record<ClothPieceId, PieceOutlineEdits>>;

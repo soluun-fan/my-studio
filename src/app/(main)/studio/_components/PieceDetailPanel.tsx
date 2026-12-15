@@ -1,3 +1,4 @@
+import { pieceLabel } from "@/lib/pattern/pieceLabel";
 import { X } from "lucide-react";
 import { fillTemplate } from "@/lib/i18n/fillTemplate";
 import { useDictionary } from "@/lib/i18n/useDictionary";
@@ -31,7 +32,7 @@ export default function PieceDetailPanel({ details, onClose }: PieceDetailPanelP
       <header className="flex items-center justify-between gap-2 border-b border-line px-3 py-2">
         <div className="min-w-0">
           <p className="text-[11px] text-ink-3">{t.title}</p>
-          <h2 className="truncate text-[13px] font-semibold tracking-wide">{labels.pieces[piece.id]}</h2>
+          <h2 className="truncate text-[13px] font-semibold tracking-wide">{pieceLabel(piece, labels.pieces)}</h2>
         </div>
         <button type="button" onClick={onClose} aria-label={t.close} title={t.close} className="flex size-7 items-center justify-center rounded text-ink-2 hover:bg-surface-2 hover:text-ink">
           <X className="size-4" aria-hidden />

@@ -1,7 +1,8 @@
 "use client";
 
+import type { ClothPieceId } from "@/types/freePiece";
 import { useEffect, useState } from "react";
-import type { GarmentKind, PieceId, PieceLayout, PiecePlacement } from "@/types/pattern";
+import type { GarmentKind, PieceLayout, PiecePlacement } from "@/types/pattern";
 import { pieceLayoutSchema, type SavedPieceLayout } from "./pieceLayoutSchema";
 
 const STORAGE_KEY = "uran.studio.layout.v1";
@@ -33,7 +34,7 @@ export function usePieceLayout(kind: GarmentKind, shouldRestore: boolean) {
     try { window.localStorage.setItem(STORAGE_KEY, JSON.stringify(saved)); } catch { /* storage blocked: the layout lasts this visit */ }
   }, [saved, isLoaded]);
   const layout: PieceLayout = saved?.kind === kind ? saved.pieces : {};
-  const place = (piece: PieceId, placement: PiecePlacement | null) => setSaved((current) => {
+  const place = (piece: ClothPieceId, placement: PiecePlacement | null) => setSaved((current) => {
     const pieces = { ...(current?.kind === kind ? current.pieces : {}) };
     if (placement) pieces[piece] = placement;
     else delete pieces[piece];

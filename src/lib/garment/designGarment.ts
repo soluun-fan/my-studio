@@ -15,7 +15,12 @@ import { ruffleTopDesign } from "./ruffleTopDesign";
 export function designGarment(spec: GarmentSpec, pattern: DraftedPattern, mannequin: Mannequin, construction?: "ruffle"): GarmentDesign {
   const drafted = draftedDesign(spec, pattern, mannequin, construction);
   if (!spec.freePieces?.length) return drafted;
-  return { ...drafted, pieces: [...drafted.pieces, ...freeGarmentPieces(spec.freePieces)] };
+  // Cut from the outline as edited in 2D (points moved, added, bent; scaled), not as first drawn.
+  const edited = spec.freePieces.map((free) => {
+    const piece = pattern.pieces.find(({ id }) => id === free.id);
+    return piece ? { ...free, start: piece.start, outline: piece.outline } : free;
+  });
+  return { ...drafted, pieces: [...drafted.pieces, ...freeGarmentPieces(edited)] };
 }
 
 function draftedDesign(spec: GarmentSpec, pattern: DraftedPattern, mannequin: Mannequin, construction?: "ruffle"): GarmentDesign {

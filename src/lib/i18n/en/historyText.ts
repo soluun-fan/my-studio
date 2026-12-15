@@ -6,6 +6,7 @@ export const historyText = {
   undoWhat: "Undo {part}",
   redoWhat: "Redo {part}",
   parts: {
+    pieces: "drawn piece",
     points: "point move",
     curves: "curve edit",
     transform: "piece move",

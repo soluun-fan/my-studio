@@ -1,4 +1,5 @@
-import type { PieceId, Point } from "./pattern";
+import type { ClothPieceId } from "./freePiece";
+import type { Point } from "./pattern";
 
 /**
  * How to lay a marker (plan I5): the fabric's usable width (cm, selvedge to selvedge), its shrinkage along the grain and
@@ -12,7 +13,7 @@ export type MarkerOptions = { widthCm: number; shrinkLength?: number; shrinkWidt
  * is opened out from the fold, turned end for end, and its cut line on the fabric (cm; x along the fabric from its start,
  * y across from the top selvedge; one polygon, or two halves meeting at the fold).
  */
-export type MarkerPlacement = { pieceId: PieceId; copy: number; mirrored: boolean; unfolded: boolean; turned: boolean; outline: Point[][] };
+export type MarkerPlacement = { pieceId: ClothPieceId; copy: number; mirrored: boolean; unfolded: boolean; turned: boolean; outline: Point[][] };
 
 /** A laid marker: its length (cm of fabric used), the share of that fabric the pieces cover, and every piece cut. */
-export type Marker = { widthCm: number; lengthCm: number; efficiency: number; placements: MarkerPlacement[]; unplaced: PieceId[] };
+export type Marker = { widthCm: number; lengthCm: number; efficiency: number; placements: MarkerPlacement[]; unplaced: ClothPieceId[] };

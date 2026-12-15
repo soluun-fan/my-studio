@@ -2,11 +2,14 @@ import { FlipHorizontal2, RotateCcw } from "lucide-react";
 import { fillTemplate } from "@/lib/i18n/fillTemplate";
 import { useDictionary } from "@/lib/i18n/useDictionary";
 import { PIECE_SCALE_RANGE } from "@/lib/pattern/pieceScaleRange";
-import type { PieceId, PiecePlacement } from "@/types/pattern";
+import type { PiecePlacement } from "@/types/pattern";
+import type { ClothPieceId } from "@/types/freePiece";
 import TransformField from "./TransformField";
 
 type TransformPanelProps = {
-  piece: PieceId | null;
+  piece: ClothPieceId | null;
+  /** What the piece is called on screen. */
+  label: string;
   placement: PiecePlacement | undefined;
   /** The piece's scale by hand, 1 = as drafted. */
   pieceScale: number;
@@ -17,7 +20,7 @@ type TransformPanelProps = {
 const STILL: PiecePlacement = { x: 0, y: 0, rotation: 0, flip: false };
 
 /** CLO's Transform Pattern numbers for the selected piece: where it lies, its turn, its scale, flip, and put it back. */
-export default function TransformPanel({ piece, placement, pieceScale, onPlace, onScale }: TransformPanelProps) {
+export default function TransformPanel({ piece, label, placement, pieceScale, onPlace, onScale }: TransformPanelProps) {
   const t = useDictionary();
   const text = t.toolbar;
   const at = placement ?? STILL;
@@ -25,8 +28,8 @@ export default function TransformPanel({ piece, placement, pieceScale, onPlace, 
   if (!piece) return <p className={box}>{text.pickPiece}</p>;
   const isChanged = Boolean(placement) || pieceScale !== 1;
   return (
-    <section aria-label={fillTemplate(text.transformPanel, { piece: t.pattern.pieces[piece] })} className={box}>
-      <h3 className="mb-2 font-semibold">{fillTemplate(text.transformPanel, { piece: t.pattern.pieces[piece] })}</h3>
+    <section aria-label={fillTemplate(text.transformPanel, { piece: label })} className={box}>
+      <h3 className="mb-2 font-semibold">{fillTemplate(text.transformPanel, { piece: label })}</h3>
       <div className="grid grid-cols-2 gap-2">
         <TransformField label={text.moveX} value={at.x} step={0.5} onChange={(x) => onPlace({ ...at, x })} />
         <TransformField label={text.moveY} value={at.y} step={0.5} onChange={(y) => onPlace({ ...at, y })} />
