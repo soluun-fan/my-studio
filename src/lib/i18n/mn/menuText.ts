@@ -1,0 +1,41 @@
+import type { Dictionary } from "@/types/i18n";
+
+/** Студийн «Файл», «Засах»-аас хойших цэсүүд ба товчлуурын жагсаалт. */
+export const menuText: Dictionary["menus"] = {
+  menus: {
+    pattern2d: "2D эсгүүр", garment3d: "3D хувцас", avatar: "Аватар", materials: "Материал", sewing: "Оёдол",
+    render: "Дүрслэл", animation: "Хөдөлгөөн", settings: "Тохиргоо", help: "Тусламж",
+  },
+  commands: {
+    "tool.select": "Хэсэг сонгох", "tool.edit": "Эсгүүр засах (цэг)", "points.reset": "Зөөсөн цэгүүдийг буцаах",
+    "pattern.dimensions": "Хэмжээ харуулах", "pattern.zoomIn": "Томруулах", "pattern.zoomOut": "Жижигрүүлэх", "pattern.zoomFit": "Цонхонд багтаах",
+    "tool.transform": "Эсгүүр хувиргах", "tool.curvePoint": "Муруйн цэг засах", "tool.addPoint": "Цэг нэмэх / шугам хуваах",
+    "tool.polygon": "Олон өнцөгт", "tool.rectangle": "Тэгш өнцөгт", "tool.ellipse": "Эллипс", "tool.internalLine": "Дотоод шугам / хэлбэр",
+    "tool.dart": "Вытачка", "tool.notch": "Тэмдэг (насечка)", "pattern.seamAllowance": "Оёдлын нэмэгдэл", "pattern.symmetric": "Тэгш хэмтэй эсгүүр",
+    "pattern.slashSpread": "Зүсэж дэлгэх", "pattern.pleats": "Нугалаас / хуниас", "pattern.cutSew": "Зүсээд оёх",
+    "pattern.grading": "Хэмжээний шатлал", "pattern.measure": "Хэмжих (2D)", "pattern.grainLine": "Утасны чиглэл", "pattern.importDxf": "DXF оруулах…",
+    "sim.toggle": "Амьдаар оёх / зогсоох", "tool.move": "Сонгох / зөөх", "tool.pin": "Хадаас", "pins.remove": "Хадаас авах",
+    "view.detail": "Даавууг ойроос", "view.explode": "Хэсгүүдийг салгах", "view.front": "Урдаас", "view.side": "Хажуугаас", "view.back": "Арааас",
+    "sim.quality": "Симуляцын чанар", "piece.freeze": "Хөлдөөх", "piece.deactivate": "Идэвхгүй болгох", "piece.solidify": "Хатууруулах",
+    "piece.strengthen": "Бэхжүүлэх", "piece.hide": "Хэсэг нуух", "piece.layer": "Давхарга", "tool.foldArrange": "Нугалж байрлуулах",
+    "tool.tack": "Түр холбох", "garment.measure": "Хэмжих (3D)", "display.xray": "Рентген", "display.mesh": "Тор харуулах", "arrange.reset": "3D байрлалыг буцаах",
+    "tool.pose": "Гарын байрлал (үе)", "pose.relaxed": "Байрлал: чөлөөтэй", "pose.a_pose": "Байрлал: A", "pose.hands_on_hips": "Байрлал: гараа ташаандаа",
+    "pose.crossed": "Байрлал: гараа эвхсэн", "pose.walking": "Байрлал: алхаж буй", "avatar.reset": "Аватарыг ердийн хэмжээнд",
+    "avatar.form": "Манекен", "avatar.body": "Бие", "avatar.legPose": "Хөлийн байрлал", "avatar.savePose": "Байрлал хадгалах…",
+    "avatar.fittingSuit": "Таарцын хувцас", "avatar.tapes": "Хэмжих тууз",
+    "fabric.resetPhysics": "Даавууны шинжийг анхны утганд", "fabric.resetLook": "Даавууны харагдацыг анхны утганд", "colourway.add": "Өнгөний хувилбар нэмэх",
+    "fabric.upload": "Бүтэц оруулах…", "fabric.graphic": "Зураг / хэвлэмэл…", "fabric.custom": "Туршилтын үр дүнгээр шинэ даавуу…",
+    "sew.segment": "Хэсгээр оёх", "sew.free": "Чөлөөтэй оёх", "sew.multi": "M:N оёдол", "sew.check": "Оёдлын урт шалгах", "sew.show": "Оёдлын шугам харуулах",
+    "render.picture": "Зураг хадгалах (PNG)", "render.turntable": "Эргэх видео", "render.still": "Өндөр чанартай дүрслэл…",
+    "export.glb": "3D хувцас гаргах (GLB)", "export.dxf": "DXF гаргах…", "export.techPack": "Техникийн баримт (PDF)…",
+    "anim.timeline": "Цагийн шугам", "anim.record": "Хөдөлгөөн бичих", "anim.play": "Тоглуулах",
+    "settings.dark": "Бараан өнгө", "settings.lang.mn": "Монгол хэл", "settings.lang.en": "English",
+    "settings.units": "Нэгж (см / инч)", "settings.grid": "Тор", "settings.snap": "Наалдах",
+    "help.shortcuts": "Товчлуурууд", "help.construction": "Бүтцийн судалгаа (хуниастай цамц)",
+  },
+  sheetTitle: "Товчлуурууд",
+  sheetHint: "Ганц товчлуур нь текстийн талбарт бичээгүй үед ажиллана. Саарал командууд удахгүй нэмэгдэнэ.",
+  fileAndEdit: "Файл ба засах",
+  close: "Хаах",
+  soon: "удахгүй",
+};

@@ -28,12 +28,17 @@ What has landed from `clo-master-plan.md`, newest last, and what is next. Update
   user's figure). Unit-tested (save, open round trip; broken, foreign and newer files). Browser-checked 2026-12-15: save (download), open
   (file input), undo / redo after open, recent, a broken file (nothing changes, plain message), New and undo of New.
 
-## Next (this session's line: Phase A, in order)
+- **A3 Menu bar**: File, Edit, View, 2D Pattern, 3D Garment, Avatar, Materials, Sewing, Render, Animation, Settings, Help.
+  A command store (`createCommandStore`, `StudioCommandsProvider`): windows register what they can do now (simulate, tools,
+  views, picture, turntable, GLB, poses, avatar type, fabric resets, colourway, theme, language, construction study); every
+  command not built yet is greyed. Single-key shortcuts come from the catalogue only (Space, Q, W, E, A, Z, 1/2/3, + − 0, ?).
+  Shortcut sheet (Help ▸ Keyboard shortcuts or ?). Bar layout: menus at their own width, view switch icons-only below
+  1536 px; checked at 1180, 1280 (Mongolian) and 1600 px. The "Ruffle top" header link moved to Help, SVG export to File.
 
-2. A3 menu bar. Started, not committed: a command store (windows register commands, the menu bar and single-key shortcuts
-   run them, unregistered commands greyed out), a catalogue of every menu (2D Pattern, 3D Garment, Avatar, Materials, Sewing,
-   Render, Animation, Settings, Help) with CLO's shortcuts, labels in both languages, then a shortcut sheet (?).
-3. A4 Library window, A5 Object Browser, A6 Property Editor per selection, A7 layouts, A8 selection, A9 settings.
+## Next (this session's line, owner's order 2026-12-15: what changes the screen first)
+
+1. A4 Library window. 2. B1 transform, B2 edit segments / curves, B3 draw new pieces. 3. A7 layouts.
+4. Then A5, A6, A8, A9, B4 onwards.
 
 ## Parallel work
 
