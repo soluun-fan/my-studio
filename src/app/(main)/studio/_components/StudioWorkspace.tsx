@@ -22,6 +22,9 @@ import { usePromptAnalyzer } from "../_features/usePromptAnalyzer";
 import { useStudioPhoto } from "../_features/useStudioPhoto";
 import { useProjectFile } from "../_features/useProjectFile";
 import { useLibraryLoader } from "../_features/useLibraryLoader";
+import { usePieceLayout } from "../_features/usePieceLayout";
+import { withPieceScale } from "../_features/withPieceScale";
+import { garmentKind } from "@/lib/pattern/garmentKind";
 import { useStudioHistory } from "../_features/useStudioHistory";
 import { useWorkspaceCommands } from "../_features/useWorkspaceCommands";
 import { useStudioState } from "../_features/useStudioState";
@@ -58,7 +61,7 @@ export default function StudioWorkspace({ initialSpec, initialPrompt, initialLoo
   const { mannequin, changeMannequin, resetAvatar, look, setLook, restoreMannequin } = useMannequinSettings();
   const fabricLooks = useFabricLooks();
   const selection = usePieceSelection();
-  const { setSpec } = studio, { setPicked } = fabric;
+  const { setSpec } = studio, { setPicked } = fabric, pieceLayout = usePieceLayout(garmentKind(studio.spec), restoreSaved);
   const restoreDesign = useCallback(({ spec, ...picked }: SavedDesign) => { setSpec(spec); setPicked(picked); }, [setSpec, setPicked]);
   const saveStatus = useDesignAutosave({ spec: studio.spec, picked: fabric.picked, shouldRestore: restoreSaved, onRestore: restoreDesign });
   useFabricsAutosave({ material, tuning: physics.tuning, pieceFabrics, colours, looks: fabricLooks.looks, shouldRestore: restoreSaved, onRestore: (saved) => {
@@ -67,7 +70,7 @@ export default function StudioWorkspace({ initialSpec, initialPrompt, initialLoo
   const history = useStudioHistory({
     spec: studio.spec, setSpec, picked: fabric.picked, setPicked, material, tuning: physics.tuning,
     restoreFabric: (on, tuning) => { setMaterial(on); physics.restore(on, tuning); }, pieceFabrics, colours, restorePieces,
-    looks: fabricLooks.looks, restoreLooks: fabricLooks.restoreLooks, mannequin, restoreMannequin,
+    looks: fabricLooks.looks, restoreLooks: fabricLooks.restoreLooks, mannequin, restoreMannequin, layout: pieceLayout.saved, restoreLayout: pieceLayout.restoreLayout,
   }), project = useProjectFile(history, t.project);
   useWorkspaceCommands({ theme, locale, avatar: { mannequin, change: changeMannequin, reset: resetAvatar }, fabric: {
     isTuned: Boolean(physics.tuning), resetPhysics: physics.reset, hasLook: Boolean(fabricLooks.looks[material]), resetLook: () => fabricLooks.resetLook(material),
@@ -123,6 +126,7 @@ export default function StudioWorkspace({ initialSpec, initialPrompt, initialLoo
               pattern={studio.pattern}
               material={material} spec={studio.spec} onMeasurement={studio.setMeasurement}
               points={{ onMove: studio.movePoint, onReset: studio.resetPoints }}
+              layout={{ pieces: pieceLayout.layout, onPlace: pieceLayout.place, onScale: (piece, scale) => setSpec((current) => withPieceScale(current, piece, scale)) }}
               svgRef={exporter.svgRef}
               message={exporter.message}
               isHidden={viewMode === "3d"}

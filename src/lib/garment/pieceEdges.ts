@@ -10,11 +10,13 @@ import { splitAtNotch } from "./splitAtNotch";
 export type EdgeName = { name: string; isBackwards?: boolean; split?: [string, string] };
 
 type DrawnEdge = { edge: EdgeName; points: Point[] };
+/** What edges are read from: a drafted piece, or one drawn by hand. */
+type EdgedShape = Pick<PatternPiece, "start" | "outline" | "notches" | "cut">;
 
 const toMetres = (points: Point[], mirror: 1 | -1) => points.map((point) => ({ x: (point.x * mirror) / 100, y: point.y / 100 }));
 
 /** The drawn outline (cm) as named edges in drawing order; segments on the fold are left out. */
-function drawnEdges(piece: PatternPiece, names: EdgeName[]): DrawnEdge[] {
+function drawnEdges(piece: EdgedShape, names: EdgeName[]): DrawnEdge[] {
   const edges: DrawnEdge[] = [];
   let from = piece.start, k = 0;
   for (const segment of piece.outline) {
@@ -41,7 +43,7 @@ function drawnEdges(piece: PatternPiece, names: EdgeName[]): DrawnEdge[] {
  * A cut piece's outline as named edges (m), each in the direction it is sewn. A piece cut on the fold opens out: its edges get
  * `Left` (pattern x > 0) and `Right`, except those meeting at the fold, which become one. `isMirrored` is the second of a pair.
  */
-export function pieceEdges(piece: PatternPiece, names: EdgeName[], isMirrored = false): PieceEdge[] {
+export function pieceEdges(piece: EdgedShape, names: EdgeName[], isMirrored = false): PieceEdge[] {
   const drawn = drawnEdges(piece, names);
   const edgeOf = ({ edge, points }: (typeof drawn)[number], mirror: 1 | -1, suffix = ""): PieceEdge => {
     const metres = toMetres(points, mirror);

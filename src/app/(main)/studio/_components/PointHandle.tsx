@@ -1,4 +1,5 @@
-import type { PatternPiece, Point } from "@/types/pattern";
+import type { PatternPiece, PiecePlacement, Point } from "@/types/pattern";
+import { placementTransform } from "../_features/placementTransform";
 import { usePointDrag } from "../_features/usePointDrag";
 
 type PointHandleProps = {
@@ -11,6 +12,8 @@ type PointHandleProps = {
   /** Canvas pixels per cm, so the handle keeps one size on screen at any zoom. */
   scale: number;
   label: string;
+  /** Where the piece was moved, turned or flipped on the sheet: the handle goes with it. */
+  placement?: PiecePlacement;
   onMove: (next: Point | null) => void;
 };
 
@@ -21,13 +24,14 @@ const HALF_PX = 4.5, TEXT_PX = 11;
  * A square grip on a corner of a piece's outline, as CLO's Edit Pattern points: drag it and the outline follows, the pattern
  * redraws and the 3D cloth re-drapes. Moved points are filled. UI only: `data-ui` keeps it out of saved SVG and print.
  */
-export default function PointHandle({ piece, at, offset, isMoved, scale, label, onMove }: PointHandleProps) {
-  const { isDragging, handlers } = usePointDrag(offset, scale, onMove);
+export default function PointHandle({ piece, at, offset, isMoved, scale, label, onMove, placement }: PointHandleProps) {
+  const { isDragging, handlers } = usePointDrag(offset, scale, onMove, placement);
   const { origin, bounds } = piece;
   const half = HALF_PX / scale, text = TEXT_PX / scale;
   const reading = `${offset.x >= 0 ? "+" : ""}${offset.x.toFixed(1)}, ${offset.y >= 0 ? "+" : ""}${offset.y.toFixed(1)}`;
   return (
-    <g data-ui="true" transform={`translate(${origin.x - bounds.minX + at.x} ${origin.y - bounds.minY + at.y})`}>
+    <g data-ui="true" transform={placementTransform(piece, placement)}>
+    <g transform={`translate(${origin.x - bounds.minX + at.x} ${origin.y - bounds.minY + at.y})`}>
       <g role="button" tabIndex={0} aria-label={label} style={{ cursor: "move", touchAction: "none", outline: "none" }} className="group" {...handlers}>
         <title>{label}</title>
         <rect x={-half * 2.4} y={-half * 2.4} width={half * 4.8} height={half * 4.8} fill="transparent" />
@@ -43,6 +47,7 @@ export default function PointHandle({ piece, at, offset, isMoved, scale, label, 
           {reading}
         </text>
       )}
+    </g>
     </g>
   );
 }

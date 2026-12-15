@@ -1,4 +1,5 @@
-import type { PieceId, Point } from "./pattern";
+import type { ClothPieceId } from "./freePiece";
+import type { Point } from "./pattern";
 import type { BandStay, GarmentDart, GarmentFold } from "./construction";
 
 /** One side of a flat piece (m, pattern coordinates, y down), in the direction it is sewn. */
@@ -27,7 +28,7 @@ export type Placement = {
 /** One cut piece of cloth. Two sleeves are two pieces of the same pattern piece. */
 export type GarmentPiece = {
   key: string;
-  pieceId: PieceId;
+  pieceId: ClothPieceId;
   edges: PieceEdge[];
   placement: Placement;
   finish: "fabric" | "band";

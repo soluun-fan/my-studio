@@ -45,6 +45,15 @@ describe("project file (File ▸ Save / Open)", () => {
     expect(read.ok && snapshotOfProject(read.project)).toEqual(fresh);
   });
 
+  it("keeps pieces moved on the 2D sheet, and still opens version 1 files without them", () => {
+    const layout = { kind: "tee" as const, pieces: { sleeve: { x: 12, y: -3, rotation: 90, flip: true } } };
+    const read = readProjectFile(JSON.stringify(projectFileOf({ ...made, layout }, "x", new Date())));
+    expect(read.ok && snapshotOfProject(read.project).layout).toEqual(layout);
+    const { layout: _dropped, ...older } = { ...projectFileOf(made, "x", new Date()), version: 1 };
+    void _dropped;
+    expect(readProjectFile(JSON.stringify(older)).ok).toBe(true);
+  });
+
   it("names a project after its file", () => {
     expect(projectNameOf("Summer shirt.uran.json")).toBe("Summer shirt");
     expect(projectNameOf("old.json")).toBe("old");

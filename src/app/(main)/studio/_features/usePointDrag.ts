@@ -1,7 +1,8 @@
 "use client";
 
 import { useRef, useState } from "react";
-import type { Point } from "@/types/pattern";
+import type { PiecePlacement, Point } from "@/types/pattern";
+import { toPieceFrame } from "./toPieceFrame";
 
 /** Points move in millimetres (offsets kept in cm to one decimal); arrow keys step half a centimetre. */
 const KEY_STEP = 0.5;
@@ -13,7 +14,7 @@ const ARROWS: Record<string, Point> = { ArrowLeft: { x: -1, y: 0 }, ArrowRight: 
  * grabbed, so it follows the pointer while the redrawn piece moves about. Double-click or Delete puts the point back where the
  * draft has it (`onMove(null)`).
  */
-export function usePointDrag(offset: Point, scale: number, onMove: (next: Point | null) => void) {
+export function usePointDrag(offset: Point, scale: number, onMove: (next: Point | null) => void, placement?: PiecePlacement) {
   const [isDragging, setIsDragging] = useState(false);
   const start = useRef({ x: 0, y: 0, offset });
   const move = (next: Point) => onMove({ x: snap(next.x), y: snap(next.y) });
@@ -30,7 +31,9 @@ export function usePointDrag(offset: Point, scale: number, onMove: (next: Point 
       onPointerMove: (event: React.PointerEvent<SVGGElement>) => {
         if (!event.currentTarget.hasPointerCapture(event.pointerId)) return;
         const { x, y, offset: from } = start.current;
-        move({ x: from.x + (event.clientX - x) / scale, y: from.y + (event.clientY - y) / scale });
+        // On a piece turned or flipped on the sheet, the travel is turned back into the piece's own frame.
+        const travel = toPieceFrame({ x: (event.clientX - x) / scale, y: (event.clientY - y) / scale }, placement);
+        move({ x: from.x + travel.x, y: from.y + travel.y });
       },
       onPointerUp: (event: React.PointerEvent<SVGGElement>) => {
         event.currentTarget.releasePointerCapture(event.pointerId);

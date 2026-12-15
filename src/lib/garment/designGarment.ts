@@ -2,13 +2,23 @@ import { garmentKind } from "@/lib/pattern/garmentKind";
 import type { GarmentDesign } from "@/types/garment";
 import type { Mannequin } from "@/types/mannequin";
 import type { DraftedPattern, GarmentSpec } from "@/types/pattern";
+import { freeGarmentPieces } from "./freeGarmentPieces";
 import { pantsDesign } from "./pantsDesign";
 import { skirtDesign } from "./skirtDesign";
 import { topDesign } from "./topDesign";
 import { ruffleTopDesign } from "./ruffleTopDesign";
 
-/** How the drafted pattern is cut, sewn and put on the mannequin. A new kind of garment needs only a design of its own here. */
+/**
+ * How the drafted pattern is cut, sewn and put on the mannequin, with the pieces drawn by hand added (`freeGarmentPieces`). A new
+ * kind of garment needs only a design of its own here.
+ */
 export function designGarment(spec: GarmentSpec, pattern: DraftedPattern, mannequin: Mannequin, construction?: "ruffle"): GarmentDesign {
+  const drafted = draftedDesign(spec, pattern, mannequin, construction);
+  if (!spec.freePieces?.length) return drafted;
+  return { ...drafted, pieces: [...drafted.pieces, ...freeGarmentPieces(spec.freePieces)] };
+}
+
+function draftedDesign(spec: GarmentSpec, pattern: DraftedPattern, mannequin: Mannequin, construction?: "ruffle"): GarmentDesign {
   if (construction === "ruffle") return ruffleTopDesign(spec, mannequin);
   switch (garmentKind(spec)) {
     case "skirt": return skirtDesign(spec, pattern, mannequin);

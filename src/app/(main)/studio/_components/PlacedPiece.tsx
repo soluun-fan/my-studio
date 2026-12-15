@@ -1,0 +1,28 @@
+import PatternPieceSvg from "@/components/pattern/PatternPieceSvg";
+import { useDictionary } from "@/lib/i18n/useDictionary";
+import type { PatternPiece, PiecePlacement } from "@/types/pattern";
+import { placementTransform } from "../_features/placementTransform";
+import { usePieceDrag } from "../_features/usePieceDrag";
+
+type PlacedPieceProps = {
+  piece: PatternPiece;
+  placement: PiecePlacement | undefined;
+  /** With the transform tool a piece drags across the sheet. */
+  isMovable: boolean;
+  scale: number;
+  showDimensions: boolean;
+  isSelected: boolean;
+  onSelect: () => void;
+  onPlace: (next: PiecePlacement) => void;
+};
+
+/** One pattern piece where it was moved, turned and flipped on the sheet; with the transform tool, dragging it moves it. */
+export default function PlacedPiece({ piece, placement, isMovable, scale, showDimensions, isSelected, onSelect, onPlace }: PlacedPieceProps) {
+  const t = useDictionary();
+  const drag = usePieceDrag(placement, scale, onSelect, onPlace);
+  return (
+    <g transform={placementTransform(piece, placement)} style={isMovable ? { cursor: "move", touchAction: "none" } : undefined} {...(isMovable ? drag : {})}>
+      <PatternPieceSvg piece={piece} showDimensions={showDimensions} labels={t.pattern} isSelected={isSelected} onSelect={onSelect} />
+    </g>
+  );
+}
