@@ -13,3 +13,6 @@ next-env.d.ts
 # photo eval pictures: generated renders and the owner's photos stay out of git (D-35); results are kept
 /evals/renders
 /evals/photos
+
+# oh-my-claudecode plugin state (per machine, per session)
+.omc/
