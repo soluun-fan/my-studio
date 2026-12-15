@@ -4,7 +4,6 @@ import type { Dictionary } from "@/types/i18n";
 export const selectionText: Dictionary["selection"] = {
   title: "Сонголт",
   copyName: "{name} хуулбар",
-  count: "{count} хэсэг",
   garment: "Хувцас",
   piece: "Хэсэг",
   edge: "Ирмэг",
