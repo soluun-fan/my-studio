@@ -16,13 +16,13 @@ const remembered = new Map<string, { layers: DrapedPart[][]; worn: WornCloth }>(
 export function drapeOutfit(request: DrapeRequest, beat?: () => void): DrapedGarment {
   const outfit = request.outfit ?? [];
   const wearer = outfitWearer(request);
-  const key = JSON.stringify([outfit, wearer]);
+  const key = JSON.stringify([outfit, wearer, request.quality]);
   let below = remembered.get(key);
   if (!below) {
     const layers: DrapedPart[][] = [];
     let worn: WornCloth | undefined;
     outfit.forEach((garment, k) => {
-      const { parts, state } = drapeOn({ ...garment, mannequin: wearer.mannequin }, wearer, worn, beat);
+      const { parts, state } = drapeOn({ ...garment, mannequin: wearer.mannequin, quality: request.quality }, wearer, worn, beat);
       layers.push(parts);
       const own = state.contact.own;
       worn = joinWornCloth(worn, JSON.stringify([outfit.slice(0, k + 1), wearer]), state.positions.subarray(0, own * 3), state.grain.triangles);

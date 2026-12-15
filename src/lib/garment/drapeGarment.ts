@@ -9,11 +9,11 @@ const UNDER_REMEMBERED = 2;
 const remembered = new Map<string, { parts: DrapedPart[]; worn: WornCloth }>();
 
 /** The garment worn underneath, draped first on the same body; its welded cloth is what the garment over it meets. */
-function underOf({ under, mannequin }: DrapeRequest & Required<Pick<DrapeRequest, "under">>, beat?: () => void) {
-  const key = JSON.stringify([under, mannequin]);
+function underOf({ under, mannequin, quality }: DrapeRequest & Required<Pick<DrapeRequest, "under">>, beat?: () => void) {
+  const key = JSON.stringify([under, mannequin, quality]);
   const known = remembered.get(key);
   if (known) return known;
-  const request = { spec: under.spec, fabric: under.fabric, mannequin };
+  const request = { spec: under.spec, fabric: under.fabric, mannequin, quality };
   const { parts, state } = drapeOn(request, wearerOf(under.spec, mannequin), undefined, beat);
   const own = state.contact.own;
   const worn = { key, positions: state.positions.slice(0, own * 3), triangles: state.grain.triangles };
