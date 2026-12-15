@@ -206,7 +206,7 @@ AI reads style choices only, never geometry (CLAUDE.md rule).
       canvas, corduroy, leather-like, linen, silk charmeuse, velvet, organza, tulle, lace, mesh, neoprene, faux fur, suede,
       denim light and heavy, quilted / puffer), each with physical data from a cited source; each drapes visibly differently
       (a drape test per fabric).
-- [ ] F8 **Looks that need more than a texture**: see-through fabrics (chiffon, organza, tulle, lace, mesh: opacity and the
+- [x] F8 (d7a3ad6; fur and quilting wait for sources) **Looks that need more than a texture**: see-through fabrics (chiffon, organza, tulle, lace, mesh: opacity and the
       body showing through), pile (velvet, corduroy, faux fur: sheen that changes with the viewing angle, fur strands),
       quilting (stitched channels with puffed fill, linked to D7 pressure). Render only; the drape stays physical.
 - [ ] F2 **Fabric look** (Phase 0) plus **normal / displacement map from the weave or a print**, **colour / texture upload**.
