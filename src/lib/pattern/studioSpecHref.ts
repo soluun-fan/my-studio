@@ -27,6 +27,10 @@ export function studioSpecHref(
     params.set("print", look.print);
     if (look.fabricHex) params.set("hex", look.fabricHex);
     if (look.printHex) params.set("printHex", look.printHex);
+    if (look.accent) {
+      params.set("accent", look.accent.hex);
+      params.set("accentAt", look.accent.at);
+    }
   }
   if (hasPhoto) params.set("photo", "1");
   if (details.length) params.set("details", details.join(","));
