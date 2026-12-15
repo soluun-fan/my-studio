@@ -95,6 +95,22 @@ What has landed from `clo-master-plan.md`, newest last, and what is next. Update
   polygon with a curve point closed on its first point, rename to Collar, pair, delete, undo, Edit menu, 3D shows the
   unsewn pieces falling, no console errors. Fixed on the way: Piece details showed the tee's armhole for a drawn piece.
 
+- **I3 Export mounted** (3e2d91e on lane 2's 5423377, 2026-12-15). File menu "Export DXF" and Render menu "Export DXF…"
+  save `patternDxf` of the pattern as edited (hand edits, drawn pieces). Render menu "Export 3D garment (OBJ)" and the 3D
+  window's Save menu "3D file (.obj)" save `.obj` + `.mtl` of the finished drape, each piece in the colour the view gives it
+  (greyed while live cloth runs or before the drape, as GLB). Tests: `tests/export/garmentObjFiles.test.ts`. Not yet tried
+  in a browser download (Chrome may ask once to allow two files).
+
+- **B14 3D pen and flatten mounted** (6893b94 on lane 2's ee99be8, 1839ae0, 62a889f, 2026-12-15). 3D toolbar pen button
+  (and 3D Garment menu "3D pen", "Flatten pen regions"; greyed while live cloth runs): clicks on the body (an invisible copy
+  takes them, ahead of the cloth) are `SurfacePoint`s; Close line makes a loop, mirrored left / right when asked (a warning
+  when the mirror misses the body by over 1 cm); ease −20 … 20 %; Flatten runs `cutRegion` → `flattenPatch` →
+  `flatOutline` per loop and shows each piece over `FlatDistortionMap` with its size and a key; Add to pattern lays them
+  right of the sheet as free pieces ("Flat n"), one undo step. Pen lines are session state (only the pieces are kept).
+  Draws on the avatar only, not yet on a draped garment. Tests: `tests/garment/pen3d.test.ts`. Browser-checked: four
+  points on the chest → two mirrored loops → two 15.6 × 15.4 cm pieces, all "true" on the map → Flat 1, Flat 2 on the sheet
+  and falling in 3D; one undo removes both; no console errors. Fixed on the way: pieces added at once shared an id.
+
 ## Next (this session's line, owner's order 2026-12-15: what changes the screen first)
 
 1. B2 edit segments / curves, B3 draw new pieces. 3. A7 layouts.

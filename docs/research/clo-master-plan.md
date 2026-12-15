@@ -140,7 +140,7 @@ AI reads style choices only, never geometry (CLAUDE.md rule).
 - [ ] B11 **2D measuring**: segment length, distance between points, piece area; a POM list per garment.
 - [ ] B12 **Grain line** per piece (rotate it; fabric grain in 3D follows it) and **pattern annotations** (name, size, cut count).
 - [ ] B13 **Trace / import**: DXF (AAMA/ASTM) import into free pieces.
-- [ ] B14 **3D pen and flatten** (CLO's 3D Pen + Flatten; used for leggings, swimwear, bodysuits, close-fitting tops).
+- [x] B14 (engine ee99be8, 1839ae0, 62a889f; studio 6893b94) **3D pen and flatten** (CLO's 3D Pen + Flatten; used for leggings, swimwear, bodysuits, close-fitting tops).
       Geometry, not AI: exact, free, runs in the browser.
       - *3D pen*: draw lines on the avatar (and on a draped garment) in the 3D window; lines snap to the surface, can be
         edited, mirrored left/right, deleted; closed loops of lines bound regions.
@@ -245,7 +245,7 @@ AI reads style choices only, never geometry (CLAUDE.md rule).
 - [ ] I1 **Render**: high-quality still (2K / 4K, soft shadows, no UI, transparent background option), lights presets,
       camera views; download PNG.
 - [ ] I2 **Turntable / animation video** with length and quality options.
-- [ ] I3 **Export**: DXF (AAMA/ASTM) with allowances and notches, OBJ and GLB of the draped garment (GLB exists),
+- [x] I3 (engine 5423377; studio 3e2d91e) **Export**: DXF (AAMA/ASTM) with allowances and notches, OBJ and GLB of the draped garment (GLB exists),
       pattern PDF (exists in part).
       - *Engine side landed* (lane 2, 2026-12-15): `patternDxf` / `readPatternDxf` (AAMA / ASTM layers), `garmentObj` +
         `garmentMtl`. Left: the menu commands (lane 1), graded sizes.
