@@ -11,6 +11,7 @@ const made: StudioSnapshot = {
   spec: { ...DEFAULT_SPEC, measurements: { ...DEFAULT_SPEC.measurements, chest: 110 }, pointMoves: { front: { hem: { x: 12, y: -4 } } } },
   picked: { fabricHex: "#aa3344", print: "stripes", printHex: "#ffffff", colourways: [{ fabricHex: "#aa3344", print: "stripes", printHex: "#ffffff" }], colourway: 0 },
   material: "denim", tuning: { gsm: 340, bendingLengthCm: 4 }, pieceFabrics: { sleeve: "poplin" }, colours: { poplin: "#123456" },
+  pieceContacts: { sleeve: { layer: 1, thicknessMm: 2.5 }, "free-2": { layer: 3 } },
   looks: { denim: { relief: 2, scale: 1.5 } },
   mannequin: { kind: "body", gender: "male", display: "full", pose: "relaxed", armPose: { left: { raise: 30, swing: 5, elbow: 10 }, right: { raise: 30, swing: 0, elbow: 0 } } },
 };
@@ -52,6 +53,22 @@ describe("project file (File ▸ Save / Open)", () => {
     const { layout: _dropped, ...older } = { ...projectFileOf(made, "x", new Date()), version: 1 };
     void _dropped;
     expect(readProjectFile(JSON.stringify(older)).ok).toBe(true);
+  });
+
+  it("keeps each piece's layer and collision thickness, drops them when out of range, and opens files without them", () => {
+    const file = projectFileOf(made, "x", new Date());
+    const read = readProjectFile(JSON.stringify(file));
+    expect(read.ok && snapshotOfProject(read.project).pieceContacts).toEqual(made.pieceContacts);
+    for (const wrong of [{ sleeve: { layer: 10 } }, { sleeve: { layer: 1.5 } }, { "free-2": { thicknessMm: 6 } }, { sleeve: { thicknessMm: -1 } }, { elbow: { layer: 1 } }]) {
+      const opened = readProjectFile(JSON.stringify({ ...file, fabrics: { ...file.fabrics, pieceContacts: wrong } }));
+      expect(opened.ok).toBe(true);
+      expect(opened.ok && snapshotOfProject(opened.project).pieceContacts).toBeUndefined();
+      expect(opened.ok && snapshotOfProject(opened.project).pieceFabrics).toEqual(made.pieceFabrics);
+    }
+    const { pieceContacts: _none, ...older } = file.fabrics;
+    void _none;
+    const opened = readProjectFile(JSON.stringify({ ...file, fabrics: older }));
+    expect(opened.ok && snapshotOfProject(opened.project)).toEqual({ ...made, pieceContacts: undefined });
   });
 
   it("names a project after its file", () => {

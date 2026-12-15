@@ -61,6 +61,7 @@ describe("what an edit was", () => {
     expect(editPartOf(before, { ...before, spec: { ...DEFAULT_SPEC, measurements: { ...DEFAULT_SPEC.measurements, chest: 120 } } })).toBe("size");
     expect(editPartOf(before, { ...before, material: "denim" })).toBe("fabric");
     expect(editPartOf(before, { ...before, tuning: { gsm: 300 } })).toBe("physics");
+    expect(editPartOf(before, { ...before, pieceContacts: { "free-1": { layer: 1 } } })).toBe("layer");
     expect(editPartOf(before, { ...before, looks: { jersey: { relief: 2 } } })).toBe("look");
     expect(editPartOf(before, { ...before, mannequin: { ...before.mannequin, armPose: { left: { raise: 40, swing: 0, elbow: 0 }, right: { raise: 40, swing: 0, elbow: 0 } } } })).toBe("pose");
     expect(editPartOf(before, { ...before, mannequin: { ...before.mannequin, gender: "male" } })).toBe("avatar");

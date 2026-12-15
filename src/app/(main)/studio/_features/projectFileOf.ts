@@ -4,14 +4,14 @@ import { PROJECT_FILE } from "./projectFileSettings";
 
 /** The project file for the studio as it is now, under `name`, stamped with the time it was saved. */
 export function projectFileOf(snapshot: StudioSnapshot, name: string, savedAt: Date): ProjectFile {
-  const { spec, picked, material, tuning, pieceFabrics, colours, looks, mannequin, layout } = snapshot;
+  const { spec, picked, material, tuning, pieceFabrics, pieceContacts, colours, looks, mannequin, layout } = snapshot;
   return {
     app: PROJECT_FILE.app,
     version: PROJECT_FILE.version,
     name,
     savedAt: savedAt.toISOString(),
     design: { spec, ...picked },
-    fabrics: { material, tuning, pieceFabrics: pieceFabrics ?? {}, colours, looks },
+    fabrics: { material, tuning, pieceFabrics: pieceFabrics ?? {}, pieceContacts, colours, looks },
     avatar: mannequin,
     layout: layout ?? null,
   };

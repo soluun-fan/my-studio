@@ -6,6 +6,7 @@ export function snapshotOfProject({ design: { spec, ...picked }, fabrics, avatar
   return {
     spec, picked, material: fabrics.material, tuning: fabrics.tuning,
     pieceFabrics: Object.keys(fabrics.pieceFabrics).length > 0 ? fabrics.pieceFabrics : undefined,
+    pieceContacts: fabrics.pieceContacts && Object.keys(fabrics.pieceContacts).length > 0 ? fabrics.pieceContacts : undefined,
     colours: fabrics.colours, looks: fabrics.looks, mannequin: avatar, ...(layout ? { layout } : {}),
   };
 }

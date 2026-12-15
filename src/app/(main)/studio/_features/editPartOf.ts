@@ -1,4 +1,5 @@
 import type { PieceFabrics } from "@/types/drape";
+import type { PieceContacts } from "@/types/layers";
 import type { FabricId, FabricLooks, FabricTuning } from "@/types/fabric";
 import type { MannequinSettings } from "@/types/garment3d";
 import type { GarmentSpec } from "@/types/pattern";
@@ -10,6 +11,8 @@ import type { PickedDye } from "./savedDesignSchema";
 export type StudioSnapshot = {
   spec: GarmentSpec; picked: PickedDye; material: FabricId; tuning?: FabricTuning; pieceFabrics?: PieceFabrics;
   colours: Partial<Record<FabricId, string>>; looks: FabricLooks; mannequin: MannequinSettings;
+  /** Each piece's layer and extra collision thickness (plan D3). */
+  pieceContacts?: PieceContacts;
   /** Pieces moved, turned or flipped on the 2D sheet (layout only). */
   layout?: SavedPieceLayout | null;
 };
@@ -29,6 +32,7 @@ export function editPartOf(before: StudioSnapshot, after: StudioSnapshot): EditP
   if (before.material !== after.material) return "fabric";
   if (!same(before.tuning, after.tuning)) return "physics";
   if (!same(before.pieceFabrics, after.pieceFabrics)) return "pieceFabric";
+  if (!same(before.pieceContacts, after.pieceContacts)) return "layer";
   if (!same(before.looks, after.looks)) return "look";
   if (!same(before.mannequin.armPose, after.mannequin.armPose) || before.mannequin.pose !== after.mannequin.pose) return "pose";
   if (!same(before.mannequin, after.mannequin)) return "avatar";
