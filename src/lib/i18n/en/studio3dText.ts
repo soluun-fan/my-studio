@@ -2,17 +2,19 @@
 export const studio3dText = {
   fitMap: {
     title: "Fit map",
-    maps: { stretch: "Stretch", limit: "Fabric limit", pressure: "Pressure" },
-    low: { stretch: "0%", limit: "0%", pressure: "0 Pa" },
-    high: { stretch: "10% or more", limit: "At the limit", pressure: "500 Pa or more" },
+    maps: { stretch: "Stretch", strain: "Strain", limit: "Fabric limit", stress: "Stress", pressure: "Pressure" },
+    keyTitle: "Key",
+    units: { stretch: "%", strain: "%", limit: "% of limit", stress: "N/m", pressure: "Pa" },
     hint: {
       stretch: "How far the cloth is stretched round body, arm or leg.",
+      strain: "How far the cloth is stretched in whichever direction it stretches most.",
       limit: "How near each spot is to the stretch at which this fabric's yarns lock: past it the fabric cannot give any more.",
+      stress: "How hard the cloth is pulled: the largest tension in it, in newtons per metre of cloth.",
       pressure: "How hard the cloth presses on the body: its tension times how sharply it wraps round.",
     },
     clickToRead: "Click the cloth to read it there.",
-    reading: "Here: stretched {stretch}%, {limit}% of the fabric's limit, pressing {pressure} Pa.",
-    liveStretchOnly: "Live cloth shows stretch only.",
+    reading: "Here: stretched {stretch}% round, {strain}% at most, {limit}% of the fabric's limit, pulled {stress} N/m, pressing {pressure} Pa.",
+    liveStretchOnly: "Live cloth shows stretch only: strain, stress, limit and pressure come with the finished drape.",
   },
   download: {
     save: "Save",

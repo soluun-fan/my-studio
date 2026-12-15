@@ -6,10 +6,16 @@ import type { ClothPieceId } from "./freePiece";
 export type MannequinDisplay = "torso" | "shoulders" | "full" | "none";
 /** How the mannequin stands: arms hanging (`relaxed` a little out, `a_pose` well out), on the hips, crossed, or mid-stride. */
 export type MannequinPose = "relaxed" | "a_pose" | "hands_on_hips" | "crossed" | "walking";
-/** Which fit map colours the garment: stretch across the grain, nearness to the fabric's lock-up stretch, or pressure on the body. */
-export type FitMap = "stretch" | "limit" | "pressure";
-/** The fit maps' values at one spot of the cloth: stretch (0.05 is 5%), share of the fabric's limit (1 at it) and pressure (Pa). */
-export type FitReading = { stretch: number; limit: number; pressure: number };
+/**
+ * Which fit map colours the garment: stretch across the grain, nearness to the fabric's lock-up stretch, pressure on the body,
+ * the largest stretch any way (strain) or the largest tension in the cloth (stress).
+ */
+export type FitMap = "stretch" | "limit" | "pressure" | "strain" | "stress";
+/**
+ * The fit maps' values at one spot of the cloth: stretch and strain (0.05 is 5%), share of the fabric's limit (1 at it),
+ * pressure (Pa) and stress (N/m).
+ */
+export type FitReading = Record<FitMap, number>;
 /** A tailor's dress form on a stand, or an anatomical body (head, arms and legs). */
 export type MannequinKind = "form" | "body";
 export type MannequinGender = "female" | "male";
