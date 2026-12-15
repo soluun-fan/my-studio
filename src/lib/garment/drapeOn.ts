@@ -1,3 +1,4 @@
+import { DRAPE_PARTICLE_DISTANCE } from "@/lib/constants";
 import { tunedFabric } from "@/lib/cloth/tunedFabric";
 import { clothStrainStress } from "@/lib/drape/clothStrainStress";
 import { clothTightness } from "@/lib/drape/clothTightness";
@@ -7,6 +8,7 @@ import type { DrapedPart, DrapeRequest, WornCloth } from "@/types/drape";
 import type { MannequinRequest } from "@/types/mannequin";
 import { drapedParts } from "./drapedParts";
 import { settleGarment } from "./settleGarment";
+import { qualitySpacing } from "./qualitySpacing";
 import { refineDrape } from "./refineDrape";
 import { sewnGarmentOf } from "./sewnGarmentOf";
 
@@ -16,7 +18,10 @@ const rounded = (values: number[]) => values.map((value) => Math.round(value * S
 /** The garment draped on its wearer over `worn` (cloth already on it): sewn, let fall on the coarse cloth, then cut finer and settled. */
 export function drapeOn(request: DrapeRequest, wearer: MannequinRequest, worn?: WornCloth, beat?: () => void) {
   const { design, positions: coarse } = settleGarment(request, beat, worn, wearer);
-  const { cut, state, form } = refineDrape(sewnGarmentOf(request.spec, wearer, request.construction, worn), coarse, wearer, { main: tunedFabric(request.fabric, request.tuning), pieces: request.pieceFabrics, contacts: request.pieceContacts }, undefined, undefined, beat);
+  const sewn = sewnGarmentOf(request.spec, wearer, request.construction, worn);
+  // Cut as fine as the simulation quality asks (D1); normal as always.
+  const distance = qualitySpacing(request.quality, sewn.cut.looseCount, DRAPE_PARTICLE_DISTANCE);
+  const { cut, state, form } = refineDrape(sewn, coarse, wearer, { main: tunedFabric(request.fabric, request.tuning), pieces: request.pieceFabrics, contacts: request.pieceContacts }, distance, undefined, beat);
   const pressure = contactPressure(state, form), { across, limit } = grainStretch(state), { strain, stress } = clothStrainStress(state);
   const parts: DrapedPart[] = drapedParts(design, cut, state.positions, clothTightness(state)).map((part, k) => ({
     ...part,

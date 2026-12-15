@@ -309,6 +309,18 @@ Not yet done: `npm run shots` before/after (Playwright's Chromium is now install
 
 - **Seamstress report** (Mongolian, the review skill's last step): `docs/research/seamstress-review.md`.
 
+- **D1 simulation quality, engine side** (written by lane 2 on 2026-12-15, finished and landed by the solver session on
+  2026-12-16; lane 1's request 3). `SimulationQuality` (`src/types/quality.ts`)
+  = fast / normal / fitting, on `DrapeRequest.quality` and `LiveRequest.quality` (absent = normal). `qualitySpacing`: the final
+  cloth is cut at 10 mm (fast), as always (normal: `fineSpacing`, 7.5 mm within its budget) or 5 mm (fitting, within twice the
+  budget; about 2–3× the time); `drapeOn` passes it to `refineDrape`, so normal is unchanged to the bit. Garments underneath
+  (`under`, outfit) drape at the same quality and are remembered per quality. `liveSpacing`: live cloth 2.5 / 2 / 1.6 cm.
+  `drapeRequestSchema` gets `quality`, `keyOf` one entry (lane 1's files). Test `tests/garment/quality.test.ts` (spacings and
+  point counts for a tee and a long dress; live; schema; a fast tee drapes, finite, under 0.8× normal's points). Fitting's
+  bending at 5 mm is not re-measured (still `DRAPE_FINE_BEND_PASSES`). The outfit's worn cloth is keyed by quality too, so `sewnGarmentOf`'s
+  cache never pairs an outer garment with cloth worn at another quality. For lane 1 to mount: `quality` on the drape request
+  (`useDrapedGarment`) and the live request (`useLiveCloth`), the menu `sim.quality` and a Settings default.
+
 ## Next
 
 Seams in the solver (for lane 1's C1, once the type is agreed; with it shared pen lines → seams) → J1–J5 physics
@@ -448,6 +460,9 @@ H2) → D3 layers → D12 outfits → J physics → L garments.
 - B11: the POM panel lists `garmentPoms(pattern, garmentKind(spec))` with a label per `PomKey` (mn + en, yours: no labels in the
   engine) and `isRound` to say "round"; the ruler reads `segmentLength`, a point-to-point distance, and `pieceArea(piece)`.
 
+- D1 quality: the `sim.quality` menu and a Settings default put `quality` on the drape request (`useDrapedGarment`) and on the
+  live cloth's start request (`LiveRequest.quality`); a change re-drapes (it is in `keyOf`). Say "fitting takes 2–3× as long".
+
 ## Shared types changed
 
 (any change to GarmentSpec, DrapeRequest, MannequinSettings or other shared types, so lane 1 knows)
@@ -480,6 +495,9 @@ H2) → D3 layers → D12 outfits → J physics → L garments.
 - 2026-12-15 (D2): `PieceContact.state?` (`PieceState` = "frozen" | "off").
 
 - 2026-12-16 (B6): `GarmentSpec.allowances?`, types in `src/types/allowance.ts`; `flattenOutline` returns `segmentOf` too.
+
+- 2026-12-15 (D1): `DrapeRequest.quality?`, `LiveRequest.quality?` (`SimulationQuality`, `src/types/quality.ts`); seam types proposed
+  in `src/types/sewing.ts` (not on `GarmentSpec` until lane 1 agrees).
 
 ## Sources needed
 - **Trousers** (studio): a trouser block from a cited book (e.g. ALD's trouser chapter, or Aldrich menswear), to replace our own

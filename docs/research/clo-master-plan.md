@@ -219,6 +219,7 @@ AI reads style choices only, never geometry (CLAUDE.md rule).
 ## Phase D — 3D garment window
 
 - [ ] D1 **Simulation quality**: fast (coarse, live) / normal / fitting (fine, for the final look); per-piece **particle
+      - *Engine side landed* (lane 2, 2026-12-15): `quality` on the drape request and live cloth; left: menu and Settings.
       distance** in the Property Editor (code exists: `drapePieceFineness`).
 - [ ] D2 Per-piece states: **Freeze**, **Deactivate**, **Solidify**, **Strengthen** (exists in code), **Hide**.
       - *Engine side landed* (lane 2, 2026-12-15): Freeze and Deactivate (`pieceContacts[id].state`). Solidify waits for J1.
