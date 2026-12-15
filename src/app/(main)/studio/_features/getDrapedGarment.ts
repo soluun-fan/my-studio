@@ -1,8 +1,7 @@
 import { Worker } from "node:worker_threads";
-import { FABRIC_PRESETS } from "@/lib/cloth/fabricPresets";
+import { EVERYDAY_FABRICS } from "@/lib/cloth/everydayFabrics";
 import { garmentKind } from "@/lib/pattern/garmentKind";
 import type { DrapeRequest } from "@/types/drape";
-import type { FabricId } from "@/types/fabric";
 import { DrapeWorkerPool } from "./DrapeWorkerPool";
 // Not called here (the worker runs it): it ties this module to the cloth engine, so while developing, an edit to the
 // engine reloads this module and forgets the garments draped by the old one.
@@ -68,10 +67,10 @@ function placeOrder(request: DrapeRequest): Order {
   return order;
 }
 
-/** The other fabrics on the same garment and mannequin: what visitors try next, draped ahead one by one. */
+/** The other everyday fabrics on the same garment and mannequin: what visitors try next, draped ahead one by one. */
 function drapeOtherFabrics(request: DrapeRequest) {
   queued().forEach(([, order]) => { if (order.waiting === 0) order.cancel(); });
-  (Object.keys(FABRIC_PRESETS) as FabricId[]).forEach((fabric) => placeOrder({ ...request, fabric, tuning: undefined }));
+  EVERYDAY_FABRICS.forEach((fabric) => placeOrder({ ...request, fabric, tuning: undefined }));
   startNext();
 }
 

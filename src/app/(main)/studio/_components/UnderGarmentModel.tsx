@@ -17,7 +17,7 @@ const NO_PIECE_TEXTURES = {}, PRESET_LOOKS = {};
 
 export default function UnderGarmentModel({ parts, spec, isInspecting }: UnderGarmentModelProps) {
   const { fabric, hex } = UNDER_GARMENTS[garmentKind(spec) as UnderKind] ?? UNDER_GARMENTS.pants;
-  const cloth = useFabricTextures(FABRIC_PRESETS[fabric].weave, { hex, print: "plain", printHex: hex });
+  const cloth = useFabricTextures(FABRIC_PRESETS[fabric].weave, { hex, print: "plain", printHex: hex }, fabric);
   const rib = useFabricTextures("rib", { hex, print: "plain", printHex: hex });
   const garment = useMemo(() => ({ parts }), [parts]);
   if (!cloth || !rib) return null;

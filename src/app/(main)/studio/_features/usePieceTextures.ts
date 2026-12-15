@@ -22,7 +22,7 @@ export function usePieceTextures(pieceFabrics: PieceFabrics | undefined, { hex, 
     const ids = [...new Set(Object.values(pieceFabrics ?? {}))];
     void Promise.all(ids.map(async (id) => {
       const weave = FABRIC_PRESETS[id].weave, own = colours[id] ?? hex, maps = await requestFabric(weave, { hex: own, print, printHex });
-      return [id, { weave, hex: own, color: fabricTexture(maps.color, true), height: fabricTexture(maps.height, false), roughness: fabricTexture(maps.roughness, false) }] as const;
+      return [id, { weave, hex: own, fabric: id, color: fabricTexture(maps.color, true), height: fabricTexture(maps.height, false), roughness: fabricTexture(maps.roughness, false) }] as const;
     })).then((sets) => { if (isCurrent) setDrawn({ pieceFabrics, byFabric: Object.fromEntries(sets) }); });
     return () => { isCurrent = false; };
   }, [pieceFabrics, hex, print, printHex, colours]);

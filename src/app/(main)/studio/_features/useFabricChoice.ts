@@ -10,7 +10,7 @@ const NOTHING_PICKED: Colourway = { fabricHex: null, print: "plain", printHex: n
 
 /** A colourway's colours on this fabric: what was picked, else the fabric's own colour and a pattern colour that stands out on it. */
 function dyeOf(way: Colourway, material: FabricId): FabricDye {
-  const hex = way.fabricHex ?? (material === "denim" ? DENIM_HEX : FABRIC_COLORS[0].hex);
+  const hex = way.fabricHex ?? (material === "denim" || material === "denimHeavy" ? DENIM_HEX : FABRIC_COLORS[0].hex);
   return { hex, print: way.print, printHex: way.printHex ?? contrastingHex(hex) };
 }
 
