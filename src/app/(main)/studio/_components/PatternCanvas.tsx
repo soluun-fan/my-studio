@@ -14,6 +14,8 @@ import FitNote from "./FitNote";
 import Pattern2DToolbar from "./Pattern2DToolbar";
 import type { PatternTool } from "./Pattern2DToolbar";
 import PatternSheet from "./PatternSheet";
+import type { PickedSegment } from "./SegmentHandles";
+import SegmentPanel from "./SegmentPanel";
 import TransformPanel from "./TransformPanel";
 import ZoomControls from "./ZoomControls";
 
@@ -50,6 +52,8 @@ export default function PatternCanvas(props: PatternCanvasProps) {
   useScrollToPiece(viewport, selectedPiece);
   // As in CLO, a piece's shape is changed only with the edit tool: its outline points and hem handles show then.
   const [tool, setTool] = useState<PatternTool>("select");
+  const [segment, setSegment] = useState<PickedSegment | null>(null);
+  const segmentPiece = pattern.pieces.find((piece) => piece.id === segment?.piece);
   usePatternCommands({ tool, setTool, hasMovedPoints: Boolean(props.spec.pointMoves), resetPoints: props.points.onReset, view });
   // 100% = the whole pattern fits the panel width; zoom buttons scale from there.
   const sheetWidth = sheetBoxOf(pattern, props.layout.pieces).width;
@@ -68,11 +72,16 @@ export default function PatternCanvas(props: PatternCanvasProps) {
           onPlace={(next) => selectedPiece && props.layout.onPlace(selectedPiece, next)}
           onScale={(next) => selectedPiece && props.layout.onScale(selectedPiece, next)} />
       )}
+      {tool === "edit" && (
+        <SegmentPanel key={segment ? `${segment.piece}/${segment.index}` : "none"} piece={segmentPiece} index={segment?.index ?? 0}
+          offsets={segment ? props.spec.pointMoves?.[segment.piece] : undefined}
+          onPointMove={(point, offset) => segment && props.points.onMove(segment.piece, point, offset)} />
+      )}
       <div ref={setViewport} className="dot-grid flex-1 overflow-auto">
         <div className="flex min-h-full w-max min-w-full items-center px-6 pt-16 pb-20">
           <PatternSheet pattern={pattern} spec={props.spec} layout={props.layout.pieces} tool={tool} scale={scale} showDimensions={view.showDimensions}
             svgRef={svgRef} selectedPiece={selectedPiece} onSelectPiece={onSelectPiece} onPlace={props.layout.onPlace}
-            onPointMove={props.points.onMove} onMeasurement={props.onMeasurement} />
+            onPointMove={props.points.onMove} onMeasurement={props.onMeasurement} segment={{ picked: segment, onPick: setSegment }} />
         </div>
       </div>
       {message && (

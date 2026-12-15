@@ -9,6 +9,8 @@ import type { PatternTool } from "./Pattern2DToolbar";
 import PieceTurnHandle from "./PieceTurnHandle";
 import PlacedPiece from "./PlacedPiece";
 import PointHandles from "./PointHandles";
+import SegmentHandles from "./SegmentHandles";
+import type { PickedSegment } from "./SegmentHandles";
 import ScaleBar from "./ScaleBar";
 
 type PatternSheetProps = {
@@ -25,14 +27,16 @@ type PatternSheetProps = {
   onPlace: (piece: PieceId, placement: PiecePlacement | null) => void;
   onPointMove: (piece: PieceId, point: string, offset: Point | null) => void;
   onMeasurement: (key: MeasurementKey, value: number) => void;
+  /** The outline edge picked with the edit tool. */
+  segment: { picked: PickedSegment | null; onPick: (picked: PickedSegment) => void };
 };
 
 /**
  * The pattern sheet in the 2D window: every piece where the layout and the user put it, with the tool's handles on top (the
- * edit tool's points and hems, the transform tool's turn knob). The sheet grows to take in pieces moved off it.
+ * edit tool's edges, points and hems, the transform tool's turn knob). The sheet grows to take in pieces moved off it.
  */
 export default function PatternSheet(props: PatternSheetProps) {
-  const { pattern, spec, layout, tool, scale, showDimensions, svgRef, selectedPiece, onSelectPiece, onPlace, onPointMove, onMeasurement } = props;
+  const { pattern, spec, layout, tool, scale, showDimensions, svgRef, selectedPiece, onSelectPiece, onPlace, onPointMove, onMeasurement, segment } = props;
   const t = useDictionary();
   const box = sheetBoxOf(pattern, layout);
   const selected = tool === "transform" ? pattern.pieces.find((piece) => piece.id === selectedPiece) : undefined;
@@ -59,6 +63,9 @@ export default function PatternSheet(props: PatternSheetProps) {
           onPlace={(next) => onPlace(piece.id, next)}
         />
       ))}
+      {tool === "edit" && (
+        <SegmentHandles pattern={pattern} layout={layout} pointMoves={spec.pointMoves} scale={scale} picked={segment.picked} onPick={segment.onPick} onPointMove={onPointMove} />
+      )}
       {tool === "edit" && <PointHandles pattern={pattern} layout={layout} pointMoves={spec.pointMoves} scale={scale} onPointMove={onPointMove} />}
       {tool === "edit" && <HemHandles pattern={pattern} layout={layout} spec={spec} scale={scale} onMeasurement={onMeasurement} />}
       {selected && (
