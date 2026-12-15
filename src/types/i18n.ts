@@ -2,6 +2,7 @@ import type { avatarText } from "@/lib/i18n/en/avatarText";
 import type { dressText } from "@/lib/i18n/en/dressText";
 import type { historyText } from "@/lib/i18n/en/historyText";
 import type { homeText } from "@/lib/i18n/en/homeText";
+import type { libraryText } from "@/lib/i18n/en/libraryText";
 import type { menuText } from "@/lib/i18n/en/menuText";
 import type { posingText } from "@/lib/i18n/en/posingText";
 import type { projectText } from "@/lib/i18n/en/projectText";
@@ -34,4 +35,5 @@ export type Dictionary = {
   history: typeof historyText;
   project: typeof projectText;
   menus: typeof menuText;
+  library: typeof libraryText;
 };
