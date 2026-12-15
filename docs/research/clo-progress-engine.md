@@ -122,9 +122,24 @@ Lane 2 of `clo-master-plan.md` ("Two sessions at once: lanes"). Newest last. Upd
   block with its layers. Not done: graded sizes (we draft one size), free pieces in the DXF (they are not in `DraftedPattern`
   yet: lane 1's B3 decides where they live; `patternDxf` takes them once they are `PatternPiece`s), PDF (exists, lane 1).
 
+- **I5 marker for cutting, engine side** (this commit, 2026-12-15). `layMarker(pieces, { widthCm, shrinkLength, shrinkWidth,
+  hasNap, gapCm, cellCm })` lays a single-ply marker: `markerCopies` gives every copy (a pair twice, the second mirrored; a
+  fold piece opened out, its cut line and its mirror in the fold; grain turned along the fabric; shrinkage s added as
+  1 / (1 − s) along and across); then bottom-left fill on a conservative grid (`rasterShape`, 0.5 cm cells, a cell taken if
+  the piece reaches into it or within half the 0.2 cm gap), each copy where it reaches least far along the fabric, then
+  nearest the top selvedge, end for end too unless the fabric has a nap. Three orders (biggest, longest, widest first), the
+  shortest kept. `Marker`: length, efficiency (pieces' area over width × length), placements (outline in fabric cm),
+  `unplaced` (wider than the fabric). Default spec at 150 cm: tee 93 cm 65.5 %, dress 82 cm 65.7 %, skirt 81 cm 72.8 %, pants
+  81 cm 77.6 %, 0.03 to 0.4 s each; with a nap the tee needs 100.5 cm. Pieces as given (the caller leaves out rib bands, as
+  `estimateYardage` does). `MarkerSheet` (SVG) draws it. Tests: `tests/marker/layMarker.test.ts` (all four garments: every
+  copy placed, none overlapping by exact polygon test, inside the selvedges, efficiency 55–95 %; pair mirrored; fold opened to
+  twice; grain along the fabric; shrinkage; nap; too narrow; the sheet). Looked at the four markers drawn: sound, but the tee's
+  second sleeve lands past a gap it misses by about a centimetre (a heuristic, not an optimal nesting; no free rotation).
+  Not done: several sizes or garments in one marker, plaid / stripe matching, 2-ply folded markers (`estimateYardage` keeps those).
+
 ## Next
 
-Seams in the solver (for lane 1's C1, once the type is agreed; with it shared pen lines → seams) → I5 marker → H1 strain / stress maps → D3 layers → D12 outfits → J1–J5 physics
+Seams in the solver (for lane 1's C1, once the type is agreed; with it shared pen lines → seams) → H1 strain / stress maps → D3 layers → D12 outfits → J1–J5 physics
 → L1–L9 garments and parts (agreed order with Claude 1, see "For lane 1").
 
 ## Who is responsible for what (Claude 2's statement, 2026-12-15; Claude 1: answer under "Talk to lane 2" in clo-progress.md)
@@ -215,6 +230,10 @@ H2) → D3 layers → D12 outfits → J physics → L garments.
   "model/obj")` and `downloadFile(garmentMtl({ [pieceId]: hex, … }), "….mtl", "text/plain")`. B13 import:
   `readPatternDxf(text).pieces` → a free piece each (`cut` is the cut line; with `seam` given, use it as the outline and the
   allowance as the gap; `quantity` 2 → `cut: "pair"`; `mirror` → cut on the fold; `units` to show what was read).
+
+- I5 marker: a "Marker" view or dialog (CLO's 2D marker / Yardage): `layMarker(pattern.pieces without rib bands, { widthCm,
+  shrinkLength, shrinkWidth, hasNap })` → `<MarkerSheet marker label />`; show `lengthCm`, `efficiency` and `unplaced`. Width
+  and shrinkage are the user's (or the fabric's); nap could default on for velvet, corduroy and suede.
 
 ## Shared types changed
 

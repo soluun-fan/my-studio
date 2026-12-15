@@ -245,6 +245,8 @@ AI reads style choices only, never geometry (CLAUDE.md rule).
         `garmentMtl`. Left: the menu commands (lane 1), graded sizes.
 - [ ] I4 **Tech pack** (PDF): flats from the pattern, POM table, BOM (fabrics, trims, yardage), colourways, sewing notes.
 - [ ] I5 **Marker / nesting** for cutting: pieces laid on the fabric width, efficiency %, shrinkage allowance.
+      - *Engine side landed* (lane 2, 2026-12-15): `layMarker` (single ply, pairs mirrored, folds opened, grain, nap,
+        shrinkage, efficiency) and `MarkerSheet`. Left: the marker window (lane 1).
 
 ## Phase L — garment and parts library
 
