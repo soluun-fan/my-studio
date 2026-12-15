@@ -12,7 +12,9 @@ import type { SavedDesign } from "../_features/savedDesignSchema";
 import { useDesignAutosave } from "../_features/useDesignAutosave";
 import { useCanvasView } from "../_features/useCanvasView";
 import { useFabricChoice } from "../_features/useFabricChoice";
-import { useFabricTuning } from "../_features/useFabricTuning";
+import { useFabricLibrary } from "../_features/useFabricLibrary";
+import FabricObjects from "./FabricObjects";
+import PieceFabricSelect from "./PieceFabricSelect";
 import { useMannequinSettings } from "../_features/useMannequinSettings";
 import { usePatternExport } from "../_features/usePatternExport";
 import { usePieceSelection } from "../_features/usePieceSelection";
@@ -47,12 +49,13 @@ export default function StudioWorkspace({ initialSpec, initialPrompt, initialLoo
   const fabric = useFabricChoice(initialLook);
   const photo = useStudioPhoto(showPhoto);
   const { material, setMaterial } = fabric;
-  const physics = useFabricTuning(material);
+  const library = useFabricLibrary(material, setMaterial, fabric.dye);
+  const { restore: restoreLibrary } = library;
   const { mannequin, changeMannequin, resetAvatar, look, setLook } = useMannequinSettings();
   const selection = usePieceSelection();
   const { setSpec } = studio, { setPicked } = fabric;
-  const restoreDesign = useCallback(({ spec, internalLines, ...picked }: SavedDesign) => { setSpec(spec); setPicked(picked); setInternalLines(internalLines ?? []); }, [setSpec, setPicked]);
-  const saveStatus = useDesignAutosave({ spec: studio.spec, picked: fabric.picked, internalLines, shouldRestore: restoreSaved, onRestore: restoreDesign });
+  const restoreDesign = useCallback(({ spec, internalLines, fabricLibrary, ...picked }: SavedDesign) => { setSpec(spec); setPicked(picked); setInternalLines(internalLines ?? []); restoreLibrary(fabricLibrary); }, [setSpec, setPicked, restoreLibrary]);
+  const saveStatus = useDesignAutosave({ spec: studio.spec, picked: fabric.picked, internalLines, fabricLibrary: library.saved, shouldRestore: restoreSaved, onRestore: restoreDesign });
   const details = pieceDetails(studio.pattern, selection.selectedPiece);
   const body = useBodyProfile();
   const reference = photo && <PhotoReference photo={photo} details={photoDetails} look={{ spec: studio.spec, fabric: fabric.material, print: fabric.dye.print }} />;
@@ -96,7 +99,7 @@ export default function StudioWorkspace({ initialSpec, initialPrompt, initialLoo
             onDye={fabric.changeDye}
           />
           <div className="relative flex flex-col lg:min-h-0 lg:flex-row lg:divide-x lg:divide-line">
-            {viewMode !== "pattern" && <GarmentPanel mannequin={mannequin} look={look} material={material} spec={studio.spec} dye={fabric.dye} tuning={physics.tuning} selection={selection} />}
+            {viewMode !== "pattern" && <GarmentPanel mannequin={mannequin} look={look} material={material} spec={studio.spec} dye={fabric.dye} tuning={library.tuning} pieceFabrics={library.pieceFabrics} pieceLooks={library.pieceLooks} selection={selection} />}
             <PatternCanvas
               internalLines={internalLines} onInternalLines={setInternalLines}
               pattern={studio.pattern}
@@ -109,9 +112,11 @@ export default function StudioWorkspace({ initialSpec, initialPrompt, initialLoo
               onSelectPiece={selection.selectPiece}
             />
             {reference}
-            {details && <PieceDetailPanel details={details} onClose={() => selection.selectPiece(null)} />}
+            {details && <PieceDetailPanel details={details} onClose={() => selection.selectPiece(null)}><PieceFabricSelect value={library.assignments[details.piece.id]} fabrics={library.additional} onChange={(id) => library.assign(details.piece.id, id)} /></PieceDetailPanel>}
           </div>
-          <PropertyEditor material={material} dye={fabric.dye} tuning={physics.tuning} onMaterial={setMaterial} onProperty={physics.setProperty} onReset={physics.reset} />
+          <PropertyEditor material={library.current.fabric} dye={library.selected === "main" ? fabric.dye : { hex: library.current.hex, print: "plain", printHex: library.current.hex }} tuning={library.current.tuning}
+            onMaterial={library.preset} onProperty={library.property} onReset={library.reset} onColor={library.selected === "main" ? (hex) => fabric.changeDye({ hex }) : library.color}
+            objects={<FabricObjects library={library} pieces={studio.pattern.pieces} material={material} dye={fabric.dye} />} />
         </div>
         <StudioStatusBar pattern={studio.pattern} yardage={studio.yardage} material={material} />
       </div>

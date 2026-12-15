@@ -14,7 +14,7 @@ import { requestWearer } from "./requestWearer";
 export function settleGarment(request: DrapeRequest, watch?: (positions: Float64Array, elapsed: number) => void, worn?: WornCloth) {
   const { spec, fabric, tuning, construction } = request;
   const wearer = requestWearer(request);
-  const sewn = sewnGarmentOf(spec, wearer, construction, worn);
+  const sewn = sewnGarmentOf(spec, wearer, construction, worn, request.pieceFabrics);
   const { mesh, state, form, formAt } = prepareFall(sewn, sewn.loose, wearer, tunedFabric(fabric, tuning));
   while (state.elapsed < DRAPE_SECONDS) {
     watch?.(state.positions, state.elapsed);

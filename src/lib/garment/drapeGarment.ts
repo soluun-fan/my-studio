@@ -21,7 +21,7 @@ const remembered = new Map<string, { parts: DrapedPart[]; worn: WornCloth }>();
 /** The garment draped on its wearer over `worn` (cloth already on it): sewn, let fall on the coarse cloth, then cut finer and settled. */
 function drapeOn(request: DrapeRequest, wearer: MannequinRequest, worn?: WornCloth, beat?: () => void) {
   const { design, positions: coarse } = settleGarment(request, beat, worn);
-  const { cut, state, form } = refineDrape(sewnGarmentOf(request.spec, wearer, request.construction, worn), coarse, wearer, tunedFabric(request.fabric, request.tuning), undefined, undefined, beat);
+  const { cut, state, form } = refineDrape(sewnGarmentOf(request.spec, wearer, request.construction, worn, request.pieceFabrics), coarse, wearer, tunedFabric(request.fabric, request.tuning), undefined, undefined, beat);
   const pressure = contactPressure(state, form), { across, limit } = grainStretch(state);
   const parts: DrapedPart[] = drapedParts(design, cut, state.positions, clothTightness(state)).map((part, k) => ({
     ...part,

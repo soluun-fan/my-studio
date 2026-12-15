@@ -95,7 +95,7 @@ export const studioText = {
   viewer: {
     stageLabel: "3D preview",
     detail: "Fabric detail", fullGarment: "Full garment", detailHint: "Drag to inspect · Scroll to zoom",
-    hint: "Click the garment to separate its pieces. Drag to rotate.",
+    hint: "Click a piece to select it. Drag the background to rotate.",
     selected: "Selected:",
     explode: "Separate pieces",
     assemble: "Put together",

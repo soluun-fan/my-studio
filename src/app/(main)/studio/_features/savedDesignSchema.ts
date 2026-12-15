@@ -1,3 +1,4 @@
+import { fabricLibrarySchema } from "./fabricLibrarySchema";
 import { internalLinesSchema } from "./internalLinesSchema";
 import { z } from "zod";
 import { FABRIC_PRINTS } from "@/lib/cloth/fabricPrints";
@@ -34,6 +35,7 @@ export const savedDesignSchema = z.object({
     }),
     style: styleSchema,
   }),
+  fabricLibrary: fabricLibrarySchema.optional(),
   internalLines: internalLinesSchema.optional(),
   ...dye,
   colourways: z.array(z.object(dye)).max(COLOURWAYS_MAX).default([]),
@@ -43,7 +45,7 @@ export const savedDesignSchema = z.object({
 export type SavedDesign = z.infer<typeof savedDesignSchema>;
 
 /** The colours and pattern picked by hand, with every colourway. */
-export type PickedDye = Omit<SavedDesign, "spec" | "internalLines">;
+export type PickedDye = Omit<SavedDesign, "spec" | "internalLines" | "fabricLibrary">;
 
 /** One colourway: the garment's colours and pattern, picked by hand. */
 export type Colourway = SavedDesign["colourways"][number];

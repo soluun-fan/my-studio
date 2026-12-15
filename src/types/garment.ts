@@ -1,3 +1,4 @@
+import type { FabricPreset } from "./fabric";
 import type { PieceId, Point } from "./pattern";
 import type { BandStay, GarmentDart, GarmentFold } from "./construction";
 
@@ -42,6 +43,7 @@ export type GarmentPiece = {
   stay?: BandStay;
   /** Bends this many times stiffer than its fabric, as if interfaced (CLO's Strengthen); absent is 1. */
   strengthen?: number;
+  fabric?: FabricPreset;
   /** Seam and cut line drawn on the piece when it lies flat (m). */
   lines: { points: Point[]; isCut: boolean }[];
   /** Short lines inside the piece another piece is fastened to (a button's place); seams name them `mark:<name>`. */

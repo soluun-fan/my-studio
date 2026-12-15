@@ -1,5 +1,6 @@
 "use client";
 
+import type { PieceLooks } from "@/types/pieceFabric";
 import type { FabricDye, FabricId } from "@/types/fabric";
 
 import { ContactShadows, OrbitControls } from "@react-three/drei";
@@ -38,6 +39,7 @@ type GarmentViewerProps = {
   isPinning: boolean;
   look: MannequinLook;
   dye: FabricDye;
+  pieceLooks?: PieceLooks;
   material: FabricId;
   view: CameraView;
   viewRequest: number;
@@ -96,9 +98,10 @@ export default function GarmentViewer(props: GarmentViewerProps) {
       {!props.isExploded && !props.fitMap && <DepthShading />}
 
       {body && display !== "none" && <MannequinModel key={live ? "live" : "still"} mesh={body} live={live} gender={gender} look={props.look} />}
-      {live && cloth && rib && <LiveGarment onPick={props.onPick} link={live} cloth={cloth} rib={rib} isTightnessShown={props.fitMap !== null} isPinning={props.isPinning} />}
+      {live && cloth && rib && <LiveGarment pieceLooks={props.pieceLooks} onPick={props.onPick} link={live} cloth={cloth} rib={rib} isTightnessShown={props.fitMap !== null} isPinning={props.isPinning} />}
       {!live && garment && cloth && rib && (
         <GarmentModel
+          pieceLooks={props.pieceLooks}
           garment={garment}
           cloth={cloth}
           rib={rib}

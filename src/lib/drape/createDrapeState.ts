@@ -40,16 +40,20 @@ export function createDrapeState(mesh: DrapeMesh, fabric: FabricPreset, threads?
   // Garments worn underneath come after this one's particles: they have no mass to move and no cloth constraints, only contact.
   const positions = worn ? Float64Array.from([...mesh.positions, ...worn.positions]) : mesh.positions;
   const touchable = worn ? Uint32Array.from([...triangles, ...worn.triangles.map((id) => id + own)]) : triangles;
+  // Sewing stays in jersey; assignments only affect the fall. Tethers and damping retain the main fabric.
+  const assigned = !threads && mesh.fabrics;
   const mass = new Float64Array(count);
   for (let t = 0; t < triangles.length / 3; t++) {
+    const cloth = assigned && mesh.triangleFabric ? assigned[mesh.triangleFabric[t]] ?? fabric : fabric;
     const x = (k: number) => corners[t * 6 + k * 2], y = (k: number) => corners[t * 6 + k * 2 + 1];
     const area = Math.abs((x(1) - x(0)) * (y(2) - y(0)) - (y(1) - y(0)) * (x(2) - x(0))) / 2;
     for (let k = 0; k < 3; k++) {
       const particle = triangles[t * 3 + k];
-      mass[particle] += (area * (fabric.gsm / 1000) * layers[particle]) / 3;
+      mass[particle] += (area * (cloth.gsm / 1000) * layers[particle]) / 3;
     }
   }
   const rigidity = (fabric.gsm / 1000) * GRAVITY * (fabric.bendingLengthCm / 100) ** 3;
+  const bend = (v: number) => { const cloth = assigned && mesh.fabricOf ? assigned[mesh.fabricOf[v]] : undefined; return cloth ? (cloth.gsm / 1000) * GRAVITY * (cloth.bendingLengthCm / 100) ** 3 : rigidity; };
   const plies = (a: number, b: number) => (layers[a] + layers[b]) / 2;
   const inverseMass = mass.map((m) => (m > 0 ? 1 / m : 0));
   const rings = meshRings(touchable, count, ringDepth(corners, Boolean(threads ?? mesh.stitches)), threads ?? mesh.stitches);
@@ -61,7 +65,7 @@ export function createDrapeState(mesh: DrapeMesh, fabric: FabricPreset, threads?
     near: nearLists(count, edges.a.length, touchable.length / 3),
     edges, tangled: new Uint8Array(count), touched: new Uint8Array(count), isTangled: true, isFirm: false, planes: new Float64Array((touchable.length / 3) * 4),
   };
-  const grain = grainConstraints(mesh, fabric);
+  const grain = grainConstraints(threads ? { ...mesh, fabrics: undefined } : mesh, fabric);
   return {
     positions: positions.slice(),
     previous: positions.slice(),
@@ -72,7 +76,7 @@ export function createDrapeState(mesh: DrapeMesh, fabric: FabricPreset, threads?
     grip: elasticGrip(mesh, grain, inverseMass),
     tethers: drapeTethers(mesh, fabric),
     chatter: { last: positions.slice(), drift: new Float64Array(count * 3), pace: new Float64Array(count) },
-    hinges: drapeHinges(mesh, (a, b) => rigidity * plies(a, b) ** 2 * (mesh.stiffen ? (mesh.stiffen[a] + mesh.stiffen[b]) / 2 : 1)),
+    hinges: drapeHinges(mesh, (a, b) => (assigned ? (bend(a) + bend(b)) / 2 : rigidity) * plies(a, b) ** 2 * (mesh.stiffen ? (mesh.stiffen[a] + mesh.stiffen[b]) / 2 : 1)),
     contact,
     fabric,
     threads: null,

@@ -1,3 +1,4 @@
+import type { PieceFabrics, PieceLooks } from "@/types/pieceFabric";
 import type { FabricDye, FabricId, FabricTuning } from "@/types/fabric";
 import dynamic from "next/dynamic";
 import { useMemo, useState } from "react";
@@ -28,9 +29,10 @@ const GarmentViewer = dynamic(() => import("./GarmentViewer"), { ssr: false, loa
 type GarmentPanelProps = {
   spec: GarmentSpec;
   dye: FabricDye;
+  pieceLooks?: PieceLooks;
   material: FabricId;
   /** The fabric's own physical properties (Property Editor). */
-  tuning?: FabricTuning;
+  tuning?: FabricTuning; pieceFabrics?: PieceFabrics;
   mannequin: MannequinSettings;
   look?: MannequinLook;
   construction?: "ruffle";
@@ -42,15 +44,15 @@ type GarmentPanelProps = {
   };
 };
 
-export default function GarmentPanel({ spec, dye, material, mannequin, look = "sculpted", selection, construction, tuning }: GarmentPanelProps) {
+export default function GarmentPanel({ spec, dye, material, mannequin, look = "sculpted", selection, construction, tuning, pieceFabrics, pieceLooks }: GarmentPanelProps) {
   const t = useDictionary();
   const camera = useCameraView();
   const [underKind, setUnderKind] = useState<UnderKind | null>(null);
   const isTop = garmentKind(spec) === "tee" && !construction;
   const under = useMemo(() => (isTop && underKind ? { spec: applyGarmentKind(spec, underKind), fabric: UNDER_GARMENTS[underKind].fabric } : undefined), [isTop, underKind, spec]);
-  const { scene, isFitting, hasFailed, retry } = useDrapedGarment(spec, material, mannequin, construction, under, tuning);
+  const { scene, isFitting, hasFailed, retry } = useDrapedGarment(spec, material, mannequin, construction, under, tuning, pieceFabrics);
   // Live cloth shows every change at once; the garment underneath is not simulated live, so a layered look waits for the server.
-  const live = useLiveCloth(spec, material, mannequin, construction, { isFitting, isAllowed: !under }, tuning);
+  const live = useLiveCloth(spec, material, mannequin, construction, { isFitting, isAllowed: !under }, tuning, pieceFabrics);
   const [fitMap, setFitMap] = useState<FitMap | null>(null);
   const [wantsPins, setIsPinning] = useState(false);
   const isPinning = wantsPins && live.isManual;
@@ -78,6 +80,7 @@ export default function GarmentPanel({ spec, dye, material, mannequin, look = "s
       <GarmentToolbar isOn={live.isOn} isManual={live.isManual} isPinning={isPinning} onPin={setIsPinning} onUnpin={() => live.link?.unpin()} onStart={simulate} onStop={() => { setIsPinning(false); live.stop(); }} />
       <div className="absolute inset-0 top-11">
         <GarmentViewer
+          pieceLooks={pieceLooks}
           scene={scene}
           live={live.link}
           isPinning={isPinning}

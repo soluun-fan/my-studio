@@ -25,6 +25,9 @@ export function clothOf(design: GarmentDesign, cut: CutGarment, loose: Float64Ar
   const positions = new Float64Array(count * 3), shared = new Float64Array(count), layers = new Float64Array(count).fill(1);
   const isBodice = new Uint8Array(count), isRib = new Uint8Array(count), isElastic = new Uint8Array(count);
   const stiffen = pieces.some((piece) => piece.strengthen) ? new Float64Array(count).fill(1) : undefined;
+  const fabrics = pieces.some((p) => p.fabric) ? [undefined, ...pieces.map((p) => p.fabric)] : undefined;
+  const fabricOf = fabrics ? new Uint16Array(count) : undefined;
+  const triangleFabric: number[] = [];
   const triangles: number[] = [], corners: number[] = [];
   const stays: (BandStay | undefined)[] = [];
   pieces.forEach((piece, k) => {
@@ -37,6 +40,7 @@ export function clothOf(design: GarmentDesign, cut: CutGarment, loose: Float64Ar
       const v = particle(local);
       for (let axis = 0; axis < 3; axis++) positions[v * 3 + axis] += loose[(cut.first[k] + local) * 3 + axis];
       shared[v]++;
+      if (fabricOf && piece.fabric) fabricOf[v] = k + 1;
       if (piece.finish === "band" || hems.some((hem) => distanceTo(hem, point) < HEM_TURN)) layers[v] = 2;
       if (piece.placement.round === "trunk") isBodice[v] = 1;
       if (piece.pieceId === "neckband") isRib[v] = 1;
@@ -45,7 +49,7 @@ export function clothOf(design: GarmentDesign, cut: CutGarment, loose: Float64Ar
     });
     if (isUsed(piece)) {
       for (const local of panel.triangles) { triangles.push(particle(local)); corners.push(panel.points[local].x * gather, panel.points[local].y); }
-      for (let t = 0; t < panel.triangles.length / 3; t++) stays.push(piece.stay);
+      for (let t = 0; t < panel.triangles.length / 3; t++) { stays.push(piece.stay); if (fabrics) triangleFabric.push(piece.fabric ? k + 1 : 0); }
     }
   });
   const onSeam = isSewn ? seamParticles(design, cut) : shared;
@@ -60,6 +64,7 @@ export function clothOf(design: GarmentDesign, cut: CutGarment, loose: Float64Ar
     isSeam: Uint8Array.from(shared, (points, v) => (points > 1 && onSeam[v] ? 1 : 0)),
     stitches: isSewn && construction.stitches.a.length ? construction.stitches : undefined,
     folds: construction.folds.length ? construction.folds : undefined, stiffen,
+    ...(fabrics && { fabrics, fabricOf, triangleFabric: Uint16Array.from(triangleFabric) }),
     stays: pieces.some((piece) => piece.stay) ? stays : undefined,
   };
 }

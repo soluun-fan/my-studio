@@ -1,3 +1,4 @@
+import type { PieceFabrics } from "./pieceFabric";
 import type { SelfContact } from "./contact";
 import type { FabricId, FabricPreset, FabricTuning } from "./fabric";
 import type { GarmentPart, MannequinSettings } from "./garment3d";
@@ -11,7 +12,7 @@ export type UnderKind = "pants" | "skirt";
 
 /** `under`: a garment worn underneath (trousers under a tee), draped first on the same body; this one goes on over it. */
 /** `tuning`: the fabric's own physical properties, set in the Property Editor. */
-export type DrapeRequest = { spec: GarmentSpec; fabric: FabricId; tuning?: FabricTuning; mannequin: MannequinSettings; construction?: "ruffle"; under?: { spec: GarmentSpec; fabric: FabricId } };
+export type DrapeRequest = { spec: GarmentSpec; fabric: FabricId; tuning?: FabricTuning; pieceFabrics?: PieceFabrics; mannequin: MannequinSettings; construction?: "ruffle"; under?: { spec: GarmentSpec; fabric: FabricId } };
 
 /** A draped piece as sent to the browser: plain number lists (x, y, z in metres; uv in metres of fabric). */
 export type DrapedPart = Pick<GarmentPart, "key" | "pieceId" | "finish" | "offset"> & {
@@ -63,6 +64,10 @@ export type DrapeMesh = {
   folds?: MeshFold[];
   /** Bending stiffness factor at each particle (strengthened pieces); absent is 1 everywhere. */
   stiffen?: Float64Array;
+  /** Index 0 uses the main fabric; assigned fabrics start at 1. */
+  fabrics?: (FabricPreset | undefined)[];
+  fabricOf?: Uint16Array;
+  triangleFabric?: Uint16Array;
   /** Optional per-triangle reinforcement; absent triangles use the selected fabric. */
   stays?: (BandStay | undefined)[];
   /** Garments worn underneath, already draped: cloth this one meets but never moves (points, then three ids per triangle). */

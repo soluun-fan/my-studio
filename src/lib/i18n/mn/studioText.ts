@@ -96,7 +96,7 @@ export const studioText: Dictionary["studio"] = {
   viewer: {
     stageLabel: "3D харагдац",
     detail: "Даавууг ойроос", fullGarment: "Бүтэн хувцас", detailHint: "Чирж харах · Гүйлгэж томруулах",
-    hint: "Хувцас дээр дарж хэсгүүдийг салгана. Чирж эргүүлнэ.",
+    hint: "Хэсэг дээр дарж сонгоно. Дэвсгэрийг чирж эргүүлнэ.",
     selected: "Сонгосон:",
     explode: "Хэсгүүдийг салгах", assemble: "Нийлүүлэх",
     wornUnder: "Доор нь", wornNothing: "Юу ч үгүй",

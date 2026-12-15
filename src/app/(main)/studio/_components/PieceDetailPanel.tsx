@@ -3,10 +3,10 @@ import { fillTemplate } from "@/lib/i18n/fillTemplate";
 import { useDictionary } from "@/lib/i18n/useDictionary";
 import type { PieceDetails } from "../_features/pieceDetails";
 
-type PieceDetailPanelProps = { details: PieceDetails; onClose: () => void };
+type PieceDetailPanelProps = { children?: React.ReactNode; details: PieceDetails; onClose: () => void };
 
 /** Card for the piece selected in 2D or 3D: how to cut it, its size, fabric used, measurements and matching seams. */
-export default function PieceDetailPanel({ details, onClose }: PieceDetailPanelProps) {
+export default function PieceDetailPanel({ details, onClose, children }: PieceDetailPanelProps) {
   const dictionary = useDictionary();
   const t = dictionary.studio.detail;
   const labels = dictionary.pattern;
@@ -37,6 +37,7 @@ export default function PieceDetailPanel({ details, onClose }: PieceDetailPanelP
           <X className="size-4" aria-hidden />
         </button>
       </header>
+      {children && <div className="border-b border-line p-3">{children}</div>}
       <dl className="space-y-1.5 px-3 py-2.5">
         {rows.map((row) => (
           <div key={row.label} className="flex justify-between gap-3">
