@@ -66,7 +66,7 @@ export function useLiveCloth(spec: GarmentSpec, fabric: FabricId, mannequin: Man
       if (!carried) dropShown();
       try {
         const wearer = wearerOf(spec, mannequin);
-        const [body, relaxed] = await Promise.all([fetchMannequin(wearer), fetchMannequin({ ...wearer, mannequin: { ...wearer.mannequin, pose: "relaxed" } })]);
+        const [body, relaxed] = await Promise.all([fetchMannequin(wearer), fetchMannequin({ ...wearer, mannequin: { ...wearer.mannequin, pose: "relaxed", armPose: undefined } })]);
         if (isOver) return;
         const made = new LiveClothLink({ spec, ...newest.current, wearer, body, relaxed, construction, carried }, {
           onReady: () => { shown.current?.stop(); shown.current = made; setLink(made); },

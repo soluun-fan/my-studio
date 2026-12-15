@@ -1,6 +1,7 @@
 import type { avatarText } from "@/lib/i18n/en/avatarText";
 import type { dressText } from "@/lib/i18n/en/dressText";
 import type { homeText } from "@/lib/i18n/en/homeText";
+import type { posingText } from "@/lib/i18n/en/posingText";
 import type { propertiesText } from "@/lib/i18n/en/propertiesText";
 import type { photoText } from "@/lib/i18n/en/photoText";
 import type { patternText } from "@/lib/i18n/en/patternText";
@@ -26,4 +27,5 @@ export type Dictionary = {
   workbench: typeof workbenchText;
   properties: typeof propertiesText;
   toolbar: typeof toolbarText;
+  posing: typeof posingText;
 };

@@ -14,6 +14,7 @@ export const propertiesText = {
   pieceFabric: "Fabric",
   garmentFabric: "Garment fabric ({name})",
   pieceHint: "Select another piece in 2D or 3D to set its fabric.",
+  colour: "Colour of {name}",
   usedBy: "Used by",
   names: {
     gsm: "Weight (g/m²)",

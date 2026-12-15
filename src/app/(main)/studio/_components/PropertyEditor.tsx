@@ -6,14 +6,18 @@ import type { PieceFabrics } from "@/types/drape";
 import type { FabricDye, FabricId, FabricPhysics, FabricTuning } from "@/types/fabric";
 import type { PieceId } from "@/types/pattern";
 import FabricPropertySlider from "./FabricPropertySlider";
-import FabricSelector from "./FabricSelector";
+import FabricLibrary from "./FabricLibrary";
+import FabricSwatch from "./FabricSwatch";
 import PieceFabricSection from "./PieceFabricSection";
 
 type PropertyEditorProps = {
   material: FabricId; dye: FabricDye; tuning?: FabricTuning;
   onMaterial: (material: FabricId) => void; onProperty: (key: keyof FabricPhysics, value: number) => void; onReset: () => void;
   /** The selected pattern piece, and the pieces cut from other fabrics. */
-  pieces: { selected: PieceId | null; fabrics?: PieceFabrics; onFabric: (piece: PieceId, fabric: FabricId | null) => void };
+  pieces: {
+    selected: PieceId | null; fabrics?: PieceFabrics; onFabric: (piece: PieceId, fabric: FabricId | null) => void;
+    colours: Partial<Record<FabricId, string>>; onColour: (fabric: FabricId, hex: string) => void;
+  };
 };
 
 const PROPERTIES = Object.keys(FABRIC_TUNING_RANGES) as (keyof FabricPhysics)[];
@@ -31,19 +35,20 @@ export default function PropertyEditor({ material, dye, tuning, onMaterial, onPr
       <PanelSection title={p.objects} meta={p.fabrics}>
         <ul className="space-y-1 text-[13px]">
           <li aria-current="true" className="flex items-center gap-2 rounded-md bg-select/15 px-2 py-1.5 text-ink ring-1 ring-select/60">
-            <span className="size-3.5 rounded-sm border border-line-strong" style={{ background: dye.hex }} aria-hidden />
+            <FabricSwatch weave={preset.weave} dye={dye} />
             <span className="flex-1 truncate">{t.studio.material.names[material]}</span>
             {tuning && <span className="text-[11px] text-accent-strong">{p.tuned}</span>}
           </li>
           {(Object.entries(others) as [FabricId, PieceId[]][]).map(([id, used]) => (
             <li key={id} className="flex items-center gap-2 px-2 py-1.5 text-ink">
-              <span className="size-3.5 rounded-sm border border-line-strong" style={{ background: dye.hex }} aria-hidden />
+              <FabricSwatch weave={FABRIC_PRESETS[id].weave} dye={{ ...dye, hex: pieces.colours[id] ?? dye.hex }} />
               <span className="flex-1 truncate">{t.studio.material.names[id]}</span>
+              <input type="color" value={pieces.colours[id] ?? dye.hex} onChange={(event) => pieces.onColour(id, event.target.value)} aria-label={p.colour.replace("{name}", t.studio.material.names[id])} className="size-5 shrink-0 cursor-pointer rounded border-0 bg-transparent p-0" />
               <span className="truncate text-[11px] text-ink-3">{p.usedBy} {used.map((piece) => t.pattern.pieces[piece]).join(", ")}</span>
             </li>
           ))}
           <li className="flex items-center gap-2 px-2 py-1.5 text-ink-3">
-            <span className="size-3.5 rounded-sm border border-line-strong" style={{ background: dye.hex }} aria-hidden />
+            <FabricSwatch weave="rib" dye={{ ...dye, print: "plain" }} />
             <span className="flex-1 truncate">{p.bands}</span>
           </li>
         </ul>
@@ -53,7 +58,7 @@ export default function PropertyEditor({ material, dye, tuning, onMaterial, onPr
         <div className="space-y-4">
           <div className="space-y-1">
             <p className="text-[11px] text-ink-3">{p.preset}</p>
-            <FabricSelector value={material} onChange={onMaterial} />
+            <FabricLibrary value={material} dye={dye} onChange={onMaterial} />
           </div>
           <div className="space-y-3">
             <div className="flex items-center justify-between">

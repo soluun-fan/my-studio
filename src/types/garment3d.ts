@@ -37,7 +37,12 @@ export type MannequinSettings = Figure & {
   display: MannequinDisplay; pose: MannequinPose; height?: number; girths?: AvatarGirths; details?: Partial<Record<AvatarDetail, number>>;
   /** Build at the same measurements, MakeHuman's muscle control: 0 soft … 1 athletic; 0.5 (average) when missing. */
   muscle?: number;
+  /** Each arm posed by hand (CLO's joint posing), in place of the pose's arms; a body's legs keep the pose. */
+  armPose?: { left: ArmAngles; right: ArmAngles };
 };
+
+/** An arm's pose (degrees): raised out from hanging straight down, swung forward (+) or back (−), and bent at the elbow. */
+export type ArmAngles = { raise: number; swing: number; elbow: number };
 
 /** One mannequin arm (m): ball joint inside the shoulder, elbow, wrist, knuckles, and limb radii. */
 export type ArmRig = {
