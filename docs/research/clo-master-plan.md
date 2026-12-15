@@ -247,7 +247,7 @@ AI reads style choices only, never geometry (CLAUDE.md rule).
       - *Engine side landed* (lane 2, 2026-12-15): `clothStrainStress` (strain any way, stress N/m; statics along the grain),
         `ClothFit.strain` / `.stress`, `FIT_MAP_SCALES`. Left: the picker and banded key (lane 1).
 - [ ] H2 **Fit map** (tight / loose / ok), **contact points** shown as dots.
-- [ ] H3 **Ease table**: garment minus body at bust, waist, hip, etc.
+- [x] H3 (studio 22ff60c, e4f93b6; engine 95a22c0) **Ease table**: garment minus body at bust, waist, hip, etc.
       - *Engine side landed* (lane 2, 2026-12-15): `easeTable(parts, mannequin)` (bust, waist, hip); left: the table on screen.
 
 ## Phase I — render, animation output, export
