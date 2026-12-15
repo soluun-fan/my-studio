@@ -2,6 +2,7 @@ import Link from "next/link";
 import BrandLogo from "@/components/layout/BrandLogo";
 import type { Dictionary } from "@/types/i18n";
 
+/** Dark footer: tagline, two link columns, and the name set across the full width at the very bottom. */
 export default function HomeFooter({ text }: { text: Dictionary["home"]["footer"] }) {
   const columns = [
     {
@@ -15,29 +16,29 @@ export default function HomeFooter({ text }: { text: Dictionary["home"]["footer"
     {
       title: text.learnTitle,
       links: [
-        { href: "#features", label: text.features },
+        { href: "#showcase", label: text.showcase },
         { href: "#how", label: text.how },
       ],
     },
   ];
 
   return (
-    <footer className="glass mt-10 border-x-0 border-b-0">
-      <div className="mx-auto grid max-w-[1280px] gap-10 px-4 py-12 sm:px-8 md:grid-cols-[1.5fr_1fr_1fr]">
+    <footer className="overflow-hidden border-t border-white/10 bg-black">
+      <div className="mx-auto grid max-w-[1440px] gap-12 px-5 pt-16 pb-10 sm:px-8 md:grid-cols-[2fr_1fr_1fr]">
         <div>
           <Link href="/" className="flex items-center gap-2.5">
             <BrandLogo className="size-8" />
-            <span className="text-[15px] font-semibold tracking-tight">Uran</span>
+            <span className="text-[15px] font-semibold tracking-tight text-white">Uran</span>
           </Link>
-          <p className="mt-3 max-w-[22rem] text-[14px] leading-relaxed text-ink-2">{text.tagline}</p>
+          <p className="mt-4 max-w-[22rem] text-[14px] leading-relaxed text-white/50">{text.tagline}</p>
         </div>
         {columns.map((column) => (
           <nav key={column.title} aria-label={column.title}>
-            <p className="text-[12px] font-semibold tracking-[0.08em] text-ink-3 uppercase">{column.title}</p>
-            <ul className="mt-3 space-y-2">
+            <p className="text-[11px] font-medium tracking-[0.24em] text-white/35 uppercase">{column.title}</p>
+            <ul className="mt-4 space-y-2.5">
               {column.links.map((link) => (
                 <li key={link.href}>
-                  <Link href={link.href} className="text-[14px] text-ink-2 transition hover:text-accent-strong">
+                  <Link href={link.href} className="text-[14px] text-white/65 transition hover:text-white">
                     {link.label}
                   </Link>
                 </li>
@@ -46,9 +47,15 @@ export default function HomeFooter({ text }: { text: Dictionary["home"]["footer"
           </nav>
         ))}
       </div>
-      <div className="border-t border-line">
-        <p className="mx-auto max-w-[1280px] px-4 py-5 text-[13px] text-ink-3 sm:px-8">{text.note}</p>
+      <div className="mx-auto max-w-[1440px] px-5 sm:px-8">
+        <p className="border-t border-white/10 py-5 text-[12.5px] text-white/35">{text.note}</p>
       </div>
+      <p
+        aria-hidden
+        className="pointer-events-none -mb-[4vw] text-center text-[27vw] leading-[0.8] font-semibold tracking-[-0.07em] text-white/[0.05] select-none"
+      >
+        URAN
+      </p>
     </footer>
   );
 }
