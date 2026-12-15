@@ -19,7 +19,7 @@ export type StudioCommandId =
   // sewing
   | "sew.segment" | "sew.free" | "sew.multi" | "sew.check" | "sew.show"
   // render
-  | "render.picture" | "render.turntable" | "render.still" | "export.glb" | "export.dxf" | "export.techPack"
+  | "render.picture" | "render.turntable" | "render.still" | "export.glb" | "export.obj" | "export.dxf" | "export.techPack"
   // animation
   | "anim.timeline" | "anim.record" | "anim.play"
   // settings

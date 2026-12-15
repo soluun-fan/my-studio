@@ -20,6 +20,8 @@ export const studio3dText: Dictionary["studio3d"] = {
     save: "Хадгалах",
     label: "3D файл (.glb)",
     hint: "Өмсгөсөн хувцсыг .glb файлаар: Blender болон бусад 3D программд нээнэ.",
+    obj: "3D файл (.obj)",
+    objHint: "Өмсгөсөн хувцсыг өнгөтэй нь (.mtl) .obj файлаар: бараг бүх 3D программд нээгдэнэ.",
     picture: "Зураг",
     pictureHint: "Хувцсыг энэ өнцгөөс .png зургаар.",
     turntable: "Эргүүлэх бичлэг",
