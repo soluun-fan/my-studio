@@ -26,10 +26,31 @@ Lane 2 of `clo-master-plan.md` ("Two sessions at once: lanes"). Newest last. Upd
   names the pieces that take it (neckband / topBand, sleeve, waistband / sash). Tests: `tests/photo/photoPalette.test.ts`,
   `tests/pattern/photoLook.test.ts`. Not checked in the browser end to end: no photo reader runs in this clone (no Ollama,
   no keys), and the flow stops at the read before colours.
+- **F1 fabric library** (a101afa, 2026-12-15). 15 new fabrics in `LIBRARY_FABRIC_PRESETS`: rib knit, interlock, fleece,
+  sports mesh, chiffon, georgette, organza, tulle, silk charmeuse, wool suiting, heavy denim, corduroy, velvet, suede, faux
+  leather. Data from Luible 2008 (Geneva PhD, doi:10.13097/archive-ouverte/unige:688): Annex G stiffness / shear (N/m) and
+  bending (µN·m), Annex C EMT, Annex B weight; bending length by Peirce c = (B/W)^⅓; lock-up 1 + EMT/300 (the rule the
+  everyday seven follow). Proxies (the nearest measured fabric) are marked "≈" in the file: chiffon ≈ mulberry silk 15 g/m²,
+  georgette ≈ PES crepe, charmeuse ≈ tussah silk, suede ≈ garment leather, faux leather ≈ PU-coated PA. The seven everyday
+  presets are unchanged. New `FabricPreset.construction` (knit / woven / net / nonwoven): the knit checks use it, no longer
+  `weave === "knit"`. New weaves `crepe`, `leather`, `suede` (`extraSurfaceAt`). `FabricTextures.fabric` says which fabric a
+  set shows, so fabrics may share a weave (light and heavy denim). `EVERYDAY_FABRICS` (the old seven) is what the photo reader
+  chooses from and what the server drapes ahead (28 drapes ahead per garment would swamp it).
+  Drape test per fabric: `tests/drape/cusickDrape.ts` (BS 5058 Cusick test, 30 cm on 18 cm) in `fabricLibrary.test.ts`, plus
+  every fabric settling on the tee in `drape.test.ts`. Coefficients at 15 mm: rib 0.15, fleece 0.18, georgette 0.24,
+  interlock 0.25, jersey 0.26, satin 0.27, silk 0.30, mesh 0.30, charmeuse 0.34, wool 0.43, poplin 0.50, corduroy 0.51,
+  suiting 0.51, velvet 0.53, chiffon 0.55, denim 0.55, linen 0.55, heavy denim 0.57, organza 0.79, suede 0.87, tulle 0.93,
+  faux leather 0.96. Published: chiffon 55 %, velvet 43.5 % (ITAA, read in a snippet only), cotton plain 250 g/m² 79.6 %
+  (Sanad 2013): the engine drapes stiff wovens a little deeper than life. Worse or doubtful: chiffon's sleeves stand out
+  about as far as denim's (its proxy is a firm 15 g/m² habotai; its coefficient still matches the published 55 %); heavy
+  denim's measured bending is barely above the hand-set light denim's, so the two differ mostly by weight. Checked in the
+  browser (dress form, front): jersey, rib knit, velvet, chiffon, tulle, faux leather each drape visibly differently.
+  Full set green (458 tests, scorecard included). `npm run shots` was not run: no fabric of its matrix changed, and the
+  script's `getByLabel("Material")` now matches two elements since the Fabric Library (lane 1: use the combobox role).
 
 ## Next
 
-F1 fabric library → F8 fabric looks → F6 custom fabrics → L1–L9 garments and
+F8 fabric looks → F6 custom fabrics → L1–L9 garments and
 parts → B14 flatten engine → I3 exports → I5 marker → H1 strain / stress maps → D3 layers → D12 outfits → J1–J5 physics.
 
 ## For lane 1 to mount
@@ -44,9 +65,19 @@ parts → B14 flatten engine → I3 exports → I5 marker → H1 strain / stress
 
 (any change to GarmentSpec, DrapeRequest, MannequinSettings or other shared types, so lane 1 knows)
 
+- 2026-12-15 (F1): `FabricId` has 15 more fabrics (`FABRIC_IDS` lists all 22; `EVERYDAY_FABRICS` the first seven);
+  `FabricPreset.construction`; `FabricWeave` + crepe, leather, suede; `FabricTextures.fabric` (set by `useFabricTextures`'s
+  new third argument and `usePieceTextures`). Small edits in lane 1's files: GarmentViewer, UnderGarmentModel (pass the
+  fabric), FabricSelector and patternChecks (knit by construction), useFabricChoice (heavy denim is indigo too),
+  getDrapedGarment (drapes ahead only the everyday seven). Fabric names / descriptions moved to `fabricNames.ts` /
+  `fabricDescriptions.ts` per language. Lane 1: the Library's Fabrics tab may group by `construction`.
 - 2026-12-15 (P2): `PhotoColours` gained `isPrinted` and `accent`; `PhotoLook` gained optional `accent: PhotoAccent`
   (`{ hex, at: AccentPlace }`). `readLookParams` (lane 1's file) reads the new `accent` / `accentAt` link params.
 
 ## Sources needed
 
 (garments whose drafting pages are not yet written up in docs/drafting/; the owner will provide them)
+
+- Fabrics (F1), no measured data found (KES or cantilever bending, tensile, weight): scuba, neoprene, cotton canvas / duck,
+  lace, faux fur, quilted puffer (fill). A KES-FB or ASTM D1388 / weight test report for each would let them be added.
+  Real chiffon (30–50 g/m² crepe) data would replace the habotai proxy.
