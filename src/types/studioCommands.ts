@@ -7,12 +7,12 @@ export type StudioCommandId =
   | "tool.transform" | "tool.curvePoint" | "tool.addPoint" | "tool.polygon" | "tool.rectangle" | "tool.ellipse" | "tool.internalLine"
   | "tool.dart" | "tool.notch" | "pattern.seamAllowance" | "pattern.symmetric" | "pattern.slashSpread" | "pattern.pleats"
   | "pattern.cutSew" | "pattern.grading" | "pattern.measure" | "pattern.grainLine" | "pattern.importDxf"
-  | "pattern.marker"
+  | "pattern.marker" | "select.all" | "select.none" | "piece.copy" | "piece.paste" | "piece.pasteMirror" | "piece.duplicate" | "piece.delete"
   // 3D garment
   | "tool.pen3d" | "pen.flatten"
   | "sim.toggle" | "tool.move" | "tool.pin" | "pins.remove" | "view.detail" | "view.explode" | "view.front" | "view.side" | "view.back"
   | "sim.quality" | "piece.freeze" | "piece.deactivate" | "piece.solidify" | "piece.strengthen" | "piece.hide" | "piece.layer"
-  | "tool.foldArrange" | "tool.tack" | "garment.measure" | "display.xray" | "display.mesh" | "arrange.reset"
+  | "tool.foldArrange" | "tool.tack" | "garment.measure" | "garment.ease" | "display.xray" | "display.mesh" | "arrange.reset"
   // avatar
   | "tool.pose" | "pose.relaxed" | "pose.a_pose" | "pose.hands_on_hips" | "pose.crossed" | "pose.walking" | "avatar.reset"
   | "avatar.form" | "avatar.body" | "avatar.legPose" | "avatar.savePose" | "avatar.fittingSuit" | "avatar.tapes"

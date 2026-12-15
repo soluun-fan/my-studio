@@ -37,7 +37,9 @@ type PatternSheetProps = {
   showDimensions: boolean;
   svgRef: RefObject<SVGSVGElement | null>;
   selectedPiece: ClothPieceId | null;
-  onSelectPiece: (piece: ClothPieceId) => void;
+  onSelectPiece: (piece: ClothPieceId, isAdding?: boolean) => void;
+  /** Every piece selected (shift-click); `selectedPiece` is the last of them. */
+  selectedPieces: ClothPieceId[];
   onPlace: (piece: ClothPieceId, placement: PiecePlacement | null) => void;
   onPointMove: (piece: ClothPieceId, point: string, offset: Point | null) => void;
   onAddPoint: (piece: ClothPieceId, partKey: string, along: number) => void;
@@ -83,8 +85,8 @@ export default function PatternSheet(props: PatternSheetProps) {
           isMovable={tool === "transform" && !flags?.[piece.id]?.locked}
           scale={scale}
           showDimensions={showDimensions}
-          isSelected={piece.id === selectedPiece}
-          onSelect={() => onSelectPiece(piece.id)}
+          isSelected={props.selectedPieces.includes(piece.id)}
+          onSelect={(isAdding) => onSelectPiece(piece.id, isAdding)}
           onPlace={(next) => onPlace(piece.id, next)}
         />
       ))}
