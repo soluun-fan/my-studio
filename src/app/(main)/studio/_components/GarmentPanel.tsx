@@ -7,6 +7,7 @@ import { UNDER_GARMENTS } from "@/lib/garment/underGarments";
 import { applyGarmentKind } from "@/lib/pattern/applyGarmentKind";
 import { garmentKind } from "@/lib/pattern/garmentKind";
 import type { PieceFabrics, UnderKind } from "@/types/drape";
+import type { OutfitGarment } from "@/types/outfit";
 import type { PieceContacts } from "@/types/layers";
 import { useDictionary } from "@/lib/i18n/useDictionary";
 import { fillTemplate } from "@/lib/i18n/fillTemplate";
@@ -50,20 +51,22 @@ type GarmentPanelProps = {
   selection: { selectedPiece: ClothPieceId | null; isExploded: boolean; clickGarmentPiece: (piece: PieceId) => void; toggleExploded: () => void };
   /** Where the 3D pen's flattened pieces are added (the 2D pattern's free pieces). */
   penTarget?: PenTarget;
+  /** Garments worn under this one (D12), innermost first; while there are any, the old "Underneath" pick is off. */ outfit?: OutfitGarment[];
 };
 
 /** Without other fabrics nothing has a colour of its own; without changes every fabric looks as its preset. */
 const NONE = {};
-
-export default function GarmentPanel({ spec, dye, material, mannequin, look = "sculpted", selection, construction, tuning, pieceFabrics, pieceContacts, pieceColours = NONE, fabricLooks = NONE, onMannequin, penTarget }: GarmentPanelProps) {
+export default function GarmentPanel({ spec, dye, material, mannequin, look = "sculpted", selection, construction, tuning, pieceFabrics, pieceContacts, pieceColours = NONE, fabricLooks = NONE, onMannequin, penTarget, outfit }: GarmentPanelProps) {
   const t = useDictionary();
   const camera = useCameraView();
   const [underKind, setUnderKind] = useState<UnderKind | null>(null);
-  const isTop = garmentKind(spec) === "tee" && !construction;
+  const isTop = garmentKind(spec) === "tee" && !construction && !outfit?.length;
   const under = useMemo(() => (isTop && underKind ? { spec: applyGarmentKind(spec, underKind), fabric: UNDER_GARMENTS[underKind].fabric } : undefined), [isTop, underKind, spec]);
-  const { scene, isFitting, hasFailed, retry } = useDrapedGarment(spec, material, mannequin, construction, under, tuning, pieceFabrics, pieceContacts);
-  // Live cloth shows every change at once; the garment underneath is not simulated live, so a layered look waits for the server.
-  const live = useLiveCloth(spec, material, mannequin, construction, { isFitting, isAllowed: !under }, tuning, pieceFabrics, pieceContacts);
+  const { scene, isFitting, hasFailed, retry } = useDrapedGarment(spec, material, mannequin, construction, under, tuning, pieceFabrics, pieceContacts, outfit);
+  // Live cloth shows every change at once; garments underneath are not simulated live, so a layered look waits for the server, and
+  // Simulate over an outfit sews this garment over the outfit's finished cloth once the server has it.
+  const worn = useMemo(() => (outfit?.length && scene.outfit === outfit && scene.garment?.outfit ? { outfit, parts: scene.garment.outfit } : undefined), [outfit, scene]);
+  const live = useLiveCloth(spec, material, mannequin, construction, { isFitting, isAllowed: !under && !outfit?.length }, tuning, pieceFabrics, pieceContacts, worn);
   const [fitMap, setFitMap] = useState<FitMap | null>(null);
   const pen = usePen3D(live.isOn ? null : scene.body, penTarget, (n) => fillTemplate(t.pen.pieceName, { n: String(n) }));
   const [wantsPins, setIsPinning] = useState(false);
@@ -81,11 +84,8 @@ export default function GarmentPanel({ spec, dye, material, mannequin, look = "s
     if (selection.isExploded) selection.toggleExploded();
     camera.showView(isDetail ? "front" : "detail");
   };
-  const simulate = () => {
-    if (selection.isExploded) selection.toggleExploded();
-    if (isDetail) camera.showView("front");
-    live.start();
-  };
+  const simulate = () => { if (outfit?.length && !worn) return; // over an outfit, once its finished cloth is there to sew over
+    if (selection.isExploded) selection.toggleExploded(); if (isDetail) camera.showView("front"); live.start(); };
   const garment = !live.isOn ? scene.garment : null, savers = garment && garmentSavers(garment, dye, { pieceFabrics, pieceColours }, name, capture.fail);
   useGarmentCommands({
     live: { isOn: live.isOn, isManual: live.isManual, start: simulate, stop: live.stop, unpin: () => live.link?.unpin() }, pins: { isPinning, setIsPinning },
