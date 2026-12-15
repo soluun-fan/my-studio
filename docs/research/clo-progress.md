@@ -181,6 +181,16 @@ What has landed from `clo-master-plan.md`, newest last, and what is next. Update
   57.4 × 73.8 cm, 0.37 m²; Shoulder of BACK → 13.0 cm, straight; no console errors. Left: internal lines, seams, trims, avatar
   and joints get their rows when those items land (B, C, E, G); multi-select with A8.
 
+- **A8 Selection and clipboard, part 1** (abae691, 2026-12-15). `usePieceSelection` keeps a list (`selectedPieces`; the last is
+  `selectedPiece`, the one panels show); shift-click in 2D (`PatternPieceSvg` passes `shiftKey`; a drag's press selects alone,
+  shift is left to the click) and in the Pieces list. `usePieceClipboard` registers select.all / select.none / piece.copy /
+  paste / pasteMirror / duplicate / delete (2D Pattern menu); `useSelectionKeys` presses them (Ctrl/Cmd+A, C, V, Shift+V, D,
+  Del/Backspace, Esc; a key the command can't use stays the browser's). A drafted piece copies as a drawn piece (`copiedShape`,
+  plain segments; fold pieces copy the half, cut as a pair); `mirroredShape` mirrors and keeps the winding. Pastes are laid
+  right of the sheet (4 cm gaps), one undo step, selected. Delete removes drawn, unlocked pieces only. Browser-checked: FRONT+BACK
+  → Ctrl+D → 6 pieces → Del → 4 → undo → 6; Ctrl+A 6, Esc none; SLEEVE mirror paste; no console errors.
+  Left: marquee and lasso, shift-click in 3D. Pasted pieces are unsewn in 3D (as every drawn piece) until C.
+
 ## Open issues (anyone may pick these up; write findings here or in your own log)
 
 - ~~Live cloth: two dark dots through the tee's chest~~ fixed 2026-12-15: they were the female body's bust points, up to
