@@ -54,6 +54,15 @@ What has landed from `clo-master-plan.md`, newest last, and what is next. Update
   turn 30°, flip, three undos back to the start; scale 130% (sleeve 50.1 × 32.1 cm, cap ease warning, 3D re-sews); no console
   errors. Known gap: a scaled-up piece can overlap its neighbour on the sheet (the sheet does not re-space pieces), for A7 layouts.
 
+- **B2 Edit segments, in progress** (2026-12-15). Part 1 (e0ca789): `outlineSegments`, `segmentLength`, `segmentLengthMove`
+  (the point move that makes an edge a typed length; a point on the fold stays on it), unit-tested
+  (`tests/garment/segmentLength.test.ts`). Part 2 (bed092a): under the edit tool every outline edge is a grab band
+  (`SegmentHandles`/`SegmentHandle`, `useSegmentDrag`): drag moves both end points (fold points only along the fold), click
+  picks it; `SegmentPanel` (top left) shows its length and takes a typed one. Typecheck and lint pass. **Not yet
+  browser-checked** (stopped by the usage limit): check on /studio, Edit tool: pick an edge, type a length, drag an edge,
+  undo is one step per drag, no console errors. Then B2 remaining: bend a segment (curve points), add/delete points,
+  straight ↔ curve, length readout while dragging a corner point.
+
 ## Next (this session's line, owner's order 2026-12-15: what changes the screen first)
 
 1. B2 edit segments / curves, B3 draw new pieces. 3. A7 layouts.
