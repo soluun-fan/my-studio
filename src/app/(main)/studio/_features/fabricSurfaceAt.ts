@@ -1,5 +1,6 @@
 import { FABRIC_TILE_MM } from "@/lib/constants";
 import type { FabricSurface, FabricWeave } from "@/types/fabric";
+import { extraSurfaceAt } from "./extraSurfaceAt";
 import { tileNoise } from "./tileNoise";
 
 const frac = (x: number) => x - Math.floor(x);
@@ -124,5 +125,6 @@ export function fabricSurfaceAt(weave: FabricWeave, u: number, v: number): Fabri
   if (weave === "silk") return plainWeave(u, v, 0.2, 0.03, 0.35);
   if (weave === "twill") return twill(u, v);
   if (weave === "flannel") return flannel(u, v);
-  return satin(u, v);
+  if (weave === "satin") return satin(u, v);
+  return extraSurfaceAt(weave, u, v);
 }
