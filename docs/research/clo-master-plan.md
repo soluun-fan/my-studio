@@ -53,6 +53,29 @@ CLO advice from the same research: simulate without seam allowances (they resist
 
 - [ ] Fabric look in the Property Editor (relief, sheen, roughness, texture scale; render only). See WIP commit 2d92c5d.
 
+## Phase P — photo to 3D garment, almost free (right after Phase 0)
+
+The 3D comes from our own engine, not from an image-to-3D model, so the only possible running cost is the optional server drape.
+AI reads style choices only, never geometry (CLAUDE.md rule).
+
+- [ ] P1 **Free photo reader**: order of readers Claude (if `ANTHROPIC_API_KEY`) → **Gemini** free tier (`GEMINI_API_KEY`,
+      model `GEMINI_VISION_MODEL` or `gemini-3.5-flash-lite`, retry Google's 503s twice) → **Groq** free tier (`GROQ_API_KEY`,
+      a vision model from Groq's current list, `GROQ_VISION_MODEL`) → local Ollama. Same structured answer and zod schema
+      as `readWithClaude`; a reader that fails or hits its limit passes to the next. Port Gemini from
+      `docs/research/reference/readWithGemini.ts.txt` (from the Uran codebase). Check each provider's current free limits and
+      model ids on its own pricing page first. Add the key names to `.env.example`; never read `.env*`.
+      Tests: the fallback order with mocked readers; a bad answer is rejected by the schema.
+- [ ] P2 **Colours and print from the photo**, sampled in the browser (no AI, no upload): main colour, second colour,
+      plain or printed. Port from `docs/research/reference/photoFabricColours.ts.txt`. Fills the dye and the per-piece colours.
+- [ ] P3 **Photo → garment flow** in the studio: upload or drop a photo → style read (P1) → colours (P2) → pattern drafted
+      from the saved measurements → 3D shown at once in the **browser's live cloth** (free: runs on the visitor's computer).
+      The server drape is a "Fine drape" button, not automatic. Each step shows what was read, and every choice can be
+      changed before and after. Friendly message when no reader is available: the user picks the style by hand.
+- [ ] P4 **Free mode setting**: when on, nothing runs on the server except the photo read; the live cloth's result is the
+      final 3D (export GLB and picture from it). Default on for visitors.
+- Done when: a photo of a plain tee and of a dress each give a recognisable garment in its colours in under ~20 s, with no
+  paid key set, and the pattern prints.
+
 ## Phase A — the workspace CLO users touch every minute
 
 - [ ] A1 **Undo / redo** (Ctrl/Cmd+Z, Ctrl/Cmd+Shift+Z, Ctrl+Y) over every edit: spec, point moves, fabrics, looks, pose,
