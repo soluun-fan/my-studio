@@ -16,6 +16,7 @@ export const propertiesText: Dictionary["properties"] = {
   pieceFabric: "Даавуу",
   garmentFabric: "Хувцасны даавуу ({name})",
   pieceHint: "Өөр хэсгийн даавууг солихдоо 2D эсвэл 3D дээр тэр хэсгийг сонгоно.",
+  colour: "{name} даавууны өнгө",
   usedBy: "Хэрэглэсэн:",
   names: {
     gsm: "Жин (г/м²)",

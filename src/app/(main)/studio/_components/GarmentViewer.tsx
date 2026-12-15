@@ -39,6 +39,8 @@ type GarmentViewerProps = {
   isPinning: boolean;
   /** Pieces cut from another fabric than `material`. */
   pieceFabrics?: PieceFabrics;
+  /** Their fabrics' own colours (#rrggbb). */
+  pieceColours: Partial<Record<FabricId, string>>;
   look: MannequinLook;
   dye: FabricDye;
   material: FabricId;
@@ -77,7 +79,7 @@ export default function GarmentViewer(props: GarmentViewerProps) {
   const cloth = useFabricTextures(FABRIC_PRESETS[material].weave, dye);
   // Bands are knitted plain, in the cloth's colour.
   const rib = useFabricTextures("rib", { ...dye, print: "plain" });
-  const pieceTextures = usePieceTextures(props.pieceFabrics, dye);
+  const pieceTextures = usePieceTextures(props.pieceFabrics, dye, props.pieceColours);
   const controls = useRef<ComponentRef<typeof OrbitControls>>(null);
   const centerY = (frame.topY + frame.bottomY) / 2;
   // A body mid-stride keeps its hips where they were, so its feet are lifted, and a body of its own height stands where its feet
