@@ -83,7 +83,6 @@ export const homeText = {
     primary: "Start creating",
   },
   footer: {
-    tagline: "Design, fit in 3D and print sewing patterns drafted to your measurements.",
     productTitle: "Product",
     learnTitle: "Learn",
     tee: "Tee studio",
