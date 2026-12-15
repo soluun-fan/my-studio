@@ -202,7 +202,7 @@ AI reads style choices only, never geometry (CLAUDE.md rule).
 
 ## Phase F — materials
 
-- [x] F1 (a101afa; 15 of 21 fabrics, the rest wait for sources) **Fabric library**: add knits (jersey, rib, fleece, scuba, interlock) and wovens (chiffon, georgette, wool suiting,
+- [x] F1 (d106c08; 15 of 21 fabrics, the rest wait for sources) **Fabric library**: add knits (jersey, rib, fleece, scuba, interlock) and wovens (chiffon, georgette, wool suiting,
       canvas, corduroy, leather-like, linen, silk charmeuse, velvet, organza, tulle, lace, mesh, neoprene, faux fur, suede,
       denim light and heavy, quilted / puffer), each with physical data from a cited source; each drapes visibly differently
       (a drape test per fabric).

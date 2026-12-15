@@ -26,7 +26,7 @@ Lane 2 of `clo-master-plan.md` ("Two sessions at once: lanes"). Newest last. Upd
   names the pieces that take it (neckband / topBand, sleeve, waistband / sash). Tests: `tests/photo/photoPalette.test.ts`,
   `tests/pattern/photoLook.test.ts`. Not checked in the browser end to end: no photo reader runs in this clone (no Ollama,
   no keys), and the flow stops at the read before colours.
-- **F1 fabric library** (a101afa, 2026-12-15). 15 new fabrics in `LIBRARY_FABRIC_PRESETS`: rib knit, interlock, fleece,
+- **F1 fabric library** (d106c08, 2026-12-15). 15 new fabrics in `LIBRARY_FABRIC_PRESETS`: rib knit, interlock, fleece,
   sports mesh, chiffon, georgette, organza, tulle, silk charmeuse, wool suiting, heavy denim, corduroy, velvet, suede, faux
   leather. Data from Luible 2008 (Geneva PhD, doi:10.13097/archive-ouverte/unige:688): Annex G stiffness / shear (N/m) and
   bending (µN·m), Annex C EMT, Annex B weight; bending length by Peirce c = (B/W)^⅓; lock-up 1 + EMT/300 (the rule the
