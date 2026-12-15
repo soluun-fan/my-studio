@@ -36,11 +36,7 @@ What has landed from `clo-master-plan.md`, newest last, and what is next. Update
    Render, Animation, Settings, Help) with CLO's shortcuts, labels in both languages, then a shortcut sheet (?).
 3. A4 Library window, A5 Object Browser, A6 Property Editor per selection, A7 layouts, A8 selection, A9 settings.
 
-## Parallel work for a second session (no overlap with Phase A)
+## Parallel work
 
-**F1 fabric library**: add knits (jersey variants, rib, fleece, scuba) and wovens (chiffon, georgette, wool suiting, canvas,
-corduroy, leather-like) to `FABRIC_PRESETS`, each with physical data from a cited source, each draping visibly differently
-(a drape test per fabric in `tests/drape/fabricBehaviour.test.ts`; never weaken `scorecard.test.ts`). Then **F6** custom
-fabrics from test results. Stay in `src/lib/cloth/`, fabric texture code, fabric names in the i18n files and their tests.
-Do not touch `StudioHeader.tsx`, `StudioWorkspace.tsx`, the history/project files (`editPartOf`, `useStudioHistory`,
-`project*`) or the menu work; pull and rebase before each push.
+A second session now runs lane 2 (engine): see "Two sessions at once: lanes" in `clo-master-plan.md` and its own log,
+`clo-progress-engine.md`. This session is lane 1 (studio); skip lane 2's items (P1, P2, F1, F6, B14 engine, I3, I5, H1, D3, J).
