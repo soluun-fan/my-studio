@@ -1,3 +1,4 @@
+import type { ClothPieceId } from "@/types/freePiece";
 import type { DrapedGarment } from "@/types/drape";
 import type { FabricLooks, FabricTextures } from "@/types/fabric";
 import type { FitMap, FitReading } from "@/types/garment3d";
@@ -19,7 +20,7 @@ type GarmentModelProps = {
   isInspecting: boolean;
   fitMap: FitMap | null;
   isExploded: boolean;
-  selectedPiece: PieceId | null;
+  selectedPiece: ClothPieceId | null;
   onPick: (piece: PieceId) => void;
   onRead: (reading: FitReading) => void;
 };

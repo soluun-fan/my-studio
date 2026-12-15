@@ -4,6 +4,7 @@ import { COLOURWAYS_MAX, GARMENT_KINDS } from "@/lib/constants";
 import { styleSchema } from "@/lib/pattern/styleSchema";
 import { KIND_MEASUREMENT_FIELDS } from "@/lib/pattern/kindMeasurementFields";
 import { pieceScalesSchema } from "@/lib/pattern/pieceScalesSchema";
+import { freePiecesSchema } from "@/lib/pattern/freePiecesSchema";
 import { outlineEditsSchema } from "@/lib/pattern/outlineEditsSchema";
 import { pointMovesSchema } from "@/lib/pattern/pointMovesSchema";
 import type { MeasurementKey } from "@/types/pattern";
@@ -39,6 +40,7 @@ export const savedDesignSchema = z.object({
     pointMoves: pointMovesSchema.optional().catch(undefined),
     pieceScales: pieceScalesSchema.optional().catch(undefined),
     outlineEdits: outlineEditsSchema.optional().catch(undefined),
+    freePieces: freePiecesSchema.optional().catch(undefined),
   }),
   ...dye,
   colourways: z.array(z.object(dye)).max(COLOURWAYS_MAX).default([]),

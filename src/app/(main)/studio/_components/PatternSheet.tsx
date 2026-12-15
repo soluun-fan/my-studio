@@ -1,13 +1,16 @@
-import type { RefObject } from "react";
+import { pieceLabel } from "@/lib/pattern/pieceLabel";
+import type { ComponentProps, RefObject } from "react";
 import { CANVAS_GAP_CM } from "@/lib/constants";
 import { fillTemplate } from "@/lib/i18n/fillTemplate";
 import { useDictionary } from "@/lib/i18n/useDictionary";
-import type { DraftedPattern, GarmentSpec, MeasurementKey, PieceId, PieceLayout, PiecePlacement, Point } from "@/types/pattern";
+import type { DraftedPattern, GarmentSpec, MeasurementKey, PieceLayout, PiecePlacement, Point } from "@/types/pattern";
+import type { ClothPieceId } from "@/types/freePiece";
 import type { PartShape } from "@/types/outlineEdits";
 import { outlineSegments } from "@/lib/pattern/outlineSegments";
 import { segmentName } from "../_features/segmentName";
 import CurveHandles from "./CurveHandles";
 import { sheetBoxOf } from "../_features/sheetBoxOf";
+import DrawLayer from "./DrawLayer";
 import HemHandles from "./HemHandles";
 import type { PatternTool } from "./Pattern2DToolbar";
 import PieceTurnHandle from "./PieceTurnHandle";
@@ -16,6 +19,9 @@ import PointHandles from "./PointHandles";
 import SegmentHandles from "./SegmentHandles";
 import type { PickedSegment } from "./SegmentHandles";
 import ScaleBar from "./ScaleBar";
+
+/** Free sheet (cm) added right of and below the pieces while a drawing tool is in use. */
+const DRAW_ROOM_CM = 80;
 
 type PatternSheetProps = {
   pattern: DraftedPattern;
@@ -26,15 +32,17 @@ type PatternSheetProps = {
   scale: number;
   showDimensions: boolean;
   svgRef: RefObject<SVGSVGElement | null>;
-  selectedPiece: PieceId | null;
-  onSelectPiece: (piece: PieceId) => void;
-  onPlace: (piece: PieceId, placement: PiecePlacement | null) => void;
-  onPointMove: (piece: PieceId, point: string, offset: Point | null) => void;
-  onAddPoint: (piece: PieceId, partKey: string, along: number) => void;
-  onShape: (piece: PieceId, partKey: string, shape: PartShape | null) => void;
+  selectedPiece: ClothPieceId | null;
+  onSelectPiece: (piece: ClothPieceId) => void;
+  onPlace: (piece: ClothPieceId, placement: PiecePlacement | null) => void;
+  onPointMove: (piece: ClothPieceId, point: string, offset: Point | null) => void;
+  onAddPoint: (piece: ClothPieceId, partKey: string, along: number) => void;
+  onShape: (piece: ClothPieceId, partKey: string, shape: PartShape | null) => void;
   onMeasurement: (key: MeasurementKey, value: number) => void;
   /** The outline edge picked with the edit tool. */
   segment: { picked: PickedSegment | null; onPick: (picked: PickedSegment) => void };
+  /** A drawing tool in use and what is drawn so far (`useShapeDraw`); none for the other tools. */
+  draw: (Omit<ComponentProps<typeof DrawLayer>, "sheet" | "scale">) | null;
 };
 
 /**
@@ -45,7 +53,9 @@ export default function PatternSheet(props: PatternSheetProps) {
   const { pattern, spec, layout, tool, scale, showDimensions, svgRef, selectedPiece, onSelectPiece, onPlace, onPointMove, onMeasurement, segment } = props;
   const picked = tool === "edit" ? pattern.pieces.find((piece) => piece.id === segment.picked?.piece) : undefined;
   const t = useDictionary();
-  const box = sheetBoxOf(pattern, layout);
+  const drafted = sheetBoxOf(pattern, layout);
+  // While drawing, the sheet gets room beside and below the pieces to draw new ones in.
+  const box = props.draw ? { ...drafted, width: drafted.width + DRAW_ROOM_CM, height: drafted.height + DRAW_ROOM_CM } : drafted;
   const selected = tool === "transform" ? pattern.pieces.find((piece) => piece.id === selectedPiece) : undefined;
   return (
     <svg
@@ -84,10 +94,11 @@ export default function PatternSheet(props: PatternSheetProps) {
           piece={selected}
           placement={layout[selected.id]}
           scale={scale}
-          label={fillTemplate(t.toolbar.turnPiece, { piece: t.pattern.pieces[selected.id] })}
+          label={fillTemplate(t.toolbar.turnPiece, { piece: pieceLabel(selected, t.pattern.pieces) })}
           onPlace={(next) => onPlace(selected.id, next)}
         />
       )}
+      {props.draw && <DrawLayer {...props.draw} sheet={box} scale={scale} />}
       <ScaleBar x={CANVAS_GAP_CM} y={pattern.height - 2.5} />
     </svg>
   );

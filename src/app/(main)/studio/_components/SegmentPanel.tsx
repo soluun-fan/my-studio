@@ -1,3 +1,4 @@
+import { pieceLabel } from "@/lib/pattern/pieceLabel";
 import { useState } from "react";
 import { fillTemplate } from "@/lib/i18n/fillTemplate";
 import { useDictionary } from "@/lib/i18n/useDictionary";
@@ -37,7 +38,7 @@ export default function SegmentPanel({ piece, index, offsets, shapes, onPointMov
   const segments = piece ? outlineSegments(piece) : [];
   const at = segments[index];
   if (!piece || !at) return <p className={box}>{text.pickSegment}</p>;
-  const title = fillTemplate(text.panel, { edge: segmentName(segments.map((each) => each.segment), index, text), piece: t.pattern.pieces[piece.id] });
+  const title = fillTemplate(text.panel, { edge: segmentName(segments.map((each) => each.segment), index, text), piece: pieceLabel(piece, t.pattern.pieces) });
   const typeLength = (target: number) => {
     const move = segmentLengthMove(piece, index, target);
     setIsUnreachable(!move);

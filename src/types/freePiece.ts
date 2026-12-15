@@ -14,6 +14,8 @@ export type FreePiece = {
   grainAngle: number;
   /** cm */
   allowance: number;
+  /** The name the user gave it ("Piece 1" when drawn); shown on the 2D sheet and in the Object Browser. */
+  name?: string;
 };
 
 export type FreePieceId = FreePiece["id"];

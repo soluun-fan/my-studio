@@ -1,5 +1,5 @@
+import type { ClothPieceId } from "@/types/freePiece";
 import type { Marker } from "@/types/marker";
-import type { PieceId } from "@/types/pattern";
 
 type MarkerSheetProps = {
   /** The laid marker (`layMarker`). */
@@ -14,7 +14,7 @@ type MarkerSheetProps = {
  */
 export default function MarkerSheet({ marker, label }: MarkerSheetProps) {
   const ids = [...new Set(marker.placements.map((placed) => placed.pieceId))];
-  const colourOf = (id: PieceId) => `var(--piece-${(ids.indexOf(id) % 5) + 1})`;
+  const colourOf = (id: ClothPieceId) => `var(--piece-${(ids.indexOf(id) % 5) + 1})`;
   const pad = 2;
   return (
     <svg

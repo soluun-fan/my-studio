@@ -1,3 +1,5 @@
+import { pieceLabel } from "@/lib/pattern/pieceLabel";
+import type { ClothPieceId } from "@/types/freePiece";
 import type { FabricDye, FabricId, FabricLooks, FabricTuning } from "@/types/fabric";
 import dynamic from "next/dynamic";
 import { useMemo, useState } from "react";
@@ -44,7 +46,7 @@ type GarmentPanelProps = {
   look?: MannequinLook;
   construction?: "ruffle";
   selection: {
-    selectedPiece: PieceId | null;
+    selectedPiece: ClothPieceId | null;
     isExploded: boolean;
     clickGarmentPiece: (piece: PieceId) => void;
     toggleExploded: () => void;
@@ -132,11 +134,8 @@ export default function GarmentPanel({ spec, dye, material, mannequin, look = "s
         <p className="rounded-md border border-line bg-surface/85 px-3 py-1.5 text-center text-[13px] text-ink-2 backdrop-blur">
           {live.isOn ? liveText : stillText}
         </p>
-        {!isDetail && selection.selectedPiece && (
-          <p className="rounded-full bg-accent px-3 py-1 text-[13px] font-semibold text-accent-ink">
-            {t.studio.viewer.selected} {t.pattern.pieces[selection.selectedPiece]}
-          </p>
-        )}
+        {!isDetail && selection.selectedPiece && <p className="rounded-full bg-accent px-3 py-1 text-[13px] font-semibold text-accent-ink">
+          {t.studio.viewer.selected} {pieceLabel({ id: selection.selectedPiece, name: spec.freePieces?.find(({ id }) => id === selection.selectedPiece)?.name }, t.pattern.pieces)}</p>}
         {live.hasFailed && <p role="alert" className="rounded-full border border-line bg-surface/90 px-3 py-1 text-[13px] text-bad">{t.studio.viewer.liveFailed}</p>}
         {!live.isOn && <FittingStatus isFitting={isFitting} hasFailed={hasFailed} onRetry={retry} />}
       </div>
