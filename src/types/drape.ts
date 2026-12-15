@@ -136,8 +136,8 @@ export type DrapeState = {
   weight: number;
   /** Simulated seconds so far. */
   elapsed: number;
-  /** Bending passes per substep (1 when absent): finer cloth needs more for stiff fabric to bend as it should. */
-  bendPasses?: number;
+  /** Bending passes, then stretch and shear passes, per substep (1 when absent; λ carried between passes, XPBD). */
+  bendPasses?: number; grainPasses?: number;
 };
 
 /** A flat piece's sampled outline (m, pattern coordinates) and which outline points belong to each named edge. */
