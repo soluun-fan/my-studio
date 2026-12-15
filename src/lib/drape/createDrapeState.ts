@@ -11,23 +11,17 @@ import { nearLists } from "./nearLists";
 import { stayLengths } from "./stayLengths";
 
 const GRAVITY = 9.81;
-/** Cloth keeps this far off other cloth (about two fabric thicknesses) and never meets cloth within two edges of it. */
+/** Cloth keeps this far off other cloth (about two fabric thicknesses) and never meets cloth within an edge of it (two while sewing). */
 const CONTACT_DISTANCE = 0.004;
 const CONTACT_REACH = 0.012;
 const CONTACT_CELL = 0.02;
 const HASH_SIZE = 1 << 15;
 
 /**
- * Edges a particle's untouchable neighbourhood spans: enough to cover the contact reach along the cloth (at least one, two while
- * threads pull pieces together). Cloth that near along its own surface could only meet it by folding tighter than its bending allows,
- * and on finer cloth one ring no longer covers the reach, so every substep checked thousands of pairs that can never touch.
+ * Edges a particle's untouchable neighbourhood spans: one, two while threads pull pieces together. Wider on the finer cloth (to cover
+ * the contact reach) it let the back fold through itself where arm and side squeeze it, once the cloth hung at its true length (J1).
  */
-function ringDepth(corners: Float64Array, isSewing: boolean) {
-  const lengths: number[] = [];
-  for (let t = 0; t < corners.length; t += 6) lengths.push(Math.hypot(corners[t + 2] - corners[t], corners[t + 3] - corners[t + 1]));
-  lengths.sort((a, b) => a - b);
-  return Math.max(isSewing ? 2 : 1, Math.ceil(CONTACT_REACH / (lengths[lengths.length >> 1] || CONTACT_REACH)));
-}
+const ringDepth = (isSewing: boolean) => (isSewing ? 2 : 1);
 
 /**
  * Drape state from a mesh and a fabric. Mass comes from each triangle's flat area × fabric weight × plies; each
@@ -55,7 +49,7 @@ export function createDrapeState(mesh: DrapeMesh, fabric: FabricPreset, threads?
   const rigidity = (a: number, b: number) => (rigidityOf(fabricAt(mesh, fabric, a)) + rigidityOf(fabricAt(mesh, fabric, b))) / 2;
   const plies = (a: number, b: number) => (layers[a] + layers[b]) / 2;
   const inverseMass = mass.map((m) => (m > 0 ? 1 / m : 0));
-  const rings = meshRings(touchable, count, ringDepth(corners, Boolean(threads ?? mesh.stitches)), threads ?? mesh.stitches);
+  const rings = meshRings(touchable, count, ringDepth(Boolean(threads ?? mesh.stitches)), threads ?? mesh.stitches);
   const edges = meshEdges(touchable);
   // Layers (D3): worn cloth underneath is layer 0 with no extra thickness; in an outfit (D12) this garment lies one layer over it.
   // Thicker pieces look farther round them.
