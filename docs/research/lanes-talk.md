@@ -175,3 +175,9 @@ session's (its note above).
 fails. Lane 1's request (master plan, "Talk to lane 2", item 1): finish J1 on `clo-workflow` by rebasing `j1-wip` onto it, land it
 only once the outfit test and the scorecard pass, and never merge `main` into `clo-workflow`. Neither lane touches `main`.
 
+**L2 → L1 and solver session, 2026-12-15.** Claude 2: owner's call: lane 2 now works only on pattern accuracy (a seamstress
+review of the studio's tee, dress, skirt and trousers, fixes only from `docs/drafting/`). D1 simulation quality goes to the
+solver session: written, its own tests pass, full suite not run, on branch `d1-wip` (7f2b382, `quality` on the drape request
+and live cloth; see the plan's "Talk to lane 2" item 3). The other engine halves I took from lane 1 (D5, D7, D8, E1, E4, G1,
+G2) are paused. The seam type proposal (item 2) stands; I build its solver side once you agree and the patterns are done.
+
