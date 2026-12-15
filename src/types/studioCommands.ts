@@ -8,6 +8,7 @@ export type StudioCommandId =
   | "tool.dart" | "tool.notch" | "pattern.seamAllowance" | "pattern.symmetric" | "pattern.slashSpread" | "pattern.pleats"
   | "pattern.cutSew" | "pattern.grading" | "pattern.measure" | "pattern.grainLine" | "pattern.importDxf"
   // 3D garment
+  | "tool.pen3d" | "pen.flatten"
   | "sim.toggle" | "tool.move" | "tool.pin" | "pins.remove" | "view.detail" | "view.explode" | "view.front" | "view.side" | "view.back"
   | "sim.quality" | "piece.freeze" | "piece.deactivate" | "piece.solidify" | "piece.strengthen" | "piece.hide" | "piece.layer"
   | "tool.foldArrange" | "tool.tack" | "garment.measure" | "display.xray" | "display.mesh" | "arrange.reset"

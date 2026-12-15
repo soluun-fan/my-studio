@@ -123,7 +123,7 @@ export default function StudioWorkspace({ initialSpec, initialPrompt, initialLoo
             library={library}
           />
           <LibraryDropZone onLoad={library.load} className="relative flex flex-col lg:min-h-0 lg:flex-row lg:divide-x lg:divide-line">
-            {viewMode !== "pattern" && <GarmentPanel mannequin={mannequin} onMannequin={changeMannequin} look={look} material={material} spec={studio.spec} dye={fabric.dye} tuning={physics.tuning} pieceFabrics={pieceFabrics} pieceColours={colours} fabricLooks={fabricLooks.looks} selection={selection} />}
+            {viewMode !== "pattern" && <GarmentPanel mannequin={mannequin} onMannequin={changeMannequin} look={look} material={material} spec={studio.spec} dye={fabric.dye} tuning={physics.tuning} pieceFabrics={pieceFabrics} pieceColours={colours} fabricLooks={fabricLooks.looks} selection={selection} penTarget={{ addAll: studio.freePieces.addAll, sheetRight: studio.pattern.width }} />}
             <PatternCanvas
               pattern={studio.pattern}
               material={material} spec={studio.spec} onMeasurement={studio.setMeasurement}
