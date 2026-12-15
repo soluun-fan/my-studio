@@ -24,9 +24,10 @@ export default function SegmentPanel({ piece, index, offsets, onPointMove }: Seg
   const text = t.segments;
   const [isUnreachable, setIsUnreachable] = useState(false);
   const box = "absolute top-3 left-3 z-10 w-56 rounded-lg border border-line bg-surface/95 p-3 text-[12px] shadow-lg backdrop-blur";
-  const at = piece ? outlineSegments(piece)[index] : undefined;
+  const segments = piece ? outlineSegments(piece) : [];
+  const at = segments[index];
   if (!piece || !at) return <p className={box}>{text.pickSegment}</p>;
-  const title = fillTemplate(text.panel, { edge: segmentName(at.segment, index, text), piece: t.pattern.pieces[piece.id] });
+  const title = fillTemplate(text.panel, { edge: segmentName(segments.map((each) => each.segment), index, text), piece: t.pattern.pieces[piece.id] });
   const typeLength = (target: number) => {
     const move = segmentLengthMove(piece, index, target);
     setIsUnreachable(!move);
