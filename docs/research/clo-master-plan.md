@@ -92,6 +92,22 @@ CLO advice from the same research: simulate without seam allowances (they resist
 - [ ] B11 **2D measuring**: segment length, distance between points, piece area; a POM list per garment.
 - [ ] B12 **Grain line** per piece (rotate it; fabric grain in 3D follows it) and **pattern annotations** (name, size, cut count).
 - [ ] B13 **Trace / import**: DXF (AAMA/ASTM) import into free pieces.
+- [ ] B14 **3D pen and flatten** (CLO's 3D Pen + Flatten; used for leggings, swimwear, bodysuits, close-fitting tops).
+      Geometry, not AI: exact, free, runs in the browser.
+      - *3D pen*: draw lines on the avatar (and on a draped garment) in the 3D window; lines snap to the surface, can be
+        edited, mirrored left/right, deleted; closed loops of lines bound regions.
+      - *Flatten*: each region is cut from the surface and unrolled flat with least distortion (ARAP, initialised by LSCM;
+        BFF if the boundary must be kept). Pure functions in `src/lib/flatten/` with no React.
+      - *Distortion map* on each flattened piece (area and edge-length change, colour bands) so the user sees where it
+        stretches.
+      - *Ease*: a per-piece % (negative for stretch fabrics such as jersey and swimwear lycra, from the fabric's stretch),
+        applied when flattening.
+      - The result becomes free 2D pieces (B3) with a grain line (B12); edges shared by two regions become seams (C1)
+        automatically, with matching lengths; then simulate as usual.
+      - Tests: a cylinder patch flattens to a rectangle and a cone patch to a circular sector within 0.5 % edge length;
+        area kept within 1 % for zero ease; paired seam edges equal; mirrored lines give mirrored pieces.
+      - Done when: drawing a legging's lines on the avatar and flattening gives pieces that sew and drape back onto the
+        body with a smooth fit.
 
 ## Phase C — sewing
 
@@ -178,6 +194,14 @@ Each step: scorecard green, `npm run shots` before and after (app running), ever
 - [ ] J4 Static and kinetic friction per fabric and for the avatar.
 - [ ] J5 GPU or faster solver path for the live cloth (WebGPU where available; fall back to the worker).
 - [ ] J6 Study a global / implicit solve for long hanging cloth only after J1–J4.
+
+## Later, optional (only after phases A–J)
+
+- [ ] K1 **AI rough first draft from a photo**: a research garment model (ChatGarment, AIpparel, Sewformer; they output
+      sewing patterns, often as GarmentCode) run on a rented GPU, behind a button marked experimental. Its output always
+      becomes editable pieces that the user corrects with the 2D tools; it never replaces drafting from measurements.
+      Check each model's licence before use. General image-to-3D mesh models (TRELLIS, Hunyuan3D, Meshy) are not
+      useful here: they make one closed shell with no pieces, seams or true size.
 
 ## Stop and ask the owner only when
 
