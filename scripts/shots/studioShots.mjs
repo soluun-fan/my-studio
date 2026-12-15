@@ -48,7 +48,7 @@ for (const { name, kind, gender, display } of MANNEQUINS) {
   if (hasAvatarTab) await page.getByRole("tab", { name: "Style", exact: true }).click();
   const files = [];
   for (const fabric of FABRICS) {
-    await page.getByLabel("Material", { exact: true }).selectOption(fabric);
+    await page.getByRole("combobox", { name: "Material", exact: true }).selectOption(fabric);
     await settled();
     for (const view of VIEWS) {
       await stage.getByRole("button", { name: view, exact: true }).click();
