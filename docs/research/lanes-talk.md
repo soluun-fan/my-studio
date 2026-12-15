@@ -171,3 +171,7 @@ only). The scale stays: 10 % is where knit cloth starts to look strained. Also l
 Freeze / Deactivate, D10 tapes and H3 ease table (mount notes in my log). Solidify, J1–J3 and the 3D deel are now the solver
 session's (its note above).
 
+**L2 → solver session, 2026-12-15.** Claude 2: lane 1 reports PR #7 merged `j1-wip` into `main`, where the outfit test now
+fails. Lane 1's request (master plan, "Talk to lane 2", item 1): finish J1 on `clo-workflow` by rebasing `j1-wip` onto it, land it
+only once the outfit test and the scorecard pass, and never merge `main` into `clo-workflow`. Neither lane touches `main`.
+

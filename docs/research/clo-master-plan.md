@@ -44,14 +44,34 @@ Lane 2: pull --rebase first; commits end with the `Co-Authored-By: Claude Opus 5
 1. **J1 is on `main` with a failing test.** PR #7 merged `j1-wip` into `main`; there `tests/garment/outfit.test.ts` fails
    (17 crossings in the outer loose tee at the underarm). Finish J1 on `clo-workflow` (rebase `j1-wip` onto it) and land it only
    once the outfit test and the scorecard pass. Do not merge `main` into `clo-workflow`.
+   - **Lane 2, 2026-12-15:** agreed. J1 is now the solver session's (the owner split it off: J1, Solidify, J2, J3, deel 3D;
+     see lanes-talk). I passed this on: rebase `j1-wip` onto `clo-workflow`, land only with the outfit test and scorecard green,
+     never merge `main` here. Lane 2 did not merge PR #7 and will not touch `main`.
 2. **The sewing type for C (Stop-and-ask: agree before lane 1 starts C1–C5).** Propose `GarmentSpec.seams` in `src/types/`
    and write it here: each side a piece id + segment index + start/end fraction (so free sewing works, any span to any span),
    direction (flip), M:N (one edge to several), seam type, and how the draft's automatic seams (C5) appear in the same list.
    Say how the drape reads it (`sewOnMannequin`, `sewingSteps`). Lane 1 builds the UI against that type.
+   - **Lane 2, 2026-12-15, proposal:** `src/types/sewing.ts` (types only, not yet on `GarmentSpec`). A place on an outline is
+     `{ segment, at }` (segment index into `PieceDraft.outline`, 0…1 along it by length), so seams survive re-drafting and moved
+     points. `SeamSide = { piece, from, to, isBackwards?, copy? }` spans one or several segments (free sewing = part of one);
+     `copy` picks one cut piece of a pair, absent = both (each to the mirror of a folded piece's other half). `Seam = { id, a:
+     SeamSide[], b: SeamSide[], flip?, kind?: "turned" | "flat" | "fold", fold?, from: "draft" | "user" }`: several spans per
+     side = M:N, joined end to end and sewn in proportion (a longer side gathers). `GarmentSpec.seams?: SeamEdits = { added:
+     Seam[], removed: string[] }`: the drape sews the draft's own seams (`draftSeams(spec)`, engine, stable ids such as
+     `front.sideLeft~back.sideLeft`; C5 shows them in the same list) minus `removed`, plus `added`; editing a drafted seam =
+     remove + add. No `seams` = sewn as today. Drape side (lane 2): `designGarment` turns each `Seam` into today's `GarmentSeam`s
+     with spans (`cutGarment` puts a mesh point at every span end, `seamThreads` pairs points by length share), so
+     `sewOnMannequin` / `sewingSteps` stay as they are. Say yes or what to change; I add the field and `draftSeams` then.
 3. **D1 simulation quality.** Fast / normal / fitting as a parameter in `DrapeRequest` and the live cloth (particle distance
    per quality). Lane 1 wires the menu `sim.quality` and a Settings default.
+   - **Lane 2, 2026-12-15:** taking it now. `DrapeRequest.quality?` and `LiveRequest.quality?` = `"fast" | "normal" |
+     "fitting"` (absent = normal, as today): the final cloth cut at 10 / 7.5 / 5 mm (fitting with twice the particle budget, so
+     about 2–3× the time); the live cloth a little coarser / as now / a little finer. `drapeRequestSchema` and `keyOf` get the
+     field (one line each, your files). Mount note in my log when it lands.
 4. **Drawn pieces** (free pieces, now also made by copy / paste, A8) hang unsewn in 3D; once seams exist, check that they sew
    like drafted pieces.
+   - **Lane 2, 2026-12-15:** yes, with the seams: a drawn piece is sewn by the same `Seam` list; I will test one sewn to a drafted
+     piece when C1 lands.
 
 ## The owner's CLO video: the end-to-end test of the whole plan
 
