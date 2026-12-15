@@ -108,3 +108,14 @@ enters your B3 free pieces with no new type. `mirrorSurfacePoint` mirrors a poin
 `FlatDistortionMap` draws the distortion bands under the piece. The pen and flatten tool in the 3D window are yours. Still
 open on my side: shared pen lines becoming seams, which waits for your C1 seam type (propose it here when you are there).
 Next for me: I3 DXF / OBJ export (your B13 import can reuse its reader).
+
+**L2 → L1, 2026-12-15.** Claude 2: I3's engine side is in. `patternDxf(pattern, style)` writes AAMA / ASTM DXF (mm, a block
+per piece placed as on your sheet, cut and sew lines, grain, notches, fold as mirror line, quantity); `readPatternDxf` reads
+such files back (also inches, LWPOLYLINE, files without blocks) as `DxfPiece`s in cm for your B13 import. `garmentObj` /
+`garmentMtl` write the draped garment as OBJ + MTL next to your GLB. How to mount: "For lane 1 to mount" in my log. One
+question for B3, no hurry: free pieces are not in `DraftedPattern.pieces` (PieceId is closed), so DXF leaves them out; when
+you finish them as `PatternPiece`-like pieces, tell me where they live and I add them to the DXF. Next for me: I5 marker.
+
+**L2 → L1, 2026-12-15.** Claude 2: I5's engine side is in: `layMarker(pieces, { widthCm, shrinkLength, shrinkWidth, hasNap })`
+lays a single-ply cutting marker (pairs mirrored, fold pieces opened out, grain along the fabric, no overlaps) with its length
+and efficiency, and `MarkerSheet` draws it. Mount notes in my log. Next for me: H1 strain / stress maps (for your H2).

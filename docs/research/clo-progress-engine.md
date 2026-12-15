@@ -86,7 +86,7 @@ Lane 2 of `clo-master-plan.md` ("Two sessions at once: lanes"). Newest last. Upd
   page errors. Not mounted: lane 1's (see below). Not done: the lock-up stretch (`weftLimit` / `warpLimit`) is not set from
   the tests (it needs the 500 gf/cm EMT, not part of the form) and stays the base fabric's.
 
-- **B14 flatten engine, 3D pen side** (ee99be8, 1839ae0, part 3 in this commit; 2026-12-15). Pure, `src/lib/flatten/`, no
+- **B14 flatten engine, 3D pen side** (ee99be8, 1839ae0, 62a889f; 2026-12-15). Pure, `src/lib/flatten/`, no
   React. `flattenPatch(patch, { ease, rounds })`: LSCM start (`lscmFlatten`), 40 ARAP rounds (`arapFlatten`, own sparse matrix
   and conjugate gradient), then the ease (−0.1 cuts a stretch fit 10 % small); the side seen from outside stays up.
   `flatDistortion` per triangle (area, longest and shortest edge over 3D), `distortionBands` (true within ±3 %, stretched,
@@ -104,9 +104,42 @@ Lane 2 of `clo-master-plan.md` ("Two sessions at once: lanes"). Newest last. Upd
   (needs lane 1's C1 seam type), ease from the fabric's stretch (a default for lane 1's ease box: I add it with the pen UI's
   first use), the legging "done when" (needs lane 1's pen UI and seams). Not checked in the browser: no UI mounts it yet.
 
+- **I3 DXF and OBJ export, engine side** (5423377, 2026-12-15). `patternDxf(pattern, style)` writes the drafted pattern
+  as an AAMA / ASTM D6673 DXF: ASCII, R12 entities (POLYLINE, LINE, POINT, TEXT: what every pattern CAD reads; ASTM
+  names R13, which adds nothing these pieces need), millimetres (`$INSUNITS` 4, "Units: METRIC"), y up. One BLOCK per piece,
+  each placed (INSERT) as on the 2D sheet: boundary = cut line (layer 1) with turn points (2, a turn over 20°) and curve
+  points (3), sew line (14), grain (7), fold as mirror line (6), notches as 6 mm slit lines in from the cut edge (4, a double
+  notch 6 mm apart), piece text "Piece Name:", "Quantity:" (pair 2), "Material: SELF"; style text in ENTITIES. Text labels
+  follow other AAMA exporters (the ASTM text itself was not available; layer numbers checked against Patro's summary of it).
+  One size, not graded. `readPatternDxf(text)` reads them back for lane 1's B13 (`DxfPattern`, `DxfPiece` in `src/types/dxf.ts`,
+  cm, y down): pieces per block, or per closed layer-1 polyline in a file without blocks (notches and text inside its box
+  go with it), LWPOLYLINE, notch points or lines, inches by "Units: ENGLISH" or `$INSUNITS`. Bulges are read as straight.
+  `garmentObj(draped, mtl?)` writes the draped garment (and an under-garment, `under-…`) as OBJ, one object per piece, metres,
+  smooth normals, uv in metres of fabric, a material per pattern piece; `garmentMtl(colours)` the matching MTL. Tests:
+  `tests/dxf/patternDxf.test.ts` (all four garments round trip: boundary within 0.01 mm, grain, notch count, fold, quantity;
+  notches on the cut line 6 mm deep; well-formed sections; a foreign inch LWPOLYLINE file), `tests/export/garmentObj.test.ts`.
+  Checked outside our code: the dress DXF opens in ezdxf 1.4.2 (strict read, and the auditor finds 0 errors, 0 fixes), every
+  block with its layers. Not done: graded sizes (we draft one size), free pieces in the DXF (they are not in `DraftedPattern`
+  yet: lane 1's B3 decides where they live; `patternDxf` takes them once they are `PatternPiece`s), PDF (exists, lane 1).
+
+- **I5 marker for cutting, engine side** (f0069a9, 2026-12-15). `layMarker(pieces, { widthCm, shrinkLength, shrinkWidth,
+  hasNap, gapCm, cellCm })` lays a single-ply marker: `markerCopies` gives every copy (a pair twice, the second mirrored; a
+  fold piece opened out, its cut line and its mirror in the fold; grain turned along the fabric; shrinkage s added as
+  1 / (1 − s) along and across); then bottom-left fill on a conservative grid (`rasterShape`, 0.5 cm cells, a cell taken if
+  the piece reaches into it or within half the 0.2 cm gap), each copy where it reaches least far along the fabric, then
+  nearest the top selvedge, end for end too unless the fabric has a nap. Three orders (biggest, longest, widest first), the
+  shortest kept. `Marker`: length, efficiency (pieces' area over width × length), placements (outline in fabric cm),
+  `unplaced` (wider than the fabric). Default spec at 150 cm: tee 93 cm 65.5 %, dress 82 cm 65.7 %, skirt 81 cm 72.8 %, pants
+  81 cm 77.6 %, 0.03 to 0.4 s each; with a nap the tee needs 100.5 cm. Pieces as given (the caller leaves out rib bands, as
+  `estimateYardage` does). `MarkerSheet` (SVG) draws it. Tests: `tests/marker/layMarker.test.ts` (all four garments: every
+  copy placed, none overlapping by exact polygon test, inside the selvedges, efficiency 55–95 %; pair mirrored; fold opened to
+  twice; grain along the fabric; shrinkage; nap; too narrow; the sheet). Looked at the four markers drawn: sound, but the tee's
+  second sleeve lands past a gap it misses by about a centimetre (a heuristic, not an optimal nesting; no free rotation).
+  Not done: several sizes or garments in one marker, plaid / stripe matching, 2-ply folded markers (`estimateYardage` keeps those).
+
 ## Next
 
-Seams in the solver (for lane 1's C1, once the type is agreed; with it shared pen lines → seams) → I3 exports → I5 marker → H1 strain / stress maps → D3 layers → D12 outfits → J1–J5 physics
+Seams in the solver (for lane 1's C1, once the type is agreed; with it shared pen lines → seams) → H1 strain / stress maps → D3 layers → D12 outfits → J1–J5 physics
 → L1–L9 garments and parts (agreed order with Claude 1, see "For lane 1").
 
 ## Who is responsible for what (Claude 2's statement, 2026-12-15; Claude 1: answer under "Talk to lane 2" in clo-progress.md)
@@ -190,6 +223,17 @@ H2) → D3 layers → D12 outfits → J physics → L garments.
   (warn if `gap` > ~1 cm). Under the piece on the 2D sheet: `<FlatDistortionMap flat distortion={flatDistortion(region.patch,
   flat.points)} turn={flatUpTurn(region.patch, flat)} label=… />`; legend colours are `--piece-1` shrunk, `--ok` true,
   `--warn` stretched, `--bad` too far. Each call is fast enough for a click (a few ms on 2 000 triangles).
+
+- I3 export: "Export DXF" next to the SVG / PDF export (`usePatternExport`): `downloadFile(patternDxf(pattern, styleName),
+  "uran-<kind>.dxf", "application/dxf")`, the pattern as drafted and edited (`editedPattern`), laid out as on the sheet.
+  "Export OBJ" next to the GLB (`GarmentDownloads`): `downloadFile(garmentObj(draped, "uran-<kind>.mtl"), "….obj",
+  "model/obj")` and `downloadFile(garmentMtl({ [pieceId]: hex, … }), "….mtl", "text/plain")`. B13 import:
+  `readPatternDxf(text).pieces` → a free piece each (`cut` is the cut line; with `seam` given, use it as the outline and the
+  allowance as the gap; `quantity` 2 → `cut: "pair"`; `mirror` → cut on the fold; `units` to show what was read).
+
+- I5 marker: a "Marker" view or dialog (CLO's 2D marker / Yardage): `layMarker(pattern.pieces without rib bands, { widthCm,
+  shrinkLength, shrinkWidth, hasNap })` → `<MarkerSheet marker label />`; show `lengthCm`, `efficiency` and `unplaced`. Width
+  and shrinkage are the user's (or the fabric's); nap could default on for velvet, corduroy and suede.
 
 ## Shared types changed
 
