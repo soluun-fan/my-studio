@@ -23,7 +23,9 @@ function drawnEdges(piece: EdgedShape, names: EdgeName[]): DrawnEdge[] {
     const points = segment.kind === "line" ? [from, segment.to] : sampleCubic(from, segment.c1, segment.c2, segment.to, 48);
     from = segment.to;
     if (segment.onFold) continue;
-    const edge = names[k++];
+    // A segment split by an added point (`continues`) is one edge with the part after it: one name for both.
+    const edge = names[k];
+    if (!segment.continues) k++;
     const last = edges.at(-1);
     if (last?.edge.name === edge.name) last.points.push(...points.slice(1));
     else edges.push({ edge, points });

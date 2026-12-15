@@ -1,12 +1,15 @@
 import { fillTemplate } from "@/lib/i18n/fillTemplate";
 import { useDictionary } from "@/lib/i18n/useDictionary";
 import { outlineVertices } from "@/lib/pattern/outlineVertices";
-import type { DraftedPattern, PieceLayout, PieceId, Point, PointMoves } from "@/types/pattern";
+import { outlineSegments } from "@/lib/pattern/outlineSegments";
+import { segmentLength } from "@/lib/pattern/segmentLength";
+import type { DraftedPattern, GarmentSpec, PieceLayout, PieceId, Point } from "@/types/pattern";
+import { pieceOffsetsOf } from "../_features/pieceOffsetsOf";
 import PointHandle from "./PointHandle";
 
 type PointHandlesProps = {
   pattern: DraftedPattern;
-  pointMoves: PointMoves | undefined;
+  spec: GarmentSpec;
   scale: number;
   /** Pieces moved, turned or flipped on the sheet. */
   layout: PieceLayout;
@@ -16,11 +19,16 @@ type PointHandlesProps = {
 const STILL: Point = { x: 0, y: 0 };
 
 /** A grip on every corner of every piece's outline, for CLO's Edit Pattern: drag one to reshape the piece. */
-export default function PointHandles({ pattern, pointMoves, scale, onPointMove, layout }: PointHandlesProps) {
+export default function PointHandles({ pattern, spec, scale, onPointMove, layout }: PointHandlesProps) {
   const t = useDictionary();
-  return pattern.pieces.flatMap((piece) =>
-    outlineVertices(piece).map((vertex, k) => {
-      const offset = pointMoves?.[piece.id]?.[vertex.name];
+  return pattern.pieces.flatMap((piece) => {
+    const offsets = pieceOffsetsOf(spec, piece.id);
+    const segments = outlineSegments(piece);
+    // The lengths of the two edges meeting at a point, read while it is dragged (CLO shows them beside the pointer).
+    const lengthAt = (index: number | null) => (index === null ? null : `${segmentLength(segments[index].from, segments[index].segment).toFixed(1)}`);
+    return outlineVertices(piece).map((vertex, k) => {
+      const offset = offsets[vertex.name];
+      const lengths = [lengthAt(vertex.incoming), lengthAt(vertex.outgoing)].filter(Boolean).join(" · ");
       const label = fillTemplate(t.toolbar.dragPoint, { n: String(k + 1), piece: t.pattern.pieces[piece.id] });
       return (
         <PointHandle
@@ -32,9 +40,10 @@ export default function PointHandles({ pattern, pointMoves, scale, onPointMove, 
           isMoved={Boolean(offset)}
           scale={scale}
           label={label}
+          lengths={`${lengths} cm`}
           onMove={(next) => onPointMove(piece.id, vertex.name, next)}
         />
       );
-    }),
-  );
+    });
+  });
 }

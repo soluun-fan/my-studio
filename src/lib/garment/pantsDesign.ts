@@ -3,6 +3,7 @@ import { crotchHeight } from "@/lib/mannequin/crotchHeight";
 import type { GarmentDesign, GarmentPiece, GarmentSeam } from "@/types/garment";
 import type { Mannequin } from "@/types/mannequin";
 import type { DraftedPattern, GarmentSpec } from "@/types/pattern";
+import { edgeEndIndex } from "@/lib/pattern/edgeEndIndex";
 import { flatLines } from "./flatLines";
 import { patternPieceOf } from "./patternPieceOf";
 import { pieceEdges } from "./pieceEdges";
@@ -17,7 +18,8 @@ const CROTCH_EASE = 0.03;
 /** Trousers: two fronts hang before the legs and two backs behind them, sewn at the sides, inseams and crotch, under an elastic waistband. */
 export function pantsDesign(spec: GarmentSpec, pattern: DraftedPattern, { landmarks, surface }: Mannequin): GarmentDesign {
   // At the waist, or below it when the rise is too short to reach that high.
-  const rise = patternPieceOf(pattern, "pantsFront").outline[3].to.y / 100;
+  const front = patternPieceOf(pattern, "pantsFront").outline;
+  const rise = front[edgeEndIndex(front, 3)].to.y / 100;
   const seamY = Math.min(landmarks.waistY - WAISTBAND_FINISHED_CM / 200, crotchHeight(surface) - CROTCH_EASE + rise);
   const pieces = (["pantsFront", "pantsBack"] as const).flatMap((id) => (["Left", "Right"] as const).map((side): GarmentPiece => {
     const piece = patternPieceOf(pattern, id);
