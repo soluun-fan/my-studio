@@ -13,7 +13,8 @@ type PatternPieceSvgProps = {
   showDimensions: boolean;
   labels: Dictionary["pattern"];
   isSelected?: boolean;
-  onSelect?: () => void;
+  /** `isAdding`: shift was held, to add the piece to the selection or take it away. */
+  onSelect?: (isAdding: boolean) => void;
 };
 
 export default function PatternPieceSvg({ piece, showDimensions, labels, isSelected = false, onSelect }: PatternPieceSvgProps) {
@@ -25,9 +26,9 @@ export default function PatternPieceSvg({ piece, showDimensions, labels, isSelec
         tabIndex: 0,
         "aria-pressed": isSelected,
         "aria-label": pieceLabel(piece, labels.pieces),
-        onClick: onSelect,
+        onClick: (event: React.MouseEvent) => onSelect(event.shiftKey),
         onKeyDown: (event: React.KeyboardEvent) => {
-          if (event.key === "Enter" || event.key === " ") onSelect();
+          if (event.key === "Enter" || event.key === " ") onSelect(event.shiftKey);
         },
         style: { cursor: "pointer", outline: "none" },
       }

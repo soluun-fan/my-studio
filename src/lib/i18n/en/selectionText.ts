@@ -1,6 +1,8 @@
 /** The Property Editor's top section: what is selected, and its properties (plan A6). */
 export const selectionText = {
   title: "Selection",
+  copyName: "{name} copy",
+  count: "{count} pieces",
   garment: "Garment",
   piece: "Piece",
   edge: "Edge",

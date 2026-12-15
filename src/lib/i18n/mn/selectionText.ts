@@ -3,6 +3,8 @@ import type { Dictionary } from "@/types/i18n";
 /** Шинж чанарын засварлагчийн дээд хэсэг: юу сонгогдсон, түүний шинж чанар (A6). */
 export const selectionText: Dictionary["selection"] = {
   title: "Сонголт",
+  copyName: "{name} хуулбар",
+  count: "{count} хэсэг",
   garment: "Хувцас",
   piece: "Хэсэг",
   edge: "Ирмэг",
