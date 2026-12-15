@@ -115,7 +115,7 @@ export class LiveCloth {
   /** The cloth as it is now; the mannequin's points too when its arms have moved since the last frame. */
   frame(): LiveFrame {
     const { cut, spread, mannequin } = this.laid;
-    const view = this.fall ? liveView(cut, this.fall.state) : { positions: Float32Array.from(this.loose), tightness: new Float32Array(cut.looseCount) };
+    const view = this.fall ? liveView(cut, this.fall.state, this.fall.formAt(this.fall.state.elapsed).field) : { positions: Float32Array.from(this.loose), tightness: new Float32Array(cut.looseCount) };
     const arms = this.fall?.armsAt(this.fall.state.elapsed) ?? spread;
     const hasMoved = arms !== this.shownArms;
     this.shownArms = arms;
