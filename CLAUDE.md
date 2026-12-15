@@ -1,5 +1,9 @@
 # CLAUDE.md
 
+> **Current work (branch `clo-workflow`): the CLO studio plan.** Before anything else read `START-HERE.md` (the full brief,
+> rules and prompt), then `docs/research/clo-master-plan.md` (the checklist) and `docs/research/clo-progress.md` (what landed,
+> what is next). "Continue the plan" means: build the next unticked item there.
+
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
 Uran: a parametric sewing-pattern studio with a 2D pattern canvas and a shared 3D garment engine.
