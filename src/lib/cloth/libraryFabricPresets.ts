@@ -21,7 +21,7 @@ export const LIBRARY_FABRIC_PRESETS: Record<LibraryFabric, FabricPreset> = {
   // [27] PES fleece 250 g/m², EMT 7.3 / 29.9 %; too thick for the KES bending tester: bending ≈ [39] weft-knit terry.
   fleece: { construction: "knit", weave: "flannel", gsm: 250, bendingLengthCm: 0.84, weftStiffness: 130, warpStiffness: 500, shearStiffness: 54.2, weftLimit: 1.1, warpLimit: 1.024, damping: 8, roughness: 1, sheen: 1, sheenRoughness: 1, specular: 0.04, anisotropy: 0, bump: 0.0006 },
   // [41] PES warp-knit mesh 128 g/m²; EMT ≈ [31] warp-knit tricot 17.2 / 8.7 %.
-  mesh: { construction: "knit", weave: "knit", gsm: 128, bendingLengthCm: 1.23, weftStiffness: 500, warpStiffness: 320, shearStiffness: 146.3, weftLimit: 1.029, warpLimit: 1.057, damping: 5, roughness: 0.8, sheen: 0.5, sheenRoughness: 0.6, specular: 0.2, anisotropy: 0, bump: 0.0004 },
+  mesh: { construction: "knit", weave: "mesh", gsm: 128, bendingLengthCm: 1.23, weftStiffness: 500, warpStiffness: 320, shearStiffness: 146.3, weftLimit: 1.029, warpLimit: 1.057, damping: 5, roughness: 0.8, sheen: 0.5, sheenRoughness: 0.6, specular: 0.2, anisotropy: 0, bump: 0.0004 },
   // ≈ [7] mulberry silk plain weave 15 g/m², EMT 1.4 / 3.3 %.
   chiffon: { construction: "woven", weave: "crepe", gsm: 15, bendingLengthCm: 1.89, weftStiffness: 4500, warpStiffness: 6000, shearStiffness: 10, weftLimit: 1.011, warpLimit: 1.005, damping: 4, roughness: 0.7, sheen: 0.5, sheenRoughness: 0.6, specular: 0.3, anisotropy: 0, bump: 0.00015 },
   // ≈ [23] PES crepe plain weave 85 g/m², EMT 6.7 / 4.0 %.
@@ -29,7 +29,7 @@ export const LIBRARY_FABRIC_PRESETS: Record<LibraryFabric, FabricPreset> = {
   // [26] PES organza 25 g/m², EMT 2.9 / 1.9 %.
   organza: { construction: "woven", weave: "silk", gsm: 25, bendingLengthCm: 2.76, weftStiffness: 4000, warpStiffness: 3600, shearStiffness: 10.3, weftLimit: 1.006, warpLimit: 1.01, damping: 4, roughness: 0.45, sheen: 0.4, sheenRoughness: 0.4, specular: 0.6, anisotropy: 0.1, bump: 0.0001 },
   // [30] PA warp-knit tulle 10 g/m², EMT 1.4 / 27.5 %.
-  tulle: { construction: "net", weave: "silk", gsm: 10, bendingLengthCm: 4.19, weftStiffness: 35, warpStiffness: 3000, shearStiffness: 219.5, weftLimit: 1.092, warpLimit: 1.005, damping: 4, roughness: 0.6, sheen: 0.3, sheenRoughness: 0.5, specular: 0.4, anisotropy: 0, bump: 0.0001 },
+  tulle: { construction: "net", weave: "net", gsm: 10, bendingLengthCm: 4.19, weftStiffness: 35, warpStiffness: 3000, shearStiffness: 219.5, weftLimit: 1.092, warpLimit: 1.005, damping: 4, roughness: 0.6, sheen: 0.3, sheenRoughness: 0.5, specular: 0.4, anisotropy: 0, bump: 0.0001 },
   // ≈ [9] tussah silk 80 g/m² (a charmeuse's weight, silk fibre), EMT 5.1 / 0.7 %.
   charmeuse: { construction: "woven", weave: "satin", gsm: 80, bendingLengthCm: 1.28, weftStiffness: 10000, warpStiffness: 4500, shearStiffness: 80, weftLimit: 1.002, warpLimit: 1.017, damping: 4, roughness: 0.35, sheen: 0.35, sheenRoughness: 0.3, specular: 0.9, anisotropy: 0.5, bump: 0.00008 },
   // [34] wool herringbone suit fabric 232 g/m²; EMT ≈ [5] wool gabardine 4.6 / 5.7 %.
@@ -37,9 +37,9 @@ export const LIBRARY_FABRIC_PRESETS: Record<LibraryFabric, FabricPreset> = {
   // [1] cotton 3/1 twill denim 380 g/m² (≈ 11 oz/yd²), EMT 11.7 / 5.9 %.
   denimHeavy: { construction: "woven", weave: "twill", gsm: 380, bendingLengthCm: 1.91, weftStiffness: 3000, warpStiffness: 1800, shearStiffness: 102, weftLimit: 1.02, warpLimit: 1.039, damping: 9, roughness: 0.95, sheen: 0.45, sheenRoughness: 0.8, specular: 0.12, anisotropy: 0, bump: 0.001 },
   // [3] cotton cord (velveteen) 330 g/m², EMT 4.4 / 6.4 %.
-  corduroy: { construction: "woven", weave: "flannel", gsm: 330, bendingLengthCm: 1.67, weftStiffness: 2000, warpStiffness: 3000, shearStiffness: 82, weftLimit: 1.021, warpLimit: 1.015, damping: 9, roughness: 0.95, sheen: 0.9, sheenRoughness: 0.8, specular: 0.08, anisotropy: 0, bump: 0.0009 },
+  corduroy: { construction: "woven", weave: "corduroy", gsm: 330, bendingLengthCm: 1.67, weftStiffness: 2000, warpStiffness: 3000, shearStiffness: 82, weftLimit: 1.021, warpLimit: 1.015, damping: 9, roughness: 0.95, sheen: 0.9, sheenRoughness: 0.8, specular: 0.08, anisotropy: 0, bump: 0.0009 },
   // [15] CO/CMD velvet 300 g/m², EMT 1.9 / 4.6 %.
-  velvet: { construction: "woven", weave: "flannel", gsm: 300, bendingLengthCm: 1.75, weftStiffness: 1000, warpStiffness: 2000, shearStiffness: 58, weftLimit: 1.015, warpLimit: 1.006, damping: 9, roughness: 0.9, sheen: 1, sheenRoughness: 0.5, specular: 0.05, anisotropy: 0, bump: 0.0004 },
+  velvet: { construction: "woven", weave: "velvet", gsm: 300, bendingLengthCm: 1.75, weftStiffness: 1000, warpStiffness: 2000, shearStiffness: 58, weftLimit: 1.015, warpLimit: 1.006, damping: 9, roughness: 0.9, sheen: 1, sheenRoughness: 0.5, specular: 0.05, anisotropy: 0, bump: 0.0004 },
   // ≈ [32] garment leather 815 g/m² (suede is leather with its nap raised), EMT 3.5 / 8.1 %.
   suede: { construction: "nonwoven", weave: "suede", gsm: 815, bendingLengthCm: 3.32, weftStiffness: 2400, warpStiffness: 3000, shearStiffness: 1792.9, weftLimit: 1.027, warpLimit: 1.012, damping: 10, roughness: 1, sheen: 0.9, sheenRoughness: 0.9, specular: 0.03, anisotropy: 0, bump: 0.0003 },
   // ≈ [18] PA/PU-coated plain weave 90 g/m² (polyurethane-coated cloth), EMT 1.1 / 1.1 %.

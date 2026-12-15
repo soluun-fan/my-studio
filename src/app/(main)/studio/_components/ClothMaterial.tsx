@@ -1,4 +1,5 @@
 import { Color, DoubleSide } from "three";
+import { SHEER_OPACITY } from "@/lib/cloth/sheerOpacity";
 import type { FabricPreset, FabricTextures } from "@/types/fabric";
 import { drawClothDetail } from "../_features/drawClothDetail";
 import { drawUnevenDye } from "../_features/drawUnevenDye";
@@ -14,11 +15,16 @@ type ClothMaterialProps = { fabric: FabricPreset; textures: FabricTextures; isBa
 const MATTE_IOR = 1.5;
 const GLOSS = 0.35;
 
-/** How a fabric looks in the light: its woven texture, the sheen of its fibres, and its seams and edges. */
+/**
+ * How a fabric looks in the light: its woven texture, the sheen of its fibres, and its seams and edges. A sheer fabric lets the
+ * body show through (`SHEER_OPACITY`); a net's holes are in its colour map's alpha. See-through cloth does not hide what is behind it.
+ */
 export default function ClothMaterial({ fabric, textures: shared, isBand, textureScale = 1 }: ClothMaterialProps) {
   const textures = useScaledTextures(shared, textureScale);
   // Fibres scatter a paler, softer version of the dye at grazing angles (the rim of a fold), not a mirror highlight.
   const sheenTint = new Color(textures.hex).lerp(new Color("#ffffff"), 0.3).getStyle();
+  const opacity = textures.fabric ? (SHEER_OPACITY[textures.fabric] ?? 1) : 1;
+  const isSeeThrough = opacity < 1 || textures.weave === "net" || textures.weave === "mesh";
   return (
     <meshPhysicalMaterial
       key={textures.weave}
@@ -37,6 +43,9 @@ export default function ClothMaterial({ fabric, textures: shared, isBand, textur
       anisotropy={fabric.anisotropy}
       bumpScale={isBand ? 0.0003 : fabric.bump}
       side={DoubleSide}
+      transparent={isSeeThrough}
+      opacity={opacity}
+      depthWrite={!isSeeThrough}
     />
   );
 }
