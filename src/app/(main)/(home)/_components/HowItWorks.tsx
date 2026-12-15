@@ -1,37 +1,62 @@
+import Image from "next/image";
+import { DEFAULT_SPEC, STYLE_PRESETS } from "@/lib/constants";
 import type { Dictionary } from "@/types/i18n";
-import ScissorsIcon from "./illustrations/ScissorsIcon";
-import Sticker from "./illustrations/Sticker";
-import TapeMeasureIcon from "./illustrations/TapeMeasureIcon";
-import TeeIcon from "./illustrations/TeeIcon";
-import SectionHeading from "./SectionHeading";
+import HowStepText from "./HowStepText";
+import PatternThumbnail from "./PatternThumbnail";
+import PhotoPatternCard from "./PhotoPatternCard";
+import Reveal from "./Reveal";
 
-const ICONS = [TeeIcon, TapeMeasureIcon, ScissorsIcon];
-const TILTS = ["-rotate-6", "rotate-3", "-rotate-3"];
+type HowItWorksProps = {
+  text: Dictionary["home"]["how"];
+  photoText: Dictionary["photo"];
+  presetText: Dictionary["studio"]["presets"];
+  patternText: Dictionary["pattern"];
+};
 
-export default function HowItWorks({ text }: { text: Dictionary["home"]["how"] }) {
+/**
+ * Create → Fit → Generate on ivory paper. Each step shows the real thing: the working photo/description form, a tee
+ * sewn in 3D, and the pattern actually drafted for the default measurements.
+ */
+export default function HowItWorks({ text, photoText, presetText, patternText }: HowItWorksProps) {
+  const [create, fit, generate] = text.steps;
+  const examples = STYLE_PRESETS.map((preset) => ({ href: `/studio?model=${preset.slug}`, label: presetText[preset.slug].label }));
+
   return (
-    <section id="how" className="mx-auto max-w-[1280px] scroll-mt-20 px-4 py-20 sm:px-8">
-      <SectionHeading title={text.title} lead={text.lead} align="center" />
-      <ol className="relative mt-14 grid gap-10 md:grid-cols-3 md:gap-6">
-        <span aria-hidden className="absolute top-14 right-[16%] left-[16%] hidden border-t-2 border-dashed border-line-strong md:block" />
-        {text.steps.map((step, index) => {
-          const Icon = ICONS[index] ?? TeeIcon;
-          return (
-            <li key={step.title} className="relative flex flex-col items-center text-center">
-              <span className="relative flex size-28 items-center justify-center rounded-full border-2 border-dashed border-line-strong bg-surface/60 backdrop-blur">
-                <Sticker className={TILTS[index]}>
-                  <Icon className="size-16" />
-                </Sticker>
-                <span className="absolute -top-1 -right-1 flex size-7 items-center justify-center rounded-full border-2 border-app bg-accent text-[12px] font-bold text-accent-ink tabular-nums">
-                  {index + 1}
-                </span>
-              </span>
-              <h3 className="mt-5 text-[17px] font-semibold text-ink">{step.title}</h3>
-              <p className="mt-2 max-w-[19rem] text-[14px] leading-relaxed text-ink-2">{step.text}</p>
-            </li>
-          );
-        })}
-      </ol>
+    <section id="how" className="scroll-mt-16 bg-ivory text-ink-black">
+      <div className="mx-auto max-w-[1440px] px-5 py-24 sm:px-8 sm:py-36">
+        <Reveal>
+          <p className="text-[11.5px] font-semibold tracking-[0.28em] text-ink-black/45 uppercase">{text.eyebrow}</p>
+          <h2 className="mt-4 text-[44px] leading-[1] font-semibold tracking-[-0.045em] sm:text-[88px]">{text.title}</h2>
+        </Reveal>
+
+        <div className="mt-20 grid items-center gap-12 border-t border-ink-black/10 pt-16 lg:grid-cols-12 lg:gap-16">
+          <Reveal className="lg:col-span-5">
+            <HowStepText step={create} />
+          </Reveal>
+          <Reveal className="uran light landing-accent lg:col-span-7" delayMs={120}>
+            <PhotoPatternCard text={photoText} examples={examples} />
+          </Reveal>
+        </div>
+
+        <div className="mt-24 grid gap-16 border-t border-ink-black/10 pt-16 md:grid-cols-2 md:gap-10">
+          <Reveal>
+            <div className="relative aspect-[4/5] overflow-hidden bg-ink-black">
+              <Image src="/home/tee-form.jpg" alt={text.fitImageAlt} fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
+            </div>
+            <div className="mt-8">
+              <HowStepText step={fit} />
+            </div>
+          </Reveal>
+          <Reveal delayMs={120}>
+            <div className="uran light flex aspect-[4/5] items-center justify-center border border-ink-black/10 bg-white p-8 sm:p-12">
+              <PatternThumbnail spec={DEFAULT_SPEC} label={text.patternLabel} labels={patternText} />
+            </div>
+            <div className="mt-8">
+              <HowStepText step={generate} />
+            </div>
+          </Reveal>
+        </div>
+      </div>
     </section>
   );
 }
