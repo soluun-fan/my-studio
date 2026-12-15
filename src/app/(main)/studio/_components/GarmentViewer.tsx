@@ -16,6 +16,7 @@ import type { MannequinMesh } from "@/types/mannequin";
 import type { GarmentSpec, PieceId } from "@/types/pattern";
 import { cameraPosition } from "../_features/cameraPosition";
 import { garmentFrame } from "../_features/garmentFrame";
+import { handlesFirst } from "../_features/handlesFirst";
 import type { LiveClothLink } from "../_features/LiveClothLink";
 import { useFabricTextures } from "../_features/useFabricTextures";
 import { usePieceTextures } from "../_features/usePieceTextures";
@@ -24,6 +25,7 @@ import DepthShading from "./DepthShading";
 import PictureFrame from "./PictureFrame";
 import Turntable from "./Turntable";
 import GarmentModel from "./GarmentModel";
+import JointHandles from "./JointHandles";
 import UnderGarmentModel from "./UnderGarmentModel";
 import LiveGarment from "./LiveGarment";
 import MannequinModel from "./MannequinModel";
@@ -37,6 +39,8 @@ type GarmentViewerProps = {
   live: LiveClothLink | null;
   /** Live cloth let go of stays pinned there. */
   isPinning: boolean;
+  /** While posing, the arms' joints show through the cloth and are dragged to pose them. */
+  posing: { armPose: MannequinSettings["armPose"]; onPose: (armPose: NonNullable<MannequinSettings["armPose"]>) => void } | null;
   /** Pieces cut from another fabric than `material`. */
   pieceFabrics?: PieceFabrics;
   /** Their fabrics' own colours (#rrggbb). */
@@ -94,6 +98,7 @@ export default function GarmentViewer(props: GarmentViewerProps) {
       dpr={[1, 2]}
       camera={{ position: cameraPosition("front", centerY), fov: VIEWER.fov, near: 0.008, far: 20 }}
       gl={{ antialias: true, preserveDrawingBuffer: false, toneMapping: NeutralToneMapping }}
+      events={handlesFirst}
     >
       <StudioLights />
       {props.isFilming && <Turntable controls={controls} onDone={props.onFilmed} />}
@@ -102,6 +107,7 @@ export default function GarmentViewer(props: GarmentViewerProps) {
       {!props.isExploded && !props.fitMap && <DepthShading />}
 
       {body && display !== "none" && <MannequinModel key={live ? "live" : "still"} mesh={body} live={live} gender={gender} look={props.look} />}
+      {props.posing && body && <JointHandles arms={body.arms} armPose={props.posing.armPose} controls={controls} onPose={props.posing.onPose} />}
       {live && cloth && rib && <LiveGarment link={live} cloth={cloth} rib={rib} pieceTextures={pieceTextures} isTightnessShown={props.fitMap !== null} isPinning={props.isPinning} />}
       {!live && garment && cloth && rib && (
         <GarmentModel

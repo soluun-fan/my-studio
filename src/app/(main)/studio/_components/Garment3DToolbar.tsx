@@ -1,4 +1,4 @@
-import { Hand, Pin, PinOff, Play, RotateCcw, Square } from "lucide-react";
+import { Hand, PersonStanding, Pin, PinOff, Play, RotateCcw, Square } from "lucide-react";
 import ToolButton from "@/components/workspace/ToolButton";
 import ToolDivider from "@/components/workspace/ToolDivider";
 import { useDictionary } from "@/lib/i18n/useDictionary";
@@ -13,9 +13,11 @@ type Garment3DToolbarProps = {
   onStop: () => void;
   onPinning: (isPinning: boolean) => void;
   onUnpin: () => void;
+  /** Posing the avatar's arms by their joints; `canPose` when it has arms. */
+  posing: { isOn: boolean; canPose: boolean; onToggle: () => void };
 };
 
-/** The 3D window's tools, as CLO's: simulate, then what the hand does to the cloth (pull it, or pin it), then remove pins. */
+/** The 3D window's tools, as CLO's: simulate, then what the hand does to the cloth (pull it, or pin it), then remove pins; and posing the avatar. */
 export default function Garment3DToolbar(props: Garment3DToolbarProps) {
   const t = useDictionary().toolbar;
   const hint = (label: string) => (props.isRunning ? label : `${label} · ${t.needsSimulate}`);
@@ -41,6 +43,10 @@ export default function Garment3DToolbar(props: Garment3DToolbarProps) {
       </ToolButton>
       <ToolButton label={t.unpin} disabled={!props.isRunning} onClick={props.onUnpin}>
         <PinOff className="size-4" aria-hidden />
+      </ToolButton>
+      <ToolDivider />
+      <ToolButton label={props.posing.canPose ? t.pose : t.needsArms} shortcut="E" isActive={props.posing.isOn} disabled={!props.posing.canPose} onClick={props.posing.onToggle}>
+        <PersonStanding className="size-4" aria-hidden />
       </ToolButton>
     </WindowToolbar>
   );
