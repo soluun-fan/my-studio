@@ -37,7 +37,7 @@ The engine has automated tests in `tests/drape`, `tests/garment` and `tests/clot
   Tee, dress, skirt and trousers share the same solver. External seams weld; internal dart stitches retain the folded intake.
 - **Stage 3:** `construction.ts` describes internal darts, signed folds and band stays; unequal seams match arc fractions.
   `/studio?construction=ruffle` demonstrates real front/back panels, four darts, flared sleeves, a stayed band and gathered strip.
-  The header and Style panel link to it. It is a construction study, not a fit-validated or exportable pattern.
+  The Help menu and Style panel link to it. It is a construction study, not a fit-validated or exportable pattern.
   `solveBandContact` alternates stay and body constraints; never lock body-contact vertices for the grain stretch limit.
   That experiment diverged beside the ruffle band. `hashTriangles` now rejects nonfinite or excessively large triangles promptly.
 - **Mannequin:** `buildMannequin` and `clothFormOf` use the same fitted body surface for display and collision. A body's
@@ -62,6 +62,10 @@ The engine has automated tests in `tests/drape`, `tests/garment` and `tests/clot
 - **Undo and project file** (CLO plan A1–A2): `useStudioHistory` keeps one undo history over `StudioSnapshot` (everything
   the user edits; one step per pointer press or key burst, `currentGesture`). New editable state goes into `StudioSnapshot`, its
   restore, and `projectFileSchema`/`projectFileOf`/`snapshotOfProject` (raise `PROJECT_FILE.version` if the file's shape changes).
+- **Menus and shortcuts** (A3): every menu after File/Edit is the catalogue `STUDIO_MENUS` (ids in `types/studioCommands.ts`,
+  labels in `menuText.ts`). A window offers a command with `useRegisterCommands` (see `useGarmentCommands`, `usePatternCommands`,
+  `useWorkspaceCommands`); unregistered ones show greyed. Single-key shortcuts run only through the catalogue (`useMenuShortcuts`):
+  a new tool adds its id, entry and labels, then registers itself.
 - **Photo reading** (`docs/photo-to-3d.md`): `/api/analyse-tee-photo` (`src/lib/ai/`) asks the first reader that answers (Claude →
   Gemini free tier → Groq free plan → local Ollama, each only with its key; `photoReaders`, `readWithFallback`) for style choices only, never geometry. Colours, plain or printed and a second colour with where it sits
   (`photoColours`, `photoPalette`) and lengths come from pixels in the browser

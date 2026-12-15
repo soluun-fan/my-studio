@@ -6,12 +6,9 @@ export const studioText = {
   header: { back: "Home", light: "Light", dark: "Dark", svg: "Download SVG (1:1)", print: "Print", view3d: "3D", viewPattern: "Pattern", viewSplit: "Both" },
   a11y: { patternPieces: "Sewing pattern pieces: front, back, sleeve and neckband", tabs: "Studio panels", loading: "Loading", viewMode: "View", menu: "Menu", dragHem: "Drag the hem up or down to change: {name}" },
   menus: {
-    project: "Project",
     view: "View",
-    export: "Export",
     home: "Back to home",
     dressStudio: "Open the dress studio",
-    darkTheme: "Dark theme",
     exportSvg: "Export SVG (1:1)",
     printPdf: "Print tiled PDF",
   },

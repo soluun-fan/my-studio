@@ -20,8 +20,8 @@ export default function MenuBar({
   right,
 }: MenuBarProps) {
   return (
-    <header className="flex h-10 shrink-0 items-center justify-between gap-2 border-b border-line bg-app px-2 md:grid md:grid-cols-[1fr_auto_1fr] md:gap-3">
-      <div className="flex min-w-0 items-center gap-1">
+    <header className="flex h-10 shrink-0 items-center justify-between gap-2 border-b border-line bg-app px-2 md:gap-3">
+      <div className="flex min-w-0 items-center gap-1 md:shrink-0">
         {brand}
         <nav className="hidden items-center md:flex" aria-label={label}>
           {menus.map((menu) => (
@@ -29,8 +29,8 @@ export default function MenuBar({
           ))}
         </nav>
       </div>
-      <div className="flex justify-center">{center}</div>
-      <div className="flex items-center justify-end gap-2">{right}</div>
+      <div className="flex shrink-0 justify-center">{center}</div>
+      <div className="flex items-center justify-end gap-2 md:flex-1">{right}</div>
     </header>
   );
 }
