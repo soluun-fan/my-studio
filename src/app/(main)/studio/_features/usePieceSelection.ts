@@ -25,6 +25,9 @@ export function usePieceSelection() {
     if (!isAdding) return selectAll([piece]);
     selectAll(selectedPieces.includes(piece) ? selectedPieces.filter((id) => id !== piece) : [...selectedPieces, piece]);
   };
+  // A box or lasso on the 2D sheet: those pieces, or (Shift) the selection with them added.
+  const pickPieces = (pieces: ClothPieceId[], isAdding: boolean) =>
+    selectAll(isAdding ? [...selectedPieces.filter((id) => !pieces.includes(id)), ...pieces] : pieces);
   const clickGarmentPiece = (piece: ClothPieceId) => {
     selectPiece(piece);
     setIsExploded((exploded) => !exploded);
@@ -35,5 +38,5 @@ export function usePieceSelection() {
   };
   const toggleExploded = () => setIsExploded((exploded) => !exploded);
 
-  return { selectedPiece, selectedPieces, pickedEdge, isExploded, selectPiece, selectAll, pickEdge, clickGarmentPiece, toggleExploded };
+  return { selectedPiece, selectedPieces, pickedEdge, isExploded, selectPiece, selectAll, pickPieces, pickEdge, clickGarmentPiece, toggleExploded };
 }

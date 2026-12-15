@@ -131,7 +131,7 @@ export default function StudioWorkspace({ initialSpec, initialPrompt, initialLoo
               isHidden={viewMode === "3d"}
               view={canvasView}
               selectedPiece={selection.selectedPiece} flags={flags.flags} edge={{ picked: selection.pickedEdge, onPick: selection.pickEdge }}
-              onSelectPiece={selection.selectPiece} selectedPieces={selection.selectedPieces}
+              onSelectPiece={selection.selectPiece} selectedPieces={selection.selectedPieces} onPickPieces={selection.pickPieces}
             />
             {reference}
             {details && <PieceDetailPanel details={details} onClose={() => selection.selectPiece(null)} />}
