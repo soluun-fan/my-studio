@@ -28,6 +28,7 @@ export type GarmentSpec = {
   style: StyleOptions;
   /** Outline points moved by hand in the 2D pattern, kept over the draft (`PointMoves`). */
   pointMoves?: PointMoves;
+  /** Pieces drawn by hand (`FreePiece`, at most 24, checked by `freePiecesSchema`). */ freePieces?: import("./freePiece").FreePiece[];
   /** Pieces scaled by hand (CLO's Transform Pattern), 1 = as drafted; applied with the point moves, so 3D is cut from them. */
   pieceScales?: Partial<Record<PieceId, number>>;
 };
