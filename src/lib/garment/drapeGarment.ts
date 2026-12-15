@@ -1,4 +1,5 @@
 import { tunedFabric } from "@/lib/cloth/tunedFabric";
+import { clothStrainStress } from "@/lib/drape/clothStrainStress";
 import { clothTightness } from "@/lib/drape/clothTightness";
 import { contactPressure } from "@/lib/drape/contactPressure";
 import { grainStretch } from "@/lib/drape/grainStretch";
@@ -22,7 +23,7 @@ const remembered = new Map<string, { parts: DrapedPart[]; worn: WornCloth }>();
 function drapeOn(request: DrapeRequest, wearer: MannequinRequest, worn?: WornCloth, beat?: () => void) {
   const { design, positions: coarse } = settleGarment(request, beat, worn);
   const { cut, state, form } = refineDrape(sewnGarmentOf(request.spec, wearer, request.construction, worn), coarse, wearer, { main: tunedFabric(request.fabric, request.tuning), pieces: request.pieceFabrics }, undefined, undefined, beat);
-  const pressure = contactPressure(state, form), { across, limit } = grainStretch(state);
+  const pressure = contactPressure(state, form), { across, limit } = grainStretch(state), { strain, stress } = clothStrainStress(state);
   const parts: DrapedPart[] = drapedParts(design, cut, state.positions, clothTightness(state)).map((part, k) => ({
     ...part,
     position: rounded(part.position),
@@ -33,6 +34,8 @@ function drapeOn(request: DrapeRequest, wearer: MannequinRequest, worn?: WornClo
       stretch: Array.from(cut.panels[k].particleOf, (v) => Math.round(across[v] * 1000) / 1000),
       limit: Array.from(cut.panels[k].particleOf, (v) => Math.round(limit[v] * 100) / 100),
       pressure: Array.from(cut.panels[k].particleOf, (v) => Math.round(pressure[v])),
+      strain: Array.from(cut.panels[k].particleOf, (v) => Math.round(strain[v] * 1000) / 1000),
+      stress: Array.from(cut.panels[k].particleOf, (v) => Math.round(stress[v] * 10) / 10),
     },
     trim: { ...part.trim, lines: rounded(part.trim.lines) },
     stitches: part.stitches.map(rounded),
