@@ -16,6 +16,8 @@ export type SelfContact = {
   ringList: Uint32Array;
   /** How many of each row are direct neighbours; they come first. */
   ringNearest: Uint32Array;
+  /** Each particle's layer and extra thickness (D3): absent, every pair is held apart on the side it was on. */
+  layers?: import("./layers").ClothLayers;
   /** Closest a point may come to another part of the cloth (m): about two fabric thicknesses. */
   distance: number;
   /** Parts of the cloth this near each other (m) are listed in `near`. */

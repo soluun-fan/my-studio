@@ -57,8 +57,11 @@ export function createDrapeState(mesh: DrapeMesh, fabric: FabricPreset, threads?
   const inverseMass = mass.map((m) => (m > 0 ? 1 / m : 0));
   const rings = meshRings(touchable, count, ringDepth(corners, Boolean(threads ?? mesh.stitches)), threads ?? mesh.stitches);
   const edges = meshEdges(touchable);
+  // Layers (D3): worn cloth underneath is layer 0 with no extra thickness. Thicker pieces look farther round them.
+  const clothLayers = mesh.contactLayers && { layer: Int8Array.from({ length: count }, (_, v) => mesh.contactLayers?.layer[v] ?? 0), extra: Float64Array.from({ length: count }, (_, v) => mesh.contactLayers?.extra[v] ?? 0) };
+  const reach = CONTACT_REACH + 2 * (clothLayers ? clothLayers.extra.reduce((most, value) => Math.max(most, value), 0) : 0);
   const contact = {
-    triangles: touchable, own, ringStart: rings.start, ringList: rings.list, ringNearest: rings.nearest, distance: CONTACT_DISTANCE, reach: CONTACT_REACH, cellSize: CONTACT_CELL,
+    triangles: touchable, own, ringStart: rings.start, ringList: rings.list, ringNearest: rings.nearest, distance: CONTACT_DISTANCE, reach, cellSize: CONTACT_CELL, ...(clothLayers ? { layers: clothLayers } : {}),
     cellStart: new Uint32Array(HASH_SIZE + 1), entries: new Uint32Array(touchable.length * 4),
     boxes: new Int32Array(touchable.length * 2), mark: new Int32Array(count).fill(-1),
     near: nearLists(count, edges.a.length, touchable.length / 3),

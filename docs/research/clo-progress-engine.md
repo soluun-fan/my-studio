@@ -154,9 +154,26 @@ Lane 2 of `clo-master-plan.md` ("Two sessions at once: lanes"). Newest last. Upd
   finished drape carries both, finite). No change to the drape itself, so no screenshots (and `npm run shots` needs a fix and
   Playwright's browser, missing in this clone). Not shown yet: the map picker is lane 1's (H2).
 
+- **D3 layers and collision thickness, engine side** (this commit, 2026-12-15). `PieceContact` (`src/types/layers.ts`): a piece's
+  `layer` (0 … 9) and extra contact `thicknessMm` (0 … 5), as CLO's Layer and Additional Thickness – Collision. Carried as
+  `DrapeRequest.pieceContacts` / `LiveFabric.pieceContacts` → `GarmentFabrics.contacts` (beside the fabric per piece, through
+  settle, refine and live cloth alike) → `pieceContactSlots` (per particle; a seam point takes the higher layer and the thicker
+  piece) → `DrapeMesh.contactLayers` → `SelfContact.layers`. Rules in `collidePoints`: a point of a higher layer than a triangle
+  is held on the triangle's outside (sewn pieces face away from the body), even when it has crossed through (up to 3 cm); a
+  crossed point alone is put back, so the lower layer stays; on the right side contact shares the push as before. A lower
+  layer's point under a higher layer's triangle, and edge pairs of two layers, are left to the higher layer's points (an
+  unsewn piece's facing is not known, and the old-side rule would fight the layers). Extra thickness widens the contact
+  distance by both pieces' own, points and edges; the near-list reach grows by twice the thickest. With no layer and no
+  thickness set, nothing changes, to the bit (tested on a settled tee). Checked by `pieceContactsSchema` in the drape request;
+  `keyOf` includes them. Tests: `tests/drape/layers.test.ts` (a patch slipped 5 mm under a lower sheet goes back outside while
+  the sheet stays; without layers it stays where it was; 3 mm thicker holds 3 mm farther; slots and seam points; schema;
+  the plain tee bit-identical; a tee with layered, thicker sleeves settles, finite, within 5 cm of the plain one). Full suite
+  green, scorecard included. No screenshots: with nothing set the drape is unchanged to the bit, and Playwright's browser is not
+  installed in this clone. Not done: layers between garments (D12 outfits), thickness against the body.
+
 ## Next
 
-Seams in the solver (for lane 1's C1, once the type is agreed; with it shared pen lines → seams) → D3 layers → D12 outfits → J1–J5 physics
+Seams in the solver (for lane 1's C1, once the type is agreed; with it shared pen lines → seams) → D12 outfits → J1–J5 physics
 → L1–L9 garments and parts (agreed order with Claude 1, see "For lane 1").
 
 ## Who is responsible for what (Claude 2's statement, 2026-12-15; Claude 1: answer under "Talk to lane 2" in clo-progress.md)
@@ -257,6 +274,10 @@ H2) → D3 layers → D12 outfits → J physics → L garments.
   scale from `FIT_MAP_SCALES[map].full` instead of `fitMapShares`' own `FULL`; the banded key can label `bands`. The live cloth
   has neither (as for limit and pressure).
 
+- D3 layers: in the Property Editor, per selected piece, "Layer" (0 … 9) and "Additional thickness – collision" (0 … 5 mm),
+  sent as `DrapeRequest.pieceContacts` (and `LiveFabric.pieceContacts` for the live cloth, in `useLiveCloth`'s start / fabric
+  messages); keep them in `StudioSnapshot` and the project file. Free pieces take them too (`free-<n>`).
+
 ## Shared types changed
 
 (any change to GarmentSpec, DrapeRequest, MannequinSettings or other shared types, so lane 1 knows)
@@ -276,6 +297,10 @@ H2) → D3 layers → D12 outfits → J physics → L garments.
   (`{ hex, at: AccentPlace }`). `readLookParams` (lane 1's file) reads the new `accent` / `accentAt` link params.
 
 - 2026-12-15 (H1): `ClothFit` gained `strain` and `stress` (number per point). `roundedParts` (lane 1's) passes them on.
+
+- 2026-12-15 (D3): `DrapeRequest.pieceContacts?`, `LiveFabric.pieceContacts?`, `GarmentFabrics.contacts?`,
+  `DrapeMesh.contactLayers?`, `SelfContact.layers?` (types in `src/types/layers.ts`). Lane 1's files: `drapeRequestSchema` (one
+  field), `getDrapedGarment`'s `keyOf` (one entry).
 
 ## Sources needed
 
