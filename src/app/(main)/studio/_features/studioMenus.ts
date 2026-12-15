@@ -8,6 +8,9 @@ export const STUDIO_MENUS: { key: StudioMenuKey; entries: StudioMenuEntry[] }[] 
   { key: "pattern2d", entries: [
     { id: "tool.select" }, { id: "tool.edit", shortcut: "Z" }, { id: "tool.transform", shortcut: "A" }, { id: "tool.curvePoint", shortcut: "V" },
     { id: "tool.addPoint", shortcut: "X" }, { id: "points.reset" },
+    { id: "select.all", shortcut: "Ctrl+A", separatorBefore: true }, { id: "select.none", shortcut: "Esc" }, { id: "piece.copy", shortcut: "Ctrl+C" },
+    { id: "piece.paste", shortcut: "Ctrl+V" }, { id: "piece.pasteMirror", shortcut: "Ctrl+Shift+V" }, { id: "piece.duplicate", shortcut: "Ctrl+D" },
+    { id: "piece.delete", shortcut: "Del" },
     { id: "tool.polygon", shortcut: "H", separatorBefore: true }, { id: "tool.rectangle", shortcut: "S" }, { id: "tool.ellipse" },
     { id: "tool.internalLine", shortcut: "G" }, { id: "tool.dart" }, { id: "tool.notch" },
     { id: "pattern.seamAllowance", separatorBefore: true }, { id: "pattern.symmetric" }, { id: "pattern.slashSpread" }, { id: "pattern.pleats" },
@@ -19,7 +22,7 @@ export const STUDIO_MENUS: { key: StudioMenuKey; entries: StudioMenuEntry[] }[] 
   { key: "garment3d", entries: [
     { id: "sim.toggle", shortcut: "Space" }, { id: "sim.quality" },
     { id: "tool.move", shortcut: "Q", separatorBefore: true }, { id: "tool.pin", shortcut: "W" }, { id: "pins.remove" }, { id: "tool.foldArrange" },
-    { id: "tool.tack" }, { id: "garment.measure" }, { id: "arrange.reset" }, { id: "tool.pen3d", separatorBefore: true }, { id: "pen.flatten" },
+    { id: "tool.tack" }, { id: "garment.measure" }, { id: "garment.ease" }, { id: "arrange.reset" }, { id: "tool.pen3d", separatorBefore: true }, { id: "pen.flatten" },
     { id: "piece.freeze", separatorBefore: true }, { id: "piece.deactivate" }, { id: "piece.solidify" }, { id: "piece.strengthen" },
     { id: "piece.hide" }, { id: "piece.layer" },
     { id: "view.front", shortcut: "1", separatorBefore: true }, { id: "view.side", shortcut: "3" }, { id: "view.back", shortcut: "2" },

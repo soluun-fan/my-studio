@@ -46,7 +46,8 @@ type PatternCanvasProps = {
   message: ExportMessageKey | null;
   isHidden: boolean;
   selectedPiece: ClothPieceId | null;
-  onSelectPiece: (piece: ClothPieceId) => void;
+  onSelectPiece: (piece: ClothPieceId, isAdding?: boolean) => void;
+  selectedPieces: ClothPieceId[];
   view: {
     zoom: number;
     showDimensions: boolean;
@@ -88,7 +89,7 @@ export default function PatternCanvas(props: PatternCanvasProps) {
       <div ref={setViewport} className="dot-grid flex-1 overflow-auto">
         <div className="flex min-h-full w-max min-w-full items-center px-6 pt-16 pb-20">
           <PatternSheet pattern={pattern} spec={props.spec} layout={props.layout.pieces} tool={tool} scale={scale} showDimensions={view.showDimensions}
-            svgRef={svgRef} selectedPiece={selectedPiece} onSelectPiece={onSelectPiece} onPlace={props.layout.onPlace}
+            svgRef={svgRef} selectedPiece={selectedPiece} selectedPieces={props.selectedPieces} onSelectPiece={onSelectPiece} onPlace={props.layout.onPlace}
             onPointMove={props.points.onMove} onAddPoint={props.points.onAdd} onShape={props.points.onShape} onMeasurement={props.onMeasurement} segment={{ picked: segment, onPick: setSegment }} draw={drawTool ? { tool: drawTool, ...draw } : null} flags={props.flags} />
         </div>
       </div>

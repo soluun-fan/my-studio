@@ -8,8 +8,8 @@ import type { PieceFlags } from "@/types/pieceFlags";
 
 type PieceListProps = {
   pieces: { id: ClothPieceId; name?: string }[];
-  selected: ClothPieceId | null;
-  onSelect: (piece: ClothPieceId) => void;
+  selected: ClothPieceId[];
+  onSelect: (piece: ClothPieceId, isAdding: boolean) => void;
   flags: PieceFlags;
   onHide: (piece: ClothPieceId) => void;
   onLock: (piece: ClothPieceId) => void;
@@ -25,14 +25,14 @@ export default function PieceList({ pieces, selected, onSelect, flags, onHide, o
   return (
     <ul className="space-y-0.5 p-2 text-[12.5px]">
       {pieces.map((piece) => {
-        const name = pieceLabel(piece, t.pattern.pieces), flag = flags[piece.id] ?? {}, isSelected = piece.id === selected;
+        const name = pieceLabel(piece, t.pattern.pieces), flag = flags[piece.id] ?? {}, isSelected = selected.includes(piece.id);
         return (
           <li key={piece.id} aria-current={isSelected || undefined} className={`flex items-center gap-1 rounded-md px-1.5 py-1 ${isSelected ? "bg-select/15 ring-1 ring-select/60" : "hover:bg-surface-2"} ${flag.hidden ? "opacity-50" : ""}`}>
             {isFreePieceId(piece.id) && isSelected ? (
               <input aria-label={fillTemplate(b.rename, { name })} defaultValue={name} maxLength={40} onBlur={(event) => event.target.value.trim() && event.target.value !== name && onRename(piece.id, event.target.value.trim())}
                 onKeyDown={(event) => event.key === "Enter" && event.currentTarget.blur()} className="min-w-0 flex-1 rounded border border-line bg-surface-2 px-1 py-0.5" />
             ) : (
-              <button type="button" onClick={() => onSelect(piece.id)} className="min-w-0 flex-1 truncate text-left">{name}</button>
+              <button type="button" onClick={(event) => onSelect(piece.id, event.shiftKey)} className="min-w-0 flex-1 truncate text-left">{name}</button>
             )}
             <button type="button" className={`${icon} ${flag.hidden ? "text-accent-strong" : ""}`} aria-pressed={Boolean(flag.hidden)} aria-label={fillTemplate(flag.hidden ? b.show : b.hide, { name })} title={fillTemplate(flag.hidden ? b.show : b.hide, { name })} onClick={() => onHide(piece.id)}>
               {flag.hidden ? <EyeOff className="size-3.5" aria-hidden /> : <Eye className="size-3.5" aria-hidden />}
