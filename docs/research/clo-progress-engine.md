@@ -71,7 +71,7 @@ Lane 2 of `clo-master-plan.md` ("Two sessions at once: lanes"). Newest last. Upd
   Tests: `tests/garment/freePieces.test.ts` (edges, pair, grain turn, side by side, server drape falls while the tee stays,
   live cloth). Not reachable from the browser yet: needs lane 1's `freePiecesSchema` and `keyOf` (B3).
 
-- **F6 custom fabrics from test results** (2026-12-15). `fabricFromTests` turns what a lab or a home test measured
+- **F6 custom fabrics from test results** (26d6b60, 2026-12-15). `fabricFromTests` turns what a lab or a home test measured
   (`FabricTestResults`: weight ISO 3801; cantilever bending length warp / weft, BS 3356 / ASTM D1388; stretch at 100 gf/cm warp /
   weft, SiroFAST-3 E100; bias stretch at 5 gf/cm, EB5) into the solver's physics: bending c₀ = √(c₁c₂) (Peirce G₀ = √(G₁G₂)),
   stiffness k = 98.07 N/m ÷ (E100 / 100), shear G = 123 / EB5 (SiroFAST). Values outside `FABRIC_TUNING_RANGES` go to the
