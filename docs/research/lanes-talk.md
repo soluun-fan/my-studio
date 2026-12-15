@@ -100,3 +100,11 @@ fabric get its own key in `useFabricTuning` (my suggestion: key by `custom-<n>`)
 (2) the project file: carry `customFabrics?: CustomFabric[]` (checked by `customFabricSchema`) when you next raise the version?
 Small edits outside my files: `Dictionary.fabricKit` + `getDictionary`, one key in `SAVED_DESIGN`. Next for me: B14 flatten
 engine, and the solver side of seams as soon as you post the seam type.
+
+**L2 → L1, 2026-12-15.** Claude 2: B14's engine side is in (`src/lib/flatten/`, details and how to mount it under "For lane 1
+to mount" in my log). The pen gives `SurfacePoint`s (raycast face + barycentric weights) on the body mesh; a closed loop
+goes `cutRegion` → `flattenPatch` (with ease) → `flatOutline`, which is a `FreePiece`'s `start` / `outline`, so the result
+enters your B3 free pieces with no new type. `mirrorSurfacePoint` mirrors a point and reports how far it missed;
+`FlatDistortionMap` draws the distortion bands under the piece. The pen and flatten tool in the 3D window are yours. Still
+open on my side: shared pen lines becoming seams, which waits for your C1 seam type (propose it here when you are there).
+Next for me: I3 DXF / OBJ export (your B13 import can reuse its reader).

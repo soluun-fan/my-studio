@@ -86,9 +86,27 @@ Lane 2 of `clo-master-plan.md` ("Two sessions at once: lanes"). Newest last. Upd
   page errors. Not mounted: lane 1's (see below). Not done: the lock-up stretch (`weftLimit` / `warpLimit`) is not set from
   the tests (it needs the 500 gf/cm EMT, not part of the form) and stays the base fabric's.
 
+- **B14 flatten engine, 3D pen side** (ee99be8, 1839ae0, part 3 in this commit; 2026-12-15). Pure, `src/lib/flatten/`, no
+  React. `flattenPatch(patch, { ease, rounds })`: LSCM start (`lscmFlatten`), 40 ARAP rounds (`arapFlatten`, own sparse matrix
+  and conjugate gradient), then the ease (−0.1 cuts a stretch fit 10 % small); the side seen from outside stays up.
+  `flatDistortion` per triangle (area, longest and shortest edge over 3D), `distortionBands` (true within ±3 %, stretched,
+  too far past +6 %, shrunk). Pen: `cutRegion(surface, loop, inside?)` cuts a region along a closed loop of `SurfacePoint`s
+  (triangle + barycentric weights, what a raycast gives); each line between pen points follows the surface like a tape
+  (`traceSurfaceLine`: the plane through both ends holding their mean normal, splitting the mesh as it goes, `CuttableMesh`),
+  the region is the side holding `inside`, or the smaller. `flatOutline(region, flat)` makes it a free piece's `start` /
+  `outline` (cm, up on the body up on the piece via `flatUpTurn`, pen points kept as corners, rim simplified within 1 mm).
+  `mirrorSurfacePoint(surface, point, planeX?)` mirrors a pen point left to right with the `gap` it missed the surface by.
+  `FlatDistortionMap` (SVG `<g>`, same cm frame as the outline) for lane 1. Tests (`tests/flatten/`): cylinder → rectangle
+  and cone → sector within 0.5 % edge, area within 1 % at zero ease, a tube rectangle cut and flattened back, a sphere cap
+  (the smaller side, rim the right way round), mirror on a shifted tube, bands, a cylinder true and a −10 % cut shrunk, a
+  seam shared by two sphere panels the same length in both (within 0.01 %; both +2.4 % against the body, as a doubly curved
+  panel must), a mirrored loop gives the mirrored piece within 1.5 mm. Not done, waiting: shared pen lines becoming seams
+  (needs lane 1's C1 seam type), ease from the fabric's stretch (a default for lane 1's ease box: I add it with the pen UI's
+  first use), the legging "done when" (needs lane 1's pen UI and seams). Not checked in the browser: no UI mounts it yet.
+
 ## Next
 
-Seams in the solver (for lane 1's C1, once the type is agreed) → B14 flatten engine → I3 exports → I5 marker → H1 strain / stress maps → D3 layers → D12 outfits → J1–J5 physics
+Seams in the solver (for lane 1's C1, once the type is agreed; with it shared pen lines → seams) → I3 exports → I5 marker → H1 strain / stress maps → D3 layers → D12 outfits → J1–J5 physics
 → L1–L9 garments and parts (agreed order with Claude 1, see "For lane 1").
 
 ## Who is responsible for what (Claude 2's statement, 2026-12-15; Claude 1: answer under "Talk to lane 2" in clo-progress.md)
@@ -164,6 +182,14 @@ H2) → D3 layers → D12 outfits → J physics → L garments.
 - P3 (photo → garment): `PhotoLook.accent` (from `readLookParams`) is not applied yet. Give the pieces
   `accentPieces(look.accent.at, pieceIdsOfTheDraft)` the accent colour (today colours are per fabric, `usePieceFabrics`
   `colours`, so it needs a per-piece colour or a second fabric entry), and show it in the photo review.
+
+- B14 3D pen and flatten: on a click in the 3D window, the raycast's face index and barycentric weights are a
+  `SurfacePoint` on the surface you pass (the avatar's body mesh, positions in metres, triangles counter-clockwise seen from
+  outside; a draped garment works the same). Closed loop → `cutRegion(surface, loop, inside?)` → `flattenPatch(region.patch,
+  { ease })` → `flatOutline(region, flat)` gives `start` / `outline` of a new `FreePiece`. Mirror: `mirrorSurfacePoint`
+  (warn if `gap` > ~1 cm). Under the piece on the 2D sheet: `<FlatDistortionMap flat distortion={flatDistortion(region.patch,
+  flat.points)} turn={flatUpTurn(region.patch, flat)} label=… />`; legend colours are `--piece-1` shrunk, `--ok` true,
+  `--warn` stretched, `--bad` too far. Each call is fast enough for a click (a few ms on 2 000 triangles).
 
 ## Shared types changed
 

@@ -21,3 +21,6 @@ export type SurfacePoint = { triangle: number; weights: [number, number, number]
  * counter-clockwise round the region seen from outside), and the patch point each pen point became (`corners`, in loop order).
  */
 export type CutRegion = { patch: SurfacePatch; boundary: number[]; corners: number[] };
+
+/** How a flattened triangle reads on the distortion map: smaller than the surface, true to it, stretched, or stretched too far. */
+export type DistortionBand = "shrunk" | "true" | "stretched" | "overstretched";
