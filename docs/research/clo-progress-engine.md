@@ -137,7 +137,7 @@ Lane 2 of `clo-master-plan.md` ("Two sessions at once: lanes"). Newest last. Upd
   second sleeve lands past a gap it misses by about a centimetre (a heuristic, not an optimal nesting; no free rotation).
   Not done: several sizes or garments in one marker, plaid / stripe matching, 2-ply folded markers (`estimateYardage` keeps those).
 
-- **H1 strain and stress maps, engine side** (this commit, 2026-12-15). `clothStrainStress(state)` per particle: `strain`, the
+- **H1 strain and stress maps, engine side** (d22504b, 2026-12-15). `clothStrainStress(state)` per particle: `strain`, the
   larger principal stretch in any direction (bias included), and `stress`, the larger principal membrane tension (N/m).
   Measured first on the refined tee: the solver stretches hanging cloth along the grain far past real cloth (poplin warp
   median 2.3 %, p90 6 %, against a 1.2 % lock-up; worst at the shoulders), so strain × stiffness put every woven at its lock-up
