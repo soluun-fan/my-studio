@@ -137,9 +137,82 @@ Lane 2 of `clo-master-plan.md` ("Two sessions at once: lanes"). Newest last. Upd
   second sleeve lands past a gap it misses by about a centimetre (a heuristic, not an optimal nesting; no free rotation).
   Not done: several sizes or garments in one marker, plaid / stripe matching, 2-ply folded markers (`estimateYardage` keeps those).
 
+- **H1 strain and stress maps, engine side** (d22504b, 2026-12-15). `clothStrainStress(state)` per particle: `strain`, the
+  larger principal stretch in any direction (bias included), and `stress`, the larger principal membrane tension (N/m).
+  Measured first on the refined tee: the solver stretches hanging cloth along the grain far past real cloth (poplin warp
+  median 2.3 %, p90 6 %, against a 1.2 % lock-up; worst at the shoulders), so strain × stiffness put every woven at its lock-up
+  tension (poplin ~100 N/m where its own weight gives ~1). So along the grain both maps use **statics**: the weight of the
+  cloth below each height over the width of body cloth carrying it (as `hangingLoad`), and the warp stretch that pull gives;
+  across the grain and in shear the solver's shape is read, as `clothTightness` does. Weft tension: stretch up to the lock-up
+  over the solver's compliance (ribs, elastic, plies count). Default tee, refined: jersey strain p50 2.2 % / p90 9.4 %, stress
+  p50 5 / p90 13 N/m; poplin strain 2.4 / 9.7 %, stress 44 / 103 N/m (mostly shear: the everyday presets' shear stiffness is
+  hand-set, the library's measured). Still inflated where the solver over-stretches across the grain at the shoulders (the
+  known issue, `limit` map up to 2.7×). `ClothFit` gains `strain` and `stress` (filled in `drapeGarment`); `FIT_MAP_SCALES`
+  gives each map's full value and five bands (strain %, stress 0–100 N/m, pressure 0–500 Pa). Lane 1's `roundedParts`: one
+  line, passes the two new arrays on. Tests: `tests/drape/strainStress.test.ts` (tube: hoop strain and k × strain within 1 %;
+  hanging strip: weight over width at the top within 8 %, no strain; rhombus: √(1 + sin θ) − 1; slim tee above regular; the
+  finished drape carries both, finite). No change to the drape itself, so no screenshots (and `npm run shots` needs a fix and
+  Playwright's browser, missing in this clone). Not shown yet: the map picker is lane 1's (H2).
+
+- **D3 layers and collision thickness, engine side** (fb1ccf7, 2026-12-15). `PieceContact` (`src/types/layers.ts`): a piece's
+  `layer` (0 … 9) and extra contact `thicknessMm` (0 … 5), as CLO's Layer and Additional Thickness – Collision. Carried as
+  `DrapeRequest.pieceContacts` / `LiveFabric.pieceContacts` → `GarmentFabrics.contacts` (beside the fabric per piece, through
+  settle, refine and live cloth alike) → `pieceContactSlots` (per particle; a seam point takes the higher layer and the thicker
+  piece) → `DrapeMesh.contactLayers` → `SelfContact.layers`. Rules in `collidePoints`: a point of a higher layer than a triangle
+  is held on the triangle's outside (sewn pieces face away from the body), even when it has crossed through (up to 3 cm); a
+  crossed point alone is put back, so the lower layer stays; on the right side contact shares the push as before. A lower
+  layer's point under a higher layer's triangle, and edge pairs of two layers, are left to the higher layer's points (an
+  unsewn piece's facing is not known, and the old-side rule would fight the layers). Extra thickness widens the contact
+  distance by both pieces' own, points and edges; the near-list reach grows by twice the thickest. With no layer and no
+  thickness set, nothing changes, to the bit (tested on a settled tee). Checked by `pieceContactsSchema` in the drape request;
+  `keyOf` includes them. Tests: `tests/drape/layers.test.ts` (a patch slipped 5 mm under a lower sheet goes back outside while
+  the sheet stays; without layers it stays where it was; 3 mm thicker holds 3 mm farther; slots and seam points; schema;
+  the plain tee bit-identical; a tee with layered, thicker sleeves settles, finite, within 5 cm of the plain one). Full suite
+  green, scorecard included. No screenshots: with nothing set the drape is unchanged to the bit, and Playwright's browser is not
+  installed in this clone. Not done: layers between garments (D12 outfits), thickness against the body.
+
+- **D12 outfits, engine side** (2f426fd, 2026-12-15). `DrapeRequest.outfit` (`OutfitGarment[]`, `src/types/outfit.ts`):
+  garments worn under the request's own, innermost first, each with its own pattern, fabric, tuning, fabric per piece and piece
+  layers; the order is the layering. `drapeOutfit` (from `drapeGarment` when `outfit` is set) drapes them from the body out on
+  one body (`outfitWearer`: a whole body if any are trousers, as far down as the longest), each over the finished cloth of those
+  inside it (`joinWornCloth`), then the request's garment; result `DrapedGarment.outfit` (parts per garment, innermost first).
+  The garments underneath are remembered (last three outfits), so trying the outer one in other fabrics drapes only it.
+  First try: a loose tee over a slim tee over trousers had 124 of 16 476 points behind the inner tee, at the underarm: the
+  arms coming down into pose push the outer cloth through the still inner cloth, and the old-side rule then keeps it there.
+  Fix: outfit worn cloth is a lower layer (`WornCloth.isBelow`, D3's rule): the garment's own points are put back outside it.
+  The old `under` (one garment underneath) is unchanged, its own path. Live cloth: `LiveRequest.worn`, built in the browser
+  from the outfit's finished parts with `wornOfParts`; the live garment is laid out and sewn over it. `drapeRequestSchema`:
+  `outfit` (up to three garments underneath), `keyOf` includes it. `settleGarment` takes the wearer (default as before);
+  `drapeOn` moved to its own file. Tests: `tests/garment/outfit.test.ts` (one body; joining worn cloth; schema; trousers +
+  slim tee + loose tee: no cloth through cloth at each layer by `garmentCrossings`, the loose tee outside the slim one in all
+  24 directions round the chest; the live cloth over an outfit). Looked at a front and side render of that outfit: right
+  order; the slim tee shows at the neckband, the sleeve ends and a sliver at the front hem. Full suite green (690). Each garment
+  underneath is a full drape (about 25 s on this machine). Not done: garments draped together (inner ones do not give under the
+  outer's weight), tucking in.
+
+## J1 open question (branch `j1-wip`, 2026-12-15, not merged)
+
+Lane 2's J1 work in progress, kept off `clo-workflow` because one test fails. What is in it:
+- `DRAPE_FINE_GRAIN_PASSES = 16`: stretch passes on the fine cloth with λ carried (XPBD). Warp stretch from the cloth's own weight
+  falls from about 2.6% to 0.2–0.5% (slim V-neck tee 1.0264 → 1.0015 median, silk dress 1.0287 → 1.0051); hems hang 2–4 cm higher.
+- The passes start only once contact is firm (`stepDrape`): the fine cloth starts with ~17 tangled points carried over from the
+  coarse cloth, and with 16 passes from the start the tangle grew instead of clearing.
+- Passes after the first correct stretch only, no compression or shear (`solveGrain`, `isStretchOnly`): converged compression
+  forced sharp buckles in the armpit wedge.
+- Contact skips one ring of neighbours, not two (`ringDepth` in `createDrapeState`): the back piece folded through itself within
+  two rings at the left underarm (all remaining crossings were of that kind). The coarse cloth already used one ring.
+
+With all four: `npm test` 689/690 and the scorecard passes. Failing: `tests/garment/outfit.test.ts`, "drapes trousers, a slim tee over
+them and a loose tee over that" — 17 crossings in the outer loose tee, its own sleeve and body at the right underarm (x 0.18, y 1.23).
+The passes never run on that tee (its contact never becomes firm); they change it only through the inner tee it falls onto.
+Underlying fault, present without J1: the outer tee's coarse drape ends with 4 crossings that `untangle` never flags (contact is
+firm, `isTangled` false), even with one pass; with one pass its fine stage happened to clear them. Open question: why those coarse
+crossings go unflagged, and how to keep an outer garment's sleeve and side apart where arm and worn cloth squeeze them.
+Not yet done: `npm run shots` before/after (Playwright's Chromium is now installed in this clone).
+
 ## Next
 
-Seams in the solver (for lane 1's C1, once the type is agreed; with it shared pen lines → seams) → H1 strain / stress maps → D3 layers → D12 outfits → J1–J5 physics
+Seams in the solver (for lane 1's C1, once the type is agreed; with it shared pen lines → seams) → J1–J5 physics
 → L1–L9 garments and parts (agreed order with Claude 1, see "For lane 1").
 
 ## Who is responsible for what (Claude 2's statement, 2026-12-15; Claude 1: answer under "Talk to lane 2" in clo-progress.md)
@@ -235,6 +308,20 @@ H2) → D3 layers → D12 outfits → J physics → L garments.
   shrinkLength, shrinkWidth, hasNap })` → `<MarkerSheet marker label />`; show `lengthCm`, `efficiency` and `unplaced`. Width
   and shrinkage are the user's (or the fabric's); nap could default on for velvet, corduroy and suede.
 
+- H1 maps: add `"strain"` and `"stress"` to `FitMap` and `MAPS` in `FitMapPicker` (`part.fit.strain` / `.stress`, already in
+  every finished drape and through `roundedParts`), texts in both languages (strain "%", stress "N/m"), and read the colour
+  scale from `FIT_MAP_SCALES[map].full` instead of `fitMapShares`' own `FULL`; the banded key can label `bands`. The live cloth
+  has neither (as for limit and pressure).
+
+- D3 layers: in the Property Editor, per selected piece, "Layer" (0 … 9) and "Additional thickness – collision" (0 … 5 mm),
+  sent as `DrapeRequest.pieceContacts` (and `LiveFabric.pieceContacts` for the live cloth, in `useLiveCloth`'s start / fabric
+  messages); keep them in `StudioSnapshot` and the project file. Free pieces take them too (`free-<n>`).
+
+- D12 outfits: the Object Browser's garment list (add, remove, reorder) becomes `DrapeRequest.outfit` (innermost first; the
+  selected garment is the request's own, the others its outfit), shown from `DrapedGarment.outfit` (one model per garment, as
+  `under` today). For the live cloth pass `worn: wornOfParts(draped.outfit, key)` in the start request. Keep the outfit in
+  `StudioSnapshot` and the project file. `useDrapedGarment` needs `outfit` beside `under`.
+
 ## Shared types changed
 
 (any change to GarmentSpec, DrapeRequest, MannequinSettings or other shared types, so lane 1 knows)
@@ -252,6 +339,15 @@ H2) → D3 layers → D12 outfits → J physics → L garments.
   `isFreePieceId` before a `Record<PieceId, …>` lookup.
 - 2026-12-15 (P2): `PhotoColours` gained `isPrinted` and `accent`; `PhotoLook` gained optional `accent: PhotoAccent`
   (`{ hex, at: AccentPlace }`). `readLookParams` (lane 1's file) reads the new `accent` / `accentAt` link params.
+
+- 2026-12-15 (H1): `ClothFit` gained `strain` and `stress` (number per point). `roundedParts` (lane 1's) passes them on.
+
+- 2026-12-15 (D3): `DrapeRequest.pieceContacts?`, `LiveFabric.pieceContacts?`, `GarmentFabrics.contacts?`,
+  `DrapeMesh.contactLayers?`, `SelfContact.layers?` (types in `src/types/layers.ts`). Lane 1's files: `drapeRequestSchema` (one
+  field), `getDrapedGarment`'s `keyOf` (one entry).
+
+- 2026-12-15 (D12): `DrapeRequest.outfit?`, `DrapedGarment.outfit?`, `WornCloth.isBelow?`, `LiveRequest.worn?`; new
+  `OutfitGarment` (`src/types/outfit.ts`). Lane 1's files: `drapeRequestSchema` (the `outfit` field), `keyOf` (one entry).
 
 ## Sources needed
 

@@ -10,7 +10,6 @@ export const photoText = {
   reading: "Reading your garment…",
   opening: "Opening your pattern…",
   examples: "Try an example:",
-  note: "Uran’s AI reads the cut (fit, neckline, sleeve and length) and the cloth (fabric and print) from your picture, and the colours are measured from it; then Uran drafts the pattern (tee, dress, skirt or trousers) from your measurements and drapes it in 3D. Your picture is only used to make your pattern: it is not stored on our server, only kept in this browser tab to show beside the result.",
   notTee:
     "This doesn’t look like a garment Uran drafts yet (T-shirt, dress, skirt or trousers), so the pattern will be the closest tee.",
   openAnyway: "Open the closest tee",

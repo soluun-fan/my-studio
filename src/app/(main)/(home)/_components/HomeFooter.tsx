@@ -2,7 +2,7 @@ import Link from "next/link";
 import BrandLogo from "@/components/layout/BrandLogo";
 import type { Dictionary } from "@/types/i18n";
 
-/** Dark footer: tagline, two link columns, and the name set across the full width at the very bottom. */
+/** Dark footer: the logo, two link columns, and the name set across the full width at the very bottom. */
 export default function HomeFooter({ text }: { text: Dictionary["home"]["footer"] }) {
   const columns = [
     {
@@ -30,7 +30,6 @@ export default function HomeFooter({ text }: { text: Dictionary["home"]["footer"
             <BrandLogo className="size-8" />
             <span className="text-[15px] font-semibold tracking-tight text-white">Uran</span>
           </Link>
-          <p className="mt-4 max-w-[22rem] text-[14px] leading-relaxed text-white/50">{text.tagline}</p>
         </div>
         {columns.map((column) => (
           <nav key={column.title} aria-label={column.title}>

@@ -81,7 +81,10 @@ export function stepDrape(state: DrapeState, form: ClothForm, dt: number) {
   const inverseStep = 1 / (dt * dt);
   const { grain } = state;
   const triangleCount = grain.triangles.length / 3;
-  for (let t = 0; t < triangleCount; t++) solveGrain(p, w, grain, t, toFlat, inverseStep, false);
+  // Passes pull the cloth to its true length, tightly: only once it is free of crossings, or they lock the tangle in (J1).
+  const grainPasses = state.contact.isFirm ? state.grainPasses ?? 1 : 1;
+  const grainHeld = grainPasses > 1 ? new Float64Array(triangleCount * 3) : undefined;
+  for (let pass = 0; pass < grainPasses; pass++) for (let t = 0; t < triangleCount; t++) solveGrain(p, w, grain, t, toFlat, inverseStep, false, grainHeld, pass > 0);
   // Stretch limit (Provot 1995) along each grain, swept from the top down.
   for (let sweep = 0; sweep < LIMIT_SWEEPS; sweep++) {
     // Contact is projected below. Locking its vertices here can make the two grain lengths incompatible
