@@ -1,9 +1,10 @@
-import { PersonStanding, Ruler, Scissors, Shirt, Sparkles } from "lucide-react";
+import { LibraryBig, PersonStanding, Ruler, Scissors, Shirt, Sparkles } from "lucide-react";
 import { useDictionary } from "@/lib/i18n/useDictionary";
 
-export type SidebarTab = "describe" | "customize" | "measure" | "avatar" | "sewing";
+export type SidebarTab = "library" | "describe" | "customize" | "measure" | "avatar" | "sewing";
 
 const TABS = [
+  { id: "library", icon: LibraryBig },
   { id: "customize", icon: Shirt },
   { id: "measure", icon: Ruler },
   { id: "avatar", icon: PersonStanding },
@@ -14,10 +15,10 @@ const TABS = [
 type SidebarTabsProps = { active: SidebarTab; onSelect: (tab: SidebarTab) => void };
 
 export default function SidebarTabs({ active, onSelect }: SidebarTabsProps) {
-  const { tabs: t, a11y } = useDictionary().studio;
+  const dictionary = useDictionary(), { tabs: t, a11y } = dictionary.studio;
 
   return (
-    <nav role="tablist" aria-label={a11y.tabs} className="grid shrink-0 grid-cols-5 border-b border-line">
+    <nav role="tablist" aria-label={a11y.tabs} className="grid shrink-0 grid-cols-6 border-b border-line">
       {TABS.map(({ id, icon: Icon }) => {
         const isActive = id === active;
         return (
@@ -32,7 +33,7 @@ export default function SidebarTabs({ active, onSelect }: SidebarTabsProps) {
             }`}
           >
             <Icon className="size-3.5" aria-hidden />
-            {t[id]}
+            {id === "library" ? dictionary.library.title : t[id]}
           </button>
         );
       })}

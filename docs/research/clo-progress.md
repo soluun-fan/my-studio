@@ -35,9 +35,17 @@ What has landed from `clo-master-plan.md`, newest last, and what is next. Update
   Shortcut sheet (Help ▸ Keyboard shortcuts or ?). Bar layout: menus at their own width, view switch icons-only below
   1536 px; checked at 1180, 1280 (Mongolian) and 1600 px. The "Ruffle top" header link moved to Help, SVG export to File.
 
+- **A4 Library window**: first tab of the left column (opens by default), with Garments (4 kinds and the 3 models), Avatars
+  (body / dress form × woman / man), Poses (5), Fabrics (swatches from the texture engine), Projects (recent), Trims greyed
+  until G. Thumbnails are drawn by the engine: the server's mannequin and drape rendered off screen by one shared renderer
+  (`renderLibraryThumbnail`), one at a time (`queueThumbnail`) so the main drape is not crowded; garments are draped in jersey
+  on a standing body so edits never re-drape them. Double-click, Enter, or drag onto the 3D / 2D window (`LibraryDropZone`,
+  dropped data checked with `libraryItemSchema`); each load is one undo step. Checked in the browser (en, mn): 7 garment
+  drapes took about 5 min on this machine the first time (server caches them after); load by double-click, undo, drag silk.
+
 ## Next (this session's line, owner's order 2026-12-15: what changes the screen first)
 
-1. A4 Library window. 2. B1 transform, B2 edit segments / curves, B3 draw new pieces. 3. A7 layouts.
+1. B1 transform, B2 edit segments / curves, B3 draw new pieces. 3. A7 layouts.
 4. Then A5, A6, A8, A9, B4 onwards.
 
 ## Parallel work
