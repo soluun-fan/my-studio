@@ -123,9 +123,7 @@ export const DRAPE_PARTICLE_DISTANCE = 0.015;
 export const DRAPE_FINE_DISTANCE = 0.0075;
 export const DRAPE_FINE_SECONDS = 0.4;
 /** Bending passes per substep on the fine cloth (1 on the coarse): one let stiff cloth droop 48° instead of 41.5° at 7.5 mm (tests/drape). */
-export const DRAPE_FINE_BEND_PASSES = 2;
-/** Stretch and shear passes per substep on the fine cloth, λ carried between them (XPBD): one leaves cloth stretched by its own weight. */
-export const DRAPE_FINE_GRAIN_PASSES = 16;
+export const DRAPE_FINE_BEND_PASSES = 2, DRAPE_FINE_GRAIN_PASSES = 16; // stretch passes, λ carried (XPBD): one leaves it stretched by its weight
 /** A dress form ends for a garment this long (cm below the neck) at the latest; longer ones hang free below it. */
 export const LONGEST_FORM_CM = 75;
 /** Depth (m) of the turned-up hem: two plies of fabric up to here. */
