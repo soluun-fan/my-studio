@@ -25,12 +25,11 @@ What has landed from `clo-master-plan.md`, newest last, and what is next. Update
   (`projectFileSchema`: app, version 1, name, savedAt, design, fabrics, avatar), checked with the autosave's own schemas.
   Chromium writes back to the file opened or saved (File System Access API); other browsers download and upload. A broken,
   foreign or newer file changes nothing and says why. Opening or New is one undoable step. New keeps the avatar (it is the
-  user's figure). Unit-tested (save, open round trip; broken, foreign and newer files). **Browser check still to do**, so it
-  is not ticked yet.
+  user's figure). Unit-tested (save, open round trip; broken, foreign and newer files). Browser-checked 2026-12-15: save (download), open
+  (file input), undo / redo after open, recent, a broken file (nothing changes, plain message), New and undo of New.
 
 ## Next (this session's line: Phase A, in order)
 
-1. Browser-check A2 (save, open, recent, a broken file, undo after open); tick it.
 2. A3 menu bar. Started, not committed: a command store (windows register commands, the menu bar and single-key shortcuts
    run them, unregistered commands greyed out), a catalogue of every menu (2D Pattern, 3D Garment, Avatar, Materials, Sewing,
    Render, Animation, Settings, Help) with CLO's shortcuts, labels in both languages, then a shortcut sheet (?).
