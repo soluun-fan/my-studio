@@ -1,4 +1,4 @@
-import { DRAPE_FINE_BEND_PASSES, DRAPE_FINE_SECONDS, DRAPE_PARTICLE_DISTANCE, DRAPE_SECONDS, DRAPE_SUBSTEP } from "@/lib/constants";
+import { DRAPE_FINE_BEND_PASSES, DRAPE_FINE_GRAIN_PASSES, DRAPE_FINE_SECONDS, DRAPE_PARTICLE_DISTANCE, DRAPE_SECONDS, DRAPE_SUBSTEP } from "@/lib/constants";
 import { stepDrape } from "@/lib/drape/stepDrape";
 import type { GarmentFabrics } from "@/types/drape";
 import type { FabricId, FabricPreset } from "@/types/fabric";
@@ -28,6 +28,7 @@ export function refineDrape(
   // The mannequin as the fall left it: on a bare torso the hands that held the sleeves open are gone by then, and must not reappear inside them.
   const form = formAt(DRAPE_SECONDS);
   state.bendPasses = bendPasses;
+  state.grainPasses = DRAPE_FINE_GRAIN_PASSES;
   while (state.elapsed < DRAPE_FINE_SECONDS) {
     beat?.();
     stepDrape(state, form, DRAPE_SUBSTEP);
