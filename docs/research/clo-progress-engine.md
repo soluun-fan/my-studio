@@ -104,9 +104,27 @@ Lane 2 of `clo-master-plan.md` ("Two sessions at once: lanes"). Newest last. Upd
   (needs lane 1's C1 seam type), ease from the fabric's stretch (a default for lane 1's ease box: I add it with the pen UI's
   first use), the legging "done when" (needs lane 1's pen UI and seams). Not checked in the browser: no UI mounts it yet.
 
+- **I3 DXF and OBJ export, engine side** (this commit, 2026-12-15). `patternDxf(pattern, style)` writes the drafted pattern
+  as an AAMA / ASTM D6673 DXF: ASCII, R12 entities (POLYLINE, LINE, POINT, TEXT: what every pattern CAD reads; ASTM
+  names R13, which adds nothing these pieces need), millimetres (`$INSUNITS` 4, "Units: METRIC"), y up. One BLOCK per piece,
+  each placed (INSERT) as on the 2D sheet: boundary = cut line (layer 1) with turn points (2, a turn over 20°) and curve
+  points (3), sew line (14), grain (7), fold as mirror line (6), notches as 6 mm slit lines in from the cut edge (4, a double
+  notch 6 mm apart), piece text "Piece Name:", "Quantity:" (pair 2), "Material: SELF"; style text in ENTITIES. Text labels
+  follow other AAMA exporters (the ASTM text itself was not available; layer numbers checked against Patro's summary of it).
+  One size, not graded. `readPatternDxf(text)` reads them back for lane 1's B13 (`DxfPattern`, `DxfPiece` in `src/types/dxf.ts`,
+  cm, y down): pieces per block, or per closed layer-1 polyline in a file without blocks (notches and text inside its box
+  go with it), LWPOLYLINE, notch points or lines, inches by "Units: ENGLISH" or `$INSUNITS`. Bulges are read as straight.
+  `garmentObj(draped, mtl?)` writes the draped garment (and an under-garment, `under-…`) as OBJ, one object per piece, metres,
+  smooth normals, uv in metres of fabric, a material per pattern piece; `garmentMtl(colours)` the matching MTL. Tests:
+  `tests/dxf/patternDxf.test.ts` (all four garments round trip: boundary within 0.01 mm, grain, notch count, fold, quantity;
+  notches on the cut line 6 mm deep; well-formed sections; a foreign inch LWPOLYLINE file), `tests/export/garmentObj.test.ts`.
+  Checked outside our code: the dress DXF opens in ezdxf 1.4.2 (strict read, and the auditor finds 0 errors, 0 fixes), every
+  block with its layers. Not done: graded sizes (we draft one size), free pieces in the DXF (they are not in `DraftedPattern`
+  yet: lane 1's B3 decides where they live; `patternDxf` takes them once they are `PatternPiece`s), PDF (exists, lane 1).
+
 ## Next
 
-Seams in the solver (for lane 1's C1, once the type is agreed; with it shared pen lines → seams) → I3 exports → I5 marker → H1 strain / stress maps → D3 layers → D12 outfits → J1–J5 physics
+Seams in the solver (for lane 1's C1, once the type is agreed; with it shared pen lines → seams) → I5 marker → H1 strain / stress maps → D3 layers → D12 outfits → J1–J5 physics
 → L1–L9 garments and parts (agreed order with Claude 1, see "For lane 1").
 
 ## Who is responsible for what (Claude 2's statement, 2026-12-15; Claude 1: answer under "Talk to lane 2" in clo-progress.md)
@@ -190,6 +208,13 @@ H2) → D3 layers → D12 outfits → J physics → L garments.
   (warn if `gap` > ~1 cm). Under the piece on the 2D sheet: `<FlatDistortionMap flat distortion={flatDistortion(region.patch,
   flat.points)} turn={flatUpTurn(region.patch, flat)} label=… />`; legend colours are `--piece-1` shrunk, `--ok` true,
   `--warn` stretched, `--bad` too far. Each call is fast enough for a click (a few ms on 2 000 triangles).
+
+- I3 export: "Export DXF" next to the SVG / PDF export (`usePatternExport`): `downloadFile(patternDxf(pattern, styleName),
+  "uran-<kind>.dxf", "application/dxf")`, the pattern as drafted and edited (`editedPattern`), laid out as on the sheet.
+  "Export OBJ" next to the GLB (`GarmentDownloads`): `downloadFile(garmentObj(draped, "uran-<kind>.mtl"), "….obj",
+  "model/obj")` and `downloadFile(garmentMtl({ [pieceId]: hex, … }), "….mtl", "text/plain")`. B13 import:
+  `readPatternDxf(text).pieces` → a free piece each (`cut` is the cut line; with `seam` given, use it as the outline and the
+  allowance as the gap; `quantity` 2 → `cut: "pair"`; `mirror` → cut on the fold; `units` to show what was read).
 
 ## Shared types changed
 
