@@ -225,6 +225,15 @@ Lane 2 of `clo-master-plan.md` ("Two sessions at once: lanes"). Newest last. Upd
   and empty heights; the avatar's bust tape reads its chest (96 cm); bust ease on the male form 6.2 (slim) < 8.3 (regular) < 14.7
   cm (oversized), coarse drape. Point-to-point garment length is left to the UI (a straight distance or a path the user clicks).
 
+- **D1 simulation quality, engine side** (this commit, 2026-12-15; lane 1's request 3). `SimulationQuality` (`src/types/quality.ts`)
+  = fast / normal / fitting, on `DrapeRequest.quality` and `LiveRequest.quality` (absent = normal). `qualitySpacing`: the final
+  cloth is cut at 10 mm (fast), as always (normal: `fineSpacing`, 7.5 mm within its budget) or 5 mm (fitting, within twice the
+  budget; about 2–3× the time); `drapeOn` passes it to `refineDrape`, so normal is unchanged to the bit. Garments underneath
+  (`under`, outfit) drape at the same quality and are remembered per quality. `liveSpacing`: live cloth 2.5 / 2 / 1.6 cm.
+  `drapeRequestSchema` gets `quality`, `keyOf` one entry (lane 1's files). Test `tests/garment/quality.test.ts` (spacings and
+  point counts for a tee and a long dress; live; schema; a fast tee drapes, finite, under 0.8× normal's points). Fitting's
+  bending at 5 mm is not re-measured (still `DRAPE_FINE_BEND_PASSES`).
+
 ## Next
 
 Seams in the solver (for lane 1's C1, once the type is agreed; with it shared pen lines → seams) → J1–J5 physics
@@ -354,6 +363,9 @@ H2) → D3 layers → D12 outfits → J physics → L garments.
 - D10 / H3: a tape tool in the 3D window: click a height, show `garmentGirthAt(draped.parts, y)` and `bodyGirthAt(mannequin, y)`
   (m) as a ring; an Ease table (Fit panel or tech pack) from `easeTable(draped.parts, mannequin)`. Both take what the browser has.
 
+- D1 quality: the `sim.quality` menu and a Settings default put `quality` on the drape request (`useDrapedGarment`) and on the
+  live cloth's start request (`LiveRequest.quality`); a change re-drapes (it is in `keyOf`). Say "fitting takes 2–3× as long".
+
 ## Shared types changed
 
 (any change to GarmentSpec, DrapeRequest, MannequinSettings or other shared types, so lane 1 knows)
@@ -384,6 +396,9 @@ H2) → D3 layers → D12 outfits → J physics → L garments.
 - 2026-12-15 (D6): `PieceContact.weftPct?` / `warpPct?`; `pieceContactsSchema` allows them.
 
 - 2026-12-15 (D2): `PieceContact.state?` (`PieceState` = "frozen" | "off").
+
+- 2026-12-15 (D1): `DrapeRequest.quality?`, `LiveRequest.quality?` (`SimulationQuality`, `src/types/quality.ts`); seam types proposed
+  in `src/types/sewing.ts` (not on `GarmentSpec` until lane 1 agrees).
 
 ## Sources needed
 

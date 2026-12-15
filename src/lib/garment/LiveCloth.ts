@@ -14,6 +14,7 @@ import { ClothHand } from "./ClothHand";
 import { ClothPins } from "./ClothPins";
 import { layOutGarment } from "./layOutGarment";
 import { livePartsOf } from "./livePartsOf";
+import { liveSpacing } from "./liveSpacing";
 import { liveView } from "./liveView";
 import { pieceDrapeState } from "./pieceDrapeState";
 import { pieceSlots } from "./pieceSlots";
@@ -22,7 +23,6 @@ import { seamOfThreads } from "./seamOfThreads";
 import { sewingSteps } from "./sewingSteps";
 
 /** Coarser and in longer steps than the server's finished garment, so it keeps up with the clock. */
-const SPACING = 0.02;
 const SUBSTEP = 1 / 360;
 /** A coarse mesh lets the body through between its points: its triangles are checked too, every few substeps. */
 const CLEAR_EVERY = 2;
@@ -55,7 +55,7 @@ export class LiveCloth {
     const { spec, wearer, body, relaxed, construction } = request;
     const mannequin = mannequinOfMesh(body);
     this.fabric = { main: tunedFabric(request.fabric, request.tuning), pieces: request.pieceFabrics, contacts: request.pieceContacts };
-    this.laid = layOutGarment(spec, { ...dressingForm(wearer, mannequin, body === relaxed ? mannequin : mannequinOfMesh(relaxed)), worn: request.worn }, SPACING, construction);
+    this.laid = layOutGarment(spec, { ...dressingForm(wearer, mannequin, body === relaxed ? mannequin : mannequinOfMesh(relaxed)), worn: request.worn }, liveSpacing(request.quality), construction);
     const { design, cut, arranged } = this.laid;
     this.sewing = sewingSteps(this.laid);
     this.loose = arranged;

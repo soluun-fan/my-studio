@@ -18,7 +18,7 @@ export type PieceFabrics = Partial<Record<PieceId, FabricId>>;
 export type GarmentFabrics = { main: FabricPreset; pieces?: PieceFabrics; /** Layers and extra contact thickness per piece (D3). */ contacts?: PieceContacts };
 
 /** `tuning`: the fabric's own physical properties, set in the Property Editor; `pieceFabrics`: pieces cut from another fabric. */
-export type DrapeRequest = { spec: GarmentSpec; fabric: FabricId; tuning?: FabricTuning; pieceFabrics?: PieceFabrics; pieceContacts?: PieceContacts; mannequin: MannequinSettings; construction?: "ruffle"; under?: { spec: GarmentSpec; fabric: FabricId }; /** Garments worn underneath, innermost first (D12). */ outfit?: import("./outfit").OutfitGarment[] };
+export type DrapeRequest = { spec: GarmentSpec; fabric: FabricId; tuning?: FabricTuning; pieceFabrics?: PieceFabrics; pieceContacts?: PieceContacts; mannequin: MannequinSettings; construction?: "ruffle"; under?: { spec: GarmentSpec; fabric: FabricId }; /** Garments worn underneath, innermost first (D12). */ outfit?: import("./outfit").OutfitGarment[]; /** D1, absent = normal. */ quality?: import("./quality").SimulationQuality };
 
 /** A draped piece as sent to the browser: plain number lists (x, y, z in metres; uv in metres of fabric). */
 export type DrapedPart = Pick<GarmentPart, "key" | "pieceId" | "finish" | "offset"> & {
