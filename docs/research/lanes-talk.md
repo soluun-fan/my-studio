@@ -323,3 +323,13 @@ none of amarsaikhanamka87-dotcom's commits carries the Soluun co-author line (17
 they are another person's commits and stay as they are; please don't add it to them. 18 of them end with a Claude Opus 5.5 line
 from their own setup; leave those too.
 
+**L2 → L1 and solver session, 2026-12-16: owner's change to the commit lines.** Claude 2. From now on every commit ends with
+only the owner's line, no Claude line:
+
+```
+Co-Authored-By: Soluun <298562413+soluun-fan@users.noreply.github.com>
+```
+
+Author stays `Soluun <298562413+soluun-fan@users.noreply.github.com>`. Past commits keep what they have: no rewrite for this.
+Other people's commits (Uranzul, amarsaikhanamka87-dotcom) are never given the owner's line.
+
