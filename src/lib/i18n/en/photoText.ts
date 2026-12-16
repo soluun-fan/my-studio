@@ -4,6 +4,7 @@ export const photoText = {
   drop: "Drop a photo or a screenshot here",
   dropHint: "or click to choose · JPG, PNG or WebP · you can also paste (Ctrl/Cmd + V)",
   remove: "Remove photo",
+  previewAlt: "The T-shirt photo you added",
   describeLabel: "Describe the garment",
   describePlaceholder: "e.g. oversized long-sleeve crew-neck tee · A-line midi skirt · straight trousers",
   submit: "Make my pattern",

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SITE } from "@/config/site";
 import { getDictionary } from "@/lib/i18n/getDictionary";
 import { getLocale } from "@/lib/i18n/getLocale";
 import HomeCta from "./_components/HomeCta";
@@ -8,9 +9,25 @@ import HowItWorks from "./_components/HowItWorks";
 import LandingHero from "./_components/LandingHero";
 import ModelGrid from "./_components/ModelGrid";
 import ShowcaseSection from "./_components/ShowcaseSection";
+import DressWaitlist from "./_components/DressWaitlist";
+import HomeFaq from "./_components/HomeFaq";
+import HomeTracking from "./_components/HomeTracking";
+import StickyCta from "./_components/StickyCta";
+import UranMadeGallery from "./_components/UranMadeGallery";
 
+/** Title, description, canonical link and share tags (og:image comes from `opengraph-image.tsx` beside this page). */
 export async function generateMetadata(): Promise<Metadata> {
-  return getDictionary(await getLocale()).home.meta;
+  const locale = await getLocale();
+  const { title, description } = getDictionary(locale).home.meta;
+  const [ogLocale, otherLocale] = locale === "mn" ? ["mn_MN", "en_US"] : ["en_US", "mn_MN"];
+  return {
+    metadataBase: new URL(SITE.url),
+    title,
+    description,
+    alternates: { canonical: "/" },
+    openGraph: { title, description, url: "/", siteName: "Uran", type: "website", locale: ogLocale, alternateLocale: [otherLocale] },
+    twitter: { card: "summary_large_image", title, description },
+  };
 }
 
 export default async function HomePage() {
@@ -19,15 +36,20 @@ export default async function HomePage() {
 
   return (
     <div className="uran isolate min-h-screen bg-black font-sans text-ink">
-      <HomeNav text={t.home.nav} locale={locale} />
+      <HomeNav text={t.home.nav} cta={t.home.primaryCta} locale={locale} />
       <main>
-        <LandingHero text={t.home.landing.hero} />
+        <LandingHero text={t.home.landing.hero} cta={t.home.primaryCta} />
+        <HowItWorks text={t.home.how} cta={t.home.primaryCta} photoText={t.photo} presetText={t.studio.presets} patternText={t.pattern} />
+        <UranMadeGallery text={t.home.made} />
         <ShowcaseSection text={t.home.landing.showcase} />
-        <HowItWorks text={t.home.how} photoText={t.photo} presetText={t.studio.presets} patternText={t.pattern} />
         <ModelGrid text={t.home.models} studioText={t.studio} />
-        <HomeCta text={t.home.cta} />
+        <HomeCta text={t.home.cta} cta={t.home.primaryCta} />
+        <DressWaitlist text={t.home.waitlist} />
+        <HomeFaq text={t.home.faq} />
       </main>
       <HomeFooter text={t.home.footer} />
+      <StickyCta label={t.home.primaryCta} />
+      <HomeTracking />
     </div>
   );
 }

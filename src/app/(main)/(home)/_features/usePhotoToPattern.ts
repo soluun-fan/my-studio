@@ -17,6 +17,7 @@ import { photoMeasures } from "@/lib/photo/photoMeasures";
 import { photoColours } from "@/lib/photo/photoColours";
 import { postAiRequest } from "@/lib/photo/postAiRequest";
 import { usePhotoFile } from "@/lib/photo/usePhotoFile";
+import { track } from "@/lib/track";
 import type { AiErrorCode, TeePhotoReading } from "@/types/ai";
 
 export type PhotoTab = "photo" | "describe";
@@ -43,6 +44,7 @@ export function usePhotoToPattern() {
   };
 
   const choose = async (file: File) => {
+    track("demo_upload_start", { type: file.type });
     reset();
     setTab("photo");
     if (!(await photo.choose(file))) setError("decode");

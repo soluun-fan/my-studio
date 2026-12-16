@@ -6,12 +6,12 @@ type ExampleChipsProps = { label: string; examples: { href: string; label: strin
 export default function ExampleChips({ label, examples }: ExampleChipsProps) {
   return (
     <div className="flex flex-wrap items-center gap-2 text-[13px]">
-      <span className="text-ink-3">{label}</span>
+      <span className="text-ink-2">{label}</span>
       {examples.map((example) => (
         <Link
           key={example.href}
           href={example.href}
-          className="glass rounded-full px-3 py-1 font-medium text-ink-2 transition hover:border-accent hover:text-ink"
+          className="glass rounded-full px-3 py-1 font-medium max-md:inline-flex max-md:min-h-11 max-md:items-center text-ink-2 transition hover:border-accent hover:text-ink"
         >
           {example.label}
         </Link>
