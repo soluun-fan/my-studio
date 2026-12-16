@@ -12,9 +12,10 @@ export function layOutGarment(spec: GarmentSpec, form: DressingForm, spacing: nu
   const spread = form.mannequin.arms.map(spreadArm);
   // A walking body is dressed standing: its legs stride out once the garment is sewn (`prepareFall`).
   const held = { ...form.mannequin, surface: form.standing ?? form.mannequin.surface, arms: spread };
-  const design = designGarment(spec, draftPattern(spec), held, construction);
+  const pattern = draftPattern(spec);
+  const design = designGarment(spec, pattern, held, construction);
   const cut = cutGarment(design, spacing);
   const arranged = arrangePieces(design, cut, held);
   faceOutward(cut, arranged);
-  return { ...form, spread, design, cut, arranged };
+  return { ...form, spread, pattern, design, cut, arranged };
 }
