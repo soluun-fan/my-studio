@@ -43,6 +43,8 @@ type StudioSidebarProps = {
   onSizeToAvatar: (girths: AvatarGirths) => void;
   onLook: (look: MannequinLook) => void;
   library: { recent: ProjectFile[]; load: (item: LibraryItem) => void };
+  /** The Objects + Property Editor panel: beside the windows from md up, under the Library tab on phones. */
+  fabricPanel: React.ReactNode;
 };
 
 export default function StudioSidebar(props: StudioSidebarProps) {
@@ -59,6 +61,7 @@ export default function StudioSidebar(props: StudioSidebarProps) {
       <SidebarTabs active={tab} onSelect={setTab} />
       <div role="tabpanel" className="lg:flex-1 lg:overflow-y-auto">
         {tab === "library" && <LibraryPanel spec={spec} material={props.material} mannequin={props.mannequin} dye={props.dye} library={props.library} />}
+        {tab === "library" && <div className="md:hidden">{props.fabricPanel}</div>}
         {tab === "describe" && (
           <PromptAnalyzer
             prompt={analyzer.prompt}

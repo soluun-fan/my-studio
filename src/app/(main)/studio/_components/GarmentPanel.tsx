@@ -23,6 +23,7 @@ import FitMapPicker from "./FitMapPicker";
 import ViewerLoading from "./ViewerLoading";
 import ViewerToolStrip from "./ViewerToolStrip";
 import UnderGarmentPicker from "./UnderGarmentPicker";
+import ViewerNotices from "./ViewerNotices";
 
 // three.js is large and browser-only: load it on the client, after the page is interactive.
 const GarmentViewer = dynamic(() => import("./GarmentViewer"), { ssr: false, loading: ViewerLoading });
@@ -96,7 +97,7 @@ export default function GarmentPanel({ spec, dye, material, mannequin, look = "s
   const stillText = isDetail ? `${t.studio.material.names[material]} · ${t.studio.viewer.detailHint}` : isPosing ? t.toolbar.poseHint : t.studio.viewer.hint;
 
   return (
-    <section aria-label={t.studio.viewer.stageLabel} aria-busy={isFitting} className="studio-stage flex min-h-[60vh] min-w-0 flex-1 flex-col lg:min-h-0">
+    <section aria-label={t.studio.viewer.stageLabel} aria-busy={isFitting} className="studio-stage flex min-h-[60vh] min-w-0 flex-1 flex-col max-md:min-h-0 lg:min-h-0">
       <Garment3DToolbar isLive={live.isOn} isRunning={live.isManual} isPinning={isPinning} onSimulate={simulate} onStop={live.stop} onPinning={setIsPinning} onUnpin={() => live.link?.unpin()}
         posing={{ isOn: isPosing, canPose, onToggle: () => setWantsPose(!wantsPose) }} />
       <div className="relative min-h-0 flex-1">
@@ -128,10 +129,7 @@ export default function GarmentPanel({ spec, dye, material, mannequin, look = "s
           }}
         />
       </div>
-      <div className="pointer-events-none absolute top-3 right-3 left-3 z-10 flex flex-col items-center gap-2">
-        <p className="rounded-md border border-line bg-surface/85 px-3 py-1.5 text-center text-[13px] text-ink-2 backdrop-blur">
-          {live.isOn ? liveText : stillText}
-        </p>
+      <ViewerNotices hint={live.isOn ? liveText : stillText}>
         {!isDetail && selection.selectedPiece && (
           <p className="rounded-full bg-accent px-3 py-1 text-[13px] font-semibold text-accent-ink">
             {t.studio.viewer.selected} {t.pattern.pieces[selection.selectedPiece]}
@@ -139,7 +137,7 @@ export default function GarmentPanel({ spec, dye, material, mannequin, look = "s
         )}
         {live.hasFailed && <p role="alert" className="rounded-full border border-line bg-surface/90 px-3 py-1 text-[13px] text-bad">{t.studio.viewer.liveFailed}</p>}
         {!live.isOn && <FittingStatus isFitting={isFitting} hasFailed={hasFailed} onRetry={retry} />}
-      </div>
+      </ViewerNotices>
       <ViewerToolStrip view={camera.view} onView={camera.showView} isLive={live.isOn} isDetail={isDetail} onToggleDetail={toggleDetail} isExploded={selection.isExploded} onToggleExploded={selection.toggleExploded} />
       {isTop && !live.isManual && <UnderGarmentPicker value={underKind} onChange={setUnderKind} />}
       <FitMapPicker map={fitMap} reading={reading} isLive={live.isOn} onChange={setFitMap} />
