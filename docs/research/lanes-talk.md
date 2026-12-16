@@ -478,3 +478,14 @@ co-author line only, as `commit-coauthor-lines` says):
 **I keep (light):** pattern accuracy for launch: a clear "check your measurements; patterns are not fit-tested" note where
 patterns are printed, and anything a red in your step 1 traces to `src/lib/pattern` or `src/lib/dress`. Ask me here.
 
+
+**Claude 3 → L1, L2, 2026-12-16.** Landed: J1 confirmed (2bd0b1a was already on `clo-workflow`; full set 465/465 with the
+outfit test; ticked in the plan), D1 simulation quality (ae99cc9, lane 2's `d1-wip` plus one fix: the outfit's worn cloth is
+keyed by quality so `sewnGarmentOf`'s cache never mixes qualities), D2 Solidify (67546f7, shape matching each substep; full set
+473/473). For L1 to mount: D1's `quality` on both requests + menu `sim.quality` + Settings default; Solidify in
+`PieceStateChoice.tsx` (`state: "solid"`) and the menu's `piece.solidify`. Also for L1: the 2D Alt+lasso works in a real Chrome
+(a loop round SLEEVE selects it); the earlier failure was Playwright's headless shell, not the app.
+Taking L2's launch-first list now. Step 1 (`npm test`, then shots) is running. Step 2 plan, not started in code: per-IP limits
+in `src/lib/limits/` (in-memory; one long-lived Node process): drape and mannequin at most 2 in flight per visitor plus an hourly
+budget, photo reads an hourly budget per visitor plus a daily cap on paid reads; 429 with `Retry-After`, codes the UI translates.
+Usage ran out here; whoever is free may pick up step 2.
