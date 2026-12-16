@@ -58,7 +58,7 @@ export const sewingText = {
     pants: [
       { title: "Prepare and cut", detail: "Wash the fabric first. {fold}. Cut each LEG pattern twice (mirrored). Cut the WAISTBAND once. Snip the notches, no deeper than {sa}." },
       { title: "Sew the side seams", detail: "Right sides together, sew each front leg to its back leg along the side seam with {sa}, matching the notches." },
-      { title: "Sew the inseams", detail: "Sew each inseam from the hem up to the crotch with {sa}." },
+      { title: "Sew the inseams", detail: "Sew each inseam from the hem up to the crotch with {sa}, matching the knee notches. Above the knee the back is about 1 cm shorter: stretch it slightly to meet the front at the crotch." },
       { title: "Join the legs", detail: "Turn one leg right side out and slide it inside the other. Sew the curved crotch seam in one go and sew it again within the seam allowance." },
       { title: "Attach the waistband", detail: "Sew the band into a ring, quarter-mark it and stretch it evenly onto the top edge with {sa}. Thread a 2.5 cm elastic through it." },
       { title: "Hem the legs", detail: "Press up the 2.5 cm hem on each leg and twin-needle." },
