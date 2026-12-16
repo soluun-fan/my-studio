@@ -6,5 +6,9 @@ const keys = Object.keys(FABRIC_TUNING_RANGES) as (keyof FabricPhysics)[];
 
 /** A fabric's physical properties as set in the Property Editor: each one optional, and only within the sliders' range. */
 export const fabricTuningSchema = z
-  .object(Object.fromEntries(keys.map((key) => [key, z.number().min(FABRIC_TUNING_RANGES[key].min).max(FABRIC_TUNING_RANGES[key].max).optional()])))
+  .object({
+    ...Object.fromEntries(keys.map((key) => [key, z.number().min(FABRIC_TUNING_RANGES[key].min).max(FABRIC_TUNING_RANGES[key].max).optional()])),
+    // Friction on the form (J4): static and kinetic μ, 0.05 … 1.5.
+    friction: z.number().min(0.05).max(1.5).optional(), kineticFriction: z.number().min(0.05).max(1.5).optional(),
+  })
   .strict();

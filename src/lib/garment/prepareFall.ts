@@ -27,8 +27,9 @@ export function prepareFall({ mannequin, field, trunk, stride, spread, design, c
   const isBareTorso = kind === "form" && display === "torso";
   const limbs = armLimbs(mannequin.arms, design.underarmY, kind === "body" ? "full" : display === "none" ? "shoulders" : display);
   const { floorY } = mannequin;
-  const form: ClothForm = { field, limbs, holdsSleeves: isBareTorso, floorY };
-  const posing: ClothForm = { field: pose === "relaxed" && !armPose ? field : trunk, limbs, holdsSleeves: true, floorY };
+  const friction = wearer.mannequin.friction;
+  const form: ClothForm = { field, limbs, holdsSleeves: isBareTorso, floorY, friction };
+  const posing: ClothForm = { field: pose === "relaxed" && !armPose ? field : trunk, limbs, holdsSleeves: true, floorY, friction };
   const shareAt = (elapsed: number) => { const t = Math.min(1, elapsed / POSING_SECONDS); return t * t * (3 - 2 * t); };
   const armsAt = (elapsed: number) => {
     const share = shareAt(elapsed);

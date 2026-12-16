@@ -6,6 +6,7 @@ import type { GarmentDesign } from "@/types/garment";
 import type { PieceContacts } from "@/types/layers";
 import type { CutGarment } from "./cutGarment";
 import { piecePressure } from "./piecePressure";
+import { drapeFriction } from "@/lib/drape/drapeFriction";
 
 /**
  * The drape state of a sewn garment with its piece states (plan D2): frozen pieces (CLO's Freeze) held where they are, with no
@@ -23,5 +24,6 @@ export function pieceDrapeState(mesh: DrapeMesh, main: FabricPreset, design: Gar
   // Always set, so the live cloth's `Object.assign` also clears solids that are solid no longer.
   state.solids = solids.length ? solids : undefined;
   state.pressure = piecePressure(state, design, cut, contacts);
+  state.friction = drapeFriction(mesh, main, state.inverseMass.length);
   return state;
 }

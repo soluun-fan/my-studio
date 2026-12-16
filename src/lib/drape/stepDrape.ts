@@ -15,13 +15,11 @@ import { solveConstructionStitches } from "./solveConstructionStitches";
 import { solveBandContact } from "./solveBandContact";
 import { solveSolids } from "./solveSolids";
 import { pushByPressure } from "./pushByPressure";
+import { FORM_FRICTION } from "./formFriction";
 
 const GRAVITY = 9.81;
 /** Hardest (m/s²) cloth is ever sped up or slowed down. */
 const HARDEST_PULL = 150;
-/** Coulomb friction against the smooth form and against the arm (cotton grips skin harder). */
-const BODY_FRICTION = 0.35;
-const ARM_FRICTION = 0.6;
 /** Stretch-limit sweeps per substep: cheap, and they carry the shoulders' hold further down the cloth each substep. */
 const LIMIT_SWEEPS = 2;
 /**
@@ -33,8 +31,11 @@ const TIE_FIRMNESS = 0.1;
 const UNTANGLE_EVERY = 12;
 const LOOK_EVERY = 36;
 
-/** One contact without bounce and with static/kinetic friction: the push-out depth limits how far the point may slide this substep. */
-function rub(p: Float64Array, q: Float64Array, i: number, bx: number, by: number, bz: number, friction: number) {
+/**
+ * One contact without bounce and with static/kinetic friction: the push-out depth limits how far the point may slide this substep.
+ * Below `held` × depth it does not slide at all; past it, it slips, slowed by `sliding` × depth (J4; the same when not told apart).
+ */
+function rub(p: Float64Array, q: Float64Array, i: number, bx: number, by: number, bz: number, held: number, sliding = held) {
   const nx = p[i] - bx, ny = p[i + 1] - by, nz = p[i + 2] - bz;
   const depth = Math.sqrt(nx * nx + ny * ny + nz * nz);
   if (depth < 1e-12) return;
@@ -42,7 +43,7 @@ function rub(p: Float64Array, q: Float64Array, i: number, bx: number, by: number
   const along = (mx * nx + my * ny + mz * nz) / depth;
   const tx = mx - (along * nx) / depth, ty = my - (along * ny) / depth, tz = mz - (along * nz) / depth;
   const slide = Math.sqrt(tx * tx + ty * ty + tz * tz);
-  const keep = slide < friction * depth ? 1 : (friction * depth) / slide;
+  const keep = slide < held * depth ? 1 : (sliding * depth) / slide;
   // Undo the slide itself (Macklin et al. 2014), not only its velocity: otherwise the cloth creeps over the form.
   p[i] -= tx * keep; p[i + 1] -= ty * keep; p[i + 2] -= tz * keep;
   if (along <= 0) return;
@@ -129,7 +130,13 @@ export function stepDrape(state: DrapeState, form: ClothForm, dt: number) {
     const i = v * 3;
     const bx = p[i], by = p[i + 1], bz = p[i + 2];
     const { onBody, onArm } = collideWithForm(p, i, form, state.isBodice[v] === 1, q, !state.threads);
-    if (onBody || onArm) rub(p, q, i, bx, by, bz, (onArm ? ARM_FRICTION : BODY_FRICTION) * state.grip[v]);
+    if (onBody || onArm) {
+      // A fabric's own friction (J4) scales the form's and the skin's alike; the avatar's setting scales both.
+      const grip = state.grip[v] * (form.friction ?? 1), surface = onArm ? FORM_FRICTION.arm : FORM_FRICTION.body;
+      const { friction } = state;
+      if (!friction) rub(p, q, i, bx, by, bz, surface * grip);
+      else rub(p, q, i, bx, by, bz, surface * grip * (friction.static[v] / FORM_FRICTION.body), surface * grip * (friction.kinetic[v] / FORM_FRICTION.body));
+    }
     // The body's push and its friction together hold the cloth up.
     if (state.load) for (let axis = 0; axis < 3; axis++) state.load[i + axis] += p[i + axis] - [bx, by, bz][axis];
   }

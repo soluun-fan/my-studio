@@ -134,6 +134,8 @@ export type DrapeState = {
   stays?: StayLengths;
   /** Share of gravity that acts; simulated seconds so far; pressure (Pa) on each grain triangle, pieces with pressure only (D7). */
   weight: number; elapsed: number; pressure?: Float32Array;
+  /** Each particle's static and kinetic friction on the form (μ, J4), when a fabric sets its own; else the solver's 0.35. */
+  friction?: { static: Float32Array; kinetic: Float32Array };
   /** Bending passes, then stretch and shear passes, per substep (1 when absent; λ carried between passes, XPBD). */
   bendPasses?: number; grainPasses?: number; /** Solidified pieces (D2), each kept to its own shape. */ solids?: import("./solid").SolidPiece[];
 };

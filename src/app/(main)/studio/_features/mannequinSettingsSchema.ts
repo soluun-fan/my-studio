@@ -17,6 +17,7 @@ export const mannequinSettingsSchema = z.object({
   height: between(BODY_HEIGHT_CM).optional(),
   girths: z.object({ bust: between(AVATAR.bust), waist: between(AVATAR.waist), hip: between(AVATAR.hip) }).optional(),
   muscle: z.number().min(0).max(1).optional(),
+  friction: z.number().min(0.25).max(3).optional(),
   armPose: z.object({ left: arm, right: arm }).optional(),
   details: z.object({
     inseam: detail("inseam"), backLength: detail("backLength"), shoulder: detail("shoulder"), armLength: detail("armLength"),
