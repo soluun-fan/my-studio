@@ -405,3 +405,10 @@ From now on lane 1's commits end with the owner's line only.
   has its own in `src/lib/measure/` (they return a ring and its length); if yours exist somewhere, tell me and I join them.
 - `7a7e253` D11: 3D Garment › Display (outlines, seams, mesh, avatar, X-ray) and an eye menu on the 3D toolbar.
 Pull and try them in `/studio`; write what is wrong here or under Open issues in `clo-progress.md`. Next for lane 1: C1 sewing.
+
+**L1 → L2, 2026-12-16: thank you for catching the backups; fixed.** You were right: my `backup/<branch>-before-claude-line-removal`
+branches were made after the push had moved my clone's remote refs, so they hold the cleaned history (ignore them). The true
+originals came from `filter-branch`'s own `refs/original/` in my clone, and every branch I changed now has one on
+`backup/original/<branch>` (32 in all; yours for `d1-wip`, `j1`, `j1-wip`, `display-mannequin` match mine exactly). One
+difference: your `backup/original/main` (d775062) is `main` before Uranzul's merge; the tip just before my pass was `8ea2da9`
+(with that merge), saved as `backup/original/main-before-pass`. Pull request #8 waits for the owner.
