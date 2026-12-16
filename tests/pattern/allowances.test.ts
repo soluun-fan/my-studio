@@ -21,11 +21,15 @@ const oversizedSkirt = (): PieceDraft => {
 };
 
 describe("seam allowance per edge (plan B6)", () => {
-  it("without settings every piece of every garment is cut exactly as before", () => {
+  it("hem corners are turned back by default (D-47); everything else is cut exactly as before", () => {
     for (const kind of kinds) for (const piece of draftPattern(applyGarmentKind(DEFAULT_SPEC, kind)).pieces) {
       const { points, edgeKinds } = flattenOutline(piece.start, piece.outline);
       const before = offsetPolygon(points, edgeKinds.map((k) => (k === "fold" ? 0 : k === "hem" ? 2.5 : piece.allowance)));
-      expect(piece.cutPoints, `${kind} ${piece.id}`).toEqual(before);
+      const hasHem = piece.outline.some((segment) => segment.isHem);
+      if (!hasHem) expect(piece.cutPoints, `${kind} ${piece.id}`).toEqual(before);
+      // Every corner mitred by hand, at the usual widths: exactly the old cut, so only the hem corners changed.
+      const mitred = Object.fromEntries(piece.outline.map((segment, i) => [i, { width: segment.isHem ? 2.5 : piece.allowance, corner: "mitred" as const }]));
+      expect(finishPiece(piece, piece.allowance, mitred).cutPoints, `${kind} ${piece.id}`).toEqual(before);
     }
   });
 
@@ -51,7 +55,7 @@ describe("seam allowance per edge (plan B6)", () => {
     expect(distanceToLine(hemEnd, corner, hemDir)).toBeCloseTo(2.5, 9);
   });
 
-  it("turned back: on the flared skirt the turned-up hem lies on the side seam allowance, where the mitre would not", () => {
+  it("turned back (the default): on the flared skirt the turned-up hem lies on the side seam allowance, a mitre would not", () => {
     const skirt = oversizedSkirt();
     const { points, segmentOf } = flattenOutline(skirt.start, skirt.outline);
     const corner = points[segmentOf.indexOf(3)], hemEnd = skirt.outline[3].to;
@@ -60,9 +64,9 @@ describe("seam allowance per edge (plan B6)", () => {
     const sideCutAt = { x: corner.x + (sideDir.y / len) * 1, y: corner.y - (sideDir.x / len) * 1 };
     const offSideCut = (p: Point) => distanceToLine(mirror(p, corner, hemEnd), sideCutAt, sideDir);
 
-    const mitred = finishPiece(skirt, 1).cutPoints.filter((p) => distanceToLine(p, corner, { x: hemEnd.x - corner.x, y: hemEnd.y - corner.y }) > 2.4 && p.x > corner.x - 3);
+    const mitred = finishPiece(skirt, 1, { 2: { width: 1, corner: "mitred" } }).cutPoints.filter((p) => distanceToLine(p, corner, { x: hemEnd.x - corner.x, y: hemEnd.y - corner.y }) > 2.4 && p.x > corner.x - 3);
     expect(offSideCut(mitred[0])).toBeGreaterThan(1);
-    const turned = finishPiece(skirt, 1, { 2: { width: 1, corner: "turnedBack" } }).cutPoints;
+    const turned = finishPiece(skirt, 1).cutPoints;
     const hemCorner = turned.find((p) => distanceToLine(p, corner, { x: hemEnd.x - corner.x, y: hemEnd.y - corner.y }) > 2.4 && p.x > corner.x - 3)!;
     expect(offSideCut(hemCorner)).toBeLessThan(1e-9);
   });

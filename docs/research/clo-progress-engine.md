@@ -292,6 +292,11 @@ firm, `isTangled` false), even with one pass; with one pass its fine stage happe
 crossings go unflagged, and how to keep an outer garment's sleeve and side apart where arm and worn cloth squeeze them.
 Not yet done: `npm run shots` before/after (Playwright's Chromium is now installed in this clone).
 
+- **Hem corners turned back by default** (D-47, owner, 2026-12-16): studio `finishPiece` and `/dress` `addCutLine` (hem meets a
+  seam or a zip). Tests: every piece without a hem is cut exactly as before, and every piece mitred by hand at the usual widths
+  gives exactly the old cut, so only hem corners changed; the flared skirt's default hem lies on the side allowance (a hand mitre
+  is > 1 cm off). All `/dress` tests and checks pass unchanged.
+
 ## Next
 
 Seams in the solver (for lane 1's C1, once the type is agreed; with it shared pen lines → seams) → J1–J5 physics

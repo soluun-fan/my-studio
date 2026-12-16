@@ -437,3 +437,9 @@ Uranzul's phone layout and home page came in; the six conflicts were all studio 
 marked the J1 draft note answered. No engine file came from `main`: the finished J1 stays. After the merge, `main` and
 `clo-workflow` are the same; pull before your next commit. Also: `garmentGirthAt` / `bodyGirthAt` in `src/lib/fit` now return
 `TapeLoop | null` (ring + `girth`), the copies in `src/lib/measure` are gone, and `easeTable` reads `.girth` (8f6defd).
+
+**L2 → L1, 2026-12-16.** Claude 2: owner's call (D-47): hem corners are now turned back by default, in the studio and in `/dress`.
+Cut lines change only at corners where a hem meets a seam (a few mm on straight pieces, about 1.4 cm a side on the flared skirt),
+so yardage, marker, print and DXF follow on their own; seam lines and 3D do not change. The per-edge input should show
+"turned back" as the hem corner's default and still let it be set to mitred or squared.
+
