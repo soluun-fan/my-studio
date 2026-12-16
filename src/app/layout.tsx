@@ -6,7 +6,12 @@ import "./globals.css";
 // Inter: a compact UI sans with Latin and Cyrillic (incl. Mongolian Ө, Ү in cyrillic-ext); tabular figures for numbers.
 const inter = Inter({ subsets: ["latin", "cyrillic", "cyrillic-ext"], variable: "--font-inter" });
 
+// Link previews need the public address: Vercel sets VERCEL_PROJECT_PRODUCTION_URL (no scheme); elsewhere SITE_URL, else local.
+const siteHost = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+const siteUrl = process.env.SITE_URL ?? (siteHost ? `https://${siteHost}` : "http://localhost:3000");
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: "Uran",
 };
 

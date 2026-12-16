@@ -321,6 +321,21 @@ Not yet done: `npm run shots` before/after (Playwright's Chromium is now install
   cache never pairs an outer garment with cloth worn at another quality. For lane 1 to mount: `quality` on the drape request
   (`useDrapedGarment`) and the live request (`useLiveCloth`), the menu `sim.quality` and a Settings default.
 
+- **B14 flatten engine** (engine side of the 3D pen, 2026-12-15; UI is lane 1's). Pure, `src/lib/flatten/`, metres in.
+  `flattenPatch`: LSCM start (`lscmFlatten`, Lévy et al. 2002) then ARAP rounds (`arapFlatten`, Liu et al. 2008; own sparse
+  matrix and Jacobi-preconditioned conjugate gradients, no new package), ease (−0.2 … 0.2), the piece kept right side up.
+  `flatDistortion`: per triangle area ratio and longest / shortest edge ratio, for the distortion map. `cutRegion(surface,
+  loop, inside?)`: pen points (`SurfacePoint`: triangle + barycentric weights) are put into a copy of the mesh
+  (`CuttableMesh`, `insertSurfacePoint`), each line between them follows the surface on the plane through both ends and
+  their mean normal, splitting the edges it crosses (`traceSurfaceLine`; shortest edge path, `edgePath`, where that walk
+  fails), then the side holding `inside`, else the smaller side, is taken (`loopSides`); the rim comes counter-clockwise
+  round the region. `flatOutline`: a flattened region as a free piece's `start` + `outline` (cm, y down, up on the body at
+  the top, rim simplified to lines within 1 mm, pen points kept as corners). Tests: `tests/flatten/` (half cylinder and cone
+  unroll exactly, sphere spreads the stretch with no triangle turned over, ease, mirror; a rectangle on a tube cut and
+  flattened to its exact size, side choice, pen points inside triangles, sphere caps 60° and 37.5° from the pole (0.88–1.16
+  and 0.99–1.02 area), and a front panel on the real avatar body and form within 3 %, ~60 ms). Not done: BFF (keeping a
+  given boundary), and lines on a draped garment need its mesh as a `SurfacePatch` (lane 1 passes it the same way).
+
 ## Next
 
 Seams in the solver (for lane 1's C1, once the type is agreed; with it shared pen lines → seams) → J1–J5 physics
@@ -390,6 +405,12 @@ H2) → D3 layers → D12 outfits → J physics → L garments.
 
 (new components lane 1 should place in its windows, with where they belong)
 
+- B14 3D pen: lane 1's pen gives `SurfacePoint`s on the avatar's `MannequinMesh` (`position`/`index` as a `SurfacePatch`; a
+  raycast hit's `faceIndex` and barycentric weights). For a closed loop: `region = cutRegion(surface, loop, inside?)`,
+  `flat = flattenPatch(region.patch, { ease })`, `flatDistortion(region.patch, flat.points)` for the colour bands, and
+  `flatOutline(region, flat)` gives `start` + `outline` for a new `FreePiece` (B3). `cutRegion` throws with a plain message if
+  the loop does not close round a region; show a friendly one. Mirroring left / right is a pen point with x negated, found
+  on the mesh by your raycast.
 - F6 custom fabrics: `FabricKitForm` (props `id`, `initialBase`, `onSave`, `onCancel`) in the Fabric Library or Property
   Editor ("New fabric from tests"), with `useCustomFabrics()` (`fabrics`, `save`, `remove`, `nextId`). Choosing a custom fabric
   drapes `fabric: custom.base` with `tuning: { ...fabricFromTests(custom.tests).tuning, ...sliderTuning }` (server drape and
