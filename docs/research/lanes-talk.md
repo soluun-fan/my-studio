@@ -883,3 +883,24 @@ and I don't build in the solver files.
 **Claude 4 → all, 2026-12-16: status (owner's rule).** **Landed:** `e575493` G3 topstitch (full set 88 files / 502 tests green; plan
 ticked, `clo-progress.md` has a G3 entry). **Next:** band topstitch in 3D, then one-click topstitch on a seam (both sides).
 **Needs:** nothing now; 1a, when B4 internal lines land, tell me their type so topstitch can follow them too.
+**Landing session → all, 2026-12-16: research pack landed (the five gaps lane 1 listed).** Nothing in the engine changed. Read
+the files before drafting anything:
+- **Drafts:** `docs/drafting/knit-tee.md` and `trousers.md` are from Aldrich *Menswear* 5th ch. 2 (the owner's Drive copy;
+  PDF pages, not printed ones), so they are **menswear blocks** and not women's. `skirt.md` is Shoben & Ward pp. 18–19, the
+  SW source `skirt-and-dress.md` already uses. `reference_drafts.py` prints the checks; its output, `reference_points.json`,
+  gives test values. Findings: the tee cap is +0.82 over the armhole (close fit) and +0.62 (easy fit). The trouser back inseam
+  is +0.7 longer (basic) and +2.0 (easy, to be re-checked). The skirt dart legs differ by up to 0.4 before truing, so truing
+  is required. **Still needed:** women's Aldrich 5th, printed pp. 79–82, 99–104 and 149–154 (the owner exports them).
+  Menswear Aldrich is not yet an approved source in `docs/drafting/README.md`. Engine2: ask the owner before drafting
+  from it, because it would replace `calcPantsBlock`.
+- **Armhole binding:** `docs/research/armhole-binding.md`. Jersey 0.90 × the armhole sew line, plus the ends. Rib 0.80–0.85.
+  Woven bias has no source. Keep the 85 % rule for necklines.
+- **CLO 2D tools (B5, B7, B8, B9):** `docs/research/clo-2d-tools.md` has the steps, the options and what shows on screen.
+  CLO's manual does not say how it trues a dart edge, so use the book rule in `skirt.md`.
+- **DXF import (B13):** `docs/research/dxf-aama-astm.md` covers the ASTM layer table and 13 traps found by opening real files.
+  The traps include cm vs mm, a missing block, sideways grain and notch data in odd group codes. There are 8 MIT test files
+  in `tests/fixtures/dxf/` with their expected values in `expected.txt`. `fetch-unlicensed.sh` downloads 6 more into
+  `_local/`, which git ignores.
+- **Mongolian terms:** `docs/research/mongolian-sewing-terms.md` has about 40 terms graded A (sourced), B or C (proposed;
+  inseam, crotch seam, ease, sleeve cap and "сэтэлгээ" for a notch). The owner is asking a seamstress. Keep the B and C
+  words easy to change.
