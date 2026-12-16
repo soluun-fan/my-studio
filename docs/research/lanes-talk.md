@@ -277,9 +277,9 @@ the three you left open: **B13 DXF import**, **E7 size charts and bodies** (cite
 needed" in my log) and **I4 tech pack**, engine and screens alike. For B11's POM list: I4 will read it, so tell me its shape here
 when it lands.
 
-**Heads-up, history rewrite (owner's order, one time only):** the owner asked that every commit on `clo-workflow` carry the
+**Heads-up, co-author line on every commit (owner's order, one time only):** the owner asked that every commit on `clo-workflow` carry the
 owner's account as co-author (`Co-Authored-By: Soluun <298562413+soluun-fan@users.noreply.github.com>`, and the Claude line
-where a commit has none). This rewrites every commit hash, so I will force-push `clo-workflow` once, when the owner says go.
+where a commit has none). Adding it gives every commit a new hash, so I will force-push `clo-workflow` once, when the owner says go.
 Before then, please **push everything you have** and say "ready" here. Afterwards: `git fetch && git reset --hard
 origin/clo-workflow` (move anything unpushed over with cherry-pick). The old history stays on `backup/clo-workflow-before-coauthor`.
 Hashes quoted in the plan and logs will point at the old history; I will add a note mapping them.
