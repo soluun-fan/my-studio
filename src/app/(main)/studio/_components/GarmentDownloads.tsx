@@ -33,11 +33,11 @@ export default function GarmentDownloads({ garment, dye, name, hasFailed, isFilm
     { icon: Box, label: t.label, hint: t.hint, run: saveModel },
   ];
   return (
-    <div className={`absolute ${isLow ? "top-28" : "top-16"} right-3 z-10 flex flex-col items-end gap-1`}>
-      <button type="button" onClick={() => setIsOpen((open) => !open)} aria-expanded={isOpen} disabled={isFilming}
-        className="flex h-9 items-center gap-2 rounded-md border border-line bg-surface/90 px-3 text-[12px] font-semibold text-ink backdrop-blur transition hover:bg-surface-2 disabled:opacity-70">
+    <div className={`absolute ${isLow ? "top-28" : "top-16"} right-3 z-10 flex flex-col items-end gap-1 max-md:top-auto max-md:right-2 max-md:bottom-2 max-md:flex-col-reverse`}>
+      <button type="button" onClick={() => setIsOpen((open) => !open)} aria-expanded={isOpen} disabled={isFilming} title={isFilming ? t.filming : t.save}
+        className="flex h-9 items-center gap-2 rounded-md border border-line bg-surface/90 px-3 text-[12px] font-semibold text-ink backdrop-blur transition hover:bg-surface-2 disabled:opacity-70 max-md:size-11 max-md:justify-center max-md:px-0">
         {isFilming ? <RotateCw className="size-4 animate-spin" aria-hidden /> : <Download className="size-4" aria-hidden />}
-        {isFilming ? t.filming : t.save}
+        <span className="max-md:sr-only">{isFilming ? t.filming : t.save}</span>
       </button>
       {isOpen && (
         <ul className="w-64 rounded-md border border-line bg-surface/95 p-1 text-[12px] shadow-sm backdrop-blur">

@@ -78,10 +78,13 @@ export default function StudioWorkspace({ initialSpec, initialPrompt, initialLoo
   const library = useLibraryLoader({ setKind: studio.setKind, applyPreset: analyzer.applyPreset, presets: t.studio.presets, changeMannequin, setMaterial, recent: project.recent, openRecent: project.openRecent });
   const details = pieceDetails(studio.pattern, selection.selectedPiece);
   const body = useBodyProfile();
+  // The Property Editor: beside the windows from md up, under the Library tab on phones (where the 3D window comes first, sticky).
+  const fabricPanel = <PropertyEditor material={material} dye={fabric.dye} tuning={physics.tuning} onMaterial={setMaterial} onProperty={physics.setProperty} onReset={physics.reset} pieces={{ selected: selection.selectedPiece, fabrics: pieceFabrics, onFabric: setPieceFabric, colours, onColour: setFabricColour }}
+      looks={{ all: fabricLooks.looks, onChange: (key, value) => fabricLooks.setLook(material, key, value), onReset: () => fabricLooks.resetLook(material) }} />;
   const reference = photo && <PhotoReference photo={photo} details={photoDetails} look={{ spec: studio.spec, fabric: fabric.material, print: fabric.dye.print }} />;
 
   return (
-    <div className={`uran ${theme.isDark ? "" : "light"} flex min-h-screen flex-col bg-app font-sans text-ink lg:h-screen lg:overflow-hidden`}>
+    <div className={`uran ${theme.isDark ? "" : "light"} studio flex min-h-screen flex-col bg-app font-sans text-ink max-md:pt-[env(safe-area-inset-top)] max-md:pb-[env(safe-area-inset-bottom)] max-md:[--stage-h:max(50svh,300px)] lg:h-screen lg:overflow-hidden`}>
       {/* While the measurement dialog is open, the studio behind it is out of reach for Tab and screen readers. */}
       <div inert={body.isDialogOpen} className="contents">
         <StudioHeader
@@ -96,7 +99,7 @@ export default function StudioWorkspace({ initialSpec, initialPrompt, initialLoo
           onDownloadSvg={exporter.saveSvg}
           onPrint={exporter.savePdf}
         />
-        <div className="flex flex-1 flex-col-reverse lg:grid lg:min-h-0 lg:grid-cols-[320px_minmax(0,1fr)_272px]">
+        <div className="flex flex-1 flex-col-reverse max-md:flex-col lg:grid lg:min-h-0 lg:grid-cols-[320px_minmax(0,1fr)_272px]">
           <StudioSidebar
             spec={studio.spec}
             steps={studio.steps}
@@ -118,9 +121,9 @@ export default function StudioWorkspace({ initialSpec, initialPrompt, initialLoo
             onOpenMeasureDialog={body.openDialog}
             onStyle={studio.setStyle}
             onDye={fabric.changeDye}
-            library={library}
+            library={library} fabricPanel={fabricPanel}
           />
-          <LibraryDropZone onLoad={library.load} className="relative flex flex-col lg:min-h-0 lg:flex-row lg:divide-x lg:divide-line">
+          <LibraryDropZone onLoad={library.load} className="relative flex flex-col max-md:sticky max-md:top-[env(safe-area-inset-top)] max-md:z-30 max-md:order-first max-md:h-[var(--stage-h)] max-md:bg-app lg:min-h-0 lg:flex-row lg:divide-x lg:divide-line">
             {viewMode !== "pattern" && <GarmentPanel mannequin={mannequin} onMannequin={changeMannequin} look={look} material={material} spec={studio.spec} dye={fabric.dye} tuning={physics.tuning} pieceFabrics={pieceFabrics} pieceColours={colours} fabricLooks={fabricLooks.looks} selection={selection} />}
             <PatternCanvas
               pattern={studio.pattern}
@@ -129,7 +132,7 @@ export default function StudioWorkspace({ initialSpec, initialPrompt, initialLoo
               layout={{ pieces: pieceLayout.layout, onPlace: pieceLayout.place, onScale: (piece, scale) => setSpec((current) => withPieceScale(current, piece, scale)) }}
               svgRef={exporter.svgRef}
               message={exporter.message}
-              isHidden={viewMode === "3d"}
+              isHidden={viewMode === "3d"} isHiddenOnPhone={viewMode === "split"}
               view={canvasView}
               selectedPiece={selection.selectedPiece}
               onSelectPiece={selection.selectPiece}
@@ -137,8 +140,7 @@ export default function StudioWorkspace({ initialSpec, initialPrompt, initialLoo
             {reference}
             {details && <PieceDetailPanel details={details} onClose={() => selection.selectPiece(null)} />}
           </LibraryDropZone>
-          <PropertyEditor material={material} dye={fabric.dye} tuning={physics.tuning} onMaterial={setMaterial} onProperty={physics.setProperty} onReset={physics.reset} pieces={{ selected: selection.selectedPiece, fabrics: pieceFabrics, onFabric: setPieceFabric, colours, onColour: setFabricColour }}
-            looks={{ all: fabricLooks.looks, onChange: (key, value) => fabricLooks.setLook(material, key, value), onReset: () => fabricLooks.resetLook(material) }} />
+          <div className="contents max-md:hidden">{fabricPanel}</div>
         </div>
         <StudioStatusBar pattern={studio.pattern} yardage={studio.yardage} material={material} />
       </div>
