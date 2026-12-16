@@ -19,3 +19,4 @@ next-env.d.ts
 
 # unlicensed DXF samples, local only
 tests/fixtures/dxf/_local/
+.vercel
