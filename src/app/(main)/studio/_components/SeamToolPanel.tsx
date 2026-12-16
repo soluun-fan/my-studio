@@ -5,6 +5,8 @@ import type { Seam } from "@/types/sewing";
 
 type SeamToolPanelProps = {
   mode: "segment" | "free"; seams: readonly Seam[];
+  /** The side being made and its edges so far (C2, M:N), while a seam is half made. */
+  making: { side: number; edges: number } | null;
   /** The seam clicked on, if any: the buttons act on it, else on the last seam sewn. */
   selected: string | null; onFlip: (id: string) => void; onUnpick: (id: string) => void;
 };
@@ -15,7 +17,7 @@ const button = "flex items-center gap-1.5 rounded-md border border-line px-2 py-
  * The 2D window's panel for the sewing tools (C1, C3): how to sew with the one in use and how many seams are sewn; for the seam
  * clicked on (or else the last one), turn it over (its second side sewn the other way) or unpick it.
  */
-export default function SeamToolPanel({ mode, seams, selected, onFlip, onUnpick }: SeamToolPanelProps) {
+export default function SeamToolPanel({ mode, seams, making, selected, onFlip, onUnpick }: SeamToolPanelProps) {
   const { toolbar: t } = useDictionary();
   const index = selected ? seams.findIndex(({ id }) => id === selected) : seams.length - 1;
   const seam = seams[index];
@@ -23,6 +25,7 @@ export default function SeamToolPanel({ mode, seams, selected, onFlip, onUnpick 
     <div className="absolute top-3 left-3 z-10 w-64 space-y-2 rounded-lg border border-line bg-surface/95 p-3 text-[12px] shadow-lg backdrop-blur">
       <p>{t.sewHint[mode]}</p>
       <p className="text-ink-2">{fillTemplate(t.seamCount, { n: String(seams.length) })}</p>
+      {making && <p className="font-semibold text-accent-strong">{fillTemplate(t.seamMaking, { side: String(making.side), n: String(making.edges) })}</p>}
       {seam && (
         <div className="space-y-1.5">
           <p className="font-semibold">{fillTemplate(selected ? t.seamPicked : t.seamLast, { n: String(index + 1) })}</p>

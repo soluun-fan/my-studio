@@ -27,7 +27,7 @@ type PatternToolPanelsProps = {
   sizing: { isOpen: boolean; onPlace: (width: number, height: number) => void; onCancel: () => void };
   drawn: { change: (id: `free-${number}`, change: FreePieceChange) => void; remove: (id: `free-${number}`) => void };
   /** The seam picked with a sewing tool (C3), to flip or unpick. */
-  seamTool: { selected: string | null; onFlip: (id: string) => void; onUnpick: (id: string) => void };
+  seamTool: { making: { side: number; edges: number } | null; selected: string | null; onFlip: (id: string) => void; onUnpick: (id: string) => void };
 };
 
 const hintBox = "absolute top-3 left-3 z-10 w-64 rounded-lg border border-line bg-surface/95 p-3 text-[12px] shadow-lg backdrop-blur";

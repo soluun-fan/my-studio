@@ -21,6 +21,7 @@ export const historyText = {
     pieceFlags: "hide or lock a piece",
     topstitch: "topstitch",
     lines: "internal line",
+    seams: "seam",
     look: "fabric look",
     avatar: "avatar change",
     pose: "pose change",
