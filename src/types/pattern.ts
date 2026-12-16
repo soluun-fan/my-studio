@@ -30,6 +30,7 @@ export type GarmentSpec = {
   /** Outline points moved by hand in the 2D pattern, kept over the draft. */ pointMoves?: PointMoves;
   /** Pieces drawn by hand (`FreePiece`, at most 24, checked by `freePiecesSchema`). */ freePieces?: import("./freePiece").FreePiece[];
   /** Pieces scaled by hand (CLO's Transform Pattern), 1 = as drafted, applied with the point moves. */ pieceScales?: Partial<Record<ClothPieceId, number>>;
+  /** Seams sewn or unpicked by hand (C1–C5, `SeamEdits`, checked by `seamEditsSchema`); absent = the draft's seams only. */ seams?: import("./sewing").SeamEdits;
   /** Points added, edges bent or straightened by hand (CLO's Edit Curve Point), after `pointMoves`. */ outlineEdits?: import("./outlineEdits").OutlineEdits;
   /** Seam allowances set by hand per edge, with corner styles (plan B6). */ allowances?: import("./allowance").GarmentAllowances;
 };
@@ -40,7 +41,6 @@ export type Point = { x: number; y: number };
  * from where the draft puts it. Kept as offsets, so the garment re-drafted to other measurements keeps the edit.
  */
 export type PointMoves = Partial<Record<ClothPieceId, Record<string, Point>>>;
-
 /**
  * Where a piece lies on the 2D sheet when moved by hand (CLO's Transform Pattern): cm from where the layout put it, degrees
  * turned about its centre, and mirrored left to right. Layout only: the grain turns with the piece and the 3D garment is the same.

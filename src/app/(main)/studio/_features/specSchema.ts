@@ -4,6 +4,7 @@ import { garmentKind } from "@/lib/pattern/garmentKind";
 import { pieceScalesSchema } from "@/lib/pattern/pieceScalesSchema";
 import { freePiecesSchema } from "@/lib/pattern/freePiecesSchema";
 import { outlineEditsSchema } from "@/lib/pattern/outlineEditsSchema";
+import { seamEditsSchema } from "@/lib/sewing/seamEditsSchema";
 import { pointMovesSchema } from "@/lib/pattern/pointMovesSchema";
 import { styleSchema } from "@/lib/pattern/styleSchema";
 import { KIND_MEASUREMENT_FIELDS } from "@/lib/pattern/kindMeasurementFields";
@@ -20,5 +21,6 @@ export const specSchema: z.ZodType<GarmentSpec> = z.object({
   outlineEdits: outlineEditsSchema.optional(),
   freePieces: freePiecesSchema.optional(),
   allowances: allowancesSchema.optional(),
+  seams: seamEditsSchema.optional(),
 })
   .refine((spec) => KIND_MEASUREMENT_FIELDS[garmentKind(spec)].every(({ key, min, max }) => spec.measurements[key] >= min && spec.measurements[key] <= max));

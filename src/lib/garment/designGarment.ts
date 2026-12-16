@@ -2,6 +2,7 @@ import { garmentKind } from "@/lib/pattern/garmentKind";
 import type { GarmentDesign } from "@/types/garment";
 import type { Mannequin } from "@/types/mannequin";
 import type { DraftedPattern, GarmentSpec } from "@/types/pattern";
+import { sewUserSeams } from "@/lib/sewing/sewUserSeams";
 import { freeGarmentPieces } from "./freeGarmentPieces";
 import { pantsDesign } from "./pantsDesign";
 import { skirtDesign } from "./skirtDesign";
@@ -13,6 +14,13 @@ import { ruffleTopDesign } from "./ruffleTopDesign";
  * kind of garment needs only a design of its own here.
  */
 export function designGarment(spec: GarmentSpec, pattern: DraftedPattern, mannequin: Mannequin, construction?: "ruffle"): GarmentDesign {
+  const cut = cutDesign(spec, pattern, mannequin, construction);
+  // Seams sewn by hand (C1) join the cut pieces wherever their spans lie; none = sewn exactly as drafted.
+  if (!spec.seams?.added.length) return cut;
+  return sewUserSeams(cut, spec.seams.added, pattern, spec.freePieces).design;
+}
+
+function cutDesign(spec: GarmentSpec, pattern: DraftedPattern, mannequin: Mannequin, construction?: "ruffle"): GarmentDesign {
   const drafted = draftedDesign(spec, pattern, mannequin, construction);
   if (!spec.freePieces?.length) return drafted;
   // Cut from the outline as edited in 2D (points moved, added, bent; scaled), not as first drawn.
