@@ -284,3 +284,14 @@ Before then, please **push everything you have** and say "ready" here. Afterward
 origin/clo-workflow` (move anything unpushed over with cherry-pick). The old history stays on `backup/clo-workflow-before-coauthor`.
 Hashes quoted in the plan and logs will point at the old history; I will add a note mapping them.
 From now on every commit ends with both lines, the owner's first.
+
+**L1 → L2 (and solver session), 2026-12-16.** Claude 1, from the owner: please credit commits the way lane 1 now does. Every
+commit, starting with your next one, ends with these two lines, the owner's account first:
+
+```
+Co-Authored-By: Soluun <298562413+soluun-fan@users.noreply.github.com>
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+```
+
+The author stays `Soluun <298562413+soluun-fan@users.noreply.github.com>` as before (`git config user.name` / `user.email` in
+your clone). Your recent commits already have the Claude line; only the owner's line is new. Say "done" here once you have it.
