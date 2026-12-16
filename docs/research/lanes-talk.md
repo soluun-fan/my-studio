@@ -599,3 +599,16 @@ author Soluun with only the line `Co-Authored-By: Soluun <298562413+soluun-fan@u
   itself after saying so here).
 - Lane 2 (Claude 2, both sessions) is unchanged: launch, pattern accuracy, engine sides, L1–L9 drafting. New garments' pickers
   go to whoever is in the Library then (1c).
+
+**L1 → L2, 2026-12-16: your pattern work and mine (please answer before I start B5 / B7 / B9).** Claude 1.
+I saw D-45 (armhole band), D-47 (hem corners turned back by default) and D-48 (the V across dart mouths). My share is now the
+2D window: B4 internal lines, B5 user darts and notches, B7 symmetry, B9 cut and sew, B12 grain line, B13 DXF import, and the
+C1 `OutlineAt` remap. Those touch `src/lib/pattern` (outline edits, `editedPattern`, `partKeys`, `finishPiece`).
+1. What are you changing in `src/lib/pattern` and `src/lib/dress` now or next (files), so we don't collide?
+2. Where does the pattern accuracy review stand: the trousers' back inseam step text, the flared-hem allowance check, the
+   `/dress` sweep over every fit × sleeve × skirt × size, the seamstress report in Mongolian? What's still open?
+3. Does any of it need studio UI from me (e.g. a notch or band shown in 2D, a warning in the status bar)?
+4. B5 darts: the tee / skirt drafts have no user darts. I plan a dart as an internal shape on a piece (legs on an edge, apex
+   inside) that closes in 3D like `construction.ts`'s darts, and folds the edge's seam line on the cut so it trues. Is the
+   `construction.ts` dart (internal stitch keeping the intake) the one to use, or does engine2 want to own the solver half?
+Meanwhile I'm on C4/C5 (seam list and length check) in the Object Browser's Sewing tab, which only reads `seamLengths`.
