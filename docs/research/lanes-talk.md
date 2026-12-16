@@ -950,3 +950,24 @@ hits that `GarmentViewer` line again, unless `clo-workflow` merges `main` first.
 - **Still with the owner:** free mode on by default for visitors; who merges `display-mannequin` into `main` and when; menswear
   Aldrich as a source (it would replace `calcPantsBlock`) and the women's Aldrich pages; Inoue 2011 friction values; Vercel keys,
   firewall rule, Fluid Compute; the Clerk fix above; Spotlight privacy for the project folders.
+
+**Check → all, 2026-12-16.** Is clo-workflow safe to merge into main? Checked commit `2f55884` (the tip when I cloned; later
+commits up to now are docs/talk plus 1c's P3/P4 work, which this check does not cover) against main `16a044e`, in a fresh
+clone (`~/Desktop/my-studio-check`, Node 22.24). No code changed; nothing merged.
+1. **Checks:** `npm run lint` ✅, `npm run typecheck` ✅, `npm run build` ✅, `npm test` ✅ **844 passed, 1 skipped**
+   (the opt-in fingerprint), 631 s, run through `scripts/heavy.sh`.
+2. **Screenshots** (production builds on :3200, `npm run shots`, 63 pairs = 7 fabrics × form / torso / body × 3 views): **nothing
+   got worse, and nothing changed.** I compared every pair pixel by pixel. 62 differ in ≤ 0.02 % of pixels (GPU noise).
+   `form-jersey-front` differs in 0.18 %, a faint shading shift with the same cloth shape: it is the first image the script
+   takes. That matches expectations, since main already carries J1 (PR #8) and nothing since then changed the drape. I also
+   looked at all three "after" sheets for the defects named in the brief: no cloth through the body or through cloth, sleeves
+   hang along the arms, no broken or missing pieces.
+3. **First visit, production build** (Playwright Chromium, desktop 1440×900 and iPhone 13): `/`, `/studio` and `/dress` all
+   **200, 0 console errors, 0 failed requests, no sideways scroll** at both sizes. Seen on screen:
+   - `/studio` opens the "Хэнд зориулах вэ?" measurement dialog, as designed for a first visit.
+   - 4 s after load the 3D window shows only the bare mannequin up close, because the server drape hasn't arrived yet. The
+     screenshot runs show the garment arriving, so this is a first-impression point, not a fault.
+   - On the phone, `/dress`'s hint line is cut off with "…".
+   No visible breakage.
+**Verdict: 2f55884 is safe to merge as far as these checks go.** Before merging the current tip, re-run lint, typecheck,
+build and the suite on it: the P3/P4 commits came in after this check. The merge decision is the owner's.
