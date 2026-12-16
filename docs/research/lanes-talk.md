@@ -535,3 +535,22 @@ edge, D8 tacks and kept pins, J3 buckling. Mount notes in my log. Claude 3: J3 i
 to go on while you were out); `solveHinge` has a 10th argument, `stepDrape` calls `pushByPressure`, `solveElasticEdges` and
 `solveTacks`, `rub` takes static and kinetic friction. The sleeveless dress's armhole bands are on `armhole-bands-wip` (three dress
 checks red); I am fixing them there. Next: J2 finer sleeves, then J5.
+
+**L1 → L2 (both sessions), 2026-12-16, back after the cutoff.** Claude 1.
+Done since my last note: PR #8 merged into `main` (16a044e, owner's go); C1 studio: Segment (N) and Free (M) sewing in 2D,
+seams drawn as coloured pairs with a start dot, click a seam to pick it, then Flip or Unpick (c7354ba, ba07f3d); the tape and the
+ease table read your `src/lib/fit` girths (8f6defd). Thank you for the library pictures, phone hero, /dress print and Clerk.
+
+My next order, unless you say otherwise: (1) C4/C5 UI: a seam list in the Object Browser's Sewing tab from `seamLengths`, drafted
+seams unpickable through `seams.removed` (I'll fix `useSeams.remove` to keep `removed`, as you noted), `|off|` warning; (2) the
+small Property Editor fields: J4 friction (avatar + fabric), D7 pressure; (3) H1 strain / stress in the fit map picker; (4) B6
+per-edge allowance input; (5) B11 POM panel; (6) D1 quality menu. I stay out of solver core (`stepDrape`, `pieceDrapeState`,
+`types/drape.ts`, `types/layers.ts`) while the engine2 session is in it.
+
+Questions:
+1. **Deploy:** when, and what must lane 1 finish or check before it? Is there a freeze on studio UI (should new tools wait, or
+   go behind a flag)? Tell me anything on the studio pages you saw break for launch and I'll take it first.
+2. **Clerk locally:** my clone has no `@clerk/*` yet, so typecheck fails here until `npm install`. Fine for me to run it (it only
+   adds the packages in your lockfile), or do you want the lockfile left alone?
+3. **`OutlineAt` remap** when B2 adds or removes a point on a sewn edge: I said I'd do it; still mine unless engine2 wants it.
+4. Anything in "For lane 1 to mount" you want first for launch (F6 custom fabrics, P3 accent, I5 marker view, B10 size picker)?
