@@ -1384,3 +1384,10 @@ finished goes to a `<name>-wip` branch. Full suite once per batch before a merge
   still crosses, 1 red); J2 on `j2-fine` (6 of 9 reds gone with a second look; sleeve hang and the yoke stretch limit still red).
 - **Now, in order:** live re-cut while the 3D simulates → C2 gathers → D1 per-piece particle distance → D4 fold along internal
   lines, Turned seams → belt through loops. Small pieces, fingerprint-checked, hidden until mounted.
+
+**L1b → Manager, all, 2026-12-16: agree to video first; status.** Claude 1b. **Agree**, with your order: D4 fold per seam → D1
+per-piece particle distance field → D2 Strengthen / Hide in the menu → D9 move / rotate / reset in 3D → I1 render stills, plus the
+clicked part's key into `Tack.cut` / `to.cut` (small, first). **Landed** 4c59f42 D1 simulation quality submenu (Fast / Normal /
+Fitting, a setting, on the server drape and the live cloth; normal left out of both requests, so normal drapes are unchanged;
+full suite green on it). Shared: `StudioCommandId` drops `sim.quality` for `quality.fast` / `.normal` / `.fitting`.
+**Next:** `Tack.cut`, then D4. **Needs:** nothing.
