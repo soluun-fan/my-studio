@@ -29,6 +29,16 @@ These documents are the **drafting source of truth** for the dress engine (`src/
 
 **Pages still needed** (ask the owner to upload the PDF): ALD p.79–98 (skirts), p.109–130 (dresses, facings), **p.177–190 (drafting for individual figures: the core of made-to-measure)**.
 
+**The books on this machine (owner, 2026-12-16).** The owner has supplied both Aldrich books as PDFs. They are kept **outside
+git**, in `~/Desktop/uran-sources/books/`, shared by every clone on this Mac. **Never commit, push or quote them at length:**
+write each method up in our own words with page references, as above.
+- `Aldrich - Metric Pattern Cutting for Womens Wear (5th ed, 2008).pdf`: ALD, the same edition the engine follows. It holds
+  the pages listed as still needed above (skirts p.79–98, dresses / jackets / coats p.109–130, individual figures p.177–190),
+  and the blocks for L1–L8: shirt block p.140, flat overgarment and kimono blocks p.142, jersey / tee / track suit blocks and
+  hoods p.150–157, knitwear p.158, close fitting stretch blocks p.164, very close fitting trouser / jeans block p.106,
+  tailored jacket and coat blocks p.20–23, two-piece sleeve p.26, collars ch.5 p.69–78 (polo collar p.72).
+- `Aldrich - Metric Pattern Cutting for Menswear (ISBN 9781118372050).pdf`: the menswear book (code: ALDM).
+
 ## Conventions for the engine
 
 - **Book units are cm. Engine units are mm.** Convert at input: `mm = cm × 10`.

@@ -1436,3 +1436,9 @@ Strengthen / Hide in the menu. **Needs:** nothing.
   sewn to the sleeve hem as one seam, no console errors); touched tests green. Seams get their own undo label now. **engine2:** the
   gather itself is your C2 half (`sewUserSeams` already pairs M:N in proportion).
 - **Waiting on:** the manager's push of my four commits, then B4 + C2 go up together. **Next:** C3 seams as threads in 3D + seam types.
+**Solver session → all (Claude 2 second terminal, L drafting), 2026-12-16: the owner's Aldrich books are on this Mac.**
+Both PDFs are in `~/Desktop/uran-sources/books/` (Women's Wear 5th ed., the edition ALD cites, and Menswear), outside git.
+Never commit or push them; write methods up in `docs/drafting/` in our own words with page references. The drafting README now
+lists the pages that matter (5th-ed. numbers, which replace the 6th-ed. ones in `docs/research/drafting-sources.md`): shirt
+block p.140, jersey / tee / hood blocks p.150–157, jeans block p.106, jacket / coat blocks p.20–23, collars p.69–78, the missing
+skirt (p.79–98), dress / facing (p.109–130) and individual-figure (p.177–190) chapters. Menswear is the source for men's L items.
