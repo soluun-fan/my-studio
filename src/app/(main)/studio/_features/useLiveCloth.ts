@@ -31,12 +31,13 @@ type Resting = { spec: GarmentSpec; mannequin: MannequinSettings; construction?:
  *
  * As in CLO, a change shows at once: with `auto.isAllowed`, the live cloth runs by itself while the server drape is on its way
  * (`auto.isFitting`), and hands back to the server's finer garment once that is ready and the live cloth has come to rest.
- * Simulate keeps it running until Stop.
+ * Simulate keeps it running until Stop. In free mode (`auto.isFinal`, plan P4) the live cloth is the garment: it stays once still,
+ * and Stop only ends the hands-on run, leaving the cloth where it hangs.
  */
-export function useLiveCloth(spec: GarmentSpec, fabric: FabricId, mannequin: MannequinSettings, construction: "ruffle" | undefined, auto: { isFitting: boolean; isAllowed: boolean }, tuning?: FabricTuning, pieceFabrics?: PieceFabrics, pieceContacts?: PieceContacts, worn?: LiveWorn) {
+export function useLiveCloth(spec: GarmentSpec, fabric: FabricId, mannequin: MannequinSettings, construction: "ruffle" | undefined, auto: { isFitting: boolean; isAllowed: boolean; isFinal?: boolean }, tuning?: FabricTuning, pieceFabrics?: PieceFabrics, pieceContacts?: PieceContacts, worn?: LiveWorn) {
   const [isManual, setIsManual] = useState(false);
   const [resting, setResting] = useState<Resting | null>(null);
-  const isResting = resting?.spec === spec && resting.mannequin === mannequin && resting.construction === construction && (resting.byUser || !auto.isFitting);
+  const isResting = resting?.spec === spec && resting.mannequin === mannequin && resting.construction === construction && (resting.byUser || (!auto.isFitting && !auto.isFinal));
   const isOn = isManual || (auto.isAllowed && !isResting);
   const [run, setRun] = useState(0);
   const [link, setLink] = useState<LiveClothLink | null>(null);
@@ -101,7 +102,7 @@ export function useLiveCloth(spec: GarmentSpec, fabric: FabricId, mannequin: Man
   useEffect(() => () => shown.current?.stop(), []);
 
   const start = () => { setHasFailed(false); isFresh.current = true; setIsManual(true); setRun((count) => count + 1); };
-  const stop = () => { dropShown(); setIsManual(false); setResting({ spec, mannequin, construction, byUser: true }); };
+  const stop = () => { if (auto.isFinal && isOn) return setIsManual(false); dropShown(); setIsManual(false); setResting({ spec, mannequin, construction, byUser: true }); };
   // While the cloth is not on, nothing of it is drawn, whatever a late frame left behind.
   return { isOn, isManual, link: isOn ? link : null, phase: isOn ? phase : null, hasFailed, start, stop };
 }

@@ -1,0 +1,36 @@
+"use client";
+
+import { useMemo } from "react";
+import type { DrapeRequest, PieceFabrics } from "@/types/drape";
+import type { FabricId, FabricTuning } from "@/types/fabric";
+import type { MannequinSettings } from "@/types/garment3d";
+import type { PieceContacts } from "@/types/layers";
+import type { OutfitGarment } from "@/types/outfit";
+import type { GarmentSpec } from "@/types/pattern";
+import { liveGarmentOf } from "./liveGarmentOf";
+import { useDrapedGarment } from "./useDrapedGarment";
+import { useLiveCloth } from "./useLiveCloth";
+import { useStudioSettings } from "./useStudioSettings";
+
+type Drape = { spec: GarmentSpec; fabric: FabricId; mannequin: MannequinSettings; construction?: "ruffle"; under?: DrapeRequest["under"]; tuning?: FabricTuning; pieceFabrics?: PieceFabrics; pieceContacts?: PieceContacts; outfit?: OutfitGarment[] };
+
+/**
+ * The 3D window's garment: the server's drape and the live cloth in this browser, which shows every change at once. Garments
+ * underneath are not simulated live, so a layered look waits for the server, and Simulate over an outfit sews this garment over
+ * the outfit's finished cloth once the server has it.
+ *
+ * Free mode (plan P4, Settings): wherever the live cloth can run, it is the final garment and the server drapes nothing until
+ * `free.askFine` (Fine drape). `saved` is the garment the Save menu writes: the server's, or in free mode the live cloth once still.
+ */
+export function useStudioDrape({ spec, fabric, mannequin, construction, under, tuning, pieceFabrics, pieceContacts, outfit }: Drape) {
+  const isLiveAllowed = !under && !outfit?.length;
+  const isFree = useStudioSettings().freeMode && isLiveAllowed;
+  const drape = useDrapedGarment(spec, fabric, mannequin, construction, under, tuning, pieceFabrics, pieceContacts, outfit, isFree);
+  const { scene } = drape;
+  const worn = useMemo(() => (outfit?.length && scene.outfit === outfit && scene.garment?.outfit ? { outfit, parts: scene.garment.outfit } : undefined), [outfit, scene]);
+  const isFinal = isFree && !drape.isServer;
+  const live = useLiveCloth(spec, fabric, mannequin, construction, { isFitting: drape.isFitting, isAllowed: isLiveAllowed, isFinal }, tuning, pieceFabrics, pieceContacts, worn);
+  const liveSaved = useMemo(() => (isFinal && live.phase === "still" && live.link ? liveGarmentOf(live.link) : null), [isFinal, live.phase, live.link]);
+  const saved = live.isOn ? liveSaved : scene.garment;
+  return { ...drape, worn, live, saved, free: { isFinal, askFine: drape.askFine } };
+}

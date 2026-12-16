@@ -34,7 +34,7 @@ export const menuText = {
     "export.dxf": "Export DXF…", "export.techPack": "Tech pack (PDF)…",
     "anim.timeline": "Timeline", "anim.record": "Record motion", "anim.play": "Play",
     "settings.dark": "Dark theme", "settings.lang.mn": "Монгол хэл", "settings.lang.en": "English",
-    "settings.units": "Units (cm / in)", "settings.grid": "Grid", "settings.snap": "Snapping",
+    "settings.units": "Units (cm / in)", "settings.grid": "Grid", "settings.snap": "Snapping", "settings.free": "Free mode (drape in this browser)",
     "display.outlines": "3D pattern outlines", "display.seams": "Seams", "display.stitches": "Stitches", "display.internalLines": "Internal lines",
     "display.mesh": "Mesh", "display.avatar": "Avatar", "display.xray": "X-ray (see-through garment)",
     "help.shortcuts": "Keyboard shortcuts", "help.construction": "Construction study (ruffle top)",

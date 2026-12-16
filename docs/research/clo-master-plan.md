@@ -140,6 +140,9 @@ AI reads style choices only, never geometry (CLAUDE.md rule).
       final 3D (export GLB and picture from it). Default on for visitors.
       - *Part 1* (lane 1c, 2026-12-16): the mannequin is built in the browser (`buildMannequinHere`, a worker fetching
         `public/body/<gender>.bin` and running the server's own code); `/studio/mannequin` only when that fails.
+      - *Part 2* (lane 1c, 2026-12-16): Settings › Free mode. Where the live cloth runs, the server drapes nothing; the cloth stays
+        once still and Save (.glb / .obj / picture) writes it (`liveGarmentOf`); "Fine drape" asks the server once. `useStudioDrape`.
+        Off by default until the owner says (flip `FIRST.freeMode` in `useSettingsState`).
 - Done when: a photo of a plain tee and of a dress each give a recognisable garment in its colours in under ~20 s, with no
   paid key set, and the pattern prints.
 

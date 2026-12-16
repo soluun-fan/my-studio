@@ -36,7 +36,7 @@ export const menuText: Dictionary["menus"] = {
     "export.dxf": "DXF гаргах…", "export.techPack": "Техникийн баримт (PDF)…",
     "anim.timeline": "Цагийн шугам", "anim.record": "Хөдөлгөөн бичих", "anim.play": "Тоглуулах",
     "settings.dark": "Бараан өнгө", "settings.lang.mn": "Монгол хэл", "settings.lang.en": "English",
-    "settings.units": "Нэгж (см / инч)", "settings.grid": "Тор", "settings.snap": "Наалдах",
+    "settings.units": "Нэгж (см / инч)", "settings.grid": "Тор", "settings.snap": "Наалдах", "settings.free": "Үнэгүй горим (энэ хөтөч дээр унжуулна)",
     "display.outlines": "3D эсгүүрийн хүрээ", "display.seams": "Оёдлын зураас", "display.stitches": "Шидээс", "display.internalLines": "Дотоод шугам",
     "display.mesh": "Тор", "display.avatar": "Аватар", "display.xray": "Рентген (хувцас тунгалаг)",
     "help.shortcuts": "Товчлуурууд", "help.construction": "Бүтцийн судалгаа (хуниастай цамц)",

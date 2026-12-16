@@ -6,6 +6,7 @@ export const toolbarText = {
   tools2d: "2D tools",
   simulate: "Simulate",
   stop: "Stop",
+  fineDrape: "Fine drape", fineDrapeHint: "Drape this garment finer on the server",
   sewAgain: "Sew again",
   move: "Select / move: drag the cloth",
   pin: "Pin: cloth let go of stays pinned",

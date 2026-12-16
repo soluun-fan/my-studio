@@ -1,4 +1,4 @@
-import { Hand, PenTool, PersonStanding, Pin, PinOff, Play, RotateCcw, Ruler, Square } from "lucide-react";
+import { Hand, PenTool, Sparkles, PersonStanding, Pin, PinOff, Play, RotateCcw, Ruler, Square } from "lucide-react";
 import ToolButton from "@/components/workspace/ToolButton";
 import ToolDivider from "@/components/workspace/ToolDivider";
 import { useDictionary } from "@/lib/i18n/useDictionary";
@@ -15,6 +15,8 @@ type Garment3DToolbarProps = {
   onStop: () => void;
   onPinning: (isPinning: boolean) => void;
   onUnpin: () => void;
+  /** Free mode (plan P4): the server drapes this garment finer, once asked. Left out when the server drapes anyway. */
+  onFine?: () => void;
   /** Posing the avatar's arms by their joints; `canPose` when it has arms. */
   posing: { isOn: boolean; canPose: boolean; onToggle: () => void };
   /** The 3D pen on the avatar; `canPen` once the body is there and the live cloth is off. */
@@ -35,6 +37,11 @@ export default function Garment3DToolbar(props: Garment3DToolbarProps) {
         {props.isLive ? t.stop : t.simulate}
         <kbd className="ml-1 font-sans text-[10.5px] opacity-60">Space</kbd>
       </button>
+      {props.onFine && !props.isRunning && (
+        <button type="button" onClick={props.onFine} title={t.fineDrapeHint} className="flex h-8 items-center gap-1.5 whitespace-nowrap rounded border border-line px-2.5 text-[12.5px] font-medium text-ink transition hover:bg-surface-2">
+          <Sparkles className="size-3.5" aria-hidden /> {t.fineDrape}
+        </button>
+      )}
       {props.isRunning && (
         <ToolButton label={t.sewAgain} onClick={props.onSimulate}>
           <RotateCcw className="size-4" aria-hidden />
