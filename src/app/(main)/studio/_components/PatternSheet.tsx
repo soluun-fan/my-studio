@@ -22,6 +22,7 @@ import ScaleBar from "./ScaleBar";
 import SheetGrid from "./SheetGrid";
 import MarqueeLayer from "./MarqueeLayer";
 import SewingLayer from "./SewingLayer";
+import TopstitchLayer from "./TopstitchLayer";
 import { useStudioSettings } from "../_features/useStudioSettings";
 import type { PieceFlags } from "@/types/pieceFlags";
 import { withoutFlagged } from "../_features/withoutFlagged";
@@ -115,6 +116,7 @@ export default function PatternSheet(props: PatternSheetProps) {
           onPlace={(next) => onPlace(selected.id, next)}
         />
       )}
+      <TopstitchLayer pattern={tool === "topstitch" ? editable : pattern} layout={layout} scale={scale} isActive={tool === "topstitch"} />
       <SewingLayer pattern={pattern} layout={layout} scale={scale} seams={spec.seams?.added ?? []} tool={props.sewing} />
       {props.draw && <DrawLayer {...props.draw} sheet={box} scale={scale} />}
       <ScaleBar x={CANVAS_GAP_CM} y={pattern.height - 2.5} />

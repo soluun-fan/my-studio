@@ -13,6 +13,7 @@ import SegmentPanel from "./SegmentPanel";
 import SeamToolPanel from "./SeamToolPanel";
 import ShapeSizePanel from "./ShapeSizePanel";
 import TransformPanel from "./TransformPanel";
+import TopstitchPanel from "./TopstitchPanel";
 
 type PatternToolPanelsProps = {
   tool: PatternTool; pattern: DraftedPattern; spec: GarmentSpec; selectedPiece: ClothPieceId | null; segment: PickedSegment | null;
@@ -56,6 +57,7 @@ export default function PatternToolPanels({ tool, pattern, spec, selectedPiece, 
     return <p className={hintBox}>{t.drawing.hint[tool]}</p>;
   }
   if (tool === "sewSegment" || tool === "sewFree") return <SeamToolPanel mode={tool === "sewSegment" ? "segment" : "free"} seams={spec.seams?.added ?? []} {...seamTool} />;
+  if (tool === "topstitch") return <TopstitchPanel />;
   if (tool === "polygon") return <p className={hintBox}>{t.drawing.hint.polygon}</p>;
   if (!free || !selectedPiece || !isFreePieceId(selectedPiece)) return null;
   return (

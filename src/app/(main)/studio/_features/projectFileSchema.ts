@@ -3,6 +3,7 @@ import { mannequinSettingsSchema } from "./mannequinSettingsSchema";
 import { outfitSchema } from "./outfitSchema";
 import { pieceFlagsSchema } from "@/lib/pattern/pieceFlagsSchema";
 import { pieceLayoutSchema } from "./pieceLayoutSchema";
+import { savedTopstitchesSchema } from "@/lib/trims/savedTopstitchesSchema";
 import { PROJECT_FILE } from "./projectFileSettings";
 import { savedDesignSchema } from "./savedDesignSchema";
 import { savedFabricsSchema } from "./savedFabricsSchema";
@@ -26,6 +27,8 @@ export const projectFileSchema = z.object({
   outfit: outfitSchema.optional().catch(undefined),
   /** Pieces hidden or locked (A5). */
   pieceFlags: pieceFlagsSchema.optional().catch(undefined),
+  /** Topstitches (G3); ones that no longer read are left off. */
+  topstitches: savedTopstitchesSchema.optional().catch(undefined),
 });
 
 export type ProjectFile = z.infer<typeof projectFileSchema>;
