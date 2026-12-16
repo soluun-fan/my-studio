@@ -15,11 +15,12 @@ type Clicks = { piece: ClothPieceId; at: OutlineAt[] };
  * the edge it is sewn to near its matching end. Free: click where the seam starts and ends on one piece, then on the other.
  * The second side done, the seam is added (`onSew`). Esc, or another tool, drops a seam half made.
  */
-export function useSewingTool(mode: SewingMode | null, pattern: DraftedPattern, onSew: (seam: Omit<Seam, "id" | "from">) => void) {
+/** The picked seam lives in the studio's selection (`usePieceSelection.pickedSeam`), so other windows can read it. */
+type SeamPick = { selected: string | null; select: (id: string | null) => void };
+
+export function useSewingTool(mode: SewingMode | null, pattern: DraftedPattern, onSew: (seam: Omit<Seam, "id" | "from">) => void, { selected, select: setSelected }: SeamPick) {
   const [first, setFirst] = useState<SeamSide | null>(null);
   const [clicks, setClicks] = useState<Clicks | null>(null);
-  /** A sewn seam clicked on: shown in the panel to flip or unpick (C3). */
-  const [selected, setSelected] = useState<string | null>(null);
   const clear = () => { setFirst(null); setClicks(null); setSelected(null); };
   const [lastMode, setLastMode] = useState(mode);
   if (mode !== lastMode) { setLastMode(mode); clear(); }
@@ -28,7 +29,7 @@ export function useSewingTool(mode: SewingMode | null, pattern: DraftedPattern, 
     const onKey = (event: KeyboardEvent) => { if (event.key === "Escape") { setFirst(null); setClicks(null); setSelected(null); } };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [mode]);
+  }, [mode, setSelected]);
 
   const pick = (piece: ClothPieceId, at: OutlineAt) => {
     const shape = pattern.pieces.find(({ id }) => id === piece);

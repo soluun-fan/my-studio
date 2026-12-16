@@ -13,6 +13,8 @@ import type { PickedSegment } from "@/types/outlineEdits";
 export function usePieceSelection() {
   const [selectedPieces, setSelectedPieces] = useState<ClothPieceId[]>([]);
   const [pickedEdge, setPickedEdge] = useState<PickedSegment | null>(null);
+  /** The seam picked with a 2D sewing tool (C3), by `Seam.id`: the sewing panel and the Property Editor's seam fold (D4) read it. */
+  const [pickedSeam, pickSeam] = useState<string | null>(null);
   const [isExploded, setIsExploded] = useState(false);
   const selectedPiece = selectedPieces.at(-1) ?? null;
 
@@ -39,5 +41,5 @@ export function usePieceSelection() {
   };
   const toggleExploded = () => setIsExploded((exploded) => !exploded);
 
-  return { selectedPiece, selectedPieces, pickedEdge, isExploded, selectPiece, selectAll, pickPieces, pickEdge, clickGarmentPiece, toggleExploded };
+  return { selectedPiece, selectedPieces, pickedEdge, pickedSeam, pickSeam, isExploded, selectPiece, selectAll, pickPieces, pickEdge, clickGarmentPiece, toggleExploded };
 }

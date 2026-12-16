@@ -43,6 +43,8 @@ type PatternCanvasProps = {
   drawn: { add: (shape: { start: Point; outline: OutlineSegment[] }, nameOf: (n: number) => string) => `free-${number}`; change: (id: `free-${number}`, change: FreePieceChange) => void; remove: (id: `free-${number}`) => void };
   /** Seams sewn by hand with the 2D sewing tools: add one, unpick one. */
   sewing: { add: (seam: Omit<Seam, "id" | "from">) => void; flip: (id: string) => void; remove: (id: string) => void };
+  /** The seam picked with a sewing tool (the studio's selection). */
+  seamPick: { selected: string | null; onPick: (id: string | null) => void };
   /** Pieces moved, turned or flipped on the sheet with the transform tool, and pieces scaled. */
   layout: { pieces: PieceLayout; onPlace: (piece: ClothPieceId, placement: PiecePlacement | null) => void; onScale: (piece: ClothPieceId, scale: number | null) => void };
   material: FabricId;
@@ -76,7 +78,7 @@ export default function PatternCanvas(props: PatternCanvasProps) {
   const [tool, setTool] = useState<PatternTool>("select");
   const { picked: segment, onPick: setSegment } = props.edge;
   const drawTool = tool === "polygon" || tool === "rectangle" || tool === "ellipse" ? tool : null;
-  const sewing = useSewingTool(tool === "sewSegment" ? "segment" : tool === "sewFree" ? "free" : null, pattern, props.sewing.add);
+  const sewing = useSewingTool(tool === "sewSegment" ? "segment" : tool === "sewFree" ? "free" : null, pattern, props.sewing.add, { selected: props.seamPick.selected, select: props.seamPick.onPick });
   const hasMovedPoints = Boolean(props.spec.pointMoves || props.spec.outlineEdits);
   usePatternCommands({ tool, setTool, hasMovedPoints, resetPoints: props.points.onReset, view });
   // 100% = the whole pattern fits the panel width; zoom buttons scale from there.
