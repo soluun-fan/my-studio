@@ -1,5 +1,5 @@
 /** What kind of edit a step was, so Undo and Redo can say what they will change. */
-export type EditPart = "pieces" | "points" | "curves" | "transform" | "size" | "style" | "fabric" | "colour" | "physics" | "pieceFabric" | "layer" | "pieceFlags" | "outfit" | "topstitch" | "look" | "avatar" | "pose" | "project";
+export type EditPart = "pieces" | "lines" | "points" | "curves" | "transform" | "size" | "style" | "fabric" | "colour" | "physics" | "pieceFabric" | "layer" | "pieceFlags" | "outfit" | "topstitch" | "look" | "avatar" | "pose" | "project";
 
 /** One step back (or forward): the whole design as it was, and the kind of edit that left it. */
 export type HistoryEntry<T> = { snapshot: T; part: EditPart };

@@ -8,14 +8,16 @@ const without = <T extends object>(record: T | undefined, id: FreePieceId): T | 
   return Object.keys(rest).length > 0 ? (rest as T) : undefined;
 };
 
-/** The spec with a drawn piece deleted, and with it everything done to it by hand (points moved, curves edited, scale). */
+/** The spec with a drawn piece deleted, and with it everything done to it by hand (points moved, curves edited, scale, lines inside it). */
 export function withoutFreePiece(spec: GarmentSpec, id: FreePieceId): GarmentSpec {
   const freePieces = spec.freePieces?.filter((piece) => piece.id !== id);
+  const lines = spec.internalLines?.filter((line) => line.piece !== id);
   return {
     ...spec,
     freePieces: freePieces?.length ? freePieces : undefined,
     pointMoves: without(spec.pointMoves, id),
     outlineEdits: without(spec.outlineEdits, id),
     pieceScales: without(spec.pieceScales, id),
+    internalLines: lines?.length ? lines : undefined,
   };
 }

@@ -23,6 +23,7 @@ import SheetGrid from "./SheetGrid";
 import MarqueeLayer from "./MarqueeLayer";
 import SewingLayer from "./SewingLayer";
 import TopstitchLayer from "./TopstitchLayer";
+import InternalLinesLayer from "./InternalLinesLayer";
 import { useStudioSettings } from "../_features/useStudioSettings";
 import type { PieceFlags } from "@/types/pieceFlags";
 import { withoutFlagged } from "../_features/withoutFlagged";
@@ -116,6 +117,7 @@ export default function PatternSheet(props: PatternSheetProps) {
           onPlace={(next) => onPlace(selected.id, next)}
         />
       )}
+      <InternalLinesLayer pattern={tool === "internalLine" ? editable : pattern} layout={layout} scale={scale} isActive={tool === "internalLine"} />
       <TopstitchLayer pattern={tool === "topstitch" ? editable : pattern} layout={layout} scale={scale} isActive={tool === "topstitch"} />
       <SewingLayer pattern={pattern} layout={layout} scale={scale} seams={spec.seams?.added ?? []} tool={props.sewing} />
       {props.draw && <DrawLayer {...props.draw} sheet={box} scale={scale} />}

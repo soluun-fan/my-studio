@@ -1,6 +1,5 @@
 import type { ClothPieceId } from "./freePiece";
 
-
 /** What the studio drafts. A spec without `kind` is a tee. */
 export type GarmentKind = "tee" | "dress" | "skirt" | "pants";
 export type Fit = "slim" | "regular" | "oversized";
@@ -31,6 +30,7 @@ export type GarmentSpec = {
   /** Pieces drawn by hand (`FreePiece`, at most 24, checked by `freePiecesSchema`). */ freePieces?: import("./freePiece").FreePiece[];
   /** Pieces scaled by hand (CLO's Transform Pattern), 1 = as drafted, applied with the point moves. */ pieceScales?: Partial<Record<ClothPieceId, number>>;
   /** Seams sewn or unpicked by hand (C1–C5, `SeamEdits`, checked by `seamEditsSchema`); absent = the draft's seams only. */ seams?: import("./sewing").SeamEdits;
+  /** Lines and shapes drawn inside pieces (B4, `InternalLine`, checked by `internalLinesSchema`). */ internalLines?: import("./internalLines").InternalLine[];
   /** Points added, edges bent or straightened by hand (CLO's Edit Curve Point), after `pointMoves`. */ outlineEdits?: import("./outlineEdits").OutlineEdits;
   /** Seam allowances set by hand per edge, with corner styles (plan B6). */ allowances?: import("./allowance").GarmentAllowances;
 };

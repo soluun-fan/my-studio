@@ -9,6 +9,7 @@ import { buildSewingSteps } from "./buildSewingSteps";
 import { useFreePieces } from "./useFreePieces";
 import { useOutlineEdits } from "./useOutlineEdits";
 import { useSeams } from "./useSeams";
+import { useInternalLineStudio } from "./useInternalLineStudio";
 import { withSeamsFollowed } from "./withSeamsFollowed";
 import { estimateYardage } from "@/lib/pattern/estimateYardage";
 
@@ -30,8 +31,8 @@ export function useStudioState(initialSpec: GarmentSpec, stepText: Dictionary["s
 
   /** Outline points dragged, added and parts bent in the 2D pattern, and every one of those put back. */
   const outline = useOutlineEdits(setSpec);
-  const freePieces = useFreePieces(spec, setSpec), seams = useSeams(setSpec);
+  const freePieces = useFreePieces(spec, setSpec), seams = useSeams(setSpec), internalLines = useInternalLineStudio(spec, setSpec);
   const resetPoints = () => setSpec((prev) => withSeamsFollowed(prev, { ...prev, pointMoves: undefined, outlineEdits: undefined }));
 
-  return { spec, pattern, steps, yardage, setSpec, setKind, setMeasurement, setStyle, ...outline, resetPoints, freePieces, seams };
+  return { spec, pattern, steps, yardage, setSpec, setKind, setMeasurement, setStyle, ...outline, resetPoints, freePieces, seams, internalLines };
 }

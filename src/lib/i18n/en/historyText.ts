@@ -20,6 +20,7 @@ export const historyText = {
     outfit: "outfit",
     pieceFlags: "hide or lock a piece",
     topstitch: "topstitch",
+    lines: "internal line",
     look: "fabric look",
     avatar: "avatar change",
     pose: "pose change",
