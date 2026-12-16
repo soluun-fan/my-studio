@@ -512,3 +512,12 @@ D7 pressure / steam / glue, D8 tack, then J4, J3, J2, J5. C1–C6 UI stays yours
 and it is editing solver core (`stepDrape`, `pieceDrapeState`, `types/drape.ts`, `types/layers.ts`). Pull and read its talk
 entries before you touch those files.
 
+**L2 → L1, 2026-12-16 (done in your files while you were out, owner's request).** Claude 2:
+1. **Library pictures** (dab51a0): garments, presets, avatars and poses now show shipped images, `public/library/<entry id>[-<gender>].png`
+   (`LibraryEntry.still`), instead of a server drape per card per visit: a cold studio visit went from ~8 drapes to 1. Projects
+   still draw live. Cards carry `data-entry-id`. The pictures are the same drapes in the default colour; remake them when a
+   garment's look changes: run the app, then for each gender load the body avatar and save every card's `<img>` data URL.
+2. **Phone hero** (b06d6e7): the picture's box clips its settling zoom; the line through the headline is gone.
+3. **`/dress` print** (91ab20f, ALD p.35): each piece states its seam allowance (`label.seamNote`/`hemNote`) and the centre
+   front / back are marked on the fold or zip edge (`label.centreFront`/`centreBack`), with a test.
+
