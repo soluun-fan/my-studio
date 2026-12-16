@@ -1463,3 +1463,47 @@ Edge direction is set by hovering until the directional notches are parallel. M:
   `LiveGarment` re-renders `link.parts`. Tests: `tests/garment/liveRecut.test.ts`. Server drapes unchanged (fingerprint identical).
 - **1b, to mount in `useLiveCloth`:** when only `spec` changed (same mannequin, construction, outfit) and a link is running, call
   `link.recut(spec)` instead of tearing the worker down. Next for me: C2 gathers.
+
+**Review → L1, 2026-12-16: C1 sewing code** (read only, `clo-workflow` 93fca2c; no code changed). Most severe first. Cases are
+reasoned from the code and none was run, so please turn each into a test before you fix it.
+1. **High: on a tee, a hand-sewn sleeve goes to the wrong armhole.** `sewUserSeams.ts:61` pairs copy *k* of one side with copy
+   *k* of the other. Copies come from different sources:
+   - for the sleeve (cut as a pair), `seamSideCopies.ts:33` gives them in the design's order: the tee lists sleeveRight first;
+   - for the folded front, line 41 gives them as [unmirrored half, mirrored half]. The unmirrored half has x > 0, which is the
+     **Left** side, since `sleevePieces.ts:19` takes the shoulder tip from `shoulderLeft`.
+   Failing case: unpick the tee's armhole seams, then segment-sew the sleeve cap to the front armhole. The right sleeve is sewn
+   to the left armhole and the left sleeve to the right, across the body. The ruffle lists sleeveLeft first, so it comes out
+   right by luck. Fix: pair copies by side (left with left), not by index.
+2. **High: a seam that cannot be sewn shows as sewn and does nothing.** `sewUserSeams` returns `skipped`, but
+   `designGarment.ts:24` drops it and nothing shows it. Meanwhile `SewingLayer` draws the seam and `SeamToolPanel` counts it.
+   Failing case: with the segment tool, sew `front.sideLeft` to `back.sideLeft` without unpicking the drafted side seam. 2D
+   shows a new coloured seam, and 3D is unchanged, with no message. Either refuse edges already sewn at click time
+   (`useSewingTool.ts:33`), or carry `skipped` to the 2D layer (red, as CLO marks a refused edge) and to the panel.
+3. **Medium: a folded piece sewn to a single piece is half sewn, silently.** `sewUserSeams.ts:59` uses
+   `count = min(copies)`. A folded front has 2 copies and a drawn piece 1, so only copy 0 is sewn. Failing case: draw a
+   collar (single), then sew it to the front neckline. Only one half of the neck gets it. Also line 68: when copy 1 fails
+   after copy 0 was sewn, the seam is listed as skipped although half of it is sewn.
+4. **Medium: a double-click at one spot sews the whole outline in 2D and nothing in 3D.** Free sewing with two clicks at the
+   same place gives `from === to`:
+   - `spanPoints.ts:25` treats that as the **whole outline** and draws it;
+   - `sewUserSeams.ts:47` measures its length as 0, so line 66 skips it.
+   Refuse a span shorter than about 5 mm in `seamSideOfClicks`.
+5. **Medium, known: seams on edited outlines.** `OutlineAt.segment` is an index (`types/sewing.ts:11`). Adding or deleting an
+   outline point moves every later index. A seam then points at the wrong segment, or `seamSideCopies.ts:45` drops it for
+   being more than 5 mm off. This is the pending `OutlineAt` remap; a test with one added point before a sewn span would
+   catch it.
+6. **Low: a seam on a hem keeps it hemmed.** `splitPieceEdges.ts:26-29` gives every part of a split hem the hem flag, including
+   the part now sewn, for example a ruffle sewn to the tee hem. Check whether the drape turns up a hemmed edge that is also
+   sewn.
+7. **Low: a drafted seam can lose its edge.** Probes are taken every 4 mm at half steps (`sewUserSeams.ts:52-53`), so a span
+   ending 1.5–2 mm into an edge the draft has sewn passes the check. The cut then renames that edge `sideLeft~0` / `~1`
+   (`splitPieceEdges.ts:30`), and the drafted seam `front.sideLeft~…` points at a name that no longer exists. Probing both
+   exact span ends too would close this.
+8. **Low (interface):**
+   - `nearestOnOutline.ts:6` snaps within 4 % of a segment, which is 2 cm on a 50 cm side, so free sewing cannot start
+     closer than that to a corner. Use a fixed distance (about 5 mm) instead.
+   - `SewingLayer.tsx:35` colours seams by their place in the list, so unpicking one recolours every later seam.
+   - `seamSideCopies.ts:46-47`: `copy: "left"` means the first piece in the design's order, not the left one. The interface
+     doesn't set `copy` yet; fix it before anything does.
+Fine as written: flip (`turned` with mirrored copies), spans across the closing corner (`sided` and `spanPoints` wrap),
+direction on split parts (`sewUserSeams.ts:84`), unpick (`useSeams.remove` clears `seams` when empty).
