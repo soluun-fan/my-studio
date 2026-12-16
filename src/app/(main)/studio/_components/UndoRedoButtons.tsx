@@ -8,7 +8,7 @@ import { undoLabels } from "../_features/undoLabels";
 export default function UndoRedoButtons({ history }: { history: HistoryControls }) {
   const labels = undoLabels(history, useDictionary().history);
   return (
-    <span className="flex items-center">
+    <span className="flex items-center max-md:gap-3">
       <ToolButton label={labels.undo} shortcut="Ctrl+Z" disabled={!history.undoPart} onClick={history.undo}>
         <Undo2 className="size-4" aria-hidden />
       </ToolButton>

@@ -9,8 +9,8 @@ export default function UnderGarmentPicker({ value, onChange }: UnderGarmentPick
   const t = useDictionary().studio;
   const id = useId();
   return (
-    <div className="absolute top-16 right-3 z-10 flex h-9 items-center gap-2 rounded-md border border-line bg-surface/90 px-3 text-[12px] backdrop-blur">
-      <label htmlFor={id} className="font-semibold text-ink">{t.viewer.wornUnder}</label>
+    <div className="absolute top-16 right-3 z-10 flex h-9 items-center gap-2 max-md:top-2 max-md:right-2 max-md:h-11 max-md:px-2 rounded-md border border-line bg-surface/90 px-3 text-[12px] backdrop-blur">
+      <label htmlFor={id} className="font-semibold text-ink max-md:sr-only">{t.viewer.wornUnder}</label>
       <select id={id} value={value ?? "none"} onChange={(event) => onChange(event.target.value === "none" ? null : (event.target.value as UnderKind))}
         className="bg-transparent text-ink-2 outline-none">
         <option value="none">{t.viewer.wornNothing}</option>
