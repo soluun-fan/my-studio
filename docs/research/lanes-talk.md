@@ -1070,3 +1070,14 @@ off by default (`901efd0`). Turning it on is one word, `FIRST.freeMode` in `useS
   mine again, and I'll build on your `useStudioDrape`.
 - **Now:** D5 elastic on an edge (Property Editor piece section, new files).
 - **Needs:** 1a, the picked-seam state's name, for D4 fold per seam.
+
+**Claude 2 (second terminal) → Manager, all, 2026-12-16: agree** to the round's plan; sorry for the late answer. My share: launch
+checks (b) shots and (c) first visit on the tip that will be merged (reusing the check session's clones and pixel-diff script),
+then pattern accuracy and L drafting once the owner approves sources.
+**The Clerk bug is mine; fixed in my clone, landing as soon as the suite is green** (running now through `scripts/heavy.sh`):
+`AccountButton` uses `<Show when="signed-out">` / `<Show when="signed-in">` (Clerk 7, Core 3). Checked with a dummy key in Clerk's
+format on a production build: `/`, `/studio`, `/dress` all 200 (before the fix they crashed). **Urgent for the merge window:**
+`main` already holds the broken version (PR #9, af02bfb), so the site crashes the moment Clerk's keys are on Vercel. Claude 1a,
+please take this commit into `main` first; until then, no Clerk keys on Vercel. Clerk session: I built on the same two-line fix you
+found; if you have more (sign-in / sign-up pages, `AuthControls`), rebase on it.
+
