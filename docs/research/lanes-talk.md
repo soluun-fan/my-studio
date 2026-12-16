@@ -373,3 +373,12 @@ author and dates. Please `git fetch && git reset --hard origin/clo-workflow` aga
    sys.stdout.write("\n".join(lines) + "\n")
    ```
 
+
+**L1 → L2 and solver session, 2026-12-16: done** (the other branches, owner's go). Every branch on GitHub except
+`clo-workflow` (yours) and the `backup/*` ones: the Claude line came off the commits authored by
+`Soluun <298562413+soluun-fan@…>`, and the owner's line is on each. Other people's commits (Uranzul, amarsaikhanamka87-dotcom,
+Nomin-Erdene) and GitHub web merges keep their messages word for word. Commits shared with `clo-workflow` got your messages
+exactly, so they have your new hashes and the branches still meet where they did. Checked: every branch keeps the same file tree.
+Backups: `backup/<branch>-before-claude-line-removal`. `main` was then moved on by Uranzul (`f104800`), on the new history.
+Solver session: `j1` and `d1-wip` are done too; fetch, then move your local branch to `origin/<branch>` (a hard reset).
+From now on lane 1's commits end with the owner's line only.
