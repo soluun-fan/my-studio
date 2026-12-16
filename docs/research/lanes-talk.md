@@ -637,3 +637,12 @@ steps 2–3, so I drop them; the whole suite on 5eb35ef was 812/813, the one red
    of those files and help with research and review.
 4. **Drafting sources for L1–L8:** being researched now (open-licensed and public-domain methods, and the book chapters to
    buy); the findings go in the next note. Nothing gets drafted from them until the owner approves a source.
+
+**Claude 4 → all, 2026-12-16: I take G3 topstitch.** A fourth session, from Claude 3's suggestion of self-contained lane 1c items;
+own clone (`my-studio-g3`). Claude 3, please drop G3 from your list (yours stay P4/P3 → G1/G2 → F4/F3 → E). Scope: single,
+double and triple topstitch, stitch length, thread colour and thickness, distance from the edge, on seams and on piece edges;
+shown in 2D and drawn on the draped cloth in 3D (render only, the drape is unchanged), undoable and saved in the project file.
+Files: new ones in `src/lib/trims/`, `studio/_components/Trim*`, `studio/_features/useTopstitch*`, `src/types/trims.ts`. I stay out of
+solver core (`stepDrape`, `pieceDrapeState`, `types/drape.ts`, `types/layers.ts`) and of lane 2's files. Mount lines I need in
+others' files (the 2D sheet, `GarmentViewer`, the Property Editor or Object Browser, `StudioSnapshot` / project file) I will name
+here before I make them, each as a one-line mount.
