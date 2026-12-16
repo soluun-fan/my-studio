@@ -134,8 +134,8 @@ export type DrapeState = {
   stays?: StayLengths;
   /** Share of gravity that acts; simulated seconds so far; pressure (Pa) on each grain triangle, pieces with pressure only (D7). */
   weight: number; elapsed: number; pressure?: Float32Array;
-  /** Static and kinetic friction per particle (μ, J4; absent: 0.35 for all); elastic edges (D5), pulled in along a chain. */
-  friction?: { static: Float32Array; kinetic: Float32Array }; elastic?: import("./layers").ElasticChain;
+  /** Static and kinetic friction per particle (μ, J4; absent: 0.35 for all); elastic edges (D5); tacks and kept pins (D8). */
+  friction?: { static: Float32Array; kinetic: Float32Array }; elastic?: import("./layers").ElasticChain; tacks?: import("./layers").TackChain;
   /** Bending passes, then stretch and shear passes, per substep (1 when absent; λ carried between passes, XPBD). */
   bendPasses?: number; grainPasses?: number; /** Solidified pieces (D2), each kept to its own shape. */ solids?: import("./solid").SolidPiece[];
 };

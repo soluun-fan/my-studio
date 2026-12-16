@@ -6,6 +6,7 @@ import type { GarmentDesign } from "@/types/garment";
 import type { PieceContacts } from "@/types/layers";
 import type { CutGarment } from "./cutGarment";
 import { pieceElastic } from "./pieceElastic";
+import { pieceTacks } from "./pieceTacks";
 import { piecePressure } from "./piecePressure";
 import { drapeFriction } from "@/lib/drape/drapeFriction";
 
@@ -27,5 +28,6 @@ export function pieceDrapeState(mesh: DrapeMesh, main: FabricPreset, design: Gar
   state.pressure = piecePressure(state, design, cut, contacts);
   state.friction = drapeFriction(mesh, main, state.inverseMass.length);
   state.elastic = pieceElastic(design, cut, contacts);
+  state.tacks = pieceTacks(design, cut, at ?? state.positions, contacts);
   return state;
 }

@@ -16,6 +16,7 @@ import { solveBandContact } from "./solveBandContact";
 import { solveSolids } from "./solveSolids";
 import { pushByPressure } from "./pushByPressure";
 import { solveElasticEdges } from "./solveElasticEdges";
+import { solveTacks } from "./solveTacks";
 import { FORM_FRICTION } from "./formFriction";
 
 const GRAVITY = 9.81;
@@ -84,8 +85,7 @@ export function stepDrape(state: DrapeState, form: ClothForm, dt: number) {
   }
   pushByPressure(state, dt);
   const inverseStep = 1 / (dt * dt);
-  const { grain } = state;
-  const triangleCount = grain.triangles.length / 3;
+  const { grain } = state, triangleCount = grain.triangles.length / 3;
   // Passes pull the cloth to its true length, tightly: only once it is free of crossings, or they lock the tangle in (J1).
   const grainPasses = state.contact.isFirm ? state.grainPasses ?? 1 : 1;
   const grainHeld = grainPasses > 1 ? new Float64Array(triangleCount * 3) : undefined;
@@ -96,8 +96,7 @@ export function stepDrape(state: DrapeState, form: ClothForm, dt: number) {
     // and send the remaining vertex arbitrarily far away, especially beside a dart or a stayed band.
     for (let k = 0; k < triangleCount; k++) solveGrain(p, w, grain, grain.limitOrder[k], toFlat, inverseStep, true);
   }
-  if (state.threads) pullThreads(p, w, state.threads, state.elapsed + dt);
-  if (state.stitches) pullThreads(p, w, state.stitches, state.elapsed + dt);
+  for (const threads of [state.threads, state.stitches]) if (threads) pullThreads(p, w, threads, state.elapsed + dt);
   // Long range attachments: no particle may hang farther from the top than the flat cloth reaches (taut only).
   const { anchor, rest, start } = state.tethers;
   for (let v = 0; v < count; v++) {
@@ -118,6 +117,7 @@ export function stepDrape(state: DrapeState, form: ClothForm, dt: number) {
     if (held) held[h] = total;
   }
   if (state.elastic) solveElasticEdges(p, w, state.elastic);
+  solveTacks(state);
   const substep = Math.round(state.elapsed / dt);
   solveBandSeams(state, dt);
   if (substep % (state.contact.isTangled ? UNTANGLE_EVERY : LOOK_EVERY) === 0) {

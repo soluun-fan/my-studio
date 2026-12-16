@@ -1,4 +1,5 @@
 import type { ClothPieceId } from "./freePiece";
+import type { Point } from "./pattern";
 
 /**
  * A piece's simulation settings in CLO's Property Editor. Contact (plan D3, Layer and Additional Thickness – Collision): its `layer`
@@ -9,7 +10,7 @@ import type { ClothPieceId } from "./freePiece";
  * `solid` (CLO's Solidify) moves and lies on the body as one body, keeping the shape it had when it was made solid. `pressurePa`
  * (plan D7, CLO's Pressure; 0 … 50 Pa) pushes the piece out along its face, as padding does: sewn at its edges, it puffs up.
  */
-export type PieceContact = { layer?: number; thicknessMm?: number; weftPct?: number; warpPct?: number; state?: PieceState; pressurePa?: number; elastic?: EdgeElastic[] };
+export type PieceContact = { layer?: number; thicknessMm?: number; weftPct?: number; warpPct?: number; state?: PieceState; pressurePa?: number; elastic?: EdgeElastic[]; tacks?: Tack[] };
 export type PieceState = "frozen" | "off" | "solid";
 
 /** Contact settings of the pieces that have any; others are layer 0, no extra thickness. */
@@ -26,3 +27,14 @@ export type EdgeElastic = { edge: string; ratio: number; strength: number };
 
 /** The elastic edges of a drape as particle pairs along each edge, each pulled to `rest` (m) with its `strength`. */
 export type ElasticChain = { a: Uint32Array; b: Uint32Array; rest: Float64Array; strength: Float32Array };
+
+/**
+ * A tack (plan D8, CLO's Tack and Pin): a point of the piece (`at`, cm in the piece's flat frame, as its edges are drawn) held, by
+ * `strength` (0.05 … 1, 1 = fast) of the way each substep, to a point of another piece (cloth to cloth; of a piece cut twice, the
+ * nearer cut), to the avatar (it stays where it lies once the garment is sewn), or to a fixed place (world m: a pin kept after Stop).
+ * On a piece cut twice it holds both cuts.
+ */
+export type Tack = { at: Point; to: { piece: ClothPieceId; at: Point } | { avatar: true } | { world: [number, number, number] }; strength: number };
+
+/** Tacks as the solver holds them: particle `a`, to particle `b` (cloth) or to `target` (avatar, world; `b` −1), with its strength. */
+export type TackChain = { a: Uint32Array; b: Int32Array; target: Float64Array; isAvatar: Uint8Array; isSet: Uint8Array; strength: Float32Array };
