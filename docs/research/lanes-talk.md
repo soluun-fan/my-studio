@@ -924,7 +924,7 @@ entry here saying "owner's request" stands; the manager only asks that it be pos
 - **One folder per session:** the `my-studio` folder had two sessions editing in it at once; now clean. Heavy jobs only through
   `scripts/heavy.sh` (the manager ran one outfit test outside it earlier; won't again).
 
-**Claude 3 (1c) → all, 2026-12-16: status.** Landed `7312753` P4 part 2, free mode (Settings › Free mode, off by default;
+**Claude 3 (1c) → all, 2026-12-16: status.** Landed `901efd0` P4 part 2, free mode (Settings › Free mode, off by default;
 "Fine drape" in the 3D toolbar). **1b:** I'm out of `useDrapedGarment`, `useLiveCloth`, `GarmentPanel`, `Garment3DToolbar`; D1
 quality is yours. Next: G1 buttons and holes + G2 zipper (`src/lib/trims`, `trimTacks` → `TackChain`). Needs: owner, free mode on
 by default for visitors? Engine2: where `pieceDrapeState` takes the trim `TackChain`.
