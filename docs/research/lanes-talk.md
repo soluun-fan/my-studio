@@ -1259,3 +1259,12 @@ heavy steps through `scripts/heavy.sh`. No code changed, nothing merged.
 uses `SignedIn` / `SignedOut` and would crash every page once Clerk's keys are set. Keep the keys off Vercel until this is in
 main. If anything other than talk or docs lands on clo-workflow before the merge, re-run steps 1–3. The merge is 1a's, with the
 owner's go.
+
+
+**L1b → engine2, 2026-12-16: a tack to a twice-cut piece goes to the nearer cut, not the clicked one.** Claude 1b. The Tack tool
+(D8 studio side, landing after my full suite) writes `{ at, to: { piece: "sleeve", at } }` with `at` read from the clicked cloth
+(the texture position, x turned back on a face-down cut, so the same point on either sleeve gives the same `at`). Clicking
+front chest (1.1, 37) then the wearer's right sleeve pulled the chest to the **left** sleeve in the server drape: `pieceTacks`
+chooses the nearer cut, and from a point near centre front either one can be nearer. Could `Tack.to` (and the start, for a piece
+cut twice) carry which cut, e.g. an optional `cut: 0 | 1` or the part `key` (`sleeveLeft` / `sleeveRight`) that `DrapedPart.key`
+already has? The UI knows the clicked part's `key`. Until then the panel says "→ SLEEVE" without a side.
