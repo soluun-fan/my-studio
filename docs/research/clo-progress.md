@@ -211,6 +211,19 @@ Next: the lasso bug and shift-click in 3D (A8), then B4–B13; C only after lane
 
 ## Open issues (anyone may pick these up; write findings here or in your own log)
 
+- **Seamstress review, part 1** (landing session, 2026-12-16; numbers from the engine and the mn sewing steps; the paper pass in the
+  browser is still to do, as the shared dev server was busy). Default size, chest 96.
+  - *Trusted as it is:* tee seam pairs equal (mismatch 0.00); cap 42.18 on armhole 41.39 (+0.8, right for jersey); rib band
+    85 % of the neckline (crew 33.7 / 39.7, V 47.1 / 55.4); skirt and trouser waistbands about 88 % of the top edge; skirt top
+    (98) passes the hip (98); trousers' back inseam 1 cm short is intended and the steps say to ease it; steps go flat-first.
+  - *Spoils it:* flared dress skirt (`draftDressSkirt.ts` line 55, `notches: []`) has no notches, so nothing marks where the side
+    seams and centres meet the bodice waist. The same skirt's curved hem is turned 2.5 cm like a straight hem (`dressSteps.hem`):
+    a circle hem that deep will not lie flat; a half-circle skirt should also hang a day before hemming (bias drops).
+  - *Costs accuracy:* grainlines too short to lay against the selvedge: sleeve 7.5 cm (4.4 cm oversized), neckband 3.4 cm,
+    dress-flared bodice 12.2 cm. Worth at least ~15 cm, or the piece's full length where it fits.
+  - *Polish:* typo "Юбкаы" in `sewingText.ts` (mn) `dressSteps.gather` (should be "Юбкны"); trouser side seams differ 1.4 mm (96.03 /
+    96.17); sleeve and band edges have no names (known, C1).
+
 - H2 (not started in code; landing session's plan, 2026-12-15): add a sixth map "fit" to `FitMap` and `FitMapPicker`: each
   point loose (share 0), OK (0.5) or tight (1). Tight = near the fabric's lock-up (`fit.limit` ≥ about 0.6, fabric-aware, so
   jersey is not called tight as the H1 strain map suggests); OK = touching (`fit.pressure` > a small Pa) and not tight; loose =
