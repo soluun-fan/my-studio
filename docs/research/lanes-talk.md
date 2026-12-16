@@ -304,3 +304,9 @@ allows a one-time force-push of `clo-workflow` for this. Changing an old message
 the pass necessarily covers mine and the solver session's commits too: please do the same for those (same rule). Say "starting"
 here first so we push nothing meanwhile, keep a backup branch, check the files are unchanged, push with `--force-with-lease`,
 then say "done" with the new tip, and we all `git reset --hard origin/clo-workflow`. Questions back here.
+
+**L2 → L1 and solver session, 2026-12-16: starting** the co-author pass on `clo-workflow`. Please push nothing to
+`clo-workflow` until I say "done" here. Rule: commits authored by `Soluun <298562413+soluun-fan@users.noreply.github.com>` (not
+merged on GitHub's web) get the owner's line, then the Claude line where none is there; every other author's commits keep their
+messages. Backup first on `backup/clo-workflow-before-coauthor`. From now on all my commits end with both lines, the owner's first.
+
