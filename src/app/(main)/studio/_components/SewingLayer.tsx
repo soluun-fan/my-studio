@@ -9,7 +9,11 @@ import { segmentPolyline } from "@/lib/sewing/segmentPolyline";
 type SewingLayerProps = {
   pattern: DraftedPattern; layout: PieceLayout; scale: number; seams: readonly Seam[];
   /** The sewing tool in use: its edges can be clicked, and what is clicked so far is drawn. None: the seams are only shown. */
-  tool: { first: SeamSide | null; clicks: { piece: ClothPieceId; at: OutlineAt[] } | null; onPick: (piece: ClothPieceId, at: OutlineAt) => void } | null;
+  tool: {
+    first: SeamSide | null; clicks: { piece: ClothPieceId; at: OutlineAt[] } | null; onPick: (piece: ClothPieceId, at: OutlineAt) => void;
+    /** A sewn seam clicked on (C3), drawn thicker; null when none is. */
+    selected: string | null; onSelect: (id: string) => void;
+  } | null;
 };
 
 /** Seam colours, one per seam in turn, so the two sides of a seam read as a pair (C3). */
@@ -28,8 +32,8 @@ const frameOf = (piece: PatternPiece, layout: PieceLayout) =>
  */
 export default function SewingLayer({ pattern, layout, scale, seams, tool }: SewingLayerProps) {
   const byId = new Map(pattern.pieces.map((piece) => [piece.id, piece]));
-  const sides = seams.flatMap((seam, k) => [...seam.a, ...seam.b].map((side) => ({ side, colour: COLOURS[k % COLOURS.length], isPending: false })));
-  if (tool?.first) sides.push({ side: tool.first, colour: "var(--accent)", isPending: true });
+  const sides = seams.flatMap((seam, k) => [...seam.a, ...seam.b].map((side) => ({ side, colour: COLOURS[k % COLOURS.length], isPending: false, id: seam.id as string | null })));
+  if (tool?.first) sides.push({ side: tool.first, colour: "var(--accent)", isPending: true, id: null });
   return (
     <g data-ui="true">
       {tool && pattern.pieces.map((piece) => (
@@ -50,13 +54,15 @@ export default function SewingLayer({ pattern, layout, scale, seams, tool }: Sew
           })}
         </g>
       ))}
-      {sides.map(({ side, colour, isPending }, k) => {
+      {sides.map(({ side, colour, isPending, id }, k) => {
         const piece = byId.get(side.piece);
         if (!piece) return null;
         const points = spanPoints(piece.start, piece.outline, side);
         return (
           <g key={`side-${k}`} transform={frameOf(piece, layout)}>
-            <path d={pathOf(points)} fill="none" style={{ stroke: colour, pointerEvents: "none" }} strokeWidth={LINE_PX / scale} strokeLinecap="round"
+            {tool && id && <path d={pathOf(points)} fill="none" stroke="transparent" strokeWidth={GRAB_PX / scale} className="cursor-pointer"
+              onPointerDown={(event) => { if (event.button !== 0) return; event.stopPropagation(); tool.onSelect(id); }} />}
+            <path d={pathOf(points)} fill="none" style={{ stroke: colour, pointerEvents: "none" }} strokeWidth={(id && id === tool?.selected ? 2.2 : 1) * LINE_PX / scale} strokeLinecap="round"
               strokeDasharray={isPending ? `${6 / scale} ${4 / scale}` : undefined} />
             {points[0] && <circle cx={points[0].x} cy={points[0].y} r={DOT_PX / scale} style={{ fill: colour, pointerEvents: "none" }} />}
           </g>

@@ -209,8 +209,8 @@ What has landed from `clo-master-plan.md`, newest last, and what is next. Update
   an edge near the seam's start, then the other edge near its matching end. Free: two clicks on each piece, the shorter way
   round. Seams live in `spec.seams` (`useSeams`), so undo, autosave, the project file and the drape pick them up. In 2D, both
   sides of a seam are drawn in one colour with a dot at the start; "Unpick the last seam" is in the panel. Browser-checked:
-  sewing a seam, saving it, undo; no page errors. Still to do for C1: flip twist in the UI, unpicking any seam (not only the
-  last), and `OutlineAt` remapping when B2 adds or removes points. The tape (D10) and the ease table share `src/lib/fit` girths.
+  sewing a seam, saving it, undo; no page errors. Since then: click a seam to pick it (drawn thicker), then Flip or Unpick it
+  in the panel (browser-checked). Still to do for C1: `OutlineAt` remapping when B2 adds or removes points. The tape (D10) and the ease table share `src/lib/fit` girths.
 
 ### Where lane 1 stopped (2026-12-15, end of day)
 Done today: A5, A6 part 1, A7, A8 parts 1–2, A9 (part 2 by the landing session), B14, D3, D12, H1, I3, I5 mounted.
