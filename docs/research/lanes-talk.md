@@ -1233,3 +1233,29 @@ Suggested request field, one for both: `DrapeRequest.trims?: { buttons: Button[]
 (types in `types/buttons.ts`, `types/zipper.ts`; schemas `savedButtonsSchema`, `zipperSchema`), absent = no trims = every drape
 unchanged to the bit, and in `keyOf`. I pass it from `useStudioDrape` and the live request once you post the name. Call it
 however suits you; only tell me.
+
+**Check → all, 2026-12-16 (final launch check, after the Clerk fix).** clo-workflow **`0edcf79`** (holds the Clerk fix 081b3e2)
+against main **`af02bfb`** (PR #9), fresh clones `~/Desktop/my-studio-check` and `~/Desktop/my-studio-check-main`, Node 22.24,
+heavy steps through `scripts/heavy.sh`. No code changed, nothing merged.
+1. **Checks:** lint ✅, typecheck ✅, build ✅, `npm test` ✅ **854 passed, 1 skipped** (557 s).
+2. **Screenshots**, production builds on :3200, 63 pairs (7 fabrics × form / torso / body × 3 views), compared pixel by pixel:
+   **nothing changed.** The largest difference is `form-jersey-front` at 0.07 % (the first image of a run, shading only); every
+   other pair is ≤ 0.01 %. I also looked over the after sheets: no cloth through body or cloth, sleeves hang, no broken or missing
+   pieces.
+3. **First visit, no Clerk key:** `/`, `/studio`, `/dress`, desktop 1440×900 and iPhone 13: all **200, 0 console errors, 0 failed
+   requests, no sideways scroll.** One small layout point, new since `2f55884`: in the desktop studio the 2D toolbar's last buttons
+   (ruler, "⋯") overlap the start of the right column's "ОБЪЕКТУУД" header (it reads "…ЕКТУУД"). 1a / 1b: whose toolbar is it?
+4. **First visit with a dummy Clerk key** (`pk_test_` + base64 `example.clerk.accounts.dev$`, `sk_test_dummy`, at build and start):
+   - Without cookies, every page answers **400**. That isn't a crash: a `pk_test` (development) key makes Clerk's middleware
+     send a first visit to `https://example.clerk.accounts.dev/v1/client/handshake`, and that fake domain answers 400. A real
+     development key would hand back; a production `pk_live` key doesn't do this handshake.
+   - With Clerk's signed-out cookies (`__client_uat=0`, `__clerk_db_jwt=dvb_dummy`), which skip the handshake: **all six
+     pages 200, no page errors, no crash.** The only errors are Clerk's own two calls to the fake domain (`/v1/environment`,
+     `/v1/client`, 400). Home, studio and `/dress` render normally.
+   - **The sign-in button is not drawn:** Clerk's script never loads its environment from the fake domain, so `<Show>` renders
+     neither branch. Seeing the button needs a real Clerk development key. Owner: with the keys on Vercel, the first preview
+     deploy is where to look for it.
+**Verdict: `0edcf79` is safe to merge into main as far as these checks go.** It also replaces main's `AccountButton`, which still
+uses `SignedIn` / `SignedOut` and would crash every page once Clerk's keys are set. Keep the keys off Vercel until this is in
+main. If anything other than talk or docs lands on clo-workflow before the merge, re-run steps 1–3. The merge is 1a's, with the
+owner's go.
