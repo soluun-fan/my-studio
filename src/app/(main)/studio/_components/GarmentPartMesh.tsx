@@ -8,6 +8,8 @@ import type { FitMap, FitReading, GarmentPart } from "@/types/garment3d";
 import { fitMapShares } from "../_features/fitMapShares";
 import { fitReadingOf } from "../_features/fitReadingOf";
 import { nearestCorner } from "../_features/nearestCorner";
+import { tackPointOf } from "../_features/tackPointOf";
+import { tackTool } from "../_features/tackTool";
 import { useTightnessColors } from "../_features/useTightnessColors";
 import ClothDisplayLines from "./ClothDisplayLines";
 import ClothMaterial from "./ClothMaterial";
@@ -58,6 +60,14 @@ export default function GarmentPartMesh({ part, fabric, textures, textureScale, 
     if (isInspecting) return;
     // A drag (orbiting the camera) is not a click.
     if (event.delta > DRAG_TOLERANCE_PX) return;
+    // The Tack tool (D8): the click is a tack's start (it also selects the piece, whose panel keeps the tack) or its other end.
+    if (tackTool.snapshot().isOn && event.uv) {
+      const { x, y, z } = event.object.worldToLocal(event.point.clone());
+      // Added as Shift adds (the panel shows the last picked), so the view is not taken apart as a plain click would.
+      if (!tackTool.snapshot().start && !isSelected) onPick(part.pieceId, true);
+      tackTool.clickCloth(part.pieceId, tackPointOf(part.geometry, event.uv), [x, y, z]);
+      return;
+    }
     if (fitMap && part.fit && event.face) {
       onRead(fitReadingOf(part.fit, nearestCorner(part.geometry, event.face, event.point)));
       return;

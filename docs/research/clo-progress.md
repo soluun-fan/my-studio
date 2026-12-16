@@ -239,6 +239,20 @@ What has landed from `clo-master-plan.md`, newest last, and what is next. Update
   `tests/dress/sizePicker.test.ts` (each size drafts as `gradeDress` does, a hand edit reads custom). Browser-checked (mn):
   size 16 → bust 88 → 96, waist 68 → 80; editing bust to 97 and applying → "Custom"; no console errors.
 
+- **Lane 1b: D7 glue and D8 tacks, studio side** (2026-12-16, Claude 1b). Glue: "Glued to" in the piece's Simulation properties,
+  a tick per other piece (`PieceGlueList`, `PieceContact.glue`, at most 8). Tacks: the Tack tool (3D toolbar paperclip and
+  3D Garment ▸ Tack, `tool.tack`, ticked while on; `tackTool` store, `useTackTool`, `useTackCommand`). With it on, a click on
+  the cloth is the tack's start. It also adds the piece to the selection, as Shift does, so the view isn't taken apart. A second
+  click on any cloth is the other end. While a start is picked, the piece's panel also offers "To the avatar", "Pin here" (the
+  start's place now, in the drape's frame) and "Cancel". The point is read from the click's texture position and the piece's flat
+  shape (`tackPointOf`, cm in the piece's flat frame, as `pieceTacks` reads it). The piece's tacks are listed with a remove
+  button (`PieceTackList`, `usePieceTacks`; at most 16). Tests: `tests/studio/tackTool.test.ts` (face-up and face-down cloth
+  read back alike; a start then a piece, a pin, the avatar). Browser-checked (mn): neckband glued to FRONT saved; FRONT chest
+  (1.1, 37) cm → SLEEVE (11.6, 7) cm saved, and the server drape pulls the chest across towards a sleeve; "Pin here" adds a
+  pin, and the header's Undo takes it back; no console errors. Known: from a start near the centre front, `pieceTacks` picks
+  the nearer cut of a twice-cut sleeve, which may be the other sleeve than the one clicked (asked engine2 in the talk). Left:
+  tack markers drawn in 3D.
+
 ### Where lane 1 stopped (2026-12-15, end of day)
 Done today: A5, A6 part 1, A7, A8 parts 1–2, A9 (part 2 by the landing session), B14, D3, D12, H1, I3, I5 mounted.
 Next: the lasso bug and shift-click in 3D (A8), then B4–B13; C only after lane 2 answers request 2 in the master plan

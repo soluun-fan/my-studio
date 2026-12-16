@@ -38,6 +38,8 @@ type PropertyEditorProps = {
     colours: Partial<Record<FabricId, string>>; onColour: (fabric: FabricId, hex: string) => void;
     /** The garment and avatar, to name the selected piece's edges as the 3D garment does (elastic, D5). */
     design: { spec: GarmentSpec; mannequin: MannequinSettings };
+    /** Every piece of the garment (drafted and drawn), to glue the selected one to. */
+    all: { id: ClothPieceId; name?: string }[];
   };
 };
 
@@ -86,8 +88,8 @@ export default function PropertyEditor({ browser, selection, material, dye, tuni
       </PanelSection>
       {selection}
       {drafted && <PieceFabricSection piece={drafted} material={material} fabric={pieces.fabrics?.[drafted]} onFabric={(fabric) => pieces.onFabric(drafted, fabric)} />}
-      {selected && <PieceContactSection key={selected} label={pieceLabel({ id: selected, name: pieces.drawn?.find(({ id }) => id === selected)?.name }, t.pattern.pieces)}
-        contact={pieces.contacts?.[selected]} edges={edges} onChange={(change) => pieces.onContact(selected, change)} />}
+      {selected && <PieceContactSection key={selected} piece={selected} label={pieceLabel({ id: selected, name: pieces.drawn?.find(({ id }) => id === selected)?.name }, t.pattern.pieces)}
+        contact={pieces.contacts?.[selected]} edges={edges} others={pieces.all.filter(({ id }) => id !== selected)} onChange={(change) => pieces.onContact(selected, change)} />}
       <PanelSection title={p.editor}>
         <div className="space-y-4">
           <div className="space-y-1">
