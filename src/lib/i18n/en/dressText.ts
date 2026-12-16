@@ -56,9 +56,7 @@ export const dressText = {
       allowance: "Allowance",
       partner: "Sewn to",
       difference: "Difference",
-      unitCm: "cm",
-    unitMm: "mm",
-    unitCm2: "cm²",
+      unitCm: "cm", unitMm: "mm", unitCm2: "cm²",
     hoverHint: "Hover an edge on the canvas to light up the seam it joins.",
     },
     context: { focus: "Zoom to piece", hide: "Hide piece", select: "Select", showAll: "Show all pieces" },
@@ -91,7 +89,7 @@ export const dressText = {
     pieces: { sleeve: "Set-in sleeve", waistband: "Waistband · fold lengthwise", bodice_back: "Back bodice", bodice_front: "Front bodice", skirt_back: "Back skirt", skirt_front: "Front skirt" },
     cutQty: "Cut {qty}",
     onFold: "on the fold",
-    label: { size: "Custom profile", sampleProfile: "Sample size (Aldrich 12)", customProfile: "Custom profile", allowance: "Seam allowance incl.", fabric: "Main fabric", seamNote: "Seams {seam} cm", hemNote: "hem {hem} cm", centreFront: "CF", centreBack: "CB" },
+    label: { size: "Custom profile", sampleProfile: "Sample size (Aldrich 12)", customProfile: "Custom profile", chartSize: "Size {size} (Aldrich p.13)", allowance: "Seam allowance incl.", fabric: "Main fabric", seamNote: "Seams {seam} cm", hemNote: "hem {hem} cm", centreFront: "CF", centreBack: "CB" },
     unsupportedTitle: "We can't draft this reliably yet",
   },
   checks: {
@@ -142,6 +140,7 @@ export const dressText = {
       armscyeDepth: "Armscye depth",
       waistToHip: "Waist to hip",
     },
+    sizes: { label: "Standard size", custom: "Custom", option: "Size {size}", refused: "Size {size} (cannot be drafted)", note: "Aldrich p.13 chart, sizes 8, 12, 16, 20 and 24. Picking a size replaces the measurements below; editing any of them makes the profile custom. Wrist, waist to knee and waist to floor stay size 12's at every size, so skirt lengths and sleeve ends do not grade yet." },
   },
   verify: {
     title: "Not yet checked by a pattern maker",

@@ -10,7 +10,7 @@ import type { ClothTrim } from "./trim";
  * the cloth of the pattern before an edit, which the new pattern starts from instead of being sewn again.
  */
 /** What the live cloth is made of: the garment's fabric, its own physical properties, and pieces cut from other fabrics. */
-export type LiveFabric = { fabric: FabricId; tuning?: FabricTuning; pieceFabrics?: PieceFabrics; pieceContacts?: import("./layers").PieceContacts };
+export type LiveFabric = { fabric: FabricId; tuning?: FabricTuning; pieceFabrics?: PieceFabrics; pieceContacts?: import("./layers").PieceContacts; trims?: import("./drapeTrims").DrapeTrims };
 
 export type LiveRequest = LiveFabric & { spec: GarmentSpec; wearer: MannequinRequest; body: MannequinMesh; relaxed: MannequinMesh; construction?: "ruffle"; carried?: CarriedCloth; /** Outfit cloth worn underneath, finished (D12, `wornOfParts`). */ worn?: import("./drape").WornCloth; /** D1, absent = normal. */ quality?: import("./quality").SimulationQuality };
 

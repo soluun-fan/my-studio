@@ -6,7 +6,9 @@ import { useDictionary } from "@/lib/i18n/useDictionary";
 import type { PieceFabrics } from "@/types/drape";
 import { fabricLookOfPreset } from "@/lib/cloth/fabricLookOfPreset";
 import type { FabricDye, FabricId, FabricLook, FabricLooks, FabricPhysics, FabricTuning } from "@/types/fabric";
-import type { PieceId } from "@/types/pattern";
+import type { GarmentSpec, PieceId } from "@/types/pattern";
+import type { MannequinSettings } from "@/types/garment3d";
+import { usePieceEdgeNames } from "../_features/usePieceEdgeNames";
 import type { ClothPieceId, FreePiece } from "@/types/freePiece";
 import type { PieceContact, PieceContacts } from "@/types/layers";
 import { isFreePieceId } from "@/lib/pattern/isFreePieceId";
@@ -34,6 +36,10 @@ type PropertyEditorProps = {
     selected: ClothPieceId | null; drawn?: FreePiece[]; fabrics?: PieceFabrics; onFabric: (piece: PieceId, fabric: FabricId | null) => void;
     contacts?: PieceContacts; onContact: (piece: ClothPieceId, change: PieceContact) => void;
     colours: Partial<Record<FabricId, string>>; onColour: (fabric: FabricId, hex: string) => void;
+    /** The garment and avatar, to name the selected piece's edges as the 3D garment does (elastic, D5). */
+    design: { spec: GarmentSpec; mannequin: MannequinSettings };
+    /** Every piece of the garment (drafted and drawn), to glue the selected one to. */
+    all: { id: ClothPieceId; name?: string }[];
   };
 };
 
@@ -47,7 +53,7 @@ export default function PropertyEditor({ browser, selection, material, dye, tuni
   const t = useDictionary(), p = t.properties;
   const others = Object.entries(pieces.fabrics ?? {}).reduce<Partial<Record<FabricId, PieceId[]>>>((used, [piece, id]) => ({ ...used, [id]: [...(used[id] ?? []), piece as PieceId] }), {});
   const preset = FABRIC_PRESETS[material];
-  const { selected } = pieces, drafted = selected && !isFreePieceId(selected) ? selected : null;
+  const { selected } = pieces, edges = usePieceEdgeNames(pieces.design.spec, pieces.design.mannequin, selected), drafted = selected && !isFreePieceId(selected) ? selected : null;
   const fabrics = (
     <ul className="space-y-1 p-2 text-[13px]">
       <li aria-current="true" className="flex items-center gap-2 rounded-md bg-select/15 px-2 py-1.5 text-ink ring-1 ring-select/60">
@@ -82,8 +88,8 @@ export default function PropertyEditor({ browser, selection, material, dye, tuni
       </PanelSection>
       {selection}
       {drafted && <PieceFabricSection piece={drafted} material={material} fabric={pieces.fabrics?.[drafted]} onFabric={(fabric) => pieces.onFabric(drafted, fabric)} />}
-      {selected && <PieceContactSection key={selected} label={pieceLabel({ id: selected, name: pieces.drawn?.find(({ id }) => id === selected)?.name }, t.pattern.pieces)}
-        contact={pieces.contacts?.[selected]} onChange={(change) => pieces.onContact(selected, change)} />}
+      {selected && <PieceContactSection key={selected} piece={selected} label={pieceLabel({ id: selected, name: pieces.drawn?.find(({ id }) => id === selected)?.name }, t.pattern.pieces)}
+        contact={pieces.contacts?.[selected]} edges={edges} others={pieces.all.filter(({ id }) => id !== selected)} onChange={(change) => pieces.onContact(selected, change)} />}
       <PanelSection title={p.editor}>
         <div className="space-y-4">
           <div className="space-y-1">

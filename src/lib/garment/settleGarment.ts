@@ -13,9 +13,9 @@ import { requestWearer } from "./requestWearer";
  * the same cloth.
  */
 export function settleGarment(request: DrapeRequest, watch?: (positions: Float64Array, elapsed: number) => void, worn?: WornCloth, wearer: MannequinRequest = requestWearer(request)) {
-  const { spec, fabric, tuning, pieceFabrics, pieceContacts, construction } = request;
+  const { spec, fabric, tuning, pieceFabrics, pieceContacts, construction, trims } = request;
   const sewn = sewnGarmentOf(spec, wearer, construction, worn);
-  const { mesh, state, form, formAt } = prepareFall(sewn, sewn.loose, wearer, { main: tunedFabric(fabric, tuning), pieces: pieceFabrics, contacts: pieceContacts });
+  const { mesh, state, form, formAt } = prepareFall(sewn, sewn.loose, wearer, { main: tunedFabric(fabric, tuning), pieces: pieceFabrics, contacts: pieceContacts, trims });
   while (state.elapsed < DRAPE_SECONDS) {
     watch?.(state.positions, state.elapsed);
     stepDrape(state, formAt(state.elapsed), DRAPE_SUBSTEP);

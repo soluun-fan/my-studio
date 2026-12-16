@@ -34,7 +34,8 @@ function overlap(one: MarkerPlacement, other: MarkerPlacement): boolean {
 
 const WIDTH = 150;
 
-describe("marker (plan I5)", () => {
+// Each test nests a whole garment (about 0.5 s alone); on a loaded machine that passed 5 s, so the time limit is wider.
+describe("marker (plan I5)", { timeout: 30_000 }, () => {
   for (const kind of ["tee", "dress", "skirt", "pants"] as GarmentKind[]) {
     it(`lays every ${kind} piece on the fabric, none overlapping, inside the selvedges`, () => {
       const pattern = draftPattern({ ...DEFAULT_SPEC, kind });

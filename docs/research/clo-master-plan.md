@@ -11,6 +11,17 @@ Sources for CLO's feature set: `reports/CLO3D cloth garment and avatar engine.md
 `docs/research/clo3d-gap.md` (what differs), CLO's manual and feature pages (support.clo3d.com, clo3d.com/en/clo/features),
 CLO 2025.0–2025.2 release notes (Library window, keyframe animation, seamless blocking, knit swatch editor, notch grading).
 
+## Video first (owner, 2026-12-16): the finish line for now
+
+The owner's decision: build only what "The owner's CLO video" below needs, end to end in /studio, then the rest. **In scope:**
+B4, B7, B9 (and B2 as built), C1–C6, D1 (with per-piece particle distance), D2, D4 (with turned seams and a variable fold angle),
+D7, D8, D9, D3 (done), E1, F2, F4, G1, G3 (done), I1, plus editing in 2D while the 3D keeps simulating. **Parked until the video
+test passes:** L1–L9 (users draw their own pieces, B3), E2–E7, J2–J6, G2, G4, G5, F3, F5, F7, H2, H3, I2, I4, B5, B6, B8, B10–B13,
+K1. Who does what: "Manager → all: video first" in `lanes-talk.md`. Done = `tests/e2e/cloVideo` passes every step.
+**Checks (owner, same day):** per commit, the touched tests plus the drape fingerprint (`tests/drape/fingerprint.test.ts`,
+through `scripts/heavy.sh`); the full suite once per batch, by the session merging, before each merge into `main`. A fingerprint
+that changes still needs full before / after shots.
+
 ## Two sessions at once: lanes (added 2026-12-15)
 
 Two sessions work on `clo-workflow` at the same time. Each builds only its own lane, so they rarely touch the same files.
@@ -188,7 +199,7 @@ AI reads style choices only, never geometry (CLAUDE.md rule).
 - [ ] B8 **Slash and spread** (flare, add fullness) and **fold pattern / pleats**: knife, box, inverted pleats on a piece, folded
       in 3D by fold arrangement.
 - [ ] B9 **Cut and sew**: cut a piece along an internal line into two pieces, sewn back automatically.
-- [ ] B10 **Grading**: sizes XS–XL (and the measurement tables' sizes); size picker; graded nest view; notch grading per size.
+- [ ] B10 **Grading**: sizes XS–XL (and the measurement tables' sizes); size picker; graded nest view; notch grading per size. (`/dress` size picker: 8ecfcda, sizes 8–24 per D-44; nest view and notch grading left.)
       - *Engine side landed* (lane 2, 2026-12-16): `gradeDress` over the ALD p.13 sizes for `/dress` (D-44: lengths wait for the book's full chart columns); left: size picker and nest view. Knit studio garments: no grading source.
 - [ ] B11 **2D measuring**: segment length, distance between points, piece area; a POM list per garment.
       - *Engine side landed* (lane 2, 2026-12-16): `garmentPoms`, `widthAtLevel`, `pieceArea`; left: ruler tool and POM panel.
@@ -240,11 +251,11 @@ AI reads style choices only, never geometry (CLAUDE.md rule).
         in cloth-on-cloth contact. Left: the Property Editor fields and saving them (lane 1).
 - [ ] D4 **Fold angle and fold strength** per seam and internal line (exists in construction code: expose it); **fold
       arrangement** to fold collars, cuffs and pleats before simulating.
-- [ ] D5 **Elastic / shirring** on an edge or internal line (ratio, strength): gathers in 3D.
+- [ ] D5 **Elastic / shirring** on an edge or internal line (ratio, strength): gathers in 3D. (Edges: engine + studio 883065c; internal lines wait for B4.)
 - [x] D6 (studio 247f69a) **Shrinkage** weft / warp per piece (%).
       - *Engine side landed* (lane 2, 2026-12-15): `weftPct` / `warpPct` per piece in `pieceContacts`; left: the two fields.
 - [ ] D7 **Pressure** per piece (padding, quilted look), **steam** (relax), **glue / bond** pieces flat together.
-- [ ] D8 **Pins** (exist): pin strength, pins kept after Stop and saved; **tack** (cloth to cloth, cloth to avatar).
+- [ ] D8 **Pins** (exist): pin strength, pins kept after Stop and saved; **tack** (cloth to cloth, cloth to avatar). (Tacks, pins kept and glue: engine + studio d7fa51f; tack markers in 3D left.)
 - [ ] D9 **Move garment / pieces in 3D**: drag a piece, rotate it, "reset" a piece to its arranged place.
 - [x] D10 (engine 95a22c0 in the old history; studio 4f31f87) **3D measuring**: circumference tape round garment or avatar at any height; garment length point to point.
       - *Engine side landed* (lane 2, 2026-12-15): `garmentGirthAt`, `bodyGirthAt` (m, at any height); left: the tape tool.

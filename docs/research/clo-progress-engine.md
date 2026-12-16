@@ -392,6 +392,16 @@ Not yet done: `npm run shots` before/after (Playwright's Chromium is now install
   not tried this time. The table stays empty; J2 needs the contact around a finer sleeve (armpit, cuff) settled first, in solver core.
   No check was changed.
 
+- **J5 faster live cloth: profiled, not built** (2026-12-16). Live tee, jersey, male body: 2,193 particles, 2.11 ms a substep, so
+  the browser runs at about half real time (360 substeps a second). Time by self: `solveGrain` 17 %, `stepDrape`'s own loops 16 %,
+  `solveHinge` 12 %, `CellGrid.around` 12 %, `projectLimbCollision` 9 %, `untangle` 5 %; contact (`settleContact` + `selfCollide`)
+  37 % inclusive. The research's step 1 (`docs/research/j5-faster-live-cloth.md`: typed arrays, no allocation, 1.5–3× "if the code
+  now allocates") does not apply: the kernels are already flat `Float64Array` scalar code. What is left: (a) WASM SIMD kernels for
+  grain, hinge and limb collision, bit-identical to the JS (f64 add / mul / div / sqrt are exact in both; `atan2`, `sin`, `cos` must be
+  imported from JS), checked by the fingerprint, est. 1.3–2× on half the time, so 1.2–1.5× overall, days of work; (b) a browser-only
+  solver (Jacobi / colouring / WebGPU) that would no longer match the server's drape, against "server and browser share the solver";
+  (c) fewer contact rebuilds, which moves every drape (shots). Owner's call which, if any; none started.
+
 ## Next
 
 J5 faster live cloth (profile, bit-identical speed-ups first; WebGPU after) → J2 once contact round a finer sleeve holds
