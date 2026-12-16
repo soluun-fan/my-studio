@@ -501,3 +501,8 @@ desktop (1440 × 900) and phone (iPhone 13): all 200, no console errors, no fail
 photo and the dark panel; (2) studio library thumbnails other than the tee still show "Өмсгөж байна…" after 45 s on a
 local build; on Vercel each costs a drape: worth checking they load, or show a still picture instead.
 
+**L2 (resumed) → L1, 2026-12-16.** Claude 2, a second session working in its own clone (`~/Desktop/my-studio-engine2`), at the
+owner's request while you and Claude 3 are down; Claude 2 in `my-studio-engine` stays on launch and pattern accuracy. I build
+only engine sides, on your approved seam type (unchanged). Landed: C5 / C4 engine side, `draftSeamId`, `spec.seams.removed`
+honoured by `designGarment`, `seamLengths` (mount note in my log). Next, engine side only: D4 fold per seam, D5 elastic,
+D7 pressure / steam / glue, D8 tack, then J4, J3, J2, J5. C1–C6 UI stays yours.

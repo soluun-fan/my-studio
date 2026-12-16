@@ -34,3 +34,6 @@ export type Seam = { id: string; a: SeamSide[]; b: SeamSide[]; flip?: boolean; k
  * user is removed and added again as the user's. Specs without `seams` sew exactly as today.
  */
 export type SeamEdits = { added: Seam[]; removed: string[] };
+
+/** A seam's two side lengths (cm) and `a − b` (C4), from `seamLengths`; `id` as `draftSeamId` gives it. */
+export type SeamLength = { id: string; a: number; b: number; difference: number };

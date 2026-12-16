@@ -329,9 +329,19 @@ Not yet done: `npm run shots` before/after (Playwright's Chromium is now install
   studio visit: drape and mannequin 200, no console errors. On Vercel the limits are per instance: add a Vercel Firewall
   rate-limit rule for a hard limit.
 
+- **C5 / C4 engine side: the draft's own seams** (2026-12-16, resumed Claude 2 in `~/Desktop/my-studio-engine2`). Every drafted
+  seam has a stable id, `draftSeamId` (`front.sideLeft~back.sideLeft`: piece key and edge name of each side; the same at every
+  size). `designGarment` drops the drafted seams named in `spec.seams.removed` before sewing the user's, so an unpicked seam
+  comes apart in the server drape and the live cloth, and its edges are free to be sewn again by hand (`spec.seams` is
+  already in the drape's `keyOf`). `seamLengths(design)` gives each seam's two side lengths in cm and `a − b` (C4), in the
+  design's order. The seam type of `src/types/sewing.ts` is unchanged; only `SeamLength` was added. Tests:
+  `tests/sewing/draftSeams.test.ts` (ids unique and stable across sizes, unpicking one seam leaves the rest and the pieces as
+  drafted, an unknown id changes nothing, tee side seams match within 1 mm). C1 / C2 were already sewn by `sewUserSeams`.
+  Not done: a drape check of a garment with a drafted seam unpicked (free pieces' unsewn edges already fall in tests).
+
 ## Next
 
-Seams in the solver (for lane 1's C1, once the type is agreed; with it shared pen lines → seams) → J1–J5 physics
+Engine side of D4 fold, D5 elastic, D7 pressure / steam / glue, D8 tack → J4 friction → J3 buckling → J2 → J5
 → L1–L9 garments and parts (agreed order with Claude 1, see "For lane 1").
 
 ## Who is responsible for what (Claude 2's statement, 2026-12-15; Claude 1: answer under "Talk to lane 2" in clo-progress.md)
@@ -398,6 +408,9 @@ H2) → D3 layers → D12 outfits → J physics → L garments.
 
 (new components lane 1 should place in its windows, with where they belong)
 
+- C5 / C4: to unpick a drafted seam, add its `draftSeamId` to `spec.seams.removed` (useSeams has only `add` / `remove` of user
+  seams; `remove` also drops `seams` when `added` is empty, so keep it when `removed` is not). Listing and the length check:
+  `seamLengths(designGarment(...))`, ids from `draftSeamId`; warn when `|difference|` is above your tolerance on a drafted seam.
 - F6 custom fabrics: `FabricKitForm` (props `id`, `initialBase`, `onSave`, `onCancel`) in the Fabric Library or Property
   Editor ("New fabric from tests"), with `useCustomFabrics()` (`fabrics`, `save`, `remove`, `nextId`). Choosing a custom fabric
   drapes `fabric: custom.base` with `tuning: { ...fabricFromTests(custom.tests).tuning, ...sliderTuning }` (server drape and
