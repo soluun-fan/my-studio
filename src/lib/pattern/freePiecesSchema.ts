@@ -17,9 +17,12 @@ const piece = z.object({
   grainAngle: z.number().min(-180).max(180),
   allowance: z.number().min(0).max(5),
   name: z.string().max(40).optional(),
+  mirror: z.object({ of: z.custom<FreePiece["id"]>((value) => typeof value === "string" && /^free-[1-9]\d{0,2}$/.test(value)), at: point }).optional(),
 });
 
 /** Pieces drawn by hand (`GarmentSpec.freePieces`), checked wherever a spec comes in: ids unique, each outline closed. */
 export const freePiecesSchema = z.array(piece).max(MOST_PIECES)
   .refine((pieces) => new Set(pieces.map(({ id }) => id)).size === pieces.length)
-  .refine((pieces) => pieces.every(({ start, outline }) => Math.hypot(outline.at(-1)!.to.x - start.x, outline.at(-1)!.to.y - start.y) < 1e-3));
+  .refine((pieces) => pieces.every(({ start, outline }) => Math.hypot(outline.at(-1)!.to.x - start.x, outline.at(-1)!.to.y - start.y) < 1e-3))
+  // A linked mirror (B7) mirrors a piece that exists and is not itself a mirror, never itself.
+  .refine((pieces) => pieces.every(({ id, mirror }) => !mirror || (mirror.of !== id && pieces.some((other) => other.id === mirror.of && !other.mirror))));

@@ -4,6 +4,8 @@ import type { Mannequin } from "@/types/mannequin";
 import type { DraftedPattern, GarmentSpec } from "@/types/pattern";
 import { draftSeamId } from "@/lib/sewing/draftSeamId";
 import { sewUserSeams } from "@/lib/sewing/sewUserSeams";
+import { linkedSeams } from "@/lib/sewing/linkedSeams";
+import { linkedFreePieces } from "@/lib/pattern/linkedFreePieces";
 import { freeGarmentPieces } from "./freeGarmentPieces";
 import { pantsDesign } from "./pantsDesign";
 import { skirtDesign } from "./skirtDesign";
@@ -21,14 +23,15 @@ export function designGarment(spec: GarmentSpec, pattern: DraftedPattern, manneq
   const cut = removed.size ? { ...drafted, seams: drafted.seams.filter((seam) => !removed.has(draftSeamId(seam))) } : drafted;
   // Seams sewn by hand (C1) join the cut pieces wherever their spans lie; none = sewn exactly as drafted.
   if (!spec.seams?.added.length) return cut;
-  return sewUserSeams(cut, spec.seams.added, pattern, spec.freePieces).design;
+  const freePieces = spec.freePieces && linkedFreePieces(spec.freePieces);
+  return sewUserSeams(cut, linkedSeams(spec.seams.added, freePieces ?? [], pattern), pattern, freePieces).design;
 }
 
 function cutDesign(spec: GarmentSpec, pattern: DraftedPattern, mannequin: Mannequin, construction?: "ruffle"): GarmentDesign {
   const drafted = draftedDesign(spec, pattern, mannequin, construction);
   if (!spec.freePieces?.length) return drafted;
   // Cut from the outline as edited in 2D (points moved, added, bent; scaled), not as first drawn.
-  const edited = spec.freePieces.map((free) => {
+  const edited = linkedFreePieces(spec.freePieces).map((free) => {
     const piece = pattern.pieces.find(({ id }) => id === free.id);
     return piece ? { ...free, start: piece.start, outline: piece.outline } : free;
   });
