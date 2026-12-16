@@ -443,6 +443,8 @@ H2) → D3 layers → D12 outfits → J physics → L garments.
 - 2026-12-16 (B6): `GarmentSpec.allowances?`, types in `src/types/allowance.ts`; `flattenOutline` returns `segmentOf` too.
 
 ## Sources needed
+- **Trousers** (studio): a trouser block from a cited book (e.g. ALD's trouser chapter, or Aldrich menswear), to replace our own
+  `calcPantsBlock` numbers and settle the side seam and inseam balance at short lengths and large hips (2026-12-16 sweep).
 
 (garments whose drafting pages are not yet written up in docs/drafting/; the owner will provide them)
 
