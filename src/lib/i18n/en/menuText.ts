@@ -19,7 +19,7 @@ export const menuText = {
     "view.detail": "Fabric close-up", "view.explode": "Pieces apart", "view.front": "Front view", "view.side": "Side view", "view.back": "Back view",
     "sim.quality": "Simulation quality", "piece.freeze": "Freeze", "piece.deactivate": "Deactivate", "piece.solidify": "Solidify",
     "piece.strengthen": "Strengthen", "piece.hide": "Hide piece", "piece.layer": "Layer", "tool.foldArrange": "Fold arrangement",
-    "tool.tack": "Tack", "garment.measure": "Measure (3D)", "garment.ease": "Ease table…", "display.xray": "X-ray", "display.mesh": "Show mesh", "arrange.reset": "Reset 3D arrangement",
+    "tool.tack": "Tack", "garment.measure": "Tape measure (3D)", "garment.ease": "Ease table…", "display.xray": "X-ray", "display.mesh": "Show mesh", "arrange.reset": "Reset 3D arrangement",
     "tool.pen3d": "3D pen (draw on the avatar)", "pen.flatten": "Flatten pen regions",
     "tool.pose": "Pose arms (joints)", "pose.relaxed": "Pose: relaxed", "pose.a_pose": "Pose: A-pose", "pose.hands_on_hips": "Pose: hands on hips",
     "pose.crossed": "Pose: arms crossed", "pose.walking": "Pose: walking", "avatar.reset": "Avatar back to the usual size",

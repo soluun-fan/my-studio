@@ -22,7 +22,7 @@ export default function MannequinModel({ mesh, live, gender, look }: MannequinMo
   const { neckEnd, bottomEnd, heads } = mesh;
   return (
     <group>
-      <mesh geometry={geometry} castShadow receiveShadow>
+      <mesh geometry={geometry} castShadow receiveShadow userData={{ tape: "body" }}>
         <meshPhysicalMaterial key={heads ? look : "form"} {...(heads ? MANNEQUIN_FINISHES[look].skin : LINEN)} envMap={reflection} />
       </mesh>
       {heads && <MannequinHead heads={heads} gender={gender} look={look} reflection={reflection} />}

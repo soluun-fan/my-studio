@@ -18,6 +18,7 @@ import { useDrapedGarment } from "../_features/useDrapedGarment";
 import { useLiveCloth } from "../_features/useLiveCloth";
 import { useGarmentCommands } from "../_features/useGarmentCommands";
 import { garmentSavers } from "../_features/garmentSavers";
+import { useTapeMeasure } from "../_features/useTapeMeasure";
 import { useViewCapture } from "../_features/useViewCapture";
 import { usePen3D } from "../_features/usePen3D";
 import type { PenTarget } from "../_features/usePen3D";
@@ -87,6 +88,7 @@ export default function GarmentPanel({ spec, dye, material, mannequin, look = "s
   const simulate = () => { if (outfit?.length && !worn) return; // over an outfit, once its finished cloth is there to sew over
     if (selection.isExploded) selection.toggleExploded(); if (isDetail) camera.showView("front"); live.start(); };
   const garment = !live.isOn ? scene.garment : null, savers = garment && garmentSavers(garment, dye, { pieceFabrics, pieceColours }, name, capture.fail);
+  const tape = useTapeMeasure(scene.garment, scene.body, !live.isOn && !selection.isExploded);
   useGarmentCommands({
     live: { isOn: live.isOn, isManual: live.isManual, start: simulate, stop: live.stop, unpin: () => live.link?.unpin() }, pins: { isPinning, setIsPinning },
     pose: { isOn: isPosing, canPose, toggle: () => setWantsPose(!wantsPose) }, camera: { view: camera.view, showView: camera.showView, isDetail, toggleDetail },
@@ -95,32 +97,30 @@ export default function GarmentPanel({ spec, dye, material, mannequin, look = "s
   });
   const settledText = isPosing ? t.toolbar.poseHint : isPinning ? t.studio.viewer.pinHint : live.isManual ? t.studio.viewer.liveHint : t.studio.viewer.liveRefining;
   const liveText = live.phase === null ? t.studio.viewer.liveStarting : live.phase === "sewing" ? t.studio.viewer.liveSewing : settledText;
-  const stillText = isDetail ? `${t.studio.material.names[material]} · ${t.studio.viewer.detailHint}` : isPosing ? t.toolbar.poseHint : t.studio.viewer.hint;
+  const stillText = isDetail ? `${t.studio.material.names[material]} · ${t.studio.viewer.detailHint}` : tape.isOn ? t.toolbar.tapeHint : isPosing ? t.toolbar.poseHint : t.studio.viewer.hint;
 
   return (
     <section aria-label={t.studio.viewer.stageLabel} aria-busy={isFitting} className="studio-stage flex min-h-[60vh] min-w-0 flex-1 flex-col lg:min-h-0">
       <Garment3DToolbar isLive={live.isOn} isRunning={live.isManual} isPinning={isPinning} onSimulate={simulate} onStop={live.stop} onPinning={setIsPinning} onUnpin={() => live.link?.unpin()}
-        posing={{ isOn: isPosing, canPose, onToggle: () => setWantsPose(!wantsPose) }} pen={{ isOn: pen.isOn, canPen: Boolean(pen.surface), onToggle: pen.toggle }} />
+        posing={{ isOn: isPosing, canPose, onToggle: () => setWantsPose(!wantsPose) }} pen={{ isOn: pen.isOn, canPen: Boolean(pen.surface), onToggle: pen.toggle }} tape={tape} />
       <div className="relative min-h-0 flex-1">
       <div className="absolute inset-0">
         <GarmentViewer pen={pen.isOn ? pen : null} pieceFlags={pieceFlags}
           scene={scene}
           live={live.link}
+          tape={tape}
           isPinning={isPinning}
           posing={isPosing && onMannequin ? { armPose: mannequin.armPose, onPose: (armPose) => onMannequin({ armPose }) } : null}
-          pieceFabrics={pieceFabrics}
-          pieceColours={pieceColours}
+          pieceFabrics={pieceFabrics} pieceColours={pieceColours}
           fabricLooks={fabricLooks}
-          look={look}
-          material={material}
-          dye={dye}
+          look={look} material={material} dye={dye}
           view={camera.view}
           viewRequest={camera.request}
           isExploded={selection.isExploded}
           fitMap={fitMap}
           onRead={(taken) => setRead({ on: scene.garment, reading: taken })}
           selectedPieces={selection.selectedPieces}
-          onPick={selection.clickGarmentPiece}
+          onPick={tape.isOn ? () => undefined : selection.clickGarmentPiece}
           pictureAsk={capture.count}
           onPicture={(taken) => (taken ? downloadFile(taken, garmentFileName(name, "png"), "image/png") : capture.fail())}
           isFilming={capture.isFilming}

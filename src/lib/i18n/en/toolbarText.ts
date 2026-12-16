@@ -31,4 +31,11 @@ export const toolbarText = {
   flip: "Flip left to right",
   resetTransform: "Put the piece back",
   pickPiece: "Click a piece to move, turn, flip or scale it.",
+  tape: "Tape measure: girth of garment and body, ease, and lengths",
+  tapeNeedsGarment: "Tape measure works on the finished garment, sewn together (not live cloth)",
+  tapeHint: "Click the garment or avatar for a girth at that height · Shift-click two points on the cloth for a length · Esc clears",
+  tapeGarment: "Garment",
+  tapeBody: "Body",
+  tapeEase: "Ease",
+  tapeLength: "Length",
 };

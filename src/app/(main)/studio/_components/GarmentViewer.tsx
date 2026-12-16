@@ -1,7 +1,6 @@
 "use client";
 
-import type { ClothPieceId } from "@/types/freePiece";
-import type { PieceFlags } from "@/types/pieceFlags";
+import type { ClothPieceId } from "@/types/freePiece"; import type { PieceFlags } from "@/types/pieceFlags";
 import type { FabricDye, FabricId, FabricLooks } from "@/types/fabric";
 import { ContactShadows, OrbitControls } from "@react-three/drei";
 import { Canvas } from "@react-three/fiber";
@@ -11,8 +10,7 @@ import { FABRIC_PRESETS } from "@/lib/cloth/fabricPresets";
 import { VIEWER } from "@/lib/constants";
 import type { DrapedGarment, DrapeRequest, PieceFabrics } from "@/types/drape";
 import type { CameraView, FitMap, FitReading, MannequinLook, MannequinSettings } from "@/types/garment3d";
-import type { MannequinMesh } from "@/types/mannequin";
-import type { GarmentSpec } from "@/types/pattern";
+import type { MannequinMesh } from "@/types/mannequin"; import type { GarmentSpec } from "@/types/pattern"; import type { TapeMeasure } from "@/types/tape";
 import { cameraPosition } from "../_features/cameraPosition";
 import { handlesFirst } from "../_features/handlesFirst";
 import type { LiveClothLink } from "../_features/LiveClothLink";
@@ -35,6 +33,7 @@ import PenLayer3D from "./PenLayer3D";
 import type { Pen3D } from "../_features/usePen3D";
 import StudioFloor from "./StudioFloor";
 import StudioLights from "./StudioLights";
+import TapeTool from "./TapeTool";
 
 type GarmentViewerProps = {
   /** The garment to draw and the mannequin it was draped on; null until the first ones are ready. */
@@ -65,6 +64,7 @@ type GarmentViewerProps = {
   isFilming: boolean;
   onFilmed: (video: Blob | null, type: string) => void;
   /** The 3D pen, while it is on; pieces hidden in the Object Browser. */ pen: Pen3D | null; pieceFlags?: PieceFlags;
+  /** The tape measure (D10): while on, clicks place tapes (the panel stops them picking pieces). */ tape: TapeMeasure;
 };
 
 const lowestY = (position: number[]) => { let low = Infinity; for (let i = 1; i < position.length; i += 3) low = Math.min(low, position[i]); return Math.max(0, low); };
@@ -124,6 +124,7 @@ export default function GarmentViewer(props: GarmentViewerProps) {
           onPick={props.onPick}
         />
       )}
+      <TapeTool tape={props.tape} />
       {!live && garment?.under && scene.under && !props.isExploded && <UnderGarmentModel parts={garment.under} {...underLook(scene.under.spec)} isInspecting={isDetail} />}
       {!props.isExploded && garment?.outfit?.map((parts, k) => scene.outfit?.[k] && <UnderGarmentModel key={k} parts={parts} fabric={scene.outfit[k].fabric} hex={outfitColour(scene.outfit[k].spec)} isInspecting={isDetail} />)}
       <group position-y={floorY}>
