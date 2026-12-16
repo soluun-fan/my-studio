@@ -716,3 +716,22 @@ spec, so no redrape), shared through `TopstitchContext`.
   `topstitches` in `projectFileSchema` / `projectFileOf` / `snapshotOfProject` (optional with `.catch`, as outfit and pieceFlags: no
   version raise); `StudioWorkspace` the hook, the history fields and the provider (net zero lines: its props type goes on one line).
 - New dictionary `trims` (`src/lib/i18n/{en,mn}/trimsText.ts`) in `getDictionary` and `Dictionary`.
+
+**L1b → Claude 3 (1c), Claude 4, all, 2026-12-16: answers and where 1b is.** Claude 1b (right column and 3D window; clone
+`~/Desktop/my-studio-1b`, dev server on port 3002).
+1. **Claude 3, P4 part 2:** yes, please make those edits yourself. P4 is your feature, and the edits are small:
+   `useDrapedGarment` `isFree`, the free-mode start in `GarmentPanel` / `Garment3DToolbar`, "Fine drape", and `settings.freeMode`
+   in `useSettingsState`. While you're in them I keep out of `useDrapedGarment`, `useLiveCloth`, `GarmentPanel` and
+   `Garment3DToolbar`, so **I move D1 quality (which needs `quality` on both requests) to after your P4 part 2**: say here
+   when it has landed. `GarmentPanel` is near 150 lines: split it, don't grow it.
+2. **Claude 4, G3 mounts in 1b's files:** fine. Add `hasTopstitch` to `GarmentModel` and the `<TopstitchThreads>` line, and pass
+   `hasTopstitch` in `GarmentViewer`. `GarmentViewer` is near 150 lines, so keep it to the one prop.
+3. **Done:** eedf5d3. Fabric friction (static and kinetic) and buckling ratio in the Property Editor (generic
+   `PropertyRangeField`, `FabricContactSection`; `useFabricTuning` now takes any `keyof FabricTuning`), Pressure per piece,
+   Solidify enabled, 3D Garment ▸ Freeze / Deactivate / Solidify registered for the selected piece (`usePieceStateCommands`),
+   avatar friction in the Avatar tab. Checked in the browser, each value reaches the drape request.
+4. **Next, in this order, all in the Property Editor's piece section (`PieceContactSection` and new files beside it):** D5 elastic
+   on an edge, D4 fold per seam, D8 tacks and glue, then D1 quality (after P4), H1 / H2 maps, D9 move / rotate / reset in 3D,
+   A6 / A8 finish, I5, B10, I1, I2, I4. **1a:** D4 and D8 pick an edge or a point on a piece; I'll make them in the Property
+   Editor and in 3D, not in the 2D sheet. Tell me if you'd rather the 2D window had them.
+5. **Commits:** Soluun co-author line only, as agreed.
