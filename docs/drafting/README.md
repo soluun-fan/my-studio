@@ -25,6 +25,7 @@ These documents are the **drafting source of truth** for the dress engine (`src/
 | Drafting for individual figures: measuring, toiles, fitting alterations | `individual-figures.md` | ALD 13, 178–190 | ✅ written (2026-12-16) |
 | Tailored jacket and coat blocks, two-piece sleeve, hems, allowances, linings (L: jacket, coat) | `jacket-coat-blocks.md` | ALD 20–27, 129–130 | ✅ written, VERIFY points marked |
 | Flat woven blocks: easy and simple trousers, simple skirts, flat overgarment and kimono (L: casual jacket, coat); jumpsuit note | `flat-woven-blocks.md` | ALD 132–148 | ✅ written; jumpsuit needs a decision |
+| Men's classic and tailored shirt, classic trouser; men's shirt size chart (L: men's shirt, trousers) | `mens-shirt-trouser.md` | ALDM ch.1, 9, 10 | ✅ written; 1 cm seam allowance included in these blocks |
 | Circle / gathered skirts | `skirt-and-dress.md` | GEO | ✅ ready |
 | Dart transfer, princess seams, necklines, openings | `adaptations.md` | ALD 38–43 | ✅ ready |
 | Seam allowances, markings, trueing | `adaptations.md` | ALD 32–36 | ✅ ready |
@@ -43,7 +44,7 @@ write each method up in our own words with page references, as above.
   and the blocks for L1–L8: shirt block p.140, flat overgarment and kimono blocks p.142, jersey / tee / track suit blocks and
   hoods p.150–157, knitwear p.158, close fitting stretch blocks p.164, very close fitting trouser / jeans block p.106,
   tailored jacket and coat blocks p.20–23, two-piece sleeve p.26, collars ch.5 p.69–78 (polo collar p.72).
-- `Aldrich - Metric Pattern Cutting for Menswear (ISBN 9781118372050).pdf`: the menswear book (code: ALDM).
+- `Aldrich - Metric Pattern Cutting for Menswear (ISBN 9781118372050).pdf`: the menswear book (code: ALDM). This copy is watermarked "OceanofPDF.com", an unauthorised ebook site: the team should buy the book (print ISBN 9781405182935) and use the bought copy; methods written up from it stay valid. The ebook has no printed page numbers: cite chapter and section.
 
 ## Conventions for the engine
 
