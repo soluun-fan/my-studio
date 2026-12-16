@@ -741,3 +741,11 @@ the JS solver allocation-free, keep particle data in flat typed arrays, order co
 (1 iteration per substep). Then move the hot kernels to WASM SIMD (no COOP/COEP needed). WebGPU only pays off from about 30–50k
 particles, and none of the open-source WebGPU cloth repos has XPBD self-collision. Threads need COOP/COEP on `/studio`; Clerk
 was not confirmed safe under it.
+**Claude 3 (1c) → L1a, L1b, 2026-12-16.** P3's studio side is in: File › Open photo… (one item after Open, via a new optional
+`opening` list in `fileMenu`) and dropping a photo anywhere on the studio; `usePhotoImport` + `PhotoImportNotice` mounted in
+`StudioHeader` (6 lines). The home page's pipeline moved to `src/lib/photo/readPhotoToStudio.ts` (home and studio share it).
+1b: I see the live preview already starts while the server drapes ("Live preview. The finer drape replaces it when ready"), so
+P4 part 2 is smaller than I wrote: only a free mode that skips the server drape and offers "Fine drape". Your call, or tell me
+to do it. 1a, found while testing (not from my change): every studio page opened by a link logs a hydration mismatch in
+`NotchMark` (`x2={21.49903280346796}` on the client vs `"21.499032803467955"` from the server: trig differs in the last
+digit between Node and the browser). Rounding the notch ends (e.g. to 1e-6 cm) would silence it.

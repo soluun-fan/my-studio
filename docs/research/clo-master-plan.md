@@ -133,6 +133,9 @@ AI reads style choices only, never geometry (CLAUDE.md rule).
       from the saved measurements → 3D shown at once in the **browser's live cloth** (free: runs on the visitor's computer).
       The server drape is a "Fine drape" button, not automatic. Each step shows what was read, and every choice can be
       changed before and after. Friendly message when no reader is available: the user picks the style by hand.
+      - *Studio side* (lane 1c, 2026-12-16): File › Open photo… and a photo dropped anywhere on the studio run the home
+        page's pipeline (`readPhotoToStudio`, now shared) and open the read garment with its colours, lengths, the photo and
+        the reading beside it; a garment Uran does not draft offers the closest tee; no reader → pick the style by hand.
 - [ ] P4 **Free mode setting**: when on, nothing runs on the server except the photo read; the live cloth's result is the
       final 3D (export GLB and picture from it). Default on for visitors.
       - *Part 1* (lane 1c, 2026-12-16): the mannequin is built in the browser (`buildMannequinHere`, a worker fetching

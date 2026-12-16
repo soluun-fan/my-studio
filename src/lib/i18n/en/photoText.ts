@@ -35,6 +35,14 @@ export const photoText = {
     fields: { fit: "Fit", neckline: "Neckline", skirt: "Skirt", sleeve: "Sleeve", length: "Length", fabric: "Fabric", print: "Print" },
     notes: { measured: "measured from the photo", detected: "seen in the photo", estimated: "estimated from the garment type", guessed: "not visible, guessed" },
   },
+  /** The studio's own photo opening (plan P3): File › Open photo…, or a photo dropped on the studio. */
+  studioImport: {
+    open: "Open photo…",
+    drop: "Drop the photo to make its garment",
+    cancel: "Cancel",
+    close: "Close",
+    noReader: "Photo reading isn’t available right now. Pick the style by hand in the Style tab.",
+  },
   errors: {
     decode: "This file can’t be opened as a picture. Try a JPG or PNG.",
     not_configured: "The photo-reading AI isn’t available right now. Try describing the garment in words.",

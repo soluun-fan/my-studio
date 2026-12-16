@@ -18,10 +18,12 @@ import { editMenu } from "../_features/editMenu";
 import { fileMenu } from "../_features/fileMenu";
 import { studioMenuSpecs } from "../_features/studioMenuSpecs";
 import { useCommandStates } from "../_features/useCommandStates";
+import { usePhotoImport } from "../_features/usePhotoImport";
 import { useCommandStore } from "../_features/useCommandStore";
 import { useRegisterCommands } from "../_features/useRegisterCommands";
 import type { useProjectFile } from "../_features/useProjectFile";
 import type { SaveStatus as Status } from "../_features/useDesignAutosave";
+import PhotoImportNotice from "./PhotoImportNotice";
 import ProjectNotice from "./ProjectNotice";
 import ShortcutSheet from "./ShortcutSheet";
 import SaveStatus from "./SaveStatus";
@@ -55,11 +57,12 @@ export default function StudioHeader(props: StudioHeaderProps) {
   const [isSheetOpen, setIsSheetOpen] = useState(false);
   const store = useCommandStore();
   const states = useCommandStates();
+  const photo = usePhotoImport();
   useRegisterCommands({ "help.shortcuts": { run: () => setIsSheetOpen(true), isEnabled: true }, "export.dxf": { run: props.onDownloadDxf, isEnabled: true } });
   const exports = [{ label: m.exportSvg, onSelect: props.onDownloadSvg }, { label: m.exportDxf, onSelect: props.onDownloadDxf }, ...(onPrint ? [{ label: m.printPdf, onSelect: onPrint }] : [])];
   const links = [{ label: m.home, onSelect: () => router.push("/") }, { label: m.dressStudio, onSelect: () => router.push("/dress") }];
   const menus: MenuSpec[] = [
-    fileMenu(props.project, dictionary.project, [...exports, ...links.map((link, k) => ({ ...link, separatorBefore: k === 0 }))]),
+    fileMenu(props.project, dictionary.project, [...exports, ...links.map((link, k) => ({ ...link, separatorBefore: k === 0 }))], [{ label: dictionary.photo.studioImport.open, onSelect: photo.choose }]),
     editMenu(props.history, dictionary.history),
     {
       label: m.view,
@@ -87,6 +90,7 @@ export default function StudioHeader(props: StudioHeaderProps) {
   const right = (
     <>
       <ProjectNotice notice={props.project.notice} onDismiss={props.project.dismissNotice} />
+      <PhotoImportNotice state={photo.state} onCancel={photo.cancel} onOpenClosest={photo.openClosest} />
       <UndoRedoButtons history={props.history} />
       <SaveStatus status={props.saveStatus} />
       <span className="contents max-md:hidden">

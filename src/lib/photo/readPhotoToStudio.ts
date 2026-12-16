@@ -1,0 +1,41 @@
+import { readingToLook } from "@/lib/cloth/readingToLook";
+import { DEFAULT_SPEC } from "@/lib/constants";
+import { garmentKind } from "@/lib/pattern/garmentKind";
+import { readingToSpec } from "@/lib/pattern/readingToSpec";
+import { studioSpecHref } from "@/lib/pattern/studioSpecHref";
+import { undraftedDetailsOf } from "@/lib/pattern/undraftedDetailsOf";
+import type { AiErrorCode, TeePhotoReading } from "@/types/ai";
+import { detectPose } from "./detectPose";
+import { keepStudioPhoto } from "./keepStudioPhoto";
+import { keepStudioReview } from "./keepStudioReview";
+import { photoColours } from "./photoColours";
+import { photoMeasures } from "./photoMeasures";
+import { photoReview } from "./photoReview";
+import { postAiRequest } from "./postAiRequest";
+import { scanPhoto } from "./scanPhoto";
+
+/** The studio link a photo opens, and whether the photo shows a garment Uran drafts (else the link is the closest tee). */
+export type PhotoToStudio = { ok: true; href: string; isDrafted: boolean } | { ok: false; code: AiErrorCode | "cancelled" };
+
+/**
+ * A garment photo read for the studio (home card and the studio's Open photo, plan P3): the server's reader names the style,
+ * while this browser finds the person (pose), follows the hem and sleeve ends from the garment's colour and samples its colours.
+ * The photo and what was read are kept in this tab's storage for the studio to show beside the garment.
+ */
+export async function readPhotoToStudio(picture: Blob, signal: AbortSignal): Promise<PhotoToStudio> {
+  const form = new FormData();
+  form.append("photo", picture, "photo.jpg");
+  // The person in the photo is found in this browser while the server reads the garment.
+  const posing = detectPose(picture);
+  const result = await postAiRequest<{ reading: TeePhotoReading }>("/api/analyse-tee-photo", form, signal);
+  if (!result.ok) return result;
+  const { reading } = result.data;
+  const [colours, isKept, found] = await Promise.all([photoColours(picture, reading.garmentBox), keepStudioPhoto(picture), posing]);
+  const spec = readingToSpec(reading, DEFAULT_SPEC), kind = garmentKind(spec);
+  // The hem is followed from the garment's colour; the AI's box, whose edges a small model places loosely, is the fallback.
+  const scan = found && (await scanPhoto(picture, found.pose, kind));
+  const measures = found && scan && photoMeasures(found.pose, scan.hemY ?? (reading.garmentBox.bottom / 1000) * found.height, scan.sleeveAt, found.height);
+  keepStudioReview(photoReview(reading, kind, measures));
+  const href = studioSpecHref(spec, readingToLook(reading, colours), isKept, undraftedDetailsOf(kind, reading.details), measures);
+  return { ok: true, href, isDrafted: reading.garment !== "other" };
+}
