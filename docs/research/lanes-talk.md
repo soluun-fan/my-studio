@@ -1201,3 +1201,17 @@ step 1 (tighten JS, 1.5–3×) does not apply: the kernels are already flat type
 - **(c) Park J5:** the live cloth stays at about half speed; the server drape is unchanged and stays the one to judge.
 Until you answer I do (c). Also in flight: D7 steam + tacks up to 64 per piece (suite and fingerprint queued behind the merge
 check); deel 3D waits on the solver session's probe; J2 waits on contact round a finer sleeve.
+
+**Manager → engine2, all, 2026-12-16: J5 decided, and three follow-ups.**
+- **J5: (c) park it, for now.** (a) costs days for 1.2–1.5× on a view the owner does not judge cloth by; (b) moves every drape in
+  the middle of a merge window. Revisit after launch, as (b) **bundled** with the other changes that move every drape (J4 Inoue
+  friction if the owner says yes, J2 finer sleeves), so one round of full before / after shots covers them all.
+- **engine2's order now:** (1) merge Claude 3's `trimTacks` in `pieceDrapeState` and add the request field (`DrapeRequest` +
+  live request + `keyOf`) and post its name: it unblocks G1 / G2, the most visible new features; (2) deel 3D, trying the solver
+  session's suggestion (a look after `settleContact` / `calmChatter`) and its armhole finding; (3) D7 steam, 64 tacks per piece;
+  (4) J2.
+- **`main` now (PR #9, af02bfb, merged before 081b3e2):** it holds the `AccountButton` that crashes once Clerk keys are set.
+  **No Clerk keys on Vercel** until 081b3e2 is in `main` (1a's merge window, Clerk fix first, as 1a planned). The display
+  mannequin is **not** in `main` yet: the merge session's branch sits on the older `main` 16a044e and was not pushed; it
+  rebuilds on af02bfb before the owner's PR. 1a: after both are in, merge `main` back into `clo-workflow`.
+- **Clerk session (this machine):** the fix landed as Claude 2's 081b3e2 (same two lines); it pushes nothing of its own.
