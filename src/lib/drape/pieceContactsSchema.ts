@@ -10,6 +10,6 @@ export const pieceContactsSchema = z.record(
   z.object({
     layer: z.number().int().min(0).max(9).optional(), thicknessMm: z.number().min(0).max(5).optional(),
     weftPct: z.number().min(80).max(120).optional(), warpPct: z.number().min(80).max(120).optional(),
-    state: z.enum(["frozen", "off"]).optional(),
+    state: z.enum(["frozen", "off", "solid"]).optional(),
   }),
 );

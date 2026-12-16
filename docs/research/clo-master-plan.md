@@ -223,6 +223,10 @@ AI reads style choices only, never geometry (CLAUDE.md rule).
       distance** in the Property Editor (code exists: `drapePieceFineness`).
 - [ ] D2 Per-piece states: **Freeze**, **Deactivate**, **Solidify**, **Strengthen** (exists in code), **Hide**.
       - *Engine side landed* (lane 2, 2026-12-15): Freeze and Deactivate (`pieceContacts[id].state`). Solidify waits for J1.
+      - *Solidify, engine side* (solver session, 2026-12-16): `state: "solid"` keeps the piece to the shape it had when made
+        solid (laid out on the server, where it hangs now in the live cloth), moved and turned as one body by shape matching
+        each substep (`solveSolids`); it still falls, rides its seams and lies on the body. Lane 1: un-grey Solidify in
+        `PieceStateChoice.tsx` (`{ id: "solid", state: "solid" }`) and register the menu's `piece.solidify` like Freeze.
 - [x] D3 (engine fb1ccf7; studio 17b6840) **Layers** per piece (outer layers stay outside inner ones) and per-piece **additional collision thickness**.
       - *Engine side landed* (lane 2, 2026-12-15): `pieceContacts` in the drape request and live cloth, layer and thickness
         in cloth-on-cloth contact. Left: the Property Editor fields and saving them (lane 1).
@@ -341,7 +345,8 @@ photos of the book pages. Build each garment in new files (`src/lib/pattern/<gar
 
 Each step: scorecard green, `npm run shots` before and after (app running), every image looked at, report better AND worse.
 
-- [ ] J1 Armpit self-contact, then switch on the multi-pass stretch fix.
+- [x] J1 (2bd0b1a; full set 465/465 with the outfit test, solver session 2026-12-16) Armpit self-contact, then switch on the
+      multi-pass stretch fix.
 - [ ] J2 Finer sleeves and cuffs once J1 holds.
 - [ ] J3 Buckling (softer bending once a fold starts): sharper creases.
 - [ ] J4 Static and kinetic friction per fabric and for the avatar.

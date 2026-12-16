@@ -13,6 +13,7 @@ import { untangle } from "./untangle";
 import { solveBandSeams } from "./solveBandSeams";
 import { solveConstructionStitches } from "./solveConstructionStitches";
 import { solveBandContact } from "./solveBandContact";
+import { solveSolids } from "./solveSolids";
 
 const GRAVITY = 9.81;
 /** Hardest (m/s²) cloth is ever sped up or slowed down. */
@@ -119,6 +120,8 @@ export function stepDrape(state: DrapeState, form: ClothForm, dt: number) {
     untangle(state);
     if (!state.threads && !state.contact.isTangled && !state.contact.isFirm) startFirmContact(state.contact);
   }
+  // Solid pieces (D2) take back their own shape, then the body pushes them out like any cloth.
+  if (state.solids) solveSolids(p, w, state.solids);
   for (let v = 0; v < count; v++) {
     if (w[v] === 0) continue;
     const i = v * 3;

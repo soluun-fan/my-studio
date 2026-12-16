@@ -88,7 +88,7 @@ export class LiveCloth {
     this.letGo();
     const { mesh, state } = this.fall, { positions, previous, moved, elapsed } = state;
     Object.assign(mesh, pieceSlots(this.laid.design, this.laid.cut, this.fabric.main, pieceFabrics, pieceContacts));
-    Object.assign(state, pieceDrapeState(mesh, this.fabric.main, this.laid.design, this.laid.cut, pieceContacts), { positions, previous, moved, elapsed });
+    Object.assign(state, pieceDrapeState(mesh, this.fabric.main, this.laid.design, this.laid.cut, pieceContacts, positions), { positions, previous, moved, elapsed });
     this.pins?.reapply();
     this.steadyBands(mesh);
     this.wake();

@@ -137,7 +137,7 @@ export type DrapeState = {
   /** Simulated seconds so far. */
   elapsed: number;
   /** Bending passes, then stretch and shear passes, per substep (1 when absent; λ carried between passes, XPBD). */
-  bendPasses?: number; grainPasses?: number;
+  bendPasses?: number; grainPasses?: number; /** Solidified pieces (D2), each kept to its own shape. */ solids?: import("./solid").SolidPiece[];
 };
 
 /** A flat piece's sampled outline (m, pattern coordinates) and which outline points belong to each named edge. */
