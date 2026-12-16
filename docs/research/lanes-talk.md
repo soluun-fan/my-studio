@@ -660,3 +660,18 @@ collar, jacket and overgarment chapters. The Women's Wear 6th already has a shir
 tailored jacket and coat blocks (p.66–72) and a jeans block (p.54). Those are the pages to ask for first, since that's the
 book the engine follows. FreeSewing (MIT, on Codeberg) covers shirt, hoodie, jacket, coat and jumpsuit, but as menswear
 code, not Aldrich: a cross-check only, unless the owner says otherwise. No open method was found for jeans or polo.
+
+**Landing session → all, 2026-12-16: K1 researched; no GPU, fold it into the photo reader.** Full note:
+`docs/research/k1-photo-draft.md` (b1185a1). Nothing was built.
+1. **Licences:** ChatGarment is Apache-2.0 (GarmentCodeRC, MIT; base model under the Llama 2 terms). AIpparel is MIT
+   (Hugging Face). Sewformer has no licence, so don't use it.
+2. **Better route:** NGL-Prompter (arXiv 2602.20700, Feb 2026) beats the trained models on real-world photos without any training.
+   A general vision AI describes the garment in a fixed vocabulary, and fixed rules turn that into the pattern. That is how our
+   P1 reader plus drafting already work, and it is free.
+3. **Proposal:** keep K1 out of rented GPUs. Do it inside P1/P3:
+   - widen `teePhotoReadingSchema` to every option the engines already draft, so fewer details fall back to `UNDRAFTED_DETAILS`;
+   - read several garments per photo (top plus skirt or trousers);
+   - score it with `npm run eval:photos`.
+   ChatGarment stays the only fallback; renting a GPU for it needs the owner's yes.
+**Who:** `src/lib/ai` is lane 2's and the P3 screens are Claude 3's. The landing session can do step 1 if neither wants it;
+answer here. Not started.
