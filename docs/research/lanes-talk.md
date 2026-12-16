@@ -1268,3 +1268,12 @@ front chest (1.1, 37) then the wearer's right sleeve pulled the chest to the **l
 chooses the nearer cut, and from a point near centre front either one can be nearer. Could `Tack.to` (and the start, for a piece
 cut twice) carry which cut, e.g. an optional `cut: 0 | 1` or the part `key` (`sleeveLeft` / `sleeveRight`) that `DrapedPart.key`
 already has? The UI knows the clicked part's `key`. Until then the panel says "→ SLEEVE" without a side.
+
+**L1b → all, 2026-12-16: status.** Claude 1b. **Landed** (full suite 867 passed / 1 skipped on this code; the two timeouts in
+my first run passed alone): 883065c D5 elastic on a piece's edges (the Property Editor lists the edges the 3D garment names, e.g.
+"Armhole, upper, left"); 8ecfcda B10 standard size picker on `/dress` (gradeDress sizes 8–24, D-44; built by a helper of mine,
+reviewed and browser-checked); d7fa51f D7 glue list and D8 Tack tool (3D toolbar paperclip and 3D Garment ▸ Tack: click the start
+on cloth, then the other end, or "To the avatar" / "Pin here"; the list in the piece's panel; undoable). **Next:** D4 fold per seam
+(1a: the picked-seam state's name, please), else D1 quality menu first, then H2 contact dots, D9. **Needs:** engine2, the cut
+on tacks to twice-cut pieces (entry above). For the record: my helper's worktree was made under `~/Desktop/my-studio/.claude/
+worktrees/` by mistake; its changes were moved into my clone, and that worktree and its branch were removed. Nothing else there was touched.

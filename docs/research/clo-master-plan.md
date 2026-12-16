@@ -188,7 +188,7 @@ AI reads style choices only, never geometry (CLAUDE.md rule).
 - [ ] B8 **Slash and spread** (flare, add fullness) and **fold pattern / pleats**: knife, box, inverted pleats on a piece, folded
       in 3D by fold arrangement.
 - [ ] B9 **Cut and sew**: cut a piece along an internal line into two pieces, sewn back automatically.
-- [ ] B10 **Grading**: sizes XS–XL (and the measurement tables' sizes); size picker; graded nest view; notch grading per size.
+- [ ] B10 **Grading**: sizes XS–XL (and the measurement tables' sizes); size picker; graded nest view; notch grading per size. (`/dress` size picker: 8ecfcda, sizes 8–24 per D-44; nest view and notch grading left.)
       - *Engine side landed* (lane 2, 2026-12-16): `gradeDress` over the ALD p.13 sizes for `/dress` (D-44: lengths wait for the book's full chart columns); left: size picker and nest view. Knit studio garments: no grading source.
 - [ ] B11 **2D measuring**: segment length, distance between points, piece area; a POM list per garment.
       - *Engine side landed* (lane 2, 2026-12-16): `garmentPoms`, `widthAtLevel`, `pieceArea`; left: ruler tool and POM panel.
@@ -240,11 +240,11 @@ AI reads style choices only, never geometry (CLAUDE.md rule).
         in cloth-on-cloth contact. Left: the Property Editor fields and saving them (lane 1).
 - [ ] D4 **Fold angle and fold strength** per seam and internal line (exists in construction code: expose it); **fold
       arrangement** to fold collars, cuffs and pleats before simulating.
-- [ ] D5 **Elastic / shirring** on an edge or internal line (ratio, strength): gathers in 3D.
+- [ ] D5 **Elastic / shirring** on an edge or internal line (ratio, strength): gathers in 3D. (Edges: engine + studio 883065c; internal lines wait for B4.)
 - [x] D6 (studio 247f69a) **Shrinkage** weft / warp per piece (%).
       - *Engine side landed* (lane 2, 2026-12-15): `weftPct` / `warpPct` per piece in `pieceContacts`; left: the two fields.
 - [ ] D7 **Pressure** per piece (padding, quilted look), **steam** (relax), **glue / bond** pieces flat together.
-- [ ] D8 **Pins** (exist): pin strength, pins kept after Stop and saved; **tack** (cloth to cloth, cloth to avatar).
+- [ ] D8 **Pins** (exist): pin strength, pins kept after Stop and saved; **tack** (cloth to cloth, cloth to avatar). (Tacks, pins kept and glue: engine + studio d7fa51f; tack markers in 3D left.)
 - [ ] D9 **Move garment / pieces in 3D**: drag a piece, rotate it, "reset" a piece to its arranged place.
 - [x] D10 (engine 95a22c0 in the old history; studio 4f31f87) **3D measuring**: circumference tape round garment or avatar at any height; garment length point to point.
       - *Engine side landed* (lane 2, 2026-12-15): `garmentGirthAt`, `bodyGirthAt` (m, at any height); left: the tape tool.
