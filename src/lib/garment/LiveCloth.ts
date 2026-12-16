@@ -54,7 +54,7 @@ export class LiveCloth {
   constructor(private readonly request: LiveRequest) {
     const { spec, wearer, body, relaxed, construction } = request;
     const mannequin = mannequinOfMesh(body);
-    this.fabric = { main: tunedFabric(request.fabric, request.tuning), pieces: request.pieceFabrics, contacts: request.pieceContacts };
+    this.fabric = { main: tunedFabric(request.fabric, request.tuning), pieces: request.pieceFabrics, contacts: request.pieceContacts, trims: request.trims };
     this.laid = layOutGarment(spec, { ...dressingForm(wearer, mannequin, body === relaxed ? mannequin : mannequinOfMesh(relaxed)), worn: request.worn }, liveSpacing(request.quality), construction);
     const { design, cut, arranged } = this.laid;
     this.sewing = sewingSteps(this.laid);
@@ -82,13 +82,13 @@ export class LiveCloth {
   }
 
   /** The same garment in other cloth (pieces too), from where it hangs now. */
-  changeFabric({ fabric, tuning, pieceFabrics, pieceContacts }: LiveFabric): void {
-    this.fabric = { main: tunedFabric(fabric, tuning), pieces: pieceFabrics, contacts: pieceContacts };
+  changeFabric({ fabric, tuning, pieceFabrics, pieceContacts, trims }: LiveFabric): void {
+    this.fabric = { main: tunedFabric(fabric, tuning), pieces: pieceFabrics, contacts: pieceContacts, trims };
     if (!this.fall) return;
     this.letGo();
     const { mesh, state } = this.fall, { positions, previous, moved, elapsed } = state;
     Object.assign(mesh, pieceSlots(this.laid.design, this.laid.cut, this.fabric.main, pieceFabrics, pieceContacts));
-    Object.assign(state, pieceDrapeState(mesh, this.fabric.main, this.laid.design, this.laid.cut, pieceContacts, positions), { positions, previous, moved, elapsed });
+    Object.assign(state, pieceDrapeState(mesh, this.fabric.main, this.laid.design, this.laid.cut, pieceContacts, positions, trims), { positions, previous, moved, elapsed });
     this.pins?.reapply();
     this.steadyBands(mesh);
     this.wake();

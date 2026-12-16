@@ -10,13 +10,17 @@ import { pieceTacks } from "./pieceTacks";
 import { piecePressure } from "./piecePressure";
 import { drapeFriction } from "@/lib/drape/drapeFriction";
 import { hingeBuckling } from "@/lib/drape/hingeBuckling";
+import { joinTackChains } from "@/lib/drape/joinTackChains";
+import { trimTacks } from "@/lib/trims/trimTacks";
+import type { DrapeTrims } from "@/types/drapeTrims";
 
 /**
  * The drape state of a sewn garment with its piece states (plan D2): frozen pieces (CLO's Freeze) held where they are, with no
  * mass to move, so they neither fall nor give, while the rest of the cloth still meets them (a seam point of a frozen piece is
  * held with it); solid pieces (CLO's Solidify) keep the shape they have at `at` (the mesh as laid, when not given) as one body; pieces with pressure (D7) push out along their face.
+ * Buttons buttoned through their holes (G1, `trims`) are held as tacks after D8's.
  */
-export function pieceDrapeState(mesh: DrapeMesh, main: FabricPreset, design: GarmentDesign, cut: CutGarment, contacts?: PieceContacts, at?: Float64Array) {
+export function pieceDrapeState(mesh: DrapeMesh, main: FabricPreset, design: GarmentDesign, cut: CutGarment, contacts?: PieceContacts, at?: Float64Array, trims?: DrapeTrims) {
   const state = createDrapeState(mesh, main);
   const stateOf = (k: number) => contacts?.[design.pieces[k].pieceId]?.state;
   design.pieces.forEach((piece, k) => {
@@ -30,6 +34,7 @@ export function pieceDrapeState(mesh: DrapeMesh, main: FabricPreset, design: Gar
   state.friction = drapeFriction(mesh, main, state.inverseMass.length);
   state.elastic = pieceElastic(design, cut, contacts);
   state.hinges.buckle = hingeBuckling(mesh, main, state.hinges);
-  state.tacks = pieceTacks(design, cut, at ?? state.positions, contacts);
+  const trimmed = trims?.buttons ? trimTacks(design, cut, at ?? state.positions, trims.buttons) : undefined;
+  state.tacks = joinTackChains(pieceTacks(design, cut, at ?? state.positions, contacts), trimmed);
   return state;
 }
