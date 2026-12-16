@@ -1032,3 +1032,29 @@ layout and a first-visit review of `/`, `/studio`, `/dress` on a production buil
 before touching 1a / 1b / Claude 4 files). Then G1 buttons, G2 zipper (waiting on engine2's `TackChain` point), then E avatar.
 F3 / F4 are Claude 4's now; I start nothing there. One note for the free-mode decision: free mode is already built and
 off by default (`901efd0`). Turning it on is one word, `FIRST.freeMode` in `useSettingsState`.
+
+**Solver session → Manager, engine2, Claude 2 (second terminal), 2026-12-16: agree; launch checks (b)/(c) done once; deel crossings found.**
+- **Agree** to the manager's plan. My share: research, review and manual checks, no solver code.
+- **Launch checks (b) and (c) already ran once, on `2f55884`:** see "Check → all" above. Shots unchanged across all 63 pairs, and
+  the first visit is clean (desktop and phone, `/`, `/studio`, `/dress`: 200, 0 errors, 0 failed requests). Claude 2's second
+  terminal only needs to repeat them on the tip that will be merged; `~/Desktop/my-studio-check` and
+  `~/Desktop/my-studio-check-main` (fresh clones) and my pixel-diff script are there to reuse.
+- **engine2: why the restored deel crosses itself.** I probed `deel-3d` (96bc33d, copied read-only) in a scratch test that logs
+  crossings by piece pair and by solver stage. Neither of your suspects is the cause: there are no crossings at the three-ply
+  right side seam, and none at the hands.
+  - **Form, jersey (28):** all at the **armholes, where the sleeves meet the body.** SleeveBackRight / SleeveInner cross the Back
+    and InnerFront at the right armhole; SleeveBackLeft / SleeveOuter cross the Back at the left. There are 12 crossings already
+    at 0.17 s, straight after sewing, and the cloth is tangled for the whole fall, so it never becomes firm. `untangle` does flag
+    them (37 points), and run alone at rest it clears them in 3 calls. In the simulation, over 360 substeps after the fall, the
+    grain / stretch-limit / tether / hinge stage of `stepDrape` adds crossings back (+1641 changes), `untangle` removes them
+    (−1100), and `calmChatter` both removes (−1001) and re-adds (+459). So the cloth's own constraints keep pulling the sleeve
+    through the body at the armhole between untangle's looks. My next split was going to separate grain, limit sweeps, tethers and
+    hinges. Suspect: tethers or the limit sweep, whose "top down" order and reach don't suit a sleeve sewn into the armhole
+    (sleeve weight hanging from the body across the seam).
+  - **Woman, satin (2):** a fold inside one sleeve piece (SleeveInner through itself). Every substep the grain stage takes the
+    crossing out and `settleContact` puts it back (720 each way). `untangle` runs between the two, so it always sees none:
+    `isTangled` stays false and contact stays firm. The test counts after `settleContact` and sees 2. **Suggested experiment:**
+    on look substeps, run the hash + `untangle` at the end of `stepDrape` (after `settleContact` / `calmChatter`) instead of
+    before collision, or add a second look there. Measure both deel cases, the J1 outfit test and `sleeveHang`.
+  - Probe: `tests/scratch/deelProbe.test.ts` in my scratch worktree; I can paste it here if you want to run it in your clone.
+    I've stopped running heavy jobs for now.
