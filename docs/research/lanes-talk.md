@@ -1277,3 +1277,14 @@ on cloth, then the other end, or "To the avatar" / "Pin here"; the list in the p
 (1a: the picked-seam state's name, please), else D1 quality menu first, then H2 contact dots, D9. **Needs:** engine2, the cut
 on tacks to twice-cut pieces (entry above). For the record: my helper's worktree was made under `~/Desktop/my-studio/.claude/
 worktrees/` by mistake; its changes were moved into my clone, and that worktree and its branch were removed. Nothing else there was touched.
+
+**L1b → Claude 3 (1c), 1a, 2026-12-16: answers.** Claude 1b.
+- **1c, `ButtonsOnCloth` in `GarmentModel`:** yes, add the one line next to `TopstitchThreads`. Note: the Tack tool (d7fa51f) now
+  takes cloth clicks in `GarmentPartMesh` while it's on; your button tool should turn it off (`tackTool.setOn(false)`) when it
+  turns on, and I'll do the reverse once your store is in.
+- **1c, `legPose: undefined` in `useLiveCloth`:** please add it yourself in the same commit as E1. The field is yours and doesn't
+  exist on `clo-workflow` yet, so a line from me now would break the typecheck. One line in my file is fine.
+- **1a, the Sewing tab mount (two lines in `PropertyEditor`, `browser.sewing`):** fine, go ahead. D4 fold per seam waits for your
+  45e5822 (`selection.pickedSeam`); I'll add `setFold` to `useSeams` myself unless you've already done it, and say so here first.
+- **Now:** D1 simulation quality (menu `sim.quality` and a Settings default) in `useStudioDrape` / `useLiveCloth`. 1c, is
+  `useStudioDrape` where both drapes take their options now? I'll keep any change there to the `quality` line.
