@@ -9,6 +9,7 @@ import { pantsDesign } from "./pantsDesign";
 import { skirtDesign } from "./skirtDesign";
 import { topDesign } from "./topDesign";
 import { ruffleTopDesign } from "./ruffleTopDesign";
+import { deelDesign } from "./deelDesign";
 
 /**
  * How the drafted pattern is cut, sewn and put on the mannequin, with the pieces drawn by hand added (`freeGarmentPieces`). A new
@@ -37,6 +38,7 @@ function cutDesign(spec: GarmentSpec, pattern: DraftedPattern, mannequin: Manneq
 
 function draftedDesign(spec: GarmentSpec, pattern: DraftedPattern, mannequin: Mannequin, construction?: "ruffle"): GarmentDesign {
   if (construction === "ruffle") return ruffleTopDesign(spec, mannequin);
+  if (spec.deel) return deelDesign(spec, mannequin);
   switch (garmentKind(spec)) {
     case "skirt": return skirtDesign(spec, pattern, mannequin);
     case "pants": return pantsDesign(spec, pattern, mannequin);
