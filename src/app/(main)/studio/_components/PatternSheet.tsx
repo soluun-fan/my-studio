@@ -21,6 +21,7 @@ import type { PickedSegment } from "@/types/outlineEdits";
 import ScaleBar from "./ScaleBar";
 import SheetGrid from "./SheetGrid";
 import MarqueeLayer from "./MarqueeLayer";
+import SewingLayer from "./SewingLayer";
 import { useStudioSettings } from "../_features/useStudioSettings";
 import type { PieceFlags } from "@/types/pieceFlags";
 import { withoutFlagged } from "../_features/withoutFlagged";
@@ -54,6 +55,8 @@ type PatternSheetProps = {
   draw: (Omit<ComponentProps<typeof DrawLayer>, "sheet" | "scale">) | null;
   /** Pieces hidden (not drawn) or locked (no edit, transform or turn handles), from the Object Browser. */
   flags?: PieceFlags;
+  /** The sewing tool in use and what is clicked so far (`useSewingTool`); none for the other tools, which only show the seams. */
+  sewing: ComponentProps<typeof SewingLayer>["tool"];
 };
 
 /**
@@ -112,6 +115,7 @@ export default function PatternSheet(props: PatternSheetProps) {
           onPlace={(next) => onPlace(selected.id, next)}
         />
       )}
+      <SewingLayer pattern={pattern} layout={layout} scale={scale} seams={spec.seams?.added ?? []} tool={props.sewing} />
       {props.draw && <DrawLayer {...props.draw} sheet={box} scale={scale} />}
       <ScaleBar x={CANVAS_GAP_CM} y={pattern.height - 2.5} />
     </svg>

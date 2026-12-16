@@ -3,7 +3,7 @@
 import type { StudioCommand, StudioCommandId } from "@/types/studioCommands";
 import { useRegisterCommands } from "./useRegisterCommands";
 
-type PatternTool = "select" | "transform" | "edit" | "polygon" | "rectangle" | "ellipse";
+type PatternTool = "select" | "transform" | "edit" | "polygon" | "rectangle" | "ellipse" | "sewSegment" | "sewFree";
 
 type PatternWindow = {
   tool: PatternTool; setTool: (tool: PatternTool) => void;
@@ -25,6 +25,8 @@ export function usePatternCommands({ tool, setTool, hasMovedPoints, resetPoints,
     "tool.polygon": on(() => setTool("polygon"), true, tool === "polygon"),
     "tool.rectangle": on(() => setTool("rectangle"), true, tool === "rectangle"),
     "tool.ellipse": on(() => setTool("ellipse"), true, tool === "ellipse"),
+    "sew.segment": on(() => setTool("sewSegment"), true, tool === "sewSegment"),
+    "sew.free": on(() => setTool("sewFree"), true, tool === "sewFree"),
     "points.reset": on(resetPoints, hasMovedPoints),
     "pattern.dimensions": on(view.toggleDimensions, true, view.showDimensions),
     "pattern.zoomIn": on(view.zoomIn, view.canZoomIn),

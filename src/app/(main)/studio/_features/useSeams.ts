@@ -1,0 +1,30 @@
+"use client";
+
+import type { Dispatch, SetStateAction } from "react";
+import type { GarmentSpec } from "@/types/pattern";
+import type { Seam } from "@/types/sewing";
+
+/** The next free id for a seam sewn by hand: `user-1`, `user-2` … never reused while the seam list holds it. */
+const nextSeamId = (seams: readonly Seam[]) => {
+  const taken = new Set(seams.map(({ id }) => id));
+  let n = 1;
+  while (taken.has(`user-${n}`)) n++;
+  return `user-${n}`;
+};
+
+/**
+ * Seams sewn by hand (`GarmentSpec.seams`, C1): add one, or unpick one. Each is one spec change, so one undo step, saved with
+ * the design and the project file, and the drape sews it.
+ */
+export function useSeams(setSpec: Dispatch<SetStateAction<GarmentSpec>>) {
+  const add = (seam: Omit<Seam, "id" | "from">) => setSpec((prev) => {
+    const added = prev.seams?.added ?? [];
+    return { ...prev, seams: { added: [...added, { ...seam, id: nextSeamId(added), from: "user" }], removed: prev.seams?.removed ?? [] } };
+  });
+  const remove = (id: string) => setSpec((prev) => {
+    if (!prev.seams) return prev;
+    const added = prev.seams.added.filter((seam) => seam.id !== id);
+    return { ...prev, seams: added.length || prev.seams.removed.length ? { ...prev.seams, added } : undefined };
+  });
+  return { add, remove };
+}

@@ -14,6 +14,8 @@ import type { FreePieceChange } from "../_features/useFreePieces";
 import { useShapeDraw } from "../_features/useShapeDraw";
 import { useScrollToPiece } from "../_features/useScrollToPiece";
 import { usePatternCommands } from "../_features/usePatternCommands";
+import { useSewingTool } from "../_features/useSewingTool";
+import type { Seam } from "@/types/sewing";
 import CanvasLegend from "./CanvasLegend";
 import type { FabricId } from "@/types/fabric";
 import FitNote from "./FitNote";
@@ -39,6 +41,8 @@ type PatternCanvasProps = {
   };
   /** Pieces drawn by hand: add one from a drawn outline (its id back), change or delete one. */
   drawn: { add: (shape: { start: Point; outline: OutlineSegment[] }, nameOf: (n: number) => string) => `free-${number}`; change: (id: `free-${number}`, change: FreePieceChange) => void; remove: (id: `free-${number}`) => void };
+  /** Seams sewn by hand with the 2D sewing tools: add one, unpick one. */
+  sewing: { add: (seam: Omit<Seam, "id" | "from">) => void; remove: (id: string) => void };
   /** Pieces moved, turned or flipped on the sheet with the transform tool, and pieces scaled. */
   layout: { pieces: PieceLayout; onPlace: (piece: ClothPieceId, placement: PiecePlacement | null) => void; onScale: (piece: ClothPieceId, scale: number | null) => void };
   material: FabricId;
@@ -70,6 +74,7 @@ export default function PatternCanvas(props: PatternCanvasProps) {
   const [tool, setTool] = useState<PatternTool>("select");
   const { picked: segment, onPick: setSegment } = props.edge;
   const drawTool = tool === "polygon" || tool === "rectangle" || tool === "ellipse" ? tool : null;
+  const sewing = useSewingTool(tool === "sewSegment" ? "segment" : tool === "sewFree" ? "free" : null, pattern, props.sewing.add);
   const hasMovedPoints = Boolean(props.spec.pointMoves || props.spec.outlineEdits);
   usePatternCommands({ tool, setTool, hasMovedPoints, resetPoints: props.points.onReset, view });
   // 100% = the whole pattern fits the panel width; zoom buttons scale from there.
@@ -86,12 +91,13 @@ export default function PatternCanvas(props: PatternCanvasProps) {
       <div className="relative flex min-h-0 flex-1 flex-col">
       <FitNote pattern={pattern} material={props.material} />
       <PatternToolPanels tool={tool} pattern={pattern} spec={props.spec} selectedPiece={selectedPiece} segment={segment} layout={props.layout} points={props.points}
-        drawn={props.drawn} sizing={{ isOpen: Boolean(draw.sizeAt), onPlace: draw.placeSized, onCancel: draw.closeSize }} />
+        drawn={props.drawn} onUnpick={props.sewing.remove} sizing={{ isOpen: Boolean(draw.sizeAt), onPlace: draw.placeSized, onCancel: draw.closeSize }} />
       <div ref={setViewport} className="dot-grid flex-1 overflow-auto">
         <div className="flex min-h-full w-max min-w-full items-center px-6 pt-16 pb-20">
           <PatternSheet pattern={pattern} spec={props.spec} layout={props.layout.pieces} tool={tool} scale={scale} showDimensions={view.showDimensions}
             svgRef={svgRef} selectedPiece={selectedPiece} selectedPieces={props.selectedPieces} onPickPieces={props.onPickPieces} onSelectPiece={onSelectPiece} onPlace={props.layout.onPlace}
-            onPointMove={props.points.onMove} onAddPoint={props.points.onAdd} onShape={props.points.onShape} onMeasurement={props.onMeasurement} segment={{ picked: segment, onPick: setSegment }} draw={drawTool ? { tool: drawTool, ...draw } : null} flags={props.flags} />
+            onPointMove={props.points.onMove} onAddPoint={props.points.onAdd} onShape={props.points.onShape} onMeasurement={props.onMeasurement} segment={{ picked: segment, onPick: setSegment }} draw={drawTool ? { tool: drawTool, ...draw } : null}
+            sewing={tool === "sewSegment" || tool === "sewFree" ? { first: sewing.first, clicks: sewing.clicks, onPick: sewing.pick } : null} flags={props.flags} />
         </div>
       </div>
       {message && (

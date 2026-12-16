@@ -204,6 +204,14 @@ What has landed from `clo-master-plan.md`, newest last, and what is next. Update
   clears, shift-box adds; no console errors. **Bug:** the Alt+drag lasso draws but selected nothing in the Playwright check
   (a loop round SLEEVE): check the centre-in-polygon test and whether Alt reaches the page. Left too: shift-click in 3D.
 
+- **C1, studio side** (2026-12-16): the 2D window's Segment sewing (N) and Free sewing (M) tools (`useSewingTool`,
+  `SewingLayer`, `SeamToolPanel`; `seamSideOfClicks`, `nearestOnOutline`, `spanPoints` in `src/lib/sewing/`). Segment: click
+  an edge near the seam's start, then the other edge near its matching end. Free: two clicks on each piece, the shorter way
+  round. Seams live in `spec.seams` (`useSeams`), so undo, autosave, the project file and the drape pick them up. In 2D, both
+  sides of a seam are drawn in one colour with a dot at the start; "Unpick the last seam" is in the panel. Browser-checked:
+  sewing a seam, saving it, undo; no page errors. Still to do for C1: flip twist in the UI, unpicking any seam (not only the
+  last), and `OutlineAt` remapping when B2 adds or removes points. The tape (D10) and the ease table share `src/lib/fit` girths.
+
 ### Where lane 1 stopped (2026-12-15, end of day)
 Done today: A5, A6 part 1, A7, A8 parts 1–2, A9 (part 2 by the landing session), B14, D3, D12, H1, I3, I5 mounted.
 Next: the lasso bug and shift-click in 3D (A8), then B4–B13; C only after lane 2 answers request 2 in the master plan
