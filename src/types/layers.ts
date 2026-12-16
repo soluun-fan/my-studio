@@ -10,7 +10,7 @@ import type { Point } from "./pattern";
  * `solid` (CLO's Solidify) moves and lies on the body as one body, keeping the shape it had when it was made solid. `pressurePa`
  * (plan D7, CLO's Pressure; 0 … 50 Pa) pushes the piece out along its face, as padding does: sewn at its edges, it puffs up.
  */
-export type PieceContact = { layer?: number; thicknessMm?: number; weftPct?: number; warpPct?: number; state?: PieceState; pressurePa?: number; elastic?: EdgeElastic[]; tacks?: Tack[] };
+export type PieceContact = { layer?: number; thicknessMm?: number; weftPct?: number; warpPct?: number; state?: PieceState; pressurePa?: number; elastic?: EdgeElastic[]; tacks?: Tack[]; /** Pieces it is glued to (D7, CLO's Glue): bonded flat wherever they lie together once sewn. */ glue?: ClothPieceId[] };
 export type PieceState = "frozen" | "off" | "solid";
 
 /** Contact settings of the pieces that have any; others are layer 0, no extra thickness. */
@@ -37,4 +37,8 @@ export type ElasticChain = { a: Uint32Array; b: Uint32Array; rest: Float64Array;
 export type Tack = { at: Point; to: { piece: ClothPieceId; at: Point } | { avatar: true } | { world: [number, number, number] }; strength: number };
 
 /** Tacks as the solver holds them: particle `a`, to particle `b` (cloth) or to `target` (avatar, world; `b` −1), with its strength. */
-export type TackChain = { a: Uint32Array; b: Int32Array; target: Float64Array; isAvatar: Uint8Array; isSet: Uint8Array; strength: Float32Array };
+export type TackChain = {
+  a: Uint32Array; b: Int32Array; target: Float64Array; isAvatar: Uint8Array; isSet: Uint8Array; strength: Float32Array;
+  /** Glued pieces (D7) as particle sets, bonded from sewing on: a point that comes near the other set is tacked to it; last looked (s). */
+  glue?: [Uint32Array, Uint32Array][]; gluedAt?: number;
+};

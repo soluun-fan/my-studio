@@ -6,7 +6,7 @@ import type { CutGarment } from "./cutGarment";
 /**
  * The tacks of a garment (D8) as the solver holds them: each tacked point found as the mesh point nearest to it on every cut of its
  * piece, and the other end on the nearer cut of the other piece, or its mirrored point (by where the cloth lies, `positions`).
- * Undefined when none.
+ * Glued pieces (D7) come as particle sets to bond once sewn. Undefined when there is nothing to hold.
  */
 export function pieceTacks(design: GarmentDesign, cut: CutGarment, positions: Float64Array, contacts?: PieceContacts): TackChain | undefined {
   const nearest = (k: number, at: Point) => {
@@ -39,6 +39,10 @@ export function pieceTacks(design: GarmentDesign, cut: CutGarment, positions: Fl
       strength.push(tack.strength);
     }
   });
-  if (!a.length) return undefined;
-  return { a: Uint32Array.from(a), b: Int32Array.from(b), target: Float64Array.from(target), isAvatar: Uint8Array.from(isAvatar), isSet: Uint8Array.from(isAvatar, (avatar) => 1 - avatar), strength: Float32Array.from(strength) };
+  // Glue (D7): each glued pair of pieces as their particle sets, bonded by `solveTacks` once the garment is sewn.
+  const particlesOf = (id: string) => Uint32Array.from(design.pieces.flatMap((piece, k) => (piece.pieceId === id ? [...cut.panels[k].particleOf] : [])));
+  const glue = design.pieces.flatMap((piece) => (contacts?.[piece.pieceId]?.glue ?? []).map((other): [Uint32Array, Uint32Array] => [particlesOf(piece.pieceId), particlesOf(other)]))
+    .filter(([one, other]) => one.length > 0 && other.length > 0);
+  if (!a.length && !glue.length) return undefined;
+  return { ...(glue.length ? { glue } : {}), a: Uint32Array.from(a), b: Int32Array.from(b), target: Float64Array.from(target), isAvatar: Uint8Array.from(isAvatar), isSet: Uint8Array.from(isAvatar, (avatar) => 1 - avatar), strength: Float32Array.from(strength) };
 }

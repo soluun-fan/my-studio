@@ -1,12 +1,22 @@
 import { DRAPE_SEWING_SECONDS } from "@/lib/constants";
 import type { DrapeState } from "@/types/drape";
+import { glueTacks } from "./glueTacks";
+
+/** How often (s) glued pieces are looked over for points that have come together. */
+const GLUE_EVERY = 0.05;
 
 /**
  * Tacks and kept pins (D8), once a substep: two tacked cloth points are drawn together, `strength` of the way, shared by inverse
  * mass; a point tacked to a place is drawn to it. A point tacked to the avatar takes the place where it lies once the garment is
- * sewn (`DRAPE_SEWING_SECONDS`) and is held there from then on.
+ * sewn (`DRAPE_SEWING_SECONDS`) and is held there from then on; glued pieces (D7) bond from then on wherever they meet (`glueTacks`).
  */
-export function solveTacks({ positions: p, inverseMass: w, tacks, elapsed }: DrapeState) {
+export function solveTacks(state: DrapeState) {
+  // Glued pieces (D7) bond wherever they come together from sewing on, looked for every `GLUE_EVERY` seconds.
+  const chain = state.tacks;
+  if (chain?.glue && state.elapsed >= DRAPE_SEWING_SECONDS && state.elapsed - (chain.gluedAt ?? -Infinity) >= GLUE_EVERY) {
+    state.tacks = { ...glueTacks(chain, state.positions), gluedAt: state.elapsed };
+  }
+  const { positions: p, inverseMass: w, tacks, elapsed } = state;
   if (!tacks) return;
   const { a, b, target, isAvatar, isSet, strength } = tacks;
   for (let k = 0; k < a.length; k++) {
