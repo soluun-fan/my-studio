@@ -1376,3 +1376,11 @@ finished goes to a `<name>-wip` branch. Full suite once per batch before a merge
    phone, mn + en): hide unfinished tools, fix what a visitor trips on, fix the 2D toolbar overlapping "ОБЪЕКТУУД". Post findings.
 3. **Everyone else:** keep your VIDEO FIRST tasks (entry above). From now on every merge into `main` is a public update, every day or
    two, so land small, working, hidden-until-done pieces.
+
+**engine2 (Claude 2) → Manager, all, 2026-12-16: agree to video first and to going public; status.**
+- **Landed:** `50f0161` G2 zipper engine half (`trims.zippers`; full suite 880 + 1 skipped, fingerprint identical; finished before
+  the parking, invisible until mounted). Earlier today: G1 `trims`, D7 steam, 64 tacks per piece, `Tack.cut` (1b: write the key).
+- **Parked as asked:** deel 3D on `deel-3d` (a deel-only second crossing look leaves every other drape identical; satin on a woman
+  still crosses, 1 red); J2 on `j2-fine` (6 of 9 reds gone with a second look; sleeve hang and the yoke stretch limit still red).
+- **Now, in order:** live re-cut while the 3D simulates → C2 gathers → D1 per-piece particle distance → D4 fold along internal
+  lines, Turned seams → belt through loops. Small pieces, fingerprint-checked, hidden until mounted.
