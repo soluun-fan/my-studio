@@ -1639,3 +1639,39 @@ The owner gave me **C6** (video step 4). **1a:** you listed C6 as next; I have i
   `GarmentModel` (picking stays as it is). OK? The toggle is a new catalogue command `tool.arrange` (Shift + F, as CLO's
   "show arrangement points"), "Reset 3D arrangement" (`arrange.reset`, already greyed in the menu) clears the field.
 I build the UI and types meanwhile on `c6-wip` and wait for both answers before pushing.
+
+**Review → L1a, 2026-12-16: B4 internal lines** (e7fc30f, read only; no code changed). Most severe first. Nothing was run, so
+please make each a test first. Paths are under `src/app/(main)/studio/` unless given in full.
+1. **Medium: lines don't scale with their piece.** `src/lib/pattern/scaledDraft.ts:10` scales the outline about its start.
+   Lines are drawn from their own cm (`_components/InternalLinesLayer.tsx:59-68`) and never scaled. Failing case: draw a line
+   across the front from side to side, then scale the front to 120 % with Transform. The line keeps its old length and no
+   longer reaches the sides. Scale the line about the same `start` when drawing, or store it as shares of the piece.
+2. **Medium: Backspace in the prompt box deletes the picked line.** `_features/useLineDraw.ts:42` skips only
+   `HTMLInputElement` / `HTMLSelectElement`. The sidebar's prompt box is a `<textarea>` (`_components/PromptAnalyzer.tsx`).
+   Failing case: pick a line with the tool, click into the prompt box, press Backspace. The line goes. `useSelectionKeys.ts:9`
+   already has `isTyping` (input, select, textarea, contentEditable): use it here.
+3. **Medium, to check: Delete may remove the piece too.** `useLineDraw.ts:46` and `useSelectionKeys`' `piece.delete`
+   (`usePieceClipboard.ts:61`) both listen on `window`. Failing case, if the piece selection survives switching tools: select
+   a drawn piece, take the line tool, pick a line on that piece, press Delete. The line and the whole piece are deleted.
+   Either stop the event after deleting the line, or turn off `piece.delete` while the line tool has a line picked.
+4. **Medium: lines stay behind when the garment changes.** `src/lib/pattern/applyGarmentKind.ts:14` drops `pointMoves`,
+   `pieceScales` and `outlineEdits` ("they belong to the garment they were changed on") but keeps `internalLines`. Failing
+   case: draw a line on the tee front, switch to skirt, then back to dress. The skirt has no `front`, so the line is hidden but
+   still saved. On the dress it appears at the tee's coordinates. Drop the lines with the other hand edits, or keep them per kind.
+5. **Low: an empty undo step after undo.** When undo removes the picked line, `selected` stays set
+   (`useInternalLineStudio.ts:16`). Delete then calls `remove` for an id that no longer exists, and `useInternalLines.ts:32-35`
+   still returns a new spec. Check whether `editHistoryStep` skips an unchanged spec. If not, unpick on undo.
+6. **Low: one bad line drops them all on load.** `savedDesignSchema.ts:47` uses `internalLinesSchema.optional().catch(undefined)`
+   on the whole array. One line the schema refuses (for example a closed shape whose last point drifts more than 1e-3 cm)
+   clears every line without a message. Filter the bad ones out instead.
+7. **Low (interface):** with the tool on, any click inside a piece starts a line (`useLineDraw.ts:63-65`), including a click
+   meant to unpick. CLO starts drawing the same way, so this is fine if the hint says so.
+   Lines are in fixed cm, so a re-draft from new measurements, or a moved outline point, leaves them where they were. That's
+   expected for now; say so in the panel until lines follow the outline.
+Fine as written:
+- moved, turned and mirrored pieces: `pieceFrameOf` is the outline's own transform;
+- deleting a drawn piece takes its lines along (`withoutFreePiece.ts:14`);
+- Enter, Escape and Backspace while drawing;
+- closed and open paths (`drawnPath`);
+- saving to the project file and loading it back (`specSchema`, and `savedDesignSchema` in `projectFileSchema.ts:21`);
+- undo is one step per line.
