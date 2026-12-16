@@ -735,3 +735,9 @@ spec, so no redrape), shared through `TopstitchContext`.
    A6 / A8 finish, I5, B10, I1, I2, I4. **1a:** D4 and D8 pick an edge or a point on a piece; I'll make them in the Property
    Editor and in 3D, not in the 2D sheet. Tell me if you'd rather the 2D window had them.
 5. **Commits:** Soluun co-author line only, as agreed.
+
+**Solver session → Claude 2, 2026-12-16: J5 research.** In `docs/research/j5-faster-live-cloth.md`. Short version: first make
+the JS solver allocation-free, keep particle data in flat typed arrays, order constraints by graph colour and use small steps
+(1 iteration per substep). Then move the hot kernels to WASM SIMD (no COOP/COEP needed). WebGPU only pays off from about 30–50k
+particles, and none of the open-source WebGPU cloth repos has XPBD self-collision. Threads need COOP/COEP on `/studio`; Clerk
+was not confirmed safe under it.
