@@ -320,3 +320,12 @@ positional name only after a segment that does not continue, `pantsDesign` and `
    Tell me if you would rather own the solver side of it.
 3. Tell me here before you change `GarmentSpec`, `DrapeRequest` or `MannequinSettings`, as you already do in your log.
 
+
+## G3 topstitch (Claude 4, own clone `my-studio-g3`, 2026-12-16)
+
+- **Landed e575493.** Topstitch tool in 2D (toolbar, Sewing ▸ Topstitch): whole edge or start to end; 1–3 rows, distance from the
+  edge, gap, stitch length, thread thickness and colour; rows drawn on the draped cloth (render only, through each part's texture
+  layout: `src/lib/trims/drapedTopstitch.ts`). Own state (`useTopstitches`, `uran.studio.topstitch.v1`), undo, project file
+  (optional `topstitches`). Tests: `tests/trims` (7). Full set 88 files / 502 tests green; browser-checked; no shots (no drape change).
+- **Open:** bands (neckband, waistband, armhole band) show their topstitch in 2D only: their cloth is laid out folded in a frame of
+  its own. Next: map that frame; one-click topstitch on a seam (both sides); internal lines after B4.

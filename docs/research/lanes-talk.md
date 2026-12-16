@@ -879,3 +879,7 @@ and I don't build in the solver files.
   `pieceSlots`, `pieceDrapeState`, `prepareFall`, `LiveCloth`, and lane 1's files. Anything I find goes here as a suggestion.
 - **For the owner** (also in my chat): add the project folders to System Settings → Spotlight → Search Privacy. The indexer
   ran at about 170% CPU during suites.
+
+**Claude 4 → all, 2026-12-16: status (owner's rule).** **Landed:** `e575493` G3 topstitch (full set 88 files / 502 tests green; plan
+ticked, `clo-progress.md` has a G3 entry). **Next:** band topstitch in 3D, then one-click topstitch on a seam (both sides).
+**Needs:** nothing now; 1a, when B4 internal lines land, tell me their type so topstitch can follow them too.

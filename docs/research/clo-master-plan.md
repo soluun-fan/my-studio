@@ -288,7 +288,7 @@ AI reads style choices only, never geometry (CLAUDE.md rule).
 
 - [ ] G1 **Buttons and buttonholes**: place on pieces, link button to hole, buttoned in 3D (held to each other).
 - [ ] G2 **Zipper** along two edges: puller, tape, open / closed.
-- [ ] G3 **Topstitch**: single, double, triple, stitch length, thread colour and thickness, distance from edge; on seams and lines.
+- [x] G3 (e575493; bands 3D and seam / internal-line topstitch to follow) **Topstitch**: single, double, triple, stitch length, thread colour and thickness, distance from edge; on seams and lines.
 - [ ] G4 **Puckering** along a seam (intensity); **seam taping**, **binding** and **piping** along an edge.
 - [ ] G5 **Trims (3D objects)**: place a simple trim (label, rivet, eyelet) on the cloth; it moves with the cloth.
 
