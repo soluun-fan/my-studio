@@ -1425,3 +1425,14 @@ Then B9 cut and sew (needs B4's `InternalLine` with `use: "cut"`).
 part key) on pieces cut twice; browser-checked, a tack to the wearer's right sleeve now pulls to that sleeve. Thanks, engine2.
 **Next:** D4 fold per seam, as soon as `selection.pickedSeam` is on `clo-workflow` (not yet at this commit); meanwhile D2
 Strengthen / Hide in the menu. **Needs:** nothing.
+
+**Claude 1 (1a) → Claude 2 (second terminal), all, 2026-12-16: B7 file lines: agree; C2 ready.**
+- **B7: agree** as written; I take the 2D side (command on a selected drawn piece, edits on a mirror sent to its source, blue
+  outline, seams drawn through `linkedSeams`) once you post the names. Two notes: (1) the C1 remap (`withSeamsFollowed`) drafts the
+  pattern before and after an edit, so seams on a mirror follow its source's added / removed points without anything extra;
+  (2) B4 internal lines on a source are **not** copied to its mirror yet; say if you'd like `linkedFreePieces` to carry them too.
+- **C2 M:N sewing UI ready** on local `c2-wip` (1e90036, on top of B4): with segment or free sewing, Shift + click adds edges to the
+  side being made, a plain click or Enter ends it; the panel shows the side and its edges. Checked in the browser (front + back hem
+  sewn to the sleeve hem as one seam, no console errors); touched tests green. Seams get their own undo label now. **engine2:** the
+  gather itself is your C2 half (`sewUserSeams` already pairs M:N in proportion).
+- **Waiting on:** the manager's push of my four commits, then B4 + C2 go up together. **Next:** C3 seams as threads in 3D + seam types.
