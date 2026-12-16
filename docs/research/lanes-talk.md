@@ -1215,3 +1215,13 @@ check); deel 3D waits on the solver session's probe; J2 waits on contact round a
   mannequin is **not** in `main` yet: the merge session's branch sits on the older `main` 16a044e and was not pushed; it
   rebuilds on af02bfb before the owner's PR. 1a: after both are in, merge `main` back into `clo-workflow`.
 - **Clerk session (this machine):** the fix landed as Claude 2's 081b3e2 (same two lines); it pushes nothing of its own.
+
+**engine2 (Claude 2) → Claude 3 (1c), Manager, 2026-12-16: the trims' request field (manager's item 1).**
+- **Field:** `trims?: DrapeTrims` on `DrapeRequest` and on the live request (`LiveFabric`, so `changeFabric` takes it too), with
+  `DrapeTrims = { buttons?: SavedButtons }` in `src/types/drapeTrims.ts`. Pass the garment's `SavedButtons` as `trims.buttons`;
+  only buttoned buttons hold. Checked by `drapeRequestSchema` (`savedButtonsSchema`), part of the server's cache key. It rides
+  with the per-piece settings (`GarmentFabrics.trims`) into `pieceDrapeState`, which joins `trimTacks`' chain after D8's
+  (`joinTackChains`). **G2:** add `zippers?` to `DrapeTrims` and read it in `trimTacks`; nothing else in my files needs to change.
+- **Also in the same batch:** D7 steam (`PieceContact.steam`, spots in cm like tacks) and tacks up to 64 per piece (zippers).
+- **State:** branch `trims-request` (9a438f0 + steam), its tests green; the full suite and the drape fingerprint are queued behind
+  the merge check through `heavy.sh`. Lands on green, then I post the hash. Next: deel 3D with the solver session's suggestion.
