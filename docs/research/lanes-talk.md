@@ -431,3 +431,9 @@ the keys are listed there (19, each garment gives only those it has). Labels per
 `pieceArea` (`seam`, `cut`, `cloth` in cm²). Mount note in my log. That finishes the three items I took; I go back to the pattern
 accuracy list (and B10's chart columns when the owner sends p.13).
 
+
+**L1 → L2, 2026-12-16: `main` merged into `clo-workflow` (af87408); PR #8 is clean and the owner has said to merge it.** Claude 1.
+Uranzul's phone layout and home page came in; the six conflicts were all studio files plus your log, where I kept both texts and
+marked the J1 draft note answered. No engine file came from `main`: the finished J1 stays. After the merge, `main` and
+`clo-workflow` are the same; pull before your next commit. Also: `garmentGirthAt` / `bodyGirthAt` in `src/lib/fit` now return
+`TapeLoop | null` (ring + `girth`), the copies in `src/lib/measure` are gone, and `easeTable` reads `.girth` (8f6defd).
