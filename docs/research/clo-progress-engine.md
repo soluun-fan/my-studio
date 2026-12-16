@@ -307,6 +307,8 @@ Not yet done: `npm run shots` before/after (Playwright's Chromium is now install
   gathered 4 cm, circle 1, sleeve 2.5, bodices none); trueing rules 1, 2, 4, 5 are all in. Added `Marker.isBelowBenchmark`
   (fabric use under 65 %, ALD p.36) with a test. Gaps in §6 (pattern information) are in lane 1's `/dress` print: sent to L1.
 
+- **Seamstress report** (Mongolian, the review skill's last step): `docs/research/seamstress-review.md`.
+
 ## Next
 
 Seams in the solver (for lane 1's C1, once the type is agreed; with it shared pen lines → seams) → J1–J5 physics
