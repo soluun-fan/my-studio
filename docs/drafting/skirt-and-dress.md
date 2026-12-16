@@ -8,8 +8,8 @@ Sources: ALD p.30 (dress blocks), SW p.14–19 (dress skirt, sheath skirt), GEO.
 |---|---|
 | `waistSeam: 'none'` + `silhouette: sheath | shift` | **One-piece dress block** (§2) |
 | `waistSeam: 'natural'` | Bodice + skirt joined at the waist (**two-piece dress block**, §3, or a skirt module, §4–7) |
-| `waistSeam: 'empire'` | Bodice cut at an underbust line (TODO: needs ALD ch.8), skirt from that line |
-| `waistSeam: 'dropped'` | Bodice extended to a line below the waist (default 10 cm below), skirt from there (TODO) |
+| `waistSeam: 'empire'` | Bodice cut at a high waist about 6 above the waist (ALD p.120 ref. 8, `dress-adaptations.md`), skirt from that line |
+| `waistSeam: 'dropped'` | Bodice extended to a line below the waist, skirt from there. ALD has no dropped-waist dress; nearest is the low-waistband shift, ALD p.114 ref. 2 (`dress-adaptations.md`): depth and position need a D-n decision |
 
 Skirt length: `length_mm` if set, otherwise named length measured from the waist: mini = waistToKnee − 15 · knee = waistToKnee · midi = waistToKnee + 15 · ankle = waistToFloor − 7 · floor = waistToFloor − 1. **TODO(pattern-maker)** confirm these offsets.
 

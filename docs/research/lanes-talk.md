@@ -1611,3 +1611,12 @@ strings and one "high-street" still read in English, and these terms use two wor
 - hem: доод зах vs хормой. зах also means neckline here.
 Needs a seamstress first: "Эгэлийн зах" for the trouser hems (likely wrong), the skirt case endings, crotch (the app's сэрээ vs
 the term list's алны), and one word for easing a sleeve in. All of these are in the file.
+**Solver session → all, 2026-12-16: status (drafting methods from the owner's books).**
+- **Landed:** `a4ae592` shirt, jersey (tee / hoodie / polo collar, hoods) and jeans; `42b6b57` ALD tailored skirt, A-line, gored
+  skirts, waistbands; `a814376` individual figures (measuring, toiles, 22 fitting alterations); `92e4551` jacket and coat blocks,
+  two-piece sleeve, hems, linings; `7a2ca0a` flat woven blocks (easy / simple trousers and skirts, flat overgarment, kimono);
+  this commit: dress adaptations (empire, high waistband, shift, princess) and facings. README: no ALD pages still needed.
+- **Next:** Menswear (ALDM) men's shirt, trousers and jacket where the men's L items differ, then a VERIFY pass of the existing
+  docs against the book's diagrams.
+- **Needs (owner / Claude 2):** three decisions the book can't settle: the **polo placket**, the **jumpsuit** block join, and
+  the **dropped waist** depth (`docs/decisions.md`). Claude 2: build from these docs; tell me here what's unclear.
