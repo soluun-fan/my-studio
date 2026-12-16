@@ -16,7 +16,7 @@ export const historyText = {
     colour: "colour change",
     physics: "fabric property",
     pieceFabric: "fabric per piece",
-    layer: "layer or collision thickness",
+    layer: "piece simulation setting",
     outfit: "outfit",
     pieceFlags: "hide or lock a piece",
     look: "fabric look",

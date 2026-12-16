@@ -3,6 +3,8 @@ import PanelSection from "@/components/workspace/PanelSection";
 import { useDictionary } from "@/lib/i18n/useDictionary";
 import type { PieceContact } from "@/types/layers";
 import { usePieceLayerCommand } from "../_features/usePieceLayerCommand";
+import PieceShrinkageSlider from "./PieceShrinkageSlider";
+import PieceStateChoice from "./PieceStateChoice";
 
 type PieceContactSectionProps = { label: string; contact?: PieceContact; onChange: (change: PieceContact) => void };
 
@@ -11,8 +13,9 @@ const LAYERS = Array.from({ length: 10 }, (_, layer) => layer);
 const THICKEST = 5, STEP = 0.5;
 
 /**
- * The selected piece's contact with other cloth (CLO's Layer and Additional Thickness – Collision): where pieces of two layers
- * meet, the higher one stays outside; extra thickness keeps other cloth further off it (a padded or quilted piece).
+ * The selected piece's simulation settings. Its contact with other cloth (CLO's Layer and Additional Thickness – Collision, D3):
+ * where pieces of two layers meet, the higher one stays outside; extra thickness keeps other cloth further off it (a padded or
+ * quilted piece). Its Shrinkage Weft / Warp (D6) and its state, Normal / Freeze / Deactivate (D2).
  */
 export default function PieceContactSection({ label, contact, onChange }: PieceContactSectionProps) {
   const p = useDictionary().properties;
@@ -38,6 +41,10 @@ export default function PieceContactSection({ label, contact, onChange }: PieceC
             onChange={(event) => onChange({ thicknessMm: Number(event.target.value) })} className="w-full accent-[var(--accent)]" />
         </div>
         <p className="text-[11px] leading-relaxed text-ink-3">{p.contactHint}</p>
+        <PieceShrinkageSlider label={p.shrinkWeft} value={contact?.weftPct} onChange={(weftPct) => onChange({ weftPct })} />
+        <PieceShrinkageSlider label={p.shrinkWarp} value={contact?.warpPct} onChange={(warpPct) => onChange({ warpPct })} />
+        <PieceStateChoice state={contact?.state} onChange={(state) => onChange({ state })} />
+        <p className="text-[11px] leading-relaxed text-ink-3">{p.stateHint}</p>
       </div>
     </PanelSection>
   );

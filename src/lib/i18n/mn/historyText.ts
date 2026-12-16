@@ -18,7 +18,7 @@ export const historyText: Dictionary["history"] = {
     colour: "өнгө өөрчилсөн",
     physics: "даавууны шинж",
     pieceFabric: "хэсгийн даавуу",
-    layer: "давхарга, мөргөлдөөний зузаан",
+    layer: "хэсгийн симуляцийн тохиргоо",
     outfit: "хувцасны иж бүрдэл",
     pieceFlags: "хэсгийг нуух, түгжих",
     look: "даавууны харагдац",
