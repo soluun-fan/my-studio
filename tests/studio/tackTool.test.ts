@@ -24,15 +24,17 @@ describe("tackTool", () => {
     const added: Tack[] = [];
     tackTool.setOn(true);
     tackTool.register({ piece: "front", add: (tack) => added.push(tack) });
-    tackTool.clickCloth("front", { x: 1, y: 2 }, [0, 1, 0]);
+    tackTool.clickCloth({ piece: "front", at: { x: 1, y: 2 } }, [0, 1, 0]);
     expect(tackTool.snapshot().start?.piece).toBe("front");
-    tackTool.clickCloth("back", { x: 3, y: 4 }, [0, 1, -0.1]);
-    tackTool.clickCloth("front", { x: 5, y: 6 }, [0.1, 1, 0]);
+    tackTool.clickCloth({ piece: "sleeve", at: { x: 3, y: 4 }, cut: "sleeveRight" }, [0, 1, -0.1]);
+    tackTool.clickCloth({ piece: "front", at: { x: 5, y: 6 } }, [0.1, 1, 0]);
     tackTool.finish("pin");
-    tackTool.clickCloth("front", { x: 7, y: 8 }, [0, 1, 0]);
+    tackTool.clickCloth({ piece: "front", at: { x: 7, y: 8 } }, [0, 1, 0]);
     tackTool.finish("avatar");
+    tackTool.clickCloth({ piece: "front", at: { x: 9, y: 9 } }, [0, 1, 0]);
+    tackTool.cancel();
     expect(added).toEqual([
-      { at: { x: 1, y: 2 }, to: { piece: "back", at: { x: 3, y: 4 } }, strength: 1 },
+      { at: { x: 1, y: 2 }, to: { piece: "sleeve", at: { x: 3, y: 4 }, cut: "sleeveRight" }, strength: 1 },
       { at: { x: 5, y: 6 }, to: { world: [0.1, 1, 0] }, strength: 1 },
       { at: { x: 7, y: 8 }, to: { avatar: true }, strength: 1 },
     ]);

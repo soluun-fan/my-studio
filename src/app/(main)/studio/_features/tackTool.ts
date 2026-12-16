@@ -3,7 +3,9 @@ import type { Tack } from "@/types/layers";
 import type { Point } from "@/types/pattern";
 
 /** Where a tack starts: a point of a piece (cm, its flat frame) and where that point lies now (m, the drape's frame). */
-export type TackStart = { piece: ClothPieceId; at: Point; world: [number, number, number] };
+/** `cut`: which cut of a piece cut twice was clicked (the part `key`, e.g. sleeveLeft); absent on a piece cut once. */
+export type TackStart = { piece: ClothPieceId; at: Point; world: [number, number, number]; cut?: string };
+type TackEnd = { piece: ClothPieceId; at: Point; cut?: string };
 export type TackToolState = { isOn: boolean; start: TackStart | null };
 /** Adds a finished tack to the piece it starts on (registered by that piece's Property Editor section). */
 type TackWriter = { piece: ClothPieceId; add: (tack: Tack) => void };
@@ -26,17 +28,17 @@ class TackToolStore {
   setOn(isOn: boolean) { this.set({ isOn, start: null }); }
   register(writer: TackWriter | null) { this.writer = writer; }
   /** A click on the cloth: the start, or (with a start) the other end on a piece. */
-  clickCloth(piece: ClothPieceId, at: Point, world: [number, number, number]) {
+  clickCloth(end: TackEnd, world: [number, number, number]) {
     const { start } = this.state;
-    if (!start) return this.set({ ...this.state, start: { piece, at, world } });
-    this.finish({ piece, at });
+    if (!start) return this.set({ ...this.state, start: { ...end, world } });
+    this.finish(end);
   }
   /** The other end on the avatar (held where it lies once sewn) or a pin where the start lies now. */
-  finish(to: { piece: ClothPieceId; at: Point } | "avatar" | "pin") {
+  finish(to: TackEnd | "avatar" | "pin") {
     const { start } = this.state;
     if (!start) return;
     const end: Tack["to"] = to === "avatar" ? { avatar: true } : to === "pin" ? { world: start.world } : to;
-    if (this.writer?.piece === start.piece) this.writer.add({ at: start.at, to: end, strength: FULL_STRENGTH });
+    if (this.writer?.piece === start.piece) this.writer.add({ at: start.at, ...(start.cut ? { cut: start.cut } : {}), to: end, strength: FULL_STRENGTH });
     this.set({ ...this.state, start: null });
   }
   cancel() { this.set({ ...this.state, start: null }); }

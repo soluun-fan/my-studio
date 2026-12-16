@@ -249,9 +249,9 @@ What has landed from `clo-master-plan.md`, newest last, and what is next. Update
   button (`PieceTackList`, `usePieceTacks`; at most 16). Tests: `tests/studio/tackTool.test.ts` (face-up and face-down cloth
   read back alike; a start then a piece, a pin, the avatar). Browser-checked (mn): neckband glued to FRONT saved; FRONT chest
   (1.1, 37) cm → SLEEVE (11.6, 7) cm saved, and the server drape pulls the chest across towards a sleeve; "Pin here" adds a
-  pin, and the header's Undo takes it back; no console errors. Known: from a start near the centre front, `pieceTacks` picks
-  the nearer cut of a twice-cut sleeve, which may be the other sleeve than the one clicked (asked engine2 in the talk). Left:
-  tack markers drawn in 3D.
+  pin, and the header's Undo takes it back; no console errors. Since then: each end names the cut clicked on a piece cut twice
+  (`Tack.cut` / `to.cut`, the part `key`, engine2's dc53304), and the list says the side ("SLEEVE, right"). Browser-checked: a
+  tack to the wearer's right sleeve pulls to that sleeve. Left: tack markers drawn in 3D.
 
 - **Lane 1b: D1 simulation quality, studio side** (2026-12-16, Claude 1b). 3D Garment ▸ Simulation quality is a submenu:
   Fast (trying things), Normal, Fitting (final look), the one in use ticked (`qualityCommands`). It is a setting

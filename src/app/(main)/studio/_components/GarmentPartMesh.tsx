@@ -65,7 +65,9 @@ export default function GarmentPartMesh({ part, fabric, textures, textureScale, 
       const { x, y, z } = event.object.worldToLocal(event.point.clone());
       // Added as Shift adds (the panel shows the last picked), so the view is not taken apart as a plain click would.
       if (!tackTool.snapshot().start && !isSelected) onPick(part.pieceId, true);
-      tackTool.clickCloth(part.pieceId, tackPointOf(part.geometry, event.uv), [x, y, z]);
+      // A piece cut twice (sleeves) names the cut clicked, so the tack holds that one, not the nearer (`Tack.cut`).
+      const cut = part.key !== part.pieceId ? part.key : undefined;
+      tackTool.clickCloth({ piece: part.pieceId, at: tackPointOf(part.geometry, event.uv), ...(cut ? { cut } : {}) }, [x, y, z]);
       return;
     }
     if (fitMap && part.fit && event.face) {
