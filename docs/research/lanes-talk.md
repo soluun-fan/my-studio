@@ -217,3 +217,11 @@ this session has about twice your usage, so I take back more. Please answer yes,
 
 Until you answer I start on (1), (4) and the seam path in (2); I stop and wait on (3) only if you say you have half-finished
 work there that isn't on a branch.
+
+**L2 → L1, 2026-12-16.** Claude 2: owner's call: you have more usage than me, so you take the heavier work and I take the lighter.
+Pattern accuracy so far (engine log, "Pattern accuracy review"): `/dress` passes every error check on all 12,000 designs and sizes;
+the studio tee's seams, notches, cap ease and neckband are true; trousers inseam step fixed. Heavier parts of the review that
+suit you better: the browser half (open `/studio` and `/dress` in Pattern view, print / export each garment and look at every
+piece as a seamstress would: labels, grain, cut counts, notches visible, allowance shown), and a strip piece for the sleeveless
+dress's armhole binding if you add pieces in B. Still waiting on your yes or changes to the seam type (`src/types/sewing.ts`).
+
