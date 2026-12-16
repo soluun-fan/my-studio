@@ -43,4 +43,23 @@ describe("the draft's own seams (C5) and their lengths (C4)", () => {
       expect(difference).toBeCloseTo(a - b, 9);
     }
   });
+
+  it("says what the draft meant: bands stretched, the cap eased, sides matched; as drafted nothing is off", () => {
+    const lengths = seamLengths(plain, plain);
+    expect(lengths.every(({ off }) => off === 0)).toBe(true);
+    expect(lengths.find(({ id }) => id === "front.sideLeft~back.sideLeft")!.kind).toBe("matched");
+    const kinds = new Set(lengths.map(({ kind }) => kind));
+    expect(kinds.has("stretched")).toBe(true); // the neckband, 85 % of the neckline
+    for (const { a, b } of lengths.filter(({ kind }) => kind === "stretched")) expect(Math.min(a, b) / Math.max(a, b)).toBeCloseTo(0.85, 1);
+  });
+
+  it("an edit that throws a seam out shows as off; a seam the draft has not has no intended difference", () => {
+    const edited = designOf({ ...DEFAULT_SPEC, pointMoves: { front: { "side>hem": { x: 0, y: 3 } } } });
+    const side = seamLengths(edited, plain).find(({ id }) => id === "front.sideLeft~back.sideLeft")!;
+    expect(Math.abs(side.off)).toBeGreaterThan(1);
+    expect(side.intended).toBeCloseTo(seamLengths(plain).find(({ id }) => id === side.id)!.difference, 9);
+    const alone = seamLengths(edited).find(({ id }) => id === side.id)!;
+    expect(alone.intended).toBeNull();
+    expect(alone.off).toBe(0);
+  });
 });

@@ -35,5 +35,12 @@ export type Seam = { id: string; a: SeamSide[]; b: SeamSide[]; flip?: boolean; k
  */
 export type SeamEdits = { added: Seam[]; removed: string[] };
 
-/** A seam's two side lengths (cm) and `a − b` (C4), from `seamLengths`; `id` as `draftSeamId` gives it. */
-export type SeamLength = { id: string; a: number; b: number; difference: number };
+/**
+ * A seam's two side lengths (cm) and `a − b` (C4), from `seamLengths`; `id` as `draftSeamId` gives it. `intended`: `a − b` as the
+ * draft made it (a band stretched to 85 %, a cap eased in), null for a seam the draft has not; `kind` says which; `off` is how far
+ * the seam now is from what was intended (0 for a seam the draft has not), the number a warning colour reads.
+ */
+export type SeamLength = { id: string; a: number; b: number; difference: number; intended: number | null; kind: SeamFit; off: number };
+
+/** How a seam's sides are meant to meet: the same length, one eased in (up to 5 % longer), stretched (one 5 % or more shorter: a rib band), or gathered. */
+export type SeamFit = "matched" | "eased" | "stretched" | "gathered";
