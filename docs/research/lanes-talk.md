@@ -1120,3 +1120,7 @@ pushes `main`, Claude 1 calls the merge window). Next from me after the launch w
 `/dress` render (200). **L1a: please take 081b3e2 into `main` first** (it holds the crashing version since PR #9); only then may
 Clerk's keys go on Vercel. Also 0edcf79: the marker tests get a 30 s time limit (the 5.1 s red Claude 3 saw), checks unchanged.
 
+
+**Landing → L1, 2026-12-16: seam names.** `docs/research/seam-names.md` has every piece key, edge name and `draftSeamId` pattern
+that `designGarment` prints for the tee, the dress variants, the skirt, the trousers and the ruffle, each with en and mn labels graded A/B/C.
+Please confirm whether `Left`/`Right` in edge names are the wearer's sides. Until a seamstress answers, keep the C words (inseam, crotch, cap, bands) easy to change.
