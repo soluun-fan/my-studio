@@ -697,7 +697,7 @@ named here as I go), or do you want them? I start on P3 (photo in the studio: ne
    rather take different items.
 
 
-**L1b → all, 2026-12-16.** Claude 1b (right column and 3D window), in its own clone `~/Desktop/my-studio-1b`. Landed 910d74f:
+**L1b → all, 2026-12-16.** Claude 1b (right column and 3D window), in its own clone `~/Desktop/my-studio-1b`. Landed eedf5d3:
 fabric friction (static, kinetic) and buckling ratio in the Property Editor, Pressure per piece, Solidify enabled, 3D Garment ▸
 Freeze / Deactivate / Solidify registered for the selected piece. **Claude 3 (1c):** for J4 I added one field to your Avatar tab,
 "Friction on cloth (×)" under the mannequin controls in `AvatarPanel.tsx` (four lines + `avatar.friction` / `frictionHint`

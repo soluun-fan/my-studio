@@ -350,8 +350,8 @@ Each step: scorecard green, `npm run shots` before and after (app running), ever
 - [x] J1 (2bd0b1a; full set 465/465 with the outfit test, solver session 2026-12-16) Armpit self-contact, then switch on the
       multi-pass stretch fix.
 - [ ] J2 Finer sleeves and cuffs once J1 holds.
-- [ ] J3 Buckling (softer bending once a fold starts): sharper creases. (Property Editor field: 910d74f)
-- [ ] J4 Static and kinetic friction per fabric and for the avatar. (Property Editor and Avatar fields: 910d74f)
+- [ ] J3 Buckling (softer bending once a fold starts): sharper creases. (Property Editor field: eedf5d3)
+- [ ] J4 Static and kinetic friction per fabric and for the avatar. (Property Editor and Avatar fields: eedf5d3)
 - [ ] J5 GPU or faster solver path for the live cloth (WebGPU where available; fall back to the worker).
 - [ ] J6 Study a global / implicit solve for long hanging cloth only after J1–J4.
 
