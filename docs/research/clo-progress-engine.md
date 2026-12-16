@@ -243,6 +243,13 @@ Measured so far (default measurements, all three fits, `draftPattern`):
   (`tests/dress/fixtures/aldChartProfiles.ts`) and list failing `checks`; check hem allowances on flared hems (turned-up hem
   narrower than the skirt); then fix and write the seamstress report (in Mongolian).
 
+- **B10 grading, engine side** (this commit, 2026-12-16). `gradeDress(design, sizes?)` drafts a `/dress` design again at every
+  size of `ALD_STANDARD_SIZES_CM` (ALD p.13 sizes 8, 12, 16, 20, 24 as measurements.md gives them), smallest first, each an
+  `AssembleResult` with its own checks; `GradedSize` in `src/types/dressGrading.ts`. Wrist, waist-to-knee and waist-to-floor are
+  size 12's stand-ins for every size (D-44): lengths and sleeve ends do not grade until the book's full columns are copied in.
+  Test `tests/dress/grading.test.ts`: 60 designs (every fit × sleeve × skirt) × 5 sizes pass every error check, keep the same
+  pieces, seams and notch count, every piece grows each size step; a graded size equals the chart profile drafted alone.
+
 ## Next
 
 Seams in the solver (for lane 1's C1, once the type is agreed; with it shared pen lines → seams) → J1–J5 physics
@@ -371,6 +378,9 @@ H2) → D3 layers → D12 outfits → J physics → L garments.
 
 - D10 / H3: a tape tool in the 3D window: click a height, show `garmentGirthAt(draped.parts, y)` and `bodyGirthAt(mannequin, y)`
   (m) as a ring; an Ease table (Fit panel or tech pack) from `easeTable(draped.parts, mannequin)`. Both take what the browser has.
+
+- B10: the size picker in `/dress` lists `gradeDress(design)`'s sizes; the nest view draws each size's pieces (`result.pattern.pieces`,
+  mm) over each other, aligned at a piece's `start` (or its centre-front / fold line); a refused size shows its reasons.
 
 ## Shared types changed
 
