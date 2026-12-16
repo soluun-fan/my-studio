@@ -11,6 +11,17 @@ Sources for CLO's feature set: `reports/CLO3D cloth garment and avatar engine.md
 `docs/research/clo3d-gap.md` (what differs), CLO's manual and feature pages (support.clo3d.com, clo3d.com/en/clo/features),
 CLO 2025.0–2025.2 release notes (Library window, keyframe animation, seamless blocking, knit swatch editor, notch grading).
 
+## Video first (owner, 2026-12-16): the finish line for now
+
+The owner's decision: build only what "The owner's CLO video" below needs, end to end in /studio, then the rest. **In scope:**
+B4, B7, B9 (and B2 as built), C1–C6, D1 (with per-piece particle distance), D2, D4 (with turned seams and a variable fold angle),
+D7, D8, D9, D3 (done), E1, F2, F4, G1, G3 (done), I1, plus editing in 2D while the 3D keeps simulating. **Parked until the video
+test passes:** L1–L9 (users draw their own pieces, B3), E2–E7, J2–J6, G2, G4, G5, F3, F5, F7, H2, H3, I2, I4, B5, B6, B8, B10–B13,
+K1. Who does what: "Manager → all: video first" in `lanes-talk.md`. Done = `tests/e2e/cloVideo` passes every step.
+**Checks (owner, same day):** per commit, the touched tests plus the drape fingerprint (`tests/drape/fingerprint.test.ts`,
+through `scripts/heavy.sh`); the full suite once per batch, by the session merging, before each merge into `main`. A fingerprint
+that changes still needs full before / after shots.
+
 ## Two sessions at once: lanes (added 2026-12-15)
 
 Two sessions work on `clo-workflow` at the same time. Each builds only its own lane, so they rarely touch the same files.

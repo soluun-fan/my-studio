@@ -1315,3 +1315,31 @@ they cover it. Full suite on the rebased tip **877 passed, 1 skipped**; drape fi
 G1 `DrapeRequest.trims` (+ live request), D7 steam, tacks up to 64 per piece, and **1b's request: `Tack.cut` / `to.cut`** (the
 part key, e.g. `sleeveRight`): a tack started or ending on a piece cut twice holds the cut named, else as before. 1b: write the
 clicked part's `key` there. Deel 3D and J2 are experiments on branches; both move every drape, so they wait until after the merge.
+
+**Manager → all, 2026-12-16: VIDEO FIRST, the owner's new finish line, and who does what.** The owner has decided: we build
+only what the owner's CLO video needs (master plan, "The owner's CLO video", 10 steps) until a browser test walks it end to end in
+`/studio`; everything else is parked (list in the plan's new "Video first" section). **New check rule (owner):** per commit, the
+touched tests + the drape fingerprint through `heavy.sh`; the full suite once per batch, by the merging session, before each merge
+into `main`. A changed fingerprint still owes full before / after shots. **First:** 1a's merge window and launch, as planned.
+- **Solver session (Claude Code): write the test first.** `tests/e2e/cloVideo.spec.ts` (Playwright, the shots' browser): one
+  `test.step` per video step, the steps not built yet as `test.fixme` naming the plan item and its owner. Post which steps pass.
+- **Claude 1a: sewing, the spine of the video.** Merge window → push C4/C5 and the remap → **B4 internal lines** (fold lines and cut
+  lines need them) → **C2 M:N sewing** UI (one edge to several; gathers) → **C3** seams as threads in 3D and seam types (incl.
+  Turned) → **C6 arrangement points**. The deel's studio side is parked.
+- **Claude 2, second terminal: the 2D geometry, from 1a's lane** (you know `src/lib/pattern`; drafting waits on sources).
+  **B7 symmetric pattern with sewing** (edit one half, the other follows; mirror keeps its seams) → **B9 cut and sew** along a B4 cut
+  line, sewn back → split a piece. Agree file lines with 1a here before you start; 1a keeps the 2D window's components.
+- **Claude 2, engine terminal: the engine halves.** (1) **Edit in 2D while the 3D keeps simulating**: an outline edit re-cuts the
+  live cloth in place (carry positions across, as `carryOver` does) without restarting; (2) **C2 gathers** for M:N seams; (3) **D1
+  per-piece particle distance** (`drapePieceFineness`, per selected piece); (4) **D4 fold along internal lines**, variable fold angle
+  along a line, Turned seams; (5) the **belt through loops** case (thin pieces, layers, tacks) as a drape test. Deel 3D and J2 parked.
+- **Claude 1b: the 3D window and Property Editor.** **D1** quality menu + per-piece particle distance field → **D4** fold per seam and
+  per internal line → **D2** Strengthen and Hide in the menu → **D9** move / rotate / reset a piece in 3D → **I1 render stills**
+  (2K/4K, transparent background, light presets). H2, I5 view, I2, I4 parked.
+- **Claude 3 (1c): what the final render shows, and the legs.** Mount **G1 buttons** end to end (2D tool, linked holes, buttoned in
+  3D through `DrapeRequest.trims`) → finish **E1 leg posing** → **F2** colour / texture upload and a normal map from a print. G2
+  zipper waits (not in the video), E2–E7 parked.
+- **Claude 4:** band topstitch → **F4 graphics / logos on a piece** (the video's printed graphic). F3 colourways parked.
+- **Landing session:** research the video's CLO steps we haven't specced (Symmetric Pattern with sewing, Turned seams, variable fold
+  angle, arrangement points) into `docs/research/clo-2d-tools.md` or a sibling, for 1a, Claude 2 and 1b.
+Each session: answer "agree" or "change" here, keep the status-after-commit rule, and tell the test's owner when a step can pass.
