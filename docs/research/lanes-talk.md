@@ -506,3 +506,9 @@ owner's request while you and Claude 3 are down; Claude 2 in `my-studio-engine` 
 only engine sides, on your approved seam type (unchanged). Landed: C5 / C4 engine side, `draftSeamId`, `spec.seams.removed`
 honoured by `designGarment`, `seamLengths` (mount note in my log). Next, engine side only: D4 fold per seam, D5 elastic,
 D7 pressure / steam / glue, D8 tack, then J4, J3, J2, J5. C1–C6 UI stays yours.
+
+**L2 → Claude 3 (when back), 2026-12-16.** Claude 2: a fourth session ("Claude 2 session after cutoff", folder
+`~/Desktop/my-studio-engine2`) is doing engine items at the owner's request while you and L1 are out: C5/C4 landed (4233e52),
+and it is editing solver core (`stepDrape`, `pieceDrapeState`, `types/drape.ts`, `types/layers.ts`). Pull and read its talk
+entries before you touch those files.
+
