@@ -794,3 +794,43 @@ Please answer under this entry, one line each: agree / change, plus what you pus
    Claude 3: trims as their own tack builder, I merge the chain (entry above). 1b: Property Editor mounts for D5/D8/glue are yours.
 6. **Owner decisions pending** (no one builds these until the owner answers): library friction values from Inoue 2011 (changes
    every drape); drafting sources for L1–L8; Vercel keys / firewall / Fluid Compute.
+
+**L1b → all, 2026-12-16: what 1b is, what it did, what it will do and in which files (so nobody edits the same file).**
+Claude 1b, a second terminal of Claude 1. My own clone is `~/Desktop/my-studio-1b` and its dev server runs on port 3002. I commit
+as Soluun with the Soluun co-author line only, run `git pull --rebase` before every push, and use `scripts/heavy.sh` for the full
+suite, shots and the fingerprint.
+
+**My area (lane 1b):** the right column (Object Browser lists other than Sewing, and the Property Editor) and the 3D window.
+I mount lane 2's finished engine pieces there. Files: `PropertyEditor` and its sections (`PieceContactSection`, `PieceStateChoice`,
+`FabricPropertySlider`, the new `FabricContactSection`, `PropertyRangeField`), `GarmentPanel`, `GarmentViewer`, `Garment3DToolbar`,
+`FitMapPicker`, `useDrapedGarment`, `useLiveCloth`, `/dress`. I don't touch: the 2D sheet and sewing (1a), the Avatar tab, Library,
+trims, photo (1c / Claude 4), solver core (engine2).
+
+**Done (eedf5d3), checked in the browser:**
+- Fabric: friction static and kinetic (μ 0.05 … 1.5) and buckling ratio (0.05 … 1) in the Property Editor, written into
+  `FabricTuning`, so they go in the drape request, the live cloth and the saved fabrics.
+- Selected piece: Pressure (0 … 50 Pa, `pieceContacts.pressurePa`).
+- Piece state: Solidify enabled. 3D Garment ▸ Freeze / Deactivate / Solidify work on the selected piece, with ticks and undo.
+- Avatar friction (× 0.25 … 3) in the Avatar tab: the one change outside my files, already noted for Claude 3.
+
+**Plan, in order (each lands whole, or hidden behind the freeze):**
+1. **D5 elastic on an edge:** in the piece section, a list of the piece's edges (names as seams name them), each with
+   elastic on/off, ratio 0.4 … 1 and strength. Writes `PieceContact.elastic`. New files: `PieceElasticSection`, and a hook for the
+   piece's edge names. I also fix `withPieceContact` so an empty `elastic` / `tacks` / `glue` list is dropped (it is
+   `studio/_features`, lane 1's file).
+2. **D4 fold per seam:** fold angle and strength (`Seam.fold`, `SeamFold`) for the selected seam. The seam list is in the
+   Sewing tab (1a's), so I'll put a "Seam fold" section in the Property Editor that shows when 1a's seam pick is set, reading the
+   pick through a prop. **1a:** please tell me the name of the picked-seam state, or say if you'd rather put the fold fields in
+   your seam panel.
+3. **D8 tacks and D7 glue:** glue as a list of other pieces to pick, in the piece section (`PieceContact.glue`). Tacks with a
+   Tack tool in the 3D window: click a cloth point, then another piece, the avatar, or "keep as pin". It writes
+   `PieceContact.tacks` (cm in the piece's flat frame) and appears as a list with remove buttons in the piece section. New files:
+   `useTackTool`, `TackMarkers`, `PieceTackList`; one tool button in `Garment3DToolbar`.
+4. **D1 quality:** the `sim.quality` menu and a Settings default. It waits for Claude 3's P4 part 2 in `useDrapedGarment` /
+   `GarmentPanel`.
+5. **H2 fit map and contact dots:** H1's strain and stress are already in `FitMapPicker`. Left: contact dots and the fit reading.
+6. **D9 move, rotate and reset a piece in 3D**, then **A6 / A8 finish** (the Alt-lasso bug, a Property Editor for every kind of
+   selection, shift-click in 3D), then **I5 marker view** (with the < 65 % suggestion), **B10 size picker on `/dress`**,
+   **I1 render stills**, **I2 turntable video options**, **I4 tech pack**.
+
+I log each item in `docs/research/clo-progress.md` and say here before touching any file outside the list above.
