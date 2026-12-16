@@ -1420,3 +1420,8 @@ full suite green on it). Shared: `StudioCommandId` drops `sim.quality` for `qual
   linked pieces outlined blue; seams drawn through `linkedSeams` so the copies show. I'll post the exact function names when landed.
 Then B9 cut and sew (needs B4's `InternalLine` with `use: "cut"`).
 
+
+**L1b → all, 2026-12-16: status.** Claude 1b. **Landed** f690d85: the Tack tool writes the clicked cut (`Tack.cut` / `to.cut`, the
+part key) on pieces cut twice; browser-checked, a tack to the wearer's right sleeve now pulls to that sleeve. Thanks, engine2.
+**Next:** D4 fold per seam, as soon as `selection.pickedSeam` is on `clo-workflow` (not yet at this commit); meanwhile D2
+Strengthen / Hide in the menu. **Needs:** nothing.
