@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import type { ClothPieceId } from "@/types/freePiece";
 import type { Point } from "@/types/pattern";
 
@@ -38,28 +38,33 @@ const piecesIn = (svg: SVGSVGElement, drag: Drag): ClothPieceId[] => {
  */
 export function useMarquee(onPick: (pieces: ClothPieceId[], isAdding: boolean) => void) {
   const [drag, setDrag] = useState<Drag | null>(null);
+  // The drag as the pointer left it: fast moves arrive between renders, so handlers read this, never the rendered state.
+  const latest = useRef<Drag | null>(null);
+  const keep = (next: Drag | null) => { latest.current = next; setDrag(next); };
   const handlers = {
     onPointerDown: (event: React.PointerEvent<SVGRectElement>) => {
       if (event.button !== 0) return;
       event.currentTarget.setPointerCapture(event.pointerId);
       const at = { x: event.clientX, y: event.clientY };
-      setDrag({ mode: event.altKey ? "lasso" : "box", isAdding: event.shiftKey, screen: [at], sheet: [sheetPoint(event)] });
+      keep({ mode: event.altKey ? "lasso" : "box", isAdding: event.shiftKey, screen: [at], sheet: [sheetPoint(event)] });
     },
     onPointerMove: (event: React.PointerEvent<SVGRectElement>) => {
-      if (!drag) return;
-      const at = { x: event.clientX, y: event.clientY };
-      if (drag.mode === "box") setDrag({ ...drag, screen: [drag.screen[0], at], sheet: [drag.sheet[0], sheetPoint(event)] });
-      else setDrag({ ...drag, screen: [...drag.screen, at], sheet: [...drag.sheet, sheetPoint(event)] });
+      const now = latest.current;
+      if (!now) return;
+      const at = { x: event.clientX, y: event.clientY }, onSheet = sheetPoint(event);
+      if (now.mode === "box") keep({ ...now, screen: [now.screen[0], at], sheet: [now.sheet[0], onSheet] });
+      else keep({ ...now, screen: [...now.screen, at], sheet: [...now.sheet, onSheet] });
     },
     onPointerUp: (event: React.PointerEvent<SVGRectElement>) => {
-      if (!drag) return;
-      setDrag(null);
-      const svg = event.currentTarget.ownerSVGElement, last = drag.screen.at(-1) ?? drag.screen[0];
-      const isClick = drag.screen.every((point) => Math.hypot(point.x - drag.screen[0].x, point.y - drag.screen[0].y) < DEAD_PX);
-      if (isClick || !svg) return void (last && !drag.isAdding && onPick([], false));
-      onPick(piecesIn(svg, drag), drag.isAdding);
+      const now = latest.current;
+      if (!now) return;
+      keep(null);
+      const svg = event.currentTarget.ownerSVGElement;
+      const isClick = now.screen.every((point) => Math.hypot(point.x - now.screen[0].x, point.y - now.screen[0].y) < DEAD_PX);
+      if (isClick || !svg) return void (!now.isAdding && onPick([], false));
+      onPick(piecesIn(svg, now), now.isAdding);
     },
-    onPointerCancel: () => setDrag(null),
+    onPointerCancel: () => keep(null),
   };
   return { handlers, shape: drag && drag.screen.length > 1 ? { mode: drag.mode, points: drag.sheet } : null };
 }

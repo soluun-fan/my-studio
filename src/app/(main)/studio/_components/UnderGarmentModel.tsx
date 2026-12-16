@@ -17,5 +17,5 @@ export default function UnderGarmentModel({ parts, fabric, hex, isInspecting }: 
   const rib = useFabricTextures("rib", { hex, print: "plain", printHex: hex });
   const garment = useMemo(() => ({ parts }), [parts]);
   if (!cloth || !rib) return null;
-  return <GarmentModel garment={garment} cloth={cloth} rib={rib} pieceTextures={NO_PIECE_TEXTURES} looks={PRESET_LOOKS} isInspecting={isInspecting} fitMap={null} isExploded={false} selectedPiece={null} onPick={ignore} onRead={ignore} />;
+  return <GarmentModel garment={garment} cloth={cloth} rib={rib} pieceTextures={NO_PIECE_TEXTURES} looks={PRESET_LOOKS} isInspecting={isInspecting} fitMap={null} isExploded={false} selectedPieces={[]} onPick={ignore} onRead={ignore} />;
 }

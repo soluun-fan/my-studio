@@ -3,8 +3,7 @@ import { Line, Outlines } from "@react-three/drei";
 import type { ThreeEvent } from "@react-three/fiber";
 import { useEffect, useMemo, useState } from "react";
 import { Color } from "three";
-import { isFreePieceId } from "@/lib/pattern/isFreePieceId";
-import type { PieceId } from "@/types/pattern";
+import type { ClothPieceId } from "@/types/freePiece";
 import type { FitMap, FitReading, GarmentPart } from "@/types/garment3d";
 import { fitMapShares } from "../_features/fitMapShares";
 import { fitReadingOf } from "../_features/fitReadingOf";
@@ -23,7 +22,7 @@ type GarmentPartMeshProps = {
   isInspecting: boolean;
   /** The fit map shown, if any: the piece is coloured by it, and a click reads it instead of picking the piece. */
   fitMap: FitMap | null;
-  onPick: (piece: PieceId) => void;
+  onPick: (piece: ClothPieceId, isAdding: boolean) => void;
   onRead: (reading: FitReading) => void;
 };
 
@@ -62,8 +61,8 @@ export default function GarmentPartMesh({ part, fabric, textures, textureScale, 
       onRead(fitReadingOf(part.fit, nearestCorner(part.geometry, event.face, event.point)));
       return;
     }
-    // A piece drawn by hand is picked once the studio can select it (B3, lane 1).
-    if (!isFreePieceId(part.pieceId)) onPick(part.pieceId);
+    // Shift adds the piece to the selection or takes it away (A8).
+    onPick(part.pieceId, event.nativeEvent.shiftKey);
   };
 
   const hover = (isOver: boolean) => (event: ThreeEvent<PointerEvent>) => {

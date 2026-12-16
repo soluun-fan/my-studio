@@ -12,7 +12,7 @@ import type { PieceContacts } from "@/types/layers";
 import { useDictionary } from "@/lib/i18n/useDictionary";
 import { fillTemplate } from "@/lib/i18n/fillTemplate";
 import type { FitMap, FitReading, MannequinLook, MannequinSettings } from "@/types/garment3d";
-import type { GarmentSpec, PieceId } from "@/types/pattern";
+import type { GarmentSpec } from "@/types/pattern";
 import { useCameraView } from "../_features/useCameraView";
 import { useDrapedGarment } from "../_features/useDrapedGarment";
 import { useLiveCloth } from "../_features/useLiveCloth";
@@ -48,7 +48,7 @@ type GarmentPanelProps = {
   onMannequin?: (change: Partial<MannequinSettings>) => void;
   look?: MannequinLook;
   construction?: "ruffle";
-  selection: { selectedPiece: ClothPieceId | null; isExploded: boolean; clickGarmentPiece: (piece: PieceId) => void; toggleExploded: () => void };
+  selection: { selectedPiece: ClothPieceId | null; selectedPieces: ClothPieceId[]; isExploded: boolean; clickGarmentPiece: (piece: ClothPieceId, isAdding: boolean) => void; toggleExploded: () => void };
   /** Where the 3D pen's flattened pieces are added (the 2D pattern's free pieces). */
   penTarget?: PenTarget;
   /** Garments worn under this one (D12), innermost first; while there are any, the old "Underneath" pick is off. */ outfit?: OutfitGarment[]; pieceFlags?: import("@/types/pieceFlags").PieceFlags;
@@ -119,7 +119,7 @@ export default function GarmentPanel({ spec, dye, material, mannequin, look = "s
           isExploded={selection.isExploded}
           fitMap={fitMap}
           onRead={(taken) => setRead({ on: scene.garment, reading: taken })}
-          selectedPiece={selection.selectedPiece}
+          selectedPieces={selection.selectedPieces}
           onPick={selection.clickGarmentPiece}
           pictureAsk={capture.count}
           onPicture={(taken) => (taken ? downloadFile(taken, garmentFileName(name, "png"), "image/png") : capture.fail())}

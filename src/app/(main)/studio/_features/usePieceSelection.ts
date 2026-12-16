@@ -28,9 +28,10 @@ export function usePieceSelection() {
   // A box or lasso on the 2D sheet: those pieces, or (Shift) the selection with them added.
   const pickPieces = (pieces: ClothPieceId[], isAdding: boolean) =>
     selectAll(isAdding ? [...selectedPieces.filter((id) => !pieces.includes(id)), ...pieces] : pieces);
-  const clickGarmentPiece = (piece: ClothPieceId) => {
-    selectPiece(piece);
-    setIsExploded((exploded) => !exploded);
+  // A plain click on a 3D piece selects it and toggles the exploded view; Shift adds or removes it and leaves the view.
+  const clickGarmentPiece = (piece: ClothPieceId, isAdding = false) => {
+    selectPiece(piece, isAdding);
+    if (!isAdding) setIsExploded((exploded) => !exploded);
   };
   const pickEdge = (edge: PickedSegment | null) => {
     setPickedEdge(edge);
