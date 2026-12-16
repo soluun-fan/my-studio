@@ -250,6 +250,16 @@ Measured so far (default measurements, all three fits, `draftPattern`):
   Test `tests/dress/grading.test.ts`: 60 designs (every fit × sleeve × skirt) × 5 sizes pass every error check, keep the same
   pieces, seams and notch count, every piece grows each size step; a graded size equals the chart profile drafted alone.
 
+- **B6 seam allowance per edge, engine side** (2026-12-16). `GarmentSpec.allowances?: GarmentAllowances` (per piece, by drafted
+  segment key = the segment's start point name, as outline edits key segments): `{ width (0–5 cm), corner?: "mitred" | "squared"
+  | "turnedBack" }`, the corner being the one at the edge's end. `draftPattern` → `withEdgeAllowances` re-cuts only the pieces
+  that have some (`pieceAllowancesOf` maps keys to segment indexes; split segments keep the width, the corner goes to the last
+  part); `finishPiece(draft, allowance, edges?)` → `allowanceCutLine` (mitred = `offsetPolygon`, unchanged). `flattenOutline` also
+  returns `segmentOf`. `allowancesSchema` in `specSchema` (lane 1's file, one line). Seam lines and 3D untouched; the default cut
+  is identical to the bit for every piece of all four garments. D-46. Tests `tests/pattern/allowances.test.ts`,
+  `allowanceKeys.test.ts`: default unchanged, a width moves only its edge, folds never get one, squared is square, turned back
+  lies on the side allowance on the flared skirt (mitred is > 1 cm off), keys survive an added point, schema limits.
+
 ## Next
 
 Seams in the solver (for lane 1's C1, once the type is agreed; with it shared pen lines → seams) → J1–J5 physics
@@ -382,6 +392,10 @@ H2) → D3 layers → D12 outfits → J physics → L garments.
 - B10: the size picker in `/dress` lists `gradeDress(design)`'s sizes; the nest view draws each size's pieces (`result.pattern.pieces`,
   mm) over each other, aligned at a piece's `start` (or its centre-front / fold line); a refused size shows its reasons.
 
+- B6: the per-edge input writes `spec.allowances[pieceId][segmentKey] = { width, corner }` (segment key: `outlineSegments(draft)[i]
+  .start.name`, or `partKeyOf(partKeys[i]).segment` on an edited piece); yardage, marker, print and DXF already read `cutPoints`,
+  so they follow. Pieces keep their place (`origin`); a much wider allowance may touch a neighbour on the sheet.
+
 ## Shared types changed
 
 (any change to GarmentSpec, DrapeRequest, MannequinSettings or other shared types, so lane 1 knows)
@@ -412,6 +426,8 @@ H2) → D3 layers → D12 outfits → J physics → L garments.
 - 2026-12-15 (D6): `PieceContact.weftPct?` / `warpPct?`; `pieceContactsSchema` allows them.
 
 - 2026-12-15 (D2): `PieceContact.state?` (`PieceState` = "frozen" | "off").
+
+- 2026-12-16 (B6): `GarmentSpec.allowances?`, types in `src/types/allowance.ts`; `flattenOutline` returns `segmentOf` too.
 
 ## Sources needed
 

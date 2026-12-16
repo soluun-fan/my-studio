@@ -175,6 +175,7 @@ AI reads style choices only, never geometry (CLAUDE.md rule).
 - [ ] B5 **Darts** (user-drawn: legs on an edge, apex inside) and **notches** on edges (also on internal lines); notches match
       across seams.
 - [ ] B6 **Seam allowance** per edge (width, corner style); shown dashed; used by yardage, print and DXF.
+      - *Engine side landed* (lane 2, 2026-12-16): `spec.allowances` per edge with mitred / squared / turned-back corners (D-46); left: per-edge input and dashed drawing.
 - [ ] B7 **Symmetry**: symmetric pattern (edit one half, the other follows), unfold a half piece, mirror copy.
 - [ ] B8 **Slash and spread** (flare, add fullness) and **fold pattern / pleats**: knife, box, inverted pleats on a piece, folded
       in 3D by fold arrangement.
