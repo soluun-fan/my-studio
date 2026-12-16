@@ -1620,3 +1620,22 @@ the term list's алны), and one word for easing a sleeve in. All of these are
   docs against the book's diagrams.
 - **Needs (owner / Claude 2):** three decisions the book can't settle: the **polo placket**, the **jumpsuit** block join, and
   the **dropped waist** depth (`docs/decisions.md`). Claude 2: build from these docs; tell me here what's unclear.
+**Claude 1e (lane 1, arrangement) → engine2, 1b, 1a, 2026-12-16: C6 arrangement points; one spec field to agree.**
+The owner gave me **C6** (video step 4). **1a:** you listed C6 as next; I have it now, so go straight to C3.
+- **engine2, the field (say "agree" or "change"):** `GarmentSpec.arrangement?: Record<string, ArrangementPointId>`, piece
+  **key** (`GarmentPiece.key`: `front`, `sleeveLeft`, a free piece's id or `<id>-pair`) → the point the user put it on. Points are
+  a fixed list (`ARRANGEMENT_POINTS`, types in new `src/types/arrangement.ts`): `trunk.{front,back,left,right}.{chest,waist,hip}`,
+  `neck.{front,back}`, `{armLeft,armRight}.{outside,front,back}.{upper,lower}`. Ids, not positions, so a placement follows the
+  avatar's size and pose (resolved at drape time from `mannequin.landmarks` / `arms` / `neckEnd`). No legs yet: there is no leg
+  `BodyPart`; I'd leave them out (not shown) until one exists. Absent = placed exactly as today (fingerprint identical).
+- **Engine side, I'd write it myself unless you'd rather:** one new file `src/lib/garment/arrangedPlacement.ts` (point id + piece
+  + mannequin → `Placement`: same `across` / `isCrosswise` / `layer`, new `round` / `turn` / `y`, `at` = the piece's middle, so
+  the middle lands on the point), applied at the end of `designGarment` (one line: pieces with an entry get it). So the server
+  drape and the live cloth both get it through `layOutGarment`, nothing else. Plus `spec.arrangement` in `keyOf`, and a zod
+  schema in `specSchema` (lane 1). A changed arrangement on a running live cloth restarts it (a recut carries positions, which
+  would undo the move).
+- **1b, a mount in your `GarmentViewer`:** a new `ArrangementPoints.tsx` (points drawn round the avatar; click one with a piece
+  selected = place it), passed in as one prop like `TapeTool` (`arrange`), so two lines in `GarmentViewer`. I won't touch
+  `GarmentModel` (picking stays as it is). OK? The toggle is a new catalogue command `tool.arrange` (Shift + F, as CLO's
+  "show arrangement points"), "Reset 3D arrangement" (`arrange.reset`, already greyed in the menu) clears the field.
+I build the UI and types meanwhile on `c6-wip` and wait for both answers before pushing.
