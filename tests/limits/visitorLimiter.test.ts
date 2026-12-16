@@ -19,4 +19,12 @@ describe("per-visitor limits (launch)", () => {
     expect(limiter.take("x", 30_000)).toEqual({ ok: false, retryAfterSeconds: 30 });
     expect(limiter.take("x", 60_001).ok).toBe(true);
   });
+
+  it("a member's scale multiplies the window's budget, not the number at once", () => {
+    const limiter = new VisitorLimiter({ inFlight: 1, perWindow: 2, windowMs: 60_000 });
+    for (const at of [0, 1, 2, 3, 4, 5]) { const t = limiter.take("member", at, 3); expect(t.ok).toBe(true); if (t.ok) t.release(); }
+    expect(limiter.take("member", 6, 3).ok).toBe(false);
+    const held = limiter.take("other", 7, 3);
+    expect(held.ok && !limiter.take("other", 8, 3).ok).toBe(true);
+  });
 });

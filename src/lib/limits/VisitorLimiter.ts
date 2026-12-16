@@ -4,6 +4,7 @@ export type LimitTicket = { ok: true; release: () => void } | { ok: false; retry
  * Per-visitor limits for a costly server route: at most `inFlight` requests at once per visitor and `perWindow` started per
  * `windowMs`. In memory, so each server instance counts on its own (on Vercel a visitor may meet several instances: this is a
  * guard against one visitor holding every worker, not a firewall). Keys are forgotten once their window is empty.
+ * `scale` multiplies the window's budget (signed-in members get more, `requesterOf`).
  */
 export class VisitorLimiter {
   private readonly running = new Map<string, number>();
@@ -11,8 +12,9 @@ export class VisitorLimiter {
 
   constructor(private readonly limits: { inFlight: number; perWindow: number; windowMs: number }) {}
 
-  take(key: string, now = Date.now()): LimitTicket {
-    const { inFlight, perWindow, windowMs } = this.limits;
+  take(key: string, now = Date.now(), scale = 1): LimitTicket {
+    const { inFlight, windowMs } = this.limits;
+    const perWindow = this.limits.perWindow * scale;
     const recent = (this.started.get(key) ?? []).filter((at) => now - at < windowMs);
     if (recent.length >= perWindow) return { ok: false, retryAfterSeconds: Math.ceil((recent[0] + windowMs - now) / 1000) };
     const busy = this.running.get(key) ?? 0;

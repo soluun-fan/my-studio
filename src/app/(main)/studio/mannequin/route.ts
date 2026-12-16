@@ -1,6 +1,6 @@
 import { mannequinLimiter } from "@/lib/limits/mannequinLimiter";
 import { tooManyRequests } from "@/lib/limits/tooManyRequests";
-import { visitorKey } from "@/lib/limits/visitorKey";
+import { requesterOf } from "@/lib/limits/requesterOf";
 import { getMannequin } from "../_features/getMannequin";
 import { mannequinRequestSchema } from "../_features/mannequinRequestSchema";
 
@@ -12,7 +12,8 @@ export const runtime = "nodejs";
 export async function POST(request: Request) {
   const parsed = mannequinRequestSchema.safeParse(await request.json().catch(() => null));
   if (!parsed.success) return Response.json({ error: "This mannequin cannot be made." }, { status: 400 });
-  const ticket = mannequinLimiter.take(visitorKey(request));
+  const requester = await requesterOf(request);
+  const ticket = mannequinLimiter.take(requester.key, Date.now(), requester.scale);
   if (!ticket.ok) return tooManyRequests(ticket.retryAfterSeconds, "Too many requests at once. Wait a moment and try again.");
   try {
     const mesh = await getMannequin(parsed.data);

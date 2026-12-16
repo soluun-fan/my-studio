@@ -43,7 +43,7 @@ export default function PatternEditor({ initial, text, locale, resume, savedName
   const shell = { design: project.design, measurementsCm: project.measurements, text: text.dress, locale, modes: [],
     designPanel: <EditorSidebar project={project} onChange={h.commit} text={text} />, flat: null };
   return <div className="uran light flex h-dvh min-h-0 flex-col overflow-hidden bg-app font-sans text-ink">
-    <EditorHeader {...h} onChange={h.commit} {...files} text={text.workbench} locale={locale} canExport={canExport} exportSvg={exportSvg} print={print} />
+    <EditorHeader {...h} onChange={h.commit} {...files} text={text.workbench} signIn={text.account.signIn} locale={locale} canExport={canExport} exportSvg={exportSvg} print={print} />
     {files.message && <p role="status" className="border-b border-line bg-accent-soft px-5 py-2 text-sm text-ink">{files.message}</p>}
     <p role="note" className="flex shrink-0 items-center gap-2 border-b border-warn/30 bg-warn/10 px-4 py-2 text-xs text-ink-2">
       <TriangleAlert className="size-4 shrink-0 text-warn" aria-hidden />

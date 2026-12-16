@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Moon, Printer, Sun } from "lucide-react";
 import BrandLogo from "@/components/layout/BrandLogo";
+import AccountButton from "@/components/auth/AccountButton";
 import LanguageSwitch from "@/components/i18n/LanguageSwitch";
 import MenuBar from "@/components/workspace/MenuBar";
 import ToolButton from "@/components/workspace/ToolButton";
@@ -101,6 +102,7 @@ export default function StudioHeader(props: StudioHeaderProps) {
       )}
       <StudioMoreMenu viewMode={layout.viewMode} onViewMode={layout.setViewMode} isDark={props.isDark} onToggleTheme={props.onToggleTheme} onDownloadSvg={props.onDownloadSvg} onPrint={onPrint} />
       <LanguageSwitch locale={props.locale} />
+      <AccountButton label={dictionary.account.signIn} className="flex h-7 items-center rounded-md px-2.5 text-[12px] font-medium text-ink-2 transition hover:bg-surface-2 hover:text-ink" />
     </>
   );
 

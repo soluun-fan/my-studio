@@ -1,6 +1,6 @@
 import { drapeLimiter } from "@/lib/limits/drapeLimiter";
 import { tooManyRequests } from "@/lib/limits/tooManyRequests";
-import { visitorKey } from "@/lib/limits/visitorKey";
+import { requesterOf } from "@/lib/limits/requesterOf";
 import { drapeRequestSchema } from "../_features/drapeRequestSchema";
 import { getDrapedGarment } from "../_features/getDrapedGarment";
 
@@ -12,7 +12,8 @@ export const runtime = "nodejs";
 export async function POST(request: Request) {
   const parsed = drapeRequestSchema.safeParse(await request.json().catch(() => null));
   if (!parsed.success) return Response.json({ error: "These garment settings cannot be draped." }, { status: 400 });
-  const ticket = drapeLimiter.take(visitorKey(request));
+  const requester = await requesterOf(request);
+  const ticket = drapeLimiter.take(requester.key, Date.now(), requester.scale);
   if (!ticket.ok) return tooManyRequests(ticket.retryAfterSeconds, "Too many garments draped at once. Wait a moment and try again.");
   try {
     const garment = await getDrapedGarment(parsed.data, request.signal);

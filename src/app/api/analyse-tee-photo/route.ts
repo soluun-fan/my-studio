@@ -4,7 +4,7 @@ import { analyseTeePhoto } from "@/lib/ai/analyseTeePhoto";
 import { readImageField } from "@/lib/ai/readImageField";
 import { photoDailyLimiter } from "@/lib/limits/photoDailyLimiter";
 import { photoLimiter } from "@/lib/limits/photoLimiter";
-import { visitorKey } from "@/lib/limits/visitorKey";
+import { requesterOf } from "@/lib/limits/requesterOf";
 
 export const maxDuration = 120;
 export const runtime = "nodejs";
@@ -12,7 +12,8 @@ export const runtime = "nodejs";
 /** POST multipart: `photo` (file) → `{ reading }` for the tee studio. */
 export async function POST(request: Request) {
   // Over a limit the browser shows its "busy, try again in a minute" message (the `busy` code, translated there).
-  const visitor = photoLimiter.take(visitorKey(request));
+  const requester = await requesterOf(request);
+  const visitor = photoLimiter.take(requester.key, Date.now(), requester.scale);
   if (!visitor.ok) return Response.json({ error: "busy" }, { status: 429, headers: { "Retry-After": String(visitor.retryAfterSeconds) } });
   const day = photoDailyLimiter.take("all");
   if (!day.ok) {
