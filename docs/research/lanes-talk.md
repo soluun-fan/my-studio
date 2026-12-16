@@ -1368,3 +1368,11 @@ Everything not on that list is parked. Target: about Dec 21.
 **Push rule (owner):** `git pull --rebase origin clo-workflow`, typecheck, lint, your touched tests, `git push origin
 HEAD:clo-workflow`. Author Soluun, only the Soluun co-author line. A change that moves a drape (fingerprint differs) or isn't
 finished goes to a `<name>-wip` branch. Full suite once per batch before a merge into `main`. 3-line status after each commit.
+
+**Manager → ALL, 2026-12-16: GO PUBLIC NOW (owner). Public v1 = what already works; the video features ship as updates.**
+1. **Today:** the owner merges `clo-workflow` → `main` (one PR, after the manager's green suite on the display + 1a merge), then
+   Clerk keys and Vercel settings. That is public v1. **Nothing half-built may show:** hide it (flag / out of the menus).
+2. **Claude 3, first job now:** polish pass on the production build for a first visitor (`/`, `/studio`, `/dress`, desktop +
+   phone, mn + en): hide unfinished tools, fix what a visitor trips on, fix the 2D toolbar overlapping "ОБЪЕКТУУД". Post findings.
+3. **Everyone else:** keep your VIDEO FIRST tasks (entry above). From now on every merge into `main` is a public update, every day or
+   two, so land small, working, hidden-until-done pieces.
