@@ -26,9 +26,9 @@ function tube(r: number, pieceId: DrapedPart["pieceId"] = "front"): DrapedPart {
 
 describe("tapes round garment and avatar (plan D10) and the ease table (H3)", () => {
   it("a tape round a tube reads its circumference, leaves sleeves out, and reads 0 where there is no cloth", () => {
-    expect(garmentGirthAt([tube(0.15)], 0.5)).toBeCloseTo(2 * Math.PI * 0.15, 3);
-    expect(garmentGirthAt([tube(0.15), { ...tube(0.4, "sleeve"), key: "sleeveLeft" }], 0.5)).toBeCloseTo(2 * Math.PI * 0.15, 3);
-    expect(garmentGirthAt([tube(0.15)], 2)).toBe(0);
+    expect(garmentGirthAt([tube(0.15)], 0.5)?.girth).toBeCloseTo(2 * Math.PI * 0.15, 3);
+    expect(garmentGirthAt([tube(0.15), { ...tube(0.4, "sleeve"), key: "sleeveLeft" }], 0.5)?.girth).toBeCloseTo(2 * Math.PI * 0.15, 3);
+    expect(garmentGirthAt([tube(0.15)], 2)).toBeNull();
   });
 
   const easeOf = (fit: GarmentSpec["style"]["fit"]) => {
@@ -41,7 +41,7 @@ describe("tapes round garment and avatar (plan D10) and the ease table (H3)", ()
   it("reads the avatar's own chest at the bust, and more ease the looser the tee", () => {
     const [slim, regular, oversized] = (["slim", "regular", "oversized"] as const).map(easeOf);
     const bust = (rows: ReturnType<typeof easeOf>["rows"]) => rows.find((row) => row.level === "bust")!;
-    expect(Math.abs(bodyGirthAt(regular.mannequin, regular.mannequin.landmarks.bustY) * 100 - DEFAULT_SPEC.measurements.chest)).toBeLessThan(3);
+    expect(Math.abs(bodyGirthAt(regular.mannequin, regular.mannequin.landmarks.bustY)!.girth * 100 - DEFAULT_SPEC.measurements.chest)).toBeLessThan(3);
     expect(bust(slim.rows).easeCm).toBeGreaterThan(0);
     expect(bust(regular.rows).easeCm).toBeGreaterThan(bust(slim.rows).easeCm);
     expect(bust(oversized.rows).easeCm).toBeGreaterThan(bust(regular.rows).easeCm);

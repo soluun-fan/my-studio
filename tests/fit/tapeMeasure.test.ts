@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { bodyGirthAt } from "@/lib/measure/bodyGirthAt";
-import { garmentGirthAt } from "@/lib/measure/garmentGirthAt";
-import { tapeLoopOf } from "@/lib/measure/tapeLoopOf";
+import { bodyGirthAt } from "@/lib/fit/bodyGirthAt";
+import { garmentGirthAt } from "@/lib/fit/garmentGirthAt";
+import { tapeLoopOf } from "@/lib/fit/tapeLoopOf";
 import type { DrapedPart } from "@/types/drape";
 
 /** An open tube of the given radius round the y axis, centred at (cx, cz), from y 0 to 1 m. */

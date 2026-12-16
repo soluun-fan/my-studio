@@ -13,9 +13,9 @@ const cm = (metres: number) => Math.round(metres * 1000) / 10;
 export function easeTable(parts: DrapedPart[], mannequin: MannequinMesh): EaseRow[] {
   const { bustY, waistY, hipY } = mannequin.landmarks;
   return ([["bust", bustY], ["waist", waistY], ["hip", hipY]] as const).flatMap(([level, y]) => {
-    const garment = garmentGirthAt(parts, y);
+    const garment = garmentGirthAt(parts, y)?.girth ?? 0;
     if (garment === 0) return [];
-    const body = bodyGirthAt(mannequin, y);
+    const body = bodyGirthAt(mannequin, y)?.girth ?? 0;
     return [{ level, y, bodyCm: cm(body), garmentCm: cm(garment), easeCm: cm(garment - body) }];
   });
 }

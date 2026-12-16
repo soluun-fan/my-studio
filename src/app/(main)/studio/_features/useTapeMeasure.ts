@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { bodyGirthAt } from "@/lib/measure/bodyGirthAt";
-import { garmentGirthAt } from "@/lib/measure/garmentGirthAt";
+import { bodyGirthAt } from "@/lib/fit/bodyGirthAt";
+import { garmentGirthAt } from "@/lib/fit/garmentGirthAt";
 import type { DrapedGarment } from "@/types/drape";
 import type { MannequinMesh } from "@/types/mannequin";
 import type { GirthTape, LengthTape, TapeHit, TapeMeasure } from "@/types/tape";
