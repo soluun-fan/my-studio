@@ -42,12 +42,13 @@ describe("Steam (plan D7, CLO's Steam brush)", () => {
     expect(Array.from(steamed)).not.toEqual(Array.from(plain));
   });
 
-  it("draws the steamed hem in on the form, the rest of the front much less, and settles", () => {
+  it("draws the steamed hem in on the form (measured 54.9 → 48.0 cm at 85 % on jersey), and settles", () => {
     const plain = settleGarment(request), steamed = settleGarment({ ...request, pieceContacts: { front: { steam: [hemSpot] } } });
     expect(steamed.positions.every(Number.isFinite)).toBe(true);
-    const low = Math.max(...ys) - 0.05;
-    const hem = Array.from(particleOf).filter((_, local) => points[local].y > low);
-    const width = (p: Float64Array) => Math.max(...hem.map((v) => p[v * 3])) - Math.min(...hem.map((v) => p[v * 3]));
-    expect(width(steamed.positions)).toBeLessThan(width(plain.positions) - 0.01);
+    const hem = cut.edges[frontAt].hem.map((local) => particleOf[local]);
+    const along = (p: Float64Array) => hem.slice(1).reduce((sum, v, i) => sum + Math.hypot(p[v * 3] - p[hem[i] * 3], p[v * 3 + 1] - p[hem[i] * 3 + 1], p[v * 3 + 2] - p[hem[i] * 3 + 2]), 0);
+    // The spot fades towards its edge, so the hem as a whole takes a little less than 85 %.
+    expect(along(steamed.positions) / along(plain.positions)).toBeLessThan(0.92);
+    expect(along(steamed.positions) / along(plain.positions)).toBeGreaterThan(0.8);
   });
 }, 600000);
