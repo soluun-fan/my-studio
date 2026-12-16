@@ -24,14 +24,15 @@ These documents are the **drafting source of truth** for the dress engine (`src/
 | A-line, gored skirts; ALD tailored skirt block; waistbands | `tailored-skirt.md` | ALD 80–98 | ✅ written (2026-12-16) |
 | Drafting for individual figures: measuring, toiles, fitting alterations | `individual-figures.md` | ALD 13, 178–190 | ✅ written (2026-12-16) |
 | Tailored jacket and coat blocks, two-piece sleeve, hems, allowances, linings (L: jacket, coat) | `jacket-coat-blocks.md` | ALD 20–27, 129–130 | ✅ written, VERIFY points marked |
-| Flat woven blocks: easy and simple trousers, simple skirts, flat overgarment and kimono (L: casual jacket, coat); jumpsuit note | `flat-woven-blocks.md` | ALD 132–148 | ✅ written; jumpsuit needs a decision |
+| Flat woven blocks: easy and simple trousers, simple skirts, flat overgarment and kimono (L: casual jacket, coat); jumpsuit note | `flat-woven-blocks.md` | ALD 132–148 | ✅ written; jumpsuit from ALDM overalls (`mens-casual.md`) |
 | Men's classic and tailored shirt, classic trouser; men's shirt size chart (L: men's shirt, trousers) | `mens-shirt-trouser.md` | ALDM ch.1, 9, 10 | ✅ written; 1 cm seam allowance included in these blocks |
+| Polo shirt (placket), hooded raglan track top, one-piece overalls (L: polo, hoodie, jumpsuit) | `mens-casual.md` | ALDM ch.3, 4 | ✅ written |
 | Circle / gathered skirts | `skirt-and-dress.md` | GEO | ✅ ready |
 | Dart transfer, princess seams, necklines, openings | `adaptations.md` | ALD 38–43 | ✅ ready |
 | Seam allowances, markings, trueing | `adaptations.md` | ALD 32–36 | ✅ ready |
 | Facings, linings; empire / dropped / shift / princess dresses | `dress-adaptations.md`, `jacket-coat-blocks.md` | ALD 40, 74, 109–130 | ✅ written; dropped waist needs a decision |
 | Shirt block, shirt sleeve, cuff, shirt collar (L: shirt) | `shirt-block.md` | ALD 40, 72, 140–141 | ✅ written, VERIFY points marked |
-| Jersey tee / easy / track suit blocks, raglan, hoods, polo collar (L: hoodie, polo, tee) | `jersey-blocks.md` | ALD 72, 150–157 | ✅ written; polo placket needs a decision |
+| Jersey tee / easy / track suit blocks, raglan, hoods, polo collar (L: hoodie, polo, tee) | `jersey-blocks.md` | ALD 72, 150–157 | ✅ written; polo placket from ALDM (`mens-casual.md`) |
 | Very close fitting trouser / jeans block, jeans and hipster (L: jeans) | `jeans-block.md` | ALD 13, 106–108 | ✅ written |
 
 **Pages still needed:** none for ALD Women's Wear since 2026-12-16 (the owner supplied the whole book, below). Skirts, dresses, facings and individual figures are now written up.

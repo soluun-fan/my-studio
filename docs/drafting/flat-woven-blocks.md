@@ -70,6 +70,6 @@ From the flat body with the front neck and armscye line marked: points 0–5 as 
 
 ## Jumpsuit
 
-ALD has **no jumpsuit block**. The nearest written pieces: one-piece trousers with gusset (p.136) and dungarees on the easy
+ALD Women's Wear has **no jumpsuit block**; ALDM ch.4 ref. 5 one-piece overalls is the written one-piece method (`mens-casual.md`). The nearest written pieces: one-piece trousers with gusset (p.136) and dungarees on the easy
 trouser (p.132). A jumpsuit must be a recorded decision (`docs/decisions.md`): which bodice block joins which trouser block,
 and the extra body length (ALD's own advice for full-body garments is extra crutch ease, p.132).

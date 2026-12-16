@@ -69,5 +69,5 @@ Gusset: rectangle, length = the hood's head curve, width 6; 0–2 = (0–1)/3, a
 ## Polo: collar and placket
 
 Polo collar (p.72 ref. 7): rectangle, length = full neck, depth = 4 × the finished fall; mark CF, fold line and roll lines; cut
-on the cross in wovens (rib or self-knit for a polo). Placket: ALD has no knit polo placket; the shirt front (p.40 ref. 6,
-strap 1.5 each side of CF) is the nearest written method. DECISION needed (`docs/decisions.md`) before a polo placket is built.
+on the cross in wovens (rib or self-knit for a polo). Placket: ALD Women's Wear has none, but ALDM ch.3 ref. 2 does (front gusset 10 × 3, placket piece 12 × 10 folded, rib collar
+and cuffs): see `mens-casual.md`. For a women's polo, using it on this block is a recorded decision (D-n).
