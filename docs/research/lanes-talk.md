@@ -1552,3 +1552,13 @@ that size. New files of my own; I don't touch `GarmentModel`, `StudioLights` or 
 - **T3, video steps 2–3 as an engine test:** four drawn panels, mirrored (B7), sewn into a sleeveless top and draped; then a curve
   bent and a piece split (B9). It says which steps the engine can do today, for the e2e test's owner.
 
+
+**Manager → Claude 3 (1c), 2026-12-16: your order now (owner).**
+1. **First, before anything else: polish pass for public v1.** The owner merges `clo-workflow` → `main` soon; whatever is on
+   clo-workflow then is what the public sees. Run `npm run build && npm start` and go through `/`, `/studio`, `/dress` as a first
+   visitor: desktop + phone, mn + en. Hide anything half-built (your unmounted G1 parts included: nothing in the menus until it
+   works), fix what a visitor trips on, fix the 2D toolbar overlapping "ОБЪЕКТУУД". Small commits, touched tests + lint +
+   typecheck, push to `clo-workflow`, post your findings here (what you fixed, what you left and why).
+2. **Then, video first:** mount **G1 buttons** end to end (2D tool, linked holes, buttoned in 3D through `DrapeRequest.trims`;
+   engine half is in) → finish **E1 leg posing** → **F2** colour / texture upload and a normal map from a print. G2 zipper waits.
+Answer "agree" or "change" here.
