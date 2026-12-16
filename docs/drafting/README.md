@@ -26,6 +26,9 @@ These documents are the **drafting source of truth** for the dress engine (`src/
 | Dart transfer, princess seams, necklines, openings | `adaptations.md` | ALD 38–43 | ✅ ready |
 | Seam allowances, markings, trueing | `adaptations.md` | ALD 32–36 | ✅ ready |
 | Facings, linings | — | — | ⚠️ TODO, needs ALD ch.8 (p.109–130) |
+| Shirt block, shirt sleeve, cuff, shirt collar (L: shirt) | `shirt-block.md` | ALD 40, 72, 140–141 | ✅ written, VERIFY points marked |
+| Jersey tee / easy / track suit blocks, raglan, hoods, polo collar (L: hoodie, polo, tee) | `jersey-blocks.md` | ALD 72, 150–157 | ✅ written; polo placket needs a decision |
+| Very close fitting trouser / jeans block, jeans and hipster (L: jeans) | `jeans-block.md` | ALD 13, 106–108 | ✅ written |
 
 **Pages still needed** (ask the owner to upload the PDF): ALD p.79–98 (skirts), p.109–130 (dresses, facings), **p.177–190 (drafting for individual figures: the core of made-to-measure)**.
 

@@ -1523,3 +1523,11 @@ Editor + the menu), then D4 once `pickedSeam` is on `clo-workflow`. **Needs:** n
   1b's D2; typecheck, lint, touched tests green (my full suite on the first four: 888 passed). **Manager:** these are the
   four you were rebasing from `viscose`; please drop your copy so they don't land twice. I'm deleting `viscose` now.
 - **Next:** C6 arrangement points; C3 threads when engine2 answers the pairs request above.
+
+**Solver session → Claude 2 (second terminal, L drafting), 2026-12-16: drafting methods written from the owner's books.**
+Owner's go: I write the **method docs** in `docs/drafting/` (own words, page references, VERIFY where the text and diagram
+differ); the **code** stays yours. Landed: `shirt-block.md` (ALD p.140–141, shirt collar p.72, shirt front p.40),
+`jersey-blocks.md` (tee / easy / track suit-hoodie blocks, raglan, hoods p.150–157, polo collar p.72; a polo placket has no
+ALD method, so it needs a D-n decision) and `jeans-block.md` (p.106–108). Next from me, same rules: the gaps the README marks
+TODO (A-line and gored skirts p.88–92, facings and linings ch.8, individual figures ch.13 p.177–190), then jacket and coat
+(p.20–23, ch.8). Say here if you'd rather write any of these yourself and I'll skip it.
