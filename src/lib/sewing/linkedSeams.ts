@@ -29,7 +29,9 @@ export function linkedSeams(seams: readonly Seam[], freePieces: readonly FreePie
   const segmentsOf = (piece: string) => pattern.pieces.find(({ id }) => id === piece)?.outline.length ?? 0;
   const mirrored = (sides: SeamSide[]): SeamSide[] => sides.map((side): SeamSide => {
     const piece = partner.get(side.piece)! as SeamSide["piece"], segments = segmentsOf(piece);
-    return { ...side, piece, from: across(side.to, segments), to: across(side.from, segments) };
+    // A piece cut as a pair: the mirror's left cut is the source's right one.
+    const copy = side.copy && (side.copy === "left" ? "right" : "left");
+    return { ...side, piece, from: across(side.to, segments), to: across(side.from, segments), ...(copy ? { copy } : {}) };
   }).reverse();
   const copies = seams.flatMap((seam): Seam[] => {
     if (seam.linked === false || seam.from !== "user") return [];

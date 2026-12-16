@@ -75,6 +75,8 @@ describe("symmetric pattern with sewing (B7)", () => {
     expect(sewn[3].a).toEqual([{ piece: "free-2", from: { segment: 2, at: 0 }, to: { segment: 2, at: 1 } }]);
     expect(sewn[3].b).toEqual([{ piece: "free-4", from: { segment: 2, at: 0 }, to: { segment: 2, at: 1 }, isBackwards: true }]);
     expect(linkedSeams(sewn, freePieces, pattern)).toHaveLength(4);
+    const onLeft = seam("left", [span("free-1", 1, { copy: "left" })], [span("free-3", 1, { copy: "left", isBackwards: true })]);
+    expect(linkedSeams([onLeft], freePieces, pattern)[1].a[0].copy).toBe("right");
   });
 
   it("the copied seam joins the mirrors' matching edges in the 3D garment, as long as the source's", () => {
