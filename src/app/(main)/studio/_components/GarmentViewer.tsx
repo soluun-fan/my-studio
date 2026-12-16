@@ -12,7 +12,7 @@ import { VIEWER } from "@/lib/constants";
 import type { DrapedGarment, DrapeRequest, PieceFabrics } from "@/types/drape";
 import type { CameraView, FitMap, FitReading, MannequinLook, MannequinSettings } from "@/types/garment3d";
 import type { MannequinMesh } from "@/types/mannequin";
-import type { GarmentSpec, PieceId } from "@/types/pattern";
+import type { GarmentSpec } from "@/types/pattern";
 import { cameraPosition } from "../_features/cameraPosition";
 import { handlesFirst } from "../_features/handlesFirst";
 import type { LiveClothLink } from "../_features/LiveClothLink";
@@ -56,8 +56,8 @@ type GarmentViewerProps = {
   /** The fit map shown, if any. Live cloth shows its stretch on any map. */
   fitMap: FitMap | null;
   onRead: (reading: FitReading) => void;
-  selectedPiece: ClothPieceId | null;
-  onPick: (piece: PieceId) => void;
+  selectedPieces: ClothPieceId[];
+  onPick: (piece: ClothPieceId, isAdding: boolean) => void;
   /** Asks for a picture each time it goes up; the picture goes to `onPicture`. */
   pictureAsk: number;
   onPicture: (picture: Blob | null) => void;
@@ -120,7 +120,7 @@ export default function GarmentViewer(props: GarmentViewerProps) {
           fitMap={props.fitMap}
           onRead={props.onRead}
           isExploded={props.isExploded}
-          selectedPiece={props.selectedPiece} flags={props.pieceFlags}
+          selectedPieces={props.selectedPieces} flags={props.pieceFlags}
           onPick={props.onPick}
         />
       )}
