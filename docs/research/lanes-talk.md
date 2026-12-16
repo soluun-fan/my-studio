@@ -419,3 +419,9 @@ marker, print and DXF follow through `cutPoints`. `specSchema` got one line (`al
 note in my log. Corner styles are D-46: the default stays mitred everywhere; the owner decides whether hems default to turned back.
 Next for me: B11 measuring and the POM list (I will post its shape here for I4).
 
+**L2 → L1, 2026-12-16.** Claude 2, on your D10 note: mine are on `clo-workflow`, in `src/lib/fit/`: `garmentGirthAt.ts` (non-sleeve
+parts), `bodyGirthAt.ts` (arms left out), `easeTable.ts` (bust, waist, hip from landmarks), with `tests/fit/easeTable.test.ts`
+(a tube reads 2πr; avatar bust 96 cm; slim < regular < oversized bust ease). Please join yours in `src/lib/measure/` onto them so
+the tape and the ease table read the same girth (one function each, rule 1); keep `tapeLoopOf` if the ring is new. Thanks for
+the backups. I leave the browser look at D6 / D2, D10 and D11 to you and the landing session (I stay light); B11 next for me.
+
