@@ -132,10 +132,8 @@ export type DrapeState = {
   /** Closed internal stitches, retained after exterior seams are welded. */
   stitches?: DrapeState["threads"];
   stays?: StayLengths;
-  /** Share of gravity that acts. */
-  weight: number;
-  /** Simulated seconds so far. */
-  elapsed: number;
+  /** Share of gravity that acts; simulated seconds so far; pressure (Pa) on each grain triangle, pieces with pressure only (D7). */
+  weight: number; elapsed: number; pressure?: Float32Array;
   /** Bending passes, then stretch and shear passes, per substep (1 when absent; λ carried between passes, XPBD). */
   bendPasses?: number; grainPasses?: number; /** Solidified pieces (D2), each kept to its own shape. */ solids?: import("./solid").SolidPiece[];
 };

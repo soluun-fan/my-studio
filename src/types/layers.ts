@@ -6,9 +6,10 @@ import type { ClothPieceId } from "./freePiece";
  * it is for meeting other cloth, e.g. a padded or quilted piece. Shrinkage (plan D6, Shrinkage Weft / Warp): the size (%, 80 … 120,
  * 100 by default) its cloth takes across and along the grain, as washed cloth shrinks or a piece is eased in. `state` (plan D2):
  * `frozen` holds still where it is but others still meet it; `off` (CLO's Deactivate) is not cloth at all while the garment drapes;
- * `solid` (CLO's Solidify) moves and lies on the body as one body, keeping the shape it had when it was made solid.
+ * `solid` (CLO's Solidify) moves and lies on the body as one body, keeping the shape it had when it was made solid. `pressurePa`
+ * (plan D7, CLO's Pressure; 0 … 50 Pa) pushes the piece out along its face, as padding does: sewn at its edges, it puffs up.
  */
-export type PieceContact = { layer?: number; thicknessMm?: number; weftPct?: number; warpPct?: number; state?: PieceState };
+export type PieceContact = { layer?: number; thicknessMm?: number; weftPct?: number; warpPct?: number; state?: PieceState; pressurePa?: number };
 export type PieceState = "frozen" | "off" | "solid";
 
 /** Contact settings of the pieces that have any; others are layer 0, no extra thickness. */

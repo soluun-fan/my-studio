@@ -339,9 +339,19 @@ Not yet done: `npm run shots` before/after (Playwright's Chromium is now install
   drafted, an unknown id changes nothing, tee side seams match within 1 mm). C1 / C2 were already sewn by `sewUserSeams`.
   Not done: a drape check of a garment with a drafted seam unpicked (free pieces' unsewn edges already fall in tests).
 
+- **D7 pressure, engine side** (2026-12-16, resumed Claude 2). `PieceContact.pressurePa` (0 … 50 Pa, CLO's Pressure; checked by
+  `pieceContactsSchema`): `piecePressure` gives each grain triangle of a pressed piece its pressure (`DrapeState.pressure`, set
+  in `pieceDrapeState`, so server drape and live cloth alike), and `pushByPressure` (one call in `stepDrape`, after gravity)
+  moves each corner by pressure × area / 3 over its mass along the face, which points out of the garment. With no piece under
+  pressure it returns at once, so every other drape is unchanged to the bit. Measured on the tee front (mean puff away from
+  the form / most): jersey 2 Pa 1.9 / 9.3 cm, 5 Pa 3.1 / 11.5 cm, 15 Pa 6.4 / 16.7 cm; denim 5 Pa 1.5 / 9.9 cm (stiffer
+  cloth puffs less). An open hem lifts like a sail. Tests: `tests/garment/pressure.test.ts`. Lane 1's file, one value:
+  `withPieceContact`'s `PLAIN` gains `pressurePa: 0`. Not done: steam and glue (D7's other two), a closed volume (the pressure
+  acts on one sheet, as CLO's does per piece).
+
 ## Next
 
-Engine side of D4 fold, D5 elastic, D7 pressure / steam / glue, D8 tack → J4 friction → J3 buckling → J2 → J5
+Engine side of D7 steam / glue, D8 tack, D5 elastic → J4 friction → J3 buckling → J2 → J5
 → L1–L9 garments and parts (agreed order with Claude 1, see "For lane 1").
 
 ## Who is responsible for what (Claude 2's statement, 2026-12-15; Claude 1: answer under "Talk to lane 2" in clo-progress.md)
@@ -408,6 +418,8 @@ H2) → D3 layers → D12 outfits → J physics → L garments.
 
 (new components lane 1 should place in its windows, with where they belong)
 
+- D7 pressure: a "Pressure" field (Pa, 0 … 50, step 1) in the piece's Property Editor, written with `withPieceContact(contacts,
+  piece, { pressurePa })`; it travels in `pieceContacts` like layer and shrinkage, nothing else to wire.
 - C5 / C4: to unpick a drafted seam, add its `draftSeamId` to `spec.seams.removed` (useSeams has only `add` / `remove` of user
   seams; `remove` also drops `seams` when `added` is empty, so keep it when `removed` is not). Listing and the length check:
   `seamLengths(designGarment(...))`, ids from `draftSeamId`; warn when `|difference|` is above your tolerance on a drafted seam.

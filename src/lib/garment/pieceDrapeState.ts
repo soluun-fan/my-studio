@@ -5,11 +5,12 @@ import type { FabricPreset } from "@/types/fabric";
 import type { GarmentDesign } from "@/types/garment";
 import type { PieceContacts } from "@/types/layers";
 import type { CutGarment } from "./cutGarment";
+import { piecePressure } from "./piecePressure";
 
 /**
  * The drape state of a sewn garment with its piece states (plan D2): frozen pieces (CLO's Freeze) held where they are, with no
  * mass to move, so they neither fall nor give, while the rest of the cloth still meets them (a seam point of a frozen piece is
- * held with it); solid pieces (CLO's Solidify) keep the shape they have at `at` (the mesh as laid, when not given) as one body.
+ * held with it); solid pieces (CLO's Solidify) keep the shape they have at `at` (the mesh as laid, when not given) as one body; pieces with pressure (D7) push out along their face.
  */
 export function pieceDrapeState(mesh: DrapeMesh, main: FabricPreset, design: GarmentDesign, cut: CutGarment, contacts?: PieceContacts, at?: Float64Array) {
   const state = createDrapeState(mesh, main);
@@ -21,5 +22,6 @@ export function pieceDrapeState(mesh: DrapeMesh, main: FabricPreset, design: Gar
   const solids = design.pieces.flatMap((piece, k) => (stateOf(k) === "solid" ? [solidPieceOf(cut.panels[k].particleOf, at ?? state.positions, state.inverseMass)] : []));
   // Always set, so the live cloth's `Object.assign` also clears solids that are solid no longer.
   state.solids = solids.length ? solids : undefined;
+  state.pressure = piecePressure(state, design, cut, contacts);
   return state;
 }

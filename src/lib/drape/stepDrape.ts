@@ -14,6 +14,7 @@ import { solveBandSeams } from "./solveBandSeams";
 import { solveConstructionStitches } from "./solveConstructionStitches";
 import { solveBandContact } from "./solveBandContact";
 import { solveSolids } from "./solveSolids";
+import { pushByPressure } from "./pushByPressure";
 
 const GRAVITY = 9.81;
 /** Hardest (m/s²) cloth is ever sped up or slowed down. */
@@ -79,6 +80,7 @@ export function stepDrape(state: DrapeState, form: ClothForm, dt: number) {
     p[i] += mx * carried; p[i + 1] += my * carried; p[i + 2] += mz * carried;
     p[i + 1] -= fall;
   }
+  pushByPressure(state, dt);
   const inverseStep = 1 / (dt * dt);
   const { grain } = state;
   const triangleCount = grain.triangles.length / 3;
