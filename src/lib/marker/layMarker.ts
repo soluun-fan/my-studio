@@ -6,6 +6,9 @@ import { rasterShape, type RasterShape } from "./rasterShape";
 
 type Candidate = { shape: RasterShape; turned: boolean; polygons: Point[][] };
 
+
+/** ALD p.36 (adaptations.md §7): manufacturers aim for ~80 %; under 65 % the layout should suggest a change. */
+const LOW_FABRIC_USE = 0.65;
 /**
  * Lays a single-ply marker for cutting (plan I5): every copy a piece needs (`markerCopies`: pairs mirrored, folds opened
  * out, grain along the fabric, shrinkage added), in three orders (biggest, longest, widest first; the shortest result kept), each where it reaches least far along the fabric and then
@@ -74,5 +77,6 @@ function layInOrder(copies: MarkerCopy[], options: MarkerOptions): Marker {
     placedArea += copy.area;
     placements.push({ pieceId: copy.pieceId, copy: copy.copy, mirrored: copy.mirrored, unfolded: copy.unfolded, turned, outline });
   }
-  return { widthCm, lengthCm, efficiency: lengthCm > 0 ? placedArea / (widthCm * lengthCm) : 0, placements, unplaced };
+  const efficiency = lengthCm > 0 ? placedArea / (widthCm * lengthCm) : 0;
+  return { widthCm, lengthCm, efficiency, isBelowBenchmark: efficiency < LOW_FABRIC_USE, placements, unplaced };
 }

@@ -303,6 +303,10 @@ Not yet done: `npm run shots` before/after (Playwright's Chromium is now install
   1e-9 mm), it sits on the dart's centre line, and the cut line's folded allowance lands on the seam's; every `/dress` test and
   check still passes.
 
+- **Source check against `docs/drafting/adaptations.md` §5–7 (2026-12-16):** `/dress` hems match ALD p.34 exactly (straight and
+  gathered 4 cm, circle 1, sleeve 2.5, bodices none); trueing rules 1, 2, 4, 5 are all in. Added `Marker.isBelowBenchmark`
+  (fabric use under 65 %, ALD p.36) with a test. Gaps in §6 (pattern information) are in lane 1's `/dress` print: sent to L1.
+
 ## Next
 
 Seams in the solver (for lane 1's C1, once the type is agreed; with it shared pen lines → seams) → J1–J5 physics

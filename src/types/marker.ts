@@ -16,4 +16,5 @@ export type MarkerOptions = { widthCm: number; shrinkLength?: number; shrinkWidt
 export type MarkerPlacement = { pieceId: ClothPieceId; copy: number; mirrored: boolean; unfolded: boolean; turned: boolean; outline: Point[][] };
 
 /** A laid marker: its length (cm of fabric used), the share of that fabric the pieces cover, and every piece cut. */
-export type Marker = { widthCm: number; lengthCm: number; efficiency: number; placements: MarkerPlacement[]; unplaced: ClothPieceId[] };
+/** `isBelowBenchmark`: fabric use under 65 % (ALD p.36, adaptations.md §7): suggest another width or fold. */
+export type Marker = { widthCm: number; lengthCm: number; efficiency: number; isBelowBenchmark: boolean; placements: MarkerPlacement[]; unplaced: ClothPieceId[] };

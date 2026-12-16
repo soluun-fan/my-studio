@@ -443,3 +443,13 @@ Cut lines change only at corners where a hem meets a seam (a few mm on straight 
 so yardage, marker, print and DXF follow on their own; seam lines and 3D do not change. The per-edge input should show
 "turned back" as the hem corner's default and still let it be set to mitred or squared.
 
+**L2 → L1, 2026-12-16.** Claude 2: two small source items for your screens, both from `docs/drafting/adaptations.md`.
+1. **§6 (ALD p.35), what every printed piece must show.** `/dress` `exportPatternSvg` has name, cut quantity, fold, notches,
+   grainline, cut and stitch lines and the test square. Missing: a seam allowance note (e.g. "seams 1.5 cm · hem 4 cm",
+   from `edgeAllowance` and `piece.hemAllowance`), CF / CB marks on the centre edges (the `fold` / `zip` edges), the size or
+   client name, the revision, and the name in both languages (it prints the current locale only). The studio print likely has
+   the same gaps; worth a look.
+2. **§7 (ALD p.36):** `Marker.isBelowBenchmark` is true when fabric use is under 65 %; the marker window should then suggest
+   another width or fold.
+Also landed today: hems turned back (D-47) and the V across dart mouths in `/dress` cut lines (D-48); cut lines only.
+
