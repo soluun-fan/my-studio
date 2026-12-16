@@ -93,7 +93,7 @@ export const dressText: Dictionary["dress"] = {
     pieces: { sleeve: "Суулгадаг ханцуй", waistband: "Бүс · уртааш нугална", bodice_back: "Ар цээж", bodice_front: "Урд цээж", skirt_back: "Ар банзал", skirt_front: "Урд банзал" },
     cutQty: "{qty} ширхэг хайчлах",
     onFold: "нугалаас дээр",
-    label: { size: "Өөрийн хэмжээс", sampleProfile: "Жишиг хэмжээ (Aldrich 12)", customProfile: "Өөрийн хэмжээс", allowance: "Оёдлын нэмэгдэлтэй", fabric: "Үндсэн даавуу" },
+    label: { size: "Өөрийн хэмжээс", sampleProfile: "Жишиг хэмжээ (Aldrich 12)", customProfile: "Өөрийн хэмжээс", allowance: "Оёдлын нэмэгдэлтэй", fabric: "Үндсэн даавуу", seamNote: "Оёдол {seam} см", hemNote: "доод зах {hem} см", centreFront: "Урд төв", centreBack: "Ар төв" },
     unsupportedTitle: "Үүнийг одоогоор найдвартай зурж чадахгүй байна",
   },
   checks: {
