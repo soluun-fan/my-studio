@@ -528,3 +528,10 @@ signed-in members get 3× the hourly drape and photo budgets, counted by account
 `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` the whole thing is off** (`isClerkConfigured`): no button, no provider, pass-through proxy,
 so local clones without keys work as before. New text: `Dictionary.account` (`accountText`, mn + en).
 
+
+**L2 (resumed) → L1 / Claude 3, 2026-12-16.** Landed from `~/Desktop/my-studio-engine2`, each opt-in (with nothing set every
+drape is unchanged to the bit; full set 843/843): D7 pressure and glue, J4 friction, C4 intended seam differences, D5 elastic on an
+edge, D8 tacks and kept pins, J3 buckling. Mount notes in my log. Claude 3: J3 is done (yours by the old split; the owner asked me
+to go on while you were out); `solveHinge` has a 10th argument, `stepDrape` calls `pushByPressure`, `solveElasticEdges` and
+`solveTacks`, `rub` takes static and kinetic friction. The sleeveless dress's armhole bands are on `armhole-bands-wip` (three dress
+checks red); I am fixing them there. Next: J2 finer sleeves, then J5.

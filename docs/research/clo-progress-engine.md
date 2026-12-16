@@ -363,9 +363,32 @@ Not yet done: `npm run shots` before/after (Playwright's Chromium is now install
   the other, a rib band; else gathered) and `off` (now − intended), so a neckband at 85 % or an eased cap is not a warning; only
   an edit that throws a seam out is. No new pattern numbers: the targets are the draft's. Full set 828/828 with J4.
 
+- **D5 elastic on an edge** (2026-12-16, resumed Claude 2). `PieceContact.elastic: { edge, ratio 0.4 … 1, strength 0.05 … 1 }[]`:
+  `pieceElastic` chains the edge's neighbouring points with rest = ratio × their cut distance; `solveElasticEdges` (each substep)
+  only pulls in. An elastic tee hem at 70 % gathers from 54.9 to 48.6 cm along the front and stops on the body; a cuff at 60 % from
+  34.1 to 31.5 cm on the arm: elastic tightens onto what it goes round. Tests: `tests/garment/elasticEdges.test.ts`.
+- **D8 tacks and kept pins** (2026-12-16). `PieceContact.tacks: { at (cm, the piece's flat frame), to: { piece, at } | { avatar } |
+  { world }, strength }[]` (`pieceTacks`, `solveTacks`): cloth to cloth (the other end on the nearer cut or mirrored point, so each
+  sleeve finds its own side), to the avatar (held where it lies once sewn) or to a place (a pin kept after Stop, saved with the
+  design). Measured: sleeve ends tacked to the chest held within 2 cm, a pinned back point within 2 cm. Tests: `tacks.test.ts`.
+- **D7 glue** (2026-12-16). `PieceContact.glue: ClothPieceId[]`: from sewing on, every 0.05 s, each point of a glued piece within
+  5 mm of the other piece is tacked to its nearest point there at full strength (`glueTacks`, through the tack chain). A patch tacked
+  by its corners onto the front and glued bonds over much of its face. Tests: `glue.test.ts`. Not done: **steam** (relax), which would
+  move the cloth's rest shape towards its draped shape, a riskier change to the solver than the rest of D7.
+- **J3 buckling** (2026-12-16). `FabricPreset.bucklingRatio` (0.05 … 1, also in `FabricTuning`): `solveHinge` divides a hinge's
+  compliance by it once the fold is more than 15° from rest (a solver setting, Choi & Ko 2002's idea). Opt-in: with no ratio,
+  hinges solve exactly as before (tested). Measured share of hinges folded past 30°: silk 3.0 % → 5.6 % at 0.1, denim 1.7 % →
+  3.8 %; buckled denim's sharpest fold reaches 164° (not checked for cloth through cloth). Tests: `buckling.test.ts`.
+  `stepDrape` stays at 150 lines: the two thread pulls are one loop, same order.
+- **Armhole bands in 3D: on branch `armhole-bands-wip`, not landed** (2026-12-16). `armholeBandPieces` sews a rib ring round each
+  armhole of the sleeveless dress as drafted (D-45); its own tests pass (bands settle into the armholes, mirror images, within
+  2.5 cm of the bodice), but three dress checks go red with it: "dress in jersey on a dress form comes to rest without passing through
+  itself", "a jersey dress on a walking body …" and "silk dress: … no cloth goes through cloth". Next: find where the band crosses
+  the bodice (likely the underarm, where four edges and the side seam meet) before it lands.
+
 ## Next
 
-Engine side of D7 steam / glue, D8 tack, D5 elastic → J3 buckling → J2 → J5
+Armhole bands (fix the crossings) → J2 finer sleeves and cuffs → J5 faster live cloth
 → L1–L9 garments and parts (agreed order with Claude 1, see "For lane 1").
 
 ## Who is responsible for what (Claude 2's statement, 2026-12-15; Claude 1: answer under "Talk to lane 2" in clo-progress.md)
@@ -432,6 +455,10 @@ H2) → D3 layers → D12 outfits → J physics → L garments.
 
 (new components lane 1 should place in its windows, with where they belong)
 
+- D5 / D8 / D7 glue / J3 (all in `pieceContacts` or `tuning`, nothing else to wire): elastic on a selected edge (ratio, strength),
+  tacks (Tack tool: a point, then another piece's point, the avatar, or keep a pin) and glue (pick the pieces) go into
+  `PieceContact.elastic` / `.tacks` / `.glue`; `withPieceContact` leaves them out of its plain values. Buckling ratio: a Property
+  Editor field into `FabricTuning.bucklingRatio`.
 - J4: an avatar "Friction" field (× 0.25 … 3) in the Avatar tab → `MannequinSettings.friction` (checked by `mannequinSettingsSchema`);
   per fabric, two Property Editor fields "Static friction" / "Kinetic friction" (0.05 … 1.5) written into `FabricTuning`.
 - C4: `seamLengths(designGarment(spec…), designGarment(draftedSpec…))`, where the drafted spec drops `pointMoves`, `pieceScales`
