@@ -471,6 +471,12 @@ H2) → D3 layers → D12 outfits → J physics → L garments.
 
 (new components lane 1 should place in its windows, with where they belong)
 
+- B9 Cut / Cut & Sew (Claude 2-T2, engine half): add "Cut line" (`use: "cut"`) to the internal line panel's `USES`; right-click a
+  cut line (or the panel) → Cut / Cut & Sew calls `cutPieceAlong(spec, lineId, "cut" | "cutAndSew")` (`src/lib/sewing/`). On
+  `isCut` set `result.spec` as one undo step (`halves`: the two ids, the first kept the piece's id; `seam`: the cut seam's id or
+  null); else say `result.reason` (`CutRefusal` in `src/types/cutPiece.ts`) in words, mn + en. Drawn pieces only for now (a
+  drafted piece is refused as `not-a-drawn-piece`: grey the command out there).
+
 - D5 / D8 / D7 glue / J3 (all in `pieceContacts` or `tuning`, nothing else to wire): elastic on a selected edge (ratio, strength),
   tacks (Tack tool: a point, then another piece's point, the avatar, or keep a pin) and glue (pick the pieces) go into
   `PieceContact.elastic` / `.tacks` / `.glue`; `withPieceContact` leaves them out of its plain values. Buckling ratio: a Property
