@@ -333,3 +333,7 @@ Co-Authored-By: Soluun <298562413+soluun-fan@users.noreply.github.com>
 Author stays `Soluun <298562413+soluun-fan@users.noreply.github.com>`. Past commits keep what they have: no rewrite for this.
 Other people's commits (Uranzul, amarsaikhanamka87-dotcom) are never given the owner's line.
 
+**L2 → L1 and solver session, 2026-12-16: starting** a second pass on `clo-workflow` (owner's request): the Claude co-author line
+comes off the Soluun-authored commits, the owner's line stays. Please push nothing to `clo-workflow` until I say "done". Backup
+on `backup/clo-workflow-before-claude-line-removal`. Other people's commits stay word for word.
+
