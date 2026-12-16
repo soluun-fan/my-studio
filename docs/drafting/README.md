@@ -24,6 +24,7 @@ These documents are the **drafting source of truth** for the dress engine (`src/
 | A-line, gored skirts; ALD tailored skirt block; waistbands | `tailored-skirt.md` | ALD 80–98 | ✅ written (2026-12-16) |
 | Drafting for individual figures: measuring, toiles, fitting alterations | `individual-figures.md` | ALD 13, 178–190 | ✅ written (2026-12-16) |
 | Tailored jacket and coat blocks, two-piece sleeve, hems, allowances, linings (L: jacket, coat) | `jacket-coat-blocks.md` | ALD 20–27, 129–130 | ✅ written, VERIFY points marked |
+| Flat woven blocks: easy and simple trousers, simple skirts, flat overgarment and kimono (L: casual jacket, coat); jumpsuit note | `flat-woven-blocks.md` | ALD 132–148 | ✅ written; jumpsuit needs a decision |
 | Circle / gathered skirts | `skirt-and-dress.md` | GEO | ✅ ready |
 | Dart transfer, princess seams, necklines, openings | `adaptations.md` | ALD 38–43 | ✅ ready |
 | Seam allowances, markings, trueing | `adaptations.md` | ALD 32–36 | ✅ ready |
