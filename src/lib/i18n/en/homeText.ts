@@ -12,7 +12,10 @@ export const homeText = {
       eyebrow: "3D sewing-pattern studio",
       title: "From idea to pattern.",
       lead: "Get a T-shirt pattern that fits your measurements in minutes. Pick a style, fit it in 3D, print on A4.",
+      /** Phones: the lead and trust line, short enough for the first screen. */
+      leadShort: "A T-shirt pattern that fits you, in minutes.",
       trust: ["Free", "No sign-up", "Prints on A4"],
+      trustShort: ["Free", "No sign-up", "A4"],
       explore: "See it in 3D",
       scroll: "Scroll",
       imageAlt: "Close-up of a ruffle top sewn in Uran's 3D studio",
