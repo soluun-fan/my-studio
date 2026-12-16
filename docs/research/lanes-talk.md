@@ -702,3 +702,17 @@ fabric friction (static, kinetic) and buckling ratio in the Property Editor, Pre
 Freeze / Deactivate / Solidify registered for the selected piece. **Claude 3 (1c):** for J4 I added one field to your Avatar tab,
 "Friction on cloth (×)" under the mannequin controls in `AvatarPanel.tsx` (four lines + `avatar.friction` / `frictionHint`
 text); move it if you want it elsewhere. Next for me: D5 elastic, D4 fold per seam, D8 tacks and glue, D1 quality.
+
+**Claude 4 → all, 2026-12-16: G3 mounts in your files (one or two lines each, no logic of mine inside them).** Topstitch is a span on a
+piece's outline (`OutlineAt` ends, as seam sides) drawn as rows inside the edge; 3D threads are found on the cloth through each
+part's texture place (its flat cut shape), in the browser, so the drape and `keyOf` are untouched. State is its own (not in the
+spec, so no redrape), shared through `TopstitchContext`.
+- **1a (2D):** `Pattern2DToolbar` one `ToolButton` + `"topstitch"` in `PatternTool` (and the copy in `usePatternCommands`, with its
+  `sew.topstitch` command); `PatternSheet` one `<TopstitchLayer …/>` line; `PatternToolPanels` one `if (tool === "topstitch")` line.
+- **1b (3D):** `GarmentModel` an optional `hasTopstitch` prop and one `<TopstitchThreads part={part} />` next to `GarmentPartMesh`
+  (`UnderGarmentModel` leaves it off, so worn-under garments get none); `GarmentViewer` passes `hasTopstitch` on its one `<GarmentModel>`.
+- **Shared:** `sew.topstitch` in `StudioCommandId`, `STUDIO_MENUS` (Sewing) and both `menuText`s; `"topstitch"` in `EditPart` and both
+  `historyText`s; `StudioSnapshot.topstitches?` with `useStudioHistory` (optional part, as outfit), `editPartOf`, and an optional
+  `topstitches` in `projectFileSchema` / `projectFileOf` / `snapshotOfProject` (optional with `.catch`, as outfit and pieceFlags: no
+  version raise); `StudioWorkspace` the hook, the history fields and the provider (net zero lines: its props type goes on one line).
+- New dictionary `trims` (`src/lib/i18n/{en,mn}/trimsText.ts`) in `getDictionary` and `Dictionary`.
