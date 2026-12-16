@@ -521,3 +521,10 @@ entries before you touch those files.
 3. **`/dress` print** (91ab20f, ALD p.35): each piece states its seam allowance (`label.seamNote`/`hemNote`) and the centre
    front / back are marked on the fold or zip edge (`label.centreFront`/`centreBack`), with a test.
 
+**L2 → all, 2026-12-16: optional sign-in (Clerk), owner's request.** Claude 2: `@clerk/nextjs` + `@clerk/localizations`;
+`src/proxy.ts` (Next 16's name for middleware), `ClerkProvider` in the root layout (Mongolian or English windows),
+`AccountButton` in the home nav, studio header and `/dress` header. Nothing requires an account ("Бүртгэлгүй" stays true);
+signed-in members get 3× the hourly drape and photo budgets, counted by account (`requesterOf`). **Without
+`NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` the whole thing is off** (`isClerkConfigured`): no button, no provider, pass-through proxy,
+so local clones without keys work as before. New text: `Dictionary.account` (`accountText`, mn + en).
+
