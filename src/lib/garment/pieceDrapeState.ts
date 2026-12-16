@@ -9,6 +9,7 @@ import { pieceElastic } from "./pieceElastic";
 import { pieceTacks } from "./pieceTacks";
 import { piecePressure } from "./piecePressure";
 import { drapeFriction } from "@/lib/drape/drapeFriction";
+import { hingeBuckling } from "@/lib/drape/hingeBuckling";
 
 /**
  * The drape state of a sewn garment with its piece states (plan D2): frozen pieces (CLO's Freeze) held where they are, with no
@@ -28,6 +29,7 @@ export function pieceDrapeState(mesh: DrapeMesh, main: FabricPreset, design: Gar
   state.pressure = piecePressure(state, design, cut, contacts);
   state.friction = drapeFriction(mesh, main, state.inverseMass.length);
   state.elastic = pieceElastic(design, cut, contacts);
+  state.hinges.buckle = hingeBuckling(mesh, main, state.hinges);
   state.tacks = pieceTacks(design, cut, at ?? state.positions, contacts);
   return state;
 }

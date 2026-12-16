@@ -113,7 +113,7 @@ export function stepDrape(state: DrapeState, form: ClothForm, dt: number) {
   const passes = state.bendPasses ?? 1;
   const held = passes > 1 ? new Float64Array(hinges.a.length) : null;
   for (let pass = 0; pass < passes; pass++) for (let h = 0; h < hinges.a.length; h++) {
-    const total = solveHinge(p, w, hinges.a[h], hinges.b[h], hinges.c[h], hinges.d[h], hinges.compliance[h] * inverseStep, (hinges.restAngle?.[h] ?? 0) * toFlat, held ? held[h] : 0);
+    const total = solveHinge(p, w, hinges.a[h], hinges.b[h], hinges.c[h], hinges.d[h], hinges.compliance[h] * inverseStep, (hinges.restAngle?.[h] ?? 0) * toFlat, held ? held[h] : 0, hinges.buckle?.[h]);
     if (held) held[h] = total;
   }
   if (state.elastic) solveElasticEdges(p, w, state.elastic);

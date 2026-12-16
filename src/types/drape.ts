@@ -82,7 +82,7 @@ export type DrapeMesh = {
 export type WornCloth = { key: string; positions: Float64Array; triangles: Uint32Array; /** Outfits (D12): cloth put on over this stays outside it, as a higher layer (D3). */ isBelow?: boolean };
 
 /** A hinge: two triangles sharing the edge (a, b), with opposite corners c and d. */
-export type DrapeHinges = { a: Uint32Array; b: Uint32Array; c: Uint32Array; d: Uint32Array; compliance: Float64Array; restAngle?: Float64Array };
+export type DrapeHinges = { a: Uint32Array; b: Uint32Array; c: Uint32Array; d: Uint32Array; compliance: Float64Array; restAngle?: Float64Array; /** Stiffness kept once buckled (J3), per hinge. */ buckle?: Float32Array };
 
 /**
  * In-plane constraints, one set per triangle (strain based dynamics, Müller et al. 2014): stretch across the grain

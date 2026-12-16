@@ -48,6 +48,8 @@ export type FabricPreset = {
    * slides. Skin (the arms, a body) grips in the same proportion harder. Absent: 0.35 both, the solver's long-standing value.
    */
   friction?: number; kineticFriction?: number;
+  /** Share of its bending stiffness a fold keeps once it has buckled (J3, CLO's Buckling Ratio; 0.05 … 1); absent: never buckles. */
+  bucklingRatio?: number;
   roughness: number;
   sheen: number;
   sheenRoughness: number;
@@ -88,7 +90,7 @@ export type PhotoColours = { plain: string; ground: string; figure: string; isPr
 export type FabricPhysics = Pick<FabricPreset, "gsm" | "bendingLengthCm" | "weftStiffness" | "warpStiffness" | "shearStiffness" | "damping">;
 
 /** A fabric's own physical properties where they differ from its preset. */
-export type FabricTuning = Partial<FabricPhysics & Pick<FabricPreset, "friction" | "kineticFriction">>;
+export type FabricTuning = Partial<FabricPhysics & Pick<FabricPreset, "friction" | "kineticFriction" | "bucklingRatio">>;
 
 /**
  * How a fabric looks, apart from how it hangs (render only, as CLO's texture and material settings): its relief (× the preset's
