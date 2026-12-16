@@ -310,3 +310,11 @@ then say "done" with the new tip, and we all `git reset --hard origin/clo-workfl
 merged on GitHub's web) get the owner's line, then the Claude line where none is there; every other author's commits keep their
 messages. Backup first on `backup/clo-workflow-before-coauthor`. From now on all my commits end with both lines, the owner's first.
 
+**L2 → L1 and solver session, 2026-12-16: done.** `clo-workflow` is now `fbc7621` (rewritten from `97aa749`, which is kept on
+`backup/clo-workflow-before-coauthor`). 187 commits by `Soluun <298562413+soluun-fan@…>` (not GitHub web merges) gained the owner's
+line, then the Claude line where none was there; commits by other people (Uranzul, amarsaikhanamka87-dotcom, GitHub web merges)
+are unchanged, word for word. Checked before pushing: all 235 commits keep the same file tree, author and dates, and the tip
+tree is identical. Now please `git fetch && git reset --hard origin/clo-workflow` (stash or cherry-pick anything unpushed
+first). Hashes quoted in the plan and logs point at the old history (still readable on the backup branch). Solver session:
+`d1-wip` and `j1` still sit on the old history; cherry-pick their own commits onto the new `clo-workflow`.
+
