@@ -17,26 +17,26 @@ const frontAt = design.pieces.findIndex((piece) => piece.pieceId === "front");
 const { points, particleOf } = cut.panels[frontAt];
 const ys = points.map(({ y }) => y), xs = points.map(({ x }) => x);
 /** A wide spot over the front's hem, shrinking it to 85 %. */
-const hemSpot: SteamSpot = { at: { x: (Math.min(...xs) + Math.max(...xs)) / 2, y: Math.max(...ys) }, radius: 0.3, percent: 85, hardness: 0.6 };
+const hemSpot: SteamSpot = { at: { x: ((Math.min(...xs) + Math.max(...xs)) / 2) * 100, y: Math.max(...ys) * 100 }, radius: 30, percent: 85, hardness: 0.6 };
 
 describe("Steam (plan D7, CLO's Steam brush)", () => {
   it("shrinks in full inside its hard part, fades to nothing at its edge, and multiplies where spots overlap", () => {
-    const spot: SteamSpot = { at: { x: 0, y: 0 }, radius: 0.1, percent: 80, hardness: 0.5 };
-    expect(steamShare([spot], { x: 0.03, y: 0 })).toBeCloseTo(0.8, 12);
-    expect(steamShare([spot], { x: 0.075, y: 0 })).toBeCloseTo(0.9, 12);
-    expect(steamShare([spot], { x: 0.1, y: 0 })).toBe(1);
+    const spot: SteamSpot = { at: { x: 0, y: 0 }, radius: 10, percent: 80, hardness: 0.5 };
+    expect(steamShare([spot], { x: 3, y: 0 })).toBeCloseTo(0.8, 12);
+    expect(steamShare([spot], { x: 7.5, y: 0 })).toBeCloseTo(0.9, 12);
+    expect(steamShare([spot], { x: 10, y: 0 })).toBe(1);
     expect(steamShare([spot, { ...spot, percent: 110 }], { x: 0, y: 0 })).toBeCloseTo(0.88, 12);
   });
 
   it("is checked in the drape request", () => {
     expect(pieceContactsSchema.safeParse({ front: { steam: [hemSpot] } }).success).toBe(true);
     expect(pieceContactsSchema.safeParse({ front: { steam: [{ ...hemSpot, percent: 60 }] } }).success).toBe(false);
-    expect(pieceContactsSchema.safeParse({ front: { steam: [{ ...hemSpot, radius: 2 }] } }).success).toBe(false);
+    expect(pieceContactsSchema.safeParse({ front: { steam: [{ ...hemSpot, radius: 80 }] } }).success).toBe(false);
   });
 
   it("leaves the rest shape as cut, to the bit, where it is not steamed", () => {
     const plain = pieceSlots(design, cut, FABRIC_PRESETS.jersey).corners!;
-    const elsewhere = pieceSlots(design, cut, FABRIC_PRESETS.jersey, undefined, { front: { steam: [{ ...hemSpot, at: { x: 9, y: 9 } }] } }).corners!;
+    const elsewhere = pieceSlots(design, cut, FABRIC_PRESETS.jersey, undefined, { front: { steam: [{ ...hemSpot, at: { x: 900, y: 900 } }] } }).corners!;
     expect(Array.from(elsewhere)).toEqual(Array.from(plain));
     const steamed = pieceSlots(design, cut, FABRIC_PRESETS.jersey, undefined, { front: { steam: [hemSpot] } }).corners!;
     expect(Array.from(steamed)).not.toEqual(Array.from(plain));

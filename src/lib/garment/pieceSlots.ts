@@ -36,7 +36,7 @@ export function pieceSlots(design: GarmentDesign, cut: CutGarment, main: FabricP
     for (let t = 0; t < panel.triangles.length; t += 3) {
       // Steam (D7) scales each triangle's own rest shape by the share at its middle: the triangles' corners are kept apart.
       const [a, b, c] = [0, 1, 2].map((corner) => panel.points[panel.triangles[t + corner]]);
-      const share = steam?.length ? steamShare(steam, { x: (a.x + b.x + c.x) / 3, y: (a.y + b.y + c.y) / 3 }) : 1;
+      const share = steam?.length ? steamShare(steam, { x: ((a.x + b.x + c.x) / 3) * 100, y: ((a.y + b.y + c.y) / 3) * 100 }) : 1;
       for (const point of [a, b, c]) corners.push(share === 1 ? point.x * gather * weft : point.x * gather * weft * share, share === 1 ? point.y * warp : point.y * warp * share);
     }
   });
