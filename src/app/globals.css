@@ -172,6 +172,9 @@
 /* Home: the first screen's picture drifts in slowly, as a stand-in for the film that will replace it. */
 @keyframes landing-hero-drift { from { transform: scale(1.6); } to { transform: scale(1.4); } }
 .landing-hero-zoom { animation: landing-hero-drift 14s cubic-bezier(0.2, 0.6, 0.2, 1) both; }
+/* Phones show the whole figure unscaled: only a slight settle. */
+@keyframes landing-hero-drift-phone { from { transform: scale(1.08); } to { transform: none; } }
+@media (width < 48rem) { .landing-hero-zoom { animation-name: landing-hero-drift-phone; } }
 @media (prefers-reduced-motion: reduce) { .landing-hero-zoom { animation: none; } }
 
 /* Home: blocks rise into place once scrolled into view (`Reveal`); still for anyone who asks for less motion. */
