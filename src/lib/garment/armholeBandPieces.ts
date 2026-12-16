@@ -36,7 +36,14 @@ export function armholeBandPieces(pattern: DraftedPattern, { arms }: Mannequin, 
       // Its start (the underarm) on the inside of the arm.
       placement: { round: side === 1 ? "armLeft" : "armRight", turn: Math.PI, at: { x: 0, y: 0 }, y, across: 1 },
     }, banded);
-    pieces.push(band.piece);
+    // On an arm, pattern y runs down it (a sleeve's hem hangs below its cap), but a band stands towards −y (up, off a neckline):
+    // mirrored, its free edge stands out down the arm instead of into the bodice.
+    const flip = ({ x, y: down }: { x: number; y: number }) => ({ x, y: -down });
+    pieces.push({
+      ...band.piece,
+      edges: band.piece.edges.map((edge) => ({ ...edge, points: edge.points.map(flip) })),
+      lines: band.piece.lines?.map((line) => ({ ...line, points: line.points.map(flip) })),
+    });
     seams.push(...band.seams);
   }
   return { pieces, seams };
