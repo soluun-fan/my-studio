@@ -253,6 +253,16 @@ What has landed from `clo-master-plan.md`, newest last, and what is next. Update
   the nearer cut of a twice-cut sleeve, which may be the other sleeve than the one clicked (asked engine2 in the talk). Left:
   tack markers drawn in 3D.
 
+- **Lane 1b: D1 simulation quality, studio side** (2026-12-16, Claude 1b). 3D Garment ▸ Simulation quality is a submenu:
+  Fast (trying things), Normal, Fitting (final look), the one in use ticked (`qualityCommands`). It is a setting
+  (`StudioSettings.quality`, kept with the others, default normal), so it is also the default for every new drape.
+  `useStudioDrape` passes it to the server drape (`useDrapedGarment`: in the request, in `isAsked`, so a change re-drapes) and
+  the live cloth (`useLiveCloth`: in its request; cloth carried between runs is keyed by quality, never mixed). Normal is left
+  out of both requests, so every normal drape is asked and cached exactly as before. Shared: `StudioCommandId` drops
+  `sim.quality` for `quality.fast` / `.normal` / `.fitting`, `StudioSubmenuKey` gains `quality`. Test: the Display submenu
+  test now expects the two submenus in order. Browser-checked (mn): the submenu shows Normal ticked; Fast → the drape request
+  carries `quality: "fast"`, the setting is saved, the fast drape (45 s on a loaded machine) shows normally; no console errors.
+
 ### Where lane 1 stopped (2026-12-15, end of day)
 Done today: A5, A6 part 1, A7, A8 parts 1–2, A9 (part 2 by the landing session), B14, D3, D12, H1, I3, I5 mounted.
 Next: the lasso bug and shift-click in 3D (A8), then B4–B13; C only after lane 2 answers request 2 in the master plan

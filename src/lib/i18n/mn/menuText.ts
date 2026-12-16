@@ -6,7 +6,7 @@ export const menuText: Dictionary["menus"] = {
     pattern2d: "2D эсгүүр", garment3d: "3D хувцас", avatar: "Аватар", materials: "Материал", sewing: "Оёдол",
     render: "Дүрслэл", animation: "Хөдөлгөөн", settings: "Тохиргоо", help: "Тусламж",
   },
-  submenus: { display: "Харагдац" },
+  submenus: { display: "Харагдац", quality: "Симуляцын чанар" },
   commands: {
     "tool.select": "Хэсэг сонгох", "tool.edit": "Эсгүүр засах (цэг)", "points.reset": "Зөөсөн цэгүүдийг буцаах",
     "pattern.dimensions": "Хэмжээ харуулах", "pattern.zoomIn": "Томруулах", "pattern.zoomOut": "Жижигрүүлэх", "pattern.zoomFit": "Цонхонд багтаах",
@@ -20,7 +20,7 @@ export const menuText: Dictionary["menus"] = {
     "piece.pasteMirror": "Толин тусгалаар буулгах", "piece.duplicate": "Хэсгийг давхардуулах", "piece.delete": "Зурсан хэсгийг устгах",
     "sim.toggle": "Амьдаар оёх / зогсоох", "tool.move": "Сонгох / зөөх", "tool.pin": "Хадаас", "pins.remove": "Хадаас авах",
     "view.detail": "Даавууг ойроос", "view.explode": "Хэсгүүдийг салгах", "view.front": "Урдаас", "view.side": "Хажуугаас", "view.back": "Арааас",
-    "sim.quality": "Симуляцын чанар", "piece.freeze": "Хөлдөөх", "piece.deactivate": "Идэвхгүй болгох", "piece.solidify": "Хатууруулах",
+    "quality.fast": "Хурдан (туршихад)", "quality.normal": "Энгийн", "quality.fitting": "Нарийн (эцсийн харагдац)", "piece.freeze": "Хөлдөөх", "piece.deactivate": "Идэвхгүй болгох", "piece.solidify": "Хатууруулах",
     "piece.strengthen": "Бэхжүүлэх", "piece.hide": "Хэсэг нуух", "piece.layer": "Давхарга", "tool.foldArrange": "Нугалж байрлуулах",
     "tool.tack": "Түр холбох", "garment.measure": "Хэмжих тууз (3D)", "garment.ease": "Чөлөөний хүснэгт…", "arrange.reset": "3D байрлалыг буцаах",
     "tool.pen3d": "3D үзэг (аватар дээр зурах)", "pen.flatten": "Үзгийн хэсгийг дэлгэх",
