@@ -21,7 +21,7 @@ These documents are the **drafting source of truth** for the dress engine (`src/
 | Sleeveless armhole | `sleeve.md` | ALD 28 | ✅ ready |
 | Dress blocks (one-piece, waist-seam) | `skirt-and-dress.md` | ALD 30 | ✅ ready |
 | Straight skirt | `skirt-and-dress.md` | SW 14–19 | ✅ ready (SW method; replace with ALD ch.6 when available) |
-| A-line, six-gore skirts | `skirt-and-dress.md` | — | ⚠️ **TODO(pattern-maker)**, needs ALD ch.6 (p.79–98) |
+| A-line, gored skirts; ALD tailored skirt block; waistbands | `tailored-skirt.md` | ALD 80–98 | ✅ written (2026-12-16) |
 | Circle / gathered skirts | `skirt-and-dress.md` | GEO | ✅ ready |
 | Dart transfer, princess seams, necklines, openings | `adaptations.md` | ALD 38–43 | ✅ ready |
 | Seam allowances, markings, trueing | `adaptations.md` | ALD 32–36 | ✅ ready |

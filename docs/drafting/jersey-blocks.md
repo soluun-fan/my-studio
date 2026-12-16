@@ -4,6 +4,8 @@
 p.72 ref. 7 (polo collar), p.40 ref. 6 (placket). Restated in our own words; book point numbers kept as IDs. Flat cutting, no
 darts. For knits only: the dress engine refuses knits (SPEC §2.3), so these belong to the tee studio (`src/lib/pattern`).
 
+The menswear tee (ALDM ch.2) is in `knit-tee.md`; this file is the women's draft.
+
 One draft, three fittings. Values are written **basic (easy) (track suit)**:
 1. basic tee: body measurements, no ease;
 2. easy tee / top / dress: 2 cm ease (the book's illustration);
