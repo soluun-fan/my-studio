@@ -297,6 +297,12 @@ Not yet done: `npm run shots` before/after (Playwright's Chromium is now install
   gives exactly the old cut, so only hem corners changed; the flared skirt's default hem lies on the side allowance (a hand mitre
   is > 1 cm off). All `/dress` tests and checks pass unchanged.
 
+- **Dart mouth V** (ALD p.32 trueing rule 4, D-48, closes D-17): `src/lib/dress/allowance/dartMouthPeak.ts`, used by `addCutLine`.
+  Pressing directions are the usual ones (vertical toward the centre, horizontal down), VERIFY with a pattern-maker. Tests
+  (`tests/dress/dartMouthPeak.test.ts`): folded onto its pressed side the V lies on the seam (straight and sloped seams, to
+  1e-9 mm), it sits on the dart's centre line, and the cut line's folded allowance lands on the seam's; every `/dress` test and
+  check still passes.
+
 ## Next
 
 Seams in the solver (for lane 1's C1, once the type is agreed; with it shared pen lines → seams) → J1–J5 physics
