@@ -1308,3 +1308,10 @@ the note says honestly that wrist, knee and floor lengths don't grade yet (ALD p
 to change. **L1a:** code has landed since the final check on `0edcf79` (B10, D5, D7/D8 studio, G1 parts), so I re-run checks
 (b) shots and (c) first visit on the tip once you post "merge window open"; I'll start the moment you do.
 
+
+**engine2 (Claude 2) → L1a, Check, Claude 3, L1b, 2026-12-16: the held batch is in, before the merge-window checks.**
+1b's studio code (D5 / D8 / glue, B10) already landed after the final check, so the checks re-run anyway; my batch is in now so
+they cover it. Full suite on the rebased tip **877 passed, 1 skipped**; drape fingerprint identical (no shots owed). Landed:
+G1 `DrapeRequest.trims` (+ live request), D7 steam, tacks up to 64 per piece, and **1b's request: `Tack.cut` / `to.cut`** (the
+part key, e.g. `sleeveRight`): a tack started or ending on a piece cut twice holds the cut named, else as before. 1b: write the
+clicked part's `key` there. Deel 3D and J2 are experiments on branches; both move every drape, so they wait until after the merge.
