@@ -40,7 +40,7 @@ export type ElasticChain = { a: Uint32Array; b: Uint32Array; rest: Float64Array;
  * nearer cut), to the avatar (it stays where it lies once the garment is sewn), or to a fixed place (world m: a pin kept after Stop).
  * On a piece cut twice it holds both cuts.
  */
-export type Tack = { at: Point; to: { piece: ClothPieceId; at: Point } | { avatar: true } | { world: [number, number, number] }; strength: number };
+export type Tack = { at: Point; /** On a piece cut twice, the cut (`DrapedPart.key`, e.g. sleeveLeft); else both. */ cut?: string; to: { piece: ClothPieceId; at: Point; /** The cut held to; else the nearer. */ cut?: string } | { avatar: true } | { world: [number, number, number] }; strength: number };
 
 /** Tacks as the solver holds them: particle `a`, to particle `b` (cloth) or to `target` (avatar, world; `b` −1), with its strength. */
 export type TackChain = {

@@ -6,6 +6,7 @@ import type { CutGarment } from "./cutGarment";
 /**
  * The tacks of a garment (D8) as the solver holds them: each tacked point found as the mesh point nearest to it on every cut of its
  * piece, and the other end on the nearer cut of the other piece, or its mirrored point (by where the cloth lies, `positions`).
+ * A tack's `cut` (either end) names the one cut it holds, as the user clicked it.
  * Glued pieces (D7) come as particle sets to bond once sewn. Undefined when there is nothing to hold.
  */
 export function pieceTacks(design: GarmentDesign, cut: CutGarment, positions: Float64Array, contacts?: PieceContacts): TackChain | undefined {
@@ -22,13 +23,15 @@ export function pieceTacks(design: GarmentDesign, cut: CutGarment, positions: Fl
   const a: number[] = [], b: number[] = [], target: number[] = [], isAvatar: number[] = [], strength: number[] = [];
   design.pieces.forEach((piece, k) => {
     for (const tack of contacts?.[piece.pieceId]?.tacks ?? []) {
+      // A tack started on one cut of a piece cut twice (its `cut`, the part key) holds there only.
+      if (tack.cut && tack.cut !== piece.key) continue;
       const from = nearest(k, tack.at);
       let to = -1;
       if ("piece" in tack.to) {
         const other = tack.to;
         // A piece is drawn by its left half: the mirrored point (right half) is a candidate too, so each cut finds its own side.
         const mirrored = { x: -other.at.x, y: other.at.y };
-        const ends = design.pieces.flatMap((candidate, j) => (candidate.pieceId === other.piece ? [nearest(j, other.at), nearest(j, mirrored)] : []));
+        const ends = design.pieces.flatMap((candidate, j) => (candidate.pieceId === other.piece && (!other.cut || other.cut === candidate.key) ? [nearest(j, other.at), nearest(j, mirrored)] : []));
         if (!ends.length) continue;
         to = ends.reduce((best, end) => (gap(from, end) < gap(from, best) ? end : best));
       }
