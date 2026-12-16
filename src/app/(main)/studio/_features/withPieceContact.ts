@@ -6,11 +6,11 @@ const PLAIN: Required<Omit<PieceContact, "state" | "elastic" | "tacks" | "glue">
 
 /**
  * The pieces' simulation settings with one piece's `change` merged in (layer, thickness, shrinkage, state). A setting back at its
- * plain value is left out, and so is a piece with none left, so a garment with nothing set sends nothing.
+ * plain value (or an empty list of elastic edges, tacks or glue) is left out, and so is a piece with none left, so a garment with nothing set sends nothing.
  */
 export function withPieceContact(contacts: PieceContacts, piece: ClothPieceId, change: PieceContact): PieceContacts {
   const merged: PieceContact = { ...contacts[piece], ...change };
-  const kept = Object.fromEntries(Object.entries(merged).filter(([key, value]) => value !== undefined && PLAIN[key as keyof typeof PLAIN] !== value));
+  const kept = Object.fromEntries(Object.entries(merged).filter(([key, value]) => value !== undefined && PLAIN[key as keyof typeof PLAIN] !== value && !(Array.isArray(value) && value.length === 0)));
   const next = { ...contacts };
   if (Object.keys(kept).length === 0) delete next[piece];
   else next[piece] = kept as PieceContact;
