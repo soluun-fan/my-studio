@@ -223,6 +223,22 @@ What has landed from `clo-master-plan.md`, newest last, and what is next. Update
   `pieceContacts.back`; drapes answer 200; the menu ticks Solidify, Freeze from the menu switches it, Cmd+Z goes back; avatar
   × 2 → `mannequin.friction`. Left from D2: Strengthen; from D7: steam (engine), glue UI (with D8 tacks).
 
+- **Lane 1b: D5 elastic on an edge, studio side** (2026-12-16, Claude 1b). The selected piece's Simulation properties list its
+  edges as the 3D garment names them (`usePieceEdgeNames`: the garment's own `designGarment` on the cached avatar from
+  `fetchMannequin`, so the names are always the solver's: `sideLeft`, `armholeTopLeft`, `hem`, a drawn piece's `s1` …), read as
+  words (`edgeLabel`: "Armhole, upper, left"). Tick an edge, then set "Drawn in to" (40 … 100 % of its length, starting at 80) and
+  "Firmness" (5 … 100 %, starting at 50): `PieceContact.elastic` (`PieceElasticList`). `withPieceContact` now drops an empty
+  elastic / tacks / glue list. Tests: `tests/studio/edgeLabel.test.ts`. Browser-checked (mn): FRONT lists 11 edges; Hem at 70 %
+  is saved as `front.elastic` and the server drape answers 200. The gather is slight from the front, as lane 2 measured
+  (54.9 → 48.6 cm across the front at 70 %).
+- **Lane 1b: B10 size picker on `/dress`** (2026-12-16, built by a Claude 1b helper, reviewed and checked by 1b). "Standard size"
+  above the measurements: `gradeDress`'s sizes 8, 12, 16, 20, 24 (D-44; 10–22 are left out, not interpolated). A size fills the
+  form with its chart measurements in one undo step and the pattern redrafts. The picker reads the size back from the
+  measurements, so a hand edit shows "Custom" and nothing new is saved (no schema change). The note under it repeats D-44's
+  limit (wrist and skirt lengths stay at size 12's). A pattern piece's size label reads "Size 16 (Aldrich p.13)". Tests:
+  `tests/dress/sizePicker.test.ts` (each size drafts as `gradeDress` does, a hand edit reads custom). Browser-checked (mn):
+  size 16 → bust 88 → 96, waist 68 → 80; editing bust to 97 and applying → "Custom"; no console errors.
+
 ### Where lane 1 stopped (2026-12-15, end of day)
 Done today: A5, A6 part 1, A7, A8 parts 1–2, A9 (part 2 by the landing session), B14, D3, D12, H1, I3, I5 mounted.
 Next: the lasso bug and shift-click in 3D (A8), then B4–B13; C only after lane 2 answers request 2 in the master plan

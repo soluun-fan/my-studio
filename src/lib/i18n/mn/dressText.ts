@@ -58,9 +58,7 @@ export const dressText: Dictionary["dress"] = {
       allowance: "Нэмэгдэл",
       partner: "Оёгдох ирмэг",
       difference: "Зөрүү",
-      unitCm: "см",
-    unitMm: "мм",
-    unitCm2: "см²",
+      unitCm: "см", unitMm: "мм", unitCm2: "см²",
     hoverHint: "Зурган дээрх ирмэг дээр очиход түүнтэй оёгдох ирмэг тодорно.",
     },
     context: { focus: "Хэсэг рүү томруулах", hide: "Хэсгийг нуух", select: "Сонгох", showAll: "Бүх хэсгийг харуулах" },
@@ -93,7 +91,7 @@ export const dressText: Dictionary["dress"] = {
     pieces: { sleeve: "Суулгадаг ханцуй", waistband: "Бүс · уртааш нугална", bodice_back: "Ар цээж", bodice_front: "Урд цээж", skirt_back: "Ар банзал", skirt_front: "Урд банзал" },
     cutQty: "{qty} ширхэг хайчлах",
     onFold: "нугалаас дээр",
-    label: { size: "Өөрийн хэмжээс", sampleProfile: "Жишиг хэмжээ (Aldrich 12)", customProfile: "Өөрийн хэмжээс", allowance: "Оёдлын нэмэгдэлтэй", fabric: "Үндсэн даавуу", seamNote: "Оёдол {seam} см", hemNote: "доод зах {hem} см", centreFront: "Урд төв", centreBack: "Ар төв" },
+    label: { size: "Өөрийн хэмжээс", sampleProfile: "Жишиг хэмжээ (Aldrich 12)", customProfile: "Өөрийн хэмжээс", chartSize: "Хэмжээ {size} (Aldrich х.13)", allowance: "Оёдлын нэмэгдэлтэй", fabric: "Үндсэн даавуу", seamNote: "Оёдол {seam} см", hemNote: "доод зах {hem} см", centreFront: "Урд төв", centreBack: "Ар төв" },
     unsupportedTitle: "Үүнийг одоогоор найдвартай зурж чадахгүй байна",
   },
   checks: {
@@ -142,6 +140,7 @@ export const dressText: Dictionary["dress"] = {
       armscyeDepth: "Суганы гүн",
       waistToHip: "Бэлхүүснээс ташаа хүртэл",
     },
+    sizes: { label: "Стандарт хэмжээ", custom: "Өөрийн хэмжээс", option: "Хэмжээ {size}", refused: "Хэмжээ {size} (зурах боломжгүй)", note: "Aldrich-ийн х.13 хүснэгт: 8, 12, 16, 20, 24 хэмжээ. Хэмжээ сонговол доорх хэмжээсийг солино; аль нэгийг гараар өөрчилбөл өөрийн хэмжээс болно. Бугуй, бэлхүүснээс өвдөг, бэлхүүснээс шал хүртэлх урт бүх хэмжээнд 12-ынх хэвээр тул банзалны урт, ханцуйн үзүүр одоогоор размераар өөрчлөгдөхгүй." },
   },
   verify: {
     title: "Мэргэжлийн эсгүүрчин хараахан шалгаагүй",
