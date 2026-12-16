@@ -3,6 +3,7 @@
 import { Check } from "lucide-react";
 import { useEffect, useState } from "react";
 import type { MenuSpec } from "@/types/workspace";
+import MenuSubmenu from "./MenuSubmenu";
 
 /** One menu of the menu bar: opens on click, closes on outside click, Escape or after choosing an item. */
 export default function MenuDropdown({ menu }: { menu: MenuSpec }) {
@@ -36,7 +37,7 @@ export default function MenuDropdown({ menu }: { menu: MenuSpec }) {
       </button>
       {isOpen && (
         <ul role="menu" className="absolute top-full left-0 z-50 mt-1 min-w-56 rounded-md border border-line-strong bg-surface py-1 shadow-2xl shadow-black/40">
-          {menu.items.map((item) => (
+          {menu.items.map((item) => item.submenu ? <MenuSubmenu key={item.label} item={{ ...item, submenu: item.submenu }} onChoose={() => setIsOpen(false)} /> : (
             <li key={item.label} role="none" className={item.separatorBefore ? "mt-1 border-t border-line pt-1" : ""}>
               <button
                 type="button"

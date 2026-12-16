@@ -1,4 +1,7 @@
-import type { StudioMenuEntry, StudioMenuKey } from "@/types/studioCommands";
+import type { StudioCommandId, StudioMenuEntry, StudioMenuKey } from "@/types/studioCommands";
+
+/** What the 3D window shows (CLO's 3D Garment › Display): render only, never the simulation. */
+const DISPLAY: StudioCommandId[] = ["display.outlines", "display.seams", "display.stitches", "display.internalLines", "display.mesh", "display.avatar", "display.xray"];
 
 /**
  * The studio's menus after File and Edit, laid out as CLO's: every command, with its shortcut. A command no window has
@@ -26,7 +29,8 @@ export const STUDIO_MENUS: { key: StudioMenuKey; entries: StudioMenuEntry[] }[] 
     { id: "piece.freeze", separatorBefore: true }, { id: "piece.deactivate" }, { id: "piece.solidify" }, { id: "piece.strengthen" },
     { id: "piece.hide" }, { id: "piece.layer" },
     { id: "view.front", shortcut: "1", separatorBefore: true }, { id: "view.side", shortcut: "3" }, { id: "view.back", shortcut: "2" },
-    { id: "view.detail" }, { id: "view.explode" }, { id: "display.xray" }, { id: "display.mesh" },
+    { id: "view.detail" }, { id: "view.explode" },
+    ...DISPLAY.map((id, k): StudioMenuEntry => ({ id, submenu: "display", separatorBefore: k === 0 })),
   ] },
   { key: "avatar", entries: [
     { id: "tool.pose", shortcut: "E" }, { id: "avatar.legPose" }, { id: "avatar.savePose" },

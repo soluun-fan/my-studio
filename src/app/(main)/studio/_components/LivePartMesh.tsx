@@ -3,6 +3,7 @@ import type { FabricPreset, FabricTextures } from "@/types/fabric";
 import type { LivePart } from "@/types/live";
 import type { LiveClothLink } from "../_features/LiveClothLink";
 import { useLiveGeometry } from "../_features/useLiveGeometry";
+import ClothDisplayLines from "./ClothDisplayLines";
 import ClothMaterial from "./ClothMaterial";
 import TightnessMaterial from "./TightnessMaterial";
 
@@ -17,13 +18,16 @@ type LivePartMeshProps = {
   onGrab: (event: ThreeEvent<PointerEvent>, first: number) => void;
 };
 
-/** One piece of live cloth, which can be taken hold of. */
+/** One piece of live cloth, which can be taken hold of, with what 3D Garment › Display draws over it. */
 export default function LivePartMesh({ link, part, fabric, textures, textureScale, isTightnessShown, onGrab }: LivePartMeshProps) {
   const geometry = useLiveGeometry(link, part);
   const point = (cursor: string) => () => { if (document.body.style.cursor !== "grabbing") document.body.style.cursor = cursor; };
   return (
-    <mesh geometry={geometry} frustumCulled={false} castShadow receiveShadow onPointerDown={(event) => onGrab(event, part.first)} onPointerOver={point("grab")} onPointerOut={point("")}>
-      {isTightnessShown ? <TightnessMaterial /> : <ClothMaterial fabric={fabric} textures={textures} textureScale={textureScale} isBand={part.finish === "band"} />}
-    </mesh>
+    <>
+      <mesh geometry={geometry} frustumCulled={false} castShadow receiveShadow onPointerDown={(event) => onGrab(event, part.first)} onPointerOver={point("grab")} onPointerOut={point("")}>
+        {isTightnessShown ? <TightnessMaterial /> : <ClothMaterial fabric={fabric} textures={textures} textureScale={textureScale} isBand={part.finish === "band"} />}
+      </mesh>
+      <ClothDisplayLines geometry={geometry} hex={textures.hex} />
+    </>
   );
 }

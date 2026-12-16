@@ -3,6 +3,7 @@ import ToolButton from "@/components/workspace/ToolButton";
 import ToolDivider from "@/components/workspace/ToolDivider";
 import { useDictionary } from "@/lib/i18n/useDictionary";
 import type { TapeMeasure } from "@/types/tape";
+import DisplayMenu from "./DisplayMenu";
 import WindowToolbar from "./WindowToolbar";
 
 type Garment3DToolbarProps = {
@@ -22,7 +23,7 @@ type Garment3DToolbarProps = {
   tape: Pick<TapeMeasure, "isOn" | "isAvailable" | "toggle">;
 };
 
-/** The 3D window's tools, as CLO's: simulate, then what the hand does to the cloth (pull it, or pin it), then remove pins; posing the avatar; and the tape measure. */
+/** The 3D window's tools, as CLO's: simulate, then what the hand does to the cloth (pull it, or pin it), then remove pins; posing the avatar; the 3D pen, the tape measure, and what the window shows (Display). */
 export default function Garment3DToolbar(props: Garment3DToolbarProps) {
   const { toolbar: t, pen: { tool: pen } } = useDictionary();
   const hint = (label: string) => (props.isRunning ? label : `${label} · ${t.needsSimulate}`);
@@ -59,6 +60,8 @@ export default function Garment3DToolbar(props: Garment3DToolbarProps) {
       <ToolButton label={props.tape.isAvailable ? t.tape : t.tapeNeedsGarment} isActive={props.tape.isOn} disabled={!props.tape.isAvailable} onClick={props.tape.toggle}>
         <Ruler className="size-4" aria-hidden />
       </ToolButton>
+      <ToolDivider />
+      <DisplayMenu />
     </WindowToolbar>
   );
 }

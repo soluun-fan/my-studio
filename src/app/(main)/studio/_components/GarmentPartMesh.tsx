@@ -9,6 +9,7 @@ import { fitMapShares } from "../_features/fitMapShares";
 import { fitReadingOf } from "../_features/fitReadingOf";
 import { nearestCorner } from "../_features/nearestCorner";
 import { useTightnessColors } from "../_features/useTightnessColors";
+import ClothDisplayLines from "./ClothDisplayLines";
 import ClothMaterial from "./ClothMaterial";
 import TightnessMaterial from "./TightnessMaterial";
 
@@ -80,6 +81,7 @@ export default function GarmentPartMesh({ part, fabric, textures, textureScale, 
             and showed through the inside of the shirt (neck, sleeves, hem) as dark patches. */}
         {outline && <Outlines angle={0} thickness={outline.metres} color={outline.color} />}
       </mesh>
+      <ClothDisplayLines geometry={part.geometry} hex={fabricHex} />
       <group userData={{ showWhen: "sewn" }}>
         {part.stitches.map((points, index) => (
           <Line key={index} points={points} color={thread} lineWidth={0.8} dashed dashSize={0.003} gapSize={0.0012} polygonOffset polygonOffsetUnits={THREAD_OFFSET} />

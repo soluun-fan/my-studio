@@ -233,7 +233,9 @@ AI reads style choices only, never geometry (CLAUDE.md rule).
 - [ ] D9 **Move garment / pieces in 3D**: drag a piece, rotate it, "reset" a piece to its arranged place.
 - [ ] D10 **3D measuring**: circumference tape round garment or avatar at any height; garment length point to point.
       - *Engine side landed* (lane 2, 2026-12-15): `garmentGirthAt`, `bodyGirthAt` (m, at any height); left: the tape tool.
-- [ ] D11 Display toggles: 3D pattern outlines, seams, stitches, internal lines, mesh, avatar, X-ray (garment see-through).
+- [x] D11 Display toggles: 3D pattern outlines, seams, stitches, internal lines, mesh, avatar, X-ray (garment see-through).
+      3D Garment › Display submenu and an eye menu on the 3D toolbar, kept in browser storage (`useGarmentDisplay`); stitches and
+      internal lines are greyed until those lines exist.
 
 - [x] D12 (engine 2f426fd; studio 2ca77c4, 419a174) **Outfits**: several garments worn at once (shirt under jacket over jeans), each with its own pattern, fabric and
       layer, draped together (server and live cloth); add, remove and reorder garments in the Object Browser. Builds on D3.

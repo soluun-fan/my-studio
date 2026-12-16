@@ -14,7 +14,9 @@ import type { MannequinMesh } from "@/types/mannequin"; import type { GarmentSpe
 import { cameraPosition } from "../_features/cameraPosition";
 import { handlesFirst } from "../_features/handlesFirst";
 import type { LiveClothLink } from "../_features/LiveClothLink";
+import { GarmentDisplayContext } from "../_features/GarmentDisplayContext";
 import { useFabricTextures } from "../_features/useFabricTextures";
+import { useGarmentDisplay } from "../_features/useGarmentDisplay";
 import { usePieceTextures } from "../_features/usePieceTextures";
 import { useViewerFrame } from "../_features/useViewerFrame";
 import CameraRig from "./CameraRig";
@@ -90,6 +92,7 @@ export default function GarmentViewer(props: GarmentViewerProps) {
   const floorY = useMemo(() => ((pose === "walking" || height) && kind === "body" && body ? lowestY(body.position) : 0), [pose, height, kind, body]);
   const isDetail = view === "detail" && !props.isExploded;
   const [answered, setAnswered] = useState(0);
+  const shown = useGarmentDisplay();
 
   return (
     <Canvas
@@ -99,30 +102,20 @@ export default function GarmentViewer(props: GarmentViewerProps) {
       gl={{ antialias: true, preserveDrawingBuffer: false, toneMapping: NeutralToneMapping }}
       events={handlesFirst}
     >
-      <StudioLights />
-      {props.isFilming && <Turntable controls={controls} onDone={props.onFilmed} />}
-      {props.pictureAsk > answered && <PictureFrame isDrawn={!props.isExploded && !props.fitMap} onTaken={(picture) => { setAnswered(props.pictureAsk); props.onPicture(picture); }} />}
-      {/* Pieces laid flat and the tightness map must show their own colours only. */}
-      {!props.isExploded && !props.fitMap && <DepthShading />}
+      <GarmentDisplayContext value={shown}>
+        <StudioLights />
+        {props.isFilming && <Turntable controls={controls} onDone={props.onFilmed} />}
+        {props.pictureAsk > answered && <PictureFrame isDrawn={!props.isExploded && !props.fitMap} onTaken={(picture) => { setAnswered(props.pictureAsk); props.onPicture(picture); }} />}
+        {/* Pieces laid flat and the tightness map must show their own colours only. */}
+        {!props.isExploded && !props.fitMap && <DepthShading />}
 
-      {body && display !== "none" && <MannequinModel key={live ? "live" : "still"} mesh={body} live={live} gender={gender} look={props.look} />}
+      {body && display !== "none" && shown.avatar && <MannequinModel key={live ? "live" : "still"} mesh={body} live={live} gender={gender} look={props.look} />}
       {props.pen && body && <PenLayer3D body={body} pen={props.pen} />}
       {props.posing && body && <JointHandles arms={body.arms} armPose={props.posing.armPose} onPose={props.posing.onPose} />}
       {live && cloth && rib && <LiveGarment link={live} cloth={cloth} rib={rib} pieceTextures={pieceTextures} looks={props.fabricLooks} isTightnessShown={props.fitMap !== null} isPinning={props.isPinning} />}
       {!live && garment && cloth && rib && (
-        <GarmentModel
-          garment={garment}
-          cloth={cloth}
-          rib={rib}
-          pieceTextures={pieceTextures}
-          looks={props.fabricLooks}
-          isInspecting={isDetail}
-          fitMap={props.fitMap}
-          onRead={props.onRead}
-          isExploded={props.isExploded}
-          selectedPieces={props.selectedPieces} flags={props.pieceFlags}
-          onPick={props.onPick}
-        />
+        <GarmentModel garment={garment} cloth={cloth} rib={rib} pieceTextures={pieceTextures} looks={props.fabricLooks} isInspecting={isDetail}
+          fitMap={props.fitMap} onRead={props.onRead} isExploded={props.isExploded} selectedPieces={props.selectedPieces} flags={props.pieceFlags} onPick={props.onPick} />
       )}
       <TapeTool tape={props.tape} />
       {!live && garment?.under && scene.under && !props.isExploded && <UnderGarmentModel parts={garment.under} {...underLook(scene.under.spec)} isInspecting={isDetail} />}
@@ -145,6 +138,7 @@ export default function GarmentViewer(props: GarmentViewerProps) {
         maxAzimuthAngle={isDetail ? 0.65 : Infinity}
       />
       <CameraRig view={view} request={viewRequest} frame={frame} garment={garment} isExploded={props.isExploded} controls={controls} />
+      </GarmentDisplayContext>
     </Canvas>
   );
 }
