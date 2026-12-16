@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { followOutline } from "@/lib/sewing/followOutline";
-import type { OutlineSegment } from "@/types/pattern";
+import type { GarmentSpec, OutlineSegment } from "@/types/pattern";
 
 /** A 30 × 40 cm rectangle, and the same with a point added on its top edge at x = 10. */
 const START = { x: 0, y: 0 };
@@ -46,20 +46,20 @@ describe("hand-sewn seams through real outline edits (C1)", () => {
     const box = boxOutline("rectangle", { x: 200, y: 10 }, 30, 20);
     const free = { id: "free-1" as const, cut: "single" as const, grainAngle: 0, allowance: 1, name: "Panel", ...box };
     const side = { piece: "free-1" as const, from: { segment: 0, at: 0.2 }, to: { segment: 0, at: 0.8 } };
-    const spec = { ...DEFAULT_SPEC, freePieces: [free], seams: { added: [{ id: "user-1", a: [side], b: [{ ...side, from: { segment: 2, at: 0.2 }, to: { segment: 2, at: 0.8 } }], from: "user" as const }], removed: [] } };
-    const ends = (each: typeof spec) => {
+    const spec: GarmentSpec = { ...DEFAULT_SPEC, freePieces: [free], seams: { added: [{ id: "user-1", a: [side], b: [{ ...side, from: { segment: 2, at: 0.2 }, to: { segment: 2, at: 0.8 } }], from: "user" as const }], removed: [] } };
+    const ends = (each: GarmentSpec) => {
       const drawn = draftPattern(each).pieces.find(({ id }) => id === "free-1")!;
-      const [{ from, to }] = each.seams.added[0].a;
+      const [{ from, to }] = each.seams!.added[0].a;
       return [pointOnOutline(drawn.start, drawn.outline, from), pointOnOutline(drawn.start, drawn.outline, to)];
     };
     const base = draftPattern(spec).pieces.find(({ id }) => id === "free-1")!;
-    const added = withSeamsFollowed(spec, withPieceOutlineEdits(spec, "free-1", addedPointPlaced(base, undefined, partKeyAt(base, 0), 0.5)) as typeof spec);
+    const added = withSeamsFollowed(spec, withPieceOutlineEdits(spec, "free-1", addedPointPlaced(base, undefined, partKeyAt(base, 0), 0.5)));
     expect(draftPattern(added).pieces.find(({ id }) => id === "free-1")!.outline.length).toBe(5);
     const [a0, a1] = ends(spec), [b0, b1] = ends(added);
     expect(Math.hypot(a0!.x - b0!.x, a0!.y - b0!.y)).toBeLessThan(1e-6);
     expect(Math.hypot(a1!.x - b1!.x, a1!.y - b1!.y)).toBeLessThan(1e-6);
     const name = `${Object.keys(added.outlineEdits?.["free-1"]?.added ?? {})[0]}+0`;
-    const removed = withSeamsFollowed(added, withPieceOutlineEdits(added, "free-1", addedPointRemoved(added.outlineEdits?.["free-1"], name)) as typeof spec);
+    const removed = withSeamsFollowed(added, withPieceOutlineEdits(added, "free-1", addedPointRemoved(added.outlineEdits?.["free-1"], name)));
     const [c0, c1] = ends(removed);
     expect(Math.hypot(a0!.x - c0!.x, a0!.y - c0!.y)).toBeLessThan(1e-6);
     expect(Math.hypot(a1!.x - c1!.x, a1!.y - c1!.y)).toBeLessThan(1e-6);
