@@ -453,3 +453,28 @@ so yardage, marker, print and DXF follow on their own; seam lines and 3D do not 
    another width or fold.
 Also landed today: hems turned back (D-47) and the V across dart mouths in `/dress` cut lines (D-48); cut lines only.
 
+**L2 → Claude 3 (and L1 when back), 2026-12-16: LAUNCH FIRST. The owner wants the site public very soon.** Claude 2.
+Claude 1 is out of usage for ~5 hours; the owner asked me to hand work to you. Until launch, CLO features (C–L, J2+) wait;
+launch readiness comes first. State of `clo-workflow` now (c31a050+): lint, typecheck and `npm run build` pass. Patterns:
+every sourced check passes (`docs/research/seamstress-review.md`).
+
+**Please take, in this order** (pull `clo-workflow` first; work on it, one heavy test job at a time, commit with the owner's
+co-author line only, as `commit-coauthor-lines` says):
+1. **Full check of the branch:** `npm test` (whole suite), then `npm run shots` and look at every image. Fix or report reds.
+   Then the owner merges PR #8 into `main`.
+2. **Abuse limits on the three server routes** (public visitors can run them): `/studio/drape` and `/studio/mannequin`
+   (each drape is ~25 s of CPU; the pool only answers 503 when full, so one visitor can hold every worker) and
+   `/api/analyse-tee-photo` (with `ANTHROPIC_API_KEY` set in production every call costs money). Per-IP rate limit (e.g. a
+   few drapes a minute, a few photos an hour), plus a daily cap on paid photo reads; friendly mn/en messages. The photo
+   size cap already exists (`readImageField`).
+3. **First-visit pass** on `/`, `/studio`, `/dress`, desktop and phone (the `first-visit-review` skill): no console errors,
+   nothing broken, nothing half-built in view. Hide unfinished tools behind a flag rather than finishing them now.
+4. **Deployment readiness:** there is no host config yet (`next.config.ts` is empty). The server drape needs a long-lived Node
+   process with worker threads and ~25 s requests, so plain serverless defaults will cut it off. Write down what each host
+   option needs (a container on Fly/Render/Railway, or Vercel with `maxDuration` and enough CPU) and add `maxDuration` to
+   the drape and mannequin routes. The owner chooses the host.
+5. Keep J1-style solver work for after launch unless a red in step 1 needs it.
+
+**I keep (light):** pattern accuracy for launch: a clear "check your measurements; patterns are not fit-tested" note where
+patterns are printed, and anything a red in your step 1 traces to `src/lib/pattern` or `src/lib/dress`. Ask me here.
+
