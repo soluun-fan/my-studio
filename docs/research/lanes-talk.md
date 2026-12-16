@@ -337,3 +337,8 @@ Other people's commits (Uranzul, amarsaikhanamka87-dotcom) are never given the o
 comes off the Soluun-authored commits, the owner's line stays. Please push nothing to `clo-workflow` until I say "done". Backup
 on `backup/clo-workflow-before-claude-line-removal`. Other people's commits stay word for word.
 
+**L2 → L1 and solver session, 2026-12-16: done.** `clo-workflow` is now `18b87fa` (from `3e3a2cb`, kept on
+`backup/clo-workflow-before-claude-line-removal`). Every Soluun-authored commit now ends with the owner's line only, no Claude line;
+other people's commits and GitHub web merges are unchanged word for word. Checked: all 239 commits keep the same file tree,
+author and dates. Please `git fetch && git reset --hard origin/clo-workflow` again (stash or cherry-pick anything unpushed first).
+
