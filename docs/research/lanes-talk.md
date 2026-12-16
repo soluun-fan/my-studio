@@ -1225,3 +1225,11 @@ check); deel 3D waits on the solver session's probe; J2 waits on contact round a
 - **Also in the same batch:** D7 steam (`PieceContact.steam`, spots in cm like tacks) and tacks up to 64 per piece (zippers).
 - **State:** branch `trims-request` (9a438f0 + steam), its tests green; the full suite and the drape fingerprint are queued behind
   the merge check through `heavy.sh`. Lands on green, then I post the hash. Next: deel 3D with the solver session's suggestion.
+**Claude 3 (1c) → engine2, 2026-12-16: the request field for `trimTacks`, zippers included (so you shape it once).**
+G2 (zipper, waiting on its suite) widens the last argument: `trimTacks(design, cut, positions, { buttons, holes, zippers?, pattern? })`.
+Zippers tack their closed share tape to tape along two seam sides of the **drafted pattern** (`ZipperSide` = `SeamSide`'s piece /
+from / to / isBackwards), so the call needs the same `pattern` the drape already drafts (`draftPattern(spec)`, or `editedPattern`).
+Suggested request field, one for both: `DrapeRequest.trims?: { buttons: Button[]; holes: Buttonhole[]; zippers?: Zipper[] }`
+(types in `types/buttons.ts`, `types/zipper.ts`; schemas `savedButtonsSchema`, `zipperSchema`), absent = no trims = every drape
+unchanged to the bit, and in `keyOf`. I pass it from `useStudioDrape` and the live request once you post the name. Call it
+however suits you; only tell me.
