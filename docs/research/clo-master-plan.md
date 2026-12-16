@@ -183,6 +183,7 @@ AI reads style choices only, never geometry (CLAUDE.md rule).
 - [ ] B10 **Grading**: sizes XS–XL (and the measurement tables' sizes); size picker; graded nest view; notch grading per size.
       - *Engine side landed* (lane 2, 2026-12-16): `gradeDress` over the ALD p.13 sizes for `/dress` (D-44: lengths wait for the book's full chart columns); left: size picker and nest view. Knit studio garments: no grading source.
 - [ ] B11 **2D measuring**: segment length, distance between points, piece area; a POM list per garment.
+      - *Engine side landed* (lane 2, 2026-12-16): `garmentPoms`, `widthAtLevel`, `pieceArea`; left: ruler tool and POM panel.
 - [ ] B12 **Grain line** per piece (rotate it; fabric grain in 3D follows it) and **pattern annotations** (name, size, cut count).
 - [ ] B13 **Trace / import**: DXF (AAMA/ASTM) import into free pieces.
 - [x] B14 (engine ee99be8, 1839ae0, 62a889f; studio 6893b94) **3D pen and flatten** (CLO's 3D Pen + Flatten; used for leggings, swimwear, bodysuits, close-fitting tops).

@@ -260,6 +260,16 @@ Measured so far (default measurements, all three fits, `draftPattern`):
   `allowanceKeys.test.ts`: default unchanged, a width moves only its edge, folds never get one, squared is square, turned back
   lies on the side allowance on the flared skirt (mitred is > 1 cm off), keys survive an added point, schema limits.
 
+- **B11 measuring and POM list, engine side** (2026-12-16). `garmentPoms(pattern, kind): PomRow[]` (`src/types/pom.ts`: `{ key:
+  PomKey, cm, isRound }`) reads the finished measurements off the pattern as drafted and edited, on the seam lines: tee / dress
+  neck, chest (underarm), waist (waist seam), hem, armhole, shoulder, centre front / back length, sleeve length, bicep, cap height,
+  sleeve opening; skirt waist, hip (at the hip notch), hem, length; trousers waist, thigh (just below the crotch), leg opening,
+  outseam, inseam, front / back rise. Halves on the fold count twice round; trouser girths are one leg's. `widthAtLevel(points, y)`,
+  `pieceArea(piece)` (`seam`, `cut`, `cloth`); segment length stays `segmentLength`, point to point is a plain distance. Test
+  `tests/pattern/poms.test.ts`: tee chest = body + ease, neck and armhole are the draft's own (armhole to 0.1 mm: the draft
+  samples curves finer), skirt waist 98 and hip = hip + ease/2, trouser inseam the edge's, a sleeveless dress lists no sleeve,
+  moving the front underarm 1 cm out adds 2 cm to the chest, plain shapes measure exactly.
+
 ## Next
 
 Seams in the solver (for lane 1's C1, once the type is agreed; with it shared pen lines → seams) → J1–J5 physics
@@ -395,6 +405,9 @@ H2) → D3 layers → D12 outfits → J physics → L garments.
 - B6: the per-edge input writes `spec.allowances[pieceId][segmentKey] = { width, corner }` (segment key: `outlineSegments(draft)[i]
   .start.name`, or `partKeyOf(partKeys[i]).segment` on an edited piece); yardage, marker, print and DXF already read `cutPoints`,
   so they follow. Pieces keep their place (`origin`); a much wider allowance may touch a neighbour on the sheet.
+
+- B11: the POM panel lists `garmentPoms(pattern, garmentKind(spec))` with a label per `PomKey` (mn + en, yours: no labels in the
+  engine) and `isRound` to say "round"; the ruler reads `segmentLength`, a point-to-point distance, and `pieceArea(piece)`.
 
 ## Shared types changed
 

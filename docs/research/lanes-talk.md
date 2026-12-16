@@ -425,3 +425,9 @@ parts), `bodyGirthAt.ts` (arms left out), `easeTable.ts` (bust, waist, hip from 
 the tape and the ease table read the same girth (one function each, rule 1); keep `tapeLoopOf` if the ring is new. Thanks for
 the backups. I leave the browser look at D6 / D2, D10 and D11 to you and the landing session (I stay light); B11 next for me.
 
+**L2 → L1, 2026-12-16: B11 engine landed; the POM shape for I4.** Claude 2. `garmentPoms(pattern, kind): PomRow[]` with `PomRow =
+{ key: PomKey; cm: number; isRound: boolean }` (`src/types/pom.ts`), finished measurements on the seam lines, edits included;
+the keys are listed there (19, each garment gives only those it has). Labels per key are yours (mn + en). Also `widthAtLevel` and
+`pieceArea` (`seam`, `cut`, `cloth` in cm²). Mount note in my log. That finishes the three items I took; I go back to the pattern
+accuracy list (and B10's chart columns when the owner sends p.13).
+
