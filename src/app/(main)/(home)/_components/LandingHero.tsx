@@ -1,19 +1,20 @@
 import Image from "next/image";
-import Link from "next/link";
-import { ArrowRight, ChevronDown } from "lucide-react";
+import { Check, ChevronDown } from "lucide-react";
+import { HERO_IMAGE } from "@/config/heroImage";
 import type { Dictionary } from "@/types/i18n";
+import PrimaryCta from "./PrimaryCta";
 
-type LandingHeroProps = { text: Dictionary["home"]["landing"]["hero"] };
+type LandingHeroProps = { text: Dictionary["home"]["landing"]["hero"]; cta: string };
 
 /**
  * The first screen: one full-bleed, zoomed-in picture of a garment sewn in our 3D studio, the name set huge across it
  * and the headline below. A still for now; a film will take the picture's place later (same frame, same overlays).
  */
-export default function LandingHero({ text }: LandingHeroProps) {
+export default function LandingHero({ text, cta }: LandingHeroProps) {
   return (
-    <section className="relative isolate flex h-svh min-h-[600px] w-full items-end overflow-hidden bg-black">
+    <section data-section="hero" className="relative isolate flex h-svh min-h-[600px] w-full items-end overflow-hidden bg-black">
       <Image
-        src="/home/hero-ruffle.jpg"
+        src={HERO_IMAGE}
         alt={text.imageAlt}
         fill
         preload
@@ -32,34 +33,35 @@ export default function LandingHero({ text }: LandingHeroProps) {
       </p>
 
       <div className="mx-auto w-full max-w-[1440px] px-5 pb-14 sm:px-8 sm:pb-16">
-        <p className="text-[11.5px] font-medium tracking-[0.28em] text-taupe uppercase">{text.eyebrow}</p>
+        <p className="text-[12px] font-medium tracking-[0.28em] text-taupe uppercase">{text.eyebrow}</p>
         <div className="mt-4 flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-3xl">
             <h1 className="text-[40px] leading-[1.02] font-semibold tracking-[-0.04em] text-balance text-white sm:text-[64px]">{text.title}</h1>
             <p className="mt-5 max-w-xl text-[16px] leading-relaxed text-white/70 sm:text-[18px]">{text.lead}</p>
           </div>
-          <div className="flex shrink-0 items-center gap-3">
-            <a
-              href="#showcase"
-              className="flex h-12 items-center rounded-full border border-white/25 px-6 text-[14px] font-medium text-white/90 backdrop-blur-sm transition hover:border-white/50 hover:text-white"
-            >
-              {text.explore}
-            </a>
-            <Link
-              href="/studio"
-              className="group flex h-12 items-center gap-2 rounded-full bg-ivory px-7 text-[14px] font-semibold text-ink-black transition hover:bg-white"
-            >
-              {text.start}
-              <ArrowRight className="size-4 transition group-hover:translate-x-0.5" aria-hidden />
-            </Link>
+          <div className="flex shrink-0 flex-col items-start gap-4 lg:items-end">
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
+              <PrimaryCta label={cta} place="hero" />
+              <a href="#showcase" className="flex min-h-11 items-center text-[13.5px] text-white/75 underline decoration-white/30 underline-offset-4 transition hover:text-white hover:decoration-white">
+                {text.explore}
+              </a>
+            </div>
+            <ul className="flex flex-wrap gap-x-4 gap-y-1 text-[13.5px] text-white/80">
+              {text.trust.map((item) => (
+                <li key={item} className="flex items-center gap-1.5">
+                  <Check className="size-3.5 text-taupe" aria-hidden />
+                  {item}
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </div>
 
       <a
-        href="#showcase"
+        href="#how"
         aria-label={text.scroll}
-        className="absolute bottom-3 left-1/2 hidden -translate-x-1/2 text-white/40 transition hover:text-white/80 sm:block"
+        className="absolute bottom-3 left-1/2 hidden -translate-x-1/2 text-white/60 transition hover:text-white sm:block"
       >
         <ChevronDown className="size-5 animate-bounce motion-reduce:animate-none" aria-hidden />
       </a>

@@ -4,10 +4,12 @@ import type { Dictionary } from "@/types/i18n";
 import HowStepText from "./HowStepText";
 import PatternThumbnail from "./PatternThumbnail";
 import PhotoPatternCard from "./PhotoPatternCard";
+import PrimaryCta from "./PrimaryCta";
 import Reveal from "./Reveal";
 
 type HowItWorksProps = {
   text: Dictionary["home"]["how"];
+  cta: string;
   photoText: Dictionary["photo"];
   presetText: Dictionary["studio"]["presets"];
   patternText: Dictionary["pattern"];
@@ -17,15 +19,15 @@ type HowItWorksProps = {
  * Create → Fit → Generate on ivory paper. Each step shows the real thing: the working photo/description form, a tee
  * sewn in 3D, and the pattern actually drafted for the default measurements.
  */
-export default function HowItWorks({ text, photoText, presetText, patternText }: HowItWorksProps) {
+export default function HowItWorks({ text, cta, photoText, presetText, patternText }: HowItWorksProps) {
   const [create, fit, generate] = text.steps;
   const examples = STYLE_PRESETS.map((preset) => ({ href: `/studio?model=${preset.slug}`, label: presetText[preset.slug].label }));
 
   return (
-    <section id="how" className="scroll-mt-16 bg-ivory text-ink-black">
+    <section id="how" data-section="how" className="scroll-mt-16 bg-ivory text-ink-black">
       <div className="mx-auto max-w-[1440px] px-5 py-24 sm:px-8 sm:py-36">
         <Reveal>
-          <p className="text-[11.5px] font-semibold tracking-[0.28em] text-ink-black/45 uppercase">{text.eyebrow}</p>
+          <p className="text-[12px] font-semibold tracking-[0.28em] text-ink-black/70 uppercase">{text.eyebrow}</p>
           <h2 className="mt-4 text-[44px] leading-[1] font-semibold tracking-[-0.045em] sm:text-[88px]">{text.title}</h2>
         </Reveal>
 
@@ -55,6 +57,10 @@ export default function HowItWorks({ text, photoText, presetText, patternText }:
               <HowStepText step={generate} />
             </div>
           </Reveal>
+        </div>
+
+        <div className="mt-14 flex justify-center border-t border-ink-black/10 pt-12">
+          <PrimaryCta label={cta} place="how" tone="dark" />
         </div>
       </div>
     </section>

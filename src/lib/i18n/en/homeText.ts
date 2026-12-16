@@ -1,21 +1,25 @@
 export const homeText = {
+  /** The one main call to action (header, hero, how-it-works, closing screen, phone sticky bar). */
+  primaryCta: "Get your free pattern",
   meta: {
-    title: "Uran · From idea to pattern",
+    title: "Uran · A T-shirt pattern made to your measurements, in 3D — free",
     description: "Design a garment, fit it to your measurements in 3D and print the sewing pattern at true scale.",
+    /** The share picture (og:image, Pinterest cover). */
+    image: { title: "A pattern that fits your measurements, in minutes", sub: "Free · No sign-up · Prints on A4" },
   },
   landing: {
     hero: {
       eyebrow: "3D sewing-pattern studio",
       title: "From idea to pattern.",
-      lead: "Design your garment, fit it to your own measurements in 3D, then print the pattern.",
-      start: "Start creating",
+      lead: "Get a T-shirt pattern that fits your measurements in minutes. Pick a style, fit it in 3D, print on A4.",
+      trust: ["Free", "No sign-up", "Prints on A4"],
       explore: "See it in 3D",
       scroll: "Scroll",
       imageAlt: "Close-up of a ruffle top sewn in Uran's 3D studio",
     },
     showcase: {
       eyebrow: "The 3D experience",
-      title: "Every fold, before you cut",
+      title: "See every fold before you cut.",
       items: [
         {
           tag: "01 · Construction",
@@ -24,6 +28,8 @@ export const homeText = {
           cta: "Open the ruffle study",
           href: "/studio?construction=ruffle",
           image: "/home/hero-ruffle.jpg",
+          /** A short film of the step (muted, looping); empty until one is made, the picture shows instead. */
+          video: "",
           imageAlt: "Orange off-shoulder ruffle top on a 3D body",
         },
         {
@@ -33,12 +39,13 @@ export const homeText = {
           cta: "Try the oversized tee",
           href: "/studio?model=oversized-long-sleeve",
           image: "/home/tee-form.jpg",
+          video: "",
           imageAlt: "Cream long-sleeve tee on a glossy black dress form",
         },
       ],
     },
   },
-  nav: { showcase: "3D", how: "How it works", models: "Designs", newPattern: "Start creating", dress: "Dresses (beta)" },
+  nav: { menuOpen: "Open menu", menuClose: "Close menu", menu: "Menu", showcase: "3D", how: "How it works", models: "Designs", },
   how: {
     eyebrow: "How Uran works",
     title: "Create. Fit. Generate.",
@@ -62,11 +69,33 @@ export const homeText = {
     fitImageAlt: "A tee fitted on a 3D dress form",
     patternLabel: "The drafted pattern pieces of a crew-neck tee",
   },
+  /** "Sewn with Uran": real garments beside their 3D render (shown once there are any). */
+  /** Answers only from what the site already says; "TODO: answer" where the owner has to decide. */
+  faq: {
+    title: "Questions",
+    items: [
+      { question: "What printer do I need?", answer: "An ordinary A4 printer: the pattern prints as tiled A4 pages at true scale. For a plotter, download the 1:1 SVG." },
+      { question: "Which measurements do I take?", answer: "Chest, waist, hip and the garment length (and sleeve length for sleeves), in cm." },
+      { question: "How do I check the printed size is right?", answer: "Print at 100% / Actual size, not “fit to page”. Every pattern has a 5 × 5 cm test square: measure it with a ruler before you tape the pages together." },
+      { question: "Will it stay free?", answer: "TODO: answer" },
+    ],
+  },
+  waitlist: {
+    title: "Get notified when the dress studio opens",
+    label: "Your email",
+    placeholder: "you@example.com",
+    submit: "Notify me",
+    saved: "Thanks — we'll email you when it opens.",
+    failed: "Sorry, we couldn't save your email right now. Please try again later.",
+  },
+  made: { title: "Sewn with Uran", render: "3D", photo: "Sewn" },
   models: {
     eyebrow: "Explore designs",
     title: "Start from a design",
     lead: "Open one, then change the fit, neckline, sleeves and your measurements.",
     open: "Explore design",
+    /** Each ready-made model's link: "Start with …" (written out per model, since Mongolian suffixes follow the name). */
+    startWith: { "relaxed-crew-tee": "Start with the relaxed crew tee", "slim-v-neck": "Start with the slim V-neck", "oversized-long-sleeve": "Start with the oversized long sleeve" },
     topsTag: "Tops",
     study: {
       tag: "Construction study",
@@ -80,16 +109,18 @@ export const homeText = {
   cta: {
     title: "Your next creation starts here.",
     lead: "Free, in your browser, nothing to install.",
-    primary: "Start creating",
   },
   footer: {
     productTitle: "Product",
     learnTitle: "Learn",
     tee: "Tee studio",
-    dress: "Dress studio (beta)",
+    dress: "Dresses — coming soon",
     models: "Designs",
     showcase: "3D",
     how: "How it works",
-    note: "Uran · prototype",
+    note: "Uran · Beta — your feedback matters to us",
+    feedback: "Send feedback",
+    contactTitle: "Contact",
+    email: "Email",
   },
 };

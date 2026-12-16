@@ -6,6 +6,7 @@ export const photoText: Dictionary["photo"] = {
   drop: "Зураг эсвэл дэлгэцийн агшнаа энд чирж оруулна уу",
   dropHint: "эсвэл дарж сонгоно · JPG, PNG, WebP · хуулж буулгаж ч болно (Ctrl/Cmd + V)",
   remove: "Зургийг устгах",
+  previewAlt: "Таны оруулсан подволкны зураг",
   describeLabel: "Хувцсаа тайлбарлана уу",
   describePlaceholder: "ж: сул, урт ханцуйтай, дугуй захтай подволк · өргөн юбка · шулуун өмд",
   submit: "Эсгүүрээ гаргах",

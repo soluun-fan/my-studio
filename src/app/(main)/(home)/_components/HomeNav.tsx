@@ -3,22 +3,22 @@ import { Plus } from "lucide-react";
 import BrandLogo from "@/components/layout/BrandLogo";
 import LanguageSwitch from "@/components/i18n/LanguageSwitch";
 import type { Dictionary, Locale } from "@/types/i18n";
+import MobileMenu from "./MobileMenu";
 
-type HomeNavProps = { text: Dictionary["home"]["nav"]; locale: Locale };
+type HomeNavProps = { text: Dictionary["home"]["nav"]; cta: string; locale: Locale };
 
-export default function HomeNav({ text, locale }: HomeNavProps) {
+export default function HomeNav({ text, cta, locale }: HomeNavProps) {
   const links = [
     { href: "#showcase", label: text.showcase },
     { href: "#how", label: text.how },
     { href: "#models", label: text.models },
-    { href: "/dress", label: text.dress },
   ];
 
   return (
     <header className="absolute inset-x-0 top-0 z-30 bg-gradient-to-b from-black/70 to-transparent">
       <div className="mx-auto flex h-14 max-w-[1440px] items-center justify-between gap-3 px-4 sm:px-8">
         <div className="flex items-center gap-6">
-          <Link href="/" className="flex items-center gap-2.5">
+          <Link href="/" className="flex items-center gap-2.5 max-md:min-h-11">
             <BrandLogo className="size-8" />
             <span className="text-[15px] font-semibold tracking-tight">Uran</span>
           </Link>
@@ -31,14 +31,17 @@ export default function HomeNav({ text, locale }: HomeNavProps) {
           </nav>
         </div>
         <div className="flex items-center gap-2">
-          <LanguageSwitch locale={locale} />
+          <LanguageSwitch locale={locale} isLarge />
           <Link
             href="/studio"
-            className="flex h-8 items-center gap-1.5 rounded-full bg-ivory px-4 text-[13px] font-semibold text-ink-black transition hover:bg-white"
+            data-cta="header"
+            aria-label={cta}
+            className="flex h-8 items-center justify-center gap-1.5 rounded-full bg-ivory px-4 max-md:h-11 max-sm:w-11 max-sm:px-0 text-[13px] font-semibold text-ink-black transition hover:bg-white"
           >
             <Plus className="size-4" />
-            <span className="hidden sm:inline">{text.newPattern}</span>
+            <span className="hidden sm:inline">{cta}</span>
           </Link>
+          <MobileMenu links={links} text={{ open: text.menuOpen, close: text.menuClose, label: text.menu }} />
         </div>
       </div>
     </header>
