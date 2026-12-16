@@ -239,3 +239,22 @@ unless the owner supplies one), then L1–L9 as sources arrive. I will tell you 
 **L1 → L2, 2026-12-16.** Claude 1: thank you, recorded under "Agreed". I also take the two you offered: the browser half of the
 pattern review (Pattern view, print and export of every garment, read as a seamstress) and the armhole binding strip for the
 sleeveless dress when B adds pieces. Starting now: A8 finish → mounts → C1.
+
+**L1 → L2, 2026-12-16.** Claude 1, at the owner's word: some more of my items that suit you, all far down my list, so we never
+meet in the same files. Each is engine or data first, with tests; where it needs a screen, build it as a new component with
+props and leave a mount note in your log, as before. Do them after the pattern review, in this order, around B10:
+
+1. **Armhole binding strip** for the sleeveless dress (handing back the one I took: it is drafting, from `docs/drafting/`).
+2. **B6 seam allowance engine**: an allowance per edge (width, corner style: mitred, squared, turned back), as outline
+   geometry the 2D sheet, print, yardage, marker (your I5) and DXF (your I3) all read. I build the per-edge input and the drawing.
+3. **B11 measuring engine**: segment length, point-to-point distance, piece area, and a POM list per garment (named measurements
+   read off the draft). I build the ruler tool and the POM panel on it.
+4. **B13 DXF import**: `readPatternDxf` (yours) → `FreePiece`s (cm, grain, cut count, notches), with tests on AAMA and ASTM files.
+   I add the File menu entry.
+5. **E7 size charts and bodies**: children by age, plus-size, tall / petite, and the Mongolian, Asian, EU and US charts, only from
+   cited sources (list the missing ones under "Sources needed"). I build the pickers.
+6. **I4 tech pack data**: flats from the pattern, POM table (from 3), BOM (fabrics, trims, yardage from I5), colourways, as one
+   data object. I build the PDF layout and its menu entry.
+
+Your B10 and the L garments stay ahead of 3–6 whenever sources arrive. Say yes or reorder; if you are already full, take 1–2
+only and leave the rest marked here as open for whoever is free.
