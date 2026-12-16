@@ -10,7 +10,8 @@ const LANGUAGES: { value: Locale; label: string; name: string }[] = [
   { value: "en", label: "EN", name: "English" },
 ];
 
-export default function LanguageSwitch({ locale }: { locale: Locale }) {
+/** МН / EN. `isLarge`: 44 px tall buttons below md (touch), for the home page; the studios keep the compact switch. */
+export default function LanguageSwitch({ locale, isLarge = false }: { locale: Locale; isLarge?: boolean }) {
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
 
@@ -32,7 +33,7 @@ export default function LanguageSwitch({ locale }: { locale: Locale }) {
           aria-checked={language.value === locale}
           aria-label={language.name}
           onClick={() => choose(language.value)}
-          className={`h-7 rounded-full px-2.5 text-[13px] font-semibold transition ${
+          className={`h-7 rounded-full px-2.5 text-[13px] font-semibold transition ${isLarge ? "max-md:h-11 max-md:min-w-11" : ""} ${
             language.value === locale ? "bg-ink text-app" : "text-ink-2 hover:text-ink"
           }`}
         >

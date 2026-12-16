@@ -172,12 +172,39 @@
 /* Home: the first screen's picture drifts in slowly, as a stand-in for the film that will replace it. */
 @keyframes landing-hero-drift { from { transform: scale(1.6); } to { transform: scale(1.4); } }
 .landing-hero-zoom { animation: landing-hero-drift 14s cubic-bezier(0.2, 0.6, 0.2, 1) both; }
+/* Phones show the whole figure unscaled: only a slight settle. */
+@keyframes landing-hero-drift-phone { from { transform: scale(1.08); } to { transform: none; } }
+@media (width < 48rem) { .landing-hero-zoom { animation-name: landing-hero-drift-phone; } }
 @media (prefers-reduced-motion: reduce) { .landing-hero-zoom { animation: none; } }
 
 /* Home: blocks rise into place once scrolled into view (`Reveal`); still for anyone who asks for less motion. */
 .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.9s ease, transform 1.1s cubic-bezier(0.2, 0.7, 0.2, 1); }
 .reveal[data-shown="true"] { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } }
+/* Without JavaScript nothing would ever reveal it: show it as is. */
+@media (scripting: none) { .reveal { opacity: 1; transform: none; } }
 
 /* Home: a studio widget shown on the ivory page takes the page's burgundy as its accent instead of the studio's pink. */
 .uran.light.landing-accent { --accent: #763b43; --accent-strong: #763b43; --accent-ink: #f7f5f0; --accent-soft: color-mix(in srgb, #763b43 10%, transparent); }
+
+/*
+ * Studio on phones (below md): every control gets at least a 44 × 44 px hit area without changing how it looks, and the 3D canvas
+ * keeps every touch for orbiting and pinch-zoom (the page scrolls from the panels under it). Layered as base, so a control's own
+ * position (absolute, sticky…) still wins.
+ */
+@layer base {
+  @media (width < 48rem) {
+    .studio :where(button, a[href], summary, [role="tab"], [role="radio"], label:has(> input[type="checkbox"], > input[type="radio"])) { position: relative; }
+    .studio :where(button, a[href], summary, [role="tab"], [role="radio"], label:has(> input[type="checkbox"], > input[type="radio"]))::after {
+      content: ""; position: absolute; top: 50%; left: 50%; width: max(100%, 44px); height: max(100%, 44px); translate: -50% -50%;
+    }
+    .studio :where(select, textarea, input:not([type="checkbox"], [type="radio"], [type="hidden"])) { min-height: 44px; }
+    .studio :where(input[type="color"]) { min-width: 44px; }
+  }
+}
+/* Studio on phones: no text under 12 px (drawings in SVG keep their own sizes). */
+@media (width < 48rem) {
+  .studio :is([class*="text-[9"], [class*="text-[10"], [class*="text-[11"]):not(svg *) { font-size: 12px; }
+  /* The canvas's own inline style says auto (OrbitControls sets none on the wrapper it listens on), so this one needs !important. */
+  .studio .studio-stage canvas { touch-action: none !important; }
+}

@@ -24,6 +24,7 @@ import type { SaveStatus as Status } from "../_features/useDesignAutosave";
 import ProjectNotice from "./ProjectNotice";
 import ShortcutSheet from "./ShortcutSheet";
 import SaveStatus from "./SaveStatus";
+import StudioMoreMenu from "./StudioMoreMenu";
 import UndoRedoButtons from "./UndoRedoButtons";
 import ViewModeToggle from "./ViewModeToggle";
 
@@ -87,22 +88,25 @@ export default function StudioHeader(props: StudioHeaderProps) {
       <ProjectNotice notice={props.project.notice} onDismiss={props.project.dismissNotice} />
       <UndoRedoButtons history={props.history} />
       <SaveStatus status={props.saveStatus} />
-      <ToolButton label={props.isDark ? t.light : t.dark} onClick={props.onToggleTheme}>
-        {props.isDark ? <Sun className="size-4" aria-hidden /> : <Moon className="size-4" aria-hidden />}
-      </ToolButton>
+      <span className="contents max-md:hidden">
+        <ToolButton label={props.isDark ? t.light : t.dark} onClick={props.onToggleTheme}>
+          {props.isDark ? <Sun className="size-4" aria-hidden /> : <Moon className="size-4" aria-hidden />}
+        </ToolButton>
+      </span>
       {onPrint && (
-        <button type="button" onClick={onPrint} aria-label={t.print} className="flex h-7 items-center gap-1.5 rounded-md bg-accent px-3 text-[12px] font-semibold text-accent-ink hover:brightness-110">
+        <button type="button" onClick={onPrint} aria-label={t.print} className="flex h-7 items-center max-md:hidden gap-1.5 rounded-md bg-accent px-3 text-[12px] font-semibold text-accent-ink hover:brightness-110">
           <Printer className="size-3.5" aria-hidden />
           <span className="hidden 2xl:inline">{t.print}</span>
         </button>
       )}
+      <StudioMoreMenu viewMode={layout.viewMode} onViewMode={layout.setViewMode} isDark={props.isDark} onToggleTheme={props.onToggleTheme} onDownloadSvg={props.onDownloadSvg} onPrint={onPrint} />
       <LanguageSwitch locale={props.locale} />
     </>
   );
 
   return (
     <>
-      <MenuBar brand={brand} menus={menus} label={studio.a11y.menu} center={<ViewModeToggle value={layout.viewMode} onChange={layout.setViewMode} />} right={right} />
+      <MenuBar brand={brand} menus={menus} label={studio.a11y.menu} center={<span className="contents max-md:hidden"><ViewModeToggle value={layout.viewMode} onChange={layout.setViewMode} /></span>} right={right} />
       {isSheetOpen && <ShortcutSheet states={states} onClose={() => setIsSheetOpen(false)} />}
     </>
   );

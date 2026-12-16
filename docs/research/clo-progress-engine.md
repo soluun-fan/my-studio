@@ -270,6 +270,28 @@ Measured so far (default measurements, all three fits, `draftPattern`):
   samples curves finer), skirt waist 98 and hip = hip + ease/2, trouser inseam the edge's, a sleeveless dress lists no sleeve,
   moving the front underarm 1 cm out adds 2 cm to the chest, plain shapes measure exactly.
 
+## J1 open question (branch `j1-wip`, 2026-12-15, not merged)
+
+(Answered: the finished J1 landed on `clo-workflow` as 2bd0b1a; the text below is the draft's note as it reached `main` in PR #7.)
+
+Lane 2's J1 work in progress, kept off `clo-workflow` because one test fails. What is in it:
+- `DRAPE_FINE_GRAIN_PASSES = 16`: stretch passes on the fine cloth with λ carried (XPBD). Warp stretch from the cloth's own weight
+  falls from about 2.6% to 0.2–0.5% (slim V-neck tee 1.0264 → 1.0015 median, silk dress 1.0287 → 1.0051); hems hang 2–4 cm higher.
+- The passes start only once contact is firm (`stepDrape`): the fine cloth starts with ~17 tangled points carried over from the
+  coarse cloth, and with 16 passes from the start the tangle grew instead of clearing.
+- Passes after the first correct stretch only, no compression or shear (`solveGrain`, `isStretchOnly`): converged compression
+  forced sharp buckles in the armpit wedge.
+- Contact skips one ring of neighbours, not two (`ringDepth` in `createDrapeState`): the back piece folded through itself within
+  two rings at the left underarm (all remaining crossings were of that kind). The coarse cloth already used one ring.
+
+With all four: `npm test` 689/690 and the scorecard passes. Failing: `tests/garment/outfit.test.ts`, "drapes trousers, a slim tee over
+them and a loose tee over that" — 17 crossings in the outer loose tee, its own sleeve and body at the right underarm (x 0.18, y 1.23).
+The passes never run on that tee (its contact never becomes firm); they change it only through the inner tee it falls onto.
+Underlying fault, present without J1: the outer tee's coarse drape ends with 4 crossings that `untangle` never flags (contact is
+firm, `isTangled` false), even with one pass; with one pass its fine stage happened to clear them. Open question: why those coarse
+crossings go unflagged, and how to keep an outer garment's sleeve and side apart where arm and worn cloth squeeze them.
+Not yet done: `npm run shots` before/after (Playwright's Chromium is now installed in this clone).
+
 ## Next
 
 Seams in the solver (for lane 1's C1, once the type is agreed; with it shared pen lines → seams) → J1–J5 physics
