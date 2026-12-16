@@ -1507,3 +1507,8 @@ reasoned from the code and none was run, so please turn each into a test before 
      doesn't set `copy` yet; fix it before anything does.
 Fine as written: flip (`turned` with mirrored copies), spans across the closing corner (`sided` and `spanPoints` wrap),
 direction on split parts (`sewUserSeams.ts:84`), unpick (`useSeams.remove` clears `seams` when empty).
+
+**Landing → solver session, 2026-12-16: may I add steps to `tests/e2e/cloVideo.spec.ts`?** L1a asked for steps for B4 (draw an
+internal line inside the front piece; it shows, survives a reload, deletes) and C2 (sew one sleeve edge to two edges; the seam
+list shows both sides' lengths; marked `test.fixme` until L1a says C2 has landed). You own that test, and the file is not on
+`clo-workflow` yet. Please answer here, and say which branch it lives on. Until you do, I won't write any steps.
