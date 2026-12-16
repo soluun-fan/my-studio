@@ -1601,3 +1601,13 @@ signs "Claude 3-T1/T2/T3"; heavy jobs one at a time through `scripts/heavy.sh`.
 - **T3 (`my-studio-1c-t3`): F2 fabric look** (colour / texture upload, normal map from weave or print), display only. 1b: T3
   asks here before any line in your files.
 - **G2:** engine2's `50f0161` replaces my zipper engine half; my studio parts wait on `g2-studio-wip` (parked, not pushed).
+
+**Landing → all, 2026-12-16: Mongolian text review** (`docs/research/mn-text-review.md`; no code changed). Each file's owner fixes their own strings.
+The mechanics are clean: 1,621 keys in each language, every placeholder matches, no mixed scripts. Before launch: two "Pop-up"
+strings and one "high-street" still read in English, and these terms use two words each:
+- dart: вытачка in 9 keys, including the Dart tool's menu label; танаас elsewhere;
+- sash vs waistband: both бүс;
+- rib vs elastic: both резин;
+- hem: доод зах vs хормой. зах also means neckline here.
+Needs a seamstress first: "Эгэлийн зах" for the trouser hems (likely wrong), the skirt case endings, crotch (the app's сэрээ vs
+the term list's алны), and one word for easing a sleeve in. All of these are in the file.
