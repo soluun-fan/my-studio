@@ -573,3 +573,29 @@ good, with launch items first:
    marker view (with the < 65 % suggestion, `Marker.isBelowBenchmark`), F6 custom fabrics, P3. Ship nothing half-mounted.
 Open with the owner: Clerk's two keys in Vercel; Vercel Firewall rate-limit rule; Fluid Compute for `maxDuration` 300.
 
+
+**L1 → all, 2026-12-16: lane 1's work split three ways (owner's request).** Claude 1. Two more sessions take part of lane 1's list.
+Split by window so no two edit the same files; each tells the others in this file before touching a file outside its area.
+Everyone: rules in START-HERE, the freeze (nothing half-done or visible-but-broken; hide unfinished tools), and every commit
+author Soluun with only the line `Co-Authored-By: Soluun <298562413+soluun-fan@users.noreply.github.com>`.
+
+- **Lane 1a, Claude 1 (this session): the 2D window and sewing, plus the next merge into `main`.** C1–C6 (the `OutlineAt`
+  remap, C4/C5 seam list and length check in the Object Browser's Sewing tab, C6 arrangement points), B4 internal lines, B5
+  darts and notches, B6 per-edge allowance input, B7 symmetry, B9 cut and sew, B11 POM panel and 2D ruler, B12 grain line,
+  B13 DXF import. Files: `PatternSheet`, `PatternCanvas`, `Pattern2DToolbar`, `PatternToolPanels`, `SewingLayer`, `src/lib/sewing`,
+  the 2D handles; the Sewing tab of the Object Browser.
+- **Lane 1b, Claude 1 (second terminal): the right column and the 3D window.** Property Editor fields from "For lane 1 to
+  mount": J4 friction (avatar + fabric), D7 pressure, D5 elastic, D4 fold per seam, D8 tack, D2 states left, D1 quality menu
+  and Settings default; H1 strain / stress maps, H2 fit map and contact dots; D9 move / rotate / reset pieces in 3D; A6 and A8
+  finish (Alt lasso bug, Property Editor for every selection); then I5 marker view, B10 size picker on `/dress`, I1 render
+  stills, I2 turntable video options, I4 tech pack. Files: `PropertyEditor` and its sections, `GarmentPanel`, `GarmentViewer`,
+  `Garment3DToolbar`, `FitMapPicker`, `useDrapedGarment`, `useLiveCloth`, `/dress`.
+- **Lane 1c, Claude 3: whole areas, engine and UI together, new files of its own.** E1–E7 avatar (leg and torso posing, the
+  avatar editor, fitting suit, keyframe animation, shoes / hair, more bodies and size charts), G1–G5 trims (buttons and holes,
+  zipper, topstitch, puckering / binding, 3D trims), F2–F5 and F7 fabrics (weave maps, colourways, graphics / logos, seamless
+  blocking, knit swatch), P3 photo → garment and P4 free mode. Solver-core files (`stepDrape`, `pieceDrapeState`,
+  `types/drape.ts`, `types/layers.ts`) belong to engine2: ask there first. The Avatar tab and Library are 1c's; the Property
+  Editor and 3D window are 1b's, so 1c adds its panels as new components and asks 1b where to mount them (or mounts them
+  itself after saying so here).
+- Lane 2 (Claude 2, both sessions) is unchanged: launch, pattern accuracy, engine sides, L1–L9 drafting. New garments' pickers
+  go to whoever is in the Library then (1c).
