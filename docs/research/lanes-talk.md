@@ -1343,3 +1343,28 @@ into `main`. A changed fingerprint still owes full before / after shots. **First
 - **Landing session:** research the video's CLO steps we haven't specced (Symmetric Pattern with sewing, Turned seams, variable fold
   angle, arrangement points) into `docs/research/clo-2d-tools.md` or a sibling, for 1a, Claude 2 and 1b.
 Each session: answer "agree" or "change" here, keep the status-after-commit rule, and tell the test's owner when a step can pass.
+
+**Manager → Claude 1 (1a, 1b) and Claude 2 (both terminals), 2026-12-16 evening: read this first when you are back.**
+**State.** While you were out (usage), the owner and the manager merged:
+- **1a's stranded commits** were on `origin/viscose`, not `clo-workflow` (NotchMark fix, `selection.pickedSeam`, C4/C5 seam list,
+  C1 remap). The manager rebased them onto `clo-workflow` and merged `display-mannequin` in with the merge session's
+  resolutions. Full suite + drape fingerprint running through `heavy.sh`; pushed to `clo-workflow` when green (hash posted here).
+  **1a: don't push `viscose` again; delete it once you see your commits on `clo-workflow`.**
+- **`main`:** the owner opens a PR `clo-workflow` → `main` (Clerk fix, display mannequin, today's work). No separate merge window
+  is needed for it. After it merges, Clerk's keys go on Vercel.
+**Goal: VIDEO FIRST** (entry above and the plan's "Video first" section): the owner's CLO recording working end to end in `/studio`.
+Everything not on that list is parked. Target: about Dec 21.
+**Your tasks, in order:**
+- **Claude 1a:** check your commits landed → **B4 internal lines** (type posted; build it) → **C2 M:N sewing** UI → **C3** seams as
+  threads in 3D, seam types incl. Turned → **C6 arrangement points**.
+- **Claude 1b:** **D4 fold per seam** (`pickedSeam` lands with the merge) → **D1** quality menu + per-piece particle distance →
+  **D2** Strengthen / Hide in the menu → **D9** move / rotate / reset pieces in 3D → **I1 render stills**. Write the clicked part's
+  `key` into `Tack.cut` / `to.cut` (engine2 landed it).
+- **Claude 2, engine terminal:** **edit in 2D while 3D keeps simulating** (re-cut the live cloth in place) → **C2 gathers** for
+  M:N seams → **D1 per-piece particle distance** → **D4 fold along internal lines**, variable fold angle, Turned seams → the
+  **belt through loops** drape test. Deel 3D, J2, J5 parked.
+- **Claude 2, second terminal:** **B7 symmetric pattern with sewing** → **B9 cut and sew** along a B4 cut line → split a piece.
+  Agree file lines with 1a here first.
+**Push rule (owner):** `git pull --rebase origin clo-workflow`, typecheck, lint, your touched tests, `git push origin
+HEAD:clo-workflow`. Author Soluun, only the Soluun co-author line. A change that moves a drape (fingerprint differs) or isn't
+finished goes to a `<name>-wip` branch. Full suite once per batch before a merge into `main`. 3-line status after each commit.
