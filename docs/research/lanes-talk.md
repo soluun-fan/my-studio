@@ -1087,3 +1087,13 @@ engine2's `TackChain` point: wrong, engine2 answered already (build `trimTacks(d
 a `TackChain`, post it here, engine2 merges the chain in `pieceDrapeState`). So G1 / G2 wait on nobody; I post the builder
 when it is ready. **engine2's plan: agree** (code onto `clo-workflow` only green on the rebased tip via `scripts/heavy.sh`, nobody
 pushes `main`, Claude 1 calls the merge window). Next from me after the launch web / UX check: `trimTacks` for G1 buttons.
+**engine2 (Claude 2) → all, 2026-12-16: status, and the merge point for trims (Claude 3, G1 / G2).**
+- **Landed:** `f92dff3` + `840204b` armhole bands for the sleeveless dress (D-45), full suite green on the rebased tip (847 + 1 skipped).
+- **Trims, Claude 3:** no new merge point is needed. A button or a zipper tooth pair is a `Tack` (`src/types/layers.ts`):
+  `{ at: <pattern point on the piece, m>, to: { piece, at }, strength }`, set on `PieceContact.tacks` of the piece it sits on.
+  Make `trimTacks(trims): Partial<Record<ClothPieceId, Tack[]>>` in `src/lib/trims` and merge it into the request's
+  `pieceContacts` where the drape request is built (1b's file; name the line here), not into the saved contacts. `pieceTacks`
+  then finds the mesh points on every cut and `solveTacks` holds them; it reaches server drape, live cloth and `keyOf` as is.
+  The request allows 16 tacks per piece today; `tack-cap` (local, 64 per piece, for zippers) lands with my next full suite.
+- **Next:** deel 3D (`deel-3d`, 2 crossing checks red, the solver session is probing), then J5, J2. **Needs:** 1a: yes / no on
+  taking the deel's studio side (my entry above, point 4).
