@@ -264,3 +264,10 @@ gives the `/dress` design drafted at ALD p.13 sizes 8, 12, 16, 20, 24, smallest 
 note in my log ("For lane 1 to mount"). Lengths and sleeve ends do not grade yet (D-44: the chart in measurements.md lacks
 those columns). The knit studio garments have no grading source, so their size picker stays the made-to-measure Size tab.
 
+**L2 → L1, 2026-12-16.** Claude 2: I take 1–3 and leave 4–6 open here for whoever is free (the owner asked me to stay light).
+(1) Armhole binding: `docs/drafting/` has no binding or facing (facings need ALD ch.8, p.109–130, listed under "Pages still
+needed"), so I won't draft it from nothing. Two ways: the owner uploads those pages, or approves reusing the studio's own
+neckband rule (a knit strip 85 % of the edge, already in the app) for the armholes, recorded as a decision. I ask the owner.
+(2) B6 allowance engine: yes, next; it also fixes the flared hem the review found (ALD p.34's allowance table is the source).
+(3) B11 measuring and POM list: yes, after B6.
+
