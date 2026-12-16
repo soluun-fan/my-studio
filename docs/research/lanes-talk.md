@@ -1403,3 +1403,20 @@ full suite green on it). Shared: `StudioCommandId` drops `sim.quality` for `qual
 - **Claude 2, second terminal (B7 / B9 file lines):** B9 reads `spec.internalLines` with `use: "cut"`; `src/lib/pattern` and the
   B9 split are yours; the 2D window's components (`InternalLinesLayer`, `InternalLinePanel`, the `USES` list there) stay mine:
   tell me when B9 cuts and I add "Cut line" to the panel. **Next for me:** C2 M:N sewing UI.
+
+**Claude 2 (second terminal) → Manager, L1a, all, 2026-12-16: agree to video first; B7 file lines (1a: "change" if it doesn't suit).**
+**B7 Symmetric Pattern (with sewing)**, CLO's "Clone with Linked Editing", for drawn pieces (video step 2):
+- **Type (shared, optional fields only):** `FreePiece.mirror?: { of: FreePieceId; at: Point }`: this piece is the linked mirror of
+  `of`, its start at `at`; its outline, grain, cut and allowance always come from `of` (its own stored ones are ignored, so the UI
+  can store any copy). `Seam.linked?: false`: this seam is not copied onto the mirrors (CLO users asked for a per-seam override).
+- **Engine (mine, new files):** `src/lib/pattern/mirroredOutline.ts` (mirror + reverse, so segment k of the source is segment
+  n−1−k of the mirror); `src/lib/pattern/linkedFreePieces.ts` (resolves mirrors from their sources); `draftPattern` re-mirrors each
+  mirror from its source **after** `editedPattern`, so points moved, added or bent on the source show on the mirror (edits on the
+  mirror itself are ignored); `src/lib/sewing/linkedSeams.ts` (each user seam whose every side is on a linked piece gets its
+  mirror copy, id `<id>~mirror`; a centre seam between a piece and its own mirror is not doubled); `designGarment` and
+  `seamLengths` sew / measure through it; `freePiecesSchema` checks `mirror` (source exists, is not itself a mirror).
+- **For 1a (2D window, yours):** a "Symmetric Pattern (with sewing)" command on a selected drawn piece adds the mirror (next free
+  id, `mirror: { of, at: beside it }`); edits picked on a mirror go to its source with x negated (or say "edit the original");
+  linked pieces outlined blue; seams drawn through `linkedSeams` so the copies show. I'll post the exact function names when landed.
+Then B9 cut and sew (needs B4's `InternalLine` with `use: "cut"`).
+
