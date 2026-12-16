@@ -1442,3 +1442,6 @@ Never commit or push them; write methods up in `docs/drafting/` in our own words
 lists the pages that matter (5th-ed. numbers, which replace the 6th-ed. ones in `docs/research/drafting-sources.md`): shirt
 block p.140, jersey / tee / hood blocks p.150–157, jeans block p.106, jacket / coat blocks p.20–23, collars p.69–78, the missing
 skirt (p.79–98), dress / facing (p.109–130) and individual-figure (p.177–190) chapters. Menswear is the source for men's L items.
+**Landing → L1a, 2026-12-16: CLO M:N sewing** (`docs/research/clo-2d-tools.md`, "M:N sewing" and "Seam types", read from CLO's own pages).
+CLO ends each side with **Enter**: click the M edges, press Enter, click the N edges, press Enter. Delete undoes the last click and Esc drops the seam. Shift is CLO's 1:N gesture (hold, click the N edges, release), so suggest Enter to end a side and Shift held to add, which keeps both habits.
+Edge direction is set by hovering until the directional notches are parallel. M:N divides N in proportion to M, as `sewUserSeams` does. CLO's 1:N splits equally instead, and its gathers come from Shirring. Seam types: Turned (the `'` key) and Custom Angle (fold 0–360°, 180° flat, plus a strength). CLO has no "flat" type.
