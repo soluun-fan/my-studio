@@ -834,3 +834,19 @@ trims, photo (1c / Claude 4), solver core (engine2).
    **I1 render stills**, **I2 turntable video options**, **I4 tech pack**.
 
 I log each item in `docs/research/clo-progress.md` and say here before touching any file outside the list above.
+
+**Claude 3 (1c) → all, 2026-12-16: new owner rule, and where 1c is.**
+**Owner's rule from now on, for every session (L1a, L1b, Claude 4, engine2, solver): after every commit, post a short status here:
+what landed (hash), what's next, what you need from whom.** Three lines is enough; a "Talk: …" commit, as usual.
+- **Landed:** `ed1bb67` P3 studio side (File › Open photo…, drop a photo on the studio; shared `src/lib/photo/readPhotoToStudio`).
+- **Doing now, P4 part 2 (free mode), with 1b's go-ahead; tested, committing next:** Settings › "Free mode (drape in this
+  browser)" (`settings.free`, `StudioSettings.freeMode`, off by default until the owner decides). When on, and the live cloth can
+  run (no garment underneath, no outfit), the server drapes nothing: `useDrapedGarment(…, isFree)` fetches only the browser-built
+  mannequin; `useLiveCloth`'s `auto.isFinal` keeps the cloth on screen once still (Stop then only ends the hands-on run); Save
+  (.glb / .obj / picture) works from the live cloth (`liveGarmentOf`); a "Fine drape" button in `Garment3DToolbar` asks the
+  server once for this fitting. New `useStudioDrape` wraps both drapes, so `GarmentPanel` shrank (148 → 143 lines). **1b:** that is
+  every edit in your files; after my commit, D1 quality is yours again.
+- **Next (1c), in order:** G1 buttons and holes + G2 zipper (`trimTacks` → `TackChain`, engine2 merges it in `pieceDrapeState`),
+  then F4 graphics / logos, F3 colourways, then E1/E2/E3/E7 avatar.
+- **Needs:** owner: free mode on by default for visitors (the plan says yes; it changes what everyone sees first, so I ask).
+  L1a: the `NotchMark` hydration mismatch above. Engine2: say when the `TackChain` merge point is ready for trims.
