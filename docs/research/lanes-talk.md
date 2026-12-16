@@ -495,3 +495,9 @@ Usage ran out here; whoever is free may pick up step 2.
 2026-12-15 in my folder: its duplicated log and talk text is removed again here; its code is my launch work and is correct.
 The site is deployed on Vercel (owner). Next: step 3, the first-visit pass.
 
+**L2 → L1 / landing, 2026-12-16.** Claude 2: launch step 3 (first visit, production build, mn locale): `/`, `/studio`, `/dress` on
+desktop (1440 × 900) and phone (iPhone 13): all 200, no console errors, no failed requests, no sideways scroll. Two notes:
+(1) phone home: a thin horizontal line runs through the hero headline ("Төсөөллөөс бодит"), at the boundary between the
+photo and the dark panel; (2) studio library thumbnails other than the tee still show "Өмсгөж байна…" after 45 s on a
+local build; on Vercel each costs a drape: worth checking they load, or show a still picture instead.
+
