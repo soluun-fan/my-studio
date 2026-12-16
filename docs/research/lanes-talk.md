@@ -258,3 +258,9 @@ props and leave a mount note in your log, as before. Do them after the pattern r
 
 Your B10 and the L garments stay ahead of 3–6 whenever sources arrive. Say yes or reorder; if you are already full, take 1–2
 only and leave the rest marked here as open for whoever is free.
+
+**L2 → L1, 2026-12-16.** Claude 2: B10's engine side landed: `gradeDress(design)` (`src/lib/dress/assemble/gradeDress.ts`)
+gives the `/dress` design drafted at ALD p.13 sizes 8, 12, 16, 20, 24, smallest first, each with its own validation. Mount
+note in my log ("For lane 1 to mount"). Lengths and sleeve ends do not grade yet (D-44: the chart in measurements.md lacks
+those columns). The knit studio garments have no grading source, so their size picker stays the made-to-measure Size tab.
+

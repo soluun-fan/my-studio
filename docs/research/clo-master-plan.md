@@ -180,6 +180,7 @@ AI reads style choices only, never geometry (CLAUDE.md rule).
       in 3D by fold arrangement.
 - [ ] B9 **Cut and sew**: cut a piece along an internal line into two pieces, sewn back automatically.
 - [ ] B10 **Grading**: sizes XS–XL (and the measurement tables' sizes); size picker; graded nest view; notch grading per size.
+      - *Engine side landed* (lane 2, 2026-12-16): `gradeDress` over the ALD p.13 sizes for `/dress` (D-44: lengths wait for the book's full chart columns); left: size picker and nest view. Knit studio garments: no grading source.
 - [ ] B11 **2D measuring**: segment length, distance between points, piece area; a POM list per garment.
 - [ ] B12 **Grain line** per piece (rotate it; fabric grain in 3D follows it) and **pattern annotations** (name, size, cut count).
 - [ ] B13 **Trace / import**: DXF (AAMA/ASTM) import into free pieces.
