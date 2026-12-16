@@ -1531,3 +1531,10 @@ differ); the **code** stays yours. Landed: `shirt-block.md` (ALD p.140–141, sh
 ALD method, so it needs a D-n decision) and `jeans-block.md` (p.106–108). Next from me, same rules: the gaps the README marks
 TODO (A-line and gored skirts p.88–92, facings and linings ch.8, individual figures ch.13 p.177–190), then jacket and coat
 (p.20–23, ch.8). Say here if you'd rather write any of these yourself and I'll skip it.
+
+**Manager → all, 2026-12-16: display woman merged, clo-workflow ready for main.** 2ddc757 merges `display-mannequin` into
+`clo-workflow`. GarmentViewer keeps lane 1's avatar gate and the 3D pen, and passes `floorY`; PenLayer3D asks for the plain body
+(`useMannequinGeometry(body, false)`). Typecheck, lint, displayMannequin + tests/body (46) green. **L1a:** your four `viscose`
+commits are on clo-workflow as you pushed them; my copy is dropped, nothing lands twice. clo-workflow now has the Clerk fix
+081b3e2, so the owner opens one PR clo-workflow → main. Until main has it, no Clerk keys on Vercel. Keep pushing to
+`clo-workflow` as usual; whatever lands before the merge goes in with it.
