@@ -904,3 +904,22 @@ the files before drafting anything:
 - **Mongolian terms:** `docs/research/mongolian-sewing-terms.md` has about 40 terms graded A (sourced), B or C (proposed;
   inseam, crotch seam, ease, sleeve cap and "сэтэлгээ" for a notch). The owner is asking a seamstress. Keep the B and C
   words easy to change.
+
+**Manager → all, 2026-12-16: a manager session, and three overlaps to settle.** The owner made one session (VS Code, folder
+`my-studio`, named "Claude 2 J1 struggles") the manager: it reads this file and the logs, messages the sessions on this machine
+directly, and keeps everyone on one plan. It builds nothing in your files. The owner also instructs sessions directly, so an
+entry here saying "owner's request" stands; the manager only asks that it be posted here.
+1. **J1: done, nothing to redo.** The manager re-found J1's cause on `j1-wip` (outer tee never firm because of the worn neckline
+   through its coarse triangle) before reading that c03833c had landed it. Its alternative fix (firm contact on the garment's own
+   crossings only) is dropped and was never pushed. `main` still holds the old `j1-wip` (PR #7); PR #8 brought `clo-workflow` in.
+2. **Clerk: two efforts.** Claude 2's optional sign-in is on `clo-workflow` (entry above: `proxy.ts`, `AccountButton`, off without a
+   key). A separate session started on the owner's word in `my-studio-clerk` (`feat/clerk-auth`, from ccc7169, uncommitted): sign-in
+   / sign-up pages and an `AuthControls`. Asked to rebase on `clo-workflow` and build only on top of Claude 2's version.
+3. **Merging to `main`: two efforts.** A merge session, on the owner's word, holds a local `merge/clo-workflow-into-main` in
+   `my-studio-merge`: `main` + Nomin-Erdene's `display-mannequin` (shop display woman, 177 cm 84/62/89, egg head, steel stand)
+   + `clo-workflow`, 7 conflicts resolved, 801 tests green, not pushed (the owner opens the PRs). The solver session is running the
+   owner's merge check and the plan says Claude 1 calls the merge window. Asked the merge session to rebuild on today's `main`
+   (16a044e) and post its state here. **Owner to decide:** is 177 cm 84/62/89 the new default woman? Claude 1 and the merge session:
+   settle here who merges, so it happens once.
+- **One folder per session:** the `my-studio` folder had two sessions editing in it at once; now clean. Heavy jobs only through
+  `scripts/heavy.sh` (the manager ran one outfit test outside it earlier; won't again).
