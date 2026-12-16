@@ -7,7 +7,7 @@ type PhotoDropAreaProps = {
   previewUrl: string | null;
   onFile: (file: File) => void;
   onRemove: () => void;
-  text: { drop: string; dropHint: string; remove: string };
+  text: { drop: string; dropHint: string; remove: string; previewAlt: string };
 };
 
 /** Dashed drop area: drag a picture in or click to choose one; shows the chosen picture with a remove button. */
@@ -22,7 +22,7 @@ export default function PhotoDropArea({ previewUrl, onFile, onRemove, text }: Ph
     return (
       <div className="relative flex h-52 items-center justify-center overflow-hidden rounded-xl border border-line bg-surface-2">
         {/* eslint-disable-next-line @next/next/no-img-element -- local blob preview, not an optimisable asset */}
-        <img src={previewUrl} alt="" className="h-full w-full object-contain" />
+        <img src={previewUrl} alt={text.previewAlt} className="h-full w-full object-contain" />
         <button
           type="button"
           onClick={onRemove}
@@ -53,7 +53,7 @@ export default function PhotoDropArea({ previewUrl, onFile, onRemove, text }: Ph
     >
       <ImagePlus aria-hidden className="mb-1 size-9 text-accent-strong" />
       <span className="text-[15.5px] font-semibold text-ink">{text.drop}</span>
-      <span className="max-w-sm text-[12.5px] leading-relaxed text-ink-3">{text.dropHint}</span>
+      <span className="max-w-sm text-[12.5px] leading-relaxed text-ink-2">{text.dropHint}</span>
       <input
         type="file"
         accept="image/*"

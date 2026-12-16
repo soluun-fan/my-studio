@@ -31,6 +31,8 @@ type PatternCanvasProps = {
   svgRef: RefObject<SVGSVGElement | null>;
   message: ExportMessageKey | null;
   isHidden: boolean;
+  /** Phones show one window at a time: the pattern only when it is picked alone. */
+  isHiddenOnPhone?: boolean;
   selectedPiece: PieceId | null;
   onSelectPiece: (piece: PieceId) => void;
   view: {
@@ -46,7 +48,7 @@ type PatternCanvasProps = {
 };
 
 export default function PatternCanvas(props: PatternCanvasProps) {
-  const { pattern, svgRef, message, isHidden, view, selectedPiece, onSelectPiece } = props;
+  const { pattern, svgRef, message, isHidden, isHiddenOnPhone, view, selectedPiece, onSelectPiece } = props;
   const t = useDictionary();
   const { element: viewport, setElement: setViewport, width: viewportWidth } = useElementWidth<HTMLDivElement>();
   useScrollToPiece(viewport, selectedPiece);
@@ -61,7 +63,7 @@ export default function PatternCanvas(props: PatternCanvasProps) {
   const scale = fitScale * view.zoom;
 
   return (
-    <section aria-label={t.studio.header.viewPattern} className={`relative min-h-[70vh] min-w-0 flex-1 flex-col lg:min-h-0 ${isHidden ? "hidden" : "flex"}`}>
+    <section aria-label={t.studio.header.viewPattern} className={`relative min-h-[70vh] min-w-0 flex-1 flex-col max-md:min-h-0 lg:min-h-0 ${isHidden ? "hidden" : "flex"} ${isHiddenOnPhone ? "max-md:hidden" : ""}`}>
       <Pattern2DToolbar tool={tool} onTool={setTool} showDimensions={view.showDimensions} onToggleDimensions={view.toggleDimensions}
         hasMovedPoints={Boolean(props.spec.pointMoves)} onResetPoints={props.points.onReset} />
       <div className="relative flex min-h-0 flex-1 flex-col">
