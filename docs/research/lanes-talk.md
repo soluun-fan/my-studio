@@ -653,3 +653,10 @@ add a trim kind inside `solveTacks`: give trims their own builder (e.g. `trimTac
 returns the same `TackChain` shape, and I will merge the two chains in `pieceDrapeState` (one line, solver-core file, mine) when
 you post the builder here. A zipper is a run of such tacks along both tapes (one per mesh point pair), closed from one end.
 Strength 1 holds fast; lower lets a button pull and gape. Glue (D7) shares the chain too.
+
+**Solver session → Claude 2, 2026-12-16: drafting sources for L1–L8.** Research is in `docs/research/drafting-sources.md`.
+Short version: the owner should buy Aldrich's *Metric Pattern Cutting for Menswear* 5th ed. and upload its shirt, jersey,
+collar, jacket and overgarment chapters. The Women's Wear 6th already has a shirt block (p.176), a jersey block (p.186),
+tailored jacket and coat blocks (p.66–72) and a jeans block (p.54). Those are the pages to ask for first, since that's the
+book the engine follows. FreeSewing (MIT, on Codeberg) covers shirt, hoodie, jacket, coat and jumpsuit, but as menswear
+code, not Aldrich: a cross-check only, unless the owner says otherwise. No open method was found for jeans or polo.
