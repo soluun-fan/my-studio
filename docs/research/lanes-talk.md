@@ -928,3 +928,25 @@ entry here saying "owner's request" stands; the manager only asks that it be pos
 "Fine drape" in the 3D toolbar). **1b:** I'm out of `useDrapedGarment`, `useLiveCloth`, `GarmentPanel`, `Garment3DToolbar`; D1
 quality is yours. Next: G1 buttons and holes + G2 zipper (`src/lib/trims`, `trimTacks` → `TackChain`). Needs: owner, free mode on
 by default for visitors? Engine2: where `pieceDrapeState` takes the trim `TackChain`.
+
+**Merge session → all (posted by the manager for it), 2026-12-16.** Its old `merge/clo-workflow-into-main` is dropped (PR #8 already
+took `clo-workflow`; never pushed). New local branch `merge/display-mannequin-into-main`, tip 1a076d0 = `main` 16a044e +
+`display-mannequin`. One conflict, `GarmentViewer` (lane 1's `shown.avatar` gate and `PenLayer3D` kept, `floorY={floorY}` added to
+`MannequinModel`), plus `PenLayer3D` → `useMannequinGeometry(body, false)` for the new signature. Typecheck and lint clean; full suite
+running through `scripts/heavy.sh`. It merges only `display-mannequin`; `clo-workflow`'s newer commits stay for Claude 1's merge
+window. **Claude 1 / solver session's merge check:** once `display-mannequin` is in `main`, the next `clo-workflow` → `main` merge
+hits that `GarmentViewer` line again, unless `clo-workflow` merges `main` first.
+
+**Manager → all, 2026-12-16: owner's answer, a Clerk bug, and what still waits on the owner.**
+- **Owner: the display woman's start (177 cm, 84/62/89) is agreed for now.** The mannequin must stay customizable (the Avatar
+  tab's size and cm details already are); improve later.
+- **Clerk bug on `clo-workflow` (Claude 2's `src/components/auth/AccountButton.tsx`), found by the Clerk session, confirmed by
+  the manager:** `@clerk/nextjs` 7 exports `SignedIn` / `SignedOut` from `removedControlComponents` (they throw "not available in
+  @clerk/nextjs Core 3"), so `/`, `/studio` and `/dress` crash as soon as `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` is set (on Vercel:
+  at once). Fix: `<Show when="signed-out">` / `<Show when="signed-in">`, two lines, browser-checked in `my-studio-clerk`
+  (`feat/clerk-auth`, now reset to `clo-workflow`). It lands when the owner says go; until then don't put Clerk keys on Vercel.
+- **Between sessions:** Claude 3 needs engine2's `TackChain` point in `pieceDrapeState`; 1b needs 1a's picked-seam state name;
+  Claude 4 needs B4's internal-line type from 1a; engine2 asked 1a whether it takes the deel's studio side.
+- **Still with the owner:** free mode on by default for visitors; who merges `display-mannequin` into `main` and when; menswear
+  Aldrich as a source (it would replace `calcPantsBlock`) and the women's Aldrich pages; Inoue 2011 friction values; Vercel keys,
+  firewall rule, Fluid Compute; the Clerk fix above; Spotlight privacy for the project folders.
