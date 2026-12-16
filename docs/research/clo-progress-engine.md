@@ -349,9 +349,23 @@ Not yet done: `npm run shots` before/after (Playwright's Chromium is now install
   `withPieceContact`'s `PLAIN` gains `pressurePa: 0`. Not done: steam and glue (D7's other two), a closed volume (the pressure
   acts on one sheet, as CLO's does per piece).
 
+- **J4 friction** (2026-12-16, resumed Claude 2). Static and kinetic Coulomb friction: `rub` holds a point while its slide stays
+  under static μ × depth and, once it slips, slows it by kinetic μ × depth. Per fabric: `FabricPreset.friction` / `kineticFriction`
+  (also in `FabricTuning`, so a drape request can carry them; checked 0.05 … 1.5; not in `FabricPhysics`, so no new slider yet);
+  per particle through `drapeFriction` (pieces of other fabrics too). Avatar: `MannequinSettings.friction` (× 0.25 … 3) on
+  `ClothForm`. Defaults are the solver's long-standing 0.35 (form) and 0.6 (arm skin), in `FORM_FRICTION`; with nothing set
+  every drape is unchanged to the bit. No library fabric has its own value yet: published skin–textile data (Derler & Gerhardt
+  2012; PMC8948776) varies 0.3 … 0.9 with body site and moisture, and gives kinetic ≈ 0.8–0.9 × static; see "Sources needed".
+  Measured (silk tee, mean height): slippery 0.08 rides 3 mm higher than default, grippy 1.2 or avatar × 3 holds it 1 mm lower.
+  Tests: `tests/garment/friction.test.ts`.
+- **C4 intended differences** (2026-12-16). `seamLengths(design, drafted?)`: with the same spec drafted without hand edits, each
+  seam carries `intended` (the draft's own a − b), `kind` (matched < 1 mm, eased ≤ 5 % longer, stretched: one side 75–95 % of
+  the other, a rib band; else gathered) and `off` (now − intended), so a neckband at 85 % or an eased cap is not a warning; only
+  an edit that throws a seam out is. No new pattern numbers: the targets are the draft's. Full set 828/828 with J4.
+
 ## Next
 
-Engine side of D7 steam / glue, D8 tack, D5 elastic → J4 friction → J3 buckling → J2 → J5
+Engine side of D7 steam / glue, D8 tack, D5 elastic → J3 buckling → J2 → J5
 → L1–L9 garments and parts (agreed order with Claude 1, see "For lane 1").
 
 ## Who is responsible for what (Claude 2's statement, 2026-12-15; Claude 1: answer under "Talk to lane 2" in clo-progress.md)
@@ -418,6 +432,10 @@ H2) → D3 layers → D12 outfits → J physics → L garments.
 
 (new components lane 1 should place in its windows, with where they belong)
 
+- J4: an avatar "Friction" field (× 0.25 … 3) in the Avatar tab → `MannequinSettings.friction` (checked by `mannequinSettingsSchema`);
+  per fabric, two Property Editor fields "Static friction" / "Kinetic friction" (0.05 … 1.5) written into `FabricTuning`.
+- C4: `seamLengths(designGarment(spec…), designGarment(draftedSpec…))`, where the drafted spec drops `pointMoves`, `pieceScales`
+  and `outlineEdits`; colour by `|off|` (e.g. warn above 0.3 cm), and show `kind` (eased / stretched / gathered) beside it.
 - D7 pressure: a "Pressure" field (Pa, 0 … 50, step 1) in the piece's Property Editor, written with `withPieceContact(contacts,
   piece, { pressurePa })`; it travels in `pieceContacts` like layer and shrinkage, nothing else to wire.
 - C5 / C4: to unpick a drafted seam, add its `draftSeamId` to `spec.seams.removed` (useSeams has only `add` / `remove` of user
@@ -533,6 +551,9 @@ H2) → D3 layers → D12 outfits → J physics → L garments.
   in `src/types/sewing.ts` (not on `GarmentSpec` until lane 1 agrees).
 
 ## Sources needed
+
+- J4: fabric-on-form and fabric-on-skin static / kinetic friction per library fabric, measured the same way (dry), to fill
+  `FabricPreset.friction` / `kineticFriction`.
 - **Trousers** (studio): a trouser block from a cited book (e.g. ALD's trouser chapter, or Aldrich menswear), to replace our own
   `calcPantsBlock` numbers and settle the side seam and inseam balance at short lengths and large hips (2026-12-16 sweep).
 
