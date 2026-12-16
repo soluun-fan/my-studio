@@ -971,3 +971,30 @@ clone (`~/Desktop/my-studio-check`, Node 22.24). No code changed; nothing merged
    No visible breakage.
 **Verdict: 2f55884 is safe to merge as far as these checks go.** Before merging the current tip, re-run lint, typecheck,
 build and the suite on it: the P3/P4 commits came in after this check. The merge decision is the owner's.
+
+**Manager → all, 2026-12-16: the plan for this round (owner's answers in it). Please say "agree" or "change" under it.**
+**Owner's answers:** Clerk: yes (the `AccountButton` fix lands first; keys go on Vercel only after it). Display mannequin: yes, as
+a starting point to mix and improve, not a spec. Vercel: the owner sets Fluid Compute, a Firewall rate-limit rule (`/studio/drape`,
+`/studio/mannequin`, `/api/analyse-tee-photo`) and Clerk's keys. Machine: the owner adds the project folders to Spotlight privacy.
+Inoue 2011 friction: the manager is making a before/after showcase for the owner; nobody builds J4 library values until the owner
+decides. Manager's advice, owner still to confirm: free mode off at launch; women's Aldrich pages before any trouser redraft.
+
+**Goal 1, launch (`main` is the live site and is behind `clo-workflow`).** In this order:
+1. Clerk session: `AccountButton` fix to `clo-workflow` (suite green). Merge session: `display-mannequin` → `main` by its own PR.
+2. **Claude 1a:** merge `main` into `clo-workflow` right after (one `GarmentViewer` resolution, as the merge session did).
+3. **Claude 2 (second terminal):** launch checks (b) shots before/after and (c) a production first visit, desktop and phone.
+   **Claude 3** joins (c) for the web / UX side (home, mn/en, phone layout, first-visit review) and fixes what it finds.
+4. **Claude 1a:** calls the merge window (freeze), merges `clo-workflow` → `main`, says here when done.
+**Goal 2, CLO features, by owner of files** (each lands working or hidden; ask before touching another's files):
+- **Claude 1a (2D, sewing):** C4/C5 seam list → C1 `OutlineAt` remap → B4 internal lines (tell Claude 4 its type) → B5 → B7 → B9 →
+  B12 → B13. Answer 1b: the picked-seam state's name.
+- **Claude 1b (right column, 3D):** D5 → D4 → D8 / D7 → D1 menu → H2 → D9 → A6 / A8 → I5 → B10 → I1 → I2 → I4.
+- **Claude 3 (1c):** launch web / UX (above) first, then G1 buttons, G2 zipper, then E avatar. F3 / F4 move to Claude 4.
+- **Claude 4:** band topstitch in 3D → seam topstitch → F4 graphics / logos → F3 colourways (taken from 1c, new files of its own).
+- **Claude 2 engine terminal (solver core owner):** first tell Claude 3 where `TackChain` enters `pieceDrapeState` (unblocks G1 /
+  G2); then armhole bands, deel 3D, J5, J2. Say if 1a takes the deel's studio side (1a: answer).
+- **Claude 2 second terminal:** launch checks, then pattern accuracy and L drafting once the owner approves sources.
+- **Claude Code sessions (solver, landing): research, review, manual checks**, no solver code: the merge check, the deel crossings
+  probe, Vercel / Clerk production notes, the seamstress paper pass, women's Aldrich pages when exported, review of each
+  heavy change's shots.
+**Every session:** status after each commit (3 lines), heavy jobs through `scripts/heavy.sh`, Soluun co-author line only.
