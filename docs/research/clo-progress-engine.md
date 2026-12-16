@@ -297,9 +297,104 @@ Not yet done: `npm run shots` before/after (Playwright's Chromium is now install
   gives exactly the old cut, so only hem corners changed; the flared skirt's default hem lies on the side allowance (a hand mitre
   is > 1 cm off). All `/dress` tests and checks pass unchanged.
 
+- **Dart mouth V** (ALD p.32 trueing rule 4, D-48, closes D-17): `src/lib/dress/allowance/dartMouthPeak.ts`, used by `addCutLine`.
+  Pressing directions are the usual ones (vertical toward the centre, horizontal down), VERIFY with a pattern-maker. Tests
+  (`tests/dress/dartMouthPeak.test.ts`): folded onto its pressed side the V lies on the seam (straight and sloped seams, to
+  1e-9 mm), it sits on the dart's centre line, and the cut line's folded allowance lands on the seam's; every `/dress` test and
+  check still passes.
+
+- **Source check against `docs/drafting/adaptations.md` §5–7 (2026-12-16):** `/dress` hems match ALD p.34 exactly (straight and
+  gathered 4 cm, circle 1, sleeve 2.5, bodices none); trueing rules 1, 2, 4, 5 are all in. Added `Marker.isBelowBenchmark`
+  (fabric use under 65 %, ALD p.36) with a test. Gaps in §6 (pattern information) are in lane 1's `/dress` print: sent to L1.
+
+- **Seamstress report** (Mongolian, the review skill's last step): `docs/research/seamstress-review.md`.
+
+- **D1 simulation quality, engine side** (written by lane 2 on 2026-12-15, finished and landed by the solver session on
+  2026-12-16; lane 1's request 3). `SimulationQuality` (`src/types/quality.ts`)
+  = fast / normal / fitting, on `DrapeRequest.quality` and `LiveRequest.quality` (absent = normal). `qualitySpacing`: the final
+  cloth is cut at 10 mm (fast), as always (normal: `fineSpacing`, 7.5 mm within its budget) or 5 mm (fitting, within twice the
+  budget; about 2–3× the time); `drapeOn` passes it to `refineDrape`, so normal is unchanged to the bit. Garments underneath
+  (`under`, outfit) drape at the same quality and are remembered per quality. `liveSpacing`: live cloth 2.5 / 2 / 1.6 cm.
+  `drapeRequestSchema` gets `quality`, `keyOf` one entry (lane 1's files). Test `tests/garment/quality.test.ts` (spacings and
+  point counts for a tee and a long dress; live; schema; a fast tee drapes, finite, under 0.8× normal's points). Fitting's
+  bending at 5 mm is not re-measured (still `DRAPE_FINE_BEND_PASSES`). The outfit's worn cloth is keyed by quality too, so `sewnGarmentOf`'s
+  cache never pairs an outer garment with cloth worn at another quality. For lane 1 to mount: `quality` on the drape request
+  (`useDrapedGarment`) and the live request (`useLiveCloth`), the menu `sim.quality` and a Settings default.
+
+- **Launch step 2 + Vercel** (2026-12-16; code landed inside 18f72e8, a stale session's replayed commit, see the talk):
+  `src/lib/limits/` per-visitor limits, in memory per server instance: drape and mannequin 2 at once and 120 an hour per
+  visitor, photo reads 1 at once and 20 an hour per visitor plus 300 a day per instance; 429 with `Retry-After` (photo uses the
+  `busy` code the UI already translates). `maxDuration` 300 on drape, 120 on mannequin, `runtime = "nodejs"`. Root layout
+  sets `metadataBase` from `VERCEL_PROJECT_PRODUCTION_URL` (else `SITE_URL`, else localhost). Production build + a real
+  studio visit: drape and mannequin 200, no console errors. On Vercel the limits are per instance: add a Vercel Firewall
+  rate-limit rule for a hard limit.
+
+- **C5 / C4 engine side: the draft's own seams** (2026-12-16, resumed Claude 2 in `~/Desktop/my-studio-engine2`). Every drafted
+  seam has a stable id, `draftSeamId` (`front.sideLeft~back.sideLeft`: piece key and edge name of each side; the same at every
+  size). `designGarment` drops the drafted seams named in `spec.seams.removed` before sewing the user's, so an unpicked seam
+  comes apart in the server drape and the live cloth, and its edges are free to be sewn again by hand (`spec.seams` is
+  already in the drape's `keyOf`). `seamLengths(design)` gives each seam's two side lengths in cm and `a − b` (C4), in the
+  design's order. The seam type of `src/types/sewing.ts` is unchanged; only `SeamLength` was added. Tests:
+  `tests/sewing/draftSeams.test.ts` (ids unique and stable across sizes, unpicking one seam leaves the rest and the pieces as
+  drafted, an unknown id changes nothing, tee side seams match within 1 mm). C1 / C2 were already sewn by `sewUserSeams`.
+  Not done: a drape check of a garment with a drafted seam unpicked (free pieces' unsewn edges already fall in tests).
+
+- **D7 pressure, engine side** (2026-12-16, resumed Claude 2). `PieceContact.pressurePa` (0 … 50 Pa, CLO's Pressure; checked by
+  `pieceContactsSchema`): `piecePressure` gives each grain triangle of a pressed piece its pressure (`DrapeState.pressure`, set
+  in `pieceDrapeState`, so server drape and live cloth alike), and `pushByPressure` (one call in `stepDrape`, after gravity)
+  moves each corner by pressure × area / 3 over its mass along the face, which points out of the garment. With no piece under
+  pressure it returns at once, so every other drape is unchanged to the bit. Measured on the tee front (mean puff away from
+  the form / most): jersey 2 Pa 1.9 / 9.3 cm, 5 Pa 3.1 / 11.5 cm, 15 Pa 6.4 / 16.7 cm; denim 5 Pa 1.5 / 9.9 cm (stiffer
+  cloth puffs less). An open hem lifts like a sail. Tests: `tests/garment/pressure.test.ts`. Lane 1's file, one value:
+  `withPieceContact`'s `PLAIN` gains `pressurePa: 0`. Not done: steam and glue (D7's other two), a closed volume (the pressure
+  acts on one sheet, as CLO's does per piece).
+
+- **J4 friction** (2026-12-16, resumed Claude 2). Static and kinetic Coulomb friction: `rub` holds a point while its slide stays
+  under static μ × depth and, once it slips, slows it by kinetic μ × depth. Per fabric: `FabricPreset.friction` / `kineticFriction`
+  (also in `FabricTuning`, so a drape request can carry them; checked 0.05 … 1.5; not in `FabricPhysics`, so no new slider yet);
+  per particle through `drapeFriction` (pieces of other fabrics too). Avatar: `MannequinSettings.friction` (× 0.25 … 3) on
+  `ClothForm`. Defaults are the solver's long-standing 0.35 (form) and 0.6 (arm skin), in `FORM_FRICTION`; with nothing set
+  every drape is unchanged to the bit. No library fabric has its own value yet: published skin–textile data (Derler & Gerhardt
+  2012; PMC8948776) varies 0.3 … 0.9 with body site and moisture, and gives kinetic ≈ 0.8–0.9 × static; see "Sources needed".
+  Measured (silk tee, mean height): slippery 0.08 rides 3 mm higher than default, grippy 1.2 or avatar × 3 holds it 1 mm lower.
+  Tests: `tests/garment/friction.test.ts`.
+- **C4 intended differences** (2026-12-16). `seamLengths(design, drafted?)`: with the same spec drafted without hand edits, each
+  seam carries `intended` (the draft's own a − b), `kind` (matched < 1 mm, eased ≤ 5 % longer, stretched: one side 75–95 % of
+  the other, a rib band; else gathered) and `off` (now − intended), so a neckband at 85 % or an eased cap is not a warning; only
+  an edit that throws a seam out is. No new pattern numbers: the targets are the draft's. Full set 828/828 with J4.
+
+- **D5 elastic on an edge** (2026-12-16, resumed Claude 2). `PieceContact.elastic: { edge, ratio 0.4 … 1, strength 0.05 … 1 }[]`:
+  `pieceElastic` chains the edge's neighbouring points with rest = ratio × their cut distance; `solveElasticEdges` (each substep)
+  only pulls in. An elastic tee hem at 70 % gathers from 54.9 to 48.6 cm along the front and stops on the body; a cuff at 60 % from
+  34.1 to 31.5 cm on the arm: elastic tightens onto what it goes round. Tests: `tests/garment/elasticEdges.test.ts`.
+- **D8 tacks and kept pins** (2026-12-16). `PieceContact.tacks: { at (cm, the piece's flat frame), to: { piece, at } | { avatar } |
+  { world }, strength }[]` (`pieceTacks`, `solveTacks`): cloth to cloth (the other end on the nearer cut or mirrored point, so each
+  sleeve finds its own side), to the avatar (held where it lies once sewn) or to a place (a pin kept after Stop, saved with the
+  design). Measured: sleeve ends tacked to the chest held within 2 cm, a pinned back point within 2 cm. Tests: `tacks.test.ts`.
+- **D7 glue** (2026-12-16). `PieceContact.glue: ClothPieceId[]`: from sewing on, every 0.05 s, each point of a glued piece within
+  5 mm of the other piece is tacked to its nearest point there at full strength (`glueTacks`, through the tack chain). A patch tacked
+  by its corners onto the front and glued bonds over much of its face. Tests: `glue.test.ts`. Not done: **steam** (relax), which would
+  move the cloth's rest shape towards its draped shape, a riskier change to the solver than the rest of D7.
+- **J3 buckling** (2026-12-16). `FabricPreset.bucklingRatio` (0.05 … 1, also in `FabricTuning`): `solveHinge` divides a hinge's
+  compliance by it once the fold is more than 15° from rest (a solver setting, Choi & Ko 2002's idea). Opt-in: with no ratio,
+  hinges solve exactly as before (tested). Measured share of hinges folded past 30°: silk 3.0 % → 5.6 % at 0.1, denim 1.7 % →
+  3.8 %; buckled denim's sharpest fold reaches 164° (not checked for cloth through cloth). Tests: `buckling.test.ts`.
+  `stepDrape` stays at 150 lines: the two thread pulls are one loop, same order.
+- **Armhole bands in 3D: on branch `armhole-bands-wip`, not landed** (2026-12-16). `armholeBandPieces` sews a rib ring round each
+  armhole of the sleeveless dress as drafted (D-45); its own tests pass (bands settle into the armholes, mirror images, within
+  2.5 cm of the bodice), but three dress checks go red with it: "dress in jersey on a dress form comes to rest without passing through
+  itself", "a jersey dress on a walking body …" and "silk dress: … no cloth goes through cloth". Next: find where the band crosses
+  the bodice (likely the underarm, where four edges and the side seam meet) before it lands.
+
+- **J2 finer sleeves: tried again after J1, still off** (2026-12-16). Sleeves at 0.75 of the particle distance (`DRAPE_PIECE_FINENESS`)
+  turned 9 checks red: sleeves hang (female form, jersey and denim: an agreed fix), the tee's stretch limit below the yoke, tee with
+  crossed arms and live cloth in satin and jersey (cloth through cloth), the outfit, and two pattern edits on live cloth. Bands were
+  not tried this time. The table stays empty; J2 needs the contact around a finer sleeve (armpit, cuff) settled first, in solver core.
+  No check was changed.
+
 ## Next
 
-Seams in the solver (for lane 1's C1, once the type is agreed; with it shared pen lines → seams) → J1–J5 physics
+J5 faster live cloth (profile, bit-identical speed-ups first; WebGPU after) → J2 once contact round a finer sleeve holds
 → L1–L9 garments and parts (agreed order with Claude 1, see "For lane 1").
 
 ## Who is responsible for what (Claude 2's statement, 2026-12-15; Claude 1: answer under "Talk to lane 2" in clo-progress.md)
@@ -366,6 +461,19 @@ H2) → D3 layers → D12 outfits → J physics → L garments.
 
 (new components lane 1 should place in its windows, with where they belong)
 
+- D5 / D8 / D7 glue / J3 (all in `pieceContacts` or `tuning`, nothing else to wire): elastic on a selected edge (ratio, strength),
+  tacks (Tack tool: a point, then another piece's point, the avatar, or keep a pin) and glue (pick the pieces) go into
+  `PieceContact.elastic` / `.tacks` / `.glue`; `withPieceContact` leaves them out of its plain values. Buckling ratio: a Property
+  Editor field into `FabricTuning.bucklingRatio`.
+- J4: an avatar "Friction" field (× 0.25 … 3) in the Avatar tab → `MannequinSettings.friction` (checked by `mannequinSettingsSchema`);
+  per fabric, two Property Editor fields "Static friction" / "Kinetic friction" (0.05 … 1.5) written into `FabricTuning`.
+- C4: `seamLengths(designGarment(spec…), designGarment(draftedSpec…))`, where the drafted spec drops `pointMoves`, `pieceScales`
+  and `outlineEdits`; colour by `|off|` (e.g. warn above 0.3 cm), and show `kind` (eased / stretched / gathered) beside it.
+- D7 pressure: a "Pressure" field (Pa, 0 … 50, step 1) in the piece's Property Editor, written with `withPieceContact(contacts,
+  piece, { pressurePa })`; it travels in `pieceContacts` like layer and shrinkage, nothing else to wire.
+- C5 / C4: to unpick a drafted seam, add its `draftSeamId` to `spec.seams.removed` (useSeams has only `add` / `remove` of user
+  seams; `remove` also drops `seams` when `added` is empty, so keep it when `removed` is not). Listing and the length check:
+  `seamLengths(designGarment(...))`, ids from `draftSeamId`; warn when `|difference|` is above your tolerance on a drafted seam.
 - F6 custom fabrics: `FabricKitForm` (props `id`, `initialBase`, `onSave`, `onCancel`) in the Fabric Library or Property
   Editor ("New fabric from tests"), with `useCustomFabrics()` (`fabrics`, `save`, `remove`, `nextId`). Choosing a custom fabric
   drapes `fabric: custom.base` with `tuning: { ...fabricFromTests(custom.tests).tuning, ...sliderTuning }` (server drape and
@@ -436,6 +544,9 @@ H2) → D3 layers → D12 outfits → J physics → L garments.
 - B11: the POM panel lists `garmentPoms(pattern, garmentKind(spec))` with a label per `PomKey` (mn + en, yours: no labels in the
   engine) and `isRound` to say "round"; the ruler reads `segmentLength`, a point-to-point distance, and `pieceArea(piece)`.
 
+- D1 quality: the `sim.quality` menu and a Settings default put `quality` on the drape request (`useDrapedGarment`) and on the
+  live cloth's start request (`LiveRequest.quality`); a change re-drapes (it is in `keyOf`). Say "fitting takes 2–3× as long".
+
 ## Shared types changed
 
 (any change to GarmentSpec, DrapeRequest, MannequinSettings or other shared types, so lane 1 knows)
@@ -469,7 +580,21 @@ H2) → D3 layers → D12 outfits → J physics → L garments.
 
 - 2026-12-16 (B6): `GarmentSpec.allowances?`, types in `src/types/allowance.ts`; `flattenOutline` returns `segmentOf` too.
 
+- 2026-12-15 (D1): `DrapeRequest.quality?`, `LiveRequest.quality?` (`SimulationQuality`, `src/types/quality.ts`); seam types proposed
+  in `src/types/sewing.ts` (not on `GarmentSpec` until lane 1 agrees).
+
 ## Sources needed
+
+- J4: fabric-on-form and fabric-on-skin static / kinetic friction per library fabric, measured the same way (dry), to fill
+  `FabricPreset.friction` / `kineticFriction`.
+  Found (2026-12-16): Inoue, "Surface Friction Properties of Fabrics and Human Skin", in *New Tribological Ways*, InTech 2011
+  (open access, CC BY-NC-SA 3.0), KES-SE, steel-wire fingertip contactor, 0.5 N, 1 mm/s, mean friction coefficient MIU:
+  by fibre (Table 4) nylon 0.102, linen 0.127, polyester 0.130, silk 0.141, cotton 0.161, wool 0.169, acrylic 0.205; fabric on
+  human skin (Table 3) cotton rib knit 0.163, cotton jersey 0.273, cotton/PET plain weave 0.131, cotton twill 0.227; bare skin
+  0.419 (26 subjects, SD 0.187). MIU ranks fabrics but runs below Coulomb μ (skin studies: 0.3–0.9), so it cannot be used as μ
+  directly. Proposal, not built: μ_fabric = 0.35 × MIU_fabric ÷ MIU_cotton (0.161), kinetic = 0.85 × static (PMC8948776),
+  i.e. silk 0.31, polyester 0.28, wool 0.37, nylon 0.22. It changes every library fabric's drape, so it needs the owner's yes,
+  the full suite and before / after shots; recorded in docs/decisions.md only once agreed.
 - **Trousers** (studio): a trouser block from a cited book (e.g. ALD's trouser chapter, or Aldrich menswear), to replace our own
   `calcPantsBlock` numbers and settle the side seam and inseam balance at short lengths and large hips (2026-12-16 sweep).
 

@@ -10,12 +10,13 @@ type LandingHeroProps = { text: Dictionary["home"]["landing"]["hero"]; cta: stri
  * The first screen: one full-bleed, zoomed-in picture of a garment sewn in our 3D studio, the name set huge across it
  * and the headline below. A still for now; a film will take the picture's place later (same frame, same overlays).
  * Phones (below md): the whole figure in the top part of the screen fading into black, no big name, shorter copy and a
- * full-width call to action, so everything fits the first screen.
+ * full-width call to action, so everything fits the first screen. The picture's box clips its settling zoom, or the enlarged
+ * picture shows as a line under the fade.
  */
 export default function LandingHero({ text, cta }: LandingHeroProps) {
   return (
     <section data-section="hero" className="relative isolate flex h-svh min-h-[600px] w-full items-end overflow-hidden bg-black max-md:h-auto max-md:min-h-svh">
-      <div className="absolute inset-0 -z-20 max-md:bottom-auto max-md:h-[64%]">
+      <div className="absolute inset-0 -z-20 overflow-hidden max-md:bottom-auto max-md:h-[64%]">
       <Image
         src={HERO_IMAGE}
         alt={text.imageAlt}
@@ -25,7 +26,7 @@ export default function LandingHero({ text, cta }: LandingHeroProps) {
         sizes="100vw"
         className="landing-hero-zoom scale-[1.4] origin-[50%_80%] object-cover object-[50%_42%] sm:origin-center max-md:scale-100 max-md:object-[50%_30%]"
       />
-      <div aria-hidden className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black via-black/80 to-transparent md:hidden" />
+      <div aria-hidden className="absolute inset-x-0 -bottom-px h-1/2 bg-gradient-to-t from-black via-black/80 to-transparent md:hidden" />
       </div>
       <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_70%_60%_at_50%_45%,transparent_0%,rgba(0,0,0,0.55)_70%,#000_100%)] max-md:hidden" />
       <div aria-hidden className="absolute inset-x-0 bottom-0 -z-10 h-3/4 bg-gradient-to-t from-black via-black/75 to-transparent max-md:hidden" />

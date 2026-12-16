@@ -14,8 +14,7 @@ import { fillTemplate } from "@/lib/i18n/fillTemplate";
 import type { FitMap, FitReading, MannequinLook, MannequinSettings } from "@/types/garment3d";
 import type { GarmentSpec } from "@/types/pattern";
 import { useCameraView } from "../_features/useCameraView";
-import { useDrapedGarment } from "../_features/useDrapedGarment";
-import { useLiveCloth } from "../_features/useLiveCloth";
+import { useStudioDrape } from "../_features/useStudioDrape";
 import { useGarmentCommands } from "../_features/useGarmentCommands";
 import { garmentSavers } from "../_features/garmentSavers";
 import { useTapeMeasure } from "../_features/useTapeMeasure";
@@ -64,11 +63,7 @@ export default function GarmentPanel({ spec, dye, material, mannequin, look = "s
   const [underKind, setUnderKind] = useState<UnderKind | null>(null);
   const isTop = garmentKind(spec) === "tee" && !construction && !outfit?.length;
   const under = useMemo(() => (isTop && underKind ? { spec: applyGarmentKind(spec, underKind), fabric: UNDER_GARMENTS[underKind].fabric } : undefined), [isTop, underKind, spec]);
-  const { scene, isFitting, hasFailed, retry } = useDrapedGarment(spec, material, mannequin, construction, under, tuning, pieceFabrics, pieceContacts, outfit);
-  // Live cloth shows every change at once; garments underneath are not simulated live, so a layered look waits for the server, and
-  // Simulate over an outfit sews this garment over the outfit's finished cloth once the server has it.
-  const worn = useMemo(() => (outfit?.length && scene.outfit === outfit && scene.garment?.outfit ? { outfit, parts: scene.garment.outfit } : undefined), [outfit, scene]);
-  const live = useLiveCloth(spec, material, mannequin, construction, { isFitting, isAllowed: !under && !outfit?.length }, tuning, pieceFabrics, pieceContacts, worn);
+  const { scene, isFitting, hasFailed, retry, worn, live, saved, free } = useStudioDrape({ spec, fabric: material, mannequin, construction, under, tuning, pieceFabrics, pieceContacts, outfit });
   const [fitMap, setFitMap] = useState<FitMap | null>(null);
   const pen = usePen3D(live.isOn ? null : scene.body, penTarget, (n) => fillTemplate(t.pen.pieceName, { n: String(n) }));
   const [wantsPins, setIsPinning] = useState(false);
@@ -88,7 +83,7 @@ export default function GarmentPanel({ spec, dye, material, mannequin, look = "s
   };
   const simulate = () => { if (outfit?.length && !worn) return; // over an outfit, once its finished cloth is there to sew over
     if (selection.isExploded) selection.toggleExploded(); if (isDetail) camera.showView("front"); live.start(); };
-  const garment = !live.isOn ? scene.garment : null, savers = garment && garmentSavers(garment, dye, { pieceFabrics, pieceColours }, name, capture.fail);
+  const garment = !live.isOn ? scene.garment : null, savers = saved && garmentSavers(saved, dye, { pieceFabrics, pieceColours }, name, capture.fail);
   const tape = useTapeMeasure(scene.garment, scene.body, !live.isOn && !selection.isExploded);
   useGarmentCommands({
     live: { isOn: live.isOn, isManual: live.isManual, start: simulate, stop: live.stop, unpin: () => live.link?.unpin() }, pins: { isPinning, setIsPinning },
@@ -96,13 +91,13 @@ export default function GarmentPanel({ spec, dye, material, mannequin, look = "s
     explode: { isOn: selection.isExploded, toggle: selection.toggleExploded },
     outputs: savers && { picture: capture.ask, turntable: capture.film, isFilming: capture.isFilming, ...savers },
   });
-  const settledText = isPosing ? t.toolbar.poseHint : isPinning ? t.studio.viewer.pinHint : live.isManual ? t.studio.viewer.liveHint : t.studio.viewer.liveRefining;
+  const settledText = isPosing ? t.toolbar.poseHint : isPinning ? t.studio.viewer.pinHint : live.isManual ? t.studio.viewer.liveHint : free.isFinal ? t.studio.viewer.liveFree : t.studio.viewer.liveRefining;
   const liveText = live.phase === null ? t.studio.viewer.liveStarting : live.phase === "sewing" ? t.studio.viewer.liveSewing : settledText;
   const stillText = isDetail ? `${t.studio.material.names[material]} · ${t.studio.viewer.detailHint}` : tape.isOn ? t.toolbar.tapeHint : isPosing ? t.toolbar.poseHint : t.studio.viewer.hint;
 
   return (
     <section aria-label={t.studio.viewer.stageLabel} aria-busy={isFitting} className="studio-stage flex min-h-[60vh] min-w-0 flex-1 flex-col max-md:min-h-0 lg:min-h-0">
-      <Garment3DToolbar isLive={live.isOn} isRunning={live.isManual} isPinning={isPinning} onSimulate={simulate} onStop={live.stop} onPinning={setIsPinning} onUnpin={() => live.link?.unpin()}
+      <Garment3DToolbar isLive={free.isFinal ? live.isManual : live.isOn} isRunning={live.isManual} isPinning={isPinning} onSimulate={simulate} onStop={live.stop} onPinning={setIsPinning} onUnpin={() => live.link?.unpin()} onFine={free.isFinal ? free.askFine : undefined}
         posing={{ isOn: isPosing, canPose, onToggle: () => setWantsPose(!wantsPose) }} pen={{ isOn: pen.isOn, canPen: Boolean(pen.surface), onToggle: pen.toggle }} tape={tape} />
       <div className="relative min-h-0 flex-1">
       <div className="absolute inset-0">
@@ -141,7 +136,7 @@ export default function GarmentPanel({ spec, dye, material, mannequin, look = "s
       {isTop && !live.isManual && <UnderGarmentPicker value={underKind} onChange={setUnderKind} />}
       {pen.isOn && <PenPanel pen={pen} />}
       <FitMapPicker map={fitMap} reading={reading} isLive={live.isOn} onChange={setFitMap} />
-      <EaseWindow spec={spec} mannequin={mannequin} garment={garment} body={scene.body} />{!live.isOn && scene.garment && <GarmentDownloads garment={scene.garment} dye={dye} name={name} hasFailed={capture.hasFailed} isFilming={capture.isFilming} isLow={isTop} onPicture={capture.ask} onFilm={capture.film} onObj={() => savers?.obj()} />}
+      <EaseWindow spec={spec} mannequin={mannequin} garment={garment} body={scene.body} />{saved && <GarmentDownloads garment={saved} dye={dye} name={name} hasFailed={capture.hasFailed} isFilming={capture.isFilming} isLow={isTop} onPicture={capture.ask} onFilm={capture.film} onObj={() => savers?.obj()} />}
       </div>
     </section>
   );

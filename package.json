@@ -14,6 +14,8 @@
     "eval:photos": "node scripts/evals/photoEval.mjs"
   },
   "dependencies": {
+    "@clerk/localizations": "^4.29.6",
+    "@clerk/nextjs": "^7.15.1",
     "@kninnug/constrainautor": "^4.1.0",
     "@mediapipe/tasks-vision": "0.10.17",
     "@react-three/drei": "^10.7.9",

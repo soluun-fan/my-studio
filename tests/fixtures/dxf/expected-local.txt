@@ -1,0 +1,15 @@
+file | piece | cut w x h | cut perimeter | cut area cm2 | sew perimeter | notches L4 point/line, L80
+_local/Polo_shirt_001.dxf | BACK_M | 754.42 x 551.66 | 2507.25 | 3728.55 | - | 0/0, 0
+_local/Polo_shirt_001.dxf | FRONT _M | 708.36 x 551.77 | 2752.37 | 3424.04 | - | 0/0, 0
+_local/Polo_shirt_001.dxf | SLV_M | 207.83 x 409.23 | 1051.24 | 610.79 | - | 0/0, 0
+_local/Polo_shirt_001.dxf | COLLAR _M | 81.26 x 452.44 | 975.82 | 238.44 | - | 0/0, 0
+_local/Polo_shirt_001.dxf | COLLAR STAND_M | 30.31 x 450.86 | 922.81 | 127.04 | - | 0/0, 0
+_local/Polo_shirt_001.dxf | PLACKET _M | 160.12 x 30.2 | 380.74 | 48.13 | - | 0/0, 0
+_local/Polo_shirt_001.dxf | PLACKET _1_M | 160.12 x 30.2 | 380.74 | 48.14 | - | 0/0, 0
+_local/names_shiftjis.dxf | PIECE1 | 265.0 x 620.77 | 1745.56 | 1615.4 | 1666.03 | 2/0, 0
+_local/names_shiftjis.dxf | PIECE2 | 265.0 x 620.77 | 1745.56 | 1615.4 | 1666.03 | 2/0, 0
+_local/names_utf8.dxf | PIECE1 | 265.0 x 620.77 | 1745.56 | 1615.4 | 1666.03 | 2/0, 0
+_local/names_utf8.dxf | PIECE2 | 265.0 x 620.77 | 1745.56 | 1615.4 | 1666.03 | 2/0, 0
+_local/notches_as_lines.dxf | FRONT | 265.0 x 620.77 | 1745.56 | 1615.4 | 1666.03 | 0/2, 0
+_local/notches_as_lines.dxf | BACK | 265.0 x 620.77 | 1745.56 | 1615.4 | 1666.03 | 0/2, 0
+_local/trouser_pattern.dxf | Model | 363.38 x 1048.1 | 2585.3 | 2704.25 | - | 0/0, 0

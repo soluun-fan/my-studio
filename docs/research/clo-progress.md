@@ -209,8 +209,19 @@ What has landed from `clo-master-plan.md`, newest last, and what is next. Update
   an edge near the seam's start, then the other edge near its matching end. Free: two clicks on each piece, the shorter way
   round. Seams live in `spec.seams` (`useSeams`), so undo, autosave, the project file and the drape pick them up. In 2D, both
   sides of a seam are drawn in one colour with a dot at the start; "Unpick the last seam" is in the panel. Browser-checked:
-  sewing a seam, saving it, undo; no page errors. Still to do for C1: flip twist in the UI, unpicking any seam (not only the
-  last), and `OutlineAt` remapping when B2 adds or removes points. The tape (D10) and the ease table share `src/lib/fit` girths.
+  sewing a seam, saving it, undo; no page errors. Since then: click a seam to pick it (drawn thicker), then Flip or Unpick it
+  in the panel (browser-checked). Still to do for C1: `OutlineAt` remapping when B2 adds or removes points. The tape (D10) and the ease table share `src/lib/fit` girths.
+
+- **Lane 1b: Property Editor fields for J4, J3, D7 pressure, D2 Solidify** (eedf5d3, 2026-12-16, Claude 1b in `~/Desktop/my-studio-1b`).
+  Fabric: "Friction, static / kinetic (μ)" (0.05 … 1.5; absent, the solver's 0.35) and "Buckling ratio" (0.05 … 1; 1, never
+  buckles) under the physical properties (`FabricContactSection`, generic `PropertyRangeField`), written into `FabricTuning`
+  through `useFabricTuning` (its key widened to `keyof FabricTuning`), so they travel in `tuning` (drape request, live cloth,
+  saved fabrics, outfit). Piece: "Pressure (Pa)" 0 … 50 in Simulation properties (`pieceContacts.pressurePa`). D2: Solidify
+  is no longer greyed; 3D Garment ▸ Freeze / Deactivate / Solidify run for the selected piece and tick its state
+  (`usePieceStateCommands`). Avatar: "Friction on cloth (×)" 0.25 … 3 in the Avatar tab (`MannequinSettings.friction`; 1 is
+  left out). Browser-checked (mn): friction 0.8 → `tuning.friction` in the drape request; pressure 12 Pa and Solidify on BACK →
+  `pieceContacts.back`; drapes answer 200; the menu ticks Solidify, Freeze from the menu switches it, Cmd+Z goes back; avatar
+  × 2 → `mannequin.friction`. Left from D2: Strengthen; from D7: steam (engine), glue UI (with D8 tacks).
 
 ### Where lane 1 stopped (2026-12-15, end of day)
 Done today: A5, A6 part 1, A7, A8 parts 1–2, A9 (part 2 by the landing session), B14, D3, D12, H1, I3, I5 mounted.
@@ -309,3 +320,12 @@ positional name only after a segment that does not continue, `pantsDesign` and `
    Tell me if you would rather own the solver side of it.
 3. Tell me here before you change `GarmentSpec`, `DrapeRequest` or `MannequinSettings`, as you already do in your log.
 
+
+## G3 topstitch (Claude 4, own clone `my-studio-g3`, 2026-12-16)
+
+- **Landed e575493.** Topstitch tool in 2D (toolbar, Sewing ▸ Topstitch): whole edge or start to end; 1–3 rows, distance from the
+  edge, gap, stitch length, thread thickness and colour; rows drawn on the draped cloth (render only, through each part's texture
+  layout: `src/lib/trims/drapedTopstitch.ts`). Own state (`useTopstitches`, `uran.studio.topstitch.v1`), undo, project file
+  (optional `topstitches`). Tests: `tests/trims` (7). Full set 88 files / 502 tests green; browser-checked; no shots (no drape change).
+- **Open:** bands (neckband, waistband, armhole band) show their topstitch in 2D only: their cloth is laid out folded in a frame of
+  its own. Next: map that frame; one-click topstitch on a seam (both sides); internal lines after B4.

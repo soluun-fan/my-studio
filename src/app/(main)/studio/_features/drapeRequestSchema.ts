@@ -20,4 +20,5 @@ export const drapeRequestSchema: z.ZodType<DrapeRequest> = z.object({
   under: z.object({ spec: specSchema, fabric: fabricIdSchema }).optional(),
   // Outfit (D12): up to three garments underneath, innermost first; each takes a full drape on the server.
   outfit: outfitSchema.optional(),
+  quality: z.enum(["fast", "normal", "fitting"]).optional(),
 });

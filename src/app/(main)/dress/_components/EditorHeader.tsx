@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { Download, FolderOpen, Redo2, Save, Undo2 } from "lucide-react";
 import BrandLogo from "@/components/layout/BrandLogo";
+import AccountButton from "@/components/auth/AccountButton";
 import LanguageSwitch from "@/components/i18n/LanguageSwitch";
 import type { Dictionary, Locale } from "@/types/i18n";
 import type { PatternProject } from "@/types/project";
@@ -11,7 +12,7 @@ type Props = {
   project: PatternProject; onChange: (p: PatternProject) => void; text: Dictionary["workbench"]; locale: Locale;
   undo: () => void; redo: () => void; canUndo: boolean; canRedo: boolean; isSaved: boolean;
   save: () => void; open: (file: File) => void; download: () => void; resume: () => void;
-  exportSvg: () => void; print: () => void; canExport: boolean;
+  exportSvg: () => void; print: () => void; canExport: boolean; signIn: string;
 };
 
 export default function EditorHeader(p: Props) {
@@ -34,6 +35,7 @@ export default function EditorHeader(p: Props) {
         </div>
       </details>
       <div className="hidden sm:block"><LanguageSwitch locale={p.locale} /></div>
+      <AccountButton label={p.signIn} className="flex h-7 items-center rounded-md px-2.5 text-[12px] font-medium text-ink-2 transition hover:bg-surface-2 hover:text-ink" />
     </div>
     <div className="flex min-h-11 items-center gap-2 overflow-x-auto border-t border-line px-3 text-sm md:px-5">
       <button aria-label={t.undo} title={`${t.undo} · ⌘Z`} onClick={p.undo} disabled={!p.canUndo} className="rounded p-2 hover:bg-surface-2 disabled:opacity-30"><Undo2 className="size-4" /></button>

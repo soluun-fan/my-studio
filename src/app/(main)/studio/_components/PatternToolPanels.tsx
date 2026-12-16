@@ -13,6 +13,7 @@ import SegmentPanel from "./SegmentPanel";
 import SeamToolPanel from "./SeamToolPanel";
 import ShapeSizePanel from "./ShapeSizePanel";
 import TransformPanel from "./TransformPanel";
+import TopstitchPanel from "./TopstitchPanel";
 
 type PatternToolPanelsProps = {
   tool: PatternTool; pattern: DraftedPattern; spec: GarmentSpec; selectedPiece: ClothPieceId | null; segment: PickedSegment | null;
@@ -24,14 +25,14 @@ type PatternToolPanelsProps = {
   /** Rectangle or ellipse clicked once: the size to type, then place or cancel. */
   sizing: { isOpen: boolean; onPlace: (width: number, height: number) => void; onCancel: () => void };
   drawn: { change: (id: `free-${number}`, change: FreePieceChange) => void; remove: (id: `free-${number}`) => void };
-  /** Unpick a seam sewn by hand. */
-  onUnpick: (id: string) => void;
+  /** The seam picked with a sewing tool (C3), to flip or unpick. */
+  seamTool: { selected: string | null; onFlip: (id: string) => void; onUnpick: (id: string) => void };
 };
 
 const hintBox = "absolute top-3 left-3 z-10 w-64 rounded-lg border border-line bg-surface/95 p-3 text-[12px] shadow-lg backdrop-blur";
 
 /** The panel at the 2D window's top left for the tool in use: transform numbers, the picked edge, a shape's size, a drawn piece. */
-export default function PatternToolPanels({ tool, pattern, spec, selectedPiece, segment, layout, points, sizing, drawn, onUnpick }: PatternToolPanelsProps) {
+export default function PatternToolPanels({ tool, pattern, spec, selectedPiece, segment, layout, points, sizing, drawn, seamTool }: PatternToolPanelsProps) {
   const t = useDictionary();
   const selected = pattern.pieces.find((piece) => piece.id === selectedPiece);
   const free = spec.freePieces?.find(({ id }) => id === selectedPiece);
@@ -55,7 +56,8 @@ export default function PatternToolPanels({ tool, pattern, spec, selectedPiece, 
     if (sizing.isOpen) return <ShapeSizePanel shape={tool} onPlace={sizing.onPlace} onCancel={sizing.onCancel} />;
     return <p className={hintBox}>{t.drawing.hint[tool]}</p>;
   }
-  if (tool === "sewSegment" || tool === "sewFree") return <SeamToolPanel mode={tool === "sewSegment" ? "segment" : "free"} seams={spec.seams?.added ?? []} onRemove={onUnpick} />;
+  if (tool === "sewSegment" || tool === "sewFree") return <SeamToolPanel mode={tool === "sewSegment" ? "segment" : "free"} seams={spec.seams?.added ?? []} {...seamTool} />;
+  if (tool === "topstitch") return <TopstitchPanel />;
   if (tool === "polygon") return <p className={hintBox}>{t.drawing.hint.polygon}</p>;
   if (!free || !selectedPiece || !isFreePieceId(selectedPiece)) return null;
   return (

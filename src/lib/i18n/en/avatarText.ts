@@ -1,5 +1,7 @@
 export const avatarText = {
   title: "Avatar",
+  friction: "Friction on cloth (×)",
+  frictionHint: "How much harder than usual the avatar's surface holds the cloth: under 1 it slides more, over 1 it grips.",
   hint: "The body the garment is tried on. It has a size of its own: changing it never changes the pattern.",
   body: "Body measurements",
   bodyHint: "In cm. The avatar is built to them.",

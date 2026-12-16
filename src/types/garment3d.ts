@@ -43,6 +43,8 @@ export type MannequinSettings = Figure & {
   display: MannequinDisplay; pose: MannequinPose; height?: number; girths?: AvatarGirths; details?: Partial<Record<AvatarDetail, number>>;
   /** Build at the same measurements, MakeHuman's muscle control: 0 soft … 1 athletic; 0.5 (average) when missing. */
   muscle?: number;
+  /** How much harder (×, 0.25 … 3) the avatar's surface grips cloth than usual (CLO's avatar friction, plan J4); 1 when missing. */
+  friction?: number;
   /** Each arm posed by hand (CLO's joint posing), in place of the pose's arms; a body's legs keep the pose. */
   armPose?: { left: ArmAngles; right: ArmAngles };
 };

@@ -8,6 +8,7 @@ export const toolbarText: Dictionary["toolbar"] = {
   tools2d: "2D хэрэгсэл",
   simulate: "Амьдаар оёх",
   stop: "Зогсоох",
+  fineDrape: "Нарийн унжуулалт", fineDrapeHint: "Энэ хувцсыг сервер дээр илүү нарийн унжуулах",
   sewAgain: "Дахин оёх",
   move: "Сонгох / зөөх: даавууг чирнэ",
   pin: "Зүү: тавьсан газраа даавуу тогтоно",
@@ -46,6 +47,9 @@ export const toolbarText: Dictionary["toolbar"] = {
     free: "Нэг хэсэг дээр оёдол эхлэх ба дуусах газрыг дарж, дараа нь нөгөө хэсэг дээр мөн адил дарна. Esc дутуу оёдлыг цуцална.",
   },
   seamCount: "Гараар оёсон оёдол: {n}",
-  unpickSeam: "Сүүлийн оёдлыг задлах",
+  seamPicked: "Оёдол {n} (сонгосон)",
+  seamLast: "Оёдол {n} (сүүлд оёсон; өөр оёдол сонгохдоо дээр нь дарна)",
+  flipSeam: "Эргүүлэх",
+  unpickSeam: "Задлах",
   tapeLength: "Урт",
 };

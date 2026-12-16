@@ -1,13 +1,14 @@
 import Link from "next/link";
 import { Plus } from "lucide-react";
+import AccountButton from "@/components/auth/AccountButton";
 import BrandLogo from "@/components/layout/BrandLogo";
 import LanguageSwitch from "@/components/i18n/LanguageSwitch";
 import type { Dictionary, Locale } from "@/types/i18n";
 import MobileMenu from "./MobileMenu";
 
-type HomeNavProps = { text: Dictionary["home"]["nav"]; cta: string; locale: Locale };
+type HomeNavProps = { text: Dictionary["home"]["nav"]; cta: string; locale: Locale; signIn: string };
 
-export default function HomeNav({ text, cta, locale }: HomeNavProps) {
+export default function HomeNav({ text, cta, locale, signIn }: HomeNavProps) {
   const links = [
     { href: "#showcase", label: text.showcase },
     { href: "#how", label: text.how },
@@ -35,6 +36,7 @@ export default function HomeNav({ text, cta, locale }: HomeNavProps) {
           <span className="contents max-md:hidden">
             <LanguageSwitch locale={locale} />
           </span>
+          <AccountButton label={signIn} />
           <Link
             href="/studio"
             data-cta="header"

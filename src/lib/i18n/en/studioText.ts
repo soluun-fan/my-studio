@@ -95,7 +95,7 @@ export const studioText = {
     explode: "Separate pieces",
     assemble: "Put together",
     wornUnder: "Underneath", wornNothing: "Nothing",
-    liveRefining: "Live preview. The finer drape replaces it when ready.", liveStarting: "Laying out the pieces…", liveSewing: "The threads are pulling the pieces together", liveHint: "Drag the cloth to pull it. Drag beside it to rotate.",
+    liveRefining: "Live preview. The finer drape replaces it when ready.", liveFree: "Free mode: draped in this browser. Fine drape asks the server for a finer one.", liveStarting: "Laying out the pieces…", liveSewing: "The threads are pulling the pieces together", liveHint: "Drag the cloth to pull it. Drag beside it to rotate.",
     liveFailed: "Could not simulate the cloth. Try again.",
     fitting: "Fitting the garment…", fittingFailed: "Could not fit the garment.", retry: "Try again",
     front: "Front", side: "Side", back: "Back", reset: "Reset view",

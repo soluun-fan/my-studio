@@ -42,7 +42,7 @@ export const STUDIO_MENUS: { key: StudioMenuKey; entries: StudioMenuEntry[] }[] 
     { id: "fabric.custom", separatorBefore: true }, { id: "fabric.upload" }, { id: "fabric.graphic" },
   ] },
   { key: "sewing", entries: [
-    { id: "sew.segment", shortcut: "N" }, { id: "sew.free", shortcut: "M" }, { id: "sew.multi" }, { id: "sew.check" }, { id: "sew.show" },
+    { id: "sew.segment", shortcut: "N" }, { id: "sew.free", shortcut: "M" }, { id: "sew.topstitch" }, { id: "sew.multi" }, { id: "sew.check" }, { id: "sew.show" },
   ] },
   { key: "render", entries: [
     { id: "render.picture" }, { id: "render.turntable" }, { id: "render.still" },
@@ -51,7 +51,7 @@ export const STUDIO_MENUS: { key: StudioMenuKey; entries: StudioMenuEntry[] }[] 
   { key: "animation", entries: [{ id: "anim.timeline" }, { id: "anim.record" }, { id: "anim.play" }] },
   { key: "settings", entries: [
     { id: "settings.dark" }, { id: "settings.lang.mn", separatorBefore: true }, { id: "settings.lang.en" },
-    { id: "settings.units", separatorBefore: true }, { id: "settings.grid" }, { id: "settings.snap" },
+    { id: "settings.units", separatorBefore: true }, { id: "settings.grid" }, { id: "settings.snap" }, { id: "settings.free", separatorBefore: true },
   ] },
   { key: "help", entries: [{ id: "help.shortcuts", shortcut: "?" }, { id: "help.construction" }] },
 ];

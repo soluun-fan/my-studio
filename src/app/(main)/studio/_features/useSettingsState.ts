@@ -6,11 +6,12 @@ import { SAVED_DESIGN } from "@/lib/constants";
 import type { StudioSettings } from "./StudioSettingsContext";
 import { useRegisterCommands } from "./useRegisterCommands";
 
-const settingsSchema = z.object({ units: z.enum(["cm", "in"]), grid: z.boolean(), snap: z.boolean() });
-const FIRST: StudioSettings = { units: "cm", grid: false, snap: false };
+/** Before anything is saved. Free mode (plan P4) off: the server drapes, the live cloth previews. */
+const FIRST: StudioSettings = { units: "cm", grid: false, snap: false, freeMode: false };
+const settingsSchema = z.object({ units: z.enum(["cm", "in"]), grid: z.boolean(), snap: z.boolean(), freeMode: z.boolean().default(FIRST.freeMode) });
 
 /**
- * The Settings menu's units (cm / in), grid and snapping (plan A9), kept in this browser. Theme and language have their own
+ * The Settings menu's units (cm / in), grid and snapping (plan A9) and free mode (P4), kept in this browser. Theme and language have their own
  * homes (`useTheme`, the locale cookie) and are registered with the other workspace commands.
  */
 export function useSettingsState(): StudioSettings {
@@ -29,11 +30,12 @@ export function useSettingsState(): StudioSettings {
   useEffect(() => {
     try { window.localStorage.setItem(SAVED_DESIGN.settingsKey, JSON.stringify(settings)); } catch { /* storage full or blocked */ }
   }, [settings]);
-  const flip = (key: "grid" | "snap") => () => setSettings((now) => ({ ...now, [key]: !now[key] }));
+  const flip = (key: "grid" | "snap" | "freeMode") => () => setSettings((now) => ({ ...now, [key]: !now[key] }));
   useRegisterCommands({
     "settings.units": { run: () => setSettings((now) => ({ ...now, units: now.units === "cm" ? "in" : "cm" })), isEnabled: true, isChecked: settings.units === "in" },
     "settings.grid": { run: flip("grid"), isEnabled: true, isChecked: settings.grid },
     "settings.snap": { run: flip("snap"), isEnabled: true, isChecked: settings.snap },
+    "settings.free": { run: flip("freeMode"), isEnabled: true, isChecked: settings.freeMode },
   });
   return settings;
 }

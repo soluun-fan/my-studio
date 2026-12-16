@@ -18,12 +18,14 @@ type Clicks = { piece: ClothPieceId; at: OutlineAt[] };
 export function useSewingTool(mode: SewingMode | null, pattern: DraftedPattern, onSew: (seam: Omit<Seam, "id" | "from">) => void) {
   const [first, setFirst] = useState<SeamSide | null>(null);
   const [clicks, setClicks] = useState<Clicks | null>(null);
-  const clear = () => { setFirst(null); setClicks(null); };
+  /** A sewn seam clicked on: shown in the panel to flip or unpick (C3). */
+  const [selected, setSelected] = useState<string | null>(null);
+  const clear = () => { setFirst(null); setClicks(null); setSelected(null); };
   const [lastMode, setLastMode] = useState(mode);
   if (mode !== lastMode) { setLastMode(mode); clear(); }
   useEffect(() => {
     if (!mode) return;
-    const onKey = (event: KeyboardEvent) => { if (event.key === "Escape") { setFirst(null); setClicks(null); } };
+    const onKey = (event: KeyboardEvent) => { if (event.key === "Escape") { setFirst(null); setClicks(null); setSelected(null); } };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [mode]);
@@ -31,6 +33,7 @@ export function useSewingTool(mode: SewingMode | null, pattern: DraftedPattern, 
   const pick = (piece: ClothPieceId, at: OutlineAt) => {
     const shape = pattern.pieces.find(({ id }) => id === piece);
     if (!mode || !shape) return;
+    setSelected(null);
     const needed = mode === "segment" ? 1 : 2;
     // Both ends of a side are on one piece: a click on another piece starts the side again there.
     const so = clicks && clicks.piece === piece ? [...clicks.at, at] : [at];
@@ -41,5 +44,5 @@ export function useSewingTool(mode: SewingMode | null, pattern: DraftedPattern, 
     setFirst(null);
     onSew({ a: [first], b: [side] });
   };
-  return { first, clicks, pick, clear };
+  return { first, clicks, pick, clear, selected, select: setSelected };
 }

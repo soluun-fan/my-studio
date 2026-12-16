@@ -13,7 +13,7 @@ const nextSeamId = (seams: readonly Seam[]) => {
 };
 
 /**
- * Seams sewn by hand (`GarmentSpec.seams`, C1): add one, or unpick one. Each is one spec change, so one undo step, saved with
+ * Seams sewn by hand (`GarmentSpec.seams`, C1): add one, turn one over (`flip`: side b sewn the other way), or unpick one. Each is one spec change, so one undo step, saved with
  * the design and the project file, and the drape sews it.
  */
 export function useSeams(setSpec: Dispatch<SetStateAction<GarmentSpec>>) {
@@ -26,5 +26,7 @@ export function useSeams(setSpec: Dispatch<SetStateAction<GarmentSpec>>) {
     const added = prev.seams.added.filter((seam) => seam.id !== id);
     return { ...prev, seams: added.length || prev.seams.removed.length ? { ...prev.seams, added } : undefined };
   });
-  return { add, remove };
+  const flip = (id: string) => setSpec((prev) => !prev.seams ? prev
+    : { ...prev, seams: { ...prev.seams, added: prev.seams.added.map((seam) => (seam.id === id ? { ...seam, flip: !seam.flip || undefined } : seam)) } });
+  return { add, flip, remove };
 }

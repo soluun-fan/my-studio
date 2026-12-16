@@ -27,7 +27,9 @@ Shift+Tab switches to auto-accept edits for a long run. To resume later: run `cl
 - Checks: before each commit `npm run typecheck`, `npm run lint`, the touched tests; after each item (lane 2) or each phase
   (lane 1) the full set: `npx vitest run tests/body tests/pattern tests/garment tests/cloth tests/drape/scorecard.test.ts`
   (5–7 min; timeouts on an overloaded machine are not failures: re-run them). Check every feature in the browser as a CLO
-  user would; clear localStorage `uran.studio.*` afterwards. Physics also needs `npm run shots` before and after.
+  user would; clear localStorage `uran.studio.*` afterwards. Physics also needs `npm run shots` before and after, unless
+  `tests/drape/fingerprint.test.ts` shows every drape bit-identical before and after (owner, 2026-12-16). Run the full set,
+  shots and the fingerprint through `scripts/heavy.sh <command>` so only one heavy job runs on this machine at a time.
 - Time-savers: a field that changes the garment goes into `keyOf` (`src/app/(main)/studio/_features/getDrapedGarment.ts`)
   and the live cloth (shared `layOutGarment`, `sewingSteps`, `prepareFall`). New state the user edits goes into
   `StudioSnapshot`, its restore in `useStudioHistory`, and `projectFileSchema` / `projectFileOf` / `snapshotOfProject`

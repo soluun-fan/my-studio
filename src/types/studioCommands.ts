@@ -20,13 +20,13 @@ export type StudioCommandId =
   // materials
   | "fabric.resetPhysics" | "fabric.resetLook" | "colourway.add" | "fabric.upload" | "fabric.graphic" | "fabric.custom"
   // sewing
-  | "sew.segment" | "sew.free" | "sew.multi" | "sew.check" | "sew.show"
+  | "sew.segment" | "sew.free" | "sew.topstitch" | "sew.multi" | "sew.check" | "sew.show"
   // render
   | "render.picture" | "render.turntable" | "render.still" | "export.glb" | "export.obj" | "export.dxf" | "export.techPack"
   // animation
   | "anim.timeline" | "anim.record" | "anim.play"
   // settings
-  | "settings.dark" | "settings.lang.mn" | "settings.lang.en" | "settings.units" | "settings.grid" | "settings.snap"
+  | "settings.dark" | "settings.lang.mn" | "settings.lang.en" | "settings.units" | "settings.grid" | "settings.snap" | "settings.free"
   // help
   | "help.shortcuts" | "help.construction";
 

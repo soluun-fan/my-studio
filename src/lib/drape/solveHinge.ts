@@ -1,9 +1,13 @@
+/** A fold this far (radians, 15°) from rest has buckled (J3): a solver setting, not a measured fabric value. */
+const BUCKLE_ANGLE = Math.PI / 12;
+
 /**
  * One XPBD step of a bending hinge, flat at rest (dihedral angle 0): triangles (a, b, c) and (b, a, d) share edge ab.
  * Angle gradients follow Bridson et al. 2003 ("Simulation of clothing with folds and wrinkles").
- * `alpha` is the compliance divided by the substep squared.
+ * `alpha` is the compliance divided by the substep squared. `buckled` (J3, plan; Choi & Ko 2002): once the fold is more than
+ * `BUCKLE_ANGLE` from rest the hinge keeps only this share of its stiffness, so a crease, once started, folds sharply; 1 = never.
  */
-export function solveHinge(p: Float64Array, w: Float64Array, a: number, b: number, c: number, d: number, alpha: number, restAngle = 0, held = 0) {
+export function solveHinge(p: Float64Array, w: Float64Array, a: number, b: number, c: number, d: number, alpha: number, restAngle = 0, held = 0, buckled = 1) {
   const ia = a * 3, ib = b * 3, ic = c * 3, id = d * 3;
   const ex = p[ib] - p[ia], ey = p[ib + 1] - p[ia + 1], ez = p[ib + 2] - p[ia + 2];
   const edge = Math.sqrt(ex * ex + ey * ey + ez * ez);
@@ -32,15 +36,16 @@ export function solveHinge(p: Float64Array, w: Float64Array, a: number, b: numbe
   const cx = g1 * n1x, cy = g1 * n1y, cz = g1 * n1z;
   const dx = g2 * n2x, dy = g2 * n2y, dz = g2 * n2z;
   const wa = w[a], wb = w[b], wc = w[c], wd = w[d];
-  // Written out per corner: this runs ten million times a drape, and small arrays here cost more than the maths.
-  const denominator = alpha + wa * (ax * ax + ay * ay + az * az) + wb * (bx * bx + by * by + bz * bz)
-    + wc * (cx * cx + cy * cy + cz * cz) + wd * (dx * dx + dy * dy + dz * dz);
-  if (denominator < 1e-20) return held;
   // With this angle sign the gradients point toward opening the hinge: step along them to flatten it.
   // The normal-pair angle above has the opposite sign to folding the far corner towards the cloth face.
   const difference = angle + restAngle;
   const error = restAngle === 0 ? angle : Math.atan2(Math.sin(difference), Math.cos(difference));
-  const lambda = (error - alpha * held) / denominator;
+  const soft = buckled !== 1 && Math.abs(error) > BUCKLE_ANGLE ? alpha / buckled : alpha;
+  // Written out per corner: this runs ten million times a drape, and small arrays here cost more than the maths.
+  const denominator = soft + wa * (ax * ax + ay * ay + az * az) + wb * (bx * bx + by * by + bz * bz)
+    + wc * (cx * cx + cy * cy + cz * cz) + wd * (dx * dx + dy * dy + dz * dz);
+  if (denominator < 1e-20) return held;
+  const lambda = (error - soft * held) / denominator;
   p[ia] += wa * ax * lambda; p[ia + 1] += wa * ay * lambda; p[ia + 2] += wa * az * lambda;
   p[ib] += wb * bx * lambda; p[ib + 1] += wb * by * lambda; p[ib + 2] += wb * bz * lambda;
   p[ic] += wc * cx * lambda; p[ic + 1] += wc * cy * lambda; p[ic + 2] += wc * cz * lambda;

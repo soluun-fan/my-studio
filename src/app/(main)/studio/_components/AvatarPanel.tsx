@@ -10,6 +10,7 @@ import AvatarBodyControls from "./AvatarBodyControls";
 import AvatarDetailSlider from "./AvatarDetailSlider";
 import MannequinDisplayControls from "./MannequinDisplayControls";
 import PanelSection from "./PanelSection";
+import PropertyRangeField from "./PropertyRangeField";
 
 type AvatarPanelProps = {
   /** The garment on it: it decides only how far down a dress form reaches, and that trousers need a whole body. */
@@ -38,6 +39,9 @@ export default function AvatarPanel({ spec, needsLegs, mannequin, girths, look, 
     <>
       <PanelSection title={t.title} hint={t.hint}>
         <MannequinDisplayControls needsLegs={needsLegs} mannequin={mannequin} look={look} onChange={onChange} onLook={onLook} />
+        <div className="mt-4"><PropertyRangeField label={t.friction} value={mannequin.friction ?? 1} min={0.25} max={3} step={0.05} unit="×" isEdited={mannequin.friction !== undefined}
+          onChange={(friction) => onChange({ friction: friction === 1 ? undefined : friction })} />
+          <p className="mt-1 text-[11px] leading-relaxed text-ink-3">{t.frictionHint}</p></div>
       </PanelSection>
       <PanelSection title={posing.title} hint={posing.hint}>
         <ArmPoseControls mannequin={mannequin} onChange={onChange} />

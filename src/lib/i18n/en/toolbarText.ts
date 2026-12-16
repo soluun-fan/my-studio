@@ -6,6 +6,7 @@ export const toolbarText = {
   tools2d: "2D tools",
   simulate: "Simulate",
   stop: "Stop",
+  fineDrape: "Fine drape", fineDrapeHint: "Drape this garment finer on the server",
   sewAgain: "Sew again",
   move: "Select / move: drag the cloth",
   pin: "Pin: cloth let go of stays pinned",
@@ -45,5 +46,8 @@ export const toolbarText = {
     free: "Click where the seam starts and where it ends on one piece, then the same on the other. Esc drops a half-made seam.",
   },
   seamCount: "Seams sewn by hand: {n}",
-  unpickSeam: "Unpick the last seam",
+  seamPicked: "Seam {n} (picked)",
+  seamLast: "Seam {n} (the last sewn; click a seam to pick another)",
+  flipSeam: "Flip",
+  unpickSeam: "Unpick",
 };

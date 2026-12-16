@@ -58,6 +58,10 @@ describe("export and project fidelity", () => {
     expect(svg).not.toContain("var(--");
     expect(svg).toContain("<desc>Pattern warning: &lt;script&gt;alert(&quot;x&quot;)&lt;/script&gt;</desc>");
     for (const piece of result.pattern.pieces) expect(svg).toContain(`data-piece-id="${piece.id}"`);
+    // ALD p.35: every piece states its seam allowance; the centre front and back are marked on their centre edges.
+    expect(svg.match(/Seams 1\.5 cm/g)?.length).toBe(result.pattern.pieces.length);
+    expect(svg).toContain(">CF</text>");
+    expect(svg).toContain(">CB</text>");
     const print = buildPatternPrint(svg, 400, 600, "test", "100%");
     expect(print.match(/<section class="page">/g)?.length).toBe(10);
     expect(print).toContain('viewBox="180 267 190 277"');

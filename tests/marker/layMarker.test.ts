@@ -52,8 +52,15 @@ describe("marker (plan I5)", () => {
       // A sensible marker: pieces cover between 55 % and 95 % of the fabric used.
       expect(marker.efficiency).toBeGreaterThan(0.55);
       expect(marker.efficiency).toBeLessThan(0.95);
+      // ALD p.36: under 65 % fabric use the layout should suggest a change.
+      expect(marker.isBelowBenchmark).toBe(marker.efficiency < 0.65);
     });
   }
+
+  it("flags a wasteful layout below ALD's 65 % benchmark (p.36): the tee on fabric far wider than it needs", () => {
+    const pieces = draftPattern({ ...DEFAULT_SPEC, kind: "tee" }).pieces;
+    expect(layMarker(pieces, { widthCm: 400 }).isBelowBenchmark).toBe(true);
+  });
 
   it("cuts a pair as mirror images and opens a fold piece out to twice its half", () => {
     const pattern = draftPattern(DEFAULT_SPEC);

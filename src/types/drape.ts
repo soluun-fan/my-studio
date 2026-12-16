@@ -18,7 +18,7 @@ export type PieceFabrics = Partial<Record<PieceId, FabricId>>;
 export type GarmentFabrics = { main: FabricPreset; pieces?: PieceFabrics; /** Layers and extra contact thickness per piece (D3). */ contacts?: PieceContacts };
 
 /** `tuning`: the fabric's own physical properties, set in the Property Editor; `pieceFabrics`: pieces cut from another fabric. */
-export type DrapeRequest = { spec: GarmentSpec; fabric: FabricId; tuning?: FabricTuning; pieceFabrics?: PieceFabrics; pieceContacts?: PieceContacts; mannequin: MannequinSettings; construction?: "ruffle"; under?: { spec: GarmentSpec; fabric: FabricId }; /** Garments worn underneath, innermost first (D12). */ outfit?: import("./outfit").OutfitGarment[] };
+export type DrapeRequest = { spec: GarmentSpec; fabric: FabricId; tuning?: FabricTuning; pieceFabrics?: PieceFabrics; pieceContacts?: PieceContacts; mannequin: MannequinSettings; construction?: "ruffle"; under?: { spec: GarmentSpec; fabric: FabricId }; /** Garments worn underneath, innermost first (D12). */ outfit?: import("./outfit").OutfitGarment[]; /** D1, absent = normal. */ quality?: import("./quality").SimulationQuality };
 
 /** A draped piece as sent to the browser: plain number lists (x, y, z in metres; uv in metres of fabric). */
 export type DrapedPart = Pick<GarmentPart, "key" | "pieceId" | "finish" | "offset"> & {
@@ -82,7 +82,7 @@ export type DrapeMesh = {
 export type WornCloth = { key: string; positions: Float64Array; triangles: Uint32Array; /** Outfits (D12): cloth put on over this stays outside it, as a higher layer (D3). */ isBelow?: boolean };
 
 /** A hinge: two triangles sharing the edge (a, b), with opposite corners c and d. */
-export type DrapeHinges = { a: Uint32Array; b: Uint32Array; c: Uint32Array; d: Uint32Array; compliance: Float64Array; restAngle?: Float64Array };
+export type DrapeHinges = { a: Uint32Array; b: Uint32Array; c: Uint32Array; d: Uint32Array; compliance: Float64Array; restAngle?: Float64Array; /** Stiffness kept once buckled (J3), per hinge. */ buckle?: Float32Array };
 
 /**
  * In-plane constraints, one set per triangle (strain based dynamics, Müller et al. 2014): stretch across the grain
@@ -132,12 +132,12 @@ export type DrapeState = {
   /** Closed internal stitches, retained after exterior seams are welded. */
   stitches?: DrapeState["threads"];
   stays?: StayLengths;
-  /** Share of gravity that acts. */
-  weight: number;
-  /** Simulated seconds so far. */
-  elapsed: number;
+  /** Share of gravity that acts; simulated seconds so far; pressure (Pa) on each grain triangle, pieces with pressure only (D7). */
+  weight: number; elapsed: number; pressure?: Float32Array;
+  /** Static and kinetic friction per particle (μ, J4; absent: 0.35 for all); elastic edges (D5); tacks and kept pins (D8). */
+  friction?: { static: Float32Array; kinetic: Float32Array }; elastic?: import("./layers").ElasticChain; tacks?: import("./layers").TackChain;
   /** Bending passes, then stretch and shear passes, per substep (1 when absent; λ carried between passes, XPBD). */
-  bendPasses?: number; grainPasses?: number;
+  bendPasses?: number; grainPasses?: number; /** Solidified pieces (D2), each kept to its own shape. */ solids?: import("./solid").SolidPiece[];
 };
 
 /** A flat piece's sampled outline (m, pattern coordinates) and which outline points belong to each named edge. */

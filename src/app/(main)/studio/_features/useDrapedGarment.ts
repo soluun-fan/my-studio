@@ -23,12 +23,17 @@ const PAUSE = 180;
  * The garment draped by the server. `scene` is what to draw: the garment last finished together with the body it was draped
  * on, kept until the next one is ready, so cloth is never seen undraped or on a body it was not fitted to. Before the
  * first garment arrives the scene is the bare mannequin (`garment` null), and before that nothing (`body` null).
+ *
+ * In free mode (`isFree`, plan P4) only the mannequin is fetched (built in this browser): the live cloth is the garment, and the
+ * server drapes this fitting only once `askFine` is called; a later edit returns to the live cloth.
  */
-export function useDrapedGarment(spec: GarmentSpec, fabric: FabricId, mannequin: MannequinSettings, construction?: "ruffle", under?: DrapeRequest["under"], tuning?: FabricTuning, pieceFabrics?: PieceFabrics, pieceContacts?: PieceContacts, outfit?: DrapeRequest["outfit"]) {
+export function useDrapedGarment(spec: GarmentSpec, fabric: FabricId, mannequin: MannequinSettings, construction?: "ruffle", under?: DrapeRequest["under"], tuning?: FabricTuning, pieceFabrics?: PieceFabrics, pieceContacts?: PieceContacts, outfit?: DrapeRequest["outfit"], isFree = false) {
   const [shown, setShown] = useState<Shown | null>(null);
   const [failed, setFailed] = useState<Fitting | null>(null);
   const [attempt, setAttempt] = useState(0);
+  const [fineAsked, setFineAsked] = useState<Fitting | null>(null);
   const isAsked = (fitting: Fitting | null) => fitting?.spec === spec && fitting.fabric === fabric && fitting.tuning === tuning && fitting.pieceFabrics === pieceFabrics && fitting.pieceContacts === pieceContacts && fitting.mannequin === mannequin && fitting.construction === construction && fitting.under === under && fitting.outfit === outfit;
+  const isServer = !isFree || isAsked(fineAsked);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -36,6 +41,11 @@ export function useDrapedGarment(spec: GarmentSpec, fabric: FabricId, mannequin:
     const fitting = { spec, fabric, tuning, pieceFabrics, pieceContacts, mannequin, construction, under, outfit };
     const timer = setTimeout(async () => {
       try {
+        if (!isServer) {
+          const body = await fetchMannequin(requestWearer(fitting));
+          if (!signal.aborted) setShown({ ...fitting, body, garment: null });
+          return;
+        }
         const coming = fetchDrapedGarment(fitting, signal);
         // Handled below; a failed mannequin must not leave this one unheard.
         coming.catch(() => undefined);
@@ -52,10 +62,11 @@ export function useDrapedGarment(spec: GarmentSpec, fabric: FabricId, mannequin:
       }
     }, PAUSE);
     return () => { clearTimeout(timer); controller.abort(); };
-  }, [spec, fabric, tuning, pieceFabrics, pieceContacts, mannequin, construction, under, outfit, attempt]);
+  }, [spec, fabric, tuning, pieceFabrics, pieceContacts, mannequin, construction, under, outfit, attempt, isServer]);
 
-  const hasFailed = isAsked(failed);
+  const hasFailed = isServer && isAsked(failed);
   const retry = () => { setFailed(null); setAttempt((count) => count + 1); };
-  const isFitting = !(isAsked(shown) && shown?.garment) && !hasFailed;
-  return { scene: shown ?? { spec, mannequin, body: null, garment: null, outfit: undefined }, isFitting, hasFailed, retry };
+  const isFitting = isServer && !(isAsked(shown) && shown?.garment) && !hasFailed;
+  const askFine = () => setFineAsked({ spec, fabric, tuning, pieceFabrics, pieceContacts, mannequin, construction, under, outfit });
+  return { scene: shown ?? { spec, mannequin, body: null, garment: null, outfit: undefined }, isFitting, hasFailed, retry, isServer, askFine };
 }

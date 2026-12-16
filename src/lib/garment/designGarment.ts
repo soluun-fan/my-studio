@@ -2,6 +2,7 @@ import { garmentKind } from "@/lib/pattern/garmentKind";
 import type { GarmentDesign } from "@/types/garment";
 import type { Mannequin } from "@/types/mannequin";
 import type { DraftedPattern, GarmentSpec } from "@/types/pattern";
+import { draftSeamId } from "@/lib/sewing/draftSeamId";
 import { sewUserSeams } from "@/lib/sewing/sewUserSeams";
 import { freeGarmentPieces } from "./freeGarmentPieces";
 import { pantsDesign } from "./pantsDesign";
@@ -14,7 +15,10 @@ import { ruffleTopDesign } from "./ruffleTopDesign";
  * kind of garment needs only a design of its own here.
  */
 export function designGarment(spec: GarmentSpec, pattern: DraftedPattern, mannequin: Mannequin, construction?: "ruffle"): GarmentDesign {
-  const cut = cutDesign(spec, pattern, mannequin, construction);
+  const drafted = cutDesign(spec, pattern, mannequin, construction);
+  // Drafted seams the user unpicked (C5, by `draftSeamId`) come apart; their edges are then free for the user's own seams.
+  const removed = new Set(spec.seams?.removed ?? []);
+  const cut = removed.size ? { ...drafted, seams: drafted.seams.filter((seam) => !removed.has(draftSeamId(seam))) } : drafted;
   // Seams sewn by hand (C1) join the cut pieces wherever their spans lie; none = sewn exactly as drafted.
   if (!spec.seams?.added.length) return cut;
   return sewUserSeams(cut, spec.seams.added, pattern, spec.freePieces).design;

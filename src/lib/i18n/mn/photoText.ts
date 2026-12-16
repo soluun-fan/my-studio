@@ -36,6 +36,14 @@ export const photoText: Dictionary["photo"] = {
     fields: { fit: "Тохирц", neckline: "Зах", skirt: "Юбка", sleeve: "Ханцуй", length: "Урт", fabric: "Даавуу", print: "Хээ" },
     notes: { measured: "зургаас хэмжсэн", detected: "зурган дээр харагдсан", estimated: "хувцасны төрлөөр тооцоолсон", guessed: "харагдахгүй, таамагласан" },
   },
+  /** The studio's own photo opening (plan P3): File › Open photo…, or a photo dropped on the studio. */
+  studioImport: {
+    open: "Зургаас нээх…",
+    drop: "Зургаа энд тавиад хувцсыг нь гаргаарай",
+    cancel: "Болих",
+    close: "Хаах",
+    noReader: "Зураг уншигч одоогоор ажиллахгүй байна. Загвараа «Загвар» табаас гараар сонгоорой.",
+  },
   errors: {
     decode: "Энэ файлыг зураг болгож нээж чадсангүй. JPG эсвэл PNG оруулна уу.",
     not_configured: "Зураг уншдаг AI одоогоор ажиллахгүй байна. Хувцсаа үгээр тайлбарлаад үзээрэй.",

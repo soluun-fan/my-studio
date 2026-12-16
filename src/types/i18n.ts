@@ -23,6 +23,8 @@ import type { browserText } from "@/lib/i18n/en/browserText";
 import type { selectionText } from "@/lib/i18n/en/selectionText";
 import type { wizardText } from "@/lib/i18n/en/wizardText";
 import type { workbenchText } from "@/lib/i18n/en/workbenchText";
+import type { accountText } from "@/lib/i18n/en/accountText";
+import type { trimsText } from "@/lib/i18n/en/trimsText";
 
 export type Locale = "mn" | "en";
 
@@ -52,4 +54,6 @@ export type Dictionary = {
   browser: typeof browserText;
   selection: typeof selectionText;
   marker: typeof markerText;
+  account: typeof accountText;
+  trims: typeof trimsText;
 };

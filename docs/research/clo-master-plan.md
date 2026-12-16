@@ -133,8 +133,16 @@ AI reads style choices only, never geometry (CLAUDE.md rule).
       from the saved measurements → 3D shown at once in the **browser's live cloth** (free: runs on the visitor's computer).
       The server drape is a "Fine drape" button, not automatic. Each step shows what was read, and every choice can be
       changed before and after. Friendly message when no reader is available: the user picks the style by hand.
+      - *Studio side* (lane 1c, 2026-12-16): File › Open photo… and a photo dropped anywhere on the studio run the home
+        page's pipeline (`readPhotoToStudio`, now shared) and open the read garment with its colours, lengths, the photo and
+        the reading beside it; a garment Uran does not draft offers the closest tee; no reader → pick the style by hand.
 - [ ] P4 **Free mode setting**: when on, nothing runs on the server except the photo read; the live cloth's result is the
       final 3D (export GLB and picture from it). Default on for visitors.
+      - *Part 1* (lane 1c, 2026-12-16): the mannequin is built in the browser (`buildMannequinHere`, a worker fetching
+        `public/body/<gender>.bin` and running the server's own code); `/studio/mannequin` only when that fails.
+      - *Part 2* (lane 1c, 2026-12-16): Settings › Free mode. Where the live cloth runs, the server drapes nothing; the cloth stays
+        once still and Save (.glb / .obj / picture) writes it (`liveGarmentOf`); "Fine drape" asks the server once. `useStudioDrape`.
+        Off by default until the owner says (flip `FIRST.freeMode` in `useSettingsState`).
 - Done when: a photo of a plain tee and of a dress each give a recognisable garment in its colours in under ~20 s, with no
   paid key set, and the pattern prints.
 
@@ -219,9 +227,14 @@ AI reads style choices only, never geometry (CLAUDE.md rule).
 ## Phase D — 3D garment window
 
 - [ ] D1 **Simulation quality**: fast (coarse, live) / normal / fitting (fine, for the final look); per-piece **particle
+      - *Engine side landed* (lane 2, 2026-12-15): `quality` on the drape request and live cloth; left: menu and Settings.
       distance** in the Property Editor (code exists: `drapePieceFineness`).
 - [ ] D2 Per-piece states: **Freeze**, **Deactivate**, **Solidify**, **Strengthen** (exists in code), **Hide**.
       - *Engine side landed* (lane 2, 2026-12-15): Freeze and Deactivate (`pieceContacts[id].state`). Solidify waits for J1.
+      - *Solidify, engine side* (solver session, 2026-12-16): `state: "solid"` keeps the piece to the shape it had when made
+        solid (laid out on the server, where it hangs now in the live cloth), moved and turned as one body by shape matching
+        each substep (`solveSolids`); it still falls, rides its seams and lies on the body. Lane 1: un-grey Solidify in
+        `PieceStateChoice.tsx` (`{ id: "solid", state: "solid" }`) and register the menu's `piece.solidify` like Freeze.
 - [x] D3 (engine fb1ccf7; studio 17b6840) **Layers** per piece (outer layers stay outside inner ones) and per-piece **additional collision thickness**.
       - *Engine side landed* (lane 2, 2026-12-15): `pieceContacts` in the drape request and live cloth, layer and thickness
         in cloth-on-cloth contact. Left: the Property Editor fields and saving them (lane 1).
@@ -278,7 +291,7 @@ AI reads style choices only, never geometry (CLAUDE.md rule).
 
 - [ ] G1 **Buttons and buttonholes**: place on pieces, link button to hole, buttoned in 3D (held to each other).
 - [ ] G2 **Zipper** along two edges: puller, tape, open / closed.
-- [ ] G3 **Topstitch**: single, double, triple, stitch length, thread colour and thickness, distance from edge; on seams and lines.
+- [x] G3 (e575493; bands 3D and seam / internal-line topstitch to follow) **Topstitch**: single, double, triple, stitch length, thread colour and thickness, distance from edge; on seams and lines.
 - [ ] G4 **Puckering** along a seam (intensity); **seam taping**, **binding** and **piping** along an edge.
 - [ ] G5 **Trims (3D objects)**: place a simple trim (label, rivet, eyelet) on the cloth; it moves with the cloth.
 
@@ -340,10 +353,11 @@ photos of the book pages. Build each garment in new files (`src/lib/pattern/<gar
 
 Each step: scorecard green, `npm run shots` before and after (app running), every image looked at, report better AND worse.
 
-- [ ] J1 Armpit self-contact, then switch on the multi-pass stretch fix.
+- [x] J1 (2bd0b1a; full set 465/465 with the outfit test, solver session 2026-12-16) Armpit self-contact, then switch on the
+      multi-pass stretch fix.
 - [ ] J2 Finer sleeves and cuffs once J1 holds.
-- [ ] J3 Buckling (softer bending once a fold starts): sharper creases.
-- [ ] J4 Static and kinetic friction per fabric and for the avatar.
+- [ ] J3 Buckling (softer bending once a fold starts): sharper creases. (Property Editor field: eedf5d3)
+- [ ] J4 Static and kinetic friction per fabric and for the avatar. (Property Editor and Avatar fields: eedf5d3)
 - [ ] J5 GPU or faster solver path for the live cloth (WebGPU where available; fall back to the worker).
 - [ ] J6 Study a global / implicit solve for long hanging cloth only after J1–J4.
 
@@ -354,6 +368,8 @@ Each step: scorecard green, `npm run shots` before and after (app running), ever
       becomes editable pieces that the user corrects with the 2D tools; it never replaces drafting from measurements.
       Check each model's licence before use. General image-to-3D mesh models (TRELLIS, Hunyuan3D, Meshy) are not
       useful here: they make one closed shell with no pieces, seams or true size.
+      Researched 2026-12-16 (`docs/research/k1-photo-draft.md`): no GPU; do it the training-free NGL-Prompter way inside
+      the P1/P3 reader (wider vocabulary, several garments per photo). ChatGarment (Apache-2.0) is the only fallback.
 
 ## Stop and ask the owner only when
 

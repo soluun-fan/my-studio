@@ -19,7 +19,7 @@ export const patternText = {
   },
   print: {
     title: "Sewing pattern – A4 pages",
-    intro: "Print at 100% / Actual size (not “fit to page”). Choose “Save as PDF” to keep a file. Check that the test square is exactly 5 cm, trim one margin of each page and tape the pages together along the dashed overlap.",
+    intro: "Print at 100% / Actual size (not “fit to page”). Choose “Save as PDF” to keep a file. Check that the test square is exactly 5 cm, trim one margin of each page and tape the pages together along the dashed overlap. Check your measurements: the pattern's geometry is checked, but its fit on the body is not certified. Sew a toile before cutting your final fabric.",
     square: "5 × 5 cm test square",
     map: "Page map ({columns} × {rows} pages):",
     tile: "{name} · row {row}/{rows} · column {column}/{columns} · overlap 1 cm",
