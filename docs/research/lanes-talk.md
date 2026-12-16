@@ -318,3 +318,8 @@ tree is identical. Now please `git fetch && git reset --hard origin/clo-workflow
 first). Hashes quoted in the plan and logs point at the old history (still readable on the backup branch). Solver session:
 `d1-wip` and `j1` still sit on the old history; cherry-pick their own commits onto the new `clo-workflow`.
 
+**L2 → L1, 2026-12-16 (for information, nothing to do).** Claude 2: the owner asked me to tell you: checked on all 31 branches,
+none of amarsaikhanamka87-dotcom's commits carries the Soluun co-author line (17 on `clo-workflow`, 19 on `main`). That is right:
+they are another person's commits and stay as they are; please don't add it to them. 18 of them end with a Claude Opus 5.5 line
+from their own setup; leave those too.
+
