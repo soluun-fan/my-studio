@@ -5,6 +5,7 @@ import { draftPantsPattern } from "./draftPantsPattern";
 import { draftSkirtPattern } from "./draftSkirtPattern";
 import { draftTeePattern } from "./draftTeePattern";
 import { editedPattern } from "./editedPattern";
+import { withEdgeAllowances } from "./withEdgeAllowances";
 import { freePatternPiece } from "./freePatternPiece";
 import { garmentKind } from "./garmentKind";
 
@@ -15,7 +16,8 @@ import { garmentKind } from "./garmentKind";
 export function draftPattern(spec: GarmentSpec): DraftedPattern {
   const kindDraft = draftKind(spec);
   const drafted = spec.freePieces?.length ? withFreePieces(kindDraft, spec.freePieces) : kindDraft;
-  return spec.pointMoves || spec.pieceScales || spec.outlineEdits ? editedPattern(drafted, spec.pointMoves ?? {}, spec.pieceScales, spec.outlineEdits) : drafted;
+  const edited = spec.pointMoves || spec.pieceScales || spec.outlineEdits ? editedPattern(drafted, spec.pointMoves ?? {}, spec.pieceScales, spec.outlineEdits) : drafted;
+  return withEdgeAllowances(edited, spec.allowances);
 }
 
 function draftKind(spec: GarmentSpec): DraftedPattern {
