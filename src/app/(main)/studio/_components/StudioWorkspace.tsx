@@ -78,7 +78,7 @@ export default function StudioWorkspace({ initialSpec, initialPrompt, initialLoo
   useFabricsAutosave({ material, tuning: physics.tuning, pieceFabrics, pieceContacts: contacts.pieceContacts, colours, looks: fabricLooks.looks, shouldRestore: restoreSaved, onRestore: (saved) => {
     setMaterial(saved.material); physics.restore(saved.material, saved.tuning); restorePieces(saved); contacts.restore(saved.pieceContacts); fabricLooks.restoreLooks(saved.looks);
   } });
-  const outfit = useOutfit(restoreSaved), flags = usePieceFlags(restoreSaved), topstitch = useTopstitchStudio(garmentKind(studio.spec), restoreSaved, studio.pattern, studio.spec.freePieces); usePieceClipboard({ spec: studio.spec, pattern: studio.pattern, flags: flags.flags, selection, drawn: studio.freePieces });
+  const outfit = useOutfit(restoreSaved), flags = usePieceFlags(restoreSaved, selection.selectedPiece), topstitch = useTopstitchStudio(garmentKind(studio.spec), restoreSaved, studio.pattern, studio.spec.freePieces); usePieceClipboard({ spec: studio.spec, pattern: studio.pattern, flags: flags.flags, selection, drawn: studio.freePieces });
   const history = useStudioHistory({
     spec: studio.spec, setSpec, picked: fabric.picked, setPicked, material, tuning: physics.tuning,
     restoreFabric: (on, tuning) => { setMaterial(on); physics.restore(on, tuning); }, pieceFabrics, colours, restorePieces, pieceContacts: contacts.pieceContacts, restoreContacts: contacts.restore,

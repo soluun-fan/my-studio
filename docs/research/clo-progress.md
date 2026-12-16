@@ -263,6 +263,10 @@ What has landed from `clo-master-plan.md`, newest last, and what is next. Update
   test now expects the two submenus in order. Browser-checked (mn): the submenu shows Normal ticked; Fast → the drape request
   carries `quality: "fast"`, the setting is saved, the fast drape (45 s on a loaded machine) shows normally; no console errors.
 
+- **Lane 1b: D2 Hide in the menu** (2026-12-16, Claude 1b). 3D Garment ▸ Hide hides or shows the selected piece (the Object
+  Browser's eye, `usePieceFlags`), ticked while hidden, greyed with nothing selected; in undo and storage as before.
+  Browser-checked (mn): BACK selected → Hide → gone from the sheet and 3D, the item ticked. Strengthen comes next.
+
 ### Where lane 1 stopped (2026-12-15, end of day)
 Done today: A5, A6 part 1, A7, A8 parts 1–2, A9 (part 2 by the landing session), B14, D3, D12, H1, I3, I5 mounted.
 Next: the lasso bug and shift-click in 3D (A8), then B4–B13; C only after lane 2 answers request 2 in the master plan
