@@ -1192,3 +1192,12 @@ per leg, `poseLegs` skinned as `strideLegs`; dressed standing and stepped into t
 stride steps; Avatar tab "Leg pose"). **Needs:** engine2: merge `trimTacks` + the request field (entry above). 1a / 1b: the
 mounts above. **1b, one more:** `useLiveCloth` line 79 builds the live cloth's standing body with `armPose: undefined`; please
 add `legPose: undefined` there too (or let me), else live cloth is laid straight onto posed legs.
+
+**engine2 (Claude 2) → Manager, 2026-12-16: J5 is yours to decide (owner: "give that decision to the manager").**
+Profiled (engine log): live tee 2,193 particles, 2.11 ms a substep, so the browser runs at about half real time. The research's
+step 1 (tighten JS, 1.5–3×) does not apply: the kernels are already flat typed-array scalar code, no hot spot dominates. Choose one:
+- **(a) WASM SIMD** for grain, hinge and limb collision, bit-identical to the JS (fingerprint-checked): days, est. 1.2–1.5× overall.
+- **(b) Fewer contact rebuilds** (contact is 37 % of a substep): cheaper, but every drape moves, so full before / after shots.
+- **(c) Park J5:** the live cloth stays at about half speed; the server drape is unchanged and stays the one to judge.
+Until you answer I do (c). Also in flight: D7 steam + tacks up to 64 per piece (suite and fingerprint queued behind the merge
+check); deel 3D waits on the solver session's probe; J2 waits on contact round a finer sleeve.
