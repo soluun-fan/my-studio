@@ -1,5 +1,6 @@
 import type { Marker, MarkerOptions, MarkerPlacement } from "@/types/marker";
-import type { PatternPiece, PieceId, Point } from "@/types/pattern";
+import type { ClothPieceId } from "@/types/freePiece";
+import type { PatternPiece, Point } from "@/types/pattern";
 import { markerCopies, type MarkerCopy } from "./markerCopies";
 import { rasterShape, type RasterShape } from "./rasterShape";
 
@@ -38,7 +39,7 @@ function layInOrder(copies: MarkerCopy[], options: MarkerOptions): Marker {
   const fits = ({ rows, columns }: RasterShape, x: number, y: number) =>
     x + columns <= limit && y + rows.length <= height && rows.every((spans, r) => spans.every(([s, e]) => prefix[y + r][x + e] === prefix[y + r][x + s]));
   const placements: MarkerPlacement[] = [];
-  const unplaced: PieceId[] = [];
+  const unplaced: ClothPieceId[] = [];
   let lengthCm = 0, placedArea = 0;
   for (const copy of copies) {
     const turns = hasNap ? [false] : [false, true];

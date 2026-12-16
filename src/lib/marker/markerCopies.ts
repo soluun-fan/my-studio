@@ -1,8 +1,9 @@
+import type { ClothPieceId } from "@/types/freePiece";
 import type { MarkerOptions } from "@/types/marker";
-import type { PatternPiece, PieceId, Point } from "@/types/pattern";
+import type { PatternPiece, Point } from "@/types/pattern";
 
 /** A piece copy to lay: its cut line(s) turned so the grain runs along the fabric (+x) and scaled for shrinkage. */
-export type MarkerCopy = { pieceId: PieceId; copy: number; mirrored: boolean; unfolded: boolean; polygons: Point[][]; area: number };
+export type MarkerCopy = { pieceId: ClothPieceId; copy: number; mirrored: boolean; unfolded: boolean; polygons: Point[][]; area: number };
 
 const areaOf = (points: Point[]) => Math.abs(points.reduce((sum, p, k) => { const q = points[(k + 1) % points.length]; return sum + p.x * q.y - q.x * p.y; }, 0)) / 2;
 

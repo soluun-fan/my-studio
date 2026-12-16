@@ -7,6 +7,8 @@ export type MenuItem = {
   checked?: boolean;
   separatorBefore?: boolean;
   onSelect?: () => void;
+  /** Items opened to the side of this one, which then runs nothing itself. */
+  submenu?: MenuItem[];
 };
 
 export type MenuSpec = { label: string; items: MenuItem[] };

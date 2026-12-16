@@ -190,7 +190,89 @@ Lane 2 of `clo-master-plan.md` ("Two sessions at once: lanes"). Newest last. Upd
   underneath is a full drape (about 25 s on this machine). Not done: garments draped together (inner ones do not give under the
   outer's weight), tucking in.
 
+- **L9 deel, step 1: drafting engine back** (0ebc77d, 2026-12-15, D-43). While the J1 solver work is analysed on `j1-wip`,
+  a job that touches no solver file: `src/lib/deel` (`draftDeel`, `deelCollar`, `deelGarmentPieces`, `buildDeelPattern`, rules,
+  input schema, demo input), `src/types/deel.ts`, `src/types/deelPattern.ts` and `tests/deel` restored from `ca6f131~1`, as they
+  were before D-41; `docs/drafting/deel.md` is unchanged since, so the draft still follows it. 23 tests pass, typecheck and lint
+  clean. Not restored: the 3D side. Adding "deel" to `GarmentKind` and its five piece ids breaks about fifteen of lane 1's
+  files (piece names, fabrics per piece, garment titles, outfit fabrics, saved-design schemas), and the drape result carries the
+  piece id into lane 1's 3D views, so it waits for lane 1 (mount note below). `deelSpecOf` left out with it.
+
+- **D6 shrinkage per piece, engine side** (30a6915, 2026-12-15). CLO's Shrinkage Weft / Warp: `PieceContact` (the per-piece
+  settings D3 began, `src/types/layers.ts`) gains `weftPct` / `warpPct`, the size in % (80 … 120, 100 by default) a piece's cloth
+  takes across and along the grain; `pieceContactsSchema` checks them, so the drape request, its cache key and the live cloth
+  already carry them. `pieceSlots` (new, used by `prepareFall` and `LiveCloth.changeFabric` in place of the two slot calls) scales
+  the piece's flat rest shape; its fibres stay, so its fabric is made heavier per m² by the same share (and bends that much
+  stiffer, as shrunk cloth does). Without shrinkage the cloth is as before, to the bit. Applied from the fall on; the sewing
+  stage uses the cut size. Test `tests/garment/shrinkage.test.ts`: corners and mass; schema; the regular tee's front set to 90 %
+  along the grain hangs at 0.927 of its cut length (median warp; 1.016 plain, its weight stretching it).
+
+- **D2 Freeze and Deactivate per piece, engine side** (fb29bfb, 2026-12-15). `PieceContact.state`: `frozen` (CLO's Freeze)
+  holds the piece where it is, with no mass to move, while the rest of the cloth still meets it (`pieceDrapeState`, used by
+  `prepareFall` and `LiveCloth.changeFabric`); `off` (Deactivate) leaves its triangles out of the cloth (`clothOf`'s `isUsed`), so
+  nothing meets it and its points stay where they were. In the live cloth Freeze changes at once; Off takes effect at the next
+  Simulate. `pieceContactsSchema` checks it. Test `tests/garment/pieceStates.test.ts` (a frozen sleeve moves 0 while the plain one
+  moves centimetres; off sleeves lose their triangles and the tee still drapes). Hide is display only (lane 1).
+  **Solidify not done:** tried as a far stiffer fabric (stretch ×100, bending length ×3) with a hard 0.5 % stretch limit. One
+  pass a substep already holds jersey about as stiff as the solver can, so the stiffer springs changed nothing, and on the arm the
+  body's push beat the limit (90th-percentile stretch 9 %, plain 11 %). A rigid piece needs J1's extra passes; taken out.
+
+- **D10 tapes and H3 ease table, engine side** (95a22c0, 2026-12-15). `garmentGirthAt(parts, y)`: a taut tape round the
+  draped garment's trunk pieces at a height (sleeves left out); `bodyGirthAt(mannequin, y)`: round the avatar's trunk (legs below
+  the crotch), never the arms; both the convex hull of the section, as a tape spans hollows (`girthAt`). `easeTable(parts,
+  mannequin)`: bust, waist and hip from the avatar's landmarks, body and garment in cm and the ease between (`EaseRow`,
+  `src/types/fit.ts`), levels the garment does not reach left out. Tests `tests/fit/easeTable.test.ts`: a tube reads 2πr, sleeves
+  and empty heights; the avatar's bust tape reads its chest (96 cm); bust ease on the male form 6.2 (slim) < 8.3 (regular) < 14.7
+  cm (oversized), coarse drape. Point-to-point garment length is left to the UI (a straight distance or a path the user clicks).
+
+## Pattern accuracy review (owner's priority from 2026-12-15; in progress, resume here)
+
+Lane 2 works only on this now. D1 is on branch `d1-wip` for the solver session; D5, D7, D8, E1, E4, G1, G2 paused.
+Measured so far (default measurements, all three fits, `draftPattern`):
+- **Sources:** `docs/drafting/` covers only the woven `/dress` engine (Aldrich). The studio's knit tee, skirt and trousers have
+  no drafting source, so only seam trueing, notches, allowances and steps can be fixed there; drafting maths needs book pages.
+- **Tee, good:** shoulders and sides match (mismatch 0); sleeve cap over armhole +0.4 / +0.8 / +0.4 cm (slim / regular /
+  oversized); rib neckband 85 % of the neckline (33.7 / 39.7 cm); armhole notches front 8 cm, back 9 cm from the underarm on
+  bodice and sleeve alike; hem allowance 2.5 cm, seams 1 cm.
+- **Trousers:** side seams match (1.4 mm); the **back inseam is 1 cm shorter** than the front (71.6 / 72.6 cm, from the back's
+  1.2 cm lower crotch), all of it between knee notch and crotch, but the step "Sew the inseams" does not say to stretch the back
+  to match. Fix: the step text (mn and en), not the draft.
+- **Sleeveless dress (studio):** the armhole step offers "bind it with a narrow strip" but there is no strip piece or length.
+- **Skirt:** front and back match; waistband 88 % of the top edge, elastic 90 % of the waist.
+- **Next:** sweep the `/dress` engine (`assembleDress`) over every fit × sleeve × skirt × length × the ALD chart sizes
+  (`tests/dress/fixtures/aldChartProfiles.ts`) and list failing `checks`; check hem allowances on flared hems (turned-up hem
+  narrower than the skirt); then fix and write the seamstress report (in Mongolian).
+
+- **B10 grading, engine side** (this commit, 2026-12-16). `gradeDress(design, sizes?)` drafts a `/dress` design again at every
+  size of `ALD_STANDARD_SIZES_CM` (ALD p.13 sizes 8, 12, 16, 20, 24 as measurements.md gives them), smallest first, each an
+  `AssembleResult` with its own checks; `GradedSize` in `src/types/dressGrading.ts`. Wrist, waist-to-knee and waist-to-floor are
+  size 12's stand-ins for every size (D-44): lengths and sleeve ends do not grade until the book's full columns are copied in.
+  Test `tests/dress/grading.test.ts`: 60 designs (every fit × sleeve × skirt) × 5 sizes pass every error check, keep the same
+  pieces, seams and notch count, every piece grows each size step; a graded size equals the chart profile drafted alone.
+
+- **B6 seam allowance per edge, engine side** (2026-12-16). `GarmentSpec.allowances?: GarmentAllowances` (per piece, by drafted
+  segment key = the segment's start point name, as outline edits key segments): `{ width (0–5 cm), corner?: "mitred" | "squared"
+  | "turnedBack" }`, the corner being the one at the edge's end. `draftPattern` → `withEdgeAllowances` re-cuts only the pieces
+  that have some (`pieceAllowancesOf` maps keys to segment indexes; split segments keep the width, the corner goes to the last
+  part); `finishPiece(draft, allowance, edges?)` → `allowanceCutLine` (mitred = `offsetPolygon`, unchanged). `flattenOutline` also
+  returns `segmentOf`. `allowancesSchema` in `specSchema` (lane 1's file, one line). Seam lines and 3D untouched; the default cut
+  is identical to the bit for every piece of all four garments. D-46. Tests `tests/pattern/allowances.test.ts`,
+  `allowanceKeys.test.ts`: default unchanged, a width moves only its edge, folds never get one, squared is square, turned back
+  lies on the side allowance on the flared skirt (mitred is > 1 cm off), keys survive an added point, schema limits.
+
+- **B11 measuring and POM list, engine side** (2026-12-16). `garmentPoms(pattern, kind): PomRow[]` (`src/types/pom.ts`: `{ key:
+  PomKey, cm, isRound }`) reads the finished measurements off the pattern as drafted and edited, on the seam lines: tee / dress
+  neck, chest (underarm), waist (waist seam), hem, armhole, shoulder, centre front / back length, sleeve length, bicep, cap height,
+  sleeve opening; skirt waist, hip (at the hip notch), hem, length; trousers waist, thigh (just below the crotch), leg opening,
+  outseam, inseam, front / back rise. Halves on the fold count twice round; trouser girths are one leg's. `widthAtLevel(points, y)`,
+  `pieceArea(piece)` (`seam`, `cut`, `cloth`); segment length stays `segmentLength`, point to point is a plain distance. Test
+  `tests/pattern/poms.test.ts`: tee chest = body + ease, neck and armhole are the draft's own (armhole to 0.1 mm: the draft
+  samples curves finer), skirt waist 98 and hip = hip + ease/2, trouser inseam the edge's, a sleeveless dress lists no sleeve,
+  moving the front underarm 1 cm out adds 2 cm to the chest, plain shapes measure exactly.
+
 ## J1 open question (branch `j1-wip`, 2026-12-15, not merged)
+
+(Answered: the finished J1 landed on `clo-workflow` as 2bd0b1a; the text below is the draft's note as it reached `main` in PR #7.)
 
 Lane 2's J1 work in progress, kept off `clo-workflow` because one test fails. What is in it:
 - `DRAPE_FINE_GRAIN_PASSES = 16`: stretch passes on the fine cloth with λ carried (XPBD). Warp stretch from the cloth's own weight
@@ -209,6 +291,11 @@ Underlying fault, present without J1: the outer tee's coarse drape ends with 4 c
 firm, `isTangled` false), even with one pass; with one pass its fine stage happened to clear them. Open question: why those coarse
 crossings go unflagged, and how to keep an outer garment's sleeve and side apart where arm and worn cloth squeeze them.
 Not yet done: `npm run shots` before/after (Playwright's Chromium is now installed in this clone).
+
+- **Hem corners turned back by default** (D-47, owner, 2026-12-16): studio `finishPiece` and `/dress` `addCutLine` (hem meets a
+  seam or a zip). Tests: every piece without a hem is cut exactly as before, and every piece mitred by hand at the usual widths
+  gives exactly the old cut, so only hem corners changed; the flared skirt's default hem lies on the side allowance (a hand mitre
+  is > 1 cm off). All `/dress` tests and checks pass unchanged.
 
 ## Next
 
@@ -322,6 +409,33 @@ H2) → D3 layers → D12 outfits → J physics → L garments.
   `under` today). For the live cloth pass `worn: wornOfParts(draped.outfit, key)` in the start request. Keep the outfit in
   `StudioSnapshot` and the project file. `useDrapedGarment` needs `outfit` beside `under`.
 
+- L9 deel: when you add the deel to the studio, add "deel" to `GarmentKind` and `"deelBack" | "deelOuterFront" |
+  "deelInnerFront" | "deelSleeve" | "deelCollar"` to `PieceId` with your maps (names in both languages, outfit fabric, titles,
+  `savedDesignSchema`/`projectFileSchema` kind enums), and `deel?: DeelInput` on `GarmentSpec`. Then tell me: I restore the 3D
+  side from `ca6f131~1` (`deelDesign`, `deelQuarter`, `deelBodies`, `deelSleeves`, `deelCollarPiece`, `mirrored`, `walkedEdge`,
+  `walkedOutline`, `coversHands` in `armLimbs`/`armSegments`, `deelSpecOf`, `tests/garment/deel*.test.ts`) and run its drape tests.
+  The old deel screen (`DeelWorkspace`, `DeelForm`, …) is in the same commit if you want it back.
+
+- D6 shrinkage: in the Property Editor's piece section, "Shrinkage weft (%)" and "Shrinkage warp (%)", 80 … 120, default 100,
+  into `pieceContacts[pieceId].weftPct` / `.warpPct` (the same record as Layer and Thickness). Kept in `StudioSnapshot` and the
+  project file with the rest of `pieceContacts`.
+
+- D2 piece states: in the Property Editor's piece section (or the Object Browser's right-click), Freeze / Deactivate into
+  `pieceContacts[pieceId].state` = `"frozen"` / `"off"` (absent = normal). Hide stays a display toggle of yours. Solidify: not yet.
+
+- D10 / H3: a tape tool in the 3D window: click a height, show `garmentGirthAt(draped.parts, y)` and `bodyGirthAt(mannequin, y)`
+  (m) as a ring; an Ease table (Fit panel or tech pack) from `easeTable(draped.parts, mannequin)`. Both take what the browser has.
+
+- B10: the size picker in `/dress` lists `gradeDress(design)`'s sizes; the nest view draws each size's pieces (`result.pattern.pieces`,
+  mm) over each other, aligned at a piece's `start` (or its centre-front / fold line); a refused size shows its reasons.
+
+- B6: the per-edge input writes `spec.allowances[pieceId][segmentKey] = { width, corner }` (segment key: `outlineSegments(draft)[i]
+  .start.name`, or `partKeyOf(partKeys[i]).segment` on an edited piece); yardage, marker, print and DXF already read `cutPoints`,
+  so they follow. Pieces keep their place (`origin`); a much wider allowance may touch a neighbour on the sheet.
+
+- B11: the POM panel lists `garmentPoms(pattern, garmentKind(spec))` with a label per `PomKey` (mn + en, yours: no labels in the
+  engine) and `isRound` to say "round"; the ruler reads `segmentLength`, a point-to-point distance, and `pieceArea(piece)`.
+
 ## Shared types changed
 
 (any change to GarmentSpec, DrapeRequest, MannequinSettings or other shared types, so lane 1 knows)
@@ -349,7 +463,15 @@ H2) → D3 layers → D12 outfits → J physics → L garments.
 - 2026-12-15 (D12): `DrapeRequest.outfit?`, `DrapedGarment.outfit?`, `WornCloth.isBelow?`, `LiveRequest.worn?`; new
   `OutfitGarment` (`src/types/outfit.ts`). Lane 1's files: `drapeRequestSchema` (the `outfit` field), `keyOf` (one entry).
 
+- 2026-12-15 (D6): `PieceContact.weftPct?` / `warpPct?`; `pieceContactsSchema` allows them.
+
+- 2026-12-15 (D2): `PieceContact.state?` (`PieceState` = "frozen" | "off").
+
+- 2026-12-16 (B6): `GarmentSpec.allowances?`, types in `src/types/allowance.ts`; `flattenOutline` returns `segmentOf` too.
+
 ## Sources needed
+- **Trousers** (studio): a trouser block from a cited book (e.g. ALD's trouser chapter, or Aldrich menswear), to replace our own
+  `calcPantsBlock` numbers and settle the side seam and inseam balance at short lengths and large hips (2026-12-16 sweep).
 
 (garments whose drafting pages are not yet written up in docs/drafting/; the owner will provide them)
 

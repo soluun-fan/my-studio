@@ -5,16 +5,17 @@ import { fabricNames } from "./fabricNames";
 
 export const studioText = {
   construction: constructionText,
-  header: { back: "Home", light: "Light", dark: "Dark", svg: "Download SVG (1:1)", print: "Print", view3d: "3D", viewPattern: "Pattern", viewSplit: "Both" },
+  header: { back: "Home", light: "Light", dark: "Dark", svg: "Download SVG (1:1)", print: "Print", view3d: "3D", viewPattern: "Pattern", viewSplit: "Both", showLibrary: "Library panel (left)", showProperties: "Object Browser and Property Editor (right)", fullScreen3d: "Full-screen 3D", resetLayout: "Reset layout", split: "Divider between the 3D and 2D windows" },
   a11y: { patternPieces: "Sewing pattern pieces: front, back, sleeve and neckband", tabs: "Studio panels", loading: "Loading", viewMode: "View", menu: "Menu", dragHem: "Drag the hem up or down to change: {name}" },
   menus: {
     view: "View",
     home: "Back to home",
     dressStudio: "Open the dress studio",
     exportSvg: "Export SVG (1:1)",
+    exportDxf: "Export DXF (mm, for CAD)",
     printPdf: "Print tiled PDF",
   },
-  status: { pieces: "{count} pieces", capEase: "Sleeve cap ease {ease} cm", capEaseWoven: "Sleeve cap ease {ease} cm (woven needs {min}–{max} cm)", neckTooSmall: "Neck opening {opening} cm < head {head} cm: needs a placket or zip", neckFits: "Neck opening {opening} cm ≥ head {head} cm", bandShare: "Neckband {length} cm = {share}% of neckline", seamsMatch: "Front and back seams match", seamsDiffer: "Front and back seams differ by {gap} cm", fabric: "Fabric {length} cm × {width} cm", units: "cm" },
+  status: { pieces: "{count} pieces", capEase: "Sleeve cap ease {ease} {unit}", capEaseWoven: "Sleeve cap ease {ease} {unit} (woven needs {min}–{max} {unit})", neckTooSmall: "Neck opening {opening} {unit} < head {head} {unit}: needs a placket or zip", neckFits: "Neck opening {opening} {unit} ≥ head {head} {unit}", bandShare: "Neckband {length} {unit} = {share}% of neckline", seamsMatch: "Front and back seams match", seamsDiffer: "Front and back seams differ by {gap} {unit}", fabric: "Fabric {length} {unit} × {width} {unit}", units: "cm", inches: "in" },
   tabs: { describe: "Describe", customize: "Style", measure: "Size", avatar: "Avatar", sewing: "Sewing" },
   describe: {
     title: "Describe your garment",
@@ -73,8 +74,8 @@ export const studioText = {
   },
   tags: { fit: "Fit", neckline: "Neckline", sleeve: "Sleeve", length: "Length", knit: "Knit jersey" },
   canvas: {
-    fitNote: "Armhole {armhole} cm · Sleeve cap {cap} cm",
-    ease: "ease {ease} cm",
+    fitNote: "Armhole {armhole} {unit} · Sleeve cap {cap} {unit}",
+    ease: "ease {ease} {unit}",
     legend: "Legend",
     dimensions: "Dimensions",
     cutLine: "Cut line",
@@ -110,12 +111,12 @@ export const studioText = {
     close: "Close details",
     cut: "Cut",
     size: "Size (opened)",
-    sizeValue: "{width} × {height} cm",
+    sizeValue: "{width} × {height} {unit}",
     fabric: "Fabric",
     fabricValue: "{area} m²",
     measurements: "Measurements",
     seams: "Matching seams",
-    neckline: "Neckline seam {length} cm",
+    neckline: "Neckline seam {length} {unit}",
   },
   exportMessages: {
     svgDone: "SVG downloaded at true scale (1 unit = 1 cm).",

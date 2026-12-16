@@ -2,6 +2,7 @@ import { FIT_EASE } from "@/lib/constants";
 import type { DraftedPattern, Fit, GarmentSpec } from "@/types/pattern";
 import { armholeLength } from "./armholeLength";
 import { calcBodiceBlock } from "./calcBodiceBlock";
+import { draftArmholeBand } from "./draftArmholeBand";
 import { draftBodice } from "./draftBodice";
 import { draftDressSkirt } from "./draftDressSkirt";
 import { draftNeckband } from "./draftNeckband";
@@ -40,7 +41,9 @@ export function draftDressPattern(spec: GarmentSpec): DraftedPattern {
   const necklineLength = 2 * (necklineSeamLength(front) + necklineSeamLength(back));
   const band = isOffShoulder ? draftStrip("topBand", necklineLength * TOP_BAND_RATIO, TOP_BAND_CM, true) : draftNeckband(necklineLength);
   const sash = hasSash ? [draftStrip("sash", spec.measurements.waist + 2 * SASH_TAIL_CM, SASH_WIDTH_CM, false)] : [];
-  const pieces = [front, back, ...skirts, band, ...sash].map((draft) => finishPiece(draft, allowance));
+  // Each armhole bound with a knit band (D-45); an off-the-shoulder top has no armholes.
+  const armholeBands = isOffShoulder ? [] : [draftArmholeBand(armholeLength(block, "back"), armholeLength(block, "front"))];
+  const pieces = [front, back, ...skirts, band, ...armholeBands, ...sash].map((draft) => finishPiece(draft, allowance));
   const size = layoutPieces(pieces);
 
   return {

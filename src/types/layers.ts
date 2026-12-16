@@ -1,11 +1,14 @@
 import type { ClothPieceId } from "./freePiece";
 
 /**
- * A piece's contact settings (plan D3, CLO's Layer and Additional Thickness – Collision): its `layer` (0 by default; where two
- * pieces of different layers meet, the higher stays outside the lower) and how much thicker (mm, 0 … 5) it is for meeting
- * other cloth, e.g. a padded or quilted piece.
+ * A piece's simulation settings in CLO's Property Editor. Contact (plan D3, Layer and Additional Thickness – Collision): its `layer`
+ * (0 by default; where two pieces of different layers meet, the higher stays outside the lower) and how much thicker (mm, 0 … 5)
+ * it is for meeting other cloth, e.g. a padded or quilted piece. Shrinkage (plan D6, Shrinkage Weft / Warp): the size (%, 80 … 120,
+ * 100 by default) its cloth takes across and along the grain, as washed cloth shrinks or a piece is eased in. `state` (plan D2):
+ * `frozen` holds still where it is but others still meet it; `off` (CLO's Deactivate) is not cloth at all while the garment drapes.
  */
-export type PieceContact = { layer?: number; thicknessMm?: number };
+export type PieceContact = { layer?: number; thicknessMm?: number; weftPct?: number; warpPct?: number; state?: PieceState };
+export type PieceState = "frozen" | "off";
 
 /** Contact settings of the pieces that have any; others are layer 0, no extra thickness. */
 export type PieceContacts = Partial<Record<ClothPieceId, PieceContact>>;

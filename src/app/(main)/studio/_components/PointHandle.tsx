@@ -1,6 +1,8 @@
 import type { PatternPiece, PiecePlacement, Point } from "@/types/pattern";
 import { placementTransform } from "../_features/placementTransform";
 import { usePointDrag } from "../_features/usePointDrag";
+import { lengthValue } from "../_features/lengthValue";
+import { useStudioSettings } from "../_features/useStudioSettings";
 
 type PointHandleProps = {
   piece: PatternPiece;
@@ -12,6 +14,8 @@ type PointHandleProps = {
   /** Canvas pixels per cm, so the handle keeps one size on screen at any zoom. */
   scale: number;
   label: string;
+  /** The lengths of the edges meeting here, shown while it is dragged. */
+  lengths?: string;
   /** Where the piece was moved, turned or flipped on the sheet: the handle goes with it. */
   placement?: PiecePlacement;
   onMove: (next: Point | null) => void;
@@ -24,11 +28,12 @@ const HALF_PX = 4.5, TEXT_PX = 11;
  * A square grip on a corner of a piece's outline, as CLO's Edit Pattern points: drag it and the outline follows, the pattern
  * redraws and the 3D cloth re-drapes. Moved points are filled. UI only: `data-ui` keeps it out of saved SVG and print.
  */
-export default function PointHandle({ piece, at, offset, isMoved, scale, label, onMove, placement }: PointHandleProps) {
+export default function PointHandle({ piece, at, offset, isMoved, scale, label, lengths, onMove, placement }: PointHandleProps) {
   const { isDragging, handlers } = usePointDrag(offset, scale, onMove, placement);
   const { origin, bounds } = piece;
   const half = HALF_PX / scale, text = TEXT_PX / scale;
-  const reading = `${offset.x >= 0 ? "+" : ""}${offset.x.toFixed(1)}, ${offset.y >= 0 ? "+" : ""}${offset.y.toFixed(1)}`;
+  const { units } = useStudioSettings(), signed = (cm: number) => `${cm >= 0 ? "+" : ""}${lengthValue(cm, units)}`;
+  const reading = `${signed(offset.x)}, ${signed(offset.y)}`;
   return (
     <g data-ui="true" transform={placementTransform(piece, placement)}>
     <g transform={`translate(${origin.x - bounds.minX + at.x} ${origin.y - bounds.minY + at.y})`}>
@@ -45,6 +50,7 @@ export default function PointHandle({ piece, at, offset, isMoved, scale, label, 
       {isDragging && (
         <text y={-half * 3} textAnchor="middle" fontSize={text} fontWeight={600} style={{ fill: "var(--ink)", paintOrder: "stroke", stroke: "var(--surface)" }} strokeWidth={text * 0.3}>
           {reading}
+          {lengths && <tspan x={0} dy={-text * 1.2}>{lengths}</tspan>}
         </text>
       )}
     </g>

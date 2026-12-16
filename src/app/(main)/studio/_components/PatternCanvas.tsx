@@ -1,40 +1,60 @@
 import { useState } from "react";
 import type { RefObject } from "react";
+import type { PieceFlags } from "@/types/pieceFlags";
 import { CANVAS_PX_PER_CM } from "@/lib/constants";
+import { fillTemplate } from "@/lib/i18n/fillTemplate";
 import { useDictionary } from "@/lib/i18n/useDictionary";
-import type { DraftedPattern, GarmentSpec, MeasurementKey, PieceId, PieceLayout, PiecePlacement, Point } from "@/types/pattern";
+import type { DraftedPattern, GarmentSpec, MeasurementKey, OutlineSegment, PieceLayout, PiecePlacement, Point } from "@/types/pattern";
+import type { ClothPieceId } from "@/types/freePiece";
+import type { PartShape } from "@/types/outlineEdits";
 import { sheetBoxOf } from "../_features/sheetBoxOf";
 import type { ExportMessageKey } from "../_features/usePatternExport";
 import { useElementWidth } from "../_features/useElementWidth";
+import type { FreePieceChange } from "../_features/useFreePieces";
+import { useShapeDraw } from "../_features/useShapeDraw";
 import { useScrollToPiece } from "../_features/useScrollToPiece";
 import { usePatternCommands } from "../_features/usePatternCommands";
+import { useSewingTool } from "../_features/useSewingTool";
+import type { Seam } from "@/types/sewing";
 import CanvasLegend from "./CanvasLegend";
 import type { FabricId } from "@/types/fabric";
 import FitNote from "./FitNote";
 import Pattern2DToolbar from "./Pattern2DToolbar";
 import type { PatternTool } from "./Pattern2DToolbar";
 import PatternSheet from "./PatternSheet";
-import type { PickedSegment } from "./SegmentHandles";
-import SegmentPanel from "./SegmentPanel";
-import TransformPanel from "./TransformPanel";
+import type { PickedSegment } from "@/types/outlineEdits";
+import PatternToolPanels from "./PatternToolPanels";
 import ZoomControls from "./ZoomControls";
 
 type PatternCanvasProps = {
+  /** The outline edge picked with the edit tool, shared with the Property Editor. */
+  edge: { picked: PickedSegment | null; onPick: (edge: PickedSegment | null) => void };
+  /** Pieces hidden or locked in the Object Browser. */
+  flags?: PieceFlags;
   pattern: DraftedPattern;
   spec: GarmentSpec;
   onMeasurement: (key: MeasurementKey, value: number) => void;
-  /** Outline points dragged with the edit tool (null puts one back), and all of them put back. */
-  points: { onMove: (piece: PieceId, point: string, offset: Point | null) => void; onReset: () => void };
+  /** Outline points dragged with the edit tool (null puts one back), points added, parts bent, and all of them put back. */
+  points: {
+    onMove: (piece: ClothPieceId, point: string, offset: Point | null) => void; onReset: () => void;
+    onAdd: (piece: ClothPieceId, partKey: string, along: number) => void; onShape: (piece: ClothPieceId, partKey: string, shape: PartShape | null) => void;
+  };
+  /** Pieces drawn by hand: add one from a drawn outline (its id back), change or delete one. */
+  drawn: { add: (shape: { start: Point; outline: OutlineSegment[] }, nameOf: (n: number) => string) => `free-${number}`; change: (id: `free-${number}`, change: FreePieceChange) => void; remove: (id: `free-${number}`) => void };
+  /** Seams sewn by hand with the 2D sewing tools: add one, unpick one. */
+  sewing: { add: (seam: Omit<Seam, "id" | "from">) => void; remove: (id: string) => void };
   /** Pieces moved, turned or flipped on the sheet with the transform tool, and pieces scaled. */
-  layout: { pieces: PieceLayout; onPlace: (piece: PieceId, placement: PiecePlacement | null) => void; onScale: (piece: PieceId, scale: number | null) => void };
+  layout: { pieces: PieceLayout; onPlace: (piece: ClothPieceId, placement: PiecePlacement | null) => void; onScale: (piece: ClothPieceId, scale: number | null) => void };
   material: FabricId;
   svgRef: RefObject<SVGSVGElement | null>;
   message: ExportMessageKey | null;
   isHidden: boolean;
   /** Phones show one window at a time: the pattern only when it is picked alone. */
   isHiddenOnPhone?: boolean;
-  selectedPiece: PieceId | null;
-  onSelectPiece: (piece: PieceId) => void;
+  selectedPiece: ClothPieceId | null;
+  onSelectPiece: (piece: ClothPieceId, isAdding?: boolean) => void;
+  selectedPieces: ClothPieceId[];
+  onPickPieces: (pieces: ClothPieceId[], isAdding: boolean) => void;
   view: {
     zoom: number;
     showDimensions: boolean;
@@ -54,36 +74,32 @@ export default function PatternCanvas(props: PatternCanvasProps) {
   useScrollToPiece(viewport, selectedPiece);
   // As in CLO, a piece's shape is changed only with the edit tool: its outline points and hem handles show then.
   const [tool, setTool] = useState<PatternTool>("select");
-  const [segment, setSegment] = useState<PickedSegment | null>(null);
-  const segmentPiece = pattern.pieces.find((piece) => piece.id === segment?.piece);
-  usePatternCommands({ tool, setTool, hasMovedPoints: Boolean(props.spec.pointMoves), resetPoints: props.points.onReset, view });
+  const { picked: segment, onPick: setSegment } = props.edge;
+  const drawTool = tool === "polygon" || tool === "rectangle" || tool === "ellipse" ? tool : null;
+  const sewing = useSewingTool(tool === "sewSegment" ? "segment" : tool === "sewFree" ? "free" : null, pattern, props.sewing.add);
+  const hasMovedPoints = Boolean(props.spec.pointMoves || props.spec.outlineEdits);
+  usePatternCommands({ tool, setTool, hasMovedPoints, resetPoints: props.points.onReset, view });
   // 100% = the whole pattern fits the panel width; zoom buttons scale from there.
   const sheetWidth = sheetBoxOf(pattern, props.layout.pieces).width;
   const fitScale = viewportWidth > 0 ? Math.min(CANVAS_PX_PER_CM, (viewportWidth - 48) / sheetWidth) : CANVAS_PX_PER_CM;
   const scale = fitScale * view.zoom;
+  // A drawn shape becomes a new piece, selected at once (CLO's polygon, rectangle and ellipse tools).
+  const draw = useShapeDraw(drawTool, scale, (shape) => onSelectPiece(props.drawn.add(shape, (n) => fillTemplate(t.drawing.pieceName, { n: String(n) }))));
 
   return (
     <section aria-label={t.studio.header.viewPattern} className={`relative min-h-[70vh] min-w-0 flex-1 flex-col max-md:min-h-0 lg:min-h-0 ${isHidden ? "hidden" : "flex"} ${isHiddenOnPhone ? "max-md:hidden" : ""}`}>
       <Pattern2DToolbar tool={tool} onTool={setTool} showDimensions={view.showDimensions} onToggleDimensions={view.toggleDimensions}
-        hasMovedPoints={Boolean(props.spec.pointMoves)} onResetPoints={props.points.onReset} />
+        hasMovedPoints={hasMovedPoints} onResetPoints={props.points.onReset} />
       <div className="relative flex min-h-0 flex-1 flex-col">
       <FitNote pattern={pattern} material={props.material} />
-      {tool === "transform" && (
-        <TransformPanel piece={selectedPiece} placement={selectedPiece ? props.layout.pieces[selectedPiece] : undefined}
-          pieceScale={selectedPiece ? props.spec.pieceScales?.[selectedPiece] ?? 1 : 1}
-          onPlace={(next) => selectedPiece && props.layout.onPlace(selectedPiece, next)}
-          onScale={(next) => selectedPiece && props.layout.onScale(selectedPiece, next)} />
-      )}
-      {tool === "edit" && (
-        <SegmentPanel key={segment ? `${segment.piece}/${segment.index}` : "none"} piece={segmentPiece} index={segment?.index ?? 0}
-          offsets={segment ? props.spec.pointMoves?.[segment.piece] : undefined}
-          onPointMove={(point, offset) => segment && props.points.onMove(segment.piece, point, offset)} />
-      )}
+      <PatternToolPanels tool={tool} pattern={pattern} spec={props.spec} selectedPiece={selectedPiece} segment={segment} layout={props.layout} points={props.points}
+        drawn={props.drawn} onUnpick={props.sewing.remove} sizing={{ isOpen: Boolean(draw.sizeAt), onPlace: draw.placeSized, onCancel: draw.closeSize }} />
       <div ref={setViewport} className="dot-grid flex-1 overflow-auto">
         <div className="flex min-h-full w-max min-w-full items-center px-6 pt-16 pb-20">
           <PatternSheet pattern={pattern} spec={props.spec} layout={props.layout.pieces} tool={tool} scale={scale} showDimensions={view.showDimensions}
-            svgRef={svgRef} selectedPiece={selectedPiece} onSelectPiece={onSelectPiece} onPlace={props.layout.onPlace}
-            onPointMove={props.points.onMove} onMeasurement={props.onMeasurement} segment={{ picked: segment, onPick: setSegment }} />
+            svgRef={svgRef} selectedPiece={selectedPiece} selectedPieces={props.selectedPieces} onPickPieces={props.onPickPieces} onSelectPiece={onSelectPiece} onPlace={props.layout.onPlace}
+            onPointMove={props.points.onMove} onAddPoint={props.points.onAdd} onShape={props.points.onShape} onMeasurement={props.onMeasurement} segment={{ picked: segment, onPick: setSegment }} draw={drawTool ? { tool: drawTool, ...draw } : null}
+            sewing={tool === "sewSegment" || tool === "sewFree" ? { first: sewing.first, clicks: sewing.clicks, onPick: sewing.pick } : null} flags={props.flags} />
         </div>
       </div>
       {message && (

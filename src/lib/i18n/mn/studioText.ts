@@ -6,16 +6,17 @@ import { fabricNames } from "./fabricNames";
 
 export const studioText: Dictionary["studio"] = {
   construction: constructionText,
-  header: { back: "Нүүр", light: "Цайвар", dark: "Бараан", svg: "SVG татах (1:1)", print: "Хэвлэх", view3d: "3D", viewPattern: "Эсгүүр", viewSplit: "Хоёулаа" },
+  header: { back: "Нүүр", light: "Цайвар", dark: "Бараан", svg: "SVG татах (1:1)", print: "Хэвлэх", view3d: "3D", viewPattern: "Эсгүүр", viewSplit: "Хоёулаа", showLibrary: "Сангийн самбар (зүүн)", showProperties: "Объект хөтөч ба шинж чанар (баруун)", fullScreen3d: "3D бүтэн дэлгэцээр", resetLayout: "Байрлалыг анхны болгох", split: "3D ба 2D цонхны хооронд хуваагч" },
   a11y: { patternPieces: "Оёдлын эсгүүрийн хэсгүүд: урд, ар, ханцуй, зах", tabs: "Студийн самбарууд", loading: "Ачаалж байна", viewMode: "Харагдац", menu: "Цэс", dragHem: "Захыг дээш доош чирж өөрчилнө: {name}" },
   menus: {
     view: "Харах",
     home: "Нүүр хуудас руу",
     dressStudio: "Даашинзны студи нээх",
     exportSvg: "SVG гаргах (1:1)",
+    exportDxf: "DXF гаргах (мм, CAD-д)",
     printPdf: "Хуудаслан PDF хэвлэх",
   },
-  status: { pieces: "{count} хэсэг", capEase: "Ханцуйн толгойн чөлөө {ease} см", capEaseWoven: "Ханцуйн толгойн чөлөө {ease} см (нэхмэлд {min}–{max} см)", neckTooSmall: "Хүзүүний нүх {opening} см < толгой {head} см: товчтой энгэр эсвэл цахилгаан хэрэгтэй", neckFits: "Хүзүүний нүх {opening} см ≥ толгой {head} см", bandShare: "Зах {length} см = хүзүүний {share}%", seamsMatch: "Урд, арын оёдол тэнцүү", seamsDiffer: "Урд, арын оёдол {gap} см зөрүүтэй", fabric: "Даавуу {length} см × {width} см", units: "см" },
+  status: { pieces: "{count} хэсэг", capEase: "Ханцуйн толгойн чөлөө {ease} {unit}", capEaseWoven: "Ханцуйн толгойн чөлөө {ease} {unit} (нэхмэлд {min}–{max} {unit})", neckTooSmall: "Хүзүүний нүх {opening} {unit} < толгой {head} {unit}: товчтой энгэр эсвэл цахилгаан хэрэгтэй", neckFits: "Хүзүүний нүх {opening} {unit} ≥ толгой {head} {unit}", bandShare: "Зах {length} {unit} = хүзүүний {share}%", seamsMatch: "Урд, арын оёдол тэнцүү", seamsDiffer: "Урд, арын оёдол {gap} {unit} зөрүүтэй", fabric: "Даавуу {length} {unit} × {width} {unit}", units: "см", inches: "инч" },
   tabs: { describe: "Тайлбар", customize: "Загвар", measure: "Хэмжээ", avatar: "Аватар", sewing: "Оёх" },
   describe: {
     title: "Хувцсаа тайлбарлах",
@@ -74,8 +75,8 @@ export const studioText: Dictionary["studio"] = {
   },
   tags: { fit: "Тохирц", neckline: "Зах", sleeve: "Ханцуй", length: "Урт", knit: "Сүлжмэл даавуу" },
   canvas: {
-    fitNote: "Суга {armhole} см · Ханцуйн толгой {cap} см",
-    ease: "чөлөө {ease} см",
+    fitNote: "Суга {armhole} {unit} · Ханцуйн толгой {cap} {unit}",
+    ease: "чөлөө {ease} {unit}",
     legend: "Тэмдэглэгээ",
     dimensions: "Хэмжилт",
     cutLine: "Хайчлах шугам",
@@ -110,12 +111,12 @@ export const studioText: Dictionary["studio"] = {
     close: "Дэлгэрэнгүйг хаах",
     cut: "Хайчлах",
     size: "Хэмжээ (дэлгэсэн)",
-    sizeValue: "{width} × {height} см",
+    sizeValue: "{width} × {height} {unit}",
     fabric: "Даавуу",
     fabricValue: "{area} м²",
     measurements: "Хэмжилтүүд",
     seams: "Нийлэх оёдол",
-    neckline: "Захын оёдол {length} см",
+    neckline: "Захын оёдол {length} {unit}",
   },
   exportMessages: {
     svgDone: "SVG бодит хэмжээгээр татагдлаа (1 нэгж = 1 см).",

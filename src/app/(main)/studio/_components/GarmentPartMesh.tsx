@@ -3,12 +3,13 @@ import { Line, Outlines } from "@react-three/drei";
 import type { ThreeEvent } from "@react-three/fiber";
 import { useEffect, useMemo, useState } from "react";
 import { Color } from "three";
-import { isFreePieceId } from "@/lib/pattern/isFreePieceId";
-import type { PieceId } from "@/types/pattern";
+import type { ClothPieceId } from "@/types/freePiece";
 import type { FitMap, FitReading, GarmentPart } from "@/types/garment3d";
 import { fitMapShares } from "../_features/fitMapShares";
+import { fitReadingOf } from "../_features/fitReadingOf";
 import { nearestCorner } from "../_features/nearestCorner";
 import { useTightnessColors } from "../_features/useTightnessColors";
+import ClothDisplayLines from "./ClothDisplayLines";
 import ClothMaterial from "./ClothMaterial";
 import TightnessMaterial from "./TightnessMaterial";
 
@@ -22,7 +23,7 @@ type GarmentPartMeshProps = {
   isInspecting: boolean;
   /** The fit map shown, if any: the piece is coloured by it, and a click reads it instead of picking the piece. */
   fitMap: FitMap | null;
-  onPick: (piece: PieceId) => void;
+  onPick: (piece: ClothPieceId, isAdding: boolean) => void;
   onRead: (reading: FitReading) => void;
 };
 
@@ -58,12 +59,11 @@ export default function GarmentPartMesh({ part, fabric, textures, textureScale, 
     // A drag (orbiting the camera) is not a click.
     if (event.delta > DRAG_TOLERANCE_PX) return;
     if (fitMap && part.fit && event.face) {
-      const { fit } = part, at = nearestCorner(part.geometry, event.face, event.point);
-      onRead({ stretch: fit.stretch[at], limit: fit.limit[at], pressure: fit.pressure[at] });
+      onRead(fitReadingOf(part.fit, nearestCorner(part.geometry, event.face, event.point)));
       return;
     }
-    // A piece drawn by hand is picked once the studio can select it (B3, lane 1).
-    if (!isFreePieceId(part.pieceId)) onPick(part.pieceId);
+    // Shift adds the piece to the selection or takes it away (A8).
+    onPick(part.pieceId, event.nativeEvent.shiftKey);
   };
 
   const hover = (isOver: boolean) => (event: ThreeEvent<PointerEvent>) => {
@@ -74,13 +74,14 @@ export default function GarmentPartMesh({ part, fabric, textures, textureScale, 
 
   return (
     <group>
-      <mesh geometry={part.geometry} onUpdate={(mesh) => mesh.updateMorphTargets()} castShadow receiveShadow onClick={pick} onPointerOver={hover(true)} onPointerOut={hover(false)}>
+      <mesh geometry={part.geometry} onUpdate={(mesh) => mesh.updateMorphTargets()} castShadow receiveShadow userData={{ tape: "cloth" }} onClick={pick} onPointerOver={hover(true)} onPointerOut={hover(false)}>
         {fitMap ? <TightnessMaterial /> : <ClothMaterial fabric={fabric} textures={textures} textureScale={textureScale} isBand={part.finish === "band"} />}
         {/* angle 0 shares the piece's own geometry. Thickness is along the surface normal
             (world space), so the shell lies behind the cloth's inside: a screen-space shell stays at the cloth's own depth
             and showed through the inside of the shirt (neck, sleeves, hem) as dark patches. */}
         {outline && <Outlines angle={0} thickness={outline.metres} color={outline.color} />}
       </mesh>
+      <ClothDisplayLines geometry={part.geometry} hex={fabricHex} />
       <group userData={{ showWhen: "sewn" }}>
         {part.stitches.map((points, index) => (
           <Line key={index} points={points} color={thread} lineWidth={0.8} dashed dashSize={0.003} gapSize={0.0012} polygonOffset polygonOffsetUnits={THREAD_OFFSET} />

@@ -1,5 +1,7 @@
 import { Minus, Plus } from "lucide-react";
+import { useDictionary } from "@/lib/i18n/useDictionary";
 import { useMeasurementDraft } from "../_features/useMeasurementDraft";
+import { useStudioSettings } from "../_features/useStudioSettings";
 
 type MeasurementSliderProps = {
   id: string;
@@ -9,6 +11,7 @@ type MeasurementSliderProps = {
   max: number;
   decreaseLabel: string;
   increaseLabel: string;
+  /** The cm label; with Settings ▸ Units in inches the slider shows, steps and takes inches and still hands back cm. */
   unit: string;
   onChange: (value: number) => void;
 };
@@ -16,8 +19,14 @@ type MeasurementSliderProps = {
 const stepButton =
   "flex size-8 items-center justify-center rounded-full border border-line-strong text-ink-2 transition hover:border-ink-3 hover:text-ink disabled:opacity-30";
 
+const CM_PER_INCH = 2.54;
+
 export default function MeasurementSlider(props: MeasurementSliderProps) {
-  const { id, label, value, min, max, onChange } = props;
+  const { units } = useStudioSettings(), inches = useDictionary().pattern.units.in;
+  const scale = units === "in" ? CM_PER_INCH : 1, step = units === "in" ? 0.5 : 1, unit = units === "in" ? inches : props.unit;
+  const shown = (cm: number) => +(cm / scale).toFixed(units === "in" ? 2 : 1);
+  const { id, label } = props, value = shown(props.value), min = shown(props.min), max = shown(props.max);
+  const onChange = (next: number) => props.onChange(next * scale);
   const setClamped = (next: number) => onChange(Math.min(max, Math.max(min, next)));
   const draft = useMeasurementDraft({ value, min, max, onChange });
 
@@ -28,14 +37,14 @@ export default function MeasurementSlider(props: MeasurementSliderProps) {
           {label}
         </label>
         <div className="flex items-center gap-2">
-          <button type="button" className={stepButton} onClick={() => setClamped(value - 1)} disabled={value <= min} aria-label={`${props.decreaseLabel}: ${label}`}>
+          <button type="button" className={stepButton} onClick={() => setClamped(value - step)} disabled={value <= min} aria-label={`${props.decreaseLabel}: ${label}`}>
             <Minus className="size-3.5" />
           </button>
           <span className="flex w-[4.5rem] items-center justify-center gap-1 rounded-md border border-transparent px-1 focus-within:border-accent hover:border-line-strong">
             <input
               type="text"
               inputMode="decimal"
-              aria-label={`${label} (${props.unit}, ${min}–${max})`}
+              aria-label={`${label} (${unit}, ${min}–${max})`}
               value={draft.text}
               onFocus={(event) => event.target.select()}
               onChange={(event) => draft.edit(event.target.value)}
@@ -46,9 +55,9 @@ export default function MeasurementSlider(props: MeasurementSliderProps) {
               }}
               className="w-10 bg-transparent text-right text-[13px] font-semibold tabular-nums text-ink outline-none"
             />
-            <span className="text-[13px] font-semibold text-ink">{props.unit}</span>
+            <span className="text-[13px] font-semibold text-ink">{unit}</span>
           </span>
-          <button type="button" className={stepButton} onClick={() => setClamped(value + 1)} disabled={value >= max} aria-label={`${props.increaseLabel}: ${label}`}>
+          <button type="button" className={stepButton} onClick={() => setClamped(value + step)} disabled={value >= max} aria-label={`${props.increaseLabel}: ${label}`}>
             <Plus className="size-3.5" />
           </button>
         </div>
@@ -58,7 +67,7 @@ export default function MeasurementSlider(props: MeasurementSliderProps) {
         type="range"
         min={min}
         max={max}
-        step={0.5}
+        step={units === "in" ? 0.25 : 0.5}
         value={value}
         onChange={(event) => onChange(Number(event.target.value))}
         className="h-2 w-full cursor-pointer accent-accent"

@@ -12,14 +12,14 @@ const snap = (value: number) => Math.round(value * 10) / 10;
  * Moving a piece on the 2D sheet with the transform tool (CLO's Transform Pattern): press selects it, dragging moves it in
  * millimetre steps (px ÷ `scale` px per cm). One drag is one undo step.
  */
-export function usePieceDrag(placement: PiecePlacement | undefined, scale: number, onSelect: () => void, onPlace: (next: PiecePlacement) => void) {
+export function usePieceDrag(placement: PiecePlacement | undefined, scale: number, onSelect: (isAdding: boolean) => void, onPlace: (next: PiecePlacement) => void) {
   const start = useRef({ x: 0, y: 0, from: STILL, isMoving: false });
   return {
     onPointerDown: (event: React.PointerEvent<SVGGElement>) => {
       if (event.button !== 0) return;
       event.currentTarget.setPointerCapture(event.pointerId);
       start.current = { x: event.clientX, y: event.clientY, from: placement ?? STILL, isMoving: false };
-      onSelect();
+      onSelect(event.shiftKey);
     },
     onPointerMove: (event: React.PointerEvent<SVGGElement>) => {
       if (!event.currentTarget.hasPointerCapture(event.pointerId)) return;

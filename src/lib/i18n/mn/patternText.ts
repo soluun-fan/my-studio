@@ -1,22 +1,23 @@
 import type { Dictionary } from "@/types/i18n";
 
 export const patternText: Dictionary["pattern"] = {
-  pieces: { front: "УРД", back: "АР", sleeve: "ХАНЦУЙ", neckband: "ЗАХ", skirtFront: "ЮБКА УРД", skirtBack: "ЮБКА АР", pantsFront: "ӨМД УРД", pantsBack: "ӨМД АР", waistband: "БҮС", sash: "БҮС", topBand: "ДЭЭД ТУУЗ" },
+  pieces: { front: "УРД", back: "АР", sleeve: "ХАНЦУЙ", neckband: "ЗАХ", skirtFront: "ЮБКА УРД", skirtBack: "ЮБКА АР", pantsFront: "ӨМД УРД", pantsBack: "ӨМД АР", waistband: "БҮС", sash: "БҮС", topBand: "ДЭЭД ТУУЗ", armholeBand: "СУГАНЫ ТУУЗ" },
   cut: { fold: "НУГАЛААН ДЭЭР 1", pair: "2 ШИРХЭГ (ТОЛИЙН)", single: "1 ШИРХЭГ · РЕЗИН" },
   allowance: "Оёдол {sa} см орсон · Доод зах 2.5 см",
   placeOnFold: "НУГАЛААН ДЭЭР ТАВЬ",
   foldLine: "нугалах шугам",
   grainline: "УТАСНЫ ЧИГЛЭЛ",
+  units: { cm: "см", in: "инч" },
   dims: {
-    quarterChest: "¼ цээж {value} см",
-    length: "Урт {value} см",
-    shoulder: "Мөр {value} см",
-    bicep: "Шуу {value} см",
-    cap: "Толгой {value} см",
-    bandLength: "Тууз {value} см",
-    bandWidth: "{value} см",
-    quarterHip: "¼ ташаа {value} см",
-    legWidth: "Эгэлийн өргөн {value} см",
+    quarterChest: "¼ цээж {value} {unit}",
+    length: "Урт {value} {unit}",
+    shoulder: "Мөр {value} {unit}",
+    bicep: "Шуу {value} {unit}",
+    cap: "Толгой {value} {unit}",
+    bandLength: "Тууз {value} {unit}",
+    bandWidth: "{value} {unit}",
+    quarterHip: "¼ ташаа {value} {unit}",
+    legWidth: "Эгэлийн өргөн {value} {unit}",
   },
   print: {
     title: "Оёдлын эсгүүр – A4 хуудас",

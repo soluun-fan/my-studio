@@ -9,7 +9,7 @@ import LanguageSwitch from "@/components/i18n/LanguageSwitch";
 import MenuBar from "@/components/workspace/MenuBar";
 import ToolButton from "@/components/workspace/ToolButton";
 import { useDictionary } from "@/lib/i18n/useDictionary";
-import type { ViewMode } from "@/types/garment3d";
+import type { StudioLayout } from "../_features/useWorkspaceLayout";
 import type { Locale } from "@/types/i18n";
 import type { MenuSpec } from "@/types/workspace";
 import type { HistoryControls } from "../_features/editHistoryStep";
@@ -35,10 +35,11 @@ type StudioHeaderProps = {
   saveStatus: Status;
   history: HistoryControls;
   project: ReturnType<typeof useProjectFile>;
-  viewMode: ViewMode;
-  onViewMode: (mode: ViewMode) => void;
+  /** The window layout (A7): which windows show, the side panels, full-screen 3D. */
+  layout: StudioLayout;
   onToggleTheme: () => void;
   onDownloadSvg: () => void;
+  onDownloadDxf: () => void;
   /** Left out when the garment has no tiled print: the print button and menu item are hidden. */
   onPrint?: () => void;
 };
@@ -49,12 +50,12 @@ export default function StudioHeader(props: StudioHeaderProps) {
   const dictionary = useDictionary(), studio = dictionary.studio;
   const t = studio.header;
   const m = studio.menus;
-  const { onPrint } = props;
+  const { onPrint, layout } = props;
   const [isSheetOpen, setIsSheetOpen] = useState(false);
   const store = useCommandStore();
   const states = useCommandStates();
-  useRegisterCommands({ "help.shortcuts": { run: () => setIsSheetOpen(true), isEnabled: true } });
-  const exports = [{ label: m.exportSvg, onSelect: props.onDownloadSvg }, ...(onPrint ? [{ label: m.printPdf, onSelect: onPrint }] : [])];
+  useRegisterCommands({ "help.shortcuts": { run: () => setIsSheetOpen(true), isEnabled: true }, "export.dxf": { run: props.onDownloadDxf, isEnabled: true } });
+  const exports = [{ label: m.exportSvg, onSelect: props.onDownloadSvg }, { label: m.exportDxf, onSelect: props.onDownloadDxf }, ...(onPrint ? [{ label: m.printPdf, onSelect: onPrint }] : [])];
   const links = [{ label: m.home, onSelect: () => router.push("/") }, { label: m.dressStudio, onSelect: () => router.push("/dress") }];
   const menus: MenuSpec[] = [
     fileMenu(props.project, dictionary.project, [...exports, ...links.map((link, k) => ({ ...link, separatorBefore: k === 0 }))]),
@@ -62,9 +63,13 @@ export default function StudioHeader(props: StudioHeaderProps) {
     {
       label: m.view,
       items: [
-        { label: t.view3d, checked: props.viewMode === "3d", onSelect: () => props.onViewMode("3d") },
-        { label: t.viewPattern, checked: props.viewMode === "pattern", onSelect: () => props.onViewMode("pattern") },
-        { label: t.viewSplit, checked: props.viewMode === "split", onSelect: () => props.onViewMode("split") },
+        { label: t.view3d, checked: layout.viewMode === "3d", onSelect: () => layout.setViewMode("3d") },
+        { label: t.viewPattern, checked: layout.viewMode === "pattern", onSelect: () => layout.setViewMode("pattern") },
+        { label: t.viewSplit, checked: layout.viewMode === "split", onSelect: () => layout.setViewMode("split") },
+        { label: t.showLibrary, checked: layout.showLibrary, onSelect: layout.toggleLibrary, separatorBefore: true },
+        { label: t.showProperties, checked: layout.showProperties, onSelect: layout.toggleProperties },
+        { label: t.fullScreen3d, onSelect: () => { if (layout.viewMode === "pattern") layout.setViewMode("split"); layout.fullScreen3d(); }, separatorBefore: true },
+        { label: t.resetLayout, onSelect: layout.reset },
       ],
     },
     ...studioMenuSpecs(states, (id) => store.run(id), dictionary.menus),
@@ -94,14 +99,14 @@ export default function StudioHeader(props: StudioHeaderProps) {
           <span className="hidden 2xl:inline">{t.print}</span>
         </button>
       )}
-      <StudioMoreMenu viewMode={props.viewMode} onViewMode={props.onViewMode} isDark={props.isDark} onToggleTheme={props.onToggleTheme} onDownloadSvg={props.onDownloadSvg} onPrint={onPrint} />
+      <StudioMoreMenu viewMode={layout.viewMode} onViewMode={layout.setViewMode} isDark={props.isDark} onToggleTheme={props.onToggleTheme} onDownloadSvg={props.onDownloadSvg} onPrint={onPrint} />
       <LanguageSwitch locale={props.locale} />
     </>
   );
 
   return (
     <>
-      <MenuBar brand={brand} menus={menus} label={studio.a11y.menu} center={<span className="contents max-md:hidden"><ViewModeToggle value={props.viewMode} onChange={props.onViewMode} /></span>} right={right} />
+      <MenuBar brand={brand} menus={menus} label={studio.a11y.menu} center={<span className="contents max-md:hidden"><ViewModeToggle value={layout.viewMode} onChange={layout.setViewMode} /></span>} right={right} />
       {isSheetOpen && <ShortcutSheet states={states} onClose={() => setIsSheetOpen(false)} />}
     </>
   );

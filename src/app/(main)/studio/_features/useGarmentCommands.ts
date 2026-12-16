@@ -11,7 +11,7 @@ type GarmentWindow = {
   camera: { view: CameraView; showView: (view: CameraView) => void; isDetail: boolean; toggleDetail: () => void };
   explode: { isOn: boolean; toggle: () => void };
   /** Pictures and files of the finished garment, null while there is none (or the live cloth is on). */
-  outputs: { picture: () => void; turntable: () => void; glb: () => void; isFilming: boolean } | null;
+  outputs: { picture: () => void; turntable: () => void; glb: () => void; obj: () => void; isFilming: boolean } | null;
 };
 
 const on = (run: () => void, isEnabled = true, isChecked?: boolean): StudioCommand => ({ run, isEnabled, isChecked });
@@ -31,6 +31,7 @@ export function useGarmentCommands({ live, pins, pose, camera, explode, outputs 
     "render.picture": on(() => outputs?.picture(), Boolean(outputs) && !outputs?.isFilming),
     "render.turntable": on(() => outputs?.turntable(), Boolean(outputs) && !outputs?.isFilming),
     "export.glb": on(() => outputs?.glb(), Boolean(outputs)),
+    "export.obj": on(() => outputs?.obj(), Boolean(outputs)),
   };
   useRegisterCommands(commands);
 }

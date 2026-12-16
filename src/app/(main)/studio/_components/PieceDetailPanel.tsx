@@ -1,7 +1,10 @@
+import { pieceLabel } from "@/lib/pattern/pieceLabel";
 import { X } from "lucide-react";
 import { fillTemplate } from "@/lib/i18n/fillTemplate";
 import { useDictionary } from "@/lib/i18n/useDictionary";
 import type { PieceDetails } from "../_features/pieceDetails";
+import { lengthValue } from "../_features/lengthValue";
+import { useStudioSettings } from "../_features/useStudioSettings";
 
 type PieceDetailPanelProps = { details: PieceDetails; onClose: () => void };
 
@@ -11,17 +14,18 @@ export default function PieceDetailPanel({ details, onClose }: PieceDetailPanelP
   const t = dictionary.studio.detail;
   const labels = dictionary.pattern;
   const { piece, seams } = details;
+  const { units } = useStudioSettings(), unit = labels.units[units], length = (cm: number) => lengthValue(cm, units);
   const rows = [
     { label: t.cut, value: labels.cut[piece.cut] },
-    { label: t.size, value: fillTemplate(t.sizeValue, { width: details.widthCm.toFixed(1), height: details.heightCm.toFixed(1) }) },
+    { label: t.size, value: fillTemplate(t.sizeValue, { width: length(details.widthCm), height: length(details.heightCm), unit }) },
     { label: t.fabric, value: fillTemplate(t.fabricValue, { area: details.fabricM2.toFixed(2) }) },
   ];
   const seamText =
     seams.kind === "none"
       ? null
       : seams.kind === "neckline"
-        ? fillTemplate(t.neckline, { length: seams.length.toFixed(1) })
-        : fillTemplate(dictionary.studio.canvas.fitNote, { armhole: seams.armhole.toFixed(1), cap: seams.cap.toFixed(1) });
+        ? fillTemplate(t.neckline, { length: length(seams.length), unit })
+        : fillTemplate(dictionary.studio.canvas.fitNote, { armhole: length(seams.armhole), cap: length(seams.cap), unit });
 
   return (
     <aside
@@ -31,7 +35,7 @@ export default function PieceDetailPanel({ details, onClose }: PieceDetailPanelP
       <header className="flex items-center justify-between gap-2 border-b border-line px-3 py-2">
         <div className="min-w-0">
           <p className="text-[11px] text-ink-3">{t.title}</p>
-          <h2 className="truncate text-[13px] font-semibold tracking-wide">{labels.pieces[piece.id]}</h2>
+          <h2 className="truncate text-[13px] font-semibold tracking-wide">{pieceLabel(piece, labels.pieces)}</h2>
         </div>
         <button type="button" onClick={onClose} aria-label={t.close} title={t.close} className="flex size-7 items-center justify-center rounded text-ink-2 hover:bg-surface-2 hover:text-ink">
           <X className="size-4" aria-hidden />
@@ -50,7 +54,7 @@ export default function PieceDetailPanel({ details, onClose }: PieceDetailPanelP
         <h3 className="mb-1.5 text-[11px] font-semibold text-ink-3 uppercase">{t.measurements}</h3>
         <ul className="space-y-1">
           {details.dimensions.map((dimension) => (
-            <li key={dimension.kind}>{fillTemplate(labels.dims[dimension.kind], { value: dimension.value.toFixed(1) })}</li>
+            <li key={dimension.kind}>{fillTemplate(labels.dims[dimension.kind], { value: length(dimension.value), unit })}</li>
           ))}
         </ul>
         {seamText && (

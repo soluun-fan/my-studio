@@ -12,14 +12,15 @@ type PlacedPieceProps = {
   scale: number;
   showDimensions: boolean;
   isSelected: boolean;
-  onSelect: () => void;
+  onSelect: (isAdding: boolean) => void;
   onPlace: (next: PiecePlacement) => void;
 };
 
 /** One pattern piece where it was moved, turned and flipped on the sheet; with the transform tool, dragging it moves it. */
 export default function PlacedPiece({ piece, placement, isMovable, scale, showDimensions, isSelected, onSelect, onPlace }: PlacedPieceProps) {
   const t = useDictionary();
-  const drag = usePieceDrag(placement, scale, onSelect, onPlace);
+  // Pressing to drag selects the piece alone; shift-clicks are left to the click, which adds or takes away.
+  const drag = usePieceDrag(placement, scale, (isAdding) => !isAdding && onSelect(false), onPlace);
   return (
     <g transform={placementTransform(piece, placement)} style={isMovable ? { cursor: "move", touchAction: "none" } : undefined} {...(isMovable ? drag : {})}>
       <PatternPieceSvg piece={piece} showDimensions={showDimensions} labels={t.pattern} isSelected={isSelected} onSelect={onSelect} />

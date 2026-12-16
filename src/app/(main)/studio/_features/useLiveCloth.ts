@@ -1,14 +1,22 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { outfitWearer } from "@/lib/garment/outfitWearer";
 import { wearerOf } from "@/lib/garment/wearerOf";
+import { wornOfParts } from "@/lib/garment/wornOfParts";
+import type { DrapedPart } from "@/types/drape";
+import type { OutfitGarment } from "@/types/outfit";
 import type { PieceFabrics } from "@/types/drape";
+import type { PieceContacts } from "@/types/layers";
 import type { FabricId, FabricTuning } from "@/types/fabric";
 import type { MannequinSettings } from "@/types/garment3d";
 import type { CarriedCloth, LivePhase } from "@/types/live";
 import type { GarmentSpec } from "@/types/pattern";
 import { fetchMannequin } from "./fetchMannequin";
 import { LiveClothLink } from "./LiveClothLink";
+
+/** An outfit worn underneath (D12) and its finished cloth from the server, which the live garment is sewn over. */
+export type LiveWorn = { outfit: OutfitGarment[]; parts: DrapedPart[][] };
 
 /** Wait (ms) for a dragged slider to rest before sewing the garment anew. */
 const PAUSE = 250;
@@ -25,7 +33,7 @@ type Resting = { spec: GarmentSpec; mannequin: MannequinSettings; construction?:
  * (`auto.isFitting`), and hands back to the server's finer garment once that is ready and the live cloth has come to rest.
  * Simulate keeps it running until Stop.
  */
-export function useLiveCloth(spec: GarmentSpec, fabric: FabricId, mannequin: MannequinSettings, construction: "ruffle" | undefined, auto: { isFitting: boolean; isAllowed: boolean }, tuning?: FabricTuning, pieceFabrics?: PieceFabrics) {
+export function useLiveCloth(spec: GarmentSpec, fabric: FabricId, mannequin: MannequinSettings, construction: "ruffle" | undefined, auto: { isFitting: boolean; isAllowed: boolean }, tuning?: FabricTuning, pieceFabrics?: PieceFabrics, pieceContacts?: PieceContacts, worn?: LiveWorn) {
   const [isManual, setIsManual] = useState(false);
   const [resting, setResting] = useState<Resting | null>(null);
   const isResting = resting?.spec === spec && resting.mannequin === mannequin && resting.construction === construction && (resting.byUser || !auto.isFitting);
@@ -34,7 +42,7 @@ export function useLiveCloth(spec: GarmentSpec, fabric: FabricId, mannequin: Man
   const [link, setLink] = useState<LiveClothLink | null>(null);
   const [phase, setPhase] = useState<LivePhase | null>(null);
   const [hasFailed, setHasFailed] = useState(false);
-  const newest = useRef({ fabric, tuning, pieceFabrics });
+  const newest = useRef({ fabric, tuning, pieceFabrics, pieceContacts });
   // The cloth as it hung when the last run stopped, and on what: a pattern edit on the same mannequin starts from it.
   const hanging = useRef<{ on: string; cloth: CarriedCloth } | null>(null);
   const isFresh = useRef(true);
@@ -43,9 +51,9 @@ export function useLiveCloth(spec: GarmentSpec, fabric: FabricId, mannequin: Man
   const dropShown = () => { shown.current?.stop(); shown.current = null; setLink(null); setPhase(null); };
 
   useEffect(() => {
-    newest.current = { fabric, tuning, pieceFabrics };
+    newest.current = { fabric, tuning, pieceFabrics, pieceContacts };
     link?.changeFabric(newest.current);
-  }, [link, fabric, tuning, pieceFabrics]);
+  }, [link, fabric, tuning, pieceFabrics, pieceContacts]);
 
   useEffect(() => {
     // Handed back to the server's garment (or stopped): the live cloth stops at once and leaves the screen (it is not drawn while
@@ -56,7 +64,7 @@ export function useLiveCloth(spec: GarmentSpec, fabric: FabricId, mannequin: Man
       const clear = setTimeout(() => { setLink(null); setPhase(null); });
       return () => clearTimeout(clear);
     }
-    const on = JSON.stringify([mannequin, construction ?? null]);
+    const on = JSON.stringify([mannequin, construction ?? null, worn?.outfit ?? null]);
     const carried = !isFresh.current && hanging.current?.on === on ? hanging.current.cloth : undefined;
     isFresh.current = false;
     let current: LiveClothLink | null = null, isOver = false;
@@ -65,10 +73,11 @@ export function useLiveCloth(spec: GarmentSpec, fabric: FabricId, mannequin: Man
     const timer = setTimeout(async () => {
       if (!carried) dropShown();
       try {
-        const wearer = wearerOf(spec, mannequin);
+        // Over an outfit (D12), on the outfit's one body, meeting its finished cloth.
+        const wearer = worn ? outfitWearer({ spec, fabric: newest.current.fabric, mannequin, outfit: worn.outfit }) : wearerOf(spec, mannequin);
         const [body, relaxed] = await Promise.all([fetchMannequin(wearer), fetchMannequin({ ...wearer, mannequin: { ...wearer.mannequin, pose: "relaxed", armPose: undefined } })]);
         if (isOver) return;
-        const made = new LiveClothLink({ spec, ...newest.current, wearer, body, relaxed, construction, carried }, {
+        const made = new LiveClothLink({ spec, ...newest.current, wearer, body, relaxed, construction, carried, worn: worn && wornOfParts(worn.parts, "outfit") }, {
           onReady: () => { shown.current?.stop(); shown.current = made; setLink(made); },
           onPhase: (next) => { setPhase(next); if (next === "still") rest(false); },
           onFail: fail,
@@ -87,7 +96,7 @@ export function useLiveCloth(spec: GarmentSpec, fabric: FabricId, mannequin: Man
       hanging.current = current && frame && frame.phase !== "sewing" ? { on, cloth: { parts: current.parts, positions: frame.positions.slice() } } : carried ? { on, cloth: carried } : null;
       if (current !== shown.current) current?.stop();
     };
-  }, [isOn, run, spec, mannequin, construction]);
+  }, [isOn, run, spec, mannequin, construction, worn]);
 
   useEffect(() => () => shown.current?.stop(), []);
 

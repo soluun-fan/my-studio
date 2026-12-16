@@ -1,6 +1,5 @@
 import { tunedFabric } from "@/lib/cloth/tunedFabric";
 import { clearTriangles } from "@/lib/drape/clearTriangles";
-import { createDrapeState } from "@/lib/drape/createDrapeState";
 import { elasticGrip } from "@/lib/drape/elasticGrip";
 import { stepDrape } from "@/lib/drape/stepDrape";
 import { bendArm } from "@/lib/mannequin/bendArm";
@@ -14,10 +13,10 @@ import { carryCloth } from "./carryCloth";
 import { ClothHand } from "./ClothHand";
 import { ClothPins } from "./ClothPins";
 import { layOutGarment } from "./layOutGarment";
-import { pieceFabricSlots } from "./pieceFabricSlots";
 import { livePartsOf } from "./livePartsOf";
 import { liveView } from "./liveView";
-import { pieceContactSlots } from "./pieceContactSlots";
+import { pieceDrapeState } from "./pieceDrapeState";
+import { pieceSlots } from "./pieceSlots";
 import { prepareFall } from "./prepareFall";
 import { seamOfThreads } from "./seamOfThreads";
 import { sewingSteps } from "./sewingSteps";
@@ -88,8 +87,8 @@ export class LiveCloth {
     if (!this.fall) return;
     this.letGo();
     const { mesh, state } = this.fall, { positions, previous, moved, elapsed } = state;
-    Object.assign(mesh, { fabrics: undefined, cloth: undefined, contactLayers: pieceContactSlots(this.laid.design, this.laid.cut, pieceContacts) }, pieceFabricSlots(this.laid.design, this.laid.cut, this.fabric.main, pieceFabrics));
-    Object.assign(state, createDrapeState(mesh, this.fabric.main), { positions, previous, moved, elapsed });
+    Object.assign(mesh, pieceSlots(this.laid.design, this.laid.cut, this.fabric.main, pieceFabrics, pieceContacts));
+    Object.assign(state, pieceDrapeState(mesh, this.fabric.main, this.laid.design, this.laid.cut, pieceContacts), { positions, previous, moved, elapsed });
     this.pins?.reapply();
     this.steadyBands(mesh);
     this.wake();
@@ -115,7 +114,7 @@ export class LiveCloth {
   /** The cloth as it is now; the mannequin's points too when its arms have moved since the last frame. */
   frame(): LiveFrame {
     const { cut, spread, mannequin } = this.laid;
-    const view = this.fall ? liveView(cut, this.fall.state) : { positions: Float32Array.from(this.loose), tightness: new Float32Array(cut.looseCount) };
+    const view = this.fall ? liveView(cut, this.fall.state, this.fall.formAt(this.fall.state.elapsed).field) : { positions: Float32Array.from(this.loose), tightness: new Float32Array(cut.looseCount) };
     const arms = this.fall?.armsAt(this.fall.state.elapsed) ?? spread;
     const hasMoved = arms !== this.shownArms;
     this.shownArms = arms;

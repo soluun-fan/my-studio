@@ -1,4 +1,7 @@
-import type { StudioMenuEntry, StudioMenuKey } from "@/types/studioCommands";
+import type { StudioCommandId, StudioMenuEntry, StudioMenuKey } from "@/types/studioCommands";
+
+/** What the 3D window shows (CLO's 3D Garment › Display): render only, never the simulation. */
+const DISPLAY: StudioCommandId[] = ["display.outlines", "display.seams", "display.stitches", "display.internalLines", "display.mesh", "display.avatar", "display.xray"];
 
 /**
  * The studio's menus after File and Edit, laid out as CLO's: every command, with its shortcut. A command no window has
@@ -8,21 +11,26 @@ export const STUDIO_MENUS: { key: StudioMenuKey; entries: StudioMenuEntry[] }[] 
   { key: "pattern2d", entries: [
     { id: "tool.select" }, { id: "tool.edit", shortcut: "Z" }, { id: "tool.transform", shortcut: "A" }, { id: "tool.curvePoint", shortcut: "V" },
     { id: "tool.addPoint", shortcut: "X" }, { id: "points.reset" },
+    { id: "select.all", shortcut: "Ctrl+A", separatorBefore: true }, { id: "select.none", shortcut: "Esc" }, { id: "piece.copy", shortcut: "Ctrl+C" },
+    { id: "piece.paste", shortcut: "Ctrl+V" }, { id: "piece.pasteMirror", shortcut: "Ctrl+Shift+V" }, { id: "piece.duplicate", shortcut: "Ctrl+D" },
+    { id: "piece.delete", shortcut: "Del" },
     { id: "tool.polygon", shortcut: "H", separatorBefore: true }, { id: "tool.rectangle", shortcut: "S" }, { id: "tool.ellipse" },
     { id: "tool.internalLine", shortcut: "G" }, { id: "tool.dart" }, { id: "tool.notch" },
     { id: "pattern.seamAllowance", separatorBefore: true }, { id: "pattern.symmetric" }, { id: "pattern.slashSpread" }, { id: "pattern.pleats" },
     { id: "pattern.cutSew" }, { id: "pattern.grainLine" }, { id: "pattern.grading" }, { id: "pattern.measure" }, { id: "pattern.importDxf" },
+    { id: "pattern.marker", separatorBefore: true },
     { id: "pattern.dimensions", separatorBefore: true }, { id: "pattern.zoomIn", shortcut: "+" }, { id: "pattern.zoomOut", shortcut: "-" },
     { id: "pattern.zoomFit", shortcut: "0" },
   ] },
   { key: "garment3d", entries: [
     { id: "sim.toggle", shortcut: "Space" }, { id: "sim.quality" },
     { id: "tool.move", shortcut: "Q", separatorBefore: true }, { id: "tool.pin", shortcut: "W" }, { id: "pins.remove" }, { id: "tool.foldArrange" },
-    { id: "tool.tack" }, { id: "garment.measure" }, { id: "arrange.reset" },
+    { id: "tool.tack" }, { id: "garment.measure" }, { id: "garment.ease" }, { id: "arrange.reset" }, { id: "tool.pen3d", separatorBefore: true }, { id: "pen.flatten" },
     { id: "piece.freeze", separatorBefore: true }, { id: "piece.deactivate" }, { id: "piece.solidify" }, { id: "piece.strengthen" },
     { id: "piece.hide" }, { id: "piece.layer" },
     { id: "view.front", shortcut: "1", separatorBefore: true }, { id: "view.side", shortcut: "3" }, { id: "view.back", shortcut: "2" },
-    { id: "view.detail" }, { id: "view.explode" }, { id: "display.xray" }, { id: "display.mesh" },
+    { id: "view.detail" }, { id: "view.explode" },
+    ...DISPLAY.map((id, k): StudioMenuEntry => ({ id, submenu: "display", separatorBefore: k === 0 })),
   ] },
   { key: "avatar", entries: [
     { id: "tool.pose", shortcut: "E" }, { id: "avatar.legPose" }, { id: "avatar.savePose" },
@@ -38,7 +46,7 @@ export const STUDIO_MENUS: { key: StudioMenuKey; entries: StudioMenuEntry[] }[] 
   ] },
   { key: "render", entries: [
     { id: "render.picture" }, { id: "render.turntable" }, { id: "render.still" },
-    { id: "export.glb", separatorBefore: true }, { id: "export.dxf" }, { id: "export.techPack" },
+    { id: "export.glb", separatorBefore: true }, { id: "export.obj" }, { id: "export.dxf" }, { id: "export.techPack" },
   ] },
   { key: "animation", entries: [{ id: "anim.timeline" }, { id: "anim.record" }, { id: "anim.play" }] },
   { key: "settings", entries: [

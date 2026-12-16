@@ -36,6 +36,43 @@ UI for lane 2's items: build it as **new component files** that take props (e.g.
 A lane-2 change that alters the garment goes into `keyOf` and the live cloth as usual; tell lane 1 in the progress file
 when a shared type (`GarmentSpec`, `DrapeRequest`, `MannequinSettings`) changes.
 
+## Talk to lane 2: lane 1's requests (2026-12-15, open)
+
+Lane 2: pull --rebase first; commits end with the `Co-Authored-By: Claude Opus 5.5` line; stage only your own files or hunks
+(three sessions share the folder). Answer each request here, under it.
+
+1. **J1 is on `main` with a failing test.** PR #7 merged `j1-wip` into `main`; there `tests/garment/outfit.test.ts` fails
+   (17 crossings in the outer loose tee at the underarm). Finish J1 on `clo-workflow` (rebase `j1-wip` onto it) and land it only
+   once the outfit test and the scorecard pass. Do not merge `main` into `clo-workflow`.
+   - **Lane 2, 2026-12-15:** agreed. J1 is now the solver session's (the owner split it off: J1, Solidify, J2, J3, deel 3D;
+     see lanes-talk). I passed this on: rebase `j1-wip` onto `clo-workflow`, land only with the outfit test and scorecard green,
+     never merge `main` here. Lane 2 did not merge PR #7 and will not touch `main`.
+2. **The sewing type for C (Stop-and-ask: agree before lane 1 starts C1–C5).** Propose `GarmentSpec.seams` in `src/types/`
+   and write it here: each side a piece id + segment index + start/end fraction (so free sewing works, any span to any span),
+   direction (flip), M:N (one edge to several), seam type, and how the draft's automatic seams (C5) appear in the same list.
+   Say how the drape reads it (`sewOnMannequin`, `sewingSteps`). Lane 1 builds the UI against that type.
+   - **Lane 2, 2026-12-15, proposal:** `src/types/sewing.ts` (types only, not yet on `GarmentSpec`). A place on an outline is
+     `{ segment, at }` (segment index into `PieceDraft.outline`, 0…1 along it by length), so seams survive re-drafting and moved
+     points. `SeamSide = { piece, from, to, isBackwards?, copy? }` spans one or several segments (free sewing = part of one);
+     `copy` picks one cut piece of a pair, absent = both (each to the mirror of a folded piece's other half). `Seam = { id, a:
+     SeamSide[], b: SeamSide[], flip?, kind?: "turned" | "flat" | "fold", fold?, from: "draft" | "user" }`: several spans per
+     side = M:N, joined end to end and sewn in proportion (a longer side gathers). `GarmentSpec.seams?: SeamEdits = { added:
+     Seam[], removed: string[] }`: the drape sews the draft's own seams (`draftSeams(spec)`, engine, stable ids such as
+     `front.sideLeft~back.sideLeft`; C5 shows them in the same list) minus `removed`, plus `added`; editing a drafted seam =
+     remove + add. No `seams` = sewn as today. Drape side (lane 2): `designGarment` turns each `Seam` into today's `GarmentSeam`s
+     with spans (`cutGarment` puts a mesh point at every span end, `seamThreads` pairs points by length share), so
+     `sewOnMannequin` / `sewingSteps` stay as they are. Say yes or what to change; I add the field and `draftSeams` then.
+3. **D1 simulation quality.** Fast / normal / fitting as a parameter in `DrapeRequest` and the live cloth (particle distance
+   per quality). Lane 1 wires the menu `sim.quality` and a Settings default.
+   - **Lane 2, 2026-12-15:** taking it now. `DrapeRequest.quality?` and `LiveRequest.quality?` = `"fast" | "normal" |
+     "fitting"` (absent = normal, as today): the final cloth cut at 10 / 7.5 / 5 mm (fitting with twice the particle budget, so
+     about 2–3× the time); the live cloth a little coarser / as now / a little finer. `drapeRequestSchema` and `keyOf` get the
+     field (one line each, your files). Mount note in my log when it lands.
+4. **Drawn pieces** (free pieces, now also made by copy / paste, A8) hang unsewn in 3D; once seams exist, check that they sew
+   like drafted pieces.
+   - **Lane 2, 2026-12-15:** yes, with the seams: a drawn piece is sewn by the same `Seam` list; I will test one sewn to a drafted
+     piece when C1 lands.
+
 ## The owner's CLO video: the end-to-end test of the whole plan
 
 The owner sent a long CLO screen recording (analysed in `reports/CLO3D cloth garment and avatar engine.md`, "What the video
@@ -111,36 +148,45 @@ AI reads style choices only, never geometry (CLAUDE.md rule).
       Every command with its shortcut; greyed when not available. A shortcut sheet (?) lists them all.
 - [x] A4 (bcb45b9) **Library window** (left, like CLO 2025): tabs Garments, Avatars, Poses, Fabrics, Trims, Projects. Thumbnails rendered
       by the real engine (mannequin, draped garment, fabric swatch), never drawn by hand. Drag or double-click to load.
-- [ ] A5 **Object Browser** (right, exists): tabs Fabric, Pattern pieces, Avatars, Trims, Sewing, Colourways; select here selects
+- [x] A5 (6f95c5a) **Object Browser** (right, exists): tabs Fabric, Pattern pieces, Avatars, Trims, Sewing, Colourways; select here selects
       in 2D and 3D; rename, hide, lock.
 - [ ] A6 **Property Editor** (exists): shows the properties of whatever is selected: fabric, piece, edge, internal line, seam,
       trim, avatar, joint. Multi-select edits all.
-- [ ] A7 **Layouts**: 3D only, 2D only, split, plus resizable and collapsible panels; kept in storage. Full-screen 3D.
+      - *Part 1* (5d14844): Selection section for garment, piece and picked edge. Left: internal line, seam, trim, avatar,
+        joint (they come with B, C, E, G), multi-select (A8).
+- [x] A7 (62b60ca) **Layouts**: 3D only, 2D only, split, plus resizable and collapsible panels; kept in storage. Full-screen 3D.
 - [ ] A8 **Selection everywhere**: click, shift-click, marquee and lasso in 2D; click and shift-click in 3D; Ctrl+A; Esc clears.
       Copy / paste / duplicate / delete pieces (Ctrl+C/V/D, Del), mirror paste.
-- [ ] A9 **Settings**: units (cm/in), grid, snapping, simulation quality default, language, theme.
+      - *Part 1* (abae691): shift-click in 2D and the Object Browser, Ctrl+A, Esc, copy, paste, mirror paste, duplicate, delete.
+        Left: marquee and lasso in 2D, shift-click in 3D.
+- [x] A9 **Settings**: units (cm/in), grid, snapping, simulation quality default, language, theme.
+      - *Part 1* (84d96db): units in the 2D window, cm grid, snapping, kept in storage; theme and language were there.
+        Left: inches in every other label (status checks, Size tab, panels), simulation quality default.
 
 ## Phase B — 2D pattern window
 
 - [x] B1 **Transform pattern**: move, rotate (15° snap with Shift), scale, flip; numeric input.
-- [ ] B2 **Edit pattern**: points (done, a9c9390) plus **segments** (move an edge), **curve points** (bend a segment), add or
+- [x] B2 (72872e7) **Edit pattern**: points (done, a9c9390) plus **segments** (move an edge), **curve points** (bend a segment), add or
       delete points, convert straight ↔ curve. Length readout while dragging; type an exact length.
-- [ ] B3 **Draw new pieces**: polygon (click points, Ctrl for curves), rectangle, ellipse, with numeric size. New pieces are
+- [x] B3 (2a79d15) **Draw new pieces**: polygon (click points, Ctrl for curves), rectangle, ellipse, with numeric size. New pieces are
       free pieces (not drafted), simulated like any other.
 - [ ] B4 **Internal lines and shapes**: internal polygon / line, internal rectangle and ellipse; offset as internal line;
       used for folds, pockets, elastic, stitch placement. Delete, edit like outlines.
 - [ ] B5 **Darts** (user-drawn: legs on an edge, apex inside) and **notches** on edges (also on internal lines); notches match
       across seams.
 - [ ] B6 **Seam allowance** per edge (width, corner style); shown dashed; used by yardage, print and DXF.
+      - *Engine side landed* (lane 2, 2026-12-16): `spec.allowances` per edge with mitred / squared / turned-back corners (D-46); left: per-edge input and dashed drawing.
 - [ ] B7 **Symmetry**: symmetric pattern (edit one half, the other follows), unfold a half piece, mirror copy.
 - [ ] B8 **Slash and spread** (flare, add fullness) and **fold pattern / pleats**: knife, box, inverted pleats on a piece, folded
       in 3D by fold arrangement.
 - [ ] B9 **Cut and sew**: cut a piece along an internal line into two pieces, sewn back automatically.
 - [ ] B10 **Grading**: sizes XS–XL (and the measurement tables' sizes); size picker; graded nest view; notch grading per size.
+      - *Engine side landed* (lane 2, 2026-12-16): `gradeDress` over the ALD p.13 sizes for `/dress` (D-44: lengths wait for the book's full chart columns); left: size picker and nest view. Knit studio garments: no grading source.
 - [ ] B11 **2D measuring**: segment length, distance between points, piece area; a POM list per garment.
+      - *Engine side landed* (lane 2, 2026-12-16): `garmentPoms`, `widthAtLevel`, `pieceArea`; left: ruler tool and POM panel.
 - [ ] B12 **Grain line** per piece (rotate it; fabric grain in 3D follows it) and **pattern annotations** (name, size, cut count).
 - [ ] B13 **Trace / import**: DXF (AAMA/ASTM) import into free pieces.
-- [ ] B14 **3D pen and flatten** (CLO's 3D Pen + Flatten; used for leggings, swimwear, bodysuits, close-fitting tops).
+- [x] B14 (engine ee99be8, 1839ae0, 62a889f; studio 6893b94) **3D pen and flatten** (CLO's 3D Pen + Flatten; used for leggings, swimwear, bodysuits, close-fitting tops).
       Geometry, not AI: exact, free, runs in the browser.
       - *3D pen*: draw lines on the avatar (and on a draped garment) in the 3D window; lines snap to the surface, can be
         edited, mirrored left/right, deleted; closed loops of lines bound regions.
@@ -175,20 +221,25 @@ AI reads style choices only, never geometry (CLAUDE.md rule).
 - [ ] D1 **Simulation quality**: fast (coarse, live) / normal / fitting (fine, for the final look); per-piece **particle
       distance** in the Property Editor (code exists: `drapePieceFineness`).
 - [ ] D2 Per-piece states: **Freeze**, **Deactivate**, **Solidify**, **Strengthen** (exists in code), **Hide**.
-- [ ] D3 **Layers** per piece (outer layers stay outside inner ones) and per-piece **additional collision thickness**.
+      - *Engine side landed* (lane 2, 2026-12-15): Freeze and Deactivate (`pieceContacts[id].state`). Solidify waits for J1.
+- [x] D3 (engine fb1ccf7; studio 17b6840) **Layers** per piece (outer layers stay outside inner ones) and per-piece **additional collision thickness**.
       - *Engine side landed* (lane 2, 2026-12-15): `pieceContacts` in the drape request and live cloth, layer and thickness
         in cloth-on-cloth contact. Left: the Property Editor fields and saving them (lane 1).
 - [ ] D4 **Fold angle and fold strength** per seam and internal line (exists in construction code: expose it); **fold
       arrangement** to fold collars, cuffs and pleats before simulating.
 - [ ] D5 **Elastic / shirring** on an edge or internal line (ratio, strength): gathers in 3D.
-- [ ] D6 **Shrinkage** weft / warp per piece (%).
+- [x] D6 (studio 247f69a) **Shrinkage** weft / warp per piece (%).
+      - *Engine side landed* (lane 2, 2026-12-15): `weftPct` / `warpPct` per piece in `pieceContacts`; left: the two fields.
 - [ ] D7 **Pressure** per piece (padding, quilted look), **steam** (relax), **glue / bond** pieces flat together.
 - [ ] D8 **Pins** (exist): pin strength, pins kept after Stop and saved; **tack** (cloth to cloth, cloth to avatar).
 - [ ] D9 **Move garment / pieces in 3D**: drag a piece, rotate it, "reset" a piece to its arranged place.
-- [ ] D10 **3D measuring**: circumference tape round garment or avatar at any height; garment length point to point.
-- [ ] D11 Display toggles: 3D pattern outlines, seams, stitches, internal lines, mesh, avatar, X-ray (garment see-through).
+- [x] D10 (engine 95a22c0 in the old history; studio 4f31f87) **3D measuring**: circumference tape round garment or avatar at any height; garment length point to point.
+      - *Engine side landed* (lane 2, 2026-12-15): `garmentGirthAt`, `bodyGirthAt` (m, at any height); left: the tape tool.
+- [x] D11 (7a7e253) Display toggles: 3D pattern outlines, seams, stitches, internal lines, mesh, avatar, X-ray (garment see-through).
+      3D Garment › Display submenu and an eye menu on the 3D toolbar, kept in browser storage (`useGarmentDisplay`); stitches and
+      internal lines are greyed until those lines exist.
 
-- [ ] D12 **Outfits**: several garments worn at once (shirt under jacket over jeans), each with its own pattern, fabric and
+- [x] D12 (engine 2f426fd; studio 2ca77c4, 419a174) **Outfits**: several garments worn at once (shirt under jacket over jeans), each with its own pattern, fabric and
       layer, draped together (server and live cloth); add, remove and reorder garments in the Object Browser. Builds on D3.
       - *Engine side landed* (lane 2, 2026-12-15): `DrapeRequest.outfit` (innermost first), each garment draped over those
         inside it and kept outside them; live cloth over the outfit. Left: the Object Browser list and saving it (lane 1).
@@ -233,24 +284,25 @@ AI reads style choices only, never geometry (CLAUDE.md rule).
 
 ## Phase H — fit analysis
 
-- [ ] H1 **Strain map** (stretch in any direction) and **stress / pressure map**, CLO-style bands and legend. Keep
+- [x] H1 (engine d22504b; studio d7d5db3) **Strain map** (stretch in any direction) and **stress / pressure map**, CLO-style bands and legend. Keep
       `clothTightness` as it is (read docs/handoff-3d.md); add new maps next to it.
       - *Engine side landed* (lane 2, 2026-12-15): `clothStrainStress` (strain any way, stress N/m; statics along the grain),
         `ClothFit.strain` / `.stress`, `FIT_MAP_SCALES`. Left: the picker and banded key (lane 1).
 - [ ] H2 **Fit map** (tight / loose / ok), **contact points** shown as dots.
-- [ ] H3 **Ease table**: garment minus body at bust, waist, hip, etc.
+- [x] H3 (studio 22ff60c, e4f93b6; engine 95a22c0) **Ease table**: garment minus body at bust, waist, hip, etc.
+      - *Engine side landed* (lane 2, 2026-12-15): `easeTable(parts, mannequin)` (bust, waist, hip); left: the table on screen.
 
 ## Phase I — render, animation output, export
 
 - [ ] I1 **Render**: high-quality still (2K / 4K, soft shadows, no UI, transparent background option), lights presets,
       camera views; download PNG.
 - [ ] I2 **Turntable / animation video** with length and quality options.
-- [ ] I3 **Export**: DXF (AAMA/ASTM) with allowances and notches, OBJ and GLB of the draped garment (GLB exists),
+- [x] I3 (engine 5423377; studio 3e2d91e) **Export**: DXF (AAMA/ASTM) with allowances and notches, OBJ and GLB of the draped garment (GLB exists),
       pattern PDF (exists in part).
       - *Engine side landed* (lane 2, 2026-12-15): `patternDxf` / `readPatternDxf` (AAMA / ASTM layers), `garmentObj` +
         `garmentMtl`. Left: the menu commands (lane 1), graded sizes.
 - [ ] I4 **Tech pack** (PDF): flats from the pattern, POM table, BOM (fabrics, trims, yardage), colourways, sewing notes.
-- [ ] I5 **Marker / nesting** for cutting: pieces laid on the fabric width, efficiency %, shrinkage allowance.
+- [x] I5 (engine f0069a9; studio ad50201) **Marker / nesting** for cutting: pieces laid on the fabric width, efficiency %, shrinkage allowance.
       - *Engine side landed* (lane 2, 2026-12-15): `layMarker` (single ply, pairs mirrored, folds opened, grain, nap,
         shrinkage, efficiency) and `MarkerSheet`. Left: the marker window (lane 1).
 
@@ -278,6 +330,8 @@ photos of the book pages. Build each garment in new files (`src/lib/pattern/<gar
 - [ ] L8 **Jumpsuit** (bodice + trousers joined at the waist).
 - [ ] L9 **Deel and terleg**: the method is in `docs/drafting/deel.md` (from the 9th and 11th grade textbooks; the Uran
       codebase had `src/lib/deel/`). Bring it back as a studio garment with its stand collar, overlapping front and sash.
+      - *Drafting engine back* (lane 2, 2026-12-15, D-43): `src/lib/deel` and `tests/deel` (23 tests). Left: `GarmentKind` "deel"
+        and its piece ids (lane 1's maps), then the 3D pieces restored from `ca6f131~1`, and the studio screen.
 - Each garment: a drafting doc, a draft function with tests (SPEC-style invariants: seams that join have equal lengths,
   pieces close, ease within the method's range), a drape test that it dresses the avatar without cloth through cloth,
   a Library thumbnail (A4), and its pieces in yardage, print and DXF.

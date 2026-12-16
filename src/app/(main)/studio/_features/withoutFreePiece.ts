@@ -1,0 +1,21 @@
+import type { FreePieceId } from "@/types/freePiece";
+import type { GarmentSpec } from "@/types/pattern";
+
+const without = <T extends object>(record: T | undefined, id: FreePieceId): T | undefined => {
+  if (!record || !(id in record)) return record;
+  const rest = { ...record } as Record<string, unknown>;
+  delete rest[id];
+  return Object.keys(rest).length > 0 ? (rest as T) : undefined;
+};
+
+/** The spec with a drawn piece deleted, and with it everything done to it by hand (points moved, curves edited, scale). */
+export function withoutFreePiece(spec: GarmentSpec, id: FreePieceId): GarmentSpec {
+  const freePieces = spec.freePieces?.filter((piece) => piece.id !== id);
+  return {
+    ...spec,
+    freePieces: freePieces?.length ? freePieces : undefined,
+    pointMoves: without(spec.pointMoves, id),
+    outlineEdits: without(spec.outlineEdits, id),
+    pieceScales: without(spec.pieceScales, id),
+  };
+}
