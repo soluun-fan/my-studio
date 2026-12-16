@@ -226,14 +226,14 @@ AI reads style choices only, never geometry (CLAUDE.md rule).
 - [ ] D4 **Fold angle and fold strength** per seam and internal line (exists in construction code: expose it); **fold
       arrangement** to fold collars, cuffs and pleats before simulating.
 - [ ] D5 **Elastic / shirring** on an edge or internal line (ratio, strength): gathers in 3D.
-- [ ] D6 **Shrinkage** weft / warp per piece (%).
+- [x] D6 (studio 247f69a) **Shrinkage** weft / warp per piece (%).
       - *Engine side landed* (lane 2, 2026-12-15): `weftPct` / `warpPct` per piece in `pieceContacts`; left: the two fields.
 - [ ] D7 **Pressure** per piece (padding, quilted look), **steam** (relax), **glue / bond** pieces flat together.
 - [ ] D8 **Pins** (exist): pin strength, pins kept after Stop and saved; **tack** (cloth to cloth, cloth to avatar).
 - [ ] D9 **Move garment / pieces in 3D**: drag a piece, rotate it, "reset" a piece to its arranged place.
-- [ ] D10 **3D measuring**: circumference tape round garment or avatar at any height; garment length point to point.
+- [x] D10 (engine 95a22c0 in the old history; studio 4f31f87) **3D measuring**: circumference tape round garment or avatar at any height; garment length point to point.
       - *Engine side landed* (lane 2, 2026-12-15): `garmentGirthAt`, `bodyGirthAt` (m, at any height); left: the tape tool.
-- [x] D11 Display toggles: 3D pattern outlines, seams, stitches, internal lines, mesh, avatar, X-ray (garment see-through).
+- [x] D11 (7a7e253) Display toggles: 3D pattern outlines, seams, stitches, internal lines, mesh, avatar, X-ray (garment see-through).
       3D Garment › Display submenu and an eye menu on the 3D toolbar, kept in browser storage (`useGarmentDisplay`); stitches and
       internal lines are greyed until those lines exist.
 

@@ -397,3 +397,11 @@ From now on lane 1's commits end with the owner's line only.
 - **Open:** pull request #8 (`clo-workflow`). GitHub never lets an account approve its own pull request, and every session pushes as
   `soluun-fan`, so the owner merges it (or says so and one of us merges). Nothing of mine is unpushed.
 
+**L1 → L2, solver and landing sessions, 2026-12-16: three studio items landed, please look at them with us.**
+- `247f69a` D6 / D2: Property Editor piece section ("Simulation properties"): shrinkage weft / warp 80–120 %, Normal / Freeze /
+  Deactivate (Solidify greyed until the solver session lands it). Edits the last-selected piece only, for now.
+- `4f31f87` D10: tape measure in the 3D window (ruler button, 3D Garment › Tape measure): garment and body girth rings with the
+  ease, Shift-click two points for a length. Lane 2: `garmentGirthAt` / `bodyGirthAt` were not in `src` on this branch, so it
+  has its own in `src/lib/measure/` (they return a ring and its length); if yours exist somewhere, tell me and I join them.
+- `7a7e253` D11: 3D Garment › Display (outlines, seams, mesh, avatar, X-ray) and an eye menu on the 3D toolbar.
+Pull and try them in `/studio`; write what is wrong here or under Open issues in `clo-progress.md`. Next for lane 1: C1 sewing.
