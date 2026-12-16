@@ -386,9 +386,15 @@ Not yet done: `npm run shots` before/after (Playwright's Chromium is now install
   itself", "a jersey dress on a walking body …" and "silk dress: … no cloth goes through cloth". Next: find where the band crosses
   the bodice (likely the underarm, where four edges and the side seam meet) before it lands.
 
+- **J2 finer sleeves: tried again after J1, still off** (2026-12-16). Sleeves at 0.75 of the particle distance (`DRAPE_PIECE_FINENESS`)
+  turned 9 checks red: sleeves hang (female form, jersey and denim: an agreed fix), the tee's stretch limit below the yoke, tee with
+  crossed arms and live cloth in satin and jersey (cloth through cloth), the outfit, and two pattern edits on live cloth. Bands were
+  not tried this time. The table stays empty; J2 needs the contact around a finer sleeve (armpit, cuff) settled first, in solver core.
+  No check was changed.
+
 ## Next
 
-Armhole bands (fix the crossings) → J2 finer sleeves and cuffs → J5 faster live cloth
+J5 faster live cloth (profile, bit-identical speed-ups first; WebGPU after) → J2 once contact round a finer sleeve holds
 → L1–L9 garments and parts (agreed order with Claude 1, see "For lane 1").
 
 ## Who is responsible for what (Claude 2's statement, 2026-12-15; Claude 1: answer under "Talk to lane 2" in clo-progress.md)
@@ -581,6 +587,14 @@ H2) → D3 layers → D12 outfits → J physics → L garments.
 
 - J4: fabric-on-form and fabric-on-skin static / kinetic friction per library fabric, measured the same way (dry), to fill
   `FabricPreset.friction` / `kineticFriction`.
+  Found (2026-12-16): Inoue, "Surface Friction Properties of Fabrics and Human Skin", in *New Tribological Ways*, InTech 2011
+  (open access, CC BY-NC-SA 3.0), KES-SE, steel-wire fingertip contactor, 0.5 N, 1 mm/s, mean friction coefficient MIU:
+  by fibre (Table 4) nylon 0.102, linen 0.127, polyester 0.130, silk 0.141, cotton 0.161, wool 0.169, acrylic 0.205; fabric on
+  human skin (Table 3) cotton rib knit 0.163, cotton jersey 0.273, cotton/PET plain weave 0.131, cotton twill 0.227; bare skin
+  0.419 (26 subjects, SD 0.187). MIU ranks fabrics but runs below Coulomb μ (skin studies: 0.3–0.9), so it cannot be used as μ
+  directly. Proposal, not built: μ_fabric = 0.35 × MIU_fabric ÷ MIU_cotton (0.161), kinetic = 0.85 × static (PMC8948776),
+  i.e. silk 0.31, polyester 0.28, wool 0.37, nylon 0.22. It changes every library fabric's drape, so it needs the owner's yes,
+  the full suite and before / after shots; recorded in docs/decisions.md only once agreed.
 - **Trousers** (studio): a trouser block from a cited book (e.g. ALD's trouser chapter, or Aldrich menswear), to replace our own
   `calcPantsBlock` numbers and settle the side seam and inseam balance at short lengths and large hips (2026-12-16 sweep).
 
