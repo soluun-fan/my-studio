@@ -25,6 +25,7 @@ import type { wizardText } from "@/lib/i18n/en/wizardText";
 import type { workbenchText } from "@/lib/i18n/en/workbenchText";
 import type { accountText } from "@/lib/i18n/en/accountText";
 import type { trimsText } from "@/lib/i18n/en/trimsText";
+import type { buttonsText } from "@/lib/i18n/en/buttonsText";
 
 export type Locale = "mn" | "en";
 
@@ -56,4 +57,5 @@ export type Dictionary = {
   marker: typeof markerText;
   account: typeof accountText;
   trims: typeof trimsText;
+  buttons: typeof buttonsText;
 };
