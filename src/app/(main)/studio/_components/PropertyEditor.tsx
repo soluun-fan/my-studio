@@ -14,6 +14,7 @@ import { pieceLabel } from "@/lib/pattern/pieceLabel";
 import PieceContactSection from "./PieceContactSection";
 import ObjectBrowserTabs from "./ObjectBrowserTabs";
 import FabricPropertySlider from "./FabricPropertySlider";
+import FabricContactSection from "./FabricContactSection";
 import FabricLibrary from "./FabricLibrary";
 import FabricLookSection from "./FabricLookSection";
 import FabricSwatch from "./FabricSwatch";
@@ -25,7 +26,7 @@ type PropertyEditorProps = {
   /** What is selected and its properties (A6), at the top of the Property Editor. */
   selection?: ReactNode;
   material: FabricId; dye: FabricDye; tuning?: FabricTuning;
-  onMaterial: (material: FabricId) => void; onProperty: (key: keyof FabricPhysics, value: number) => void; onReset: () => void;
+  onMaterial: (material: FabricId) => void; onProperty: (key: keyof FabricTuning, value: number) => void; onReset: () => void;
   /** Each fabric's look set by hand (render only), changed for the fabric shown. */
   looks: { all: FabricLooks; onChange: (key: keyof FabricLook, value: number) => void; onReset: () => void };
   /** The selected piece (drafted or drawn, `drawn` names the latter), the pieces cut from other fabrics, and each piece's layer. */
@@ -99,6 +100,7 @@ export default function PropertyEditor({ browser, selection, material, dye, tuni
             ))}
             <p className="text-[11px] leading-relaxed text-ink-3">{p.hint}</p>
           </div>
+          <FabricContactSection preset={preset} tuning={tuning} onChange={onProperty} />
           <FabricLookSection look={fabricLookOfPreset(preset, looks.all[material])} isEdited={Boolean(looks.all[material])} onChange={looks.onChange} onReset={looks.onReset} />
         </div>
       </PanelSection>

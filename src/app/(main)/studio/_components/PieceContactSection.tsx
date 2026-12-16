@@ -3,7 +3,9 @@ import PanelSection from "@/components/workspace/PanelSection";
 import { useDictionary } from "@/lib/i18n/useDictionary";
 import type { PieceContact } from "@/types/layers";
 import { usePieceLayerCommand } from "../_features/usePieceLayerCommand";
+import { usePieceStateCommands } from "../_features/usePieceStateCommands";
 import PieceShrinkageSlider from "./PieceShrinkageSlider";
+import PropertyRangeField from "./PropertyRangeField";
 import PieceStateChoice from "./PieceStateChoice";
 
 type PieceContactSectionProps = { label: string; contact?: PieceContact; onChange: (change: PieceContact) => void };
@@ -11,17 +13,22 @@ type PieceContactSectionProps = { label: string; contact?: PieceContact; onChang
 const LAYERS = Array.from({ length: 10 }, (_, layer) => layer);
 /** mm, as `pieceContactsSchema` allows, in half-millimetre steps. */
 const THICKEST = 5, STEP = 0.5;
+/** Pa, as `pieceContactsSchema` allows (CLO's Pressure, D7). */
+const MOST_PRESSURE = 50;
 
 /**
  * The selected piece's simulation settings. Its contact with other cloth (CLO's Layer and Additional Thickness – Collision, D3):
  * where pieces of two layers meet, the higher one stays outside; extra thickness keeps other cloth further off it (a padded or
- * quilted piece). Its Shrinkage Weft / Warp (D6) and its state, Normal / Freeze / Deactivate (D2).
+ * quilted piece). Its Shrinkage Weft / Warp (D6), Pressure (D7: pushes it out along its face, so a piece sewn at its edges
+ * puffs up) and its state, Normal / Freeze / Deactivate / Solidify (D2).
  */
 export default function PieceContactSection({ label, contact, onChange }: PieceContactSectionProps) {
   const p = useDictionary().properties;
   const layerId = useId(), thicknessId = useId();
   const layer = contact?.layer ?? 0, thickness = contact?.thicknessMm ?? 0;
   usePieceLayerCommand(layer, (next) => onChange({ layer: next }));
+  usePieceStateCommands(contact?.state, (state) => onChange({ state }));
+  const pressure = contact?.pressurePa ?? 0;
   return (
     <PanelSection title={p.contact} meta={label}>
       <div className="space-y-3">
@@ -43,6 +50,7 @@ export default function PieceContactSection({ label, contact, onChange }: PieceC
         <p className="text-[11px] leading-relaxed text-ink-3">{p.contactHint}</p>
         <PieceShrinkageSlider label={p.shrinkWeft} value={contact?.weftPct} onChange={(weftPct) => onChange({ weftPct })} />
         <PieceShrinkageSlider label={p.shrinkWarp} value={contact?.warpPct} onChange={(warpPct) => onChange({ warpPct })} />
+        <PropertyRangeField label={p.pressure} value={pressure} min={0} max={MOST_PRESSURE} step={1} unit="Pa" isEdited={pressure > 0} onChange={(pressurePa) => onChange({ pressurePa })} />
         <PieceStateChoice state={contact?.state} onChange={(state) => onChange({ state })} />
         <p className="text-[11px] leading-relaxed text-ink-3">{p.stateHint}</p>
       </div>

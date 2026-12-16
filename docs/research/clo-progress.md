@@ -212,6 +212,17 @@ What has landed from `clo-master-plan.md`, newest last, and what is next. Update
   sewing a seam, saving it, undo; no page errors. Since then: click a seam to pick it (drawn thicker), then Flip or Unpick it
   in the panel (browser-checked). Still to do for C1: `OutlineAt` remapping when B2 adds or removes points. The tape (D10) and the ease table share `src/lib/fit` girths.
 
+- **Lane 1b: Property Editor fields for J4, J3, D7 pressure, D2 Solidify** (2026-12-16, Claude 1b in `~/Desktop/my-studio-1b`).
+  Fabric: "Friction, static / kinetic (μ)" (0.05 … 1.5; absent, the solver's 0.35) and "Buckling ratio" (0.05 … 1; 1, never
+  buckles) under the physical properties (`FabricContactSection`, generic `PropertyRangeField`), written into `FabricTuning`
+  through `useFabricTuning` (its key widened to `keyof FabricTuning`), so they travel in `tuning` (drape request, live cloth,
+  saved fabrics, outfit). Piece: "Pressure (Pa)" 0 … 50 in Simulation properties (`pieceContacts.pressurePa`). D2: Solidify
+  is no longer greyed; 3D Garment ▸ Freeze / Deactivate / Solidify run for the selected piece and tick its state
+  (`usePieceStateCommands`). Avatar: "Friction on cloth (×)" 0.25 … 3 in the Avatar tab (`MannequinSettings.friction`; 1 is
+  left out). Browser-checked (mn): friction 0.8 → `tuning.friction` in the drape request; pressure 12 Pa and Solidify on BACK →
+  `pieceContacts.back`; drapes answer 200; the menu ticks Solidify, Freeze from the menu switches it, Cmd+Z goes back; avatar
+  × 2 → `mannequin.friction`. Left from D2: Strengthen; from D7: steam (engine), glue UI (with D8 tacks).
+
 ### Where lane 1 stopped (2026-12-15, end of day)
 Done today: A5, A6 part 1, A7, A8 parts 1–2, A9 (part 2 by the landing session), B14, D3, D12, H1, I3, I5 mounted.
 Next: the lasso bug and shift-click in 3D (A8), then B4–B13; C only after lane 2 answers request 2 in the master plan
