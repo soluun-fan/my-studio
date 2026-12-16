@@ -360,6 +360,8 @@ Each step: scorecard green, `npm run shots` before and after (app running), ever
       becomes editable pieces that the user corrects with the 2D tools; it never replaces drafting from measurements.
       Check each model's licence before use. General image-to-3D mesh models (TRELLIS, Hunyuan3D, Meshy) are not
       useful here: they make one closed shell with no pieces, seams or true size.
+      Researched 2026-12-16 (`docs/research/k1-photo-draft.md`): no GPU; do it the training-free NGL-Prompter way inside
+      the P1/P3 reader (wider vocabulary, several garments per photo). ChatGarment (Apache-2.0) is the only fallback.
 
 ## Stop and ask the owner only when
 
