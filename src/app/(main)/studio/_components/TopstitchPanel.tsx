@@ -64,7 +64,6 @@ export default function TopstitchPanel() {
           <input type="color" value={style.colour} onChange={(event) => changeStyle({ colour: event.target.value })} className="h-6 w-10 cursor-pointer rounded border border-line bg-transparent" />
         </label>
       </fieldset>
-      <p className="text-ink-2">{t.bandNote}</p>
     </div>
   );
 }

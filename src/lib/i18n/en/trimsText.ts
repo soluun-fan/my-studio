@@ -20,5 +20,4 @@ export const trimsText = {
   newStyle: "Style of the next topstitch",
   remove: "Delete topstitch",
   full: "This garment has as many topstitches as it can take.",
-  bandNote: "On a band (neckband, waistband) the topstitch shows in 2D only for now.",
 };
