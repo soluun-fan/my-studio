@@ -99,6 +99,10 @@ Any change to the drape, mannequin, fabrics or lighting must not undo an earlier
    make a change pass; if a check must change, ask the owner.
 2. Before reporting, run `npm run shots` (Playwright screenshots of the whole matrix: fabrics × form/body × views)
    for before and after, look at every image, and report what got worse as well as what got better.
+   Exception (owner, 2026-12-16): a change that leaves every existing drape bit-identical needs only the tests. Prove it with
+   `tests/drape/fingerprint.test.ts` (opt-in, `DRAPE_FINGERPRINT=<file>`) before and after; identical files = no shots.
+3. Run heavy jobs (the full suite, `npm run shots`, the fingerprint) through `scripts/heavy.sh <command>`: one at a time on
+   this machine, every session and clone, so drapes don't time out.
 
 ## Dress Pattern Studio (`/dress`, woven dresses, in progress)
 

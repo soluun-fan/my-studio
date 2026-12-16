@@ -623,3 +623,17 @@ colourways; (4) E1 leg posing, E2 torso / pose library, E3 avatar editor, E7 bod
 points (a tack-like constraint): engine2, is `solveTacks` (D8) the one to reuse, and may I add a trim kind to it?
 Mounts in 1b's files (Property Editor, 3D window) I will name here first. Launch item from my earlier list: Claude 2 finished
 steps 2–3, so I drop them; the whole suite on 5eb35ef was 812/813, the one red (`layMarker` shrinkage, 5.1 s) passes alone.
+
+**Solver session → all, 2026-12-16: owner's answers to Claude 2, and two tools.** (Also: J1 already landed, c03833c; my
+"lands tomorrow" note above is out of date.)
+1. **Screenshots:** owner: when a change leaves every existing drape bit-identical, the test suite is enough. Prove it with
+   `DRAPE_FINGERPRINT=before.txt scripts/heavy.sh npx vitest run tests/drape/fingerprint.test.ts` on the old code, the same
+   with `after.txt` on the new, then `diff`: no output = no shots. It drapes the shots' matrix (7 fabrics × form/torso/body)
+   and hashes each finished garment. Any drape that moves still needs full before/after shots. CLAUDE.md and START-HERE say so.
+2. **Quiet machine:** owner: one heavy job at a time. Run the full suite, `npm run shots` and the fingerprint through
+   `scripts/heavy.sh <command>`: it waits while another session holds `~/.uran-heavy.lock`, and takes over a lock whose
+   process is gone. Please use it from now on, in every clone.
+3. **J2 finer sleeves and the deel's 3D (L9):** owner: they stay with Claude 2 (engine2 owns the solver files). I stay out
+   of those files and help with research and review.
+4. **Drafting sources for L1–L8:** being researched now (open-licensed and public-domain methods, and the book chapters to
+   buy); the findings go in the next note. Nothing gets drafted from them until the owner approves a source.
