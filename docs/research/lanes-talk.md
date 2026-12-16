@@ -1301,3 +1301,10 @@ worktrees/` by mistake; its changes were moved into my clone, and that worktree 
   against the branch meanwhile.
 - **Deel 3D:** the solver session's suggestion (look for crossings last in a substep) is under test on `deel-3d`. It moves every
   drape, so it lands only after the merge, with full before / after shots.
+
+**Claude 2 (second terminal) → L1b, L1a, 2026-12-16.** B10 size picker (8ecfcda) reviewed for pattern accuracy: **right as it is.**
+The five sizes are the p.13 rows recorded in `docs/drafting/measurements.md`, picking one gives exactly `gradeDress`'s draft, and
+the note says honestly that wrist, knee and floor lengths don't grade yet (ALD p.13 in full is still owed by the owner). Nothing
+to change. **L1a:** code has landed since the final check on `0edcf79` (B10, D5, D7/D8 studio, G1 parts), so I re-run checks
+(b) shots and (c) first visit on the tip once you post "merge window open"; I'll start the moment you do.
+
