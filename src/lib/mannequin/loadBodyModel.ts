@@ -1,20 +1,19 @@
-import { readFileSync } from "node:fs";
-import path from "node:path";
 import type { BodyTape } from "@/lib/body/measureBody";
-import { parseBodyFile } from "@/lib/body/parseBodyFile";
-import { regionTriangles } from "@/lib/body/regionTriangles";
 import type { BodyModel } from "@/types/body";
 import type { MannequinGender } from "@/types/garment3d";
+import { bodyModelStore } from "./bodyModelStore";
+import { keepBodyModel } from "./keepBodyModel";
 
-const loaded = new Map<MannequinGender, { model: BodyModel; tape: BodyTape }>();
-
-/** The human body model of one gender with its tape-measure regions, read from disk once. Server only. */
+/**
+ * The human body model of one gender with its tape-measure regions: as kept already (a browser worker keeps the file it
+ * fetched), else read from disk once (server, Node 22.3 or later).
+ */
 export function loadBodyModel(gender: MannequinGender): { model: BodyModel; tape: BodyTape } {
-  const known = loaded.get(gender);
+  const known = bodyModelStore.get(gender);
   if (known) return known;
-  const file = readFileSync(path.join(process.cwd(), "public", "body", `${gender}.bin`));
-  const model = parseBodyFile(file.buffer.slice(file.byteOffset, file.byteOffset + file.byteLength) as ArrayBuffer);
-  const body = { model, tape: { torso: regionTriangles(model, ["torso"]), seat: regionTriangles(model, ["torso", "legLeft", "legRight"]), arm: regionTriangles(model, ["armLeft"]) } };
-  loaded.set(gender, body);
-  return body;
+  // Read through the runtime, not imported: a browser worker bundles this file too, and never gets here (the store is filled).
+  const fs = process.getBuiltinModule("node:fs"), path = process.getBuiltinModule("node:path");
+  const file = fs.readFileSync(path.join(process.cwd(), "public", "body", `${gender}.bin`));
+  keepBodyModel(gender, file.buffer.slice(file.byteOffset, file.byteOffset + file.byteLength) as ArrayBuffer);
+  return bodyModelStore.get(gender)!;
 }

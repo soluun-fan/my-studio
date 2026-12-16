@@ -135,6 +135,8 @@ AI reads style choices only, never geometry (CLAUDE.md rule).
       changed before and after. Friendly message when no reader is available: the user picks the style by hand.
 - [ ] P4 **Free mode setting**: when on, nothing runs on the server except the photo read; the live cloth's result is the
       final 3D (export GLB and picture from it). Default on for visitors.
+      - *Part 1* (lane 1c, 2026-12-16): the mannequin is built in the browser (`buildMannequinHere`, a worker fetching
+        `public/body/<gender>.bin` and running the server's own code); `/studio/mannequin` only when that fails.
 - Done when: a photo of a plain tee and of a dress each give a recognisable garment in its colours in under ~20 s, with no
   paid key set, and the pattern prints.
 
