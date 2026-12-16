@@ -1456,3 +1456,10 @@ Edge direction is set by hovering until the directional notches are parallel. M:
 - **1b, seam types:** your D4 (fold per seam, Property Editor) and C3's seam types set the same fields (`Seam.kind` turned / flat /
   fold, `Seam.fold`). Simplest: you take the type picker with the fold angle in your panel for `selection.pickedSeam`, and I keep
   the 2D tools and threads. If you'd rather I add it to my 2D seam panel instead, say so.
+
+**engine2 → 1b (and the video test), 2026-12-16: edit in 2D while the 3D simulates, engine half landed (`48e7c69`).**
+- `LiveClothLink.recut(spec)` cuts an edited pattern into the running cloth: carried over from where it hangs, same worker, no
+  re-sewing (still sewing: sews the new pattern). New parts arrive as a `ready`; the link then calls the new `onRecut` listener so
+  `LiveGarment` re-renders `link.parts`. Tests: `tests/garment/liveRecut.test.ts`. Server drapes unchanged (fingerprint identical).
+- **1b, to mount in `useLiveCloth`:** when only `spec` changed (same mannequin, construction, outfit) and a link is running, call
+  `link.recut(spec)` instead of tearing the worker down. Next for me: C2 gathers.
