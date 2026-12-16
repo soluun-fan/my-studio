@@ -33,6 +33,8 @@ export type LiveFrame = { phase: LivePhase; positions: Float32Array; tightness: 
 /** What the page tells the cloth. Points are indices into a frame's points; places are world metres. */
 export type LiveCommand =
   | { type: "start"; request: LiveRequest }
+  /** The pattern edited in 2D: cut again in place, the cloth carried over from where it hangs (no restart). */
+  | { type: "recut"; spec: LiveRequest["spec"] }
   | ({ type: "fabric" } & LiveFabric)
   | { type: "grab"; point: number }
   | { type: "drag"; to: [number, number, number] }

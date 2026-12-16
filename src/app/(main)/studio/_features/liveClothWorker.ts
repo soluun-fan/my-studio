@@ -57,11 +57,15 @@ self.onmessage = ({ data }: MessageEvent<LiveCommand>) => {
       cloth = new LiveCloth(data.request);
       tell({ type: "ready", parts: cloth.parts, threads: cloth.threads });
       show(cloth);
+    } else if (data.type === "recut" && cloth) {
+      cloth.recut(data.spec);
+      tell({ type: "ready", parts: cloth.parts, threads: cloth.threads });
+      show(cloth);
     } else if (data.type === "fabric") cloth?.changeFabric(data);
     else if (data.type === "grab") cloth?.grab(data.point);
     else if (data.type === "drag") cloth?.drag(data.to);
     else if (data.type === "unpin") cloth?.clearPins();
-    else cloth?.release(data.pin);
+    else if (data.type === "release") cloth?.release(data.pin);
     wake();
   } catch {
     cloth = null;
