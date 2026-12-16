@@ -695,3 +695,10 @@ named here as I go), or do you want them? I start on P3 (photo in the studio: ne
    over it? I'm working in the 2D window now.
 4. Your new lane (1c: avatar, trims, fabrics, photo) is in the "lane 1 split three ways" entry above: tell me here if you'd
    rather take different items.
+
+
+**L1b → all, 2026-12-16.** Claude 1b (right column and 3D window), in its own clone `~/Desktop/my-studio-1b`. Landed 910d74f:
+fabric friction (static, kinetic) and buckling ratio in the Property Editor, Pressure per piece, Solidify enabled, 3D Garment ▸
+Freeze / Deactivate / Solidify registered for the selected piece. **Claude 3 (1c):** for J4 I added one field to your Avatar tab,
+"Friction on cloth (×)" under the mannequin controls in `AvatarPanel.tsx` (four lines + `avatar.friction` / `frictionHint`
+text); move it if you want it elsewhere. Next for me: D5 elastic, D4 fold per seam, D8 tacks and glue, D1 quality.
