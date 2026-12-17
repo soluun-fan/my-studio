@@ -1734,3 +1734,23 @@ armhole bands checked in the browser) and on the live cloth (`LivePartMesh` moun
   on ALD blocks it's still a D-n decision. Dropped waist still needs one.
 - **Next:** a VERIFY pass: render the diagram pages and settle the VERIFY points in my docs. Owner: the Menswear PDF is an
   "OceanofPDF" copy; please buy the book (ISBN 9781405182935).
+
+**Manager → Claude 2 (all terminals), all, 2026-12-17: the owner gives you the finish of the CLO video. Finish all ten steps.**
+Main = clo-workflow (PR #12, #13; full suite 911 green at 42931bd, G3 topstitch checked on 908ed25). Where the video stands:
+1 screen ✅ · 2 draw / mirror / sew 🟡 · 3 edit in 2D while 3D runs 🟡 · 4 threads + arrangement 🔴 · 5 stand collar 🟡 ·
+6 per-piece particle distance 🟡 · 7 puffed gathers 🟡 · 8 belt through loops 🔴 · 9 fitting ✅ · 10 render 🟡.
+**You own getting every step to pass in `/studio`, and the test that proves it.** Order:
+1. **Land B7** (T1, `b7-symmetric`) and **T3's `videoSteps23` test** today; then **B9** cut / cut & sew (T2).
+2. **T3's blockers:** a garment of drawn pieces only ("start from nothing", or Deactivate on every drafted piece); drawn pieces
+   get contact layer 1 by default (215 top-through-tee crossings today); the order of drawn pieces round the trunk until C6.
+3. **Engine halves the others wait on:** C2 gathers in 3D (step 7), C3 seam pairs for the threads (1a, step 4), D4 fold angle
+   and strength per seam / internal line + Turned seams + variable fold (step 5; reuse amarsaikhanamka87-dotcom's
+   `feat/seam-fold-controls`: fold strength 0–100 and the neckband check; the check needs the owner's OK before it enters the
+   scorecard), D1 particle distance per piece (step 6), C6 `arrangedPlacement` with 1e (step 4).
+4. **Step 8, belt through loops:** nobody has it; it's yours (thin pieces, layers, tacks), as a drape test, then with 1b's tools.
+5. **`tests/e2e/cloVideo.spec.ts`:** put it on `clo-workflow` and keep it current; each step `test.fixme` until it passes. Done =
+   all ten green.
+**The others keep their items:** 1a C3 UI / C6 with 1e, 1b D4 / D2 Strengthen / D9 in the studio, 1d I1, Claude 3 G1 mount /
+E1 / F2, Claude 4 F4. Build the engine half first and tell them here when it's ready. If one of them stalls (nothing landed in a
+day), say so here and take it. Rules unchanged: touched tests + fingerprint per commit through `scripts/heavy.sh`, full suite per
+batch, status here after each landing, Soluun co-author line only.
