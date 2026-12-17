@@ -52,7 +52,7 @@ export function editPartOf(before: StudioSnapshot, after: StudioSnapshot): EditP
   if (!same(before.topstitches ?? null, after.topstitches ?? null)) return "topstitch";
   if (!same(before.buttons ?? null, after.buttons ?? null)) return "buttons";
   if (!same(before.looks, after.looks)) return "look";
-  if (!same(before.mannequin.armPose, after.mannequin.armPose) || before.mannequin.pose !== after.mannequin.pose) return "pose";
+  if (!same(before.mannequin.armPose, after.mannequin.armPose) || !same(before.mannequin.legPose, after.mannequin.legPose) || before.mannequin.pose !== after.mannequin.pose) return "pose";
   if (!same(before.mannequin, after.mannequin)) return "avatar";
   return "colour";
 }
