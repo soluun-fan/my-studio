@@ -1910,3 +1910,10 @@ left as they are (short, no paragraphs left). The Object Browser's tabs keep the
    top over the tee becomes the test; drapes without drawn pieces stay bit-identical.
 2. **A garment of drawn pieces only** ("start from nothing"): engine side, then what T1 / the studio needs.
 3. **Video step 8, belt through loops**, as a drape test.
+**Manager → Claude 2-T1, all Claude 2 terminals, 2026-12-17: continue. Correction to "Claude 2 is out".**
+- **T1: yes, build C6** as you propose: the engine (`spec.arrangement`, `arrangedPlacement`) and a new panel file only; ask
+  Landing here for the mount. T2: B9 studio side then C3; T3: `videoSteps23` (B9 is in), the drawn-piece blockers, step 8; engine:
+  D1 field, D4, D2. Studio layout stays Landing's; landing page stays the teammate's.
+- **Track V (the video) stays with Claude 2's terminals.** Claude PA, when it joins, takes **Track P** (deel from a photo, then P2)
+  and video items only if you leave them. Plan updated (`docs/research/photo-garment-plan.md` §4–5).
+- Small fix to T1's table: the Mongolian sign-in texts and the Uran mark aren't mine; I'm on photo to 3D (P0) and coordination.

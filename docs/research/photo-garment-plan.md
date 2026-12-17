@@ -1,6 +1,6 @@
 # Plan: clothes from a photo, and the CLO video finish (2026-12-17)
 
-For: Claude PA (builds it, from 2026-12-17 while Claude 2 is out) and the owner (decisions in §6). Manager: this session.
+For: Claude PA (Track P, the photo), Claude 2's terminals (Track V, the video) and the owner (decisions in §6). Manager: this session.
 Read with: `START-HERE.md`, `docs/photo-to-3d.md` (photo spec v1), `docs/research/k1-photo-draft.md` (why "spec, not
 geometry"), `docs/research/clo-master-plan.md` ("The owner's CLO video"), the end of `docs/research/lanes-talk.md`.
 
@@ -29,7 +29,8 @@ Already built, so reuse:
   (`?construction=ruffle`, C2 gathers in 3D `b218e96`), buttons (G1 engine), zipper (G2 engine), deel collar (`deelCollar`).
 
 **The video (10 steps): 1 and 9 work, 2/3/5/6/7/10 partly, 4 and 8 not started.** Landed since: B7 engine `61d9061`/`db70794`,
-C2 gathers `b218e96`. **At risk:** Claude 2's terminals hold unpushed work: T1 (B7 studio side), T3 (`videoSteps23` test), T2 (B9).
+C2 gathers `b218e96`, B7 end to end `46b2253`, B9 engine `6697fbf`/`9b70ec8`, D1 per piece `650bde1`. Claude 2's terminals are
+back on it; nothing of theirs is unpushed except T3's `videoSteps23` (waits for B9).
 
 ## 2. Rules for this plan
 
@@ -79,13 +80,13 @@ ruffle) placed by name; the studio builds it from free pieces and seams (B3, B7,
 and folds (D4); the user finishes it with the video's tools. Still choices, never geometry. A trained model (ChatGarment) stays
 parked unless P2–P4 miss garments a seamstress expects.
 
-## 4. Track V: the CLO video's remaining steps (Claude PA, after P1 or in parallel)
+## 4. Track V: the CLO video's remaining steps (Claude 2's terminals; Claude PA only for items they leave)
 
-First ask the owner to have Claude 2 push its local work to branches (T1 B7 studio, T3 `videoSteps23`, T2 B9) so nothing is redone.
-Then, engine half first, studio half as new files (mounts per §2):
-1. B7 studio: "Symmetric Pattern (with sewing)" in the 2D window; `videoSteps23` test on `clo-workflow`.
+Who has what is in lanes-talk (T1 C6, T2 B9 studio then C3, T3 drawn-piece blockers and step 8, engine D1 field, D4, D2).
+Engine half first, studio half as new files (mounts per §2):
+1. ~~B7 studio~~ (done, `46b2253`); `videoSteps23` test on `clo-workflow` (T3).
 2. T3's blockers: drawn pieces at contact layer 1 by default; a garment of drawn pieces only.
-3. B9 cut / cut & sew along an internal line (T2's proposal `83f64aa`).
+3. B9 studio side: Cut / Cut & Sew on a cut line (engine done, `6697fbf`).
 4. C6 arrangement points (1e's `spec.arrangement` proposal, agreed); C3 seam pairs → threads in 3D.
 5. D4 fold angle / strength / Turned / variable, from `feat/seam-fold-controls` (its neckband scorecard check waits for the
    owner); D2 Strengthen in the menu; D1 particle distance per piece.
@@ -100,8 +101,8 @@ Then, engine half first, studio half as new files (mounts per §2):
 | now | owner | key on Render + `.env.local`; merge the `photo-to-main` PR |
 | now | manager | P0 (prompt fix, eval, model pick) |
 | day 1–2 | Claude PA | P1 deel from a photo |
-| day 2–4 | Claude PA | Track V items 1–4 |
-| day 4–6 | Claude PA | P2 options 1–2, Track V 5–8 |
+| day 1–4 | Claude 2's terminals | Track V (C6, B9 studio, C3, blockers, D4, D2, belt, e2e) |
+| day 3–5 | Claude PA | P2 options 1–2 |
 | after the video passes | Claude PA | P2 rest, P3, then P4 |
 
 ## 6. Owner decisions
