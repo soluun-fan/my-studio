@@ -29,7 +29,7 @@ import FittingStatus from "./FittingStatus";
 import Garment3DToolbar from "./Garment3DToolbar";
 import FitMapPicker from "./FitMapPicker";
 import ViewerLoading from "./ViewerLoading";
-import ViewerToolStrip from "./ViewerToolStrip"; import PieceMovePanel from "./PieceMovePanel"; import { usePieceMover } from "../_features/usePieceMover";
+import ViewerToolStrip from "./ViewerToolStrip"; import StillDialog from "./StillDialog"; import { useStillRender } from "../_features/useStillRender"; import PieceMovePanel from "./PieceMovePanel"; import { usePieceMover } from "../_features/usePieceMover";
 import UnderGarmentPicker from "./UnderGarmentPicker";
 import PenPanel from "./PenPanel";
 import ViewerNotices from "./ViewerNotices";
@@ -76,7 +76,7 @@ export default function GarmentPanel({ spec, dye, material, mannequin, look = "s
   const reading = fitMap && read?.on === scene.garment ? read.reading : null;
   const isDetail = camera.view === "detail" && !selection.isExploded;
   const name = t.studio.customize.kinds[garmentKind(spec)];
-  const capture = useViewCapture();
+  const capture = useViewCapture(), still = useStillRender(name, scene.garment !== null || live.isOn);
   const toggleDetail = () => {
     if (selection.isExploded) selection.toggleExploded();
     camera.showView(isDetail ? "front" : "detail");
@@ -119,7 +119,7 @@ export default function GarmentPanel({ spec, dye, material, mannequin, look = "s
           onRead={(taken) => setRead({ on: scene.garment, reading: taken })}
           selectedPieces={selection.selectedPieces} seamPick={selection.pickSeam && { picked: selection.pickedSeam ?? null, onPick: selection.pickSeam }}
           onPick={tape.isOn ? () => undefined : selection.clickGarmentPiece}
-          pictureAsk={capture.count}
+          pictureAsk={capture.count} still={{ asked: still.asked, onTaken: still.taken }}
           onPicture={(taken) => (taken ? downloadFile(taken, garmentFileName(name, "png"), "image/png") : capture.fail())}
           isFilming={capture.isFilming}
           onFilmed={(video, type) => {
@@ -137,6 +137,7 @@ export default function GarmentPanel({ spec, dye, material, mannequin, look = "s
       <ViewerToolStrip view={camera.view} onView={camera.showView} isLive={live.isOn} isDetail={isDetail} onToggleDetail={toggleDetail} isExploded={selection.isExploded} onToggleExploded={selection.toggleExploded} />
       {isTop && !live.isManual && <UnderGarmentPicker value={underKind} onChange={setUnderKind} />}
       {pen.isOn && <PenPanel pen={pen} />}{mover.isOn && <PieceMovePanel hasPiece={mover.hasPiece} isMoved={mover.isMoved} step={mover.step} onNudge={mover.nudge} onReset={mover.reset} />}
+      {still.isOpen && <StillDialog isRendering={still.asked !== null} hasFailed={still.hasFailed} onRender={still.render} onClose={still.close} />}
       <FitMapPicker map={fitMap} reading={reading} isLive={live.isOn} onChange={setFitMap} />
       <EaseWindow spec={spec} mannequin={mannequin} garment={garment} body={scene.body} />{saved && <div className="contents md:hidden"><GarmentDownloads garment={saved} dye={dye} name={name} hasFailed={capture.hasFailed} isFilming={capture.isFilming} isLow={isTop} onPicture={capture.ask} onFilm={capture.film} onObj={() => savers?.obj()} /></div>}
       </div>

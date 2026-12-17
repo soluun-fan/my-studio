@@ -29,6 +29,7 @@ import type { workbenchText } from "@/lib/i18n/en/workbenchText";
 import type { accountText } from "@/lib/i18n/en/accountText";
 import type { trimsText } from "@/lib/i18n/en/trimsText";
 import type { buttonsText } from "@/lib/i18n/en/buttonsText";
+import type { stillText } from "@/lib/i18n/en/stillText";
 import type { arrangementText } from "@/lib/i18n/en/arrangementText";
 import type { stepsText } from "@/lib/i18n/en/stepsText";
 
@@ -66,6 +67,7 @@ export type Dictionary = {
   account: typeof accountText;
   trims: typeof trimsText;
   buttons: typeof buttonsText;
+  still: typeof stillText;
   arrangement: typeof arrangementText;
   steps: typeof stepsText;
 };
