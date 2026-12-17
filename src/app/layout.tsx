@@ -3,6 +3,7 @@ import { enUS } from "@clerk/localizations";
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import { SITE } from "@/config/site";
+import { AUTH_PATHS } from "@/lib/auth/authPaths";
 import { clerkAppearance } from "@/lib/auth/clerkAppearance";
 import { clerkMongolian } from "@/lib/auth/clerkMongolian";
 import { isClerkConfigured } from "@/lib/auth/isClerkConfigured";
@@ -24,6 +25,11 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       <body className="font-sans antialiased">{children}</body>
     </html>
   );
-  // Optional accounts (Clerk, when its key is set), its windows in the site's language.
-  return isClerkConfigured ? <ClerkProvider appearance={clerkAppearance} localization={locale === "mn" ? clerkMongolian : enUS}>{page}</ClerkProvider> : page;
+  // Accounts (Clerk, when its key is set), its windows in the site's language; the studio needs one (see `proxy.ts`).
+  if (!isClerkConfigured) return page;
+  return (
+    <ClerkProvider appearance={clerkAppearance} localization={locale === "mn" ? clerkMongolian : enUS} signInUrl={AUTH_PATHS.signIn} signUpUrl={AUTH_PATHS.signUp}>
+      {page}
+    </ClerkProvider>
+  );
 }
