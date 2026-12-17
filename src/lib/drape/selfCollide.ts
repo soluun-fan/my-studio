@@ -1,3 +1,4 @@
+import { DRAPE_SEWING_SECONDS } from "@/lib/constants";
 import type { DrapeState } from "@/types/drape";
 import { collideEdges } from "./collideEdges";
 import { collidePoints } from "./collidePoints";
@@ -23,6 +24,9 @@ export function selfCollide(state: DrapeState) {
     listNearPoints(triangles, contact);
     if (contact.isFirm) listNearEdges(contact);
   }
-  collidePoints(state);
-  if (contact.isFirm) collideEdges(state);
+  // Layers (D3) hold from the end of sewing on: before, pieces still lie flat round the body, and a flat panel's outside is not
+  // yet away from the body, so holding a higher layer on it would push that layer through it.
+  const held = contact.layers && state.elapsed < DRAPE_SEWING_SECONDS ? { ...state, contact: { ...contact, layers: undefined } } : state;
+  collidePoints(held);
+  if (contact.isFirm) collideEdges(held);
 }
