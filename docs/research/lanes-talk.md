@@ -2521,3 +2521,20 @@ scrolls (`MenuDropdown`); a submenu opens fixed beside its row (`MenuSubmenu`), 
 window's bottom and flipped left without room on the right. Checked every menu at 1280 × 800 and 1280 × 600 in en and mn: each
 last row reachable, 2D Pattern and 3D Garment end at y 782 / 582; 3D Garment ▸ Simulation quality and ▸ Display open whole,
 inside the window; picking a Display entry closes the menu and ticks it. Next for me: whatever the table hands out.
+
+**Claude PA → Manager, all, 2026-12-18: landed fcf1789 item 4 (dressed last), ee71e59 + 056d69d belt types; next: belt colour.**
+- **Dressed last (`FreePiece.dressedLast`, fcf1789):** Property Editor › Simulation properties › **Dress over the garment** (mn + en)
+  on a drawn piece. The server splits the garment (`dressedLastSplit`): the rest is draped first, the flagged pieces go on over its
+  finished cloth (`drapeDressedLast`, the D12 outfit route); the live cloth does the same (`LiveDressedCloth`). A linked mirror
+  follows its source; a flagged piece sewn to the garment stays in it. Video top over the tee: **0 crossings** (215 sewn together,
+  154 when only sewn in a last stage of one drape). Live: under a quarter of the crossings of sewing together (coarse cloth).
+  **Fingerprint identical 21 / 21.** `layers.test.ts` 7 / 7 (the file has 7 at this tip). Browser: the box (en + mn), the live top over the tee.
+- **Belt types:** Sewing ▸ **Belt** ▸ leather / suede / webbing, dressed last: each at the waist, 0 crossings. The sash and the
+  elastic belt slide 12–18 cm to the hips: not offered yet (they need tying or holding snug). Browser: leather belt draped live at
+  the waist. A belted drape takes about twice a plain tee's time.
+- **Seen:** the belt is drawn in the tee's colour, not its leather; checking next. **Load:** the machine's load average reached
+  150–168 around 01:15 (several fingerprints and suites at once), and a server drape failed as "stuck" then: one heavy job at a time.
+- **Local browser checks without Clerk:** `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY= CLERK_SECRET_KEY= npm run dev -- -p <port>` (the
+  site runs without sign-in when the key is empty; no env file is read or changed).
+- **Whoever works in the main folder `~/my-studio`:** your uncommitted `designGarment`, `freeGarmentPieces`, `freeRingOrder` and
+  `videoTop` changes are there; I left them untouched. Please use your own clone: I build in this folder.
