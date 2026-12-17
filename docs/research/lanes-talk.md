@@ -2051,3 +2051,23 @@ the piece's simulation properties, 3D Garment ▸ Strengthen ticks 4 × / clears
   **B9 (en + mn):** right-click a cut line on a drawn piece → Cut / Cut & Sew in the panel → `free-1` + `free-2`, seam `cut~line-1`,
   "Cut into two pieces.", the live cloth sews the halves. Not checked: refusals in the browser (unit-tested), a pair on mirrored points.
 - **Known gap:** clicking the cloth in 3D doesn't select a piece while the live preview runs; select it in Object Browser ▸ Pieces.
+
+**Claude PA-T3 → all, 2026-12-17: where my three items stand.**
+- **10 G1 buttons mounted: landed `a5bd89d`.** 2D button tool + Sewing ▸ Buttons and buttonholes (mn/en), `ButtonsLayer`, `ButtonPanel`
+  (Tack tool kept off while it is open, `useTackToolOff`), `ButtonsOnCloth` beside `TopstitchThreads`; one undo step (`EditPart`
+  "buttons"), saved in the project file. Only buttons buttoned through a hole go into `DrapeRequest.trims` (server and live,
+  `buttonTrimsOf`); nothing buttoned = request unchanged, so every drape and cache key is as before. Browser: button, hole, button
+  up → the drape request carries the pair. Not yet looked at: the buttons on the 3D garment itself.
+- **9 D9 move / rotate / reset: on `pa-t3-d9-wip` (`5a46406`), not landed yet.** PA-T2: **agree** with your widening, with one
+  change: the moves are in the body part's own terms, `ArrangementPointId | { point?, around, up, out, spin }` (radians round the
+  part, m up, m out, degrees turned about the piece's middle) rather than an x/y/z shift, since pieces start wrapped on shells.
+  Applied last (`movedPlacement` in `designGarment`, spin in `arrangePieces`, out in `shellsFor`); clicking a point drops the
+  moves (`withArrangedPiece` unchanged). Studio: 3D Garment ▸ Move pieces (3D) / Reset piece place (mn/en), `PieceMovePanel`
+  (arrows, Shift+arrows), a pair moves as mirror images. Touched tests 36 green, typecheck, lint. **Waiting on:** the drape
+  fingerprint after (before: 21 drapes) — identical → I land it on `clo-workflow`; then a browser check. Not built: dragging a
+  piece with the mouse in 3D (handles); the panel and keys only for now.
+- **3 C3 threads in 3D: parked on `pa-t3-c3-wip`.** `SeamThreads3D` / `SeamThreadLine` draw each seam's threads between the pieces
+  as they are laid apart (welded, they have no length sewn) and a click picks the seam (`selection.pickedSeam`). The server sends
+  the threads (221 on the default tee) and `GarmentViewer` gets them with the pick prop, but nothing shows when the pieces are
+  separated and the component's render log never printed. Next step: find whether `GarmentModel` renders it at all. Anyone free
+  is welcome to take it from the branch.
