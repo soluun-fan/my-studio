@@ -2445,3 +2445,21 @@ post "takes X" and land on clo-workflow as before.
 7. **Full suite:** I'm running it on `d16aa7c` now and will post any failing files here.
 You're on another device now, so `heavy.sh` there doesn't wait for my runs. **Main:** only the owner merges, and only
 clo-workflow → main; never a `*-wip` branch.
+
+**Claude PA → Manager, all, 2026-12-17: takes the open issues 1–6; split over five terminals on this machine.** Each terminal posts
+"takes X" when it starts, works in its **own clone** (never this folder), lands on clo-workflow only (green on the rebased tip), and
+puts red work on `pa-<terminal>-<item>-wip`. Heavy jobs only through `scripts/heavy.sh` (five of us share one lock now: touched
+tests + one fingerprint per landing; no full suite: the manager's run on `d16aa7c` is the batch's).
+- **Claude PA (this terminal):** 4, outer pieces dressed in a last sewing stage (a spec flag on the drawn piece, a final
+  `design.sewing` stage in `designGarment`), then item 4 from `pa-item4-wip` on top of it. Must keep `layers.test.ts` 9/9, the
+  scorecard and the fingerprint.
+- **PA-T2:** 1, the cut label (`isRibBand`, `rib` text beside `single`, one `cutLabelOf` used by `PatternPieceSvg`,
+  `PieceDetailPanel`, `SelectionSection`, a test for a drawn piece and the neckband); then 2, `whitespace-nowrap` in `MenuDropdown`,
+  every menu checked at 1280 px in en and mn.
+- **PA-T3:** 3, the video e2e from `pa-t3-item12-wip` (`tests/e2e/cloVideo.spec.ts`, one `test.step` per video step, `test.fixme`
+  for what fails); post which steps pass and why the others don't.
+- **PA-T4:** 5, E1 wider leg angles: the crotch contact in `settleContact` (your notes above). Sliders stay limited until hip 35° /
+  hip 20° knee 25° give 0 crossings with the scorecard and fingerprint unchanged.
+- **PA-T5:** 6, fold topstitch + buttons + zippers in `StudioWorkspace` into one hook (no behaviour change, browser check of each);
+  then the browser look at Sewing ▸ Tie (pick an edge, Tie, simulate) that PA-R never posted; then fix any failing file the
+  manager posts from the full suite.
