@@ -23,7 +23,7 @@ export default function MenuSubmenu({ item, onChoose }: MenuSubmenuProps) {
         className={`flex h-7 w-full items-center gap-2 px-2.5 text-left text-[12.5px] text-ink hover:bg-surface-3 ${isOpen ? "bg-surface-3" : ""}`}
       >
         <span className="w-4" />
-        <span className="flex-1">{item.label}</span>
+        <span className="flex-1 whitespace-nowrap">{item.label}</span>
         <ChevronRight className="size-3.5 text-ink-3" aria-hidden />
       </button>
       {isOpen && (

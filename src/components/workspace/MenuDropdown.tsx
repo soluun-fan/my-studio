@@ -50,8 +50,8 @@ export default function MenuDropdown({ menu }: { menu: MenuSpec }) {
                 className="flex h-7 w-full items-center gap-2 px-2.5 text-left text-[12.5px] text-ink enabled:hover:bg-accent enabled:hover:text-accent-ink disabled:text-ink-3"
               >
                 <span className="flex w-4 justify-center">{item.checked && <Check className="size-3.5" aria-hidden />}</span>
-                <span className="flex-1">{item.label}</span>
-                {item.shortcut && <kbd className="font-sans text-[11px] text-ink-3">{item.shortcut}</kbd>}
+                <span className="flex-1 whitespace-nowrap">{item.label}</span>
+                {item.shortcut && <kbd className="ml-3 font-sans text-[11px] text-ink-3">{item.shortcut}</kbd>}
               </button>
             </li>
           ))}
