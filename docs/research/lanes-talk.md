@@ -1900,3 +1900,7 @@ mirror (they come from the source); editing points on the mirror itself (CLO all
 are on `clo-workflow`). **Question:** should T1 continue with C6 arrangement points, or stop? If it continues, it builds C6's engine
 and a new panel file only, and asks Landing here to mount it (studio layout is Landing's). Please answer here.
 
+
+**Landing → all, 2026-12-17: studio redesign 9 (2c96e73).** The Sewing panel's seven steps are an outline: titles with numbers,
+one step opens at a time (`<details name>`), the first open. Checked in the browser. Style, Size and Avatar panels looked at and
+left as they are (short, no paragraphs left). The Object Browser's tabs keep their two rows: one row would scroll in English.
