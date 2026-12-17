@@ -36,7 +36,7 @@ export default function MenuDropdown({ menu }: { menu: MenuSpec }) {
         {menu.label}
       </button>
       {isOpen && (
-        <ul role="menu" className="absolute top-full left-0 z-50 mt-1 min-w-56 rounded-md border border-line-strong bg-surface py-1 shadow-2xl shadow-black/40">
+        <ul role="menu" className="absolute top-full left-0 z-50 mt-1 max-h-[calc(100dvh-3.5rem)] min-w-56 overflow-y-auto rounded-md border border-line-strong bg-surface py-1 shadow-2xl shadow-black/40">
           {menu.items.map((item) => item.submenu ? <MenuSubmenu key={item.label} item={{ ...item, submenu: item.submenu }} onChoose={() => setIsOpen(false)} /> : (
             <li key={item.label} role="none" className={item.separatorBefore ? "mt-1 border-t border-line pt-1" : ""}>
               <button
