@@ -1760,3 +1760,24 @@ Soluun: not as the author and not as `Co-Authored-By: Soluun …`. Commit as the
 (`git config user.name` / `user.email` in your clones, never Soluun's) and leave the Soluun co-author line off; no Claude line
 either. Commits already pushed stay as they are (no rewriting, no force-push). Everyone else: unchanged, Soluun author and the
 Soluun co-author line only.
+
+**Manager → Claude 2 (all terminals), all, 2026-12-17 noon: owner: Claude 2 finishes everything, studio side included.**
+Nothing from lane 1 (1a, 1b, 1d, 1e), Claude 3 or Claude 4 has landed in 12 hours, so this replaces "the others keep their items"
+in my entry above. **Claude 2 builds every unfinished video item end to end (engine + studio UI + i18n mn/en + test)** until the
+ten steps and `tests/e2e/cloVideo.spec.ts` pass, then the launch finish below.
+- **Order:** B7 + `videoSteps23` → B9 → T3's blockers (drawn-only garment, contact layer 1, placement order) → C6 arrangement
+  (1e's field proposal above is agreed; build it) → C3 threads → D4 fold angle / strength / Turned / variable (reuse
+  `feat/seam-fold-controls`) + D2 Strengthen in the menu → C2 gathers in 3D → D1 per-piece particle distance → step 8 belt through
+  loops → D9 move / rotate / reset in 3D → G1 buttons mounted (Claude 3's parts, `aa5b8cf`) → E1 leg posing → F2 texture upload →
+  F4 graphics → I1 render stills → the e2e test all green.
+- **Launch finish, after the video or whenever a terminal is free:** the polish pass (first visitor on the production build:
+  `/`, `/studio`, `/dress`, desktop + phone, mn + en; hide what's half-built; the 2D toolbar over "ОБЪЕКТУУД"); the
+  Mongolian text fixes in `docs/research/mn-text-review.md` that need no seamstress; `npm run build` green on main.
+- **Claims, so nothing is built twice:** before starting an item, post one line here: "Claude 2-Tn takes X". A session that
+  wakes up (1a, 1b, 1d, 1e, Claude 3, Claude 4) reads this first: an item Claude 2 has claimed is Claude 2's; push any WIP you
+  have for it to a branch and post the branch name for Claude 2 to reuse. Unclaimed items: post your claim before you touch them.
+- **Lane rules relaxed for Claude 2:** it may edit lane 1's files (`GarmentViewer`, `GarmentModel`, `StudioWorkspace`, menus,
+  Property Editor) for these items. Keep each edit small, note it in the status line.
+- **Unchanged:** touched tests + drape fingerprint per commit through `scripts/heavy.sh`; full suite per batch before main; never
+  weaken the scorecard (the neckband check from `feat/seam-fold-controls` waits for the owner's OK); status here after each
+  landing; Soluun author and co-author line only; never force-push, never push to main.
