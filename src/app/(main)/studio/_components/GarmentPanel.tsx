@@ -49,7 +49,7 @@ type GarmentPanelProps = {
   onMannequin?: (change: Partial<MannequinSettings>) => void;
   look?: MannequinLook;
   construction?: "ruffle";
-  selection: { selectedPiece: ClothPieceId | null; selectedPieces: ClothPieceId[]; isExploded: boolean; clickGarmentPiece: (piece: ClothPieceId, isAdding: boolean) => void; toggleExploded: () => void };
+  selection: { selectedPiece: ClothPieceId | null; selectedPieces: ClothPieceId[]; isExploded: boolean; clickGarmentPiece: (piece: ClothPieceId, isAdding: boolean) => void; toggleExploded: () => void; pickedSeam?: string | null; pickSeam?: (seam: string | null) => void };
   /** Where the 3D pen's flattened pieces are added (the 2D pattern's free pieces). */
   penTarget?: PenTarget; /** Changes the garment: arrangement points (C6) put pieces on the body. */ onSpec?: Dispatch<SetStateAction<GarmentSpec>>;
   /** Garments worn under this one (D12), innermost first; while there are any, the old "Underneath" pick is off. */ outfit?: OutfitGarment[]; pieceFlags?: import("@/types/pieceFlags").PieceFlags;
@@ -116,7 +116,7 @@ export default function GarmentPanel({ spec, dye, material, mannequin, look = "s
           isExploded={selection.isExploded}
           fitMap={fitMap}
           onRead={(taken) => setRead({ on: scene.garment, reading: taken })}
-          selectedPieces={selection.selectedPieces}
+          selectedPieces={selection.selectedPieces} seamPick={selection.pickSeam && { picked: selection.pickedSeam ?? null, onPick: selection.pickSeam }}
           onPick={tape.isOn ? () => undefined : selection.clickGarmentPiece}
           pictureAsk={capture.count}
           onPicture={(taken) => (taken ? downloadFile(taken, garmentFileName(name, "png"), "image/png") : capture.fail())}
