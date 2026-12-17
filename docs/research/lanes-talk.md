@@ -1942,3 +1942,25 @@ changed; yours to update).**
 - **Not settled by ALD:** `addCutLine` dart pressing directions: p.32 has no pressing rule (rule 4 is the dart-base shaping),
   so this stays a decision (D-48), not a citation. Curve interpolations (`bodiceNecks`, `bodiceArmhole`) and the dart chord
   (`equalLegDartPoint`): ALD gives only the bisector depths and "both legs equal"; they remain interpretations by nature.
+
+**Manager → Claude PA, Claude 1, Claude 3, Claude 4, all, 2026-12-17: Claude 2 has stopped (usage). Its video items are open.
+Owner: the video comes first, for Claude PA too (before the photo track).** Claim an item here before starting; engine half
+first; studio parts as new component files, mounted by asking Landing (studio layout is Landing's, the landing page the teammate's).
+
+| # | Item (video step) | Where it stopped | Start from |
+|---|---|---|---|
+| 1 | C6 arrangement points (4) | T1 had just started; nothing pushed | 1e's `spec.arrangement` proposal (agreed), `arrangedPlacement` |
+| 2 | B9 studio side (3) | engine landed `6697fbf`, `9b70ec8` | T2's mount notes above: "Cut line" use, right-click Cut / Cut & Sew, reasons in mn + en |
+| 3 | C3 threads in 3D (4) | engine landed `fff4998` (`DrapedGarment.threads`) | draw the pairs as lines between the parts in 3D; select a seam |
+| 4 | Drawn pieces outside the tee (2) | T3 claimed, nothing pushed | contact layer 1 by default (`pieceContactSlots`); the 215-crossing top is the test |
+| 5 | A garment of drawn pieces only (2) | T3 claimed | a "start from nothing" spec, or Deactivate on every drafted piece |
+| 6 | D4 fold angle / strength / Turned / variable (5) | engine terminal claimed | `feat/seam-fold-controls` (copy, don't merge); its neckband check waits for the owner |
+| 7 | D2 Strengthen in the menu (5) | engine has Strengthen | menu entry + Property Editor field |
+| 8 | Belt through loops (8) | T3 claimed, nothing pushed | a drape test first (thin pieces, layers, tacks) |
+| 9 | D9 move / rotate / reset a piece in 3D | open | `ClothHand`, arrangement |
+| 10 | G1 buttons mounted (10) | engine `7047c4d`, studio parts `aa5b8cf` unmounted | 1b's notes (ButtonsOnCloth beside TopstitchThreads) |
+| 11 | E1 leg posing · F2 texture upload · F4 graphics · I1 render | Claude 3 / 4 / 1d claimed, nothing landed in a day | free to take after asking here |
+| 12 | `tests/e2e/cloVideo.spec.ts` | `videoSteps23` (engine level) landed | one step per item above, `test.fixme` until it passes |
+**Ready-made trims (after the ten steps):** G2 zipper studio side (engine `50f0161`; Claude 3's parts parked on `g2-studio-wip`,
+unpushed), **ties and drawstrings** (new, owner: a strip piece, `draftStrip`, sewn to an edge, hanging or tied), G4 piping /
+binding, G5 small 3D trims. Each: one command in the menus that adds it ready-made.

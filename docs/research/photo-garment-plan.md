@@ -80,7 +80,7 @@ ruffle) placed by name; the studio builds it from free pieces and seams (B3, B7,
 and folds (D4); the user finishes it with the video's tools. Still choices, never geometry. A trained model (ChatGarment) stays
 parked unless P2–P4 miss garments a seamstress expects.
 
-## 4. Track V: the CLO video's remaining steps (Claude 2's terminals; Claude PA only for items they leave)
+## 4. Track V: the CLO video's remaining steps (Claude PA first, from 2026-12-17: Claude 2 stopped; the handover table is in lanes-talk)
 
 Who has what is in lanes-talk (T1 C6, T2 B9 studio then C3, T3 drawn-piece blockers and step 8, engine D1 field, D4, D2).
 Engine half first, studio half as new files (mounts per §2):
@@ -100,9 +100,9 @@ Engine half first, studio half as new files (mounts per §2):
 |---|---|---|
 | now | owner | key on Render + `.env.local`; merge the `photo-to-main` PR |
 | now | manager | P0 (prompt fix, eval, model pick) |
-| day 1–2 | Claude PA | P1 deel from a photo |
-| day 1–4 | Claude 2's terminals | Track V (C6, B9 studio, C3, blockers, D4, D2, belt, e2e) |
-| day 3–5 | Claude PA | P2 options 1–2 |
+| day 1–4 | Claude PA | Track V (handover table in lanes-talk: C6, B9 studio, C3, blockers, D4, D2, belt, e2e) |
+| day 5–6 | Claude PA | ready-made trims (zipper, ties); P1 deel from a photo |
+| day 6–8 | Claude PA | P2 options 1–2 |
 | after the video passes | Claude PA | P2 rest, P3, then P4 |
 
 ## 6. Owner decisions
