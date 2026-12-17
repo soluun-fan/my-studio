@@ -77,11 +77,10 @@ export default function StudioSidebar(props: StudioSidebarProps) {
             isAnalyzing={analyzer.isAnalyzing}
             onPromptChange={analyzer.setPrompt}
             onAnalyze={analyzer.analyze}
-            onPreset={analyzer.applyPreset}
           />
         )}
         {tab === "customize" && (
-          <CustomizePanel kind={kind} onKind={props.onKind} material={props.material} onMaterial={props.onMaterial} style={spec.style} dye={props.dye} colourways={props.colourways} onChange={props.onStyle} onDye={props.onDye} />
+          <CustomizePanel kind={kind} onKind={props.onKind} style={spec.style} dye={props.dye} onChange={props.onStyle} onDye={props.onDye} />
         )}
         {tab === "measure" && <MeasurePanel kind={kind} measurements={spec.measurements} wearer={props.wearer} onChange={props.onMeasurement} onOpenDialog={props.onOpenMeasureDialog} onSizeToAvatar={fitsAvatar ? undefined : () => props.onSizeToAvatar(girths)} />}
         {tab === "avatar" && <AvatarPanel spec={spec} needsLegs={kind === "pants"} mannequin={props.mannequin} girths={girths} look={props.look} onChange={props.onMannequin} onLook={props.onLook} onReset={props.onResetAvatar} />}

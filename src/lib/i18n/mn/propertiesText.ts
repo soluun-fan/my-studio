@@ -8,6 +8,7 @@ export const propertiesText: Dictionary["properties"] = {
   bands: "Резин (зах, ханцуйн амсар)",
   editor: "Шинж чанар",
   preset: "Даавууны төрөл",
+  advanced: "Нарийн тохиргоо",
   physics: "Физик шинж",
   tuned: "Өөрчилсөн",
   reset: "Анхны утга руу",

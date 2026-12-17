@@ -11,7 +11,8 @@ type PromptAnalyzerProps = {
   isAnalyzing: boolean;
   onPromptChange: (value: string) => void;
   onAnalyze: () => void;
-  onPreset: (spec: GarmentSpec, prompt: string) => void;
+  /** Ready-made styles to start from; left out where the Library already offers them. */
+  onPreset?: (spec: GarmentSpec, prompt: string) => void;
 };
 
 export default function PromptAnalyzer(props: PromptAnalyzerProps) {
@@ -48,7 +49,7 @@ export default function PromptAnalyzer(props: PromptAnalyzerProps) {
         </div>
         {tags.length > 0 && <PromptTags tags={tags} />}
       </PanelSection>
-      <PanelSection title={t.presets}>
+      {onPreset && <PanelSection title={t.presets}>
         <div className="space-y-2">
           {STYLE_PRESETS.map((preset) => (
             <button
@@ -62,7 +63,7 @@ export default function PromptAnalyzer(props: PromptAnalyzerProps) {
             </button>
           ))}
         </div>
-      </PanelSection>
+      </PanelSection>}
     </>
   );
 }

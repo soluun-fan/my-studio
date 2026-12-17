@@ -79,7 +79,7 @@ export default function PropertyEditor({ browser, selection, material, dye, tuni
   const tabs = [
     { id: "garments", label: b.tabs.garments, content: browser?.garments ?? null }, { id: "fabrics", label: b.tabs.fabrics, content: fabrics },
     { id: "pieces", label: b.tabs.pieces, content: browser?.pieces ?? null }, { id: "colourways", label: b.tabs.colourways, content: browser?.colourways ?? null },
-    { id: "trims", label: b.tabs.trims, ...later }, browser?.sewing ? { id: "sewing", label: b.tabs.sewing, content: browser.sewing } : { id: "sewing", label: b.tabs.sewing, ...later },
+    browser?.sewing ? { id: "sewing", label: b.tabs.sewing, content: browser.sewing } : { id: "sewing", label: b.tabs.sewing, ...later },
   ];
   return (
     <aside aria-label={p.label} className="flex min-h-0 flex-col overflow-y-auto border-l border-line bg-surface">
@@ -96,15 +96,19 @@ export default function PropertyEditor({ browser, selection, material, dye, tuni
             <p className="text-[11px] text-ink-3">{p.preset}</p>
             <FabricLibrary value={material} dye={dye} onChange={onMaterial} />
           </div>
+        </div>
+      </PanelSection>
+      {/* The fabric's physics, contact and render look: for those who tune cloth, folded away until asked for. */}
+      <PanelSection title={p.advanced} meta={tuning ? p.tuned : undefined} defaultOpen={false}>
+        <div className="space-y-4">
           <div className="space-y-3">
             <div className="flex items-center justify-between">
-              <p className="text-[11px] font-semibold tracking-[0.08em] text-ink-2 uppercase">{p.physics}</p>
+              <p className="text-[11px] font-semibold tracking-[0.08em] text-ink-2 uppercase" title={p.hint}>{p.physics}</p>
               {tuning && <button type="button" onClick={onReset} className="text-[12px] text-accent-strong hover:underline">{p.reset}</button>}
             </div>
             {PROPERTIES.map((key) => (
               <FabricPropertySlider key={key} property={key} label={p.names[key]} value={tuning?.[key] ?? preset[key]} isEdited={tuning?.[key] !== undefined} onChange={(value) => onProperty(key, value)} />
             ))}
-            <p className="text-[11px] leading-relaxed text-ink-3">{p.hint}</p>
           </div>
           <FabricContactSection preset={preset} tuning={tuning} onChange={onProperty} />
           <FabricLookSection look={fabricLookOfPreset(preset, looks.all[material])} isEdited={Boolean(looks.all[material])} onChange={looks.onChange} onReset={looks.onReset} />
