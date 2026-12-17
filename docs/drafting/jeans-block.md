@@ -58,4 +58,25 @@ Waistband: measure the new waistline; 14–15 = 2 × band depth; 15–16 = new w
 ## Notes
 
 - The p.13 jeans bottom width runs 18–21 over sizes 6–26; it is a garment measurement, not a body one.
-- Men's jeans come from ALDM (Menswear), not this block.
+- Men's jeans come from ALDM (Menswear), not this block: see below.
+
+## Men's basic jeans blocks (ALDM ch.3 "The basic jeans blocks", ebook PDF p.78–82)
+
+Close fit; **(easier fit, wider leg)** in brackets; both straight leg. The waistband top sits about 2 below the trouser waist
+position, so the draft uses the **trouser waist** (90). Inputs (chest 100 figure): trouser waist 90, seat 102, body rise 28.1,
+inside leg 80, jeans bottom width 22.6, band depth 4. ALDM blocks include 1 cm seam allowance.
+
+| Step | Rule |
+|---|---|
+| 0–1 | body rise − 5.5 (− 4.5); across. 1–2 = inside leg + 2; across. 1–3 = (1–2)/2 + 5 (knee). 1–4 = body rise/4 + 1 (seat line). |
+| 1–5 | seat/8 + 0.5 (+ 1); up to 6 (seat) and 7 (waist). 6–8 = seat/4 + 2 (+ 3). 5–9 = seat/16 − 0.5 (+ 0.5). 7–10 = 1.5. |
+| Front fork | 10–6, then 6–9 through a point 3.5 from 5. 10–11 = trouser waist/4 + 2.5. |
+| Legs | 2–12 and 2–13 = bottom width/2 (+ 1) each; square up to 14 and 15 on the knee line. Side 11, 8, 14, 12 (8–11 out 0.2; close fit only: 8–14 in 0.5). Inside leg 9, 15, 13 (9–15 in 1). |
+| Back | 5–16 = (1–5)/4; up to 17 and 18. 19 midway 16–18. 18–20 = 2; 20–21 = 1. 9–22 = (5–9)/2 + 0.5 (+ 1); 22–23 = 0.5. Fork 21–19, then 19–23 through a point 5 from 16. |
+| Waist, dart | 21–24 = trouser waist/4 + 3.5. 25 midway 21–24; square down; dart 5 long × 1 wide. |
+| Back legs | 17–26 = seat/4 + 3 (+ 4). 12–27, 13–28, 14–29, 15–30 = 2 each. Side 24, 26, 29, 27 (close fit only: 26–29 in 0.75). Inside leg 23, 30, 28 (23–30 in 1.5). |
+| Completion | Front: 10–A = 1, join A–11. Back: cut the seat line to 26 and open a 3.5 (5) wedge at the fork line; B–C = 1.5; new fork. Redraw the side seam smoothly from the waist to 12 below the crutch line. |
+
+**Jeans adaptation (ref. 3):** front pocket line A–B and bag; fly piece 19 × 6; front traced along the pocket line (+2 allowance);
+side piece + 5 from A–B; pocket bags 1 and 2; back yoke (dart extended to the yoke edge and closed there); back pocket (+2 top);
+hems 3; waistband double cloth, trouser waist + 2 ease, 8 wide, + 4 overlap.
