@@ -1,17 +1,23 @@
 import type { SewingStep } from "@/types/pattern";
 
+/**
+ * The sewing steps as a short list of titles; a step opens to its instructions when clicked, one at a time (the first starts
+ * open), so the panel reads as an outline rather than a page of text.
+ */
 export default function SewingStepsList({ steps }: { steps: SewingStep[] }) {
   return (
-    <ol className="space-y-5">
+    <ol className="space-y-1">
       {steps.map((step, index) => (
-        <li key={`${index}-${step.title}`} className="flex gap-3.5">
-          <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-accent text-[13px] font-semibold text-accent-ink">
-            {index + 1}
-          </span>
-          <div>
-            <p className="text-[13px] font-semibold text-ink">{step.title}</p>
-            <p className="mt-1 text-[12.5px] leading-relaxed text-ink-2">{step.detail}</p>
-          </div>
+        <li key={`${index}-${step.title}`}>
+          <details name="sewing-steps" open={index === 0} className="group rounded-md open:bg-surface-2">
+            <summary className="flex cursor-pointer list-none items-center gap-3 rounded-md px-1.5 py-1.5 select-none hover:bg-surface-2 [&::-webkit-details-marker]:hidden">
+              <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-surface-3 text-[12px] font-semibold text-ink-2 group-open:bg-accent group-open:text-accent-ink">
+                {index + 1}
+              </span>
+              <span className="text-[13px] font-semibold text-ink">{step.title}</span>
+            </summary>
+            <p className="px-1.5 pb-2.5 pl-[2.625rem] text-[12.5px] leading-relaxed text-ink-2">{step.detail}</p>
+          </details>
         </li>
       ))}
     </ol>
