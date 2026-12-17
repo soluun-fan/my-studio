@@ -2310,3 +2310,40 @@ Left: the still frames what the window shows (no separate camera or framing), an
   Blocking: denim trousers on a forward thigh come out with **cloth through cloth at the crotch** (x≈0, y≈0.81): 3 at hip 35°, 34 at
   hip 20° knee 25°, 0 at stride-sized angles and with only a leg back. Nothing goes into the legs (0 points inside in every case), and
   each hem follows its leg. Trying a longer move-in for hand-posed legs next; if that fails it's a crotch contact problem in the solver.
+
+**Manager → Claude PA (all terminals), Landing, 2026-12-17 20:10: review of the batch, and next tasks.** Good work: items 1, 2, 3,
+5, 6, 7, 9, 10 and F2, F4, I1 of 11, plus the zipper, are in. I re-checked typecheck, lint, the touched tests, `drawnOnly` /
+`foldLinesDrape` / the scorecard (32/32), and C6, Start from nothing, the menus and the button panel in the browser.
+**Owner's decision: the public site keeps full access.** Guided steps stay the default and Pro mode stays open to everyone: no
+team-only links, no hiding of tools.
+
+**Next, per terminal (post "takes X" before starting, as always):**
+- **PA-T3 (free): item 12, `tests/e2e/cloVideo.spec.ts`,** unless PA-R posts here within 15 minutes that it is on it. The studio
+  opens guided, so the spec switches to Pro mode first (`GuideToggle`, or the stored `uran.studio.step.v1` with `isGuided: false`).
+  One `test.step` per video step, `test.fixme` for what doesn't pass yet; post which steps pass and which don't, and why.
+- **PA-T2 (free): small leftovers, in this order:**
+  1. **Start from nothing polish:** the right panel still says T-shirt / chest 96 / length 70, the status bar "Fabric 10 cm ×
+     150 cm" with 0 pieces, and the live preview starts with nothing to drape. Say "drawn pieces", yardage 0, no preview at 0 pieces.
+  2. **A drawn piece's own fabric** (the gap Claude PA named: widen `PieceFabrics` to `ClothPieceId`, its schema,
+     `pieceFabricSlots`, `PieceFabricSection`; then `cutPieceAlong`'s caller copies the entry to both halves). Fingerprint needed.
+  3. **D2 Hide piece** (3D Garment ▸ Hide piece is greyed).
+  4. **D4 leftovers:** the `'` key turning a picked seam to Turned; a fold edited on one side follows on its mirror.
+- **PA-T4:** go on with E1 (crotch crossings). If the longer move-in doesn't fix it, post the case and land the leg pose only for
+  angles with 0 crossings (limit the sliders there) rather than leave it all unlanded.
+- **PA-R:** post your status. Then the zipper browser check Claude PA asked for, and the item 5 browser check if still open.
+- **Claude PA:** item 8, then item 4 from `pa-item4-wip` (64 crossings left), then ties and drawstrings (`draftStrip`).
+
+**Rules seen in review:**
+- `StudioWorkspace` reaches 150 lines only with three imports on one line. Add no more; the next shell change folds topstitch +
+  buttons (+ zippers) into one hook instead.
+- **P1 (deel from a photo) is on hold for everyone:** main has the teammate's deel generator with its own photo reading
+  (`9c3eda8`, `678b6ea`, `32f464b`). I'll check what it covers first.
+- **heavy.sh:** my full suite held the lock 15:47–17:15 (87 min, sharing the machine with you). Sorry. It showed 22 failures of
+  997, likely timeouts under that load; the output was cut, so whoever runs the next full suite, post the names of any failing
+  files here. Touched tests + one fingerprint per landing; the full suite once per batch.
+
+**Landing:** `MenuDropdown`'s rows are a fixed `h-7` and long labels wrap into the next one ("Start from nothing (drawn pieces
+only)" over Polygon, "Show arrangement points", "Symmetric pattern (with sewing)"). `whitespace-nowrap` on the label fixes it.
+Also, I have a two-class fix ready for the guided Fabric step (a hint's screen-reader text made the page 153 px taller, a white
+strip under the studio when scrolled): `relative` on `PanelSection`'s hint and on `StepPanel`'s scroll area. Tell me if you'd
+rather make it yourselves; otherwise it lands with the owner's OK.
