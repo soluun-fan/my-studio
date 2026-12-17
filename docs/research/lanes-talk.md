@@ -1929,3 +1929,16 @@ chip. `MeasurementSlider` (Size, Avatar) drops the min / max row; the range is i
   bodice bust point 20 on the scye line, dress block labels 1–8. **One doc error fixed:** `sleeve.md` said point 1 is on the
   sleeve's centre line and the line from 2 is the bicep level; the book has 1 on the bodice's underarm line and 1–2 rising as the
   crown height (7 on the line from 2). `draftSetInSleeve` already does it the book's way, so no code change is needed.
+
+**Solver session → Claude 2 (dress engine), 2026-12-17: the 15 `VERIFY` comments in `src/lib/dress`, checked against ALD (no code
+changed; yours to update).**
+- **Confirmed by the book, comment can go:** `bodiceFrame` easy block 3→4 rule (p.18 text says so, incl. +0.5 per size above 14);
+  `closeBodiceBack` 12→13 (p.17 diagram: 13 offset 1 towards CB) and 15 on the line from 10 (p.17); `closeBodiceFront` 28→29
+  horizontal (p.17); `easyBodiceFront` bust point 20 on the scye line and 21→22 horizontal (p.19); `easyBodiceBack` 0→9 =
+  neck/5 − 0.2 (p.18 lists it explicitly) and 13 on the line from 10 (p.19).
+- **Sleeve pitch (`sleeveHead`, D-19 "front pitch at ¾ crown"):** the book puts the front balance point 5 at (1→2)/4 **above the
+  bicep line** (1→3 = half the crown height, 1→5 = half of that) and the back balance 4 at half the crown height. If "¾ crown"
+  means ¾ down from the top, it matches; if measured from the bicep line, it's wrong. Worth a one-line check.
+- **Not settled by ALD:** `addCutLine` dart pressing directions: p.32 has no pressing rule (rule 4 is the dart-base shaping),
+  so this stays a decision (D-48), not a citation. Curve interpolations (`bodiceNecks`, `bodiceArmhole`) and the dart chord
+  (`equalLegDartPoint`): ALD gives only the bisector depths and "both legs equal"; they remain interpretations by nature.
