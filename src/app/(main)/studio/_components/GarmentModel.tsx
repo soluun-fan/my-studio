@@ -8,6 +8,7 @@ import { fabricLookOf } from "../_features/fabricLookOf";
 import { useGarmentParts } from "../_features/useGarmentParts";
 import ExplodablePart from "./ExplodablePart";
 import GarmentPartMesh from "./GarmentPartMesh";
+import SeamThreads3D from "./SeamThreads3D";
 import TopstitchThreads from "./TopstitchThreads";
 import ButtonsOnCloth from "./ButtonsOnCloth";
 import { isFreePieceId } from "@/lib/pattern/isFreePieceId";
@@ -30,10 +31,12 @@ type GarmentModelProps = {
   flags?: PieceFlags;
   /** The studio's topstitches are drawn on it (G3): the edited garment only, not one worn under it. */
   hasTopstitch?: boolean;
+  /** The seams drawn as threads between the pieces laid apart, and the one picked (C3): the edited garment only. */
+  seamPick?: { picked: string | null; onPick: (seam: string | null) => void };
 };
 
 /** The draped garment in its fabric, with the neckband in rib and some pieces, maybe, in fabrics of their own. */
-export default function GarmentModel({ garment, cloth, rib, pieceTextures, looks, isInspecting, fitMap, isExploded, selectedPieces, onPick, onRead, flags, hasTopstitch }: GarmentModelProps) {
+export default function GarmentModel({ garment, cloth, rib, pieceTextures, looks, isInspecting, fitMap, isExploded, selectedPieces, onPick, onRead, flags, hasTopstitch, seamPick }: GarmentModelProps) {
   const parts = useGarmentParts(garment);
 
   return (
@@ -45,6 +48,7 @@ export default function GarmentModel({ garment, cloth, rib, pieceTextures, looks
           {hasTopstitch && <ButtonsOnCloth part={part} />}
         </ExplodablePart>
       ))}
+      {seamPick && <SeamThreads3D garment={garment} isExploded={isExploded} picked={seamPick.picked} onPick={seamPick.onPick} flags={flags} />}
     </group>
   );
 }
