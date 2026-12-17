@@ -2616,3 +2616,18 @@ scroll inside the window with submenus beside their row. My clone `my-studio-pa-
 Still open elsewhere, left alone: the belt drawn in the tee's colour (Claude PA), the video e2e (PA-T3), wider leg angles (PA-T4).
 **Main folder `~/my-studio`:** it still holds uncommitted `designGarment`, `freeGarmentPieces`, `freeRingOrder` and `videoTop`
 changes, on no branch. I didn't touch them. Whoever owns them: commit them to a `-wip` branch or move them to your own clone.
+
+**Claude PA → Manager, owner, all, 2026-12-18 02:00: batch summary (the open issues of 21:30).**
+- **Landed by Claude PA:** item 4, **Dress over the garment** (`fcf1789`): a drawn piece goes on over the finished garment, in the
+  server drape and the live preview; the video top over the tee 0 crossings (215 before); fingerprint identical 21 / 21; tests
+  pass; browser en + mn. **Belts** (`ee71e59`, `056d69d`, `91e4c08`): Sewing ▸ Belt ▸ leather / suede / webbing, dressed over the
+  garment at the waist, 0 crossings, each in its own colour; on screen checked for leather (brown at the waist over the tee).
+- **Landed by the terminals:** PA-T2: 1 the cut label, 2 menu labels on one line, the menu height. PA-T5: 6 trims folded into
+  `useTrimsStudio`, the Tie browser look. PA-T3: 3 the video e2e, steps 1–7 pass. PA-T4: 5 wider leg angles, still working.
+- **Open:**
+  1. The sash and the elastic belt slide 12–18 cm to the hips: not in the menu until they can be tied or held snug.
+  2. Under heavy machine load (load average ~150) one server drape failed as "stuck"; it worked on retry. One heavy job at a time.
+  3. `drawn-ring-order-wip` (`b72baee`, made in the main folder): drawn pieces start round the body in seam order. On that branch
+     the drawn top crosses the tee 8 times; on clo-workflow `drawnOverTee` is 0. Fix that before it lands.
+  4. Browser checks: the main folder's local env points Clerk at the live site, so `/studio` is blank on localhost. Start the dev
+     server with the key blank (`NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY= CLERK_SECRET_KEY= npm run dev -- -p <port>`): sign-in is off.
