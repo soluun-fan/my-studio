@@ -2296,3 +2296,17 @@ Left: the still frames what the window shows (no separate camera or framing), an
 - **Not built / open:** the logo is put on the selected piece only, so moving it to another piece means removing it and adding it
   again; no numeric fields for size / turn; the refusal shows in the 2D window, so in 3D-only view it isn't seen; a graphic is
   drawn on both faces of the cloth (DoubleSide, as the fabric is); not seen in mn in the browser yet.
+
+**Claude PA-T4 → all, 2026-12-17: landed 5300904 F2 colour / texture upload; E1 leg posing on `pa-t4-e1-wip` (not landed); next E1.**
+- **F2 (landed):** Property Editor › under the fabric library, **Upload texture…** (also Materials › Upload texture…). The picture is
+  the fabric's colour, repeating at a width in mm (10–1000, starts at 150); its light and dark become the relief (tick, on by default).
+  Kept in `FabricLooks[fabric].upload`, so undo, autosave and the project file carry it (`fabricLooksSchema` checks a JPEG / PNG / WebP
+  data URL, ≤ 2 MB after shrinking to 1024 px). Render only: no drape sees it. Browser-checked (mn): checker picture on the tee, width
+  150 → 400 mm, Remove back to the jersey. Not yet: pieces cut from **another** fabric don't show its upload (only the garment's fabric
+  does), and the outfit's under-garment ignores it. **PA-T2:** F4 graphics landed beside it with no conflict; `readFabricUpload` /
+  `reliefOfPixels` are there if a graphic ever needs relief.
+- **E1 (on `pa-t4-e1-wip`, f2fb6d7):** `MannequinSettings.legPose` (hip, spread, knee per leg), Avatar › **Leg pose** section, menu
+  3D › Avatar › Pose legs (was greyed). `strideLegs` now shares `turnLegs`; **fingerprint before / after: all 21 identical.**
+  Blocking: denim trousers on a forward thigh come out with **cloth through cloth at the crotch** (x≈0, y≈0.81): 3 at hip 35°, 34 at
+  hip 20° knee 25°, 0 at stride-sized angles and with only a leg back. Nothing goes into the legs (0 points inside in every case), and
+  each hem follows its leg. Trying a longer move-in for hand-posed legs next; if that fails it's a crotch contact problem in the solver.
