@@ -24,13 +24,13 @@ function underOf({ under, mannequin, quality }: DrapeRequest & Required<Pick<Dra
 
 /**
  * The finished garment, ready to draw: every piece draped at rest (and cut finer at the end), its flat pattern shape, its threads and its
- * pattern lines. A garment worn underneath is draped first, on the same body, and this one is put on over its finished cloth.
+ * pattern lines, and a few sewing threads per seam (C3). A garment worn underneath is draped first, on the same body, and this one is put on over its finished cloth.
  * `beat` is called often while it works.
  */
 export function drapeGarment(request: DrapeRequest, beat?: () => void): DrapedGarment {
   if (request.outfit?.length) return drapeOutfit(request, beat);
   const wearer = requestWearer(request);
   const below = request.under ? underOf({ ...request, under: request.under, mannequin: wearer.mannequin }, beat) : undefined;
-  const { parts } = drapeOn(request, wearer, below?.worn, beat);
-  return below ? { parts, under: below.parts } : { parts };
+  const { parts, threads } = drapeOn(request, wearer, below?.worn, beat);
+  return below ? { parts, under: below.parts, threads } : { parts, threads };
 }

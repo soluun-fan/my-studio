@@ -10,6 +10,7 @@ import { drapedParts } from "./drapedParts";
 import { settleGarment } from "./settleGarment";
 import { qualitySpacing } from "./qualitySpacing";
 import { refineDrape } from "./refineDrape";
+import { seamThreadPairs } from "./seamThreadPairs";
 import { sewnGarmentOf } from "./sewnGarmentOf";
 
 /** Sent to 0.01 mm: far finer than the eye, and a third of the size of full numbers. */
@@ -40,5 +41,5 @@ export function drapeOn(request: DrapeRequest, wearer: MannequinRequest, worn?: 
     stitches: part.stitches.map(rounded),
     patternLines: part.patternLines.map((line) => ({ ...line, points: rounded(line.points) })),
   }));
-  return { parts, state };
+  return { parts, state, threads: seamThreadPairs(sewn.design, cut) };
 }

@@ -52,9 +52,13 @@ export type GarmentPiece = {
 /**
  * Two edges sewn together from start to start. When one is longer it is gathered evenly into the other. `isFold`: no seam in the
  * real garment, only where one cut piece was divided to be laid round the body (a shoulder fold, a sleeve cut in one with the
- * body); it is joined the same way but carries no seam allowance.
+ * body); it is joined the same way but carries no seam allowance. `id` / `kind`: the user seam (C1) this part of it comes from and
+ * its type (C3), absent on drafted seams (their id is `draftSeamId`).
  */
-export type GarmentSeam = { a: [piece: string, edge: string]; b: [piece: string, edge: string]; isFold?: true; fold?: SeamFold };
+export type GarmentSeam = {
+  a: [piece: string, edge: string]; b: [piece: string, edge: string]; isFold?: true; fold?: SeamFold;
+  id?: string; kind?: import("./sewing").SeamKind;
+};
 
 /**
  * How the cloth lies across a seam once sewn (CLO's fold angle and strength): `angle` (radians) as a dart's, positive towards the face,

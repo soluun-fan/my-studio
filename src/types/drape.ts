@@ -42,7 +42,7 @@ export type DrapedPart = Pick<GarmentPart, "key" | "pieceId" | "finish" | "offse
 export type ClothFit = { stretch: number[]; limit: number[]; pressure: number[]; /** Largest stretch any way (H1). */ strain: number[]; /** Largest membrane tension, N/m (H1). */ stress: number[] };
 
 /** `under`: the pieces of the garment worn underneath, draped first. */
-export type DrapedGarment = { parts: DrapedPart[]; under?: DrapedPart[]; /** Each outfit garment worn underneath, innermost first (D12). */ outfit?: DrapedPart[][] };
+export type DrapedGarment = { parts: DrapedPart[]; under?: DrapedPart[]; /** Each outfit garment worn underneath, innermost first (D12). */ outfit?: DrapedPart[][]; /** C3, a few per seam. */ threads?: import("./drapedThread").DrapedThread[] };
 
 /**
  * A garment ready to drape: particles (one per mesh point, welded across seams), triangles over them, and the flat
