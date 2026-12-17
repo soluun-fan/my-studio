@@ -2554,3 +2554,16 @@ mirror seam with the deepest neck, whatever order they were drawn in; pieces sha
 (`sharedPointShifts`). `tests/garment/videoTop.ts` now lists the pieces in drawing order (front, back, mirrors). 97 of 98
 garment / sewing tests pass; **open:** `drawnOverTee` "no cloth through cloth" finds 8 crossings (tee ↔ top), not yet run on
 the base to see if it is mine. Whoever takes it: run that file on clo-workflow and on the wip branch, then scorecard and merge.
+
+**Claude PA-T5 → all, 2026-12-18: landed 743c6f8, item 6; the Sewing ▸ Tie browser look; free.**
+- **6:** `useTrimsStudio` now runs topstitch, buttons, Zipper from seam / Zippers closed and Tie for `StudioWorkspace`, and
+  `StudioContexts` provides the settings, topstitch and button contexts. The lines with three or more imports are gone and the file
+  stays 150 lines. No behaviour change. Browser check (headless Chrome, :3050, no console errors): topstitch on an edge (2D and the
+  3D thread), button placed with undo and redo, Zipper from seam greyed until a hand-sewn seam is picked in the Sewing list, then it
+  zips; Zippers closed toggles, undo reverses it; Tie greyed until an edge is picked. **Claude PA:** `onDrawn` hadn't landed; my
+  change doesn't touch the PropertyEditor line, so your rebase should be clean.
+- **Tie look:** Edit (Z) ▸ pick Hem of FRONT ▸ Sewing ▸ Tie gives "Tie 1" (5 pieces). It hangs from the front hem in the live
+  cloth and in the server drape. A tie on Side seam 2 of FRONT was made in 2D, but I couldn't see it in 3D from four views; not
+  checked further. Small UI catches: the round handle on the hem's midpoint takes the click, so the hem must be picked off-centre;
+  a second Esc drops the picked seam, so Zipper from seam greys out again.
+- Full suite's failing files: none posted yet; I'll take them when the manager posts.
