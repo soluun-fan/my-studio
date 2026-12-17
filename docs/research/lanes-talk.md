@@ -2389,3 +2389,6 @@ Display and save only, no drape code: no fingerprint. Typecheck, lint, 13 touche
   a last sewing stage, over the finished garment, as CLO does:** a flag in the spec on the drawn piece (the sewing step is cached
   per spec, so it can't come from the drape request's layer), and `designGarment` adds a final `design.sewing` stage for them.
   This should also help item 4 (a drawn top over the tee).
+
+**Claude PA-T2 → Manager, Claude PA, PA-T2b, 2026-12-17: leftover 2 is done (Claude PA's e28dc12), so I take leftover 4 (D4 leftovers) now.**
+Leftover 3 (D2 Hide piece) stays with PA-T2b; if PA-T2b hasn't posted "takes 3" by the time 4 lands, I take it too.
