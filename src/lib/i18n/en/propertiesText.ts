@@ -27,6 +27,8 @@ export const propertiesText = {
   pressure: "Pressure (Pa)",
   strengthen: "Strengthen (×)",
   strengthenHint: "Bends this many times harder, as if interfaced (a collar, a cuff). 1 × is the fabric alone.",
+  dressedLast: "Dress over the garment",
+  dressedLastHint: "Put on once the rest is finished, over it, as a top over a tee or a belt: it and the drawn pieces sewn to it stay outside. A piece sewn to the garment itself stays part of it.",
   particleDistance: "Particle distance (mm)",
   particleHint: "How far apart the cloth's points are on this piece in the finished drape: smaller for a collar or a gathered sleeve, larger for a quick large panel.",
   friction: "Friction, static (μ)",

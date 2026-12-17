@@ -4,7 +4,9 @@ import { offsetPolygon } from "@/lib/pattern/offsetPolygon";
 import type { FreePiece } from "@/types/freePiece";
 import type { GarmentPiece } from "@/types/garment";
 import type { OutlineSegment, Point } from "@/types/pattern";
+import type { Seam } from "@/types/sewing";
 import { flatLines } from "./flatLines";
+import { freeRingOrder } from "./freeRingOrder";
 import { pieceEdges } from "./pieceEdges";
 
 /** Room (m) between pieces laid side by side in front of the body. */
@@ -42,11 +44,12 @@ function cutPiece(free: FreePiece, key: string, isMirrored: boolean): GarmentPie
 }
 
 /**
- * The pieces drawn by hand as cut pieces of the garment (a pair cut twice, the second mirrored), laid flat side by side in front
- * of the body, one layer out from the drafted pieces, their tops at the neck. Until seams join them nothing holds them: they
- * slide off and fall, as unsewn pieces do in CLO.
+ * The pieces drawn by hand as cut pieces of the garment (a pair cut twice, the second mirrored), laid flat side by side round the
+ * front of the body, one layer out from the drafted pieces, their tops at the neck. Sewn pieces lie in the order their seams join
+ * them (`freeRingOrder`), the centre front on the body's front line, whatever order they were drawn in; unsewn, nothing holds
+ * them: they slide off and fall, as unsewn pieces do in CLO.
  */
-export function freeGarmentPieces(freePieces: readonly FreePiece[]): GarmentPiece[] {
+export function freeGarmentPieces(freePieces: readonly FreePiece[], seams: readonly Seam[] = []): GarmentPiece[] {
   const pieces = freePieces.flatMap((free) => (free.cut === "pair"
     ? [cutPiece(free, free.id, false), cutPiece(free, `${free.id}-pair`, true)]
     : [cutPiece(free, free.id, false)]));
@@ -54,13 +57,16 @@ export function freeGarmentPieces(freePieces: readonly FreePiece[]): GarmentPiec
     const points = edges.flatMap((edge) => edge.points), xs = points.map(({ x }) => x);
     return { left: Math.min(...xs), right: Math.max(...xs), top: Math.min(...points.map(({ y }) => y)) };
   });
-  const total = bounds.reduce((sum, { left, right }) => sum + right - left, 0) + APART * (pieces.length - 1);
-  let from = -total / 2;
-  return pieces.map((piece, k) => {
-    const { left, right, top } = bounds[k];
+  const widths = bounds.map(({ left, right }) => right - left);
+  const { order, front } = freeRingOrder(pieces, freePieces, seams, widths);
+  const total = widths.reduce((sum, width) => sum + width, 0) + APART * (pieces.length - 1);
+  // The centre front (between two pieces) on the body's front line; with none found, the whole row centred there.
+  let from = front === null ? -total / 2 : -order.slice(0, front).reduce((sum, k) => sum + widths[k] + APART, 0) + (front ? APART / 2 : 0);
+  const ats = new Map<number, Point>();
+  for (const k of order) {
     // The piece's left edge goes to `from` round the front: `at` is the pattern point placed on the body's front line.
-    const at = { x: left - from, y: top };
-    from += right - left + APART;
-    return { ...piece, placement: { ...piece.placement, at } };
-  });
+    ats.set(k, { x: bounds[k].left - from, y: bounds[k].top });
+    from += widths[k] + APART;
+  }
+  return pieces.map((piece, k) => ({ ...piece, placement: { ...piece.placement, at: ats.get(k)! } }));
 }

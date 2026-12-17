@@ -12,11 +12,12 @@ import PieceShrinkageSlider from "./PieceShrinkageSlider";
 import PieceStrengthenField from "./PieceStrengthenField";
 import PropertyRangeField from "./PropertyRangeField";
 import PieceStateChoice from "./PieceStateChoice";
+import PieceDressedLastField from "./PieceDressedLastField";
 import { DRAPE_FINE_DISTANCE } from "@/lib/constants";
 import { PIECE_PARTICLE_RANGE } from "@/lib/pattern/pieceParticleRange";
 
 /** `particles`: its particle distance (mm, D1), a pattern setting kept in the spec; absent = the garment's own. */
-type PieceContactSectionProps = { piece: ClothPieceId; label: string; contact?: PieceContact; particles?: { mm?: number; onChange: (mm: number | null) => void }; /** The piece's edges as the 3D garment names them; null until known. */ edges: string[] | null; /** The garment's other pieces, to glue this one to. */ others: { id: ClothPieceId; name?: string }[]; onChange: (change: PieceContact) => void };
+type PieceContactSectionProps = { piece: ClothPieceId; label: string; contact?: PieceContact; particles?: { mm?: number; onChange: (mm: number | null) => void }; /** A drawn piece only: dressed over the garment (`FreePiece.dressedLast`). */ dressedLast?: { isOn: boolean; onChange: (isOn: boolean) => void }; /** The piece's edges as the 3D garment names them; null until known. */ edges: string[] | null; /** The garment's other pieces, to glue this one to. */ others: { id: ClothPieceId; name?: string }[]; onChange: (change: PieceContact) => void };
 
 const LAYERS = Array.from({ length: 10 }, (_, layer) => layer);
 /** mm, as `pieceContactsSchema` allows, in half-millimetre steps. */
@@ -32,7 +33,7 @@ const OWN_MM = DRAPE_FINE_DISTANCE * 1000;
  * quilted piece). Its Shrinkage Weft / Warp (D6), Pressure (D7: pushes it out along its face, so a piece sewn at its edges
  * puffs up) and its state, Normal / Freeze / Deactivate / Solidify (D2).
  */
-export default function PieceContactSection({ piece, label, contact, particles, edges, others, onChange }: PieceContactSectionProps) {
+export default function PieceContactSection({ piece, label, contact, particles, dressedLast, edges, others, onChange }: PieceContactSectionProps) {
   const p = useDictionary().properties;
   const layerId = useId(), thicknessId = useId();
   const layer = contact?.layer ?? 0, thickness = contact?.thicknessMm ?? 0;
@@ -42,6 +43,7 @@ export default function PieceContactSection({ piece, label, contact, particles, 
   return (
     <PanelSection title={p.contact} meta={label} hint={`${p.contactHint} ${p.stateHint}`} defaultOpen={false}>
       <div className="space-y-3">
+        {dressedLast && <PieceDressedLastField isOn={dressedLast.isOn} onChange={dressedLast.onChange} />}
         <div className="flex items-center justify-between gap-2 text-[12px]">
           <label htmlFor={layerId} className="text-ink-2">{p.layer}</label>
           <select id={layerId} value={layer} onChange={(event) => onChange({ layer: Number(event.target.value) })}

@@ -4,7 +4,7 @@ export const menuText = {
     pattern2d: "2D Pattern", garment3d: "3D Garment", avatar: "Avatar", materials: "Materials", sewing: "Sewing",
     render: "Render", animation: "Animation", settings: "Settings", help: "Help",
   },
-  submenus: { display: "Display", quality: "Simulation quality" },
+  submenus: { display: "Display", quality: "Simulation quality", belt: "Belt" },
   commands: {
     "tool.select": "Select piece", "tool.edit": "Edit pattern (points)", "points.reset": "Put moved points back", "pattern.drawnOnly": "Start from nothing (drawn pieces only)",
     "pattern.dimensions": "Show dimensions", "pattern.zoomIn": "Zoom in", "pattern.zoomOut": "Zoom out", "pattern.zoomFit": "Fit to window",
@@ -28,7 +28,7 @@ export const menuText = {
     "avatar.fittingSuit": "Fitting suit", "avatar.tapes": "Measuring tapes",
     "fabric.resetPhysics": "Fabric properties back to preset", "fabric.resetLook": "Fabric look back to preset", "colourway.add": "Add colourway",
     "fabric.upload": "Upload texture…", "fabric.graphic": "Graphic / print…", "fabric.custom": "New fabric from test results…",
-    "sew.segment": "Segment sewing", "sew.free": "Free sewing", "sew.turned": "Turned seam (picked seam)", "sew.topstitch": "Topstitch", "sew.button": "Buttons and buttonholes", "sew.zipper": "Zipper from seam", "sew.zipperClosed": "Zippers closed", "sew.tie": "Tie", "sew.multi": "M:N sewing", "sew.check": "Check sewing lengths", "sew.show": "Show sewing lines",
+    "sew.segment": "Segment sewing", "sew.free": "Free sewing", "sew.turned": "Turned seam (picked seam)", "sew.topstitch": "Topstitch", "sew.button": "Buttons and buttonholes", "sew.zipper": "Zipper from seam", "sew.zipperClosed": "Zippers closed", "sew.tie": "Tie", "belt.leather": "Leather belt", "belt.suede": "Suede belt", "belt.webbing": "Webbing belt", "sew.multi": "M:N sewing", "sew.check": "Check sewing lengths", "sew.show": "Show sewing lines",
     "render.picture": "Save picture (PNG)", "render.turntable": "Turntable video", "render.still": "High-quality render…",
     "export.glb": "Export 3D garment (GLB)", "export.obj": "Export 3D garment (OBJ)",
     "export.dxf": "Export DXF…", "export.techPack": "Tech pack (PDF)…",

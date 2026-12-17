@@ -20,7 +20,7 @@ export type StudioCommandId =
   // materials
   | "fabric.resetPhysics" | "fabric.resetLook" | "colourway.add" | "fabric.upload" | "fabric.graphic" | "fabric.custom"
   // sewing
-  | "sew.segment" | "sew.free" | "sew.turned" | "sew.topstitch" | "sew.button" | "sew.zipper" | "sew.zipperClosed" | "sew.tie" | "sew.multi" | "sew.check" | "sew.show"
+  | "sew.segment" | "sew.free" | "sew.turned" | "sew.topstitch" | "sew.button" | "sew.zipper" | "sew.zipperClosed" | "sew.tie" | "belt.leather" | "belt.suede" | "belt.webbing" | "sew.multi" | "sew.check" | "sew.show"
   // render
   | "render.picture" | "render.turntable" | "render.still" | "export.glb" | "export.obj" | "export.dxf" | "export.techPack"
   // animation
@@ -37,7 +37,7 @@ export type CommandState = { isEnabled: boolean; isChecked?: boolean };
 export type StudioCommand = CommandState & { run: () => void };
 
 /** A submenu of a menu, as CLO's 3D Garment › Display. */
-export type StudioSubmenuKey = "display" | "quality";
+export type StudioSubmenuKey = "display" | "quality" | "belt";
 
 /** A menu entry: its command, its shortcut as shown (and pressed, for single keys), a rule above it and the submenu it is in. */
 export type StudioMenuEntry = { id: StudioCommandId; shortcut?: string; separatorBefore?: boolean; submenu?: StudioSubmenuKey };

@@ -10,7 +10,7 @@ import { withoutFreePiece } from "./withoutFreePiece";
 type Shape = { start: Point; outline: OutlineSegment[] } & Partial<Pick<FreePiece, "cut" | "grainAngle" | "allowance" | "name" | "mirror">>;
 
 /** What the user can change on a drawn piece in its panel. */
-export type FreePieceChange = Partial<Pick<FreePiece, "name" | "cut" | "grainAngle" | "allowance">>;
+export type FreePieceChange = Partial<Pick<FreePiece, "name" | "cut" | "grainAngle" | "allowance" | "dressedLast">>;
 
 /**
  * Pieces drawn by hand in the 2D window (CLO's polygon, rectangle and ellipse tools): add one from a drawn outline (named from

@@ -6,7 +6,7 @@ export const menuText: Dictionary["menus"] = {
     pattern2d: "2D эсгүүр", garment3d: "3D хувцас", avatar: "Аватар", materials: "Материал", sewing: "Оёдол",
     render: "Дүрслэл", animation: "Хөдөлгөөн", settings: "Тохиргоо", help: "Тусламж",
   },
-  submenus: { display: "Харагдац", quality: "Симуляцын чанар" },
+  submenus: { display: "Харагдац", quality: "Симуляцын чанар", belt: "Бүс" },
   commands: {
     "tool.select": "Хэсэг сонгох", "tool.edit": "Эсгүүр засах (цэг)", "points.reset": "Зөөсөн цэгүүдийг буцаах", "pattern.drawnOnly": "Хоосноос эхлэх (зөвхөн зурсан эсгүүр)",
     "pattern.dimensions": "Хэмжээ харуулах", "pattern.zoomIn": "Томруулах", "pattern.zoomOut": "Жижигрүүлэх", "pattern.zoomFit": "Цонхонд багтаах",
@@ -30,7 +30,7 @@ export const menuText: Dictionary["menus"] = {
     "avatar.fittingSuit": "Таарцын хувцас", "avatar.tapes": "Хэмжих тууз",
     "fabric.resetPhysics": "Даавууны шинжийг анхны утганд", "fabric.resetLook": "Даавууны харагдацыг анхны утганд", "colourway.add": "Өнгөний хувилбар нэмэх",
     "fabric.upload": "Бүтэц оруулах…", "fabric.graphic": "Зураг / хэвлэмэл…", "fabric.custom": "Туршилтын үр дүнгээр шинэ даавуу…",
-    "sew.segment": "Хэсгээр оёх", "sew.free": "Чөлөөтэй оёх", "sew.turned": "Эргүүлсэн оёдол (сонгосон оёдол)", "sew.topstitch": "Дээд оёдол", "sew.button": "Товч ба товчны нүх", "sew.zipper": "Оёдлыг цахилгаан товч болгох", "sew.zipperClosed": "Цахилгаан товч хаалттай", "sew.tie": "Уяа", "sew.multi": "M:N оёдол", "sew.check": "Оёдлын урт шалгах", "sew.show": "Оёдлын шугам харуулах",
+    "sew.segment": "Хэсгээр оёх", "sew.free": "Чөлөөтэй оёх", "sew.turned": "Эргүүлсэн оёдол (сонгосон оёдол)", "sew.topstitch": "Дээд оёдол", "sew.button": "Товч ба товчны нүх", "sew.zipper": "Оёдлыг цахилгаан товч болгох", "sew.zipperClosed": "Цахилгаан товч хаалттай", "sew.tie": "Уяа", "belt.leather": "Арьсан бүс", "belt.suede": "Илгэн бүс", "belt.webbing": "Туузан бүс", "sew.multi": "M:N оёдол", "sew.check": "Оёдлын урт шалгах", "sew.show": "Оёдлын шугам харуулах",
     "render.picture": "Зураг хадгалах (PNG)", "render.turntable": "Эргэх видео", "render.still": "Өндөр чанартай дүрслэл…",
     "export.glb": "3D хувцас гаргах (GLB)", "export.obj": "3D хувцас гаргах (OBJ)",
     "export.dxf": "DXF гаргах…", "export.techPack": "Техникийн баримт (PDF)…",

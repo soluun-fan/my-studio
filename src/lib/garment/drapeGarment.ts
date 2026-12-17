@@ -1,4 +1,6 @@
 import type { DrapedGarment, DrapedPart, DrapeRequest, WornCloth } from "@/types/drape";
+import { drapeDressedLast } from "./drapeDressedLast";
+import { dressedLastSplit } from "./dressedLastSplit";
 import { drapeOn } from "./drapeOn";
 import { drapeOutfit } from "./drapeOutfit";
 import { requestWearer } from "./requestWearer";
@@ -28,6 +30,9 @@ function underOf({ under, mannequin, quality }: DrapeRequest & Required<Pick<Dra
  * `beat` is called often while it works.
  */
 export function drapeGarment(request: DrapeRequest, beat?: () => void): DrapedGarment {
+  // Pieces dressed last (a top over the tee, a belt) go on over the rest once it is finished, as an outer layer.
+  const split = dressedLastSplit(request.spec);
+  if (split) return drapeDressedLast(request, split, beat);
   if (request.outfit?.length) return drapeOutfit(request, beat);
   const wearer = requestWearer(request);
   const below = request.under ? underOf({ ...request, under: request.under, mannequin: wearer.mannequin }, beat) : undefined;

@@ -30,17 +30,18 @@ const seam = (id: string, a: SeamSide, b: SeamSide): Seam => ({ id, a: [a], b: [
 
 /**
  * Video step 2 as data: two drawn halves (front and back) and their linked mirrors (B7, `FreePiece.mirror`), listed in the order
- * they lie round the body (back mirror, front mirror, front, back), sewn by hand into a sleeveless top. Only the source halves'
+ * a user makes them (front, back, then the mirrors), not the order they lie round the body: the drape finds that from the seams
+ * (`freeRingOrder`). Sewn by hand into a sleeveless top. Only the source halves'
  * shoulder and side seams are sewn: B7's `linkedSeams` copies them onto the mirrors. The centre front and centre back join each
  * half to its own mirror. Every seam runs top to bottom (neck to shoulder point, armpit to hem) on both sides.
  */
 export const VIDEO_TOP: GarmentSpec = {
   ...DEFAULT_SPEC,
   freePieces: [
-    { ...BACK, id: "free-4", name: "Back (mirror)", mirror: { of: "free-3", at: { x: 64, y: 77 } } },
-    { ...FRONT, id: "free-2", name: "Front (mirror)", mirror: { of: "free-1", at: { x: 64, y: 9 } } },
     FRONT,
     BACK,
+    { ...FRONT, id: "free-2", name: "Front (mirror)", mirror: { of: "free-1", at: { x: 64, y: 9 } } },
+    { ...BACK, id: "free-4", name: "Back (mirror)", mirror: { of: "free-3", at: { x: 64, y: 77 } } },
   ],
   seams: {
     added: [

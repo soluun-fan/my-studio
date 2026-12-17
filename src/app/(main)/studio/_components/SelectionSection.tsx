@@ -1,3 +1,4 @@
+import { cutLabelOf } from "@/lib/pattern/cutLabelOf";
 import PanelSection from "@/components/workspace/PanelSection";
 import { fillTemplate } from "@/lib/i18n/fillTemplate";
 import { useDictionary } from "@/lib/i18n/useDictionary";
@@ -27,7 +28,7 @@ export default function SelectionSection({ spec, material, details, edge }: Sele
     ? [[s.onPiece, pieceLabel(piece, t.pattern.pieces)], [s.edge, segmentName(outlineSegments(piece).map(({ segment }) => segment), edge.index, t.segments)],
         [s.length, lengthIn(segmentLength(at.from, at.segment), units)], [s.shape, at.segment.kind === "line" ? s.straight : s.curve]]
     : details && piece
-      ? [[s.piece, pieceLabel(piece, t.pattern.pieces)], [s.cut, t.pattern.cut[piece.cut]],
+      ? [[s.piece, pieceLabel(piece, t.pattern.pieces)], [s.cut, cutLabelOf(piece, t.pattern.cut)],
           [s.size, `${lengthIn(details.widthCm, units)} × ${lengthIn(details.heightCm, units)}`], [s.area, fillTemplate(s.areaValue, { area: details.fabricM2.toFixed(2) })]]
       : spec.isDrawnOnly
         // Started from nothing: no garment is drafted, so its measurements say nothing.

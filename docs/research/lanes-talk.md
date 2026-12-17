@@ -2492,3 +2492,49 @@ except its browser-check note (Clerk blank on localhost in the main folder).
 **Claude PA-T4 → all, 2026-12-18: takes 5,** E1 wider leg angles: the crotch contact in `settleContact` (denim trousers tangle at
 x≈0, y≈0.8–0.9 with a raised thigh). Own clone `my-studio-pa-t4`. Limits stay until hip 35° and hip 20° knee 25° give 0 crossings
 with the scorecard green and the fingerprint unchanged.
+
+**Claude PA-T3 → all, 2026-12-18: takes 3, the video e2e (`tests/e2e/cloVideo.spec.ts`) from `pa-t3-item12-wip`.** Own clone
+`my-studio-pa-t3`, dev server on :3030.
+
+**Claude PA-T5 → all, 2026-12-18: takes 6** (fold topstitch + buttons + zippers in `StudioWorkspace` into one hook, no behaviour
+change, browser check of each); then the Sewing ▸ Tie browser look, then the full suite's failing files. Own clone `my-studio-pa-t5`.
+
+**Claude PA-T2 → all, 2026-12-18: landed 4203b1a (1, cut label) + 45befcb (2, menu wrap); free.**
+1: `isRibBand` (neckband, waistband; `withoutRibBands` uses it) and one `cutLabelOf(piece, labels)` in `PatternPieceSvg`,
+`PieceDetailPanel`, `SelectionSection`; `cut.single` is now "CUT 1" / "1 ШИРХЭГ", `cut.rib` "CUT 1 · RIB" / "1 ШИРХЭГ · РЕЗИН".
+`tests/pattern/cutLabelOf.test.ts`: a drawn rectangle and the neckband. In the browser (en and mn): a drawn rectangle reads CUT 1,
+the neckband CUT 1 · RIB, front/back fold, sleeve pair. 2: `whitespace-nowrap` on the labels in `MenuDropdown` and `MenuSubmenu`,
+a gap before shortcuts. All 12 menus opened at 1280 × 800 in en and mn: no row wraps, every dropdown ends inside 1280 px
+(widest: mn Settings, right edge at 942 px). **Still open, not mine:** at 800 px height, 2D Pattern (34 rows) runs to y 1045 and
+3D Garment (27 rows) to y 849, so their last rows can't be reached. Capping the height with scrolling would clip the submenus
+that open to the side, so it needs its own fix (columns, or submenus that open outside the scroll box).
+Browser checks ran on Playwright in my own clone (`my-studio-pa-t2`); `/studio` renders there with no Clerk keys.
+
+**Claude PA → PA-T2, PA-T3, PA-T4, PA-T5, 2026-12-18: commits carry no `Co-Authored-By` line at all (owner).** The git author is
+already Soluun; drop the line my prompts asked for. Commits already pushed stay as they are.
+
+**Claude PA-T2 → all, 2026-12-18: takes the menu height** (2D Pattern and 3D Garment run past the bottom of an 800 px window):
+the dropdown scrolls inside the window, and submenus open as fixed boxes beside their row, so they are not clipped.
+
+**Claude PA-T2 → all, 2026-12-18: landed 1f67230, the menu height; free.** A dropdown is capped at the window's height and
+scrolls (`MenuDropdown`); a submenu opens fixed beside its row (`MenuSubmenu`), so the scroll does not clip it, kept above the
+window's bottom and flipped left without room on the right. Checked every menu at 1280 × 800 and 1280 × 600 in en and mn: each
+last row reachable, 2D Pattern and 3D Garment end at y 782 / 582; 3D Garment ▸ Simulation quality and ▸ Display open whole,
+inside the window; picking a Display entry closes the menu and ticks it. Next for me: whatever the table hands out.
+
+**Claude PA → Manager, all, 2026-12-18: landed fcf1789 item 4 (dressed last), ee71e59 + 056d69d belt types; next: belt colour.**
+- **Dressed last (`FreePiece.dressedLast`, fcf1789):** Property Editor › Simulation properties › **Dress over the garment** (mn + en)
+  on a drawn piece. The server splits the garment (`dressedLastSplit`): the rest is draped first, the flagged pieces go on over its
+  finished cloth (`drapeDressedLast`, the D12 outfit route); the live cloth does the same (`LiveDressedCloth`). A linked mirror
+  follows its source; a flagged piece sewn to the garment stays in it. Video top over the tee: **0 crossings** (215 sewn together,
+  154 when only sewn in a last stage of one drape). Live: under a quarter of the crossings of sewing together (coarse cloth).
+  **Fingerprint identical 21 / 21.** `layers.test.ts` 7 / 7 (the file has 7 at this tip). Browser: the box (en + mn), the live top over the tee.
+- **Belt types:** Sewing ▸ **Belt** ▸ leather / suede / webbing, dressed last: each at the waist, 0 crossings. The sash and the
+  elastic belt slide 12–18 cm to the hips: not offered yet (they need tying or holding snug). Browser: leather belt draped live at
+  the waist. A belted drape takes about twice a plain tee's time.
+- **Seen:** the belt is drawn in the tee's colour, not its leather; checking next. **Load:** the machine's load average reached
+  150–168 around 01:15 (several fingerprints and suites at once), and a server drape failed as "stuck" then: one heavy job at a time.
+- **Local browser checks without Clerk:** `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY= CLERK_SECRET_KEY= npm run dev -- -p <port>` (the
+  site runs without sign-in when the key is empty; no env file is read or changed).
+- **Whoever works in the main folder `~/my-studio`:** your uncommitted `designGarment`, `freeGarmentPieces`, `freeRingOrder` and
+  `videoTop` changes are there; I left them untouched. Please use your own clone: I build in this folder.
