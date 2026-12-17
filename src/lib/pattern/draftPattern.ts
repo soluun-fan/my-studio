@@ -25,6 +25,8 @@ export function draftPattern(spec: GarmentSpec): DraftedPattern {
 }
 
 function draftKind(spec: GarmentSpec): DraftedPattern {
+  // A garment of drawn pieces only: an empty sheet, which `withFreePieces` grows to take them in.
+  if (spec.isDrawnOnly) return { pieces: [], width: 0, height: 0, armholeLength: 0, sleeveCapLength: 0, necklineLength: 0, neckbandLength: 0, seamMismatch: 0 };
   switch (garmentKind(spec)) {
     case "dress":
       return draftDressPattern(spec);

@@ -50,6 +50,8 @@ function cutDesign(spec: GarmentSpec, pattern: DraftedPattern, mannequin: Manneq
 
 function draftedDesign(spec: GarmentSpec, pattern: DraftedPattern, mannequin: Mannequin, construction?: "ruffle"): GarmentDesign {
   if (construction === "ruffle") return ruffleTopDesign(spec, mannequin);
+  // Drawn pieces only: nothing drafted, nothing sewn yet; the arms come free of the trunk where the body's armpits are.
+  if (spec.isDrawnOnly) return { pieces: [], seams: [], underarmY: mannequin.landmarks.armpitY };
   switch (garmentKind(spec)) {
     case "skirt": return skirtDesign(spec, pattern, mannequin);
     case "pants": return pantsDesign(spec, pattern, mannequin);

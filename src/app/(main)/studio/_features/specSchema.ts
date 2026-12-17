@@ -24,6 +24,7 @@ export const specSchema: z.ZodType<GarmentSpec> = z.object({
   pieceParticles: pieceParticlesSchema.optional(),
   outlineEdits: outlineEditsSchema.optional(),
   freePieces: freePiecesSchema.optional(),
+  isDrawnOnly: z.boolean().optional(),
   allowances: allowancesSchema.optional(),
   seams: seamEditsSchema.optional(),
   internalLines: internalLinesSchema.optional(),
