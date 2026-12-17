@@ -19,7 +19,7 @@ export function refineDrape(
   sewn: ReturnType<typeof sewOnMannequin>, positions: Float64Array, wearer: MannequinRequest, fabric: FabricId | FabricPreset | GarmentFabrics,
   distance = fineSpacing(sewn.cut.looseCount, DRAPE_PARTICLE_DISTANCE), bendPasses = DRAPE_FINE_BEND_PASSES, beat?: () => void,
 ) {
-  const cut = cutGarment(sewn.design, distance);
+  const cut = cutGarment(sewn.design, distance, sewn.fineness);
   const loose = new Float64Array(cut.looseCount * 3);
   cut.panels.forEach((panel, k) => carryOver(panel, sewn.cut.panels[k], positions, loose, cut.first[k]));
   // Every piece wound the same way, as the first cut was: a seam between two pieces wound apart reads as folded flat, and the cloth folds it.
