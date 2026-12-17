@@ -1,12 +1,32 @@
-import { clerkMiddleware } from "@clerk/nextjs/server";
+import { clerkMiddleware, createRouteMatcher } from "@clerk/nextjs/server";
 import { NextResponse } from "next/server";
+import { AUTH_PATHS } from "@/lib/auth/authPaths";
 import { isClerkConfigured } from "@/lib/auth/isClerkConfigured";
 
 /**
- * Clerk reads the visitor's session on every request (Next 16 calls this file `proxy`). Nothing is protected: every page
- * works without an account; signing in only adds to it (higher limits on the server routes). Without Clerk's key, a pass-through.
+ * Clerk reads the visitor's session on every request (Next 16 calls this file `proxy`). Only the landing page (with its
+ * share image and the files crawlers read) and the sign-in pages are open; every other page and route asks the visitor
+ * to sign in first, then returns them to where they were going. Without Clerk's key, a pass-through.
  */
-export default isClerkConfigured ? clerkMiddleware() : () => NextResponse.next();
+const isOpenRoute = createRouteMatcher([
+  "/",
+  "/opengraph-image(.*)",
+  "/pin-cover(.*)",
+  "/robots.txt",
+  "/sitemap.xml",
+  `${AUTH_PATHS.signIn}(.*)`,
+  `${AUTH_PATHS.signUp}(.*)`,
+]);
+
+export default isClerkConfigured
+  ? clerkMiddleware(
+      async (auth, request) => {
+        if (isOpenRoute(request)) return;
+        await auth.protect();
+      },
+      { signInUrl: AUTH_PATHS.signIn, signUpUrl: AUTH_PATHS.signUp },
+    )
+  : () => NextResponse.next();
 
 export const config = {
   matcher: [
