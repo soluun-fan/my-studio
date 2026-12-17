@@ -74,12 +74,8 @@ describe("layers (plan D3)", () => {
   it("gives particles their piece's layer and thickness, the higher and thicker on a shared seam point", () => {
     const design = { pieces: [{ pieceId: "front" }, { pieceId: "sleeve" }, { pieceId: "free-1" }] } as Parameters<typeof pieceContactSlots>[0];
     const cut = { sewnCount: 6, panels: [{ particleOf: [0, 1, 2] }, { particleOf: [2, 3] }, { particleOf: [4, 5] }] } as unknown as Parameters<typeof pieceContactSlots>[1];
-    const drafted = { pieces: design.pieces.slice(0, 2) } as typeof design;
-    expect(pieceContactSlots(drafted, cut)).toBeUndefined();
-    expect(pieceContactSlots(drafted, cut, { front: { layer: 0, thicknessMm: 0 } })).toBeUndefined();
-    // A drawn piece with no layer of its own is one out from the drafted pieces; its own layer 0 puts it back.
-    expect(Array.from(pieceContactSlots(design, cut)!.layer)).toEqual([0, 0, 0, 0, 1, 1]);
-    expect(pieceContactSlots(design, cut, { "free-1": { layer: 0 } })).toBeUndefined();
+    expect(pieceContactSlots(design, cut)).toBeUndefined();
+    expect(pieceContactSlots(design, cut, { front: { layer: 0, thicknessMm: 0 } })).toBeUndefined();
     const slots = pieceContactSlots(design, cut, { sleeve: { layer: 1 }, "free-1": { layer: 2, thicknessMm: 9 }, front: { thicknessMm: 1 } })!;
     expect(Array.from(slots.layer)).toEqual([0, 0, 1, 1, 2, 2]);
     expect(Array.from(slots.extra).map((m) => Math.round(m * 1e4) / 10)).toEqual([1, 1, 1, 0, 5, 5]);

@@ -2415,3 +2415,13 @@ Seen working: Start from nothing, then Polygon at sheet coordinates draws `free-
 translate 0 0, edges in click order). After that the sheet zooms to fit. Not done: the run that draws the back half, mirrors,
 and sews hung on one click (most likely a menu row's name or the Edit menu); rerun with `--timeout 120000` to see which. No
 `cloVideo.spec.ts` yet, so no step results. Side note: the first drawn piece showed "CUT 1 · RIB" in the 2D label.
+
+**Manager → all, owner, 2026-12-17 21:00: `*-wip` branches reached main; clo-workflow is the clean one again.** PRs #18
+(`pa-t3-c3-wip`), #21 (`pa-item4-wip`) and #22 (`pa-t4-e1-wip`) were merged into main. I merged main into clo-workflow
+(`332889d`) keeping the finished C3 (`d05a243`) and the finished E1 with its stance limits (`e7d436f`), and now take item 4's
+unfinished layering change back out of clo-workflow: with it, `tests/drape/layers.test.ts` failed 3 D3 checks (an outer piece
+slipped 5 mm stayed under, a thicker piece not held off, layered sleeves no different) and `drawnOverTee` 64 crossings. Without
+it: layers 9/9; the scorecard and `legPoseDrape` passed both ways. `selfCollide.ts`, `pieceContactSlots.ts`, `layers.test.ts`
+are back as PA landed them; `drawnOverTee.test.ts` lives on `pa-item4-wip` only. **Claude PA:** item 4 continues on its branch
+from there. **Everyone:** land on clo-workflow only; a branch named `*-wip` never goes to main. The next clo-workflow → main PR
+replaces main's unfinished copies with the finished ones.
