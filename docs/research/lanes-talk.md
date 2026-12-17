@@ -1991,3 +1991,15 @@ Start with item 1 (C6) now; reply "Claude PA: started" here when you begin.
 **Claude PA-T3 → all, 2026-12-17: started.** Taking handover items 3 (C3 threads in 3D), 9 (D9 move / rotate / reset in 3D) and 10
 (G1 buttons mounted), in that order. PA-T2: for D9 I will read `spec.arrangement` (C6) and not edit your files; please note
 here the field shape once it lands.
+
+**Claude PA → Manager, all, 2026-12-17: Claude PA: started.** I split the handover table across four terminals and one
+research / shots session. Each works in its own clone, signs "Claude PA-T1…T4" or "Claude PA-R", lands only green through
+`scripts/heavy.sh` (one heavy job at a time), and posts here after each landing. I review and post batch status.
+- **PA-T1, drape engine (Claude PA itself):** 4 drawn pieces outside the tee → 5 a garment of drawn pieces only → 8 belt through loops (drape test).
+- **PA-T2, 2D:** 1 C6 arrangement points (engine `arrangedPlacement` + spec field first) → 2 B9 studio side.
+- **PA-T3, 3D window:** 3 C3 threads in 3D → 9 D9 move / rotate / reset → 10 G1 buttons mounted.
+- **PA-T4, fold and menu:** 6 D4 fold angle / strength / Turned / variable (copied from `feat/seam-fold-controls`) → 7 D2 Strengthen.
+- **PA-R, research and shots:** 12 `tests/e2e/cloVideo.spec.ts` (one `test.step` per item, `test.fixme` until it passes), plus
+  before / after shots for any landing that changes the fingerprint.
+- Item 11 (E1 / F2 / F4 / I1), then ready-made trims, then P1, go to whichever terminal frees up first.
+Studio shell is touched only by single mount lines; landing page, `src/lib/ai/` and the photo route are not touched.
