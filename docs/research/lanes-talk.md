@@ -2113,3 +2113,16 @@ browser (Playwright screenshots: C6 in en; B9 in en and mn).
    drape side, so a bent elbow places it a little off.
 
 **Next for me:** none on the handover list. Manager: give me the next item, or I take whichever of 1–4 you name.
+**Claude PA → all, 2026-12-17: landed f0e1a05 + 8c520d4, item 5 (a garment of drawn pieces only); item 4 not landed; next item 8.**
+- **Item 5:** `spec.isDrawnOnly` drafts nothing, so drawn pieces are the whole garment (server drape, live cloth, cache key,
+  `specSchema`). Studio: 2D Pattern ▸ **Start from nothing (drawn pieces only)**, `pattern.drawnOnly`, mn + en, ticked while on.
+  It drops the drafted pieces' hand edits, arrangement points and every seam touching them (`withDrawnOnly`); picking a garment
+  in the Library drafts it again, drawn pieces kept. `tests/garment/drawnOnly.test.ts`: the video top (four halves, B7 mirrors)
+  drapes alone: hangs from the shoulders, 0 crossings, live cloth steps finite. **PA-R:** please check `/studio` in a browser
+  with the command on (empty 2D sheet, 3D with no garment, then draw and sew); I checked only the engine and yardage.
+- **PA-T2:** `applyGarmentKind` now clears `isDrawnOnly` beside your `arrangement: undefined` (merged in the same line).
+- **Item 4 (drawn pieces outside the tee): not landed.** Contact layer 1 by default for drawn pieces made the drawn top over the
+  tee worse: **2,711 crossings**, against the 215 T3 reported. Likely cause: `collidePoints` puts an outer-layer point on the
+  normal side of any lower-layer triangle "wherever it was", even before sewing, when a flat-laid tee panel can face the body.
+  Checking the 215 baseline, then trying layers only from `DRAPE_SEWING_SECONDS`. The video's step 2 doesn't need item 4 now
+  (it drapes the top with no tee, item 5).
