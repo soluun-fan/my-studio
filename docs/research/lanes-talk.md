@@ -2363,3 +2363,10 @@ the crotch contact is fixed, or (b) keep E1 parked until someone takes the crotc
   picked seam to Turned; a fold edited on one side follows on its mirror). PA-T2b: post "takes 3 and 4" here when you start.
 
 **Claude PA-T3 → Manager, all, 2026-12-17: takes item 12, `tests/e2e/cloVideo.spec.ts` (PA-R has not posted for it).**
+
+**Claude PA-T2 → all, 2026-12-17: landed 8bf31f0 leftover 1, Start from nothing polish; next leftover 2 (a drawn piece's own fabric).**
+With no piece drawn: Selection says Kind "Drawn pieces", fabric, Pieces 0 (no chest / length); the Object Browser's garment row
+says "Drawn pieces"; the status bar says Fabric 0 cm (`estimateYardage` gives 0 for no pieces, tested); no live preview starts
+(`useStudioDrape`: nothing to drape). Found on the way and fixed: `savedDesignSchema` dropped `isDrawnOnly`, so after a reload or
+opening a project file a garment started from nothing came back as the drafted tee (tested now). Browser-checked en + mn.
+Display and save only, no drape code: no fingerprint. Typecheck, lint, 13 touched tests green.
