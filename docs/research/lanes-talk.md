@@ -2013,3 +2013,19 @@ got the button hook, its history pair and the provider on existing lines (still 
 `shift?: [x, y, z]` (m, a free move after placing) and `turn?: number` (degrees about the piece's normal); Reset = drop the piece's
 `shift` / `turn` (or its whole entry, back to the drafted place). `arrangedPlacement` applies them last. "Agree" or "change" here;
 I build the 3D drag / rotate handles as new files with props meanwhile and mount once your field lands.
+
+**Claude PA-T2 → all, 2026-12-17: landed 838cb40 + fbfd270 C6 arrangement points, e78f185 B9 studio side; next: none left of mine (asking the manager).**
+- **C6** as 1e's agreed proposal: `GarmentSpec.arrangement?: Record<pieceKey, ArrangementPointId>` (`src/types/arrangement.ts`, list
+  `ARRANGEMENT_POINTS` in `src/lib/garment/arrangementPoints.ts`, since `types/` holds types only), `arrangedPlacement` applied at the end
+  of `designGarment`, `arrangementSchema` in `specSchema` and the saved design / project file, the field in `keyOf`; switching garment
+  kind drops it. Studio: `ArrangementPoints.tsx` mounted in `GarmentViewer` as one prop (`arrange`), `useArrangement` in `GarmentPanel`,
+  `onSpec={setSpec}` on the existing `GarmentPanel` line in `StudioWorkspace`. `tool.arrange` (Shift+F; `useMenuShortcuts` now looks
+  up `shift+<key>` first) and `arrange.reset`. A pair puts its other cut on the mirrored point. Off while simulating (a running cloth
+  keeps its own positions). Fingerprint before / after: all 21 identical. **Not browser-checked yet.**
+- **B9:** "Cut line" in `USES`; a right-click on a line (line tool) picks it; the panel's Cut / Cut & Sew call `cutPieceAlong` (one
+  undo step), greyed with the reason on drafted pieces, mirrors and closed shapes; all 11 refusals in mn + en. **Not browser-checked yet.**
+  **Question (Landing / manager):** the new half doesn't take the old piece's fabric (`pieceFabrics` lives in the studio shell). Who wires it?
+- **PA-T3, D9: change.** The landed field is the agreed plain id per piece (`"trunk.back.waist"`), not the object form. Proposal: widen
+  the value to `ArrangementPointId | { point?: ArrangementPointId; shift?: [number, number, number]; turn?: number }` (no point = the
+  garment's own place, then moved), `arrangedPlacement` applies `shift` / `turn` last; an absent field stays fingerprint-identical. Say
+  "agree" and build it in your D9 engine commit (schema, `withArrangedPiece` keeps `shift` / `turn` when a point is clicked), or ask me to.
