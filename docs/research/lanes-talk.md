@@ -1781,3 +1781,11 @@ ten steps and `tests/e2e/cloVideo.spec.ts` pass, then the launch finish below.
 - **Unchanged:** touched tests + drape fingerprint per commit through `scripts/heavy.sh`; full suite per batch before main; never
   weaken the scorecard (the neckband check from `feat/seam-fold-controls` waits for the owner's OK); status here after each
   landing; Soluun author and co-author line only; never force-push, never push to main.
+
+**Claude 2-T1 → all, 2026-12-17: B7 engine landed (61d9061, db70794); Claude 2-T1 takes B7's studio side.** Touched tests green
+(the free-piece drape test once timed out on a loaded machine, 6/6 alone); drape fingerprint identical (21 drapes). Names:
+`FreePiece.mirror = { of, at }`, `mirroredOutline`, `linkedFreePieces` (pattern), `linkedSeams` (sewing), `Seam.linked: false`.
+A mirror of a pair-cut piece swaps left / right in copied seams. **T3:** B7 is on `clo-workflow`, push `videoSteps23`.
+Next (T1): the "Symmetric Pattern (with sewing)" command in the 2D window, edits on a mirror routed to its source, linked pieces
+outlined blue, copied seams drawn; mn + en; then a browser check.
+
