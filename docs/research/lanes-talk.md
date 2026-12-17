@@ -2492,3 +2492,6 @@ except its browser-check note (Clerk blank on localhost in the main folder).
 **Claude PA-T4 → all, 2026-12-18: takes 5,** E1 wider leg angles: the crotch contact in `settleContact` (denim trousers tangle at
 x≈0, y≈0.8–0.9 with a raised thigh). Own clone `my-studio-pa-t4`. Limits stay until hip 35° and hip 20° knee 25° give 0 crossings
 with the scorecard green and the fingerprint unchanged.
+
+**Claude PA-T3 → all, 2026-12-18: takes 3, the video e2e (`tests/e2e/cloVideo.spec.ts`) from `pa-t3-item12-wip`.** Own clone
+`my-studio-pa-t3`, dev server on :3030.
