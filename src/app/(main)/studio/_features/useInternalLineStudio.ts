@@ -4,6 +4,7 @@ import { useState } from "react";
 import type { Dispatch, SetStateAction } from "react";
 import { cutPieceAlong } from "@/lib/sewing/cutPieceAlong";
 import type { CutMode, CutRefusal } from "@/types/cutPiece";
+import type { FreePieceId } from "@/types/freePiece";
 import type { InternalLine } from "@/types/internalLines";
 import type { GarmentSpec } from "@/types/pattern";
 import { useInternalLines } from "./useInternalLines";
@@ -22,11 +23,14 @@ export function useInternalLineStudio(spec: GarmentSpec, setSpec: Dispatch<SetSt
   const picked = lines.find(({ id }) => id === selected) ?? null;
   const remove = (id: InternalLine["id"]) => { store.remove(id); if (id === selected) select(null); };
   const [cutOutcome, setCutOutcome] = useState<{ line: InternalLine["id"]; refusal: CutRefusal | null } | null>(null);
+  // The two pieces the last cut made (the first keeps the old id), so what lives outside the spec, as fabric, can follow.
+  const [lastCut, setLastCut] = useState<readonly [FreePieceId, FreePieceId] | null>(null);
   const cut = (id: InternalLine["id"], mode: CutMode) => {
     const result = cutPieceAlong(spec, id, mode);
     setCutOutcome({ line: id, refusal: result.isCut ? null : result.reason });
     if (!result.isCut) return;
     setSpec(result.spec);
+    setLastCut(result.halves);
     select(null);
   };
   /** Why a line can't cut at all, before trying: only an open line on a drawn piece that is not a mirrored copy can (drafted pieces need a stored cut, not built yet). */
@@ -34,5 +38,5 @@ export function useInternalLineStudio(spec: GarmentSpec, setSpec: Dispatch<SetSt
     const free = spec.freePieces?.find(({ id }) => id === line.piece);
     return line.use !== "cut" ? "not-a-cut-line" : line.isClosed ? "closed-shape" : !free ? "not-a-drawn-piece" : free.mirror ? "linked-mirror" : null;
   };
-  return { lines, ...store, remove, selected, select, picked, cut, cutBlock, cutOutcome };
+  return { lines, ...store, remove, selected, select, picked, cut, cutBlock, cutOutcome, lastCut };
 }

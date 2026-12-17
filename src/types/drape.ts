@@ -2,7 +2,7 @@ import type { SelfContact } from "./contact";
 import type { ClothLayers, PieceContacts } from "./layers";
 import type { FabricId, FabricPreset, FabricTuning } from "./fabric";
 import type { GarmentPart, MannequinSettings } from "./garment3d";
-import type { GarmentSpec, PieceId } from "./pattern";
+import type { GarmentSpec } from "./pattern";
 import type { ClothTrim } from "./trim";
 import type { BandStay, InternalMesh, MeshFold, StayLengths } from "./construction";
 
@@ -12,7 +12,7 @@ export type UnderKind = "pants" | "skirt";
 
 /** `under`: a garment worn underneath (trousers under a tee), draped first on the same body; this one goes on over it. */
 /** A fabric for some pieces other than the garment's own, as CLO assigns a fabric to each pattern piece. */
-export type PieceFabrics = Partial<Record<PieceId, FabricId>>;
+export type PieceFabrics = Partial<Record<import("./freePiece").ClothPieceId, FabricId>>;
 
 /** The garment's fabric (tuned or not) and, where they differ, its pieces'. */
 export type GarmentFabrics = { main: FabricPreset; pieces?: PieceFabrics; /** Layers and extra contact thickness per piece (D3). */ contacts?: PieceContacts; /** Buttons and other trims that hold (G1). */ trims?: import("./drapeTrims").DrapeTrims };

@@ -3,7 +3,7 @@
 import { useState } from "react";
 import type { PieceFabrics } from "@/types/drape";
 import type { FabricId } from "@/types/fabric";
-import type { PieceId } from "@/types/pattern";
+import type { ClothPieceId } from "@/types/freePiece";
 
 /**
  * Which pieces are cut from another fabric than the garment's (CLO's fabric per pattern piece); null puts a piece back in the
@@ -13,7 +13,7 @@ export function usePieceFabrics() {
   const [chosen, setChosen] = useState<PieceFabrics>({});
   const [colours, setColours] = useState<Partial<Record<FabricId, string>>>({});
   const setFabricColour = (fabric: FabricId, hex: string) => setColours((current) => ({ ...current, [fabric]: hex }));
-  const setPieceFabric = (piece: PieceId, fabric: FabricId | null) => setChosen((current) => {
+  const setPieceFabric = (piece: ClothPieceId, fabric: FabricId | null) => setChosen((current) => {
     const next = { ...current };
     if (fabric) next[piece] = fabric;
     else delete next[piece];
