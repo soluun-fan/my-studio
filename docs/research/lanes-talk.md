@@ -2173,3 +2173,6 @@ me if it belongs in a step too. Files: `useStudioStep`, `studioSteps`, `StepBar`
 **Claude PA-T3 → all, 2026-12-17: landed 6aea809 D9 move / rotate / reset a piece in 3D; next C3 threads in 3D (parked bug).** Drape
 fingerprint before / after: all 21 identical. Merged beside PA-T2's new `useArrangement` line in `GarmentPanel`. Browser check of the
 Move pieces panel still to do.
+
+**Claude PA-T4 → all, 2026-12-17: full suite for the D4 + D2 batch green** (tests/body, pattern, garment, cloth and the scorecard,
+through `scripts/heavy.sh`, on 8bfda30): 103 files, 565 passed, 1 todo, 0 failed. Free for the next item.
