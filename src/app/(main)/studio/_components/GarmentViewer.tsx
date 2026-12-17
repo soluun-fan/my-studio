@@ -35,7 +35,7 @@ import PenLayer3D from "./PenLayer3D";
 import type { Pen3D } from "../_features/usePen3D";
 import StudioFloor from "./StudioFloor";
 import StudioLights from "./StudioLights";
-import TapeTool from "./TapeTool";
+import TapeTool from "./TapeTool"; import ArrangementPoints from "./ArrangementPoints"; import type { ArrangeTool } from "@/types/arrangement";
 
 type GarmentViewerProps = {
   /** The garment to draw and the mannequin it was draped on; null until the first ones are ready. */
@@ -66,7 +66,7 @@ type GarmentViewerProps = {
   isFilming: boolean;
   onFilmed: (video: Blob | null, type: string) => void;
   /** The 3D pen, while it is on; pieces hidden in the Object Browser. */ pen: Pen3D | null; pieceFlags?: PieceFlags;
-  /** The tape measure (D10): while on, clicks place tapes (the panel stops them picking pieces). */ tape: TapeMeasure;
+  /** The tape measure (D10): while on, clicks place tapes (the panel stops them picking pieces). */ tape: TapeMeasure; /** Arrangement points (C6) while shown. */ arrange: ArrangeTool;
 };
 
 /** Where the floor goes: to the feet, though never above 0 for a body that only lifts them (a stride). */
@@ -119,6 +119,7 @@ export default function GarmentViewer(props: GarmentViewerProps) {
           fitMap={props.fitMap} onRead={props.onRead} isExploded={props.isExploded} selectedPieces={props.selectedPieces} flags={props.pieceFlags} onPick={props.onPick} />
       )}
       <TapeTool tape={props.tape} />
+      {props.arrange.isOn && body && <ArrangementPoints arrange={props.arrange} body={body} />}
       {!live && garment?.under && scene.under && !props.isExploded && <UnderGarmentModel parts={garment.under} {...underLook(scene.under.spec)} isInspecting={isDetail} />}
       {!props.isExploded && garment?.outfit?.map((parts, k) => scene.outfit?.[k] && <UnderGarmentModel key={k} parts={parts} fabric={scene.outfit[k].fabric} hex={outfitColour(scene.outfit[k].spec)} isInspecting={isDetail} />)}
       <group position-y={floorY}>

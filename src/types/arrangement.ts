@@ -15,3 +15,12 @@ export type ArrangementPointId =
 
 /** Piece key (`GarmentPiece.key`: `front`, `sleeveLeft`, a drawn piece's id or `<id>-pair`) → the point it was put on. */
 export type Arrangement = Record<string, ArrangementPointId>;
+
+/** The 3D window's arrangement points while shown (C6): where pieces sit, which cut pieces are selected, and placing one. */
+export type ArrangeTool = {
+  isOn: boolean;
+  placed: Arrangement;
+  /** Cut pieces (`GarmentPiece.key`) of the piece selected; none: a click on a point only says to select one. */
+  selectedKeys: string[];
+  place: (point: ArrangementPointId) => void;
+};

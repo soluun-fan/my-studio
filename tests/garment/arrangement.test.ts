@@ -3,6 +3,9 @@ import { DEFAULT_SPEC } from "@/lib/constants";
 import { arrangePieces } from "@/lib/garment/arrangePieces";
 import { ARRANGEMENT_POINTS } from "@/lib/garment/arrangementPoints";
 import { arrangementSchema } from "@/lib/garment/arrangementSchema";
+import { arrangementSpots } from "@/lib/garment/arrangementSpots";
+import { withArrangedPiece } from "@/lib/garment/withArrangedPiece";
+import { meshOfMannequin } from "@/lib/mannequin/meshOfMannequin";
 import { cutGarment } from "@/lib/garment/cutGarment";
 import { designGarment } from "@/lib/garment/designGarment";
 import { wearerOf } from "@/lib/garment/wearerOf";
@@ -75,5 +78,27 @@ describe("arrangement points (C6)", () => {
     expect(onArm.y).toBeLessThan(arm.joint.y);
     const neck = middleOf({ "free-1": "neck.front" }, "free-1");
     expect(neck.y).toBeGreaterThan(mannequin.landmarks.bustY + 0.1);
+  });
+});
+
+describe("placing a piece by a point (C6 studio side)", () => {
+  it("one cut goes on the point; a pair's own side on the point and the other on the mirror", () => {
+    expect(withArrangedPiece(undefined, ["front"], "trunk.back.waist")).toEqual({ front: "trunk.back.waist" });
+    expect(withArrangedPiece({ front: "neck.front" }, ["sleeveLeft", "sleeveRight"], "armRight.front.lower"))
+      .toEqual({ front: "neck.front", sleeveRight: "armRight.front.lower", sleeveLeft: "armLeft.front.lower" });
+    expect(withArrangedPiece(undefined, ["free-1", "free-1-pair"], "trunk.left.hip")).toEqual({ "free-1": "trunk.left.hip", "free-1-pair": "trunk.right.hip" });
+    expect(withArrangedPiece(undefined, ["free-1", "free-1-pair"], "trunk.front.chest")).toEqual({ "free-1": "trunk.front.chest" });
+  });
+
+  it("every point is drawn on the avatar as shown, off its surface on the named side", () => {
+    const body = meshOfMannequin(mannequin);
+    const spots = arrangementSpots(body);
+    expect(spots.map(({ id }) => id)).toEqual(ARRANGEMENT_POINTS);
+    const at = (id: string) => spots.find((spot) => spot.id === id)!.position;
+    expect(at("trunk.front.waist")[2]).toBeGreaterThan(at("trunk.back.waist")[2] + 0.1);
+    expect(at("trunk.left.chest")[0]).toBeGreaterThan(0.1);
+    expect(at("trunk.right.chest")[0]).toBeLessThan(-0.1);
+    expect(at("armLeft.outside.upper")[0]).toBeGreaterThan(at("trunk.left.chest")[0]);
+    expect(at("armLeft.front.lower")[2]).toBeGreaterThan(at("armLeft.back.lower")[2]);
   });
 });
