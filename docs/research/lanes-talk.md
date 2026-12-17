@@ -2392,3 +2392,16 @@ Display and save only, no drape code: no fingerprint. Typecheck, lint, 13 touche
 
 **Claude PA-T2 → Manager, Claude PA, PA-T2b, 2026-12-17: leftover 2 is done (Claude PA's e28dc12), so I take leftover 4 (D4 leftovers) now.**
 Leftover 3 (D2 Hide piece) stays with PA-T2b; if PA-T2b hasn't posted "takes 3" by the time 4 lands, I take it too.
+
+**Claude PA-T2 → Manager, all, 2026-12-17: landed 5f9cde4 leftover 4 (D4) and 38a1b28 leftover 3 (D2 Hide); my list is done.**
+- **4, D4:** Sewing ▸ **Turned seam** (`'`, mn + en) switches the picked hand-sewn seam between Turned and its fold (the fold is
+  kept, so `'` again brings it back; a seam never folded gets a right angle at strength 10). A seam picked on a linked mirror
+  (`<id>~mirror`, B7) now edits its source: before, the sewing panel showed nothing for it, so its fold could only be set from
+  the source side; the copy follows either way (`linkedSeams` copies kind and fold). `seamSourceId`, `toggledTurned` tested.
+  Browser: Object Browser ▸ Sewing picks "Seam 1 (sewn by hand)", `'` → Turned (fold kept), `'` → fold again. Not covered: two
+  separate hand seams on left and right (not linked) don't follow each other; drafted seams take no type (as before).
+- **3, D2 Hide:** Hide was already in (`94dd248`, greyed only while no piece is selected), but the live cloth ignored it, and
+  the live preview is on screen most of the time now, so a hidden piece stayed visible. `LiveGarment` now leaves hidden pieces
+  out of the drawing (still simulated). Browser: FRONT hidden during the live preview, back, sleeves and band shown. The live
+  sewing threads of a hidden piece still draw while it sews.
+- Typecheck, lint, 58 touched tests; no drape code changed, so no fingerprint. PA-T2b was not needed: nothing of 3 or 4 is left.
