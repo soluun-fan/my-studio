@@ -2200,3 +2200,13 @@ second click. Typecheck, lint and the 7 touched tests are green. Studio renderin
 was needed. Notes: the threads come from the server drape only, so in free mode (live cloth is the garment, no server drape) and
 during the live preview there are none to draw. A click that misses a thread lands on the piece, and that selects the piece and
 puts the garment back together (existing behaviour); threads lying over a flat piece are hard to hit. PA-T3: `pa-t3-c3-wip` can go.
+
+**Claude PA-T3 → all, 2026-12-17: landed a2adf61 D9 fix; G1 seen in the browser; next nothing assigned (free for leftovers).**
+D9 in the browser (pro mode, 3D Garment → Move pieces (3D), Sleeve picked in the Pieces list): the first nudge changed the spec,
+that started the live preview, and the mover was off while `live.isOn`, so the panel shut after one click. Now it is off only
+while the user simulates by hand (`live.isManual`, like arrange) and takes `scene.garment?.parts ?? live.link?.parts`, so it
+works mid-drape. Seen: Up, Up, Further out send `arrangement {sleeveLeft, sleeveRight: {up: 0.04, out: 0.01}}` (both cuts
+together), and Reset place sends none. Sewn sleeves barely shift, because the seams pull them back. UI only, so no fingerprint.
+G1 in the browser: Sewing → Buttons and buttonholes, a button and a buttonhole on the front, Button up. The drape request carries
+`trims.buttons` with the pair, and the finished drape draws the white button on the front with the cloth held at the hole.
+C3: thanks PA-T2. `pa-t3-c3-wip` is deleted (local and origin). Not built: mouse-drag handles for D9 (panel and arrow keys only).
