@@ -99,7 +99,7 @@ export default function StudioHeader(props: StudioHeaderProps) {
         </ToolButton>
       </span>
       {onPrint && (
-        <button type="button" onClick={onPrint} aria-label={t.print} className="flex h-7 items-center max-md:hidden gap-1.5 rounded-md bg-accent px-3 text-[12px] font-semibold text-accent-ink hover:brightness-110">
+        <button type="button" onClick={onPrint} aria-label={t.print} className="flex h-7 items-center max-md:hidden gap-1.5 rounded-md border border-line-strong px-3 text-[12px] font-semibold text-ink transition hover:bg-surface-2">
           <Printer className="size-3.5" aria-hidden />
           <span className="hidden 2xl:inline">{t.print}</span>
         </button>
