@@ -12,8 +12,10 @@ import { drapedParts } from "@/lib/garment/drapedParts";
 import { wearerOf } from "@/lib/garment/wearerOf";
 import { buildMannequin } from "@/lib/mannequin/buildMannequin";
 import { draftPattern } from "@/lib/pattern/draftPattern";
+import { anchoredPoints } from "@/lib/trims/anchoredPoints";
 import { drapedTopstitch } from "@/lib/trims/drapedTopstitch";
 import { savedTopstitchesSchema } from "@/lib/trims/savedTopstitchesSchema";
+import { topstitchAnchors } from "@/lib/trims/topstitchAnchors";
 import { topstitchRows } from "@/lib/trims/topstitchRows";
 import { TOPSTITCH } from "@/lib/trims/topstitchSettings";
 import type { GarmentKind, OutlineSegment, Point } from "@/types/pattern";
@@ -54,11 +56,12 @@ function onCloth(kind: GarmentKind, pieceId: string, segment: number) {
   const parts = drapedParts(design, cutGarment(design, DRAPE_PARTICLE_DISTANCE), new Float64Array(0));
   const piece = pattern.pieces.find(({ id }) => id === pieceId)!;
   const rows = topstitchRows(piece.start, piece.outline, { from: { segment, at: 0.1 }, to: { segment, at: 0.9 }, rows: 1, inset: 1, gap: 1 });
-  const xs = [piece.start, ...piece.outline.map(({ to }) => to)].map(({ x }) => x);
+  const corners = [piece.start, ...piece.outline.map(({ to }) => to)], xs = corners.map(({ x }) => x), ys = corners.map(({ y }) => y);
   return parts.filter((part) => part.pieceId === pieceId).map((part) => {
     const count = part.uv.length / 2, position = Array.from({ length: count * 3 }, (_, i) => (i % 3 === 2 ? 0 : part.uv[Math.floor(i / 3) * 2 + (i % 3)]));
-    const runs = drapedTopstitch({ uv: part.uv, position, index: part.index, count }, rows, { cut: piece.cut, start: piece.start, xRange: [Math.min(...xs), Math.max(...xs)] });
-    return { key: part.key, rows: rows[0], runs };
+    const band = part.finish === "band" ? { low: Math.min(...ys), high: Math.max(...ys) } : undefined;
+    const runs = drapedTopstitch({ uv: part.uv, position, index: part.index, count }, rows, { cut: piece.cut, start: piece.start, xRange: [Math.min(...xs), Math.max(...xs)], band });
+    return { key: part.key, rows: rows[0], runs, band, uv: part.uv };
   });
 }
 /** Is every 3D point where the row's 2D points lie with x taken as `sign`? */
@@ -66,6 +69,15 @@ const follows = (row: Point[], run: [number, number, number][], sign: number) =>
   run.every(([u, v]) => row.some((_, k) => k > 0 && Math.hypot(u * 100 - sign * row[k].x, -v * 100 - row[k].y) < 0.6 + Math.hypot(row[k].x - row[k - 1].x, row[k].y - row[k - 1].y)));
 
 describe("topstitch on the draped cloth (G3)", () => {
+  it("follows cloth that moves (the live cloth): its place is found once, then put where the cloth is now", () => {
+    const layout = { uv: [0, 0, 0.1, 0, 0, -0.1], index: [0, 1, 2], count: 3 };
+    const [run] = topstitchAnchors(layout, [[{ x: 1, y: 1 }, { x: 4, y: 3 }]], { cut: "single", start: { x: 0, y: 0 }, xRange: [0, 10] });
+    const moved = [1, 2, 3, 1.1, 2, 3, 1, 1.9, 3]; // the triangle carried 1, 2, 3 m off: x as u, y as v
+    const points = anchoredPoints(run, moved);
+    run.forEach((_, i) => expect(points[i * 3 + 2]).toBeCloseTo(3, 6));
+    expect([points[0], points[1]]).toEqual([expect.closeTo(1.01, 6), expect.closeTo(1.99, 6)]);
+  });
+
   it("a tee front, cut on the fold, carries a hem topstitch on both halves", () => {
     const [front] = onCloth("tee", "front", 0);
     expect(front.runs.length).toBe(2);
@@ -80,8 +92,16 @@ describe("topstitch on the draped cloth (G3)", () => {
     }
   });
 
-  it("a band, laid out folded in a frame of its own, gets no thread rather than a wrong one", () => {
-    for (const band of onCloth("skirt", "waistband", 0)) expect(band.runs).toEqual([]);
+  it("a band (folded, both raw edges sewn on) carries the row on its outer half, as far from the seam as it lies from the nearer raw edge", () => {
+    const bands = [...onCloth("tee", "neckband", 0), ...onCloth("skirt", "waistband", 0), ...onCloth("dress", "armholeBand", 0)];
+    expect(bands.map(({ key }) => key).sort()).toEqual(["armholeBandLeft", "armholeBandRight", "neckband", "waistband"]);
+    for (const { rows, runs, band, uv } of bands) {
+      expect(runs.length).toBeGreaterThan(0);
+      const vs = uv.filter((_, i) => i % 2 === 1), signY = Math.max(...vs) >= -Math.min(...vs) ? 1 : -1;
+      // Every thread point is 1 cm (the inset) off the seam, whichever way the band stands.
+      for (const run of runs) for (const [, v] of run) expect(signY * v * 100).toBeCloseTo(1, 1);
+      expect(rows.every(({ y }) => Math.abs(Math.min(y - band!.low, band!.high - y) - 1) < 1e-6)).toBe(true);
+    }
   });
 });
 

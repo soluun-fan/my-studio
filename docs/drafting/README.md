@@ -33,7 +33,7 @@ These documents are the **drafting source of truth** for the dress engine (`src/
 | Facings, linings; empire / dropped / shift / princess dresses | `dress-adaptations.md`, `jacket-coat-blocks.md` | ALD 40, 74, 109–130 | ✅ written; dropped waist needs a decision |
 | Shirt block, shirt sleeve, cuff, shirt collar (L: shirt) | `shirt-block.md` | ALD 40, 72, 140–141 | ✅ written, VERIFY points marked |
 | Jersey tee / easy / track suit blocks, raglan, hoods, polo collar (L: hoodie, polo, tee) | `jersey-blocks.md` | ALD 72, 150–157 | ✅ written; polo placket from ALDM (`mens-casual.md`) |
-| Very close fitting trouser / jeans block, jeans and hipster (L: jeans) | `jeans-block.md` | ALD 13, 106–108 | ✅ written |
+| Very close fitting trouser / jeans block, jeans and hipster; men's jeans blocks (L: jeans) | `jeans-block.md` | ALD 13, 106–108; ALDM ch.3 | ✅ written |
 
 **Pages still needed:** none for ALD Women's Wear since 2026-12-16 (the owner supplied the whole book, below). Skirts, dresses, facings and individual figures are now written up.
 

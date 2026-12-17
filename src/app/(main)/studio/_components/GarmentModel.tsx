@@ -40,7 +40,7 @@ export default function GarmentModel({ garment, cloth, rib, pieceTextures, looks
       {parts.filter((part) => !flags?.[part.pieceId]?.hidden).map((part) => (
         <ExplodablePart key={part.key} offset={part.offset} isExploded={isExploded}>
           <GarmentPartMesh {...fabricLookOf((isFreePieceId(part.pieceId) ? undefined : pieceTextures[part.pieceId]) ?? (part.finish === "band" ? rib : cloth), looks)} part={part} isInspecting={isInspecting} fitMap={fitMap} isSelected={selectedPieces.includes(part.pieceId)} onPick={onPick} onRead={onRead} />
-          {hasTopstitch && <TopstitchThreads part={part} />}
+          {hasTopstitch && <TopstitchThreads geometry={part.geometry} pieceId={part.pieceId} finish={part.finish} />}
         </ExplodablePart>
       ))}
     </group>
