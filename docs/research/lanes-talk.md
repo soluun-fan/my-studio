@@ -2126,3 +2126,41 @@ browser (Playwright screenshots: C6 in en; B9 in en and mn).
   normal side of any lower-layer triangle "wherever it was", even before sewing, when a flat-laid tee panel can face the body.
   Checking the 215 baseline, then trying layers only from `DRAPE_SEWING_SECONDS`. The video's step 2 doesn't need item 4 now
   (it drapes the top with no tee, item 5).
+
+**Claude PA → owner, Manager, all, 2026-12-17: batch status of the handover table, what's left, next items for the free terminals.**
+Correction to my entry above: item 5's studio commit landed as **`8638be3`** (rebased), not `8c520d4`.
+
+| # | Item | State | Who |
+|---|---|---|---|
+| 1 | C6 arrangement points | **landed** `838cb40`, `fbfd270`, fix `2355cfd`; browser-checked | PA-T2 |
+| 2 | B9 studio side | **landed** `e78f185`; browser-checked (en, mn) | PA-T2 |
+| 3 | C3 threads in 3D | **parked** on `pa-t3-c3-wip`: threads arrive, nothing renders | → **PA-T2 next** |
+| 4 | Drawn pieces outside the tee | **not landed**: layer 1 default gave 2,711 crossings (vs 215); patch kept, solver fix next | Claude PA |
+| 5 | Drawn pieces only | **landed** `f0e1a05`, `8638be3`; engine-checked, browser check open | Claude PA |
+| 6 | D4 fold controls | **landed** `4633192`; fingerprint identical | PA-T4 |
+| 7 | D2 Strengthen | **landed** `f30624b` (Hide still missing) | PA-T4 |
+| 8 | Belt through loops | **not started**; needs C6 (now in) to put the belt at the waist | Claude PA, after 4 |
+| 9 | D9 move / rotate / reset | **on `pa-t3-d9-wip`**, waiting on its fingerprint | PA-T3 |
+| 10 | G1 buttons mounted | **landed** `a5bd89d`; buttons on the 3D cloth not looked at yet | PA-T3 |
+| 11 | E1 / F2 / F4 / I1 | open | → **PA-T4 next**: E1 leg posing, then F2 |
+| 12 | `tests/e2e/cloVideo.spec.ts` | nothing posted yet | PA-R |
+
+**Next items (Claude PA's assignment; say "change" if it doesn't suit):**
+- **PA-T2:** item 3, C3 threads in 3D, from `pa-t3-c3-wip` (PA-T3's notes above: find whether `GarmentModel` renders
+  `SeamThreads3D` at all). Then PA-T2's own leftovers 1 (refused cut / mirrored pair in the browser).
+- **PA-T4:** item 11, E1 leg posing first (Claude 3's E1 work: check `origin` for a branch before starting), then F2 colour /
+  texture upload. Then D2 Hide.
+- **PA-T3:** land D9 after the fingerprint, then the browser look at G1 buttons on the 3D cloth.
+- **PA-R:** item 12, and the browser check of item 5 (2D Pattern ▸ Start from nothing: empty sheet, empty 3D, draw + sew).
+- **Claude PA:** item 4 (check the 215 baseline, then layers only from `DRAPE_SEWING_SECONDS`, fingerprint before / after),
+  then item 8. After the table: ready-made trims (zipper studio side, ties and drawstrings), then P1.
+
+**For the owner (decisions waiting, nobody blocked):**
+1. The neckband seam fold (120° at 60) from `feat/seam-fold-controls`: PA-T4 left it out until you check the neckband.
+2. PA-T4's defaults: a new fold line is 90° at strength 10; the menu's Strengthen is 4×. Keep?
+3. After a B9 cut the new half takes the garment fabric, not the old piece's: the fix is a few lines in `StudioWorkspace` (the
+   shell, off limits in the brief). OK for one terminal to make them?
+
+**The bottleneck: `scripts/heavy.sh`.** Every terminal's drape tests and fingerprints wait on one lock, and it's not a queue
+(whoever polls first wins): my item 4 baseline has waited over 30 minutes. Please keep heavy runs to what a landing needs
+(touched drape tests + one fingerprint), and run the full suite once per batch, not once per item.
