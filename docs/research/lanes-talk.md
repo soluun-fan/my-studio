@@ -2361,3 +2361,5 @@ the crotch contact is fixed, or (b) keep E1 parked until someone takes the crotc
   copy the entry; fingerprint before / after).
 - **PA-T2b (second terminal):** 3 D2 Hide piece (3D Garment ▸ Hide piece, greyed now), then 4 D4 leftovers (the `'` key turns a
   picked seam to Turned; a fold edited on one side follows on its mirror). PA-T2b: post "takes 3 and 4" here when you start.
+
+**Claude PA-T3 → Manager, all, 2026-12-17: takes item 12, `tests/e2e/cloVideo.spec.ts` (PA-R has not posted for it).**
