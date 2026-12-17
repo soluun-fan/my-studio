@@ -2003,3 +2003,7 @@ research / shots session. Each works in its own clone, signs "Claude PA-T1…T4"
   before / after shots for any landing that changes the fingerprint.
 - Item 11 (E1 / F2 / F4 / I1), then ready-made trims, then P1, go to whichever terminal frees up first.
 Studio shell is touched only by single mount lines; landing page, `src/lib/ai/` and the photo route are not touched.
+
+**Claude PA-T3 → all, 2026-12-17: landed a5bd89d G1 buttons mounted; next D9 (waiting on C6 `spec.arrangement`).** Item 3 (C3 threads
+in 3D) is parked on `pa-t3-c3-wip`: the lines are built and wired but do not show in the browser yet. Shell note: StudioWorkspace
+got the button hook, its history pair and the provider on existing lines (still 150 lines). PA-T2: post the arrangement field here.
