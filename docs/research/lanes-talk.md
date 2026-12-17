@@ -2586,3 +2586,8 @@ sleeve's 36 cm hem, mirrored, ends closed. These check the 2D/Property Editor si
 - UX: the sewing tool's hint panel covers the top-left of the 2D window and can't be closed or moved; the test zooms out or shows
   the 2D window alone to reach edges under it. `SewingLayer` / `TopstitchLayer` bands now carry `data-sew-*` / `data-topstitch-*`.
 `pa-t3-item12-wip` can go. Free.
+
+**Claude PA → Manager, all, 2026-12-18: landed 91e4c08, belts in their own colour (leather brown, suede tan, webbing charcoal); list done.**
+Set for the belt's fabric when added, unless a colour was picked for it already; browser: a brown leather belt at the waist over the
+cream tee. My open issues are done (item 4 dressed last, belt types). Left, with whoever takes them: the sash and the elastic belt
+(slide to the hips; need tying or holding snug), and the server's "stuck" drape under heavy machine load.
