@@ -1,5 +1,8 @@
+import { dressedLastSplit } from "@/lib/garment/dressedLastSplit";
 import { LiveCloth } from "@/lib/garment/LiveCloth";
-import type { LiveCommand, LiveMessage } from "@/types/live";
+import { LiveDressedCloth } from "@/lib/garment/LiveDressedCloth";
+import { liveClothOf } from "@/lib/garment/liveClothOf";
+import type { LiveCommand, LiveMessage, LiveRequest } from "@/types/live";
 
 /** Longest (ms) the cloth is worked on before the hand's next move is listened for, and the time between frames. */
 const SLICE = 12;
@@ -8,12 +11,19 @@ const FRAME = 1000 / 40;
 const SEWING_SPEED = 0.45;
 
 // Browser worker: sews and drapes the garment off the page's main thread, keeping pace with the clock.
-let cloth: LiveCloth | null = null;
+let cloth: LiveCloth | LiveDressedCloth | null = null;
+// The request it started from, and the parts last told to the page (dressed-last pieces add theirs later).
+let started: LiveRequest | null = null, toldParts = -1;
 let isRunning = false;
 let lastRun = 0, owed = 0, lastFrame = 0;
 
 const tell = (message: LiveMessage, transfer: Transferable[] = []) => self.postMessage(message, { transfer });
-const show = (shown: LiveCloth) => {
+const ready = (shown: LiveCloth | LiveDressedCloth) => {
+  toldParts = shown instanceof LiveDressedCloth ? shown.partsVersion : 0;
+  tell({ type: "ready", parts: shown.parts, threads: shown.threads });
+};
+const show = (shown: LiveCloth | LiveDressedCloth) => {
+  if (shown instanceof LiveDressedCloth && shown.partsVersion !== toldParts) ready(shown);
   const frame = shown.frame();
   tell({ type: "frame", ...frame }, frame.body ? [frame.positions.buffer, frame.body.buffer] : [frame.positions.buffer]);
 };
@@ -54,12 +64,15 @@ function wake() {
 self.onmessage = ({ data }: MessageEvent<LiveCommand>) => {
   try {
     if (data.type === "start") {
-      cloth = new LiveCloth(data.request);
-      tell({ type: "ready", parts: cloth.parts, threads: cloth.threads });
+      started = data.request;
+      cloth = liveClothOf(data.request);
+      ready(cloth);
       show(cloth);
     } else if (data.type === "recut" && cloth) {
-      cloth.recut(data.spec);
-      tell({ type: "ready", parts: cloth.parts, threads: cloth.threads });
+      // Dressed last turned on or off: the other kind of cloth, started afresh.
+      if (started && Boolean(dressedLastSplit(data.spec)) !== cloth instanceof LiveDressedCloth) cloth = liveClothOf({ ...started, spec: data.spec, carried: undefined });
+      else cloth.recut(data.spec);
+      ready(cloth);
       show(cloth);
     } else if (data.type === "fabric") cloth?.changeFabric(data);
     else if (data.type === "grab") cloth?.grab(data.point);

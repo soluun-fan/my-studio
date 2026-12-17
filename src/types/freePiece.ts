@@ -21,6 +21,11 @@ export type FreePiece = {
    * and allowance always come from `of` as edited (`linkedFreePieces`, `draftPattern`); its own stored ones are ignored.
    */
   mirror?: { of: `free-${number}`; at: Point };
+  /**
+   * Dressed over the garment once the rest is sewn (CLO dresses a belt or a top over a tee so): left out of every sewing stage
+   * and sewn in a last one of its own, so it closes round the finished garment instead of through it while that is sewn.
+   */
+  dressedLast?: boolean;
 };
 
 export type FreePieceId = FreePiece["id"];

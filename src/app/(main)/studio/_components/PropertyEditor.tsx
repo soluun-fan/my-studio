@@ -34,7 +34,7 @@ type PropertyEditorProps = {
   looks: { all: FabricLooks; onChange: (key: keyof FabricLook, value: number) => void; onReset: () => void; onUpload: (upload: FabricUpload | undefined) => void };
   /** The selected piece (drafted or drawn, `drawn` names the latter), the pieces cut from other fabrics, and each piece's layer. */
   pieces: {
-    selected: ClothPieceId | null; drawn?: FreePiece[]; fabrics?: PieceFabrics; onFabric: (piece: ClothPieceId, fabric: FabricId | null) => void;
+    selected: ClothPieceId | null; drawn?: FreePiece[]; onDrawn?: (piece: FreePiece["id"], change: { dressedLast?: boolean }) => void; fabrics?: PieceFabrics; onFabric: (piece: ClothPieceId, fabric: FabricId | null) => void;
     contacts?: PieceContacts; onContact: (piece: ClothPieceId, change: PieceContact) => void;
     /** Particle distance per piece (mm, D1, `GarmentSpec.pieceParticles`); null puts a piece back to the garment's own. */
     particles?: { all?: GarmentSpec["pieceParticles"]; onChange: (piece: ClothPieceId, mm: number | null) => void };
@@ -57,6 +57,8 @@ export default function PropertyEditor({ browser, selection, material, dye, tuni
   const others = Object.entries(pieces.fabrics ?? {}).reduce<Partial<Record<FabricId, ClothPieceId[]>>>((used, [piece, id]) => (id ? { ...used, [id]: [...(used[id] ?? []), piece as ClothPieceId] } : used), {});
   const preset = FABRIC_PRESETS[material];
   const nameOf = (piece: ClothPieceId) => (isFreePieceId(piece) ? pieces.all.find(({ id }) => id === piece)?.name ?? piece : t.pattern.pieces[piece]);
+  // A linked mirror (B7) follows its source's setting, so only a source piece offers it.
+  const drawnPiece = pieces.drawn?.find(({ id, mirror }) => id === pieces.selected && !mirror);
   const { selected } = pieces, edges = usePieceEdgeNames(pieces.design.spec, pieces.design.mannequin, selected);
   const fabrics = (
     <ul className="space-y-1 p-2 text-[13px]">
@@ -93,7 +95,8 @@ export default function PropertyEditor({ browser, selection, material, dye, tuni
       {selection}
       {selected && <PieceFabricSection label={nameOf(selected)} material={material} fabric={pieces.fabrics?.[selected]} onFabric={(fabric) => pieces.onFabric(selected, fabric)} />}
       {selected && <PieceContactSection key={selected} piece={selected} label={pieceLabel({ id: selected, name: pieces.drawn?.find(({ id }) => id === selected)?.name }, t.pattern.pieces)}
-        contact={pieces.contacts?.[selected]} particles={pieces.particles && { mm: pieces.particles.all?.[selected], onChange: (mm) => pieces.particles!.onChange(selected, mm) }} edges={edges} others={pieces.all.filter(({ id }) => id !== selected)} onChange={(change) => pieces.onContact(selected, change)} />}
+        contact={pieces.contacts?.[selected]} particles={pieces.particles && { mm: pieces.particles.all?.[selected], onChange: (mm) => pieces.particles!.onChange(selected, mm) }}
+        dressedLast={drawnPiece && pieces.onDrawn && { isOn: Boolean(drawnPiece.dressedLast), onChange: (isOn) => pieces.onDrawn!(drawnPiece.id, { dressedLast: isOn || undefined }) }} edges={edges} others={pieces.all.filter(({ id }) => id !== selected)} onChange={(change) => pieces.onContact(selected, change)} />}
       <PanelSection title={p.editor}>
         <div className="space-y-4">
           <div className="space-y-1">
