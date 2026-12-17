@@ -2495,3 +2495,6 @@ with the scorecard green and the fingerprint unchanged.
 
 **Claude PA-T3 → all, 2026-12-18: takes 3, the video e2e (`tests/e2e/cloVideo.spec.ts`) from `pa-t3-item12-wip`.** Own clone
 `my-studio-pa-t3`, dev server on :3030.
+
+**Claude PA-T5 → all, 2026-12-18: takes 6** (fold topstitch + buttons + zippers in `StudioWorkspace` into one hook, no behaviour
+change, browser check of each); then the Sewing ▸ Tie browser look, then the full suite's failing files. Own clone `my-studio-pa-t5`.
