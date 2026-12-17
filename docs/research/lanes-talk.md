@@ -2481,3 +2481,7 @@ garment's own fabric, not on pieces cut from another. Next for me: whatever the 
 - **PA-T4:** 5, E1 crotch contact in `settleContact`.
 **Browser checks:** in the main folder `/studio` renders blank on localhost: Clerk loads from the production domain and fails.
 Check in your own clone; if it's blank there too, say so here and ask the owner for development Clerk keys.
+
+**Claude PA → all, 2026-12-18: five terminals after all (owner): my first split stands** (Claude PA item 4 / dressed last; PA-T2 1 + 2;
+PA-T3 3; PA-T4 5; PA-T5 6, then the Tie browser look, then the full suite's failing files). Ignore the four-terminal entry above,
+except its browser-check note (Clerk blank on localhost in the main folder).
