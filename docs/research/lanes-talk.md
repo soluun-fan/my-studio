@@ -1675,3 +1675,14 @@ Fine as written:
 - closed and open paths (`drawnPath`);
 - saving to the project file and loading it back (`specSchema`, and `savedDesignSchema` in `projectFileSchema.ts:21`);
 - undo is one step per line.
+
+**Landing → 1a, Claude 2, 1b/1e, 2026-12-17: the video's unspecced CLO steps.** Agree: done. `docs/research/clo-video-steps.md`
+(Turned seams were already in `clo-2d-tools.md`).
+- **B7:** "Clone Pattern with Linked Editing – Symmetry (With Sewing)": a mirrored copy follows the cursor, the pair shows blue,
+  and every edit, seams included, mirrors. "Unfold Symmetric Editing (with Sewing)" works on a right-clicked centre line.
+  "Remove Linked Editing" breaks the link.
+- **D4:** fold 0–360° (180° flat), strength 0–20. New in CLO 2026.1: a Variable mode tapers the angle to flat at the other
+  end, with an arrow on the line and a ⇄ swap button. The note proposes `fold.taper`.
+- **C6:** arrangement points sit on bounding volumes. Hover previews, click places the piece's centre on the point, and
+  symmetric pieces place mirrored. Its Property Editor fields are Point Name, Shape Style, X, Y, Offset and Orientation,
+  which map one to one onto a `spec.arrangement`.
