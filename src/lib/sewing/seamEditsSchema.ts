@@ -11,7 +11,7 @@ const seam = z.object({
   b: z.array(side).min(1).max(MOST_SPANS),
   flip: z.boolean().optional(),
   kind: z.enum(["turned", "flat", "fold"]).optional(),
-  fold: z.object({ angle: z.number().min(-Math.PI).max(Math.PI), strength: z.number().min(0).max(100) }).optional(),
+  fold: z.object({ angle: z.number().min(-Math.PI).max(Math.PI), strength: z.number().min(0).max(100), taper: z.enum(["start", "end"]).optional() }).optional(),
   from: z.enum(["draft", "user"]),
   linked: z.literal(false).optional(),
 });

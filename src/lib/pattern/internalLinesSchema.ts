@@ -15,7 +15,7 @@ const line = z.object({
   path: z.array(segment).min(1).max(MOST_SEGMENTS),
   isClosed: z.boolean(),
   use: z.enum(["guide", "fold", "cut"]).optional(),
-  fold: z.object({ angle: z.number().min(-Math.PI).max(Math.PI), strength: z.number().min(0).max(100) }).optional(),
+  fold: z.object({ angle: z.number().min(-Math.PI).max(Math.PI), strength: z.number().min(0).max(100), taper: z.enum(["start", "end"]).optional() }).optional(),
 });
 
 /** Lines drawn inside pieces (`GarmentSpec.internalLines`, B4), checked wherever a spec comes in: ids unique, closed shapes closed. */

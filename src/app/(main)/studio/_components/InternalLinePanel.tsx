@@ -2,14 +2,16 @@ import { Trash2 } from "lucide-react";
 import { fillTemplate } from "@/lib/i18n/fillTemplate";
 import { useDictionary } from "@/lib/i18n/useDictionary";
 import type { InternalLineUse } from "@/types/internalLines";
+import { DEFAULT_FOLD } from "@/lib/sewing/defaultFold";
 import { useInternalLineTool } from "../_features/useInternalLineTool";
 import CutLineActions from "./CutLineActions";
+import FoldFields from "./FoldFields";
 
-/** The uses offered: fold (D4, 3D) joins once folding in 3D is built, so nothing half-done shows. */
-const USES: InternalLineUse[] = ["guide", "cut"];
+/** The uses offered: a guide, a fold (D4, folds in 3D) or a cut line (B9, Cut / Cut & Sew). */
+const USES: InternalLineUse[] = ["guide", "fold", "cut"];
 const pill = (isOn: boolean) => `rounded-md border px-2 py-0.5 font-medium ${isOn ? "border-accent bg-accent text-accent-ink" : "border-line hover:bg-surface-2"}`;
 
-/** The 2D window's panel for the internal line tool (B4): how to draw, then the picked line's use and a delete button. */
+/** The 2D window's panel for the internal line tool (B4): how to draw, then the picked line's use (with its fold, D4) and a delete button. */
 export default function InternalLinePanel() {
   const { internalLines: t } = useDictionary();
   const studio = useInternalLineTool();
@@ -31,13 +33,14 @@ export default function InternalLinePanel() {
           </div>
           {USES.length > 1 && <div className="flex flex-wrap items-center gap-1" role="group" aria-label={t.use}>
             {USES.map((each) => (
-              <button key={each} type="button" aria-pressed={use === each} onClick={() => change(picked.id, { use: each === "guide" ? undefined : each })} className={pill(use === each)}>
+              <button key={each} type="button" aria-pressed={use === each} onClick={() => change(picked.id, each === "fold" ? { use: "fold", fold: picked.fold ?? DEFAULT_FOLD } : { use: each === "guide" ? undefined : each })} className={pill(use === each)}>
                 {t.uses[each]}
               </button>
             ))}
           </div>}
           <p className="text-ink-2">{t.useNote[use]}</p>
           {use === "cut" && <CutLineActions line={picked} />}
+          {use === "fold" && <FoldFields fold={picked.fold ?? DEFAULT_FOLD} onChange={(fold) => change(picked.id, { fold })} />}
         </div>
       )}
     </div>

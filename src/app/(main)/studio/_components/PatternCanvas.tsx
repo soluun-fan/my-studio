@@ -44,7 +44,7 @@ type PatternCanvasProps = {
   /** Pieces drawn by hand: add one from a drawn outline (its id back), change or delete one. */
   drawn: { add: (shape: { start: Point; outline: OutlineSegment[] }, nameOf: (n: number) => string) => `free-${number}`; change: (id: `free-${number}`, change: FreePieceChange) => void; remove: (id: `free-${number}`) => void };
   /** Seams sewn by hand with the 2D sewing tools: add one, unpick one. */
-  sewing: { add: (seam: Omit<Seam, "id" | "from">) => void; flip: (id: string) => void; remove: (id: string) => void };
+  sewing: { add: (seam: Omit<Seam, "id" | "from">) => void; flip: (id: string) => void; remove: (id: string) => void; setType: (id: string, change: Pick<Seam, "kind" | "fold">) => void };
   /** The design's internal lines (B4), for the line tool, its panel and the sheet. */
   internalLines: InternalLineStudio;
   /** The seam picked with a sewing tool (the studio's selection). */
@@ -100,7 +100,7 @@ export default function PatternCanvas(props: PatternCanvasProps) {
       <div className="relative flex min-h-0 flex-1 flex-col">
       <FitNote pattern={pattern} material={props.material} />
       <PatternToolPanels tool={tool} pattern={pattern} spec={props.spec} selectedPiece={selectedPiece} segment={segment} layout={props.layout} points={props.points}
-        drawn={props.drawn} seamTool={{ making: sewing.making, selected: sewing.selected, onFlip: props.sewing.flip, onUnpick: (id) => { props.sewing.remove(id); sewing.select(null); } }} sizing={{ isOpen: Boolean(draw.sizeAt), onPlace: draw.placeSized, onCancel: draw.closeSize }} />
+        drawn={props.drawn} seamTool={{ making: sewing.making, selected: sewing.selected, onFlip: props.sewing.flip, onType: props.sewing.setType, onUnpick: (id) => { props.sewing.remove(id); sewing.select(null); } }} sizing={{ isOpen: Boolean(draw.sizeAt), onPlace: draw.placeSized, onCancel: draw.closeSize }} />
       <div ref={setViewport} className="dot-grid flex-1 overflow-auto">
         <div className="flex min-h-full w-max min-w-full items-center px-6 pt-16 pb-20">
           <PatternSheet pattern={pattern} spec={props.spec} layout={props.layout.pieces} tool={tool} scale={scale} showDimensions={view.showDimensions}

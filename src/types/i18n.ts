@@ -20,6 +20,7 @@ import type { drawingText } from "@/lib/i18n/en/drawingText";
 import type { penText } from "@/lib/i18n/en/penText";
 import type { seamListText } from "@/lib/i18n/en/seamListText";
 import type { internalLineText } from "@/lib/i18n/en/internalLineText";
+import type { foldText } from "@/lib/i18n/en/foldText";
 import type { outfitText } from "@/lib/i18n/en/outfitText";
 import type { browserText } from "@/lib/i18n/en/browserText";
 import type { selectionText } from "@/lib/i18n/en/selectionText";
@@ -55,6 +56,7 @@ export type Dictionary = {
   drawing: typeof drawingText;
   seamList: typeof seamListText;
   internalLines: typeof internalLineText;
+  folds: typeof foldText;
   pen: typeof penText;
   outfit: typeof outfitText;
   browser: typeof browserText;

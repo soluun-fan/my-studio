@@ -7,6 +7,7 @@ import { sewUserSeams } from "@/lib/sewing/sewUserSeams";
 import { linkedSeams } from "@/lib/sewing/linkedSeams";
 import { linkedFreePieces } from "@/lib/pattern/linkedFreePieces";
 import { freeGarmentPieces } from "./freeGarmentPieces";
+import { withLineFolds } from "./withLineFolds";
 import { pantsDesign } from "./pantsDesign";
 import { skirtDesign } from "./skirtDesign";
 import { topDesign } from "./topDesign";
@@ -18,7 +19,8 @@ import { arrangedPlacement } from "./arrangedPlacement";
  * kind of garment needs only a design of its own here. Pieces the user put on an arrangement point (C6) start there.
  */
 export function designGarment(spec: GarmentSpec, pattern: DraftedPattern, mannequin: Mannequin, construction?: "ruffle"): GarmentDesign {
-  const design = sewnDesign(spec, pattern, mannequin, construction);
+  // Internal lines used as folds (B4, D4) become pressed creases of the pieces they are drawn on; none = sewn exactly as before.
+  const design = withLineFolds(sewnDesign(spec, pattern, mannequin, construction), spec.internalLines, pattern, spec.freePieces && linkedFreePieces(spec.freePieces));
   const points = spec.arrangement;
   if (!points) return design;
   return { ...design, pieces: design.pieces.map((piece) => (points[piece.key] ? { ...piece, placement: arrangedPlacement(points[piece.key], piece, mannequin) } : piece)) };

@@ -62,9 +62,13 @@ export type GarmentSeam = {
 
 /**
  * How the cloth lies across a seam once sewn (CLO's fold angle and strength): `angle` (radians) as a dart's, positive towards the face,
- * 0 flat; `strength` multiplies the bending stiffness across the seam. Without it a seam folds as freely as its fabric.
+ * 0 flat; `strength` multiplies the bending stiffness across the seam (the studio's 0–20, as CLO's); `taper` makes it Variable.
+ * Without it a seam folds as freely as its fabric.
  */
-export type SeamFold = { angle: number; strength: number };
+export type SeamFold = { angle: number; strength: number; taper?: FoldTaper };
+
+/** CLO's Variable fold (2026.1): the end of the seam or line (as drawn or sewn) that carries the full angle; the other end lies flat. */
+export type FoldTaper = "start" | "end";
 
 /** A garment as data: what is cut, what is sewn to what, and where each piece starts on the body. */
 export type GarmentDesign = {

@@ -1,10 +1,10 @@
 import { polylineLength } from "@/lib/pattern/polylineLength";
 import { resamplePolyline } from "@/lib/drape/resamplePolyline";
-import type { GarmentPiece } from "@/types/garment";
+import type { FoldTaper, GarmentPiece } from "@/types/garment";
 import type { Point } from "@/types/pattern";
 import { markSegments } from "./markSegments";
 
-type ConstructionLine = { name: string; points: Point[]; angle?: number; rigidity?: number };
+type ConstructionLine = { name: string; points: Point[]; angle?: number; rigidity?: number; strength?: number; taper?: FoldTaper };
 
 /** A sewn dart's pressed intake has a crease, but its two legs remain separate material points. */
 const DART_RIGIDITY = 0.002;
@@ -29,6 +29,8 @@ export function constructionLines(piece: GarmentPiece, spacing: number): Constru
       points: resamplePolyline(fold.points, Math.max(1, Math.ceil(polylineLength(fold.points) / spacing))),
       angle: fold.angle,
       rigidity: fold.rigidity,
+      strength: fold.strength,
+      taper: fold.taper,
     });
   }
   // Where another piece is fastened (a button): sampled like an outline edge of the same length, so the edges sewn to it match.

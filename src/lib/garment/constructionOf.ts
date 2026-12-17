@@ -1,6 +1,7 @@
 import type { MeshFold } from "@/types/construction";
 import type { GarmentDesign, GarmentPiece } from "@/types/garment";
 import type { CutGarment } from "./cutGarment";
+import { taperedFoldAngle } from "@/lib/drape/taperedFoldAngle";
 import { constructionLines } from "./constructionLines";
 import { seamFolds } from "./seamFolds";
 
@@ -20,11 +21,12 @@ export function constructionOf(design: GarmentDesign, cut: CutGarment, isSewn: b
       });
     }
     for (const line of constructionLines(piece, cut.spacing)) {
-      if (line.angle === undefined || line.rigidity === undefined) continue;
+      if (line.angle === undefined || (line.rigidity === undefined && line.strength === undefined)) continue;
       const indices = cut.edges[k][line.name];
       for (let i = 1; i < indices.length; i++) {
         const a = particle(indices[i - 1]), b = particle(indices[i]);
-        if (a !== b) folds.push({ a, b, angle: line.angle, rigidity: line.rigidity });
+        const angle = taperedFoldAngle(line.angle, (i - 0.5) / (indices.length - 1), line.taper);
+        if (a !== b) folds.push({ a, b, angle, ...(line.rigidity === undefined ? { strength: line.strength } : { rigidity: line.rigidity }) });
       }
     }
   });

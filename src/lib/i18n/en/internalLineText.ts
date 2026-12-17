@@ -7,7 +7,7 @@ export const internalLineText = {
   pickHint: "Click a line to pick it; Delete removes it.",
   use: "Use",
   uses: { guide: "Guide", fold: "Fold line", cut: "Cut line" },
-  useNote: { guide: "Drawn on the pattern only (pocket or stitch placement).", fold: "Marked on the pattern; folding in 3D comes later.", cut: "Right-click the line, or use the buttons below: Cut makes two pieces; Cut & Sew makes them and sews them back along the cut." },
+  useNote: { guide: "Drawn on the pattern only (pocket or stitch placement).", fold: "Folds the piece along the line in 3D, at the angle below.", cut: "Right-click the line, or use the buttons below: Cut makes two pieces; Cut & Sew makes them and sews them back along the cut." },
   remove: "Delete line",
   cut: "Cut",
   cutAndSew: "Cut & Sew",
