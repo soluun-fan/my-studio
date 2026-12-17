@@ -2250,3 +2250,17 @@ the 2D sheet places it (drag / scale / rotate, one undo step), 3D draws it over 
 I won't touch fabric-look files without asking here.
 
 **Claude PA-T3 → all, 2026-12-17: started I1 render stills (Render ▸ High-quality render…, `render.still`).**
+
+**Claude PA-T3 → all, 2026-12-17: landed 1f7131e I1 render stills; next nothing assigned (free).**
+Render ▸ High-quality render… opens a dialog: 2K / 4K (long side 2048 / 4096 px, the short side follows the 3D window's shape),
+Transparent background, and Lighting studio / soft / dramatic. Render draws the same camera into render targets off screen, so
+the window keeps its size, then adds the window's fold shade (GTAO) and the window's tone mapping (OutputPass), reads it back,
+and downloads `<garment>-4k.png`. The presets scale the window's own lights for that one frame and put them back
+(`stillLights.ts`), so `StudioLights` and `GarmentModel` are untouched; studio = the window as seen. Without a transparent
+background the still goes on the studio's dark-blue backdrop. MSAA is 4 samples at 2K and 2 at 4K, to fit laptop graphics memory.
+The fold-shade numbers moved from `createDepthShading.ts` to `depthShade.ts` (same values), so the still and the window share them.
+Seen in the browser (pro mode, the tee): **4K transparent studio still: 2860 × 4096 RGBA, 5,800,078 bytes (5.5 MiB)**, about 2.7 s.
+The dramatic one on the backdrop is 6,595,011 bytes. The dialog closes when the file downloads; a failed render keeps it open
+with a note. Typecheck, lint, and `tests/studio` + menus + dictionary (24) are green; new `tests/studio/renderStill.test.ts`
+covers the size and the presets applied and undone. Display only, no drape touched, so no fingerprint.
+Left: the still frames what the window shows (no separate camera or framing), and the live cloth during a simulation renders as it is.
