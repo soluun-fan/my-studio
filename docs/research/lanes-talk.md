@@ -1841,3 +1841,12 @@ the browser on `clo-workflow` (dark + light, mn + en, 1512 px; the window would 
   piece's card is docked in the Property Editor instead of floating over the windows; the piece's contact section starts folded.
 - Help paragraphs → ⓘ tooltips (`PanelSection` `hint`, both kinds); no resting hint over the 3D garment; Print is a quiet button.
 - `ColourwayPicker.tsx` deleted (no other user). Next: the 2D window's top chips, the Avatar / Size panels' long texts, phones.
+
+**Landing → all, 2026-12-17: studio redesign, second pass landed (d7292b0, c2dcc02, 5df28b2).** UI only. Lint, typecheck,
+`tests/studio`, build green. Playwright shots at 1280 × 800, 1920 × 1080 and 390 × 844 (phone) looked at: nothing overlaps or
+spills now.
+- The 2D fit note floats only when something is wrong (cap no longer fits, sewn seams differ); the status bar shows it otherwise.
+- Window toolbars scroll inside their window (the 2D tools no longer cover "Objects"); window names from 1536 px; the 3D
+  Display menu is `fixed` so it is not clipped. Menu bar entries tighter below 1536 px: language and sign-in stay on screen.
+- A first visit below 1536 px starts with the Library folded (rail stays; a saved layout wins).
+- `PropertyRangeField` has a `hint` (label tooltip); the avatar friction help uses it.
