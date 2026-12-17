@@ -6,7 +6,7 @@ export type CutMode = "cut" | "cutAndSew";
 
 /** Why a cut was refused, for the UI to say in words (both languages). */
 export type CutRefusal =
-  | "bad-request" | "no-such-line" | "not-a-cut-line" | "closed-shape" | "not-a-drawn-piece" | "end-off-edge"
+  | "bad-request" | "no-such-line" | "linked-mirror" | "not-a-cut-line" | "closed-shape" | "not-a-drawn-piece" | "end-off-edge"
   | "ends-together" | "leaves-piece" | "half-too-small" | "too-many-pieces";
 
 /**

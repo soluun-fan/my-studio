@@ -10,6 +10,8 @@ import { cutAllowances } from "./cutAllowances";
 import { cutEnds } from "./cutEnds";
 import { cutHalves } from "./cutHalves";
 import { cutInternalLines } from "./cutInternalLines";
+import { cutMirrorSide } from "./cutMirrorSide";
+import { cutMirrors } from "./cutMirrors";
 import { cutRequestSchema } from "./cutRequestSchema";
 import { cutSeamSide } from "./cutSeamSide";
 import { segmentPolyline } from "./segmentPolyline";
@@ -27,6 +29,13 @@ function without<T>(record: Partial<Record<string, T>> | undefined, key: string)
   return Object.keys(rest).length ? rest : undefined;
 }
 
+/** Particle distances (D1) with each new piece taking the one of the piece it was cut from or mirrors. */
+function withParticles(particles: GarmentSpec["pieceParticles"], from: readonly (readonly [string, string])[]): GarmentSpec["pieceParticles"] {
+  if (!particles) return particles;
+  const copied = from.flatMap(([old, made]) => (particles[old as FreePieceId] === undefined ? [] : [[made, particles[old as FreePieceId]]]));
+  return { ...particles, ...Object.fromEntries(copied) };
+}
+
 /**
  * CLO's Cut and Cut & Sew (B9) on a drawn piece: the spec with the piece replaced by the two halves its `use: "cut"` line splits
  * it into, cut from its outline as edited (point moves, outline edits and scale are baked in and dropped). The larger half keeps
@@ -42,7 +51,9 @@ export function cutPieceAlong(spec: GarmentSpec, line: InternalLine["id"], mode:
   const free = spec.freePieces?.find(({ id }) => id === cutLine.piece);
   const piece = free && draftPattern(spec).pieces.find(({ id }) => id === free.id);
   if (!free || !piece || !spec.freePieces) return refused("not-a-drawn-piece");
-  if (spec.freePieces.length >= MOST_PIECES) return refused("too-many-pieces");
+  if (free.mirror) return refused("linked-mirror");
+  const mirrors = spec.freePieces.filter(({ mirror }) => mirror?.of === free.id);
+  if (spec.freePieces.length + 1 + mirrors.length > MOST_PIECES) return refused("too-many-pieces");
   const ends = cutEnds(piece.start, piece.outline, cutLine);
   if ("reason" in ends) return refused(ends.reason);
   const halves = cutHalves(piece.start, piece.outline, ends, cutLine.path);
@@ -56,7 +67,12 @@ export function cutPieceAlong(spec: GarmentSpec, line: InternalLine["id"], mode:
   }));
   const froms = piece.outline.map((_, k) => (k === 0 ? piece.start : piece.outline[k - 1].to));
   const lengths = piece.outline.map((segment, k) => polylineLength(segmentPolyline(froms[k], segment)));
-  const moved = (sides: Seam["a"]) => sides.flatMap((side) => cutSeamSide(side, free.id, halves, ids, lengths));
+  // Each linked mirror (B7) stays the kept half's; the other half gets a new mirror, ids after the new half's.
+  const mirrorIds = mirrors.map(({ id }, i) => ({ id, ids: ids.map((half): FreePieceId => (half === free.id ? id : `free-${next + 1 + i}`)) }));
+  const moved = (sides: Seam["a"]) => sides.flatMap((side) => {
+    const mirror = mirrorIds.find(({ id }) => id === side.piece);
+    return mirror ? cutMirrorSide(side, mirror.id, mirror.ids, free.id, halves, ids, lengths) : cutSeamSide(side, free.id, halves, ids, lengths);
+  });
   const added = (spec.seams?.added ?? []).map((seam) => ({ ...seam, a: moved(seam.a), b: moved(seam.b) }));
   const taken = new Set(added.map(({ id }) => id));
   const seamId = [`cut~${line}`, ...Array.from({ length: added.length }, (_, k) => `cut~${line}~${k + 2}`)].find((id) => !taken.has(id))!;
@@ -71,7 +87,8 @@ export function cutPieceAlong(spec: GarmentSpec, line: InternalLine["id"], mode:
   order.splice(spec.freePieces.indexOf(free), 0, drawn[kept], drawn[1 - kept]);
   const cut: GarmentSpec = {
     ...spec,
-    freePieces: order,
+    freePieces: cutMirrors(order, { ...free, start: piece.start }, [drawn[kept], drawn[1 - kept]], next + 1),
+    pieceParticles: withParticles(spec.pieceParticles, [[free.id, ids[1 - kept]], ...mirrorIds.map(({ id, ids: pair }) => [id, pair[1 - kept]] as const)]),
     internalLines: cutInternalLines(spec.internalLines ?? [], free.id, line, halves, ids),
     pointMoves: without(spec.pointMoves, free.id), outlineEdits: without(spec.outlineEdits, free.id), pieceScales: without(spec.pieceScales, free.id),
     allowances: Object.keys(allowances).length ? allowances : undefined,
