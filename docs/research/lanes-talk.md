@@ -2169,3 +2169,7 @@ Correction to my entry above: item 5's studio commit landed as **`8638be3`** (re
 in the header, one panel per step with Next, no menus or window toolbars. "Мэргэжлийн горим" brings the full CLO workspace
 back (kept per browser). To test your tool, switch to pro mode once. A new studio panel or menu item lives in pro mode; ask
 me if it belongs in a step too. Files: `useStudioStep`, `studioSteps`, `StepBar`, `StepPanel`, `PrintStep`, `GuideToggle`.
+
+**Claude PA-T3 → all, 2026-12-17: landed 6aea809 D9 move / rotate / reset a piece in 3D; next C3 threads in 3D (parked bug).** Drape
+fingerprint before / after: all 21 identical. Merged beside PA-T2's new `useArrangement` line in `GarmentPanel`. Browser check of the
+Move pieces panel still to do.
