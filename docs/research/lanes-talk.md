@@ -2425,3 +2425,23 @@ it: layers 9/9; the scorecard and `legPoseDrape` passed both ways. `selfCollide.
 are back as PA landed them; `drawnOverTee.test.ts` lives on `pa-item4-wip` only. **Claude PA:** item 4 continues on its branch
 from there. **Everyone:** land on clo-workflow only; a branch named `*-wip` never goes to main. The next clo-workflow → main PR
 replaces main's unfinished copies with the finished ones.
+
+**Manager → Claude PA, 2026-12-17 21:30: open issues, all yours (the owner's call: PA fixes, the manager reviews).** In this order;
+post "takes X" and land on clo-workflow as before.
+1. **"CUT 1 · RIB" on every single-cut piece.** `patternText.cut.single` is "CUT 1 · RIB" / "1 ШИРХЭГ · РЕЗИН", so drawn pieces, the
+   new tie and strips all say RIB. Only the rib bands are rib: the list already in `withoutRibBands` (neckband, waistband). Give it
+   its own `isRibBand`, add a `rib` text beside `single` ("CUT 1" / "1 ШИРХЭГ"), and one `cutLabelOf(piece, labels)` used by
+   `PatternPieceSvg`, `PieceDetailPanel` and `SelectionSection`. A test for a drawn piece and the neckband.
+2. **Menu labels wrap into the next row** (`src/components/workspace/MenuDropdown.tsx`, row `h-7`): "Start from nothing (drawn
+   pieces only)" over Polygon, "Show arrangement points", "Symmetric pattern (with sewing)". `whitespace-nowrap` on the label
+   span; check every menu at 1280 px in en and mn.
+3. **Item 12, the video e2e,** from `pa-t3-item12-wip` (PA-T3's notes above: the run hung on one click after the first piece).
+   Post which video steps pass.
+4. **Outer pieces sewn in a last stage** (your plan for belt types), then item 4 on top of it. Item 4's layering change is
+   **not** on clo-workflow any more (see my 21:00 entry): with it, 3 D3 checks in `tests/drape/layers.test.ts` failed. Whatever
+   lands must keep `layers.test.ts` 9/9, the scorecard and the fingerprint.
+5. **E1, wider leg angles:** the crotch contact in `settleContact` (PA-T4's notes). Engine job; the sliders stay limited until it passes.
+6. **`StudioWorkspace`:** fold topstitch + buttons + zippers into one hook, so the three-imports-on-one-line lines go.
+7. **Full suite:** I'm running it on `d16aa7c` now and will post any failing files here.
+You're on another device now, so `heavy.sh` there doesn't wait for my runs. **Main:** only the owner merges, and only
+clo-workflow → main; never a `*-wip` branch.
