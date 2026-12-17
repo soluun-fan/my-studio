@@ -31,7 +31,10 @@ function spotOf(point: ArrangementPointId, { landmarks, arms }: Mannequin): Pick
 /**
  * The piece put on an arrangement point (C6): its middle on the point, wrapped round that body part as every piece starts. It keeps
  * which way it faces (`across`), its grain (`isCrosswise`) and its layer; the part, the turn round it and the height are the point's.
+ * `shift`: its middle that far (m) round the body part from the point, for pieces sharing a point side by side (`sharedPointShifts`).
  */
-export function arrangedPlacement(point: ArrangementPointId, piece: GarmentPiece, mannequin: Mannequin): Placement {
-  return { ...piece.placement, ...spotOf(point, mannequin), at: middleOf(piece) };
+export function arrangedPlacement(point: ArrangementPointId, piece: GarmentPiece, mannequin: Mannequin, shift = 0): Placement {
+  const middle = middleOf(piece), { across, isCrosswise } = piece.placement;
+  const at = isCrosswise ? { ...middle, y: middle.y - shift * across } : { ...middle, x: middle.x - shift * across };
+  return { ...piece.placement, ...spotOf(point, mannequin), at };
 }
