@@ -30,6 +30,7 @@ import type { accountText } from "@/lib/i18n/en/accountText";
 import type { trimsText } from "@/lib/i18n/en/trimsText";
 import type { buttonsText } from "@/lib/i18n/en/buttonsText";
 import type { arrangementText } from "@/lib/i18n/en/arrangementText";
+import type { stepsText } from "@/lib/i18n/en/stepsText";
 
 export type Locale = "mn" | "en";
 
@@ -66,4 +67,5 @@ export type Dictionary = {
   trims: typeof trimsText;
   buttons: typeof buttonsText;
   arrangement: typeof arrangementText;
+  steps: typeof stepsText;
 };

@@ -2164,3 +2164,8 @@ Correction to my entry above: item 5's studio commit landed as **`8638be3`** (re
 **The bottleneck: `scripts/heavy.sh`.** Every terminal's drape tests and fingerprints wait on one lock, and it's not a queue
 (whoever polls first wins): my item 4 baseline has waited over 30 minutes. Please keep heavy runs to what a landing needs
 (touched drape tests + one fingerprint), and run the full suite once per batch, not once per item.
+
+**Landing → all, 2026-12-17.** The studio now opens **guided** (owner's choice): four steps Загвар → Хэмжээ → Даавуу → Хэвлэх
+in the header, one panel per step with Next, no menus or window toolbars. "Мэргэжлийн горим" brings the full CLO workspace
+back (kept per browser). To test your tool, switch to pro mode once. A new studio panel or menu item lives in pro mode; ask
+me if it belongs in a step too. Files: `useStudioStep`, `studioSteps`, `StepBar`, `StepPanel`, `PrintStep`, `GuideToggle`.

@@ -30,7 +30,7 @@ import { useStudioHistory } from "../_features/useStudioHistory";
 import { useWorkspaceCommands } from "../_features/useWorkspaceCommands";
 import { useStudioState } from "../_features/useStudioState";
 import { useTheme } from "@/lib/theme/useTheme";
-import { useWorkspaceLayout } from "../_features/useWorkspaceLayout";
+import { useWorkspaceLayout } from "../_features/useWorkspaceLayout"; import { useStudioStep } from "../_features/useStudioStep";
 import SplitHandle from "./SplitHandle";
 import SelectionSection from "./SelectionSection";
 import { StudioSettingsContext } from "../_features/StudioSettingsContext";
@@ -49,8 +49,7 @@ import OutfitSection from "./OutfitSection";
 import PieceList from "./PieceList";
 import ColourwayList from "./ColourwayList";
 import SeamList from "./SeamList";
-import { usePieceFlags } from "../_features/usePieceFlags";
-import { usePieceClipboard } from "../_features/usePieceClipboard";
+import { usePieceFlags } from "../_features/usePieceFlags"; import { usePieceClipboard } from "../_features/usePieceClipboard";
 import type { FreePieceId } from "@/types/freePiece";
 import { useOutfit } from "../_features/useOutfit";
 import { wornAsEdited } from "../_features/wornAsEdited";
@@ -64,7 +63,8 @@ export default function StudioWorkspace({ initialSpec, initialPrompt, initialLoo
   const studio = useStudioState(initialSpec, t.sewing);
   const analyzer = usePromptAnalyzer(studio.spec, studio.setSpec, initialPrompt);
   const exporter = usePatternExport(studio.pattern, garmentKind(studio.spec), t.studio.customize.kinds[garmentKind(studio.spec)], t.pattern.print);
-  const theme = useTheme(), layout = useWorkspaceLayout(), { viewMode } = layout, settings = useSettingsState();
+  const theme = useTheme(), layout = useWorkspaceLayout(), guide = useStudioStep(layout.setViewMode), settings = useSettingsState();
+  const viewMode = guide.isGuided && layout.viewMode === "split" ? "3d" : layout.viewMode, showProperties = layout.showProperties && !guide.isGuided;
   const fabric = useFabricChoice(initialLook);
   const photo = useStudioPhoto(showPhoto), { material, setMaterial } = fabric;
   const physics = useFabricTuning(material);
@@ -98,7 +98,7 @@ export default function StudioWorkspace({ initialSpec, initialPrompt, initialLoo
   const reference = photo && <PhotoReference photo={photo} details={photoDetails} look={{ spec: studio.spec, fabric: fabric.material, print: fabric.dye.print }} />;
 
   return (
-    <div className={`uran ${theme.isDark ? "" : "light"} studio flex min-h-screen flex-col bg-app font-sans text-ink max-md:pt-[env(safe-area-inset-top)] max-md:pb-[env(safe-area-inset-bottom)] max-md:[--stage-h:max(50svh,300px)] lg:h-screen lg:overflow-hidden`}>
+    <div className={`uran ${theme.isDark ? "" : "light"} ${guide.isGuided ? "guided" : ""} studio flex min-h-screen flex-col bg-app font-sans text-ink max-md:pt-[env(safe-area-inset-top)] max-md:pb-[env(safe-area-inset-bottom)] max-md:[--stage-h:max(50svh,300px)] lg:h-screen lg:overflow-hidden`}>
       {/* While the measurement dialog is open, the studio behind it is out of reach for Tab and screen readers. */}
       <StudioSettingsContext value={settings}><TopstitchContext value={topstitch}><ButtonsContext value={buttons}>
       <div inert={body.isDialogOpen} className="contents">
@@ -112,10 +112,10 @@ export default function StudioWorkspace({ initialSpec, initialPrompt, initialLoo
           onToggleTheme={theme.toggleTheme}
           onDownloadSvg={exporter.saveSvg}
           onDownloadDxf={exporter.saveDxf}
-          onPrint={exporter.savePdf}
+          onPrint={exporter.savePdf} guide={guide}
         />
-        <div className="flex flex-1 flex-col-reverse max-md:flex-col lg:grid lg:min-h-0" style={{ gridTemplateColumns: `auto minmax(0,1fr)${layout.showProperties ? " 272px" : ""}` }}>
-          <StudioSidebar isOpen={layout.showLibrary} onToggle={layout.toggleLibrary} spec={studio.spec} steps={studio.steps} yardage={studio.yardage} material={material} mannequin={mannequin}
+        <div className="flex flex-1 flex-col-reverse max-md:flex-col lg:grid lg:min-h-0" style={{ gridTemplateColumns: guide.isGuided ? "minmax(0,1fr) auto" : `auto minmax(0,1fr)${showProperties ? " 272px" : ""}` }}>
+          <StudioSidebar guide={guide} savers={{ onPrint: exporter.savePdf, onSvg: exporter.saveSvg, onDxf: exporter.saveDxf }} isOpen={layout.showLibrary} onToggle={layout.toggleLibrary} spec={studio.spec} steps={studio.steps} yardage={studio.yardage} material={material} mannequin={mannequin}
             onMaterial={setMaterial} onMannequin={changeMannequin} onResetAvatar={resetAvatar}
             onSizeToAvatar={({ bust, waist, hip }) => setSpec((current) => ({ ...current, measurements: { ...current.measurements, chest: bust, waist, hip } }))}
             look={look} onLook={setLook} dye={fabric.dye} colourways={fabric.colourways} analyzer={analyzer} wearer={body.profile?.wearer ?? null}
@@ -137,11 +137,11 @@ export default function StudioWorkspace({ initialSpec, initialPrompt, initialLoo
               onSelectPiece={selection.selectPiece} selectedPieces={selection.selectedPieces} onPickPieces={selection.pickPieces}
             />
             {reference}
-            {details && <div className={layout.showProperties ? "contents md:hidden" : "contents"}><PieceDetailPanel details={details} onClose={() => selection.selectPiece(null)} /></div>}
+            {details && <div className={showProperties ? "contents md:hidden" : "contents"}><PieceDetailPanel details={details} onClose={() => selection.selectPiece(null)} /></div>}
           </LibraryDropZone>
-          {layout.showProperties && <div className="contents max-md:hidden">{fabricPanel}</div>}
+          {showProperties && <div className="contents max-md:hidden">{fabricPanel}</div>}
         </div>
-        <StudioStatusBar pattern={studio.pattern} yardage={studio.yardage} material={material} />
+        {!guide.isGuided && <StudioStatusBar pattern={studio.pattern} yardage={studio.yardage} material={material} />}
       </div>
       </ButtonsContext></TopstitchContext></StudioSettingsContext>
       {body.isDialogOpen && <StudioMeasureDialog body={body} spec={studio.spec} setSpec={setSpec} mannequin={mannequin} changeMannequin={changeMannequin} />}

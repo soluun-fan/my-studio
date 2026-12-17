@@ -18,10 +18,29 @@ type CustomizePanelProps = {
   dye: FabricDye;
   onChange: <K extends keyof StyleOptions>(key: K, value: StyleOptions[K]) => void;
   onDye: (change: Partial<FabricDye>) => void;
+  /** The guided steps split this panel: the shape in Style, the colours in Fabric. Left out, both show. */
+  show?: "shape" | "colour";
 };
 
-export default function CustomizePanel({ kind, onKind, style, dye, onChange, onDye }: CustomizePanelProps) {
+export default function CustomizePanel({ kind, onKind, style, dye, onChange, onDye, show }: CustomizePanelProps) {
   const { customize: t, fitNames, necklineNames, measure } = useDictionary().studio;
+  const colours = (
+    <>
+      <PanelSection title={t.fabric}>
+        <FabricSwatches value={dye.hex} onChange={(hex) => onDye({ hex })} names={t.fabricColors} ownColor={t.ownColor} />
+      </PanelSection>
+      <PanelSection title={t.print} hint={t.fabricHint}>
+        <PrintPicker dye={dye} onPick={(print) => onDye({ print })} />
+        {dye.print !== "plain" && (
+          <div className="mt-3">
+            <p className="mb-2 text-[12px] text-ink-3">{t.printColor}</p>
+            <FabricSwatches value={dye.printHex} onChange={(printHex) => onDye({ printHex })} names={t.fabricColors} ownColor={t.ownColor} />
+          </div>
+        )}
+      </PanelSection>
+    </>
+  );
+  if (show === "colour") return colours;
 
   return (
     <>
@@ -55,18 +74,7 @@ export default function CustomizePanel({ kind, onKind, style, dye, onChange, onD
           ]}
         />
       </PanelSection>
-      <PanelSection title={t.fabric}>
-        <FabricSwatches value={dye.hex} onChange={(hex) => onDye({ hex })} names={t.fabricColors} ownColor={t.ownColor} />
-      </PanelSection>
-      <PanelSection title={t.print} hint={t.fabricHint}>
-        <PrintPicker dye={dye} onPick={(print) => onDye({ print })} />
-        {dye.print !== "plain" && (
-          <div className="mt-3">
-            <p className="mb-2 text-[12px] text-ink-3">{t.printColor}</p>
-            <FabricSwatches value={dye.printHex} onChange={(printHex) => onDye({ printHex })} names={t.fabricColors} ownColor={t.ownColor} />
-          </div>
-        )}
-      </PanelSection>
+      {show !== "shape" && colours}
     </>
   );
 }
