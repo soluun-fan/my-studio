@@ -10,7 +10,7 @@ import { BELT_TYPES } from "./beltTypes";
 const MOST_PIECES = 24;
 
 /** A belt added: the spec with its strap, and what lives beside the spec for it (its contact settings and its own fabric). */
-export type AddedBelt = { spec: GarmentSpec; piece: FreePieceId; contact: PieceContact; fabric: FabricId | null };
+export type AddedBelt = { spec: GarmentSpec; piece: FreePieceId; contact: PieceContact; fabric: FabricId | null; hex?: string };
 
 /**
  * A belt added ready-made (owner, 2026-12-17): a strap of its type's width, as long as the waist plus its ease, drawn at `at` on the
@@ -38,6 +38,6 @@ export function withBelt(spec: GarmentSpec, type: BeltType, at: Point, name: str
   const contact: PieceContact = { layer: 1, strengthen: making.strengthen, thicknessMm: making.thicknessMm, ...(making.stretched ? { weftPct: making.stretched * 100 } : {}) };
   return {
     spec: { ...spec, freePieces: [...drawn, strap], arrangement: { ...spec.arrangement, [id]: "trunk.front.waist" }, seams: { added: [...added, ring], removed: spec.seams?.removed ?? [] } },
-    piece: id, contact, fabric: making.fabric,
+    piece: id, contact, fabric: making.fabric, hex: making.hex,
   };
 }

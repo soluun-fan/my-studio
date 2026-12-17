@@ -20,7 +20,7 @@ type TrimsStudioInput = {
   shouldRestore: boolean;
   picked: { seam: string | null; edge: PickedSegment | null };
   /** A belt's own contact settings and fabric, which live beside the spec. */
-  pieces: { setContact: (piece: ClothPieceId, change: PieceContact) => void; setFabric: (piece: ClothPieceId, fabric: FabricId | null) => void };
+  pieces: { setContact: (piece: ClothPieceId, change: PieceContact) => void; setFabric: (piece: ClothPieceId, fabric: FabricId | null) => void; colours: Partial<Record<FabricId, string>>; setColour: (fabric: FabricId, hex: string) => void };
 };
 
 /** Everything the studio hands to `StudioContexts` from its trims: the topstitches (G3) and the buttons (G1). */
@@ -36,6 +36,6 @@ export function useTrimsStudio({ spec, setSpec, pattern, shouldRestore, picked, 
   const buttons = useButtonStudio(kind, shouldRestore, pattern, spec.freePieces);
   useZipperCommands(spec, setSpec, picked.seam);
   useTieCommand(spec, pattern, setSpec, picked.edge);
-  useBeltCommands(spec, pattern, setSpec, pieces.setContact, pieces.setFabric);
+  useBeltCommands(spec, pattern, setSpec, pieces.setContact, pieces.setFabric, { all: pieces.colours, set: pieces.setColour });
   return { topstitch, buttons };
 }

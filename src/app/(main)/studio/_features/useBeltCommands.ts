@@ -24,6 +24,7 @@ const OFFERED: OfferedBelt[] = ["leather", "suede", "webbing"];
 export function useBeltCommands(
   spec: GarmentSpec, pattern: DraftedPattern, setSpec: Dispatch<SetStateAction<GarmentSpec>>,
   setContact: (piece: ClothPieceId, change: PieceContact) => void, setFabric: (piece: ClothPieceId, fabric: FabricId | null) => void,
+  colour: { all: Partial<Record<FabricId, string>>; set: (fabric: FabricId, hex: string) => void },
 ) {
   const labels = useDictionary().menus.commands;
   const at = { x: pattern.width + GAP_CM, y: BELOW_CM };
@@ -34,6 +35,8 @@ export function useBeltCommands(
     setSpec(added.spec);
     setContact(added.piece, added.contact);
     if (added.fabric) setFabric(added.piece, added.fabric);
+    // Its fabric in the belt's own colour (leather brown), unless a colour was already picked for that fabric.
+    if (added.fabric && added.hex && !colour.all[added.fabric]) colour.set(added.fabric, added.hex);
   };
   const canAdd = withBelt(spec, "leather", at, "") !== undefined;
   useRegisterCommands(Object.fromEntries(OFFERED.map((type) => [`belt.${type}`, { run: () => add(type), isEnabled: canAdd }])));
