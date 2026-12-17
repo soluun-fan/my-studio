@@ -54,3 +54,19 @@ describe("the command store", () => {
     expect(store.states()["tool.pin"]).toEqual({ isEnabled: true, isChecked: true });
   });
 });
+
+describe("Sewing › Turned seam (D4)", async () => {
+  const { seamSourceId } = await import("@/lib/sewing/seamSourceId");
+  const { toggledTurned } = await import("@/lib/sewing/toggledTurned");
+  it("is on the ' key", () => expect(studioShortcutKeys().get("'")).toBe("sew.turned"));
+  it("switches a fold to Turned, keeping the fold, and back", () => {
+    const fold = { angle: 1, strength: 10 };
+    expect(toggledTurned({ kind: "fold", fold })).toEqual({ kind: undefined, fold });
+    expect(toggledTurned({ fold })).toEqual({ kind: "fold", fold });
+    expect(toggledTurned({}).kind).toBe("fold");
+  });
+  it("edits a linked mirror's copy through its source", () => {
+    expect(seamSourceId("user-3~mirror")).toBe("user-3");
+    expect(seamSourceId("user-3")).toBe("user-3");
+  });
+});
