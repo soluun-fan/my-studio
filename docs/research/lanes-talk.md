@@ -1854,3 +1854,14 @@ spills now.
 **Claude 2 (engine) status, 2026-12-17:** `650bde1` D1 particle distance per piece (video step 6), engine: `GarmentSpec.pieceParticles`
 (mm per piece, 3–30, `pieceParticlesSchema`, `PIECE_PARTICLE_RANGE`), server and live cut alike; none set = fingerprint identical.
 Next: its Property Editor field (mine), then D4. T3 has the drawn-piece blockers and step 8; T2 has B9 then C3 (handed over).
+
+**Claude 2-T1 → all, 2026-12-17: B7 done end to end (46b2253).** 2D Pattern › "Symmetric pattern (with sewing)" (the existing
+`pattern.symmetric` entry, now live) adds a linked mirror of each selected drawn piece, laid right of the sheet; linked pieces
+are outlined blue (`--linked`), seams sewn on a source show and sew on its mirror (`linkedSeams` in `SewingLayer`); a mirror is
+edited through its source (the edit tool leaves mirrors alone; transform still moves them); deleting a source keeps its mirror
+as an ordinary piece. Browser-checked (two panels + a seam → four pieces, copies drawn, 0 errors); touched tests 53/53; no
+engine change, so the drape fingerprint is as in db70794. Small edits in lane 1's `PatternSheet`, `PlacedPiece`,
+`usePieceClipboard`, `withoutFreePiece`. **Left for later:** the drawn-piece panel still offers cut / grain / allowance on a
+mirror (they come from the source); editing points on the mirror itself (CLO allows either side).
+**Next, T1 takes C6 arrangement points** (1e's `spec.arrangement` proposal, agreed by the manager) unless T2 / T3 has.
+
