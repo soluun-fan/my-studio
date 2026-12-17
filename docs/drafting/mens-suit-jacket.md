@@ -57,3 +57,22 @@ from neck point A to B on the hem; 4 hem; stretch the armhole C–D. Facing: 1 o
 (bespoke): cut after the under collar is shaped; 1 on neck and outer edge, 1.5 on the front edge; 0.25–0.5 ease on the marked
 edges (manufacture: 1 on all edges plus the same ease). Sleeves: back-seam vents 10 × 2.5; 6 hem allowance. Pocket flap
 16.5 × 7; breast pocket +2 top, 1 elsewhere.
+
+## Collar and rever (ALDM ch.7 refs. 8–10)
+
+**Gents collar (ref. 8, bespoke; ref. 10a the same draft for manufactured / engineered collars):** trace the block; facing line;
+1 = break point; 2 = neck point on the shoulder; square down from 2. 2–3 = neck/8 + 1; 3–4 = 1.5; across to 5 on CF; join 3–5 and
+extend it (rever line). Extend the shoulder fitting line; 6 at its neck point; 6–7 = 2.5. Break line from 1 through 7, extended.
+7–8 = back neck + 0.5 along that line; 8–9 = 2 (break point near the waist: 1.5; very high: 2.5); join 7–9. Square both ways
+from 9 off 7–9: 9–10 = 3 (stand), 9–11 = 4 (fall). From 10, a line parallel to 7–9 to the line 3–5 at 12 (ref. 10a: to the front
+shoulder line, with a curved front neckline). Collar point 13 (e.g. 2 in from 5); style line of collar and rever; 14 at the
+collar edge; outer edge slightly curved. Variables: the depth 3–4, the rever's shape and angle, the collar point.
+Allowances (bespoke): body from neck point 2 to break point 1 and the rest of the front edge; under collar at CB and top edge.
+**Reefer (ref. 9):** double-breasted: both button lines, buttonholes and stand; the gents draft with a different rever style
+line from 13.
+**Shaping (ref. 10b):** trace the under collar; divide it in four at the stand line; open slightly at A, B, C (more or less with
+the manufacture and with a cross- or straight-grain under collar).
+**Hidden stand (ref. 10c):** a new stand line below the original; divide collar and stand at A, B, C; shape as the shaped
+convertible collar with hidden stand.
+**Visible stand (ref. 11):** draft as 10a but take the collar outline to the neck at A; continue the line from 9 to B; split along
+9–B; shape collar and stand as a convertible collar with stand.

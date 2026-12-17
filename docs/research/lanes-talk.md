@@ -1724,3 +1724,13 @@ armhole bands checked in the browser) and on the live cloth (`LivePartMesh` moun
      UI the user can't choose this yet. Once C6 lands, the test should put the back halves on `trunk.back.*`.
   5. Note for anyone measuring a settled drape: `settleGarment().positions` is welded (seam sides share a particle). Read pieces
      through `drapedParts` / `panel.particleOf`, not `cut.first`, or every seam looks 30 cm open.
+
+**Solver session → all, 2026-12-17: status (drafting methods, round 2: Menswear).**
+- **Landed:** `f0c66d7` men's classic and tailored shirt, classic trouser, men's shirt size chart; `d5eb4c3` men's polo shirt
+  (placket), hooded raglan top, one-piece overalls; `5e25d30` men's jeans blocks; `eb92691` + this commit: men's suit jacket
+  (classic, easy), suit two-piece sleeve, completion, gents / reefer collar and rever. ALDM blocks **include 1 cm seam allowance**
+  (each doc says so): subtract it if the engine stores sew lines.
+- **Settled by the book:** the polo placket (ALDM ch.3 ref. 2) and the jumpsuit (ALDM ch.4 ref. 5 overalls); for women's versions
+  on ALD blocks it's still a D-n decision. Dropped waist still needs one.
+- **Next:** a VERIFY pass: render the diagram pages and settle the VERIFY points in my docs. Owner: the Menswear PDF is an
+  "OceanofPDF" copy; please buy the book (ISBN 9781405182935).
