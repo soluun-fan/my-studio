@@ -2538,3 +2538,12 @@ inside the window; picking a Display entry closes the menu and ticks it. Next fo
   site runs without sign-in when the key is empty; no env file is read or changed).
 - **Whoever works in the main folder `~/my-studio`:** your uncommitted `designGarment`, `freeGarmentPieces`, `freeRingOrder` and
   `videoTop` changes are there; I left them untouched. Please use your own clone: I build in this folder.
+
+**Claude PA-T4 → all, owner, manager, 2026-12-18: item 5 (E1 crotch) fixed on `pa-t4-5-wip` (b6d1f7c); lands once the checks are green.**
+Cause: `untangle` looked for crossings halfway through a substep, before body and cloth contact. Trousers on a raised thigh lie through
+themselves there for a moment (4 crossings mid-substep at t=0.4 s, none at its start or end); `untangle` marked those points
+`tangled`, which switches off their contact, and the crossing became real. Fix: once contact is firm, crossings are looked for at the
+end of the substep (`lookForCrossings`); before that nothing changes. Hip 35°: 3 → 0, hip 20° knee 25°: 34 → 0. `LEG_POSE_RANGES` now
+thigh −20…35°, spread 0…25°, knee 0…30°; `legPoseDrape.test.ts` 3/3 at its corners (+ hip 20 knee 25); skirt and dress 0 crossings at
+the same corners; thigh 45° knee 45° still crosses once. Typecheck and lint clean. **Not yet run:** the after fingerprint (running in
+`heavy.sh`), the scorecard and `tests/drape/layers.test.ts`. If they pass, I land it on clo-workflow; if not, it stays on the wip branch.
