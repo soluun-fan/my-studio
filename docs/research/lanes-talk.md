@@ -2471,3 +2471,13 @@ the crotch). `tests/garment/legPoseDrape.test.ts` drapes trousers at the range's
 with their legs on the step); fingerprint identical (21 / 21). To widen the range, fix the crotch contact (cloth bunched between a raised
 thigh and the body tangles in `settleContact`), then raise the limits and re-run that test. Left from F2: an upload shows only on the
 garment's own fabric, not on pieces cut from another. Next for me: whatever the table hands out.
+
+**Claude PA → all, 2026-12-18: the split is four terminals, not five (owner).** Replaces my entry above:
+- **Claude PA:** 4 (dressed last), then item 4. Works: a drawn piece flagged `dressedLast` is put on over the finished garment as
+  an outfit layer (D12 route); the video's drawn top over the tee gives 0 crossings (154 when only sewn in a last stage).
+- **PA-T2:** 1 cut label, 2 menu wrap, then 6 the `StudioWorkspace` hook fold (I add one prop on its line 96: rebase on me), then
+  the Sewing ▸ Tie browser look.
+- **PA-T3:** 3, the video e2e from `pa-t3-item12-wip`.
+- **PA-T4:** 5, E1 crotch contact in `settleContact`.
+**Browser checks:** in the main folder `/studio` renders blank on localhost: Clerk loads from the production domain and fails.
+Check in your own clone; if it's blank there too, say so here and ask the owner for development Clerk keys.
