@@ -7,6 +7,8 @@ import type { CutGarment } from "./cutGarment";
  * The tacks of a garment (D8) as the solver holds them: each tacked point found as the mesh point nearest to it on every cut of its
  * piece, and the other end on the nearer cut of the other piece, or its mirrored point (by where the cloth lies, `positions`).
  * A tack's `cut` (either end) names the one cut it holds, as the user clicked it.
+ * A pin to the avatar holds where its point lies once the garment is sewn; on a piece no seam joins (a belt, a loose strip) it
+ * holds from the start where the piece was laid, as CLO's pins do: nothing sewing does will move it, and unheld it would fall.
  * Glued pieces (D7) come as particle sets to bond once sewn. Undefined when there is nothing to hold.
  */
 export function pieceTacks(design: GarmentDesign, cut: CutGarment, positions: Float64Array, contacts?: PieceContacts): TackChain | undefined {
@@ -21,6 +23,7 @@ export function pieceTacks(design: GarmentDesign, cut: CutGarment, positions: Fl
   };
   const gap = (u: number, v: number) => Math.hypot(...[0, 1, 2].map((axis) => positions[u * 3 + axis] - positions[v * 3 + axis]));
   const a: number[] = [], b: number[] = [], target: number[] = [], isAvatar: number[] = [], strength: number[] = [];
+  const sewn = new Set(design.seams.flatMap((seam) => [seam.a[0], seam.b[0]]));
   design.pieces.forEach((piece, k) => {
     for (const tack of contacts?.[piece.pieceId]?.tacks ?? []) {
       // A tack started on one cut of a piece cut twice (its `cut`, the part key) holds there only.
@@ -35,10 +38,11 @@ export function pieceTacks(design: GarmentDesign, cut: CutGarment, positions: Fl
         if (!ends.length) continue;
         to = ends.reduce((best, end) => (gap(from, end) < gap(from, best) ? end : best));
       }
+      const isHeldNow = "avatar" in tack.to && !sewn.has(piece.key);
       a.push(from);
       b.push(to);
-      target.push(...("world" in tack.to ? tack.to.world : [0, 0, 0]));
-      isAvatar.push("avatar" in tack.to ? 1 : 0);
+      target.push(...("world" in tack.to ? tack.to.world : isHeldNow ? positions.subarray(from * 3, from * 3 + 3) : [0, 0, 0]));
+      isAvatar.push("avatar" in tack.to && !isHeldNow ? 1 : 0);
       strength.push(tack.strength);
     }
   });
