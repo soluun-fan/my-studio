@@ -85,7 +85,8 @@ export default function GarmentPanel({ spec, dye, material, mannequin, look = "s
     if (selection.isExploded) selection.toggleExploded(); if (isDetail) camera.showView("front"); live.start(); };
   const garment = !live.isOn ? scene.garment : null, savers = saved && garmentSavers(saved, dye, { pieceFabrics, pieceColours }, name, capture.fail);
   const tape = useTapeMeasure(scene.garment, scene.body, !live.isOn && !selection.isExploded);
-  const arrange = useArrangement(spec, onSpec, scene.garment?.parts ?? live.link?.parts ?? null, selection.selectedPiece, !live.isManual && !selection.isExploded), mover = usePieceMover(spec, onSpec, scene.garment, selection.selectedPiece, !live.isOn && !selection.isExploded);
+  const parts = scene.garment?.parts ?? live.link?.parts ?? null, canPlace = !live.isManual && !selection.isExploded;
+  const arrange = useArrangement(spec, onSpec, parts, selection.selectedPiece, canPlace), mover = usePieceMover(spec, onSpec, parts, selection.selectedPiece, canPlace);
   useGarmentCommands({
     live: { isOn: live.isOn, isManual: live.isManual, start: simulate, stop: live.stop, unpin: () => live.link?.unpin() }, pins: { isPinning, setIsPinning },
     pose: { isOn: isPosing, canPose, toggle: () => setWantsPose(!wantsPose) }, camera: { view: camera.view, showView: camera.showView, isDetail, toggleDetail },
