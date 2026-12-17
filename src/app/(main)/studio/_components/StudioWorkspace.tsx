@@ -49,7 +49,7 @@ import OutfitSection from "./OutfitSection";
 import PieceList from "./PieceList";
 import ColourwayList from "./ColourwayList";
 import SeamList from "./SeamList";
-import { usePieceFlags } from "../_features/usePieceFlags"; import { usePieceClipboard } from "../_features/usePieceClipboard";
+import { usePieceFlags } from "../_features/usePieceFlags"; import { usePieceClipboard } from "../_features/usePieceClipboard"; import { useZipperCommands } from "../_features/useZipperCommands";
 import type { FreePieceId } from "@/types/freePiece";
 import { useOutfit } from "../_features/useOutfit";
 import { wornAsEdited } from "../_features/wornAsEdited";
@@ -78,7 +78,7 @@ export default function StudioWorkspace({ initialSpec, initialPrompt, initialLoo
   useFabricsAutosave({ material, tuning: physics.tuning, pieceFabrics, pieceContacts: contacts.pieceContacts, colours, looks: fabricLooks.looks, shouldRestore: restoreSaved, onRestore: (saved) => {
     setMaterial(saved.material); physics.restore(saved.material, saved.tuning); restorePieces(saved); contacts.restore(saved.pieceContacts); fabricLooks.restoreLooks(saved.looks);
   } });
-  const outfit = useOutfit(restoreSaved), flags = usePieceFlags(restoreSaved, selection.selectedPiece), topstitch = useTopstitchStudio(garmentKind(studio.spec), restoreSaved, studio.pattern, studio.spec.freePieces), buttons = useButtonStudio(garmentKind(studio.spec), restoreSaved, studio.pattern, studio.spec.freePieces); usePieceClipboard({ spec: studio.spec, pattern: studio.pattern, flags: flags.flags, selection, drawn: studio.freePieces });
+  const outfit = useOutfit(restoreSaved), flags = usePieceFlags(restoreSaved, selection.selectedPiece), topstitch = useTopstitchStudio(garmentKind(studio.spec), restoreSaved, studio.pattern, studio.spec.freePieces), buttons = useButtonStudio(garmentKind(studio.spec), restoreSaved, studio.pattern, studio.spec.freePieces); usePieceClipboard({ spec: studio.spec, pattern: studio.pattern, flags: flags.flags, selection, drawn: studio.freePieces }); useZipperCommands(studio.spec, setSpec, selection.pickedSeam);
   const history = useStudioHistory({
     spec: studio.spec, setSpec, picked: fabric.picked, setPicked, material, tuning: physics.tuning,
     restoreFabric: (on, tuning) => { setMaterial(on); physics.restore(on, tuning); }, pieceFabrics, colours, restorePieces, pieceContacts: contacts.pieceContacts, restoreContacts: contacts.restore,

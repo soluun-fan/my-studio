@@ -7,7 +7,7 @@ import type { MannequinSettings } from "@/types/garment3d";
 import type { PieceContacts } from "@/types/layers";
 import type { OutfitGarment } from "@/types/outfit";
 import type { GarmentSpec } from "@/types/pattern";
-import { buttonTrimsOf } from "./buttonTrimsOf";
+import { studioTrimsOf } from "./studioTrimsOf";
 import { liveGarmentOf } from "./liveGarmentOf";
 import { useDrapedGarment } from "./useDrapedGarment";
 import { useLiveCloth } from "./useLiveCloth";
@@ -29,8 +29,8 @@ export function useStudioDrape({ spec, fabric, mannequin, construction, under, t
   const { freeMode, quality } = useStudioSettings(), isFree = freeMode && isLiveAllowed;
   // Normal quality is left out of both requests, so every drape at normal is asked and kept exactly as before (D1).
   const asked = quality === "normal" ? undefined : quality;
-  // Buttons buttoned through their holes hold the cloth (G1); kept the same object until they change, so nothing re-drapes.
-  const saved = useStudioButtons()?.saved, buttoned = JSON.stringify(buttonTrimsOf(saved) ?? null);
+  // Buttons buttoned through their holes (G1) and zippers zipped up (G2) hold the cloth; kept the same object until they change.
+  const saved = useStudioButtons()?.saved, buttoned = JSON.stringify(studioTrimsOf(saved, spec.zippers) ?? null);
   const trims = useMemo(() => JSON.parse(buttoned) ?? undefined, [buttoned]) as DrapeRequest["trims"];
   const drape = useDrapedGarment(spec, fabric, mannequin, construction, under, tuning, pieceFabrics, pieceContacts, outfit, isFree, asked, trims);
   const { scene } = drape;

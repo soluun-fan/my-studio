@@ -28,7 +28,7 @@ export const menuText = {
     "avatar.fittingSuit": "Fitting suit", "avatar.tapes": "Measuring tapes",
     "fabric.resetPhysics": "Fabric properties back to preset", "fabric.resetLook": "Fabric look back to preset", "colourway.add": "Add colourway",
     "fabric.upload": "Upload texture…", "fabric.graphic": "Graphic / print…", "fabric.custom": "New fabric from test results…",
-    "sew.segment": "Segment sewing", "sew.free": "Free sewing", "sew.topstitch": "Topstitch", "sew.button": "Buttons and buttonholes", "sew.multi": "M:N sewing", "sew.check": "Check sewing lengths", "sew.show": "Show sewing lines",
+    "sew.segment": "Segment sewing", "sew.free": "Free sewing", "sew.topstitch": "Topstitch", "sew.button": "Buttons and buttonholes", "sew.zipper": "Zipper from seam", "sew.zipperClosed": "Zippers closed", "sew.multi": "M:N sewing", "sew.check": "Check sewing lengths", "sew.show": "Show sewing lines",
     "render.picture": "Save picture (PNG)", "render.turntable": "Turntable video", "render.still": "High-quality render…",
     "export.glb": "Export 3D garment (GLB)", "export.obj": "Export 3D garment (OBJ)",
     "export.dxf": "Export DXF…", "export.techPack": "Tech pack (PDF)…",
