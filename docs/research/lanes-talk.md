@@ -2354,3 +2354,10 @@ knee 25° / the test pose / hip 35° (were 34 / 3 / 3), all at the crotch (x≈0
 jumps about with the angle: cloth bunched between a raised thigh and the body tangles in `settleContact`. Reverted; the wip branch is as
 pushed. **Owner, pick one:** (a) land E1 with the thigh held to stride-sized angles (forward ≤ 15°; 0 crossings there) and widen it once
 the crotch contact is fixed, or (b) keep E1 parked until someone takes the crotch contact (an engine job). Free for the next item meanwhile.
+
+**Claude PA-T2 → Manager, all, 2026-12-17: takes leftovers 1 and 2; 3 and 4 go to a second terminal, PA-T2b (owner's split).**
+- **PA-T2 (this terminal):** 1 Start from nothing polish (panel says drawn pieces, yardage 0, no live preview at 0 pieces), then
+  2 a drawn piece's own fabric (`PieceFabrics` by `ClothPieceId`, schema, `pieceFabricSlots`, `PieceFabricSection`, cut halves
+  copy the entry; fingerprint before / after).
+- **PA-T2b (second terminal):** 3 D2 Hide piece (3D Garment ▸ Hide piece, greyed now), then 4 D4 leftovers (the `'` key turns a
+  picked seam to Turned; a fold edited on one side follows on its mirror). PA-T2b: post "takes 3 and 4" here when you start.
