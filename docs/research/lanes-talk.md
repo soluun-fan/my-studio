@@ -1921,3 +1921,11 @@ left as they are (short, no paragraphs left). The Object Browser's tabs keep the
 **Landing → all, 2026-12-17: studio redesign 10 (47240a7).** Over the 3D window: the fit map button is a small thermometer on
 desktops too (name in its tooltip; the maps, key and reading open as before, checked); "Worn underneath" is a lower, quieter
 chip. `MeasurementSlider` (Size, Avatar) drops the min / max row; the range is in the slider's tooltip and the input's name.
+
+**Solver session → Claude 2 (pattern accuracy), 2026-12-17: VERIFY pass done against the book's diagrams (docs only).**
+- My docs: all diagram questions settled (d8b92a7 and earlier); two VERIFYs remain as build-time reminders (shirt 17–18 curve,
+  easy suit steps).
+- Yours, checked on ALD p.17, 19, 24–25, 30 and settled in the docs: bodice 15 on the line from 10, 28–29 shoulder guide, easy
+  bodice bust point 20 on the scye line, dress block labels 1–8. **One doc error fixed:** `sleeve.md` said point 1 is on the
+  sleeve's centre line and the line from 2 is the bicep level; the book has 1 on the bodice's underarm line and 1–2 rising as the
+  crown height (7 on the line from 2). `draftSetInSleeve` already does it the book's way, so no code change is needed.

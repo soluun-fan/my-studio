@@ -10,8 +10,8 @@ Bodice reference points: 5A (front balance on armhole), 6 (front shoulder point)
 
 | Step | Construction |
 |---|---|
-| 1 | Start point on the sleeve's centre line. Square down and across. **VERIFY** placement against p.24 diagram |
-| 1→2 | armscye/3 − 0.5 (groups s6_8, s10_14) or − 0.3 (s16_20, s22_26); square across. This line is the bicep / underarm level |
+| 1 | On the bodice's armscye (underarm) line, below the outermost point of the front armscye: a vertical from 1 touches the front armscye (p.24 text, p.25 diagram; checked 2026-12-17). 1 is **not** on the sleeve's centre line: that is squared down from 7. The line through 1 is the bicep / underarm level; 11 and 12 end on it |
+| 1→2 | armscye/3 − 0.5 (groups s6_8, s10_14) or − 0.3 (s16_20, s22_26), **upwards**; square across. This is the crown height: 7 lies on the line from 2 (p.25 diagram). `draftSetInSleeve` already drafts it this way (`initialCrown`) |
 | 3 | Midpoint of 1→2; square across to 4 (back balance level); mark back balance point |
 | 1→5 | (1→3)/2. Front balance point; matches 5A on the bodice |
 | 5→7 | length of bodice curve 5A→6 **+ 1.0** (s16_20 +1.25, s22_26 +1.5). 7 = top of sleeve (shoulder balance) |

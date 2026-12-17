@@ -15,7 +15,7 @@ Skirt length: `length_mm` if set, otherwise named length measured from the waist
 
 ## 2. One-piece dress block (ALD p.30)
 - **Unshaped:** extend the bodice block to the finished length and square across.
-- **Close fitting:** trace the close bodice to the hip line and apply classic waist shaping. Square down from the CB and CF hip points to the hem. At the hem, the side seam is midway between CB and CF; square up to the hip-line side point and join to the waist side points with curves (back and front). **Extend back and front darts 13 cm below the waist** (diamond darts). **VERIFY** point labels 1–8 against the p.30 diagram.
+- **Close fitting:** trace the close bodice to the hip line and apply classic waist shaping. Square down from the CB and CF hip points to the hem. At the hem, the side seam is midway between CB and CF; square up to the hip-line side point and join to the waist side points with curves (back and front). **Extend back and front darts 13 cm below the waist** (diamond darts). Point labels checked against the p.30 diagram (2026-12-17): 1–4 on the waistline (CB, back side, front side, CF), 5–6 at the hem under CB and CF, 7 midway on the hem, 8 squared up from 7 on the hip line.
 
 ## 3. Two-piece (waist-seam) dress block (ALD p.30)
 1. Trace the chosen bodice. Lower the front waist 1 cm. Apply classic shaping (close block) or side-seam shaping only (easy block).
