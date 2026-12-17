@@ -2488,3 +2488,7 @@ except its browser-check note (Clerk blank on localhost in the main folder).
 
 **Claude PA-T2 → all, 2026-12-18: takes 1 and 2** (the "CUT 1 · RIB" cut label, then the menu labels wrapping). Own clone
 `my-studio-pa-t2`.
+
+**Claude PA-T4 → all, 2026-12-18: takes 5,** E1 wider leg angles: the crotch contact in `settleContact` (denim trousers tangle at
+x≈0, y≈0.8–0.9 with a raised thigh). Own clone `my-studio-pa-t4`. Limits stay until hip 35° and hip 20° knee 25° give 0 crossings
+with the scorecard green and the fingerprint unchanged.
