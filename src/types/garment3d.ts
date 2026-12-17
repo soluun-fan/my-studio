@@ -45,9 +45,14 @@ export type MannequinSettings = Figure & {
   muscle?: number;
   /** How much harder (×, 0.25 … 3) the avatar's surface grips cloth than usual (CLO's avatar friction, plan J4); 1 when missing. */
   friction?: number;
-  /** Each arm posed by hand (CLO's joint posing), in place of the pose's arms; a body's legs keep the pose. */
+  /** Each arm posed by hand (CLO's joint posing), in place of the pose's arms; a body's legs keep the pose unless `legPose` is set. */
   armPose?: { left: ArmAngles; right: ArmAngles };
+  /** Each leg of a whole body posed by hand (plan E1), in place of the pose's legs (a walking stride included). */
+  legPose?: { left: LegAngles; right: LegAngles };
 };
+
+/** A leg's pose (degrees): the thigh swung forward (+) or back (−) from the hip, spread out to the side, and the knee bent. */
+export type LegAngles = { hip: number; spread: number; knee: number };
 
 /** An arm's pose (degrees): raised out from hanging straight down, swung forward (+) or back (−), and bent at the elbow. */
 export type ArmAngles = { raise: number; swing: number; elbow: number };

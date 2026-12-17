@@ -6,6 +6,7 @@ import { setLocale } from "@/lib/i18n/setLocale";
 import type { MannequinPose, MannequinSettings } from "@/types/garment3d";
 import type { Locale } from "@/types/i18n";
 import type { StudioCommand, StudioCommandId } from "@/types/studioCommands";
+import { STANDING_LEGS } from "./standingLegs";
 import { useRegisterCommands } from "./useRegisterCommands";
 
 type Workspace = {
@@ -33,6 +34,8 @@ export function useWorkspaceCommands({ theme, locale, avatar, fabric }: Workspac
     "avatar.body": on(() => avatar.change({ kind: "body" }), true, mannequin.kind === "body"),
     "avatar.form": on(() => avatar.change({ kind: "form" }), true, mannequin.kind === "form"),
     "avatar.reset": on(avatar.reset),
+    // E1: legs posed by hand from standing, or back to the pose's own legs; a whole body only.
+    "avatar.legPose": on(() => avatar.change({ legPose: mannequin.legPose ? undefined : STANDING_LEGS }), mannequin.kind === "body", Boolean(mannequin.legPose)),
     "fabric.resetPhysics": on(fabric.resetPhysics, fabric.isTuned),
     "fabric.resetLook": on(fabric.resetLook, fabric.hasLook),
     "colourway.add": on(fabric.addColourway, fabric.canAddColourway),

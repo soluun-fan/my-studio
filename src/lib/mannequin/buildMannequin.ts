@@ -15,6 +15,7 @@ import { fitFigure } from "./fitFigure";
 import { formBase } from "./formBase";
 import { loadBodyModel } from "./loadBodyModel";
 import { padTorso } from "./padTorso";
+import { poseLegs } from "./poseLegs";
 import { posedArm } from "./posedArm";
 import { poseArm } from "./poseArm";
 import { strideLegs } from "./strideLegs";
@@ -56,7 +57,7 @@ function endOf({ positions }: Surface, rim: number[], y: number): CutEnd {
  * shop mannequin, its arms posed by their skeleton. A body keeps its limbs and gets a plain head; a dress form is cut at
  * the neck, below the hips and, unless it has arms, at the armholes or upper arms. The same surface is drawn and draped on.
  */
-export function buildMannequin({ measurements, mannequin: { kind, gender, display, pose, height, details, muscle, armPose } }: MannequinRequest): Mannequin {
+export function buildMannequin({ measurements, mannequin: { kind, gender, display, pose, height, details, muscle, armPose, legPose } }: MannequinRequest): Mannequin {
   // A whole body's own height and arms: a dress form is as tall as its stand and has a form's arms (no upper-arm girth or arm length).
   const body = kind === "body" ? fitFigure(measurements, gender, height, details, muscle) : fitFigure(measurements, gender, undefined, torsoDetails(details), muscle);
   const { model, landmarks } = body;
@@ -84,7 +85,8 @@ export function buildMannequin({ measurements, mannequin: { kind, gender, displa
   // A form goes on below the hips as one column, so nothing of the legs may show where it starts.
   if (kind === "form") padTorso(body.positions, tape.seat, hipY - 0.06, landmarks.waistY, (y) => 1 - smooth(hipY + 0.02, hipY + 0.1, y));
 
-  if (kind === "body" && pose === "walking") strideLegs(body);
+  if (kind === "body" && legPose) poseLegs(body, legPose);
+  else if (kind === "body" && pose === "walking") strideLegs(body);
   const torso: Vector3[] = [];
   for (let v = 0; v < count; v++) if (part(v) === "torso" || part(v).startsWith("leg")) torso.push(new Vector3().fromArray(body.positions, v * 3));
   const arms = rest.map((arm): ArmRig => posedArm(arm, torso, landmarks.waistY, hasArms ? pose : "relaxed", ARM_HANG, hasArms ? armPose?.[arm.side === 1 ? "left" : "right"] : undefined));

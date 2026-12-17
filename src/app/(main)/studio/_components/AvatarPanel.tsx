@@ -6,6 +6,7 @@ import type { AvatarDetail, AvatarGirths, MannequinLook, MannequinSettings } fro
 import type { GarmentSpec } from "@/types/pattern";
 import { useAvatarMeasures } from "../_features/useAvatarMeasures";
 import ArmPoseControls from "./ArmPoseControls";
+import LegPoseControls from "./LegPoseControls";
 import AvatarBodyControls from "./AvatarBodyControls";
 import AvatarDetailSlider from "./AvatarDetailSlider";
 import MannequinDisplayControls from "./MannequinDisplayControls";
@@ -30,7 +31,7 @@ type AvatarPanelProps = {
  */
 export default function AvatarPanel({ spec, needsLegs, mannequin, girths, look, onChange, onLook, onReset }: AvatarPanelProps) {
   const id = useId();
-  const { avatar: t, posing } = useDictionary();
+  const { avatar: t, posing, legPosing } = useDictionary();
   const reading = useAvatarMeasures(spec, mannequin);
   const isBody = needsLegs || mannequin.kind === "body";
   const details = (Object.keys(AVATAR_DETAIL_RANGES) as AvatarDetail[]).filter((key) => isBody || !AVATAR_DETAIL_RANGES[key].isBodyOnly);
@@ -45,6 +46,7 @@ export default function AvatarPanel({ spec, needsLegs, mannequin, girths, look, 
       <PanelSection title={posing.title} hint={posing.hint}>
         <ArmPoseControls mannequin={mannequin} onChange={onChange} />
       </PanelSection>
+      <PanelSection title={legPosing.title} hint={legPosing.hint}><LegPoseControls mannequin={mannequin} onChange={onChange} /></PanelSection>
       <PanelSection title={t.body} hint={t.bodyHint}>
         <AvatarBodyControls mannequin={mannequin} girths={girths} isBody={isBody} reading={reading} onChange={onChange} />
       </PanelSection>

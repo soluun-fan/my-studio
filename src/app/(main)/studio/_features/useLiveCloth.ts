@@ -79,7 +79,7 @@ export function useLiveCloth(spec: GarmentSpec, fabric: FabricId, mannequin: Man
       try {
         // Over an outfit (D12), on the outfit's one body, meeting its finished cloth.
         const wearer = worn ? outfitWearer({ spec, fabric: newest.current.fabric, mannequin, outfit: worn.outfit }) : wearerOf(spec, mannequin);
-        const [body, relaxed] = await Promise.all([fetchMannequin(wearer), fetchMannequin({ ...wearer, mannequin: { ...wearer.mannequin, pose: "relaxed", armPose: undefined } })]);
+        const [body, relaxed] = await Promise.all([fetchMannequin(wearer), fetchMannequin({ ...wearer, mannequin: { ...wearer.mannequin, pose: "relaxed", armPose: undefined, legPose: undefined } })]);
         if (isOver) return;
         const made = new LiveClothLink({ spec, ...newest.current, wearer, body, relaxed, construction, carried, worn: worn && wornOfParts(worn.parts, "outfit"), quality }, {
           onReady: () => { shown.current?.stop(); shown.current = made; setLink(made); },

@@ -10,12 +10,23 @@ const BELOW_HEM = 0.06;
 const BELOW_FORM = 0.02;
 /** Steps a stride is taken in while cloth hangs on the legs: each moves an ankle about 3 cm, less than the room inside a trouser leg. */
 const STRIDE_STEPS = 6;
+/** A leg posed by hand may move further: a step for every `STEP_REACH` (m) its farthest point goes, up to `MOST_STEPS`. */
+const STEP_REACH = 0.03;
+const MOST_STEPS = 16;
+
+/** How many steps legs take from `from` to `to`: the farthest any skin point goes, `STEP_REACH` at a time. */
+const stepsOf = (from: Float64Array, to: Float64Array) => {
+  let farthest = 0;
+  for (let i = 0; i < from.length; i += 3) farthest = Math.max(farthest, Math.hypot(to[i] - from[i], to[i + 1] - from[i + 1], to[i + 2] - from[i + 2]));
+  return Math.min(MOST_STEPS, Math.max(STRIDE_STEPS, Math.ceil(farthest / STEP_REACH)));
+};
 
 /**
  * The distance fields cloth meets on a mannequin. `relaxed` is the same mannequin with hanging arms and standing legs: the arms are taken
- * off there, since crossed ones lie in front of the chest. A walking body also gets its armless trunk at each step of its stride.
+ * off there, since crossed ones lie in front of the chest. A walking or leg-posed body also gets its armless trunk at each step of its
+ * stride (plan E1: cloth follows posed legs a little at a time, as it does a stride).
  */
-export function dressingForm({ measurements: { length }, mannequin: { kind, display, pose } }: MannequinRequest, mannequin: Mannequin, relaxed: Mannequin): DressingForm {
+export function dressingForm({ measurements: { length }, mannequin: { kind, display, pose, legPose } }: MannequinRequest, mannequin: Mannequin, relaxed: Mannequin): DressingForm {
   // A garment longer than the form passes its bottom edge: it is felt all the way down, or it comes through the cloth.
   const bottomY = mannequin.bottomEnd && length >= LONGEST_FORM_CM ? mannequin.bottomEnd.y - BELOW_FORM : Infinity;
   // Skirts and trousers reach from a waist taken to be NECK_TO_WAIST below the neck: a body whose waist is lower (a tall one) has them lower.
@@ -26,10 +37,12 @@ export function dressingForm({ measurements: { length }, mannequin: { kind, disp
   const armless = (surface: Surface) => relaxed.arms.reduce((cut, arm) => cutArm(cut, relaxed.landmarks.armpitY, arm, "armhole"), surface);
   const trunk = distanceField(armless(relaxed.surface), lowY, highY);
   const [from, to] = [relaxed.surface.positions, mannequin.surface.positions];
-  if (pose !== "walking" || from.length !== to.length) return { mannequin, field, trunk };
+  const movesLegs = pose === "walking" || (kind === "body" && legPose !== undefined);
+  if (!movesLegs || from.length !== to.length) return { mannequin, field, trunk };
   // The legs stride out under the cloth a step at a time: the same skin, each point a share of the way to where it goes.
-  const stride = Array.from({ length: STRIDE_STEPS }, (_, k) => {
-    const share = (k + 1) / STRIDE_STEPS;
+  const steps = legPose ? stepsOf(from, to) : STRIDE_STEPS;
+  const stride = Array.from({ length: steps }, (_, k) => {
+    const share = (k + 1) / steps;
     return distanceField(armless({ ...relaxed.surface, positions: from.map((value, i) => value + (to[i] - value) * share) }), lowY, highY);
   });
   return { mannequin, field, trunk, stride, standing: relaxed.surface };
