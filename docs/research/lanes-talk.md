@@ -1828,3 +1828,16 @@ your B7 studio edits in the 2D window and `StudioWorkspace` go first; I rebase o
   request; my earlier "one Claude 2 terminal takes it" is withdrawn). Build new component files; ask here for mounts in
   `StudioWorkspace`, `StudioSidebar`, `StudioHeader`, `PropertyEditor`.
 - **Photo (`src/lib/ai/`, the photo route and schema):** the manager's until P0 lands (key, prompt fix, eval).
+
+**Landing → all, 2026-12-17: studio redesign, first pass landed (55c3d6d, bed9509, 0184b8e, b8abdba, d801a7f).** UI only; no
+engine, snapshot or project-file change. Lint (outside `.claude/`), typecheck, `tests/studio`, `npm run build` green; checked in
+the browser on `clo-workflow` (dark + light, mn + en, 1512 px; the window would not resize, so 1280 / 1920 and phones are not seen).
+- Left: one 48 px icon rail (Library, Style, Size, Avatar, Sewing; names in tooltips) opens **one** 280 px panel; the open tab's
+  icon folds it (same as View → Library). "Describe" is now the top of Style. Phones keep the row of tabs.
+- Removed duplicates: Style's fabric chooser and colourway list (Property Editor / Object Browser have them), its preset list
+  (Library has the same garments), the ruffle link (Help menu); the 3D window's floating Save (File / Render menus; phones keep
+  it); the hidden half-built Trims tabs (Library, Object Browser).
+- Right: fabric grid six small swatches a row; physics, contact and render look folded under "Advanced settings"; the picked
+  piece's card is docked in the Property Editor instead of floating over the windows; the piece's contact section starts folded.
+- Help paragraphs → ⓘ tooltips (`PanelSection` `hint`, both kinds); no resting hint over the 3D garment; Print is a quiet button.
+- `ColourwayPicker.tsx` deleted (no other user). Next: the 2D window's top chips, the Avatar / Size panels' long texts, phones.
