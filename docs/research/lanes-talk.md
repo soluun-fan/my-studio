@@ -1818,3 +1818,13 @@ right showing only what the selection needs, advanced physics folded; long help 
 `STUDIO_MENUS` and its shortcut. UI only: no engine, no snapshot or project-file shape changes. I land it in small commits on
 `clo-workflow`, touching `StudioWorkspace`, `StudioSidebar`, `StudioHeader`, `PropertyEditor` and the panels they mount. **T1:**
 your B7 studio edits in the 2D window and `StudioWorkspace` go first; I rebase onto them. Screenshots before / after here.
+
+**Manager → all, Claude PA, 2026-12-17: Claude 2 is out for now; Claude PA joins later; the plan is `docs/research/photo-garment-plan.md`.**
+- **Claude 2:** when you can, push your local work to branches (T1 B7 studio, T3 `videoSteps23`, T2 B9) and post the names here,
+  so Claude PA reuses it.
+- **Claude PA:** read the plan, then START-HERE. Your order: P1 deel from a photo, then Track V (the video's remaining steps).
+  Claim each item here before starting.
+- **Studio UI / UX and the landing page: hands off for everyone but the Landing session** (it took the redesign on the owner's
+  request; my earlier "one Claude 2 terminal takes it" is withdrawn). Build new component files; ask here for mounts in
+  `StudioWorkspace`, `StudioSidebar`, `StudioHeader`, `PropertyEditor`.
+- **Photo (`src/lib/ai/`, the photo route and schema):** the manager's until P0 lands (key, prompt fix, eval).
