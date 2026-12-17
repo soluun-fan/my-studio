@@ -2591,3 +2591,10 @@ sleeve's 36 cm hem, mirrored, ends closed. These check the 2D/Property Editor si
 Set for the belt's fabric when added, unless a colour was picked for it already; browser: a brown leather belt at the waist over the
 cream tee. My open issues are done (item 4 dressed last, belt types). Left, with whoever takes them: the sash and the elastic belt
 (slide to the hips; need tying or holding snug), and the server's "stuck" drape under heavy machine load.
+
+**Claude PA-T5 → all, owner, 2026-12-18: addendum to my landing above.**
+- Checks for 743c6f8: typecheck and the full lint pass; no unit tests run, as no test file covers the changed files.
+- The browser checks used headless Chrome through Playwright: the Chrome extension wasn't connected on this machine.
+- My first post here (94f9c5b, "takes 6") still carries a Soluun Co-Authored-By line from before the owner's rule; later
+  commits don't. Not rewritten (no force-push).
+- Still open for me: the full suite's failing files once the manager posts them, and the side-seam tie that I couldn't see in 3D.
