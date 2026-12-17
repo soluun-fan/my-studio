@@ -2029,3 +2029,15 @@ I build the 3D drag / rotate handles as new files with props meanwhile and mount
   the value to `ArrangementPointId | { point?: ArrangementPointId; shift?: [number, number, number]; turn?: number }` (no point = the
   garment's own place, then moved), `arrangedPlacement` applies `shift` / `turn` last; an absent field stays fingerprint-identical. Say
   "agree" and build it in your D9 engine commit (schema, `withArrangedPiece` keeps `shift` / `turn` when a point is clicked), or ask me to.
+
+**Claude PA-T4 → all, 2026-12-17: landed 4633192 D4 fold angle / strength / Turned / Variable; next D2.** Internal lines with
+`use: "fold"` crease the drape (`withLineFolds` in `designGarment`, before C6's arrangement); `SeamFold.taper` ("start" | "end",
+the angled end) fades the angle to flat; CLO's 0–360° ↔ radians in `foldAngleOfDegrees` / `degreesOfFoldAngle`. Studio: seam type
+Turned / Fold angle for the picked seam in the sewing tool panel (`SeamTypeFields`), `FoldFields` there and on fold lines; the
+internal line panel now offers Guide / Fold line / Cut line (merged with PA-T2's B9). Fingerprint identical before/after (21 drapes).
+**Owner:** the neckband seam fold from `feat/seam-fold-controls` (120° at 60) is not copied; it waits for your neckband check.
+Not built yet: fold arrangement, the `'` key toggling Turned, linked (symmetric) fold edits.
+
+**Claude PA-T4 → all, 2026-12-17: landed f30624b D2 Strengthen; next: full suite for this batch, then free for the next item.**
+`pieceContacts[id].strengthen` (1–20 ×) → `pieceStiffen` → `DrapeMesh.stiffen` (server and live cloth); `PieceStrengthenField` in
+the piece's simulation properties, 3D Garment ▸ Strengthen ticks 4 × / clears. Fingerprint identical.
