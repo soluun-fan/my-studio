@@ -3,7 +3,7 @@ export type StudioMenuKey = "pattern2d" | "garment3d" | "avatar" | "materials" |
 
 export type StudioCommandId =
   // 2D pattern
-  | "tool.select" | "tool.edit" | "points.reset" | "pattern.dimensions" | "pattern.zoomIn" | "pattern.zoomOut" | "pattern.zoomFit"
+  | "tool.select" | "tool.edit" | "points.reset" | "pattern.drawnOnly" | "pattern.dimensions" | "pattern.zoomIn" | "pattern.zoomOut" | "pattern.zoomFit"
   | "tool.transform" | "tool.curvePoint" | "tool.addPoint" | "tool.polygon" | "tool.rectangle" | "tool.ellipse" | "tool.internalLine"
   | "tool.dart" | "tool.notch" | "pattern.seamAllowance" | "pattern.symmetric" | "pattern.slashSpread" | "pattern.pleats"
   | "pattern.cutSew" | "pattern.grading" | "pattern.measure" | "pattern.grainLine" | "pattern.importDxf"

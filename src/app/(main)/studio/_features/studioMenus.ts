@@ -14,7 +14,7 @@ export const STUDIO_MENUS: { key: StudioMenuKey; entries: StudioMenuEntry[] }[] 
     { id: "select.all", shortcut: "Ctrl+A", separatorBefore: true }, { id: "select.none", shortcut: "Esc" }, { id: "piece.copy", shortcut: "Ctrl+C" },
     { id: "piece.paste", shortcut: "Ctrl+V" }, { id: "piece.pasteMirror", shortcut: "Ctrl+Shift+V" }, { id: "piece.duplicate", shortcut: "Ctrl+D" },
     { id: "piece.delete", shortcut: "Del" },
-    { id: "tool.polygon", shortcut: "H", separatorBefore: true }, { id: "tool.rectangle", shortcut: "S" }, { id: "tool.ellipse" },
+    { id: "pattern.drawnOnly", separatorBefore: true }, { id: "tool.polygon", shortcut: "H" }, { id: "tool.rectangle", shortcut: "S" }, { id: "tool.ellipse" },
     { id: "tool.internalLine", shortcut: "G" }, { id: "tool.dart" }, { id: "tool.notch" },
     { id: "pattern.seamAllowance", separatorBefore: true }, { id: "pattern.symmetric" }, { id: "pattern.slashSpread" }, { id: "pattern.pleats" },
     { id: "pattern.cutSew" }, { id: "pattern.grainLine" }, { id: "pattern.grading" }, { id: "pattern.measure" }, { id: "pattern.importDxf" },

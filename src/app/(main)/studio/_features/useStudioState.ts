@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { applyGarmentKind } from "@/lib/pattern/applyGarmentKind";
+import { useDrawnOnlyCommand } from "./useDrawnOnlyCommand";
 import { draftPattern } from "@/lib/pattern/draftPattern";
 import type { Dictionary } from "@/types/i18n";
 import type { GarmentKind, GarmentSpec, MeasurementKey, StyleOptions } from "@/types/pattern";
@@ -25,6 +26,7 @@ export function useStudioState(initialSpec: GarmentSpec, stepText: Dictionary["s
     setSpec((prev) => ({ ...prev, measurements: { ...prev.measurements, [key]: value } }));
 
   const setKind = (kind: GarmentKind) => setSpec((prev) => applyGarmentKind(prev, kind));
+  useDrawnOnlyCommand(spec, setSpec);
 
   const setStyle = <K extends keyof StyleOptions>(key: K, value: StyleOptions[K]) =>
     setSpec((prev) => ({ ...prev, style: { ...prev.style, [key]: value } }));
