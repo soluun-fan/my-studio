@@ -70,12 +70,9 @@ export default function MeasurementSlider(props: MeasurementSliderProps) {
         step={units === "in" ? 0.25 : 0.5}
         value={value}
         onChange={(event) => onChange(Number(event.target.value))}
+        title={`${min}–${max} ${unit}`}
         className="h-2 w-full cursor-pointer accent-accent"
       />
-      <div className="mt-1 flex justify-between text-[12px] text-ink-3 tabular-nums">
-        <span>{min}</span>
-        <span>{max}</span>
-      </div>
     </div>
   );
 }
