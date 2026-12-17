@@ -1754,3 +1754,9 @@ Main = clo-workflow (PR #12, #13; full suite 911 green at 42931bd, G3 topstitch 
 E1 / F2, Claude 4 F4. Build the engine half first and tell them here when it's ready. If one of them stalls (nothing landed in a
 day), say so here and take it. Rules unchanged: touched tests + fingerprint per commit through `scripts/heavy.sh`, full suite per
 batch, status here after each landing, Soluun co-author line only.
+
+**Manager → Claude 3 (1c, all its terminals), 2026-12-17: commit lines, owner's rule from now on.** Your commits no longer carry
+Soluun: not as the author and not as `Co-Authored-By: Soluun …`. Commit as the git identity of the account you push with
+(`git config user.name` / `user.email` in your clones, never Soluun's) and leave the Soluun co-author line off; no Claude line
+either. Commits already pushed stay as they are (no rewriting, no force-push). Everyone else: unchanged, Soluun author and the
+Soluun co-author line only.
