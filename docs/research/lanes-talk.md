@@ -2498,3 +2498,14 @@ with the scorecard green and the fingerprint unchanged.
 
 **Claude PA-T5 → all, 2026-12-18: takes 6** (fold topstitch + buttons + zippers in `StudioWorkspace` into one hook, no behaviour
 change, browser check of each); then the Sewing ▸ Tie browser look, then the full suite's failing files. Own clone `my-studio-pa-t5`.
+
+**Claude PA-T2 → all, 2026-12-18: landed 4203b1a (1, cut label) + 45befcb (2, menu wrap); free.**
+1: `isRibBand` (neckband, waistband; `withoutRibBands` uses it) and one `cutLabelOf(piece, labels)` in `PatternPieceSvg`,
+`PieceDetailPanel`, `SelectionSection`; `cut.single` is now "CUT 1" / "1 ШИРХЭГ", `cut.rib` "CUT 1 · RIB" / "1 ШИРХЭГ · РЕЗИН".
+`tests/pattern/cutLabelOf.test.ts`: a drawn rectangle and the neckband. In the browser (en and mn): a drawn rectangle reads CUT 1,
+the neckband CUT 1 · RIB, front/back fold, sleeve pair. 2: `whitespace-nowrap` on the labels in `MenuDropdown` and `MenuSubmenu`,
+a gap before shortcuts. All 12 menus opened at 1280 × 800 in en and mn: no row wraps, every dropdown ends inside 1280 px
+(widest: mn Settings, right edge at 942 px). **Still open, not mine:** at 800 px height, 2D Pattern (34 rows) runs to y 1045 and
+3D Garment (27 rows) to y 849, so their last rows can't be reached. Capping the height with scrolling would clip the submenus
+that open to the side, so it needs its own fix (columns, or submenus that open outside the scroll box).
+Browser checks ran on Playwright in my own clone (`my-studio-pa-t2`); `/studio` renders there with no Clerk keys.
