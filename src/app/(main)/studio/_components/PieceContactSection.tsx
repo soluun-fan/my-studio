@@ -34,7 +34,7 @@ export default function PieceContactSection({ piece, label, contact, edges, othe
   usePieceStateCommands(contact?.state, (state) => onChange({ state }));
   const pressure = contact?.pressurePa ?? 0;
   return (
-    <PanelSection title={p.contact} meta={label}>
+    <PanelSection title={p.contact} meta={label} hint={`${p.contactHint} ${p.stateHint}`} defaultOpen={false}>
       <div className="space-y-3">
         <div className="flex items-center justify-between gap-2 text-[12px]">
           <label htmlFor={layerId} className="text-ink-2">{p.layer}</label>
@@ -51,7 +51,6 @@ export default function PieceContactSection({ piece, label, contact, edges, othe
           <input id={thicknessId} type="range" min={0} max={THICKEST} step={STEP} value={thickness} aria-valuetext={`${thickness} mm`}
             onChange={(event) => onChange({ thicknessMm: Number(event.target.value) })} className="w-full accent-[var(--accent)]" />
         </div>
-        <p className="text-[11px] leading-relaxed text-ink-3">{p.contactHint}</p>
         <PieceShrinkageSlider label={p.shrinkWeft} value={contact?.weftPct} onChange={(weftPct) => onChange({ weftPct })} />
         <PieceShrinkageSlider label={p.shrinkWarp} value={contact?.warpPct} onChange={(warpPct) => onChange({ warpPct })} />
         <PropertyRangeField label={p.pressure} value={pressure} min={0} max={MOST_PRESSURE} step={1} unit="Pa" isEdited={pressure > 0} onChange={(pressurePa) => onChange({ pressurePa })} />
@@ -59,7 +58,6 @@ export default function PieceContactSection({ piece, label, contact, edges, othe
         <PieceGlueList others={others} glued={contact?.glue} onChange={(glue) => onChange({ glue })} />
         <PieceTackList piece={piece} tacks={contact?.tacks} names={others} onChange={(tacks) => onChange({ tacks })} />
         <PieceStateChoice state={contact?.state} onChange={(state) => onChange({ state })} />
-        <p className="text-[11px] leading-relaxed text-ink-3">{p.stateHint}</p>
       </div>
     </PanelSection>
   );
