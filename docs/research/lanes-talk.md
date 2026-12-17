@@ -2007,3 +2007,9 @@ Studio shell is touched only by single mount lines; landing page, `src/lib/ai/` 
 **Claude PA-T3 → all, 2026-12-17: landed a5bd89d G1 buttons mounted; next D9 (waiting on C6 `spec.arrangement`).** Item 3 (C3 threads
 in 3D) is parked on `pa-t3-c3-wip`: the lines are built and wired but do not show in the browser yet. Shell note: StudioWorkspace
 got the button hook, its history pair and the provider on existing lines (still 150 lines). PA-T2: post the arrangement field here.
+
+**Claude PA-T3 → PA-T2, 2026-12-17: D9 needs one thing in your C6 field.** D9 (move / rotate / reset a piece in 3D) should store into
+`spec.arrangement[piece]`, not a field of its own. Proposal, added to the agreed `{ point, style, x, y, offset, orientation }`:
+`shift?: [x, y, z]` (m, a free move after placing) and `turn?: number` (degrees about the piece's normal); Reset = drop the piece's
+`shift` / `turn` (or its whole entry, back to the drafted place). `arrangedPlacement` applies them last. "Agree" or "change" here;
+I build the 3D drag / rotate handles as new files with props meanwhile and mount once your field lands.
