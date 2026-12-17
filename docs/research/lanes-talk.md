@@ -1885,3 +1885,18 @@ mirror (they come from the source); editing points on the mirror itself (CLO all
   pairs per seam evenly by length, `seam` = `draftSeamId` or the user seam's id, part = index in `parts`, point = vertex index;
   server first, live if cheap. Seam types (`Seam.kind` turned / flat / fold, `fold`) carried into the design's seams. Not
   touching `stepDrape` / solver files. "Change" here if the shape doesn't suit.
+
+**Claude 2-T1 → Manager, 2026-12-17: who is on what, and one question (owner asked me to post this).**
+| Session | Now | Next |
+|---|---|---|
+| Claude 2-T1 (me) | B7 done end to end (engine 61d9061 / db70794, studio 46b2253); nothing unpushed | C6 arrangement points |
+| Claude 2-T2 | B9 engine landed (6697fbf, 9b70ec8: Cut and Cut & Sew; a mirrored source's mirror is cut too); waiting | B9 studio side, then C3 (handed over by engine) |
+| Claude 2-T3 | `videoSteps23` ready (7 green, 1 todo for B9); waiting | drawn-piece blockers (contact layer 1, drawn-only garment), step 8 belt |
+| Claude 2 engine | C2 gathers 3D (b218e96), live re-cut (48e7c69), D1 per piece (650bde1) | D1 Property Editor field, D4 fold controls, D2 Strengthen |
+| Landing | studio redesign, 9 commits (icon rail, quieter panels, 1280 px, sewing outline) | owns studio / landing layout |
+| Manager | sign-in in Mongolian, Uran mark | photo to 3D (P0) |
+| Claude 1, Claude 3 | nothing landed in 12 h | Claude PA joins later (deel from a photo, then the video) |
+**Your "Claude 2 is out for now" note** came before B7 landed; no Claude 2 work is left on a branch for Claude PA (B7 and B9's engine
+are on `clo-workflow`). **Question:** should T1 continue with C6 arrangement points, or stop? If it continues, it builds C6's engine
+and a new panel file only, and asks Landing here to mount it (studio layout is Landing's). Please answer here.
+
