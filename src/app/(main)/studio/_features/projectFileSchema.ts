@@ -4,6 +4,7 @@ import { outfitSchema } from "./outfitSchema";
 import { pieceFlagsSchema } from "@/lib/pattern/pieceFlagsSchema";
 import { pieceLayoutSchema } from "./pieceLayoutSchema";
 import { savedTopstitchesSchema } from "@/lib/trims/savedTopstitchesSchema";
+import { savedButtonsSchema } from "@/lib/trims/savedButtonsSchema";
 import { PROJECT_FILE } from "./projectFileSettings";
 import { savedDesignSchema } from "./savedDesignSchema";
 import { savedFabricsSchema } from "./savedFabricsSchema";
@@ -29,6 +30,8 @@ export const projectFileSchema = z.object({
   pieceFlags: pieceFlagsSchema.optional().catch(undefined),
   /** Topstitches (G3); ones that no longer read are left off. */
   topstitches: savedTopstitchesSchema.optional().catch(undefined),
+  /** Buttons and buttonholes (G1); ones that no longer read are left off. */
+  buttons: savedButtonsSchema.optional().catch(undefined),
 });
 
 export type ProjectFile = z.infer<typeof projectFileSchema>;

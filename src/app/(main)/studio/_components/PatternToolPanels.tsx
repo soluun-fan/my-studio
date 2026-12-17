@@ -14,6 +14,7 @@ import SeamToolPanel from "./SeamToolPanel";
 import ShapeSizePanel from "./ShapeSizePanel";
 import TransformPanel from "./TransformPanel";
 import TopstitchPanel from "./TopstitchPanel";
+import ButtonPanel from "./ButtonPanel";
 import InternalLinePanel from "./InternalLinePanel";
 
 type PatternToolPanelsProps = {
@@ -59,6 +60,7 @@ export default function PatternToolPanels({ tool, pattern, spec, selectedPiece, 
   }
   if (tool === "sewSegment" || tool === "sewFree") return <SeamToolPanel mode={tool === "sewSegment" ? "segment" : "free"} seams={spec.seams?.added ?? []} {...seamTool} />;
   if (tool === "topstitch") return <TopstitchPanel />;
+  if (tool === "button") return <ButtonPanel />;
   if (tool === "internalLine") return <InternalLinePanel />;
   if (tool === "polygon") return <p className={hintBox}>{t.drawing.hint.polygon}</p>;
   if (!free || !selectedPiece || !isFreePieceId(selectedPiece)) return null;
