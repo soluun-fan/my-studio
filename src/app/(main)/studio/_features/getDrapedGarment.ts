@@ -24,12 +24,12 @@ const queued = () => [...orders].filter(([, order]) => !order.isStarted);
 
 /**
  * A dress form drapes the same with its body shown or hidden, so both share one garment; what is worn underneath makes another,
- * and so do outline points moved by hand.
+ * and so do outline points moved by hand and lines drawn as folds.
  */
 const keyOf = ({ spec, fabric, tuning, pieceFabrics, pieceContacts, mannequin, construction, under, outfit, quality, trims }: DrapeRequest) => {
   const { measurements: m, style } = spec;
   const display = mannequin.kind === "form" && mannequin.display === "none" ? "shoulders" : mannequin.display;
-  return [garmentKind(spec), m.chest, m.waist, m.hip, m.length, m.sleeve, style.fit, style.neckline, style.skirt ?? "straight", Boolean(style.hasSash), style.seamAllowance, JSON.stringify(spec.pointMoves ?? null), JSON.stringify(spec.pieceScales ?? null), JSON.stringify(spec.outlineEdits ?? null), JSON.stringify(spec.freePieces ?? null), JSON.stringify(spec.seams ?? null), fabric, JSON.stringify(tuning ?? null), JSON.stringify(pieceFabrics ?? null), JSON.stringify(pieceContacts ?? null), JSON.stringify({ ...mannequin, display }), construction, JSON.stringify(under ?? null), JSON.stringify(outfit ?? null), quality ?? "normal", JSON.stringify(trims ?? null)].join("|");
+  return [garmentKind(spec), m.chest, m.waist, m.hip, m.length, m.sleeve, style.fit, style.neckline, style.skirt ?? "straight", Boolean(style.hasSash), style.seamAllowance, JSON.stringify(spec.pointMoves ?? null), JSON.stringify(spec.pieceScales ?? null), JSON.stringify(spec.pieceParticles ?? null), JSON.stringify(spec.outlineEdits ?? null), JSON.stringify(spec.freePieces ?? null), Boolean(spec.isDrawnOnly), JSON.stringify(spec.seams ?? null), JSON.stringify(spec.internalLines?.filter((line) => line.use === "fold") ?? null), JSON.stringify(spec.arrangement ?? null), fabric, JSON.stringify(tuning ?? null), JSON.stringify(pieceFabrics ?? null), JSON.stringify(pieceContacts ?? null), JSON.stringify({ ...mannequin, display }), construction, JSON.stringify(under ?? null), JSON.stringify(outfit ?? null), quality ?? "normal", JSON.stringify(trims ?? null)].join("|");
 };
 
 /** Starts the garments visitors wait for, newest choice first; garments draped ahead leave them a free worker and most of the machine. */

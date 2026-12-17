@@ -31,7 +31,7 @@ export default function MenuDropdown({ menu }: { menu: MenuSpec }) {
           event.stopPropagation();
           setIsOpen((open) => !open);
         }}
-        className={`h-7 whitespace-nowrap rounded px-2 text-[12.5px] ${isOpen ? "bg-surface-3 text-ink" : "text-ink-2 hover:bg-surface-2 hover:text-ink"}`}
+        className={`h-7 whitespace-nowrap rounded px-1.5 text-[12px] 2xl:px-2 2xl:text-[12.5px] ${isOpen ? "bg-surface-3 text-ink" : "text-ink-2 hover:bg-surface-2 hover:text-ink"}`}
       >
         {menu.label}
       </button>

@@ -23,8 +23,9 @@ The selected jersey overgarment block, front body and sleeve mirrored. Body: del
 G–A and H–B; cut away the raglan sections. Front: pocket line about 8 below 12, zip pocket about 12 wide; 5 on the hems for
 casings. Sleeve: extend the centre line from 15; lines 5 each side; 20–I = A–G (back), 20–J = B–H (front); curve I–J; 5 casing.
 **Hood:** K–L = the neckline C–E plus F–D on the fitting lines + 1.5; K–M = 1.5; square up from L and M; M–N = 40; across to O;
-M–P = ⅔ (M–N); K–Q = 6; R midway O–N; S midway M–L; draw the hood through them as the diagram (VERIFY: shape points from the
-diagram); CF 1.5 from L; 5 casing on the front edge.
+M–P = ⅔ (M–N); K–Q = 6; R midway O–N; S midway M–L. Shape (from the diagram, PDF p.74): the neck edge runs from Q (6 up the back edge from K) curving
+down to S, then straight along the base to L; the back edge rises from Q through P and curves over to R, then runs straight
+along the top to O; the front edge L–O is straight. CF notch 1.5 from L; 5 casing on the front edge.
 **With collar instead (ref. 4):** as above, shortened by the hem rib; zip line 2 from CF; pocket with facing; stand collar on the
 neckline without button stand; 2 allowance on the CF edge.
 Inset-sleeve versions: ignore the raglan steps. Hems and cuffs: casings (ref. 3) or rib (ref. 4).

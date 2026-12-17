@@ -30,6 +30,9 @@ import SaveStatus from "./SaveStatus";
 import StudioMoreMenu from "./StudioMoreMenu";
 import UndoRedoButtons from "./UndoRedoButtons";
 import ViewModeToggle from "./ViewModeToggle";
+import GuideToggle from "./GuideToggle";
+import StepBar from "./StepBar";
+import type { StudioGuide } from "../_features/useStudioStep";
 
 type StudioHeaderProps = {
   title: string;
@@ -45,6 +48,8 @@ type StudioHeaderProps = {
   onDownloadDxf: () => void;
   /** Left out when the garment has no tiled print: the print button and menu item are hidden. */
   onPrint?: () => void;
+  /** Guided: the four steps replace the menus; pro mode: the full menu bar. */
+  guide: StudioGuide;
 };
 
 /** Tee studio menu bar: Project / View / Export menus, the 3D · Pattern · Both switch, export buttons. */
@@ -53,7 +58,7 @@ export default function StudioHeader(props: StudioHeaderProps) {
   const dictionary = useDictionary(), studio = dictionary.studio;
   const t = studio.header;
   const m = studio.menus;
-  const { onPrint, layout } = props;
+  const { onPrint, layout, guide } = props;
   const [isSheetOpen, setIsSheetOpen] = useState(false);
   const store = useCommandStore();
   const states = useCommandStates();
@@ -98,8 +103,10 @@ export default function StudioHeader(props: StudioHeaderProps) {
           {props.isDark ? <Sun className="size-4" aria-hidden /> : <Moon className="size-4" aria-hidden />}
         </ToolButton>
       </span>
-      {onPrint && (
-        <button type="button" onClick={onPrint} aria-label={t.print} className="flex h-7 items-center max-md:hidden gap-1.5 rounded-md bg-accent px-3 text-[12px] font-semibold text-accent-ink hover:brightness-110">
+      {guide.isGuided && <span className="contents max-md:hidden"><ViewModeToggle value={layout.viewMode} onChange={layout.setViewMode} hasSplit={false} /></span>}
+      <GuideToggle guide={guide} />
+      {onPrint && !guide.isGuided && (
+        <button type="button" onClick={onPrint} aria-label={t.print} className="flex h-7 items-center max-md:hidden gap-1.5 rounded-md border border-line-strong px-3 text-[12px] font-semibold text-ink transition hover:bg-surface-2">
           <Printer className="size-3.5" aria-hidden />
           <span className="hidden 2xl:inline">{t.print}</span>
         </button>
@@ -112,7 +119,9 @@ export default function StudioHeader(props: StudioHeaderProps) {
 
   return (
     <>
-      <MenuBar brand={brand} menus={menus} label={studio.a11y.menu} center={<span className="contents max-md:hidden"><ViewModeToggle value={layout.viewMode} onChange={layout.setViewMode} /></span>} right={right} />
+      <MenuBar brand={brand} menus={guide.isGuided ? [] : menus} label={studio.a11y.menu} right={right}
+        center={guide.isGuided ? <span className="contents max-md:hidden"><StepBar guide={guide} /></span> : <span className="contents max-md:hidden"><ViewModeToggle value={layout.viewMode} onChange={layout.setViewMode} /></span>} />
+      {guide.isGuided && <div className="flex justify-center border-b border-line bg-app px-2 py-1.5 md:hidden"><StepBar guide={guide} /></div>}
       {isSheetOpen && <ShortcutSheet states={states} onClose={() => setIsSheetOpen(false)} />}
     </>
   );

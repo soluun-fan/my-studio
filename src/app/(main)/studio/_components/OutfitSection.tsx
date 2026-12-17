@@ -56,15 +56,14 @@ export default function OutfitSection({ edited, outfit, canAdd, onAdd, onFabric,
           );
         })}
       </ul>
-      {rows.length === 0 && <p className="mt-1 px-2 text-[11px] text-ink-3">{o.none}</p>}
       <div className="mt-2 flex items-center gap-1.5 px-2">
         <select aria-label={o.add} value={adding} onChange={(event) => setAdding(event.target.value as GarmentKind)} disabled={!canAdd}
           className="min-w-0 flex-1 rounded border border-line bg-surface-2 px-1 py-1 text-[12px]">
           {GARMENT_KINDS.map((kind) => <option key={kind} value={kind}>{kinds[kind]}</option>)}
         </select>
-        <button type="button" disabled={!canAdd} onClick={() => onAdd(adding)} className="rounded-md border border-line bg-surface-2 px-2 py-1 text-[12px] font-medium hover:bg-surface-3 disabled:opacity-40">{o.add}</button>
+        <button type="button" disabled={!canAdd} onClick={() => onAdd(adding)} title={o.slow} className="rounded-md border border-line bg-surface-2 px-2 py-1 text-[12px] font-medium hover:bg-surface-3 disabled:opacity-40">{o.add}</button>
       </div>
-      <p className="mt-1 px-2 text-[11px] text-ink-3">{canAdd ? (rows.length > 0 ? o.slow : "") : o.full}</p>
+      {!canAdd && <p className="mt-1 px-2 text-[11px] text-ink-3">{o.full}</p>}
     </div>
   );
 }

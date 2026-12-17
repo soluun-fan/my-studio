@@ -1,7 +1,7 @@
 import { useId } from "react";
 
 type PropertyRangeFieldProps = {
-  label: string; value: number; min: number; max: number; step: number;
+  label: string; /** Help on hover over the label. */ hint?: string; value: number; min: number; max: number; step: number;
   /** Shown beside the value for screen readers, e.g. "Pa". */
   unit?: string;
   /** The value counts as set (and is highlighted) when the user has changed it. */
@@ -10,12 +10,12 @@ type PropertyRangeFieldProps = {
 };
 
 /** One numeric property on an even slider: its name, its value (highlighted once edited) and the slider over its range. */
-export default function PropertyRangeField({ label, value, min, max, step, unit, isEdited, onChange }: PropertyRangeFieldProps) {
+export default function PropertyRangeField({ label, hint, value, min, max, step, unit, isEdited, onChange }: PropertyRangeFieldProps) {
   const id = useId();
   return (
     <div className="space-y-1">
       <div className="flex items-baseline justify-between gap-2 text-[12px]">
-        <label htmlFor={id} className="text-ink-2">{label}</label>
+        <label htmlFor={id} title={hint} className={`text-ink-2 ${hint ? "cursor-help underline decoration-dotted decoration-ink-3 underline-offset-2" : ""}`}>{label}</label>
         <output htmlFor={id} className={`tabular-nums ${isEdited ? "font-semibold text-accent-strong" : "text-ink"}`}>{value}</output>
       </div>
       <input id={id} type="range" min={min} max={max} step={step} value={value} aria-valuetext={unit ? `${value} ${unit}` : String(value)}

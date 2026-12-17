@@ -31,7 +31,7 @@ const localOf = (event: React.PointerEvent<SVGGraphicsElement>): Point | null =>
 
 /**
  * Internal lines and shapes on the 2D sheet (B4), in each piece's frame so they move, turn and mirror with it. With the tool, a
- * piece takes clicks to draw inside it (`useLineDraw`) and a line can be clicked to pick it.
+ * piece takes clicks to draw inside it (`useLineDraw`) and a line can be clicked to pick it; a right-click picks it too, for Cut / Cut & Sew (B9).
  */
 export default function InternalLinesLayer({ pattern, layout, scale, isActive }: InternalLinesLayerProps) {
   const studio = useInternalLineTool();
@@ -64,7 +64,8 @@ export default function InternalLinesLayer({ pattern, layout, scale, isActive }:
           <g key={each.id} transform={pieceFrameOf(piece, layout)}>
             {isPicked && <path d={d} fill="none" style={{ stroke: "var(--select)", pointerEvents: "none" }} strokeOpacity={0.45} strokeWidth={GLOW_PX / scale} />}
             {isActive && !draw.points.length && <path d={d} fill="none" stroke="transparent" strokeWidth={GRAB_PX / scale} className="cursor-pointer"
-              onPointerDown={(event) => { if (event.button !== 0) return; event.stopPropagation(); studio.select(each.id); }} />}
+              onPointerDown={(event) => { if (event.button !== 0) return; event.stopPropagation(); studio.select(each.id); }}
+              onContextMenu={(event) => { event.preventDefault(); event.stopPropagation(); studio.select(each.id); }} />}
             <path d={d} fill="none" strokeWidth={line} strokeDasharray={DASH[use]?.map((n) => n * line).join(" ")} style={{ stroke: COLOUR[use], pointerEvents: "none" }} />
           </g>
         );

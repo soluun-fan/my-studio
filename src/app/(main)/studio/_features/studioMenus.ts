@@ -14,7 +14,7 @@ export const STUDIO_MENUS: { key: StudioMenuKey; entries: StudioMenuEntry[] }[] 
     { id: "select.all", shortcut: "Ctrl+A", separatorBefore: true }, { id: "select.none", shortcut: "Esc" }, { id: "piece.copy", shortcut: "Ctrl+C" },
     { id: "piece.paste", shortcut: "Ctrl+V" }, { id: "piece.pasteMirror", shortcut: "Ctrl+Shift+V" }, { id: "piece.duplicate", shortcut: "Ctrl+D" },
     { id: "piece.delete", shortcut: "Del" },
-    { id: "tool.polygon", shortcut: "H", separatorBefore: true }, { id: "tool.rectangle", shortcut: "S" }, { id: "tool.ellipse" },
+    { id: "pattern.drawnOnly", separatorBefore: true }, { id: "tool.polygon", shortcut: "H" }, { id: "tool.rectangle", shortcut: "S" }, { id: "tool.ellipse" },
     { id: "tool.internalLine", shortcut: "G" }, { id: "tool.dart" }, { id: "tool.notch" },
     { id: "pattern.seamAllowance", separatorBefore: true }, { id: "pattern.symmetric" }, { id: "pattern.slashSpread" }, { id: "pattern.pleats" },
     { id: "pattern.cutSew" }, { id: "pattern.grainLine" }, { id: "pattern.grading" }, { id: "pattern.measure" }, { id: "pattern.importDxf" },
@@ -25,7 +25,7 @@ export const STUDIO_MENUS: { key: StudioMenuKey; entries: StudioMenuEntry[] }[] 
   { key: "garment3d", entries: [
     { id: "sim.toggle", shortcut: "Space" }, { id: "quality.fast", submenu: "quality" }, { id: "quality.normal", submenu: "quality" }, { id: "quality.fitting", submenu: "quality" },
     { id: "tool.move", shortcut: "Q", separatorBefore: true }, { id: "tool.pin", shortcut: "W" }, { id: "pins.remove" }, { id: "tool.foldArrange" },
-    { id: "tool.tack" }, { id: "garment.measure" }, { id: "garment.ease" }, { id: "arrange.reset" }, { id: "tool.pen3d", separatorBefore: true }, { id: "pen.flatten" },
+    { id: "tool.tack" }, { id: "garment.measure" }, { id: "garment.ease" }, { id: "tool.arrange", shortcut: "Shift+F" }, { id: "arrange.reset" }, { id: "tool.movePiece" }, { id: "piece.resetPlace" }, { id: "tool.pen3d", separatorBefore: true }, { id: "pen.flatten" },
     { id: "piece.freeze", separatorBefore: true }, { id: "piece.deactivate" }, { id: "piece.solidify" }, { id: "piece.strengthen" },
     { id: "piece.hide" }, { id: "piece.layer" },
     { id: "view.front", shortcut: "1", separatorBefore: true }, { id: "view.side", shortcut: "3" }, { id: "view.back", shortcut: "2" },
@@ -42,7 +42,7 @@ export const STUDIO_MENUS: { key: StudioMenuKey; entries: StudioMenuEntry[] }[] 
     { id: "fabric.custom", separatorBefore: true }, { id: "fabric.upload" }, { id: "fabric.graphic" },
   ] },
   { key: "sewing", entries: [
-    { id: "sew.segment", shortcut: "N" }, { id: "sew.free", shortcut: "M" }, { id: "sew.topstitch" }, { id: "sew.multi" }, { id: "sew.check" }, { id: "sew.show" },
+    { id: "sew.segment", shortcut: "N" }, { id: "sew.free", shortcut: "M" }, { id: "sew.topstitch" }, { id: "sew.button" }, { id: "sew.multi" }, { id: "sew.check" }, { id: "sew.show" },
   ] },
   { key: "render", entries: [
     { id: "render.picture" }, { id: "render.turntable" }, { id: "render.still" },

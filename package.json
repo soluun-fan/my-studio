@@ -14,6 +14,7 @@
     "eval:photos": "node scripts/evals/photoEval.mjs"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.22.0",
     "@clerk/localizations": "^4.29.6",
     "@clerk/nextjs": "^7.15.1",
     "@kninnug/constrainautor": "^4.1.0",

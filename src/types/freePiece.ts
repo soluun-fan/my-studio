@@ -16,6 +16,11 @@ export type FreePiece = {
   allowance: number;
   /** The name the user gave it ("Piece 1" when drawn); shown on the 2D sheet and in the Object Browser. */
   name?: string;
+  /**
+   * CLO's Symmetric Pattern (with sewing), B7: this piece is the linked mirror of `of`, its start at `at`. Its outline, grain, cut
+   * and allowance always come from `of` as edited (`linkedFreePieces`, `draftPattern`); its own stored ones are ignored.
+   */
+  mirror?: { of: `free-${number}`; at: Point };
 };
 
 export type FreePieceId = FreePiece["id"];

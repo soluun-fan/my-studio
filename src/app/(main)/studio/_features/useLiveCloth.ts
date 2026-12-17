@@ -13,6 +13,7 @@ import type { MannequinSettings } from "@/types/garment3d";
 import type { CarriedCloth, LivePhase } from "@/types/live";
 import type { GarmentSpec } from "@/types/pattern";
 import type { SimulationQuality } from "@/types/quality";
+import type { DrapeTrims } from "@/types/drapeTrims";
 import { fetchMannequin } from "./fetchMannequin";
 import { LiveClothLink } from "./LiveClothLink";
 
@@ -35,7 +36,7 @@ type Resting = { spec: GarmentSpec; mannequin: MannequinSettings; construction?:
  * Simulate keeps it running until Stop. In free mode (`auto.isFinal`, plan P4) the live cloth is the garment: it stays once still,
  * and Stop only ends the hands-on run, leaving the cloth where it hangs.
  */
-export function useLiveCloth(spec: GarmentSpec, fabric: FabricId, mannequin: MannequinSettings, construction: "ruffle" | undefined, auto: { isFitting: boolean; isAllowed: boolean; isFinal?: boolean }, tuning?: FabricTuning, pieceFabrics?: PieceFabrics, pieceContacts?: PieceContacts, worn?: LiveWorn, quality?: SimulationQuality) {
+export function useLiveCloth(spec: GarmentSpec, fabric: FabricId, mannequin: MannequinSettings, construction: "ruffle" | undefined, auto: { isFitting: boolean; isAllowed: boolean; isFinal?: boolean }, tuning?: FabricTuning, pieceFabrics?: PieceFabrics, pieceContacts?: PieceContacts, worn?: LiveWorn, quality?: SimulationQuality, trims?: DrapeTrims) {
   const [isManual, setIsManual] = useState(false);
   const [resting, setResting] = useState<Resting | null>(null);
   const isResting = resting?.spec === spec && resting.mannequin === mannequin && resting.construction === construction && (resting.byUser || (!auto.isFitting && !auto.isFinal));
@@ -44,7 +45,7 @@ export function useLiveCloth(spec: GarmentSpec, fabric: FabricId, mannequin: Man
   const [link, setLink] = useState<LiveClothLink | null>(null);
   const [phase, setPhase] = useState<LivePhase | null>(null);
   const [hasFailed, setHasFailed] = useState(false);
-  const newest = useRef({ fabric, tuning, pieceFabrics, pieceContacts });
+  const newest = useRef({ fabric, tuning, pieceFabrics, pieceContacts, trims });
   // The cloth as it hung when the last run stopped, and on what: a pattern edit on the same mannequin starts from it.
   const hanging = useRef<{ on: string; cloth: CarriedCloth } | null>(null);
   const isFresh = useRef(true);
@@ -53,9 +54,9 @@ export function useLiveCloth(spec: GarmentSpec, fabric: FabricId, mannequin: Man
   const dropShown = () => { shown.current?.stop(); shown.current = null; setLink(null); setPhase(null); };
 
   useEffect(() => {
-    newest.current = { fabric, tuning, pieceFabrics, pieceContacts };
+    newest.current = { fabric, tuning, pieceFabrics, pieceContacts, trims };
     link?.changeFabric(newest.current);
-  }, [link, fabric, tuning, pieceFabrics, pieceContacts]);
+  }, [link, fabric, tuning, pieceFabrics, pieceContacts, trims]);
 
   useEffect(() => {
     // Handed back to the server's garment (or stopped): the live cloth stops at once and leaves the screen (it is not drawn while
@@ -66,8 +67,8 @@ export function useLiveCloth(spec: GarmentSpec, fabric: FabricId, mannequin: Man
       const clear = setTimeout(() => { setLink(null); setPhase(null); });
       return () => clearTimeout(clear);
     }
-    // Cloth cut at another quality (D1) has other points: it is never carried over.
-    const on = JSON.stringify([mannequin, construction ?? null, worn?.outfit ?? null, quality ?? "normal"]);
+    // Cloth cut at another quality (D1) has other points, and pieces put on other arrangement points (C6) must start there: neither is carried over.
+    const on = JSON.stringify([mannequin, construction ?? null, worn?.outfit ?? null, quality ?? "normal", spec.arrangement ?? null]);
     const carried = !isFresh.current && hanging.current?.on === on ? hanging.current.cloth : undefined;
     isFresh.current = false;
     let current: LiveClothLink | null = null, isOver = false;

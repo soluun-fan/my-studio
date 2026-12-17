@@ -7,15 +7,16 @@ import { lengthValue } from "../_features/lengthValue";
 import { useStudioSettings } from "../_features/useStudioSettings";
 
 /**
- * Floating note: armhole vs sleeve-cap length, so the user can see the sleeve fits (judged for the chosen fabric), and a warning
- * when seams sewn together are no longer the same length (points moved by hand).
+ * Floating note over the 2D window, only when something is wrong: the sleeve cap no longer fits the armhole (judged for the
+ * chosen fabric), or seams sewn together are no longer the same length (points moved by hand). When all is well the status bar
+ * says so, and the pattern stays clear.
  */
 export default function FitNote({ pattern, material }: { pattern: DraftedPattern; material: FabricId }) {
   const t = useDictionary(), { units } = useStudioSettings(), unit = t.pattern.units[units];
   const { capEase, isCapEaseOk: isMatched, seamGap, isSeamOk } = patternChecks(pattern, material);
   // Garments without a sleeve have no cap to compare with the armhole.
   const hasSleeve = pattern.sleeveCapLength > 0;
-  if (!hasSleeve && isSeamOk) return null;
+  if ((!hasSleeve || isMatched) && isSeamOk) return null;
   const ease = `${capEase >= 0 ? "+" : ""}${lengthValue(capEase, units)}`;
 
   return (

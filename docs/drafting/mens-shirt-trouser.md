@@ -74,7 +74,9 @@ body rise.
 | 2–12, 2–13 | bottom width/2 each side. 3–14 = (2–12) + 1.5; 3–15 = (2–13) + 1.5. Side seam 11, 8, 14, 12 (hip out 0.5); inside leg 13–15, 9–15 curved in 0.6. |
 | Back | 5–16 = (1–5)/4; up to 17 (seat) and 18 (waist). 19 midway 16–18. 18–20 = 2; 20–21 = 1. |
 | 9–22 | (5–9)/2 + 0.5; 22–23 = 0.5 down. Back fork 23, 19, 21 through a point 4.5 from 16. |
-| 21–24 | trouser waist/4 + 4.5. VERIFY(ALDM ch.9): the ebook text omits "¼"; ¼ matches the front (10–11) and the flat block's back (¼ + 3.5). |
+| 21–24 | trouser waist/4 + 4.5. The ebook text omits "¼": a whole waist + 4.5 would make the back waist 94.5 wide; ¼ matches the front
+(10–11), the flat block's back (¼ + 3.5) and the jeans back (¼ + 3.5), and gives back + front = 52 for a 45 half waist with the
+2.5 dart and the included seam allowances. |
 | Dart | 25 midway 21–24; square down; dart 12 long, 2.5 wide. |
 | 17–26 | seat/4 + 3. 12–27, 13–28, 14–29, 15–30 = 2 each (out). Side seam 24, 26, 29, 27 (26–29 curved in 0.3); inside leg 28–30, 23–30 curved in 1.2. Back hem curved down 1. |
 | Completion | Front: 10–A = 1, curve A–11. Back crutch ease: cut the seat line to 26, open a 2.5 wedge at the fork line; B–C = 1; new fork 23, C, 21. |

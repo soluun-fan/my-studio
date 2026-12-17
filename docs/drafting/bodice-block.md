@@ -26,7 +26,7 @@ Inputs: bust, shoulder, napeToWaist, backWidth, waistToHip, dart, armscyeDepth, 
 | 9→11 | shoulder + 1, a line from 9 meeting the guide from 10. Point 11 = back shoulder point. | 13.25 |
 | 12 | Midpoint of 9→11. | |
 | 12→13 | Dotted line 5 long, sloping 1 inward. Back shoulder dart 1 wide centred on it, legs equal. | 5 / 1 |
-| 2→14 | backWidth/2 + 0.5 across; square up to 15 (on the guide line from 10, **VERIFY**). | 17.7 |
+| 2→14 | backWidth/2 + 0.5 across; square up to 15 (on the guide line from 10; confirmed on the p.17 diagram, 2026-12-17). | 17.7 |
 | 16 | Midpoint of 14→15 (back pitch / balance). | |
 | 17 | Midpoint of 2→14; square down to 18 (waist) and 19 (hip). Back dart line. | |
 
@@ -39,7 +39,7 @@ Inputs: bust, shoulder, napeToWaist, backWidth, waistToHip, dart, armscyeDepth, 
 | 3→23 | (3→22)/2; square down to 24 (waist) and 25 (hip). Front dart line. | 9.85 |
 | 26 | 2.5 below 23. **Bust point.** Line 20→26. | |
 | 20→27 | `dart` across (away from CF). Line 26→27. Bust dart = 20–26–27. | 7.0 |
-| 11→28 | 1.5 down from 11, square out approx. 10 to 29 (front shoulder guide, **VERIFY**). | 1.5 |
+| 11→28 | 1.5 down from 11, square out approx. 10 to 29 (front shoulder guide; confirmed on the p.17 diagram, 2026-12-17). | 1.5 |
 | 27→30 | shoulder length, a line from 27 meeting line 28→29. Point 30 = front shoulder point. | 12.25 |
 | 22→31 | (3→21)/3 up from 22. Front pitch. | |
 | 32 | Midpoint of 14→22; square down to 33 (waist) and 34 (hip). **Side seam.** | |
@@ -70,7 +70,7 @@ Same frame logic with these differences (renumbered as in the book):
 | 15→17 | dart/2 (**half** the standard dart) |
 | 3→18 | chest/2 + 1 + (15→17)/2; square up |
 | 18→19 | (3→16)/2 − 2 up |
-| 3→20 | (3→18)/2. **Bust point at 20** (on the scye line, **VERIFY**). Dart 15–20–17 |
+| 3→20 | (3→18)/2. **Bust point at 20** (on the scye line; confirmed on the p.19 diagram, 2026-12-17). Dart 15–20–17 |
 | 11→21 | 1.5 down, square out 15 to 22 · 17→23 shoulder + 0.5 meeting line 21→22 |
 | 18→24 | (12→18)/2; square down to 25, 26. Side seam |
 | armhole | through 11, 14, 24, 19, 23; guides: s6_8 2.25/2.0 · s10_14 2.5/2.25 · s16_20 3.0/2.75 · s22_26 3.5/3.25 (from 12 / from 18) |

@@ -20,6 +20,7 @@ import type { drawingText } from "@/lib/i18n/en/drawingText";
 import type { penText } from "@/lib/i18n/en/penText";
 import type { seamListText } from "@/lib/i18n/en/seamListText";
 import type { internalLineText } from "@/lib/i18n/en/internalLineText";
+import type { foldText } from "@/lib/i18n/en/foldText";
 import type { outfitText } from "@/lib/i18n/en/outfitText";
 import type { browserText } from "@/lib/i18n/en/browserText";
 import type { selectionText } from "@/lib/i18n/en/selectionText";
@@ -28,6 +29,8 @@ import type { workbenchText } from "@/lib/i18n/en/workbenchText";
 import type { accountText } from "@/lib/i18n/en/accountText";
 import type { trimsText } from "@/lib/i18n/en/trimsText";
 import type { buttonsText } from "@/lib/i18n/en/buttonsText";
+import type { arrangementText } from "@/lib/i18n/en/arrangementText";
+import type { stepsText } from "@/lib/i18n/en/stepsText";
 
 export type Locale = "mn" | "en";
 
@@ -54,6 +57,7 @@ export type Dictionary = {
   drawing: typeof drawingText;
   seamList: typeof seamListText;
   internalLines: typeof internalLineText;
+  folds: typeof foldText;
   pen: typeof penText;
   outfit: typeof outfitText;
   browser: typeof browserText;
@@ -62,4 +66,6 @@ export type Dictionary = {
   account: typeof accountText;
   trims: typeof trimsText;
   buttons: typeof buttonsText;
+  arrangement: typeof arrangementText;
+  steps: typeof stepsText;
 };

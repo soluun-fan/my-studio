@@ -46,8 +46,8 @@ curves; across. 1–4 straight to the line from 3 = body 34–FP (38–FP) curve
 5–9 = 1.5. 9–10 = sleeve length − half back + 1; out. 10–11 = (1–10)/2: elbow line. 10–12 = 3.5; 12–13 = cuff/2 + 2 (3).
 10–14 = 2; join 13–10. Join 6–14 curved in 1 at the elbow; 5–13 dotted, 15 on the elbow line; 15–16 = 3; hindarm 5–13 through 16.
 **Undersleeve:** 0–17 = 2, down (dotted); 17–18 = 0.5; 10–19 = 2; join 18–19, in 1 at the elbow. 0–20 = body 29–58 (32–62) + 0.3.
-21–22 straight to the line 2–5 = body (BP–18 + 21–58) ((BP–20 + 23–62)) curves + 0.5 (VERIFY: the ebook does not say where 21
-is; read it as 20–21 on the underarm line). 23 midway 21–22; 23–24 = 1.75; curve 22, 24, 21, 18. 22–25 = 1.5; join 25–13, 26 on
+21–22 straight to the line 2–5 = body (BP–18 + 21–58) ((BP–20 + 23–62)) curves + 0.5 (the diagram, PDF p.199, puts 21 with 20 on
+the underarm line 0–6, at the bottom of the undersleeve curve). 23 midway 21–22; 23–24 = 1.75; curve 22, 24, 21, 18. 22–25 = 1.5; join 25–13, 26 on
 the elbow line; 26–27 = (16–26)/2 + 0.8; 25–13 through 27. 0.25 above 25 to 28 (back seam), 0.75 above 22 to 29; join 28–29.
 
 ## Completing the suit pattern

@@ -32,7 +32,7 @@ export default function SelectionSection({ spec, material, details, edge }: Sele
       : [[s.kind, t.studio.customize.kinds[garmentKind(spec)]], [s.fabric, t.studio.material.names[material]],
           [t.studio.measurements.chest, lengthIn(spec.measurements.chest, units, 0)], [t.studio.measurements.length, lengthIn(spec.measurements.length, units, 0)]];
   return (
-    <PanelSection title={s.title} meta={at ? s.edge : details ? s.piece : s.garment}>
+    <PanelSection title={s.title} hint={at || details ? undefined : s.hint} meta={at ? s.edge : details ? s.piece : s.garment}>
       <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-[12.5px]">
         {rows.map(([label, value]) => (
           <div key={label} className="contents">
@@ -41,7 +41,7 @@ export default function SelectionSection({ spec, material, details, edge }: Sele
           </div>
         ))}
       </dl>
-      <p className="mt-2 text-[11px] text-ink-3">{at ? s.edgeHint : details ? "" : s.hint}</p>
+      {at && <p className="mt-2 text-[11px] text-ink-3">{s.edgeHint}</p>}
     </PanelSection>
   );
 }

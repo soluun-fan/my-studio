@@ -35,6 +35,8 @@ type PropertyEditorProps = {
   pieces: {
     selected: ClothPieceId | null; drawn?: FreePiece[]; fabrics?: PieceFabrics; onFabric: (piece: PieceId, fabric: FabricId | null) => void;
     contacts?: PieceContacts; onContact: (piece: ClothPieceId, change: PieceContact) => void;
+    /** Particle distance per piece (mm, D1, `GarmentSpec.pieceParticles`); null puts a piece back to the garment's own. */
+    particles?: { all?: GarmentSpec["pieceParticles"]; onChange: (piece: ClothPieceId, mm: number | null) => void };
     colours: Partial<Record<FabricId, string>>; onColour: (fabric: FabricId, hex: string) => void;
     /** The garment and avatar, to name the selected piece's edges as the 3D garment does (elastic, D5). */
     design: { spec: GarmentSpec; mannequin: MannequinSettings };
@@ -79,7 +81,7 @@ export default function PropertyEditor({ browser, selection, material, dye, tuni
   const tabs = [
     { id: "garments", label: b.tabs.garments, content: browser?.garments ?? null }, { id: "fabrics", label: b.tabs.fabrics, content: fabrics },
     { id: "pieces", label: b.tabs.pieces, content: browser?.pieces ?? null }, { id: "colourways", label: b.tabs.colourways, content: browser?.colourways ?? null },
-    { id: "trims", label: b.tabs.trims, ...later }, browser?.sewing ? { id: "sewing", label: b.tabs.sewing, content: browser.sewing } : { id: "sewing", label: b.tabs.sewing, ...later },
+    browser?.sewing ? { id: "sewing", label: b.tabs.sewing, content: browser.sewing } : { id: "sewing", label: b.tabs.sewing, ...later },
   ];
   return (
     <aside aria-label={p.label} className="flex min-h-0 flex-col overflow-y-auto border-l border-line bg-surface">
@@ -89,22 +91,26 @@ export default function PropertyEditor({ browser, selection, material, dye, tuni
       {selection}
       {drafted && <PieceFabricSection piece={drafted} material={material} fabric={pieces.fabrics?.[drafted]} onFabric={(fabric) => pieces.onFabric(drafted, fabric)} />}
       {selected && <PieceContactSection key={selected} piece={selected} label={pieceLabel({ id: selected, name: pieces.drawn?.find(({ id }) => id === selected)?.name }, t.pattern.pieces)}
-        contact={pieces.contacts?.[selected]} edges={edges} others={pieces.all.filter(({ id }) => id !== selected)} onChange={(change) => pieces.onContact(selected, change)} />}
+        contact={pieces.contacts?.[selected]} particles={pieces.particles && { mm: pieces.particles.all?.[selected], onChange: (mm) => pieces.particles!.onChange(selected, mm) }} edges={edges} others={pieces.all.filter(({ id }) => id !== selected)} onChange={(change) => pieces.onContact(selected, change)} />}
       <PanelSection title={p.editor}>
         <div className="space-y-4">
           <div className="space-y-1">
             <p className="text-[11px] text-ink-3">{p.preset}</p>
             <FabricLibrary value={material} dye={dye} onChange={onMaterial} />
           </div>
+        </div>
+      </PanelSection>
+      {/* The fabric's physics, contact and render look: for those who tune cloth, folded away until asked for. */}
+      <PanelSection title={p.advanced} meta={tuning ? p.tuned : undefined} defaultOpen={false}>
+        <div className="space-y-4">
           <div className="space-y-3">
             <div className="flex items-center justify-between">
-              <p className="text-[11px] font-semibold tracking-[0.08em] text-ink-2 uppercase">{p.physics}</p>
+              <p className="text-[11px] font-semibold tracking-[0.08em] text-ink-2 uppercase" title={p.hint}>{p.physics}</p>
               {tuning && <button type="button" onClick={onReset} className="text-[12px] text-accent-strong hover:underline">{p.reset}</button>}
             </div>
             {PROPERTIES.map((key) => (
               <FabricPropertySlider key={key} property={key} label={p.names[key]} value={tuning?.[key] ?? preset[key]} isEdited={tuning?.[key] !== undefined} onChange={(value) => onProperty(key, value)} />
             ))}
-            <p className="text-[11px] leading-relaxed text-ink-3">{p.hint}</p>
           </div>
           <FabricContactSection preset={preset} tuning={tuning} onChange={onProperty} />
           <FabricLookSection look={fabricLookOfPreset(preset, looks.all[material])} isEdited={Boolean(looks.all[material])} onChange={looks.onChange} onReset={looks.onReset} />

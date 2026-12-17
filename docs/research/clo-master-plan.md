@@ -246,11 +246,17 @@ AI reads style choices only, never geometry (CLAUDE.md rule).
         solid (laid out on the server, where it hangs now in the live cloth), moved and turned as one body by shape matching
         each substep (`solveSolids`); it still falls, rides its seams and lies on the body. Lane 1: un-grey Solidify in
         `PieceStateChoice.tsx` (`{ id: "solid", state: "solid" }`) and register the menu's `piece.solidify` like Freeze.
+      - *Strengthen* (Claude PA-T4, 2026-12-17): `pieceContacts[id].strengthen` (1–20 ×, `pieceStiffen` → `DrapeMesh.stiffen`, server
+        and live cloth); Property Editor field `PieceStrengthenField`, 3D Garment ▸ Strengthen ticks it (4 ×) or clears it.
 - [x] D3 (engine fb1ccf7; studio 17b6840) **Layers** per piece (outer layers stay outside inner ones) and per-piece **additional collision thickness**.
       - *Engine side landed* (lane 2, 2026-12-15): `pieceContacts` in the drape request and live cloth, layer and thickness
         in cloth-on-cloth contact. Left: the Property Editor fields and saving them (lane 1).
 - [ ] D4 **Fold angle and fold strength** per seam and internal line (exists in construction code: expose it); **fold
       arrangement** to fold collars, cuffs and pleats before simulating.
+      - *Fold angle / strength, Turned, Variable* (Claude PA-T4, 2026-12-17): internal lines with `use: "fold"` become creases
+        (`withLineFolds`, in `designGarment`); `SeamFold.taper` ("start" | "end") fades the angle to flat (`taperedFoldAngle`);
+        CLO's 0–360° ↔ radians (`foldAngleOfDegrees`). Studio: seam type Turned / Fold angle in the sewing tool panel
+        (`SeamTypeFields`), fold fields on fold lines (`FoldFields`). Left: fold arrangement; the neckband fold waits for the owner.
 - [ ] D5 **Elastic / shirring** on an edge or internal line (ratio, strength): gathers in 3D. (Edges: engine + studio 883065c; internal lines wait for B4.)
 - [x] D6 (studio 247f69a) **Shrinkage** weft / warp per piece (%).
       - *Engine side landed* (lane 2, 2026-12-15): `weftPct` / `warpPct` per piece in `pieceContacts`; left: the two fields.

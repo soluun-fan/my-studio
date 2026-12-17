@@ -6,6 +6,7 @@ import { BUTTON } from "@/lib/trims/buttonSettings";
 import type { ButtonStyle } from "@/types/buttons";
 import type { ButtonMode } from "../_features/useButtonTool";
 import { useStudioButtons } from "../_features/useStudioButtons";
+import { useTackToolOff } from "../_features/useTackToolOff";
 import TopstitchNumberField from "./TopstitchNumberField";
 
 const MODES: ButtonMode[] = ["button", "hole", "link"];
@@ -21,6 +22,7 @@ export default function ButtonPanel() {
   const { buttons: t } = useDictionary();
   const studio = useStudioButtons();
   const select = studio?.tool.select;
+  useTackToolOff();
   useEffect(() => {
     if (!select) return;
     const onKey = (event: KeyboardEvent) => { if (event.key === "Escape") select(null); };

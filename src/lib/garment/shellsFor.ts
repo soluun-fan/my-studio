@@ -61,5 +61,9 @@ export function shellsFor({ pieces }: GarmentDesign, mannequin: Mannequin): Shel
     const outside = new Vector3().crossVectors(ahead, down).multiplyScalar(arm.side);
     return { centre: arm.joint.clone(), down, left: ahead, front: outside, radius: Math.max(arm.radii.deltoid + AIR.arm, aroundArm / (2 * Math.PI)), straight: 0 };
   });
-  return shells.map((shell, k) => (pieces[k].placement.layer ? { ...shell, radius: shell.radius + pieces[k].placement.layer! * LAYER_GAP } : shell));
+  // A higher layer, or a piece moved out by hand (D9), starts on a wider shell.
+  return shells.map((shell, k) => {
+    const { layer, out } = pieces[k].placement;
+    return layer || out ? { ...shell, radius: shell.radius + (layer ?? 0) * LAYER_GAP + (out ?? 0) } : shell;
+  });
 }

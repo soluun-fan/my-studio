@@ -2,6 +2,7 @@ import { FlipHorizontal2, Undo2 } from "lucide-react";
 import { fillTemplate } from "@/lib/i18n/fillTemplate";
 import { useDictionary } from "@/lib/i18n/useDictionary";
 import type { Seam } from "@/types/sewing";
+import SeamTypeFields from "./SeamTypeFields";
 
 type SeamToolPanelProps = {
   mode: "segment" | "free"; seams: readonly Seam[];
@@ -9,15 +10,17 @@ type SeamToolPanelProps = {
   making: { side: number; edges: number } | null;
   /** The seam clicked on, if any: the buttons act on it, else on the last seam sewn. */
   selected: string | null; onFlip: (id: string) => void; onUnpick: (id: string) => void;
+  /** The seam's type and fold (D4). */
+  onType: (id: string, change: Pick<Seam, "kind" | "fold">) => void;
 };
 
 const button = "flex items-center gap-1.5 rounded-md border border-line px-2 py-1 font-medium hover:bg-surface-2";
 
 /**
  * The 2D window's panel for the sewing tools (C1, C3): how to sew with the one in use and how many seams are sewn; for the seam
- * clicked on (or else the last one), turn it over (its second side sewn the other way) or unpick it.
+ * clicked on (or else the last one), turn it over (its second side sewn the other way), unpick it, or set its type and fold (D4).
  */
-export default function SeamToolPanel({ mode, seams, making, selected, onFlip, onUnpick }: SeamToolPanelProps) {
+export default function SeamToolPanel({ mode, seams, making, selected, onFlip, onUnpick, onType }: SeamToolPanelProps) {
   const { toolbar: t } = useDictionary();
   const index = selected ? seams.findIndex(({ id }) => id === selected) : seams.length - 1;
   const seam = seams[index];
@@ -37,6 +40,7 @@ export default function SeamToolPanel({ mode, seams, making, selected, onFlip, o
               <Undo2 className="size-3.5" aria-hidden /> {t.unpickSeam}
             </button>
           </div>
+          <SeamTypeFields seam={seam} onChange={(change) => onType(seam.id, change)} />
         </div>
       )}
     </div>

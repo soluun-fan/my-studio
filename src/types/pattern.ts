@@ -8,10 +8,8 @@ export type Neckline = "crew" | "vneck" | "scoop" | "square" | "boat" | "offShou
 /** A dress's skirt: one piece with the bodice (straight), or sewn on at a waist seam as a half circle (flared) or gathered (D-39). */
 export type DressSkirt = "straight" | "flared" | "gathered";
 export type SeamAllowance = 1 | 1.5;
-
 export type MeasurementKey = "chest" | "waist" | "hip" | "length" | "sleeve";
 export type Measurements = Record<MeasurementKey, number>;
-
 export type StyleOptions = {
   fit: Fit;
   neckline: Neckline;
@@ -28,11 +26,14 @@ export type GarmentSpec = {
   style: StyleOptions;
   /** Outline points moved by hand in the 2D pattern, kept over the draft. */ pointMoves?: PointMoves;
   /** Pieces drawn by hand (`FreePiece`, at most 24, checked by `freePiecesSchema`). */ freePieces?: import("./freePiece").FreePiece[];
+  /** A garment of drawn pieces only (video step 2, "start from nothing"): nothing is drafted; absent = the kind's draft. */ isDrawnOnly?: boolean;
+  /** Particle distance per piece (mm, plan D1, CLO's) in the finished drape; the coarse and live cloth keep the same share (`pieceFinenessOf`). */ pieceParticles?: Partial<Record<ClothPieceId, number>>;
   /** Pieces scaled by hand (CLO's Transform Pattern), 1 = as drafted, applied with the point moves. */ pieceScales?: Partial<Record<ClothPieceId, number>>;
   /** Seams sewn or unpicked by hand (C1–C5, `SeamEdits`, checked by `seamEditsSchema`); absent = the draft's seams only. */ seams?: import("./sewing").SeamEdits;
   /** Lines and shapes drawn inside pieces (B4, `InternalLine`, checked by `internalLinesSchema`). */ internalLines?: import("./internalLines").InternalLine[];
   /** Points added, edges bent or straightened by hand (CLO's Edit Curve Point), after `pointMoves`. */ outlineEdits?: import("./outlineEdits").OutlineEdits;
   /** Seam allowances set by hand per edge, with corner styles (plan B6). */ allowances?: import("./allowance").GarmentAllowances;
+  /** Pieces put on an arrangement point round the avatar (C6), by piece key; absent = each starts where its garment lays it. */ arrangement?: import("./arrangement").Arrangement;
 };
 
 export type Point = { x: number; y: number };
@@ -115,8 +116,7 @@ export type DraftedPattern = {
   armholeLength: number;
   sleeveCapLength: number;
   necklineLength: number;
-  /** Rib neckband length before it is stretched into the neckline (cm). */
-  neckbandLength: number;
+  /** Rib neckband length before it is stretched into the neckline (cm). */ neckbandLength: number;
   /** Largest length difference (cm) between front and back seams sewn together (shoulders, sides). */
   seamMismatch: number;
 };

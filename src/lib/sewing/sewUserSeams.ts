@@ -84,6 +84,8 @@ export function sewUserSeams(design: GarmentDesign, seams: readonly Seam[], patt
     if (Boolean(edge.isBackwards) !== side.isBackwards) piece.edges[e] = { ...edge, points: edge.points.slice().reverse(), isBackwards: side.isBackwards };
     return [piece.key, edge.name];
   };
-  const added = pairs.map(({ seam, a, b }): GarmentSeam => ({ a: ends(a), b: ends(b), ...(seam.kind === "fold" && seam.fold ? { fold: seam.fold } : {}) }));
+  const added = pairs.map(({ seam, a, b }): GarmentSeam => ({
+    a: ends(a), b: ends(b), id: seam.id, ...(seam.kind && { kind: seam.kind }), ...(seam.kind === "fold" && seam.fold ? { fold: seam.fold } : {}),
+  }));
   return { design: { ...design, pieces, seams: [...design.seams, ...added] }, skipped };
 }

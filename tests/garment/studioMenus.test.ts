@@ -22,6 +22,7 @@ describe("the studio's menus (A3)", () => {
     const keyed = entries.filter((entry) => entry.shortcut);
     expect(studioShortcutKeys().size).toBe(keyed.length);
     expect(studioShortcutKeys().get(" ")).toBe("sim.toggle");
+    expect(studioShortcutKeys().get("shift+f")).toBe("tool.arrange");
   });
 });
 

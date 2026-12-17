@@ -1,8 +1,8 @@
 import type { ClothPieceId } from "@/types/freePiece";
 import type { PieceContact, PieceContacts } from "@/types/layers";
 
-/** What a piece is with nothing set: layer 0, no extra thickness, cut at full size (100 %) both ways, a normal piece. */
-const PLAIN: Required<Omit<PieceContact, "state" | "elastic" | "tacks" | "glue" | "steam">> = { layer: 0, thicknessMm: 0, weftPct: 100, warpPct: 100, pressurePa: 0 };
+/** What a piece is with nothing set: layer 0, no extra thickness, cut at full size (100 %) both ways, not strengthened (1 ×), a normal piece. */
+const PLAIN: Required<Omit<PieceContact, "state" | "elastic" | "tacks" | "glue" | "steam">> = { layer: 0, thicknessMm: 0, weftPct: 100, warpPct: 100, pressurePa: 0, strengthen: 1 };
 
 /**
  * The pieces' simulation settings with one piece's `change` merged in (layer, thickness, shrinkage, state). A setting back at its

@@ -9,13 +9,17 @@ export type GarmentDart = {
   angle: number;
 };
 
-/** A pressed fold inside a piece, including the opposing folds of a pleat. */
+/**
+ * A pressed fold inside a piece, including the opposing folds of a pleat. Its crease bends with its own `rigidity` (N·m), or with
+ * `strength` times the cloth's (a fold line drawn by the user, D4); `taper` fades the angle to flat towards one end.
+ */
 export type GarmentFold = {
   name: string;
   points: Point[];
   angle: number;
-  /** Crease bending rigidity in N·m. */
-  rigidity: number;
+  rigidity?: number;
+  strength?: number;
+  taper?: import("./garment").FoldTaper;
 };
 
 /** Reinforcement across a band's width in pattern x: a woven stay holds gathered cloth to its cut length. */

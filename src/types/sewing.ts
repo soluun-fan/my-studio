@@ -26,7 +26,11 @@ export type SeamKind = "turned" | "flat" | "fold";
  * in proportion to length, so a longer side gathers into a shorter one. `flip` sews `b` the other way round (CLO's twisted seam).
  * `from`: drafted (C5, the draft's own seams, with a stable `id` such as `front.sideLeft~back.sideLeft`) or drawn by the user.
  */
-export type Seam = { id: string; a: SeamSide[]; b: SeamSide[]; flip?: boolean; kind?: SeamKind; fold?: SeamFold; from: "draft" | "user" };
+export type Seam = {
+  id: string; a: SeamSide[]; b: SeamSide[]; flip?: boolean; kind?: SeamKind; fold?: SeamFold; from: "draft" | "user";
+  /** false: not copied onto linked mirrors (B7, `linkedSeams`); absent = copied when every side is on a linked piece. */
+  linked?: false;
+};
 
 /**
  * What `GarmentSpec.seams` would hold: the user's own seams, and the ids of drafted seams the user deleted or replaced. The drape
