@@ -11,14 +11,19 @@ import PieceTackList from "./PieceTackList";
 import PieceShrinkageSlider from "./PieceShrinkageSlider";
 import PropertyRangeField from "./PropertyRangeField";
 import PieceStateChoice from "./PieceStateChoice";
+import { DRAPE_FINE_DISTANCE } from "@/lib/constants";
+import { PIECE_PARTICLE_RANGE } from "@/lib/pattern/pieceParticleRange";
 
-type PieceContactSectionProps = { piece: ClothPieceId; label: string; contact?: PieceContact; /** The piece's edges as the 3D garment names them; null until known. */ edges: string[] | null; /** The garment's other pieces, to glue this one to. */ others: { id: ClothPieceId; name?: string }[]; onChange: (change: PieceContact) => void };
+/** `particles`: its particle distance (mm, D1), a pattern setting kept in the spec; absent = the garment's own. */
+type PieceContactSectionProps = { piece: ClothPieceId; label: string; contact?: PieceContact; particles?: { mm?: number; onChange: (mm: number | null) => void }; /** The piece's edges as the 3D garment names them; null until known. */ edges: string[] | null; /** The garment's other pieces, to glue this one to. */ others: { id: ClothPieceId; name?: string }[]; onChange: (change: PieceContact) => void };
 
 const LAYERS = Array.from({ length: 10 }, (_, layer) => layer);
 /** mm, as `pieceContactsSchema` allows, in half-millimetre steps. */
 const THICKEST = 5, STEP = 0.5;
 /** Pa, as `pieceContactsSchema` allows (CLO's Pressure, D7). */
 const MOST_PRESSURE = 50;
+/** The finished drape's own particle distance (mm), shown until the piece has one of its own. */
+const OWN_MM = DRAPE_FINE_DISTANCE * 1000;
 
 /**
  * The selected piece's simulation settings. Its contact with other cloth (CLO's Layer and Additional Thickness – Collision, D3):
@@ -26,7 +31,7 @@ const MOST_PRESSURE = 50;
  * quilted piece). Its Shrinkage Weft / Warp (D6), Pressure (D7: pushes it out along its face, so a piece sewn at its edges
  * puffs up) and its state, Normal / Freeze / Deactivate / Solidify (D2).
  */
-export default function PieceContactSection({ piece, label, contact, edges, others, onChange }: PieceContactSectionProps) {
+export default function PieceContactSection({ piece, label, contact, particles, edges, others, onChange }: PieceContactSectionProps) {
   const p = useDictionary().properties;
   const layerId = useId(), thicknessId = useId();
   const layer = contact?.layer ?? 0, thickness = contact?.thicknessMm ?? 0;
@@ -54,6 +59,8 @@ export default function PieceContactSection({ piece, label, contact, edges, othe
         <PieceShrinkageSlider label={p.shrinkWeft} value={contact?.weftPct} onChange={(weftPct) => onChange({ weftPct })} />
         <PieceShrinkageSlider label={p.shrinkWarp} value={contact?.warpPct} onChange={(warpPct) => onChange({ warpPct })} />
         <PropertyRangeField label={p.pressure} value={pressure} min={0} max={MOST_PRESSURE} step={1} unit="Pa" isEdited={pressure > 0} onChange={(pressurePa) => onChange({ pressurePa })} />
+        {particles && <PropertyRangeField label={p.particleDistance} hint={p.particleHint} value={particles.mm ?? OWN_MM} min={PIECE_PARTICLE_RANGE.min} max={PIECE_PARTICLE_RANGE.max} step={0.5} unit="mm"
+          isEdited={particles.mm !== undefined} onChange={(mm) => particles.onChange(mm === OWN_MM ? null : mm)} />}
         <PieceElasticList edges={edges} elastic={contact?.elastic} onChange={(elastic) => onChange({ elastic })} />
         <PieceGlueList others={others} glued={contact?.glue} onChange={(glue) => onChange({ glue })} />
         <PieceTackList piece={piece} tacks={contact?.tacks} names={others} onChange={(tacks) => onChange({ tacks })} />

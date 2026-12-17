@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { specSchema } from "@/app/(main)/studio/_features/specSchema";
+import { withPieceParticles } from "@/app/(main)/studio/_features/withPieceParticles";
 import { DEFAULT_SPEC, DRAPE_PARTICLE_DISTANCE } from "@/lib/constants";
 import { cutGarment } from "@/lib/garment/cutGarment";
 import { cutLiveGarment } from "@/lib/garment/cutLiveGarment";
@@ -34,6 +35,12 @@ describe("particle distance per piece (D1)", () => {
     expect(live(FINE_SLEEVES)).toBeGreaterThan(1.8 * live(DEFAULT_SPEC));
     expect(DRAPE_PARTICLE_DISTANCE).toBe(0.015);
   }, 120_000);
+
+  it("is set per piece from the Property Editor, and put back with null", () => {
+    const set = withPieceParticles(DEFAULT_SPEC, "sleeve", 5);
+    expect(set.pieceParticles).toEqual({ sleeve: 5 });
+    expect(withPieceParticles(set, "sleeve", null).pieceParticles).toBeUndefined();
+  });
 
   it("is checked with the spec: 3 … 30 mm", () => {
     expect(specSchema.safeParse(FINE_SLEEVES).success).toBe(true);

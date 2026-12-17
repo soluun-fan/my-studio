@@ -25,6 +25,8 @@ export const propertiesText = {
   states: { normal: "Normal", frozen: "Freeze", off: "Deactivate", solid: "Solidify" },
   stateHint: "Shrinkage under 100 % draws the piece in across or along the grain. A frozen piece holds still where it is; a deactivated one is left out of the drape; a solid one moves as one body. Hide only stops showing it.",
   pressure: "Pressure (Pa)",
+  particleDistance: "Particle distance (mm)",
+  particleHint: "How far apart the cloth's points are on this piece in the finished drape: smaller for a collar or a gathered sleeve, larger for a quick large panel.",
   friction: "Friction, static (μ)",
   kineticFriction: "Friction, kinetic (μ)",
   bucklingRatio: "Buckling ratio",

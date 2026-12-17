@@ -35,6 +35,8 @@ type PropertyEditorProps = {
   pieces: {
     selected: ClothPieceId | null; drawn?: FreePiece[]; fabrics?: PieceFabrics; onFabric: (piece: PieceId, fabric: FabricId | null) => void;
     contacts?: PieceContacts; onContact: (piece: ClothPieceId, change: PieceContact) => void;
+    /** Particle distance per piece (mm, D1, `GarmentSpec.pieceParticles`); null puts a piece back to the garment's own. */
+    particles?: { all?: GarmentSpec["pieceParticles"]; onChange: (piece: ClothPieceId, mm: number | null) => void };
     colours: Partial<Record<FabricId, string>>; onColour: (fabric: FabricId, hex: string) => void;
     /** The garment and avatar, to name the selected piece's edges as the 3D garment does (elastic, D5). */
     design: { spec: GarmentSpec; mannequin: MannequinSettings };
@@ -89,7 +91,7 @@ export default function PropertyEditor({ browser, selection, material, dye, tuni
       {selection}
       {drafted && <PieceFabricSection piece={drafted} material={material} fabric={pieces.fabrics?.[drafted]} onFabric={(fabric) => pieces.onFabric(drafted, fabric)} />}
       {selected && <PieceContactSection key={selected} piece={selected} label={pieceLabel({ id: selected, name: pieces.drawn?.find(({ id }) => id === selected)?.name }, t.pattern.pieces)}
-        contact={pieces.contacts?.[selected]} edges={edges} others={pieces.all.filter(({ id }) => id !== selected)} onChange={(change) => pieces.onContact(selected, change)} />}
+        contact={pieces.contacts?.[selected]} particles={pieces.particles && { mm: pieces.particles.all?.[selected], onChange: (mm) => pieces.particles!.onChange(selected, mm) }} edges={edges} others={pieces.all.filter(({ id }) => id !== selected)} onChange={(change) => pieces.onContact(selected, change)} />}
       <PanelSection title={p.editor}>
         <div className="space-y-4">
           <div className="space-y-1">

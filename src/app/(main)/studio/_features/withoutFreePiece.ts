@@ -26,6 +26,7 @@ export function withoutFreePiece(spec: GarmentSpec, id: FreePieceId): GarmentSpe
     pointMoves: without(spec.pointMoves, id),
     outlineEdits: without(spec.outlineEdits, id),
     pieceScales: without(spec.pieceScales, id),
+    pieceParticles: without(spec.pieceParticles, id),
     internalLines: lines?.length ? lines : undefined,
   };
 }
