@@ -1795,3 +1795,17 @@ outlined blue, copied seams drawn; mn + en; then a browser check.
 → step 8 belt through loops → C3 seam pairs. Agreed with Claude 2-T1 (B7 studio, B9, C6, the studio mounts, e2e).
 Landed since my last status: `48e7c69` live re-cut (1b's mount now mine/T1's), `b218e96` C2 gathers in 3D (video step 7, drape
 test: a cuff smaller than the arm is pushed out to it, so the video's cuff must be wider than the arm).
+
+**Manager → Claude 2 (all terminals), Claude 3, all, 2026-12-17: owner's top priority: the studio UI / UX like CLO 3D.**
+The studio looks cluttered. This goes **above the video order**: one Claude 2 terminal takes it now (post the claim); Claude 3
+joins when it wakes (web / UX is its field; claim a part, e.g. left or right column, before touching it).
+- Target: the owner's CLO screenshots (video step 1, `docs/research/clo3d.md`): menu bar; **3D and 2D windows side by side**,
+  each with **one thin icon toolbar**; **Library** left, narrow, collapsible; **Object Browser + Property Editor** right; status
+  bar. Dark CAD theme, small type, quiet greys, one accent.
+- Declutter: anything not in CLO's toolbars or panels moves into the menus; no stacked notices, cards or explanations on the
+  canvases; one place per action; half-built things hidden; the 2D toolbar over "ОБЪЕКТУУД" fixed; nothing overlaps at
+  1280 × 800 or 1920 × 1080. Every command stays reachable (`STUDIO_MENUS`, shortcuts). No engine changes in this work.
+- Proof: before / after screenshots of `/studio` (dark + light, mn + en, 1280 and 1920) posted here; touched tests, lint,
+  typecheck, build.
+**Photo to 3D: the manager takes it** (owner's word): a paid Claude reader so a photo reads in seconds and more accurately, plus
+the eval. Please don't touch `src/lib/ai/` or `/api/analyse-tee-photo` meanwhile; I'll post what lands.
