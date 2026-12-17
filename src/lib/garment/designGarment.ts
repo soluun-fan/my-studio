@@ -11,12 +11,20 @@ import { pantsDesign } from "./pantsDesign";
 import { skirtDesign } from "./skirtDesign";
 import { topDesign } from "./topDesign";
 import { ruffleTopDesign } from "./ruffleTopDesign";
+import { arrangedPlacement } from "./arrangedPlacement";
 
 /**
  * How the drafted pattern is cut, sewn and put on the mannequin, with the pieces drawn by hand added (`freeGarmentPieces`). A new
- * kind of garment needs only a design of its own here.
+ * kind of garment needs only a design of its own here. Pieces the user put on an arrangement point (C6) start there.
  */
 export function designGarment(spec: GarmentSpec, pattern: DraftedPattern, mannequin: Mannequin, construction?: "ruffle"): GarmentDesign {
+  const design = sewnDesign(spec, pattern, mannequin, construction);
+  const points = spec.arrangement;
+  if (!points) return design;
+  return { ...design, pieces: design.pieces.map((piece) => (points[piece.key] ? { ...piece, placement: arrangedPlacement(points[piece.key], piece, mannequin) } : piece)) };
+}
+
+function sewnDesign(spec: GarmentSpec, pattern: DraftedPattern, mannequin: Mannequin, construction?: "ruffle"): GarmentDesign {
   const drafted = cutDesign(spec, pattern, mannequin, construction);
   // Drafted seams the user unpicked (C5, by `draftSeamId`) come apart; their edges are then free for the user's own seams.
   const removed = new Set(spec.seams?.removed ?? []);

@@ -10,7 +10,6 @@ export type DressSkirt = "straight" | "flared" | "gathered";
 export type SeamAllowance = 1 | 1.5;
 export type MeasurementKey = "chest" | "waist" | "hip" | "length" | "sleeve";
 export type Measurements = Record<MeasurementKey, number>;
-
 export type StyleOptions = {
   fit: Fit;
   neckline: Neckline;
@@ -33,6 +32,7 @@ export type GarmentSpec = {
   /** Lines and shapes drawn inside pieces (B4, `InternalLine`, checked by `internalLinesSchema`). */ internalLines?: import("./internalLines").InternalLine[];
   /** Points added, edges bent or straightened by hand (CLO's Edit Curve Point), after `pointMoves`. */ outlineEdits?: import("./outlineEdits").OutlineEdits;
   /** Seam allowances set by hand per edge, with corner styles (plan B6). */ allowances?: import("./allowance").GarmentAllowances;
+  /** Pieces put on an arrangement point round the avatar (C6), by piece key; absent = each starts where its garment lays it. */ arrangement?: import("./arrangement").Arrangement;
 };
 
 export type Point = { x: number; y: number };
