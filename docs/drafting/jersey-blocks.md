@@ -26,7 +26,7 @@ bust (88), nape to waist (41), armscye depth (21), back width (34.4), neck size 
 | 10–11 | 0.5 (0.5) (1.5) outwards; shoulder 7–11. |
 | 3–12 | bust/4 (+0) (+2) (+4.5); square down to 13 on the hem: the side seam. |
 | Armscye | 11 → 9 → 12. |
-| Front neck | 14 on the centre line, neck/5 − 1.5 (− 1.5) (− 0.5) below 0; front neck curve 7–14. VERIFY(ALD p.150): the text says "9–14" but the diagram puts 14 on the centre line below 0; we read 0–14. |
+| Front neck | 14 on the centre line, neck/5 − 1.5 (− 1.5) (− 0.5) below 0; front neck curve 7–14. The text says "9–14", but the p.151 diagram puts 14 on the centre line between 5 and 4: 0–14 (checked against the diagram, 2026-12-17). |
 
 ## Sleeve
 
@@ -42,7 +42,7 @@ bust (88), nape to waist (41), armscye depth (21), back width (34.4), neck size 
 ## Raglan (p.150)
 
 Body: drop the armscye between 9 and 12. 12–25 = the sleeve's 18–20, the line curved in 0.75. 7–26 = 3 along the neckline
-(VERIFY p.151: 26 sits on the neck curve below 7 on both back and front). Join 25–26; cut the shoulder section away.
+(the p.151 diagram puts 26 on the neck curve just below 7, back and front; checked 2026-12-17). Join 25–26; cut the shoulder section away.
 Sleeve: whole (both halves); extend its centre line; lines 3 each side of it; 20–27 = back 25–26, 20–28 = front 25–26, each
 from 20 to its line; curve 27–28 (neck edge).
 

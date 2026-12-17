@@ -27,6 +27,7 @@ These documents are the **drafting source of truth** for the dress engine (`src/
 | Flat woven blocks: easy and simple trousers, simple skirts, flat overgarment and kimono (L: casual jacket, coat); jumpsuit note | `flat-woven-blocks.md` | ALD 132–148 | ✅ written; jumpsuit from ALDM overalls (`mens-casual.md`) |
 | Men's classic and tailored shirt, classic trouser; men's shirt size chart (L: men's shirt, trousers) | `mens-shirt-trouser.md` | ALDM ch.1, 9, 10 | ✅ written; 1 cm seam allowance included in these blocks |
 | Polo shirt (placket), hooded raglan track top, one-piece overalls (L: polo, hoodie, jumpsuit) | `mens-casual.md` | ALDM ch.3, 4 | ✅ written |
+| Men's classic and easy suit jacket, suit two-piece sleeve, completion (L: men's jacket) | `mens-suit-jacket.md` | ALDM ch.8 | ✅ written, with collar and rever (ch.7 refs. 8–11) |
 | Circle / gathered skirts | `skirt-and-dress.md` | GEO | ✅ ready |
 | Dart transfer, princess seams, necklines, openings | `adaptations.md` | ALD 38–43 | ✅ ready |
 | Seam allowances, markings, trueing | `adaptations.md` | ALD 32–36 | ✅ ready |

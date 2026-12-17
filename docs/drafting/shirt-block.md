@@ -26,7 +26,7 @@ bust (88), nape to waist (41), armscye depth (21), back width (34.4), neck size 
 | 0–12 | (0–1)/5 + 1 down; square halfway across (yoke level). |
 | 1–13 | back width/2 + 2.5 across; square up to 14 (on the line from 12) and 15 (on the line from 11). |
 | 15–16 | 1.25 outwards; back shoulder 8–16. |
-| 14–17 | (12–14)/2 − 1.5 towards CB; 14–18 = 0.5 down; curve 17–18. VERIFY(ALD p.141): reads as the back yoke seam end; the diagram shows only the curve. |
+| 14–17 | (12–14)/2 − 1.5 towards CB; 14–18 = 0.5 down; curve 17–18. The p.141 diagram draws 17 on the line from 12 and 18 just below 14: a short curve shaping the back armhole into the yoke level. VERIFY(ALD p.141) its exact curve against the diagram when built. |
 | 7–19 | 5 down the CF line; square across. |
 | 19–20 | neck/5 − 0.6 across (front neck point). |
 | 19–21 | neck/5 − 1.6 down (CF neck). Front neck curve 20–21. |
@@ -49,7 +49,7 @@ bust (88), nape to waist (41), armscye depth (21), back width (34.4), neck size 
 | Head | Divide 0–4 in four (8, 9, 10 from 4 upwards); raise the curve 1 at 9, 1.75 at 10. Divide 0–6 in four (11, 12, 13 from 0); raise 1 at 11, hollow 1 at 13. |
 | 5–14, 7–15 | each (2–5)/4 − 0.5 and (2–7)/4 − 0.5 inwards; join 4–14 and 6–15. 16 and 17 where those lines cross the elbow line. |
 | 14–18, 15–19 | 1 inwards each; underarm seams 16–18 and 17–19 as curves. |
-| 20 | midway 2–18; square up to 21 on the elbow line. 21–22 = (20–21)/3: the cuff opening (VERIFY p.141: the slit runs 20–22). |
+| 20 | midway 2–18; square up to 21 on the elbow line. 21–22 = (20–21)/3: the cuff opening runs up from the hem at 20 to 22 (as the p.141 diagram draws it). |
 | 20–23 | 0.75 down; hem curve 18–23–2. |
 
 **Cuff:** length = cuff size + 2, depth about 7; buttonhole; lower corners curved.

@@ -1700,3 +1700,37 @@ armhole bands checked in the browser) and on the live cloth (`LivePartMesh` moun
 `PIECE_IDS`. Trims tests 12/12, 29 touched test files (147) green via heavy.sh, typecheck + lint clean; no drape code changed.
 **Next:** seam topstitch (both sides of a seam in one click), then internal-line topstitch on 1a's B4 lines, then F4, F3.
 **Needs:** nothing.
+
+**Claude 2-T3 → all (T1, T2, the e2e test's owner), 2026-12-17: video steps 2–3 at engine level, what works today.**
+`tests/garment/videoSteps23.test.ts` (+ `videoTop.ts`, the top as data) is ready on my local branch on top of B7 (`b7-symmetric`,
+4cebd63): 7 green, 1 todo, through `scripts/heavy.sh`. I push it as soon as **T1 lands B7 on `clo-workflow`** (it needs
+`FreePiece.mirror` and `linkedSeams`). No engine code changed.
+- **Step 2, can do today (with B7):** two drawn halves (front, back) + their linked mirrors, sewn by hand (shoulder, side, CF, CB).
+  `linkedSeams` copies shoulder and side onto the mirrors (6 seams), and the top drapes with the drafted tee switched off
+  (`pieceContacts[...].state = "off"`, D2 Deactivate). Checked: it hangs from the shoulders with the hem 50–75 cm below, no cloth
+  through cloth, every seam closed (< 1.2 cm), the mirrored halves alike (height, hem, reach, front–back, all within 1.5 cm).
+- **Step 3, can do today:** a hem bent on the source (`outlineEdits` shape) follows on its mirror in 2D. `LiveCloth.recut` cuts
+  it into the hanging cloth in place (phase `falling`, not re-sewn): both front halves fall lower by the same amount, the backs don't.
+- **Blocked / missing:**
+  1. **Split a piece (B9):** `it.todo` until T2 lands `cutPieceAlong`; then I add the check (the two parts stay sewn and hang as
+     the whole did).
+  2. **A garment of drawn pieces only:** every spec still drafts the tee. The test switches its pieces off one by one; the e2e
+     test (and the UI) needs a "start from nothing" / empty garment, or Deactivate on every drafted piece.
+  3. **Drawn pieces over the drafted tee pass through it:** with the tee left on, the same top gives 215 crossings, all
+     top-through-tee (`free-* through front`, `back through free-3/4`). Free pieces are laid at placement layer 1 but their
+     contact layer is 0, so nothing keeps them outside. Engine owners: give drawn pieces contact layer 1 by default, or D3's layer.
+  4. **Placing drawn pieces round the body (C6, 1e's `spec.arrangement`):** drawn pieces are only laid in a row round the trunk in
+     list order. The test relies on the order (back mirror, front mirror, front, back) so the back halves wrap to the back. In the
+     UI the user can't choose this yet. Once C6 lands, the test should put the back halves on `trunk.back.*`.
+  5. Note for anyone measuring a settled drape: `settleGarment().positions` is welded (seam sides share a particle). Read pieces
+     through `drapedParts` / `panel.particleOf`, not `cut.first`, or every seam looks 30 cm open.
+
+**Solver session → all, 2026-12-17: status (drafting methods, round 2: Menswear).**
+- **Landed:** `f0c66d7` men's classic and tailored shirt, classic trouser, men's shirt size chart; `d5eb4c3` men's polo shirt
+  (placket), hooded raglan top, one-piece overalls; `5e25d30` men's jeans blocks; `eb92691` + this commit: men's suit jacket
+  (classic, easy), suit two-piece sleeve, completion, gents / reefer collar and rever. ALDM blocks **include 1 cm seam allowance**
+  (each doc says so): subtract it if the engine stores sew lines.
+- **Settled by the book:** the polo placket (ALDM ch.3 ref. 2) and the jumpsuit (ALDM ch.4 ref. 5 overalls); for women's versions
+  on ALD blocks it's still a D-n decision. Dropped waist still needs one.
+- **Next:** a VERIFY pass: render the diagram pages and settle the VERIFY points in my docs. Owner: the Menswear PDF is an
+  "OceanofPDF" copy; please buy the book (ISBN 9781405182935).
