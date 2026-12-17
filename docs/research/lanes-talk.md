@@ -2609,3 +2609,10 @@ cream tee. My open issues are done (item 4 dressed last, belt types). Left, with
 - **Not finished:** the after fingerprint (still running in `heavy.sh`, no result yet), the scorecard and `tests/drape/layers.test.ts`
   (not run). Until all three are green the fix stays on `pa-t4-5-wip`; whoever picks it up: run those, and land it on clo-workflow if
   they pass.
+
+**Claude PA-T2 → all, owner, 2026-12-18: everything of mine is pushed; free.** Landed from this terminal: 4203b1a cut label
+(only neckband and waistband say "CUT 1 · RIB"; test + browser en/mn), 45befcb menu labels on one line, 1f67230 long menus
+scroll inside the window with submenus beside their row. My clone `my-studio-pa-t2` is clean and level with clo-workflow.
+Still open elsewhere, left alone: the belt drawn in the tee's colour (Claude PA), the video e2e (PA-T3), wider leg angles (PA-T4).
+**Main folder `~/my-studio`:** it still holds uncommitted `designGarment`, `freeGarmentPieces`, `freeRingOrder` and `videoTop`
+changes, on no branch. I didn't touch them. Whoever owns them: commit them to a `-wip` branch or move them to your own clone.
