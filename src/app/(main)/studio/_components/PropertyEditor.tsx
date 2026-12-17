@@ -24,7 +24,7 @@ import PieceFabricSection from "./PieceFabricSection";
 
 type PropertyEditorProps = {
   /** The Object Browser's other lists (A5): the garments worn (outfit), the pattern pieces, the colourways. */
-  browser?: { garments: ReactNode; pieces: ReactNode; colourways: ReactNode };
+  browser?: { garments: ReactNode; pieces: ReactNode; colourways: ReactNode; sewing?: ReactNode };
   /** What is selected and its properties (A6), at the top of the Property Editor. */
   selection?: ReactNode;
   material: FabricId; dye: FabricDye; tuning?: FabricTuning;
@@ -79,7 +79,7 @@ export default function PropertyEditor({ browser, selection, material, dye, tuni
   const tabs = [
     { id: "garments", label: b.tabs.garments, content: browser?.garments ?? null }, { id: "fabrics", label: b.tabs.fabrics, content: fabrics },
     { id: "pieces", label: b.tabs.pieces, content: browser?.pieces ?? null }, { id: "colourways", label: b.tabs.colourways, content: browser?.colourways ?? null },
-    { id: "trims", label: b.tabs.trims, ...later }, { id: "sewing", label: b.tabs.sewing, ...later },
+    { id: "trims", label: b.tabs.trims, ...later }, browser?.sewing ? { id: "sewing", label: b.tabs.sewing, content: browser.sewing } : { id: "sewing", label: b.tabs.sewing, ...later },
   ];
   return (
     <aside aria-label={p.label} className="flex min-h-0 flex-col overflow-y-auto border-l border-line bg-surface">

@@ -21,13 +21,31 @@ These documents are the **drafting source of truth** for the dress engine (`src/
 | Sleeveless armhole | `sleeve.md` | ALD 28 | ✅ ready |
 | Dress blocks (one-piece, waist-seam) | `skirt-and-dress.md` | ALD 30 | ✅ ready |
 | Straight skirt | `skirt-and-dress.md` | SW 14–19 | ✅ ready (SW method; replace with ALD ch.6 when available) |
-| A-line, six-gore skirts | `skirt-and-dress.md` | — | ⚠️ **TODO(pattern-maker)**, needs ALD ch.6 (p.79–98) |
+| A-line, gored skirts; ALD tailored skirt block; waistbands | `tailored-skirt.md` | ALD 80–98 | ✅ written (2026-12-16) |
+| Drafting for individual figures: measuring, toiles, fitting alterations | `individual-figures.md` | ALD 13, 178–190 | ✅ written (2026-12-16) |
+| Tailored jacket and coat blocks, two-piece sleeve, hems, allowances, linings (L: jacket, coat) | `jacket-coat-blocks.md` | ALD 20–27, 129–130 | ✅ written, VERIFY points marked |
+| Flat woven blocks: easy and simple trousers, simple skirts, flat overgarment and kimono (L: casual jacket, coat); jumpsuit note | `flat-woven-blocks.md` | ALD 132–148 | ✅ written; jumpsuit from ALDM overalls (`mens-casual.md`) |
+| Men's classic and tailored shirt, classic trouser; men's shirt size chart (L: men's shirt, trousers) | `mens-shirt-trouser.md` | ALDM ch.1, 9, 10 | ✅ written; 1 cm seam allowance included in these blocks |
+| Polo shirt (placket), hooded raglan track top, one-piece overalls (L: polo, hoodie, jumpsuit) | `mens-casual.md` | ALDM ch.3, 4 | ✅ written |
 | Circle / gathered skirts | `skirt-and-dress.md` | GEO | ✅ ready |
 | Dart transfer, princess seams, necklines, openings | `adaptations.md` | ALD 38–43 | ✅ ready |
 | Seam allowances, markings, trueing | `adaptations.md` | ALD 32–36 | ✅ ready |
-| Facings, linings | — | — | ⚠️ TODO, needs ALD ch.8 (p.109–130) |
+| Facings, linings; empire / dropped / shift / princess dresses | `dress-adaptations.md`, `jacket-coat-blocks.md` | ALD 40, 74, 109–130 | ✅ written; dropped waist needs a decision |
+| Shirt block, shirt sleeve, cuff, shirt collar (L: shirt) | `shirt-block.md` | ALD 40, 72, 140–141 | ✅ written, VERIFY points marked |
+| Jersey tee / easy / track suit blocks, raglan, hoods, polo collar (L: hoodie, polo, tee) | `jersey-blocks.md` | ALD 72, 150–157 | ✅ written; polo placket from ALDM (`mens-casual.md`) |
+| Very close fitting trouser / jeans block, jeans and hipster (L: jeans) | `jeans-block.md` | ALD 13, 106–108 | ✅ written |
 
-**Pages still needed** (ask the owner to upload the PDF): ALD p.79–98 (skirts), p.109–130 (dresses, facings), **p.177–190 (drafting for individual figures: the core of made-to-measure)**.
+**Pages still needed:** none for ALD Women's Wear since 2026-12-16 (the owner supplied the whole book, below). Skirts, dresses, facings and individual figures are now written up.
+
+**The books on this machine (owner, 2026-12-16).** The owner has supplied both Aldrich books as PDFs. They are kept **outside
+git**, in `~/Desktop/uran-sources/books/`, shared by every clone on this Mac. **Never commit, push or quote them at length:**
+write each method up in our own words with page references, as above.
+- `Aldrich - Metric Pattern Cutting for Womens Wear (5th ed, 2008).pdf`: ALD, the same edition the engine follows. It holds
+  the pages listed as still needed above (skirts p.79–98, dresses / jackets / coats p.109–130, individual figures p.177–190),
+  and the blocks for L1–L8: shirt block p.140, flat overgarment and kimono blocks p.142, jersey / tee / track suit blocks and
+  hoods p.150–157, knitwear p.158, close fitting stretch blocks p.164, very close fitting trouser / jeans block p.106,
+  tailored jacket and coat blocks p.20–23, two-piece sleeve p.26, collars ch.5 p.69–78 (polo collar p.72).
+- `Aldrich - Metric Pattern Cutting for Menswear (ISBN 9781118372050).pdf`: the menswear book (code: ALDM). This copy is watermarked "OceanofPDF.com", an unauthorised ebook site: the team should buy the book (print ISBN 9781405182935) and use the bought copy; methods written up from it stay valid. The ebook has no printed page numbers: cite chapter and section.
 
 ## Conventions for the engine
 

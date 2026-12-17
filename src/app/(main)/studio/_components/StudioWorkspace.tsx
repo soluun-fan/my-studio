@@ -48,6 +48,7 @@ import StudioStatusBar from "./StudioStatusBar";
 import OutfitSection from "./OutfitSection";
 import PieceList from "./PieceList";
 import ColourwayList from "./ColourwayList";
+import SeamList from "./SeamList";
 import { usePieceFlags } from "../_features/usePieceFlags";
 import { usePieceClipboard } from "../_features/usePieceClipboard";
 import type { FreePieceId } from "@/types/freePiece";
@@ -62,7 +63,6 @@ export default function StudioWorkspace({ initialSpec, initialPrompt, initialLoo
   const t = useDictionary();
   const studio = useStudioState(initialSpec, t.sewing);
   const analyzer = usePromptAnalyzer(studio.spec, studio.setSpec, initialPrompt);
-  const canvasView = useCanvasView();
   const exporter = usePatternExport(studio.pattern, garmentKind(studio.spec), t.studio.customize.kinds[garmentKind(studio.spec)], t.pattern.print);
   const theme = useTheme(), layout = useWorkspaceLayout(), { viewMode } = layout, settings = useSettingsState();
   const fabric = useFabricChoice(initialLook);
@@ -70,7 +70,7 @@ export default function StudioWorkspace({ initialSpec, initialPrompt, initialLoo
   const physics = useFabricTuning(material);
   const { pieceFabrics, setPieceFabric, colours, setFabricColour, restore: restorePieces } = usePieceFabrics(), contacts = usePieceContacts();
   const { mannequin, changeMannequin, resetAvatar, look, setLook, restoreMannequin } = useMannequinSettings();
-  const fabricLooks = useFabricLooks();
+  const fabricLooks = useFabricLooks(), canvasView = useCanvasView();
   const selection = usePieceSelection();
   const { setSpec } = studio, { setPicked } = fabric, pieceLayout = usePieceLayout(garmentKind(studio.spec), restoreSaved);
   const restoreDesign = useCallback(({ spec, ...picked }: SavedDesign) => { setSpec(spec); setPicked(picked); }, [setSpec, setPicked]);
@@ -78,7 +78,7 @@ export default function StudioWorkspace({ initialSpec, initialPrompt, initialLoo
   useFabricsAutosave({ material, tuning: physics.tuning, pieceFabrics, pieceContacts: contacts.pieceContacts, colours, looks: fabricLooks.looks, shouldRestore: restoreSaved, onRestore: (saved) => {
     setMaterial(saved.material); physics.restore(saved.material, saved.tuning); restorePieces(saved); contacts.restore(saved.pieceContacts); fabricLooks.restoreLooks(saved.looks);
   } });
-  const outfit = useOutfit(restoreSaved), flags = usePieceFlags(restoreSaved), topstitch = useTopstitchStudio(garmentKind(studio.spec), restoreSaved, studio.pattern, studio.spec.freePieces); usePieceClipboard({ spec: studio.spec, pattern: studio.pattern, flags: flags.flags, selection, drawn: studio.freePieces });
+  const outfit = useOutfit(restoreSaved), flags = usePieceFlags(restoreSaved, selection.selectedPiece), topstitch = useTopstitchStudio(garmentKind(studio.spec), restoreSaved, studio.pattern, studio.spec.freePieces); usePieceClipboard({ spec: studio.spec, pattern: studio.pattern, flags: flags.flags, selection, drawn: studio.freePieces });
   const history = useStudioHistory({
     spec: studio.spec, setSpec, picked: fabric.picked, setPicked, material, tuning: physics.tuning,
     restoreFabric: (on, tuning) => { setMaterial(on); physics.restore(on, tuning); }, pieceFabrics, colours, restorePieces, pieceContacts: contacts.pieceContacts, restoreContacts: contacts.restore,
@@ -92,7 +92,7 @@ export default function StudioWorkspace({ initialSpec, initialPrompt, initialLoo
   const body = useBodyProfile();
   // The Property Editor and Object Browser: their own column from md up (View menu), under the Library tab on phones (3D first, sticky).
   const fabricPanel = <PropertyEditor selection={<SelectionSection spec={studio.spec} material={material} details={details} edge={selection.pickedEdge} />} browser={{ pieces: <PieceList pieces={studio.pattern.pieces} selected={selection.selectedPieces} onSelect={selection.selectPiece} flags={flags.flags} onHide={flags.toggleHidden} onLock={flags.toggleLocked} onRename={(id, name) => studio.freePieces.change(id as FreePieceId, { name })} />,
-            colourways: <ColourwayList dyes={fabric.colourways.dyes} shown={fabric.colourways.shown} canAdd={fabric.colourways.canAdd} onShow={fabric.colourways.show} onAdd={fabric.colourways.add} onRemove={fabric.colourways.remove} />, garments: <OutfitSection edited={studio.spec} outfit={outfit.outfit} canAdd={outfit.canAdd} onAdd={(kind) => outfit.add(kind, studio.spec)} onFabric={outfit.setFabric}
+            sewing: <SeamList spec={studio.spec} pattern={studio.pattern} picked={selection.pickedSeam} onPick={selection.pickSeam} seams={studio.seams} />, colourways: <ColourwayList dyes={fabric.colourways.dyes} shown={fabric.colourways.shown} canAdd={fabric.colourways.canAdd} onShow={fabric.colourways.show} onAdd={fabric.colourways.add} onRemove={fabric.colourways.remove} />, garments: <OutfitSection edited={studio.spec} outfit={outfit.outfit} canAdd={outfit.canAdd} onAdd={(kind) => outfit.add(kind, studio.spec)} onFabric={outfit.setFabric}
             onMove={outfit.move} onRemove={outfit.remove} onEdit={(index) => history.apply(wornAsEdited(history.snapshot, index), "outfit")} /> }} material={material} dye={fabric.dye} tuning={physics.tuning} onMaterial={setMaterial} onProperty={physics.setProperty} onReset={physics.reset} pieces={{ selected: selection.selectedPiece, drawn: studio.spec.freePieces, fabrics: pieceFabrics, onFabric: setPieceFabric, contacts: contacts.pieceContacts, onContact: contacts.setPieceContact, colours, onColour: setFabricColour, design: { spec: studio.spec, mannequin }, all: studio.pattern.pieces }}
             looks={{ all: fabricLooks.looks, onChange: (key, value) => fabricLooks.setLook(material, key, value), onReset: () => fabricLooks.resetLook(material) }} />;
   const reference = photo && <PhotoReference photo={photo} details={photoDetails} look={{ spec: studio.spec, fabric: fabric.material, print: fabric.dye.print }} />;
@@ -127,13 +127,13 @@ export default function StudioWorkspace({ initialSpec, initialPrompt, initialLoo
             <PatternCanvas
               pattern={studio.pattern}
               material={material} spec={studio.spec} onMeasurement={studio.setMeasurement}
-              points={{ onMove: studio.movePoint, onReset: studio.resetPoints, onAdd: studio.addPoint, onShape: studio.shapePart }} drawn={studio.freePieces} sewing={studio.seams}
+              points={{ onMove: studio.movePoint, onReset: studio.resetPoints, onAdd: studio.addPoint, onShape: studio.shapePart }} drawn={studio.freePieces} sewing={studio.seams} internalLines={studio.internalLines}
               layout={{ pieces: pieceLayout.layout, onPlace: pieceLayout.place, onScale: (piece, scale) => setSpec((current) => withPieceScale(current, piece, scale)) }}
               svgRef={exporter.svgRef}
               message={exporter.message}
               isHidden={viewMode === "3d"} isHiddenOnPhone={viewMode === "split"}
               view={canvasView}
-              selectedPiece={selection.selectedPiece} flags={flags.flags} edge={{ picked: selection.pickedEdge, onPick: selection.pickEdge }}
+              selectedPiece={selection.selectedPiece} flags={flags.flags} edge={{ picked: selection.pickedEdge, onPick: selection.pickEdge }} seamPick={{ selected: selection.pickedSeam, onPick: selection.pickSeam }}
               onSelectPiece={selection.selectPiece} selectedPieces={selection.selectedPieces} onPickPieces={selection.pickPieces}
             />
             {reference}

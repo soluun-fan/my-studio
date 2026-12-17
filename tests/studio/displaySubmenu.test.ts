@@ -12,7 +12,7 @@ describe("3D Garment › Display (D11)", () => {
     expect(display?.submenu?.map((item) => item.label)).toEqual(
       ["display.outlines", "display.seams", "display.stitches", "display.internalLines", "display.mesh", "display.avatar", "display.xray"].map((id) => en.commands[id as keyof typeof en.commands]),
     );
-    expect(garment?.items.filter((item) => item.submenu)).toHaveLength(1);
+    expect(garment?.items.filter((item) => item.submenu).map((item) => item.label)).toEqual([en.submenus.quality, en.submenus.display]);
   });
 
   it("shows each toggle checked as its command says, greyed until a window offers it, and runs it", () => {

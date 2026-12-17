@@ -1,14 +1,10 @@
 import { z } from "zod";
-import { clothPieceIdSchema } from "@/lib/pattern/clothPieceIdSchema";
 import type { SeamEdits } from "@/types/sewing";
+import { seamSideSchema } from "./seamSideSchema";
 
-/** How many seams a design may add, spans a seam side may join, and segments an outline may have (as drawn pieces). */
-const MOST_SEAMS = 200, MOST_SPANS = 12, MOST_SEGMENTS = 200;
-const outlineAt = z.object({ segment: z.number().int().min(0).max(MOST_SEGMENTS), at: z.number().min(0).max(1) });
-const side = z.object({
-  piece: clothPieceIdSchema, from: outlineAt, to: outlineAt,
-  isBackwards: z.boolean().optional(), copy: z.enum(["left", "right"]).optional(),
-});
+/** How many seams a design may add and spans a seam side may join. */
+const MOST_SEAMS = 200, MOST_SPANS = 12;
+const side = seamSideSchema;
 const seam = z.object({
   id: z.string().min(1).max(80),
   a: z.array(side).min(1).max(MOST_SPANS),

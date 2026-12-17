@@ -43,10 +43,11 @@ export const toolbarText = {
   sewSegment: "Segment sewing: click an edge near the end the seam starts at, then the edge it is sewn to near its matching end",
   sewFree: "Free sewing: click where the seam starts and ends on one piece, then on the other",
   sewHint: {
-    segment: "Click an edge near the end where the seam starts, then the edge it joins, near its matching end. Esc drops a half-made seam.",
-    free: "Click where the seam starts and where it ends on one piece, then the same on the other. Esc drops a half-made seam.",
+    segment: "Click an edge near the end where the seam starts, then the edge it joins, near its matching end. Shift + click adds more edges to one side (one edge sewn to several; the longer side gathers). Esc drops a half-made seam.",
+    free: "Click where the seam starts and where it ends on one piece, then the same on the other. Shift + click adds more stretches to one side. Esc drops a half-made seam.",
   },
   seamCount: "Seams sewn by hand: {n}",
+  seamMaking: "Side {side}: {n} edges so far. Shift + click adds one; a plain click or Enter ends the side.",
   seamPicked: "Seam {n} (picked)",
   seamLast: "Seam {n} (the last sewn; click a seam to pick another)",
   flipSeam: "Flip",

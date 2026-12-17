@@ -30,11 +30,13 @@ const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b)
 
 /** What kind of edit turned `before` into `after`: the first part that differs, in the order a user would name it. */
 export function editPartOf(before: StudioSnapshot, after: StudioSnapshot): EditPart {
-  const { freePieces: drawnBefore, pointMoves: movedBefore, outlineEdits: editedBefore, measurements: sizeBefore, pieceScales: scaledBefore, ...styleBefore } = before.spec;
-  const { freePieces: drawnAfter, pointMoves: movedAfter, outlineEdits: editedAfter, measurements: sizeAfter, pieceScales: scaledAfter, ...styleAfter } = after.spec;
+  const { freePieces: drawnBefore, pointMoves: movedBefore, outlineEdits: editedBefore, measurements: sizeBefore, pieceScales: scaledBefore, internalLines: linesBefore, seams: seamsBefore, ...styleBefore } = before.spec;
+  const { freePieces: drawnAfter, pointMoves: movedAfter, outlineEdits: editedAfter, measurements: sizeAfter, pieceScales: scaledAfter, internalLines: linesAfter, seams: seamsAfter, ...styleAfter } = after.spec;
   if (!same(before.outfit ?? [], after.outfit ?? [])) return "outfit";
   if (!same(before.pieceFlags ?? {}, after.pieceFlags ?? {})) return "pieceFlags";
   if (!same(drawnBefore, drawnAfter)) return "pieces";
+  if (!same(linesBefore ?? null, linesAfter ?? null)) return "lines";
+  if (!same(seamsBefore ?? null, seamsAfter ?? null)) return "seams";
   if (!same(movedBefore, movedAfter)) return "points";
   if (!same(editedBefore, editedAfter)) return "curves";
   if (!same(scaledBefore, scaledAfter) || !same(before.layout ?? null, after.layout ?? null)) return "transform";

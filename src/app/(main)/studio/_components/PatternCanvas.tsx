@@ -20,6 +20,8 @@ import CanvasLegend from "./CanvasLegend";
 import type { FabricId } from "@/types/fabric";
 import FitNote from "./FitNote";
 import Pattern2DToolbar from "./Pattern2DToolbar";
+import { InternalLinesContext } from "../_features/InternalLinesContext";
+import type { InternalLineStudio } from "../_features/useInternalLineStudio";
 import type { PatternTool } from "./Pattern2DToolbar";
 import PatternSheet from "./PatternSheet";
 import type { PickedSegment } from "@/types/outlineEdits";
@@ -43,6 +45,10 @@ type PatternCanvasProps = {
   drawn: { add: (shape: { start: Point; outline: OutlineSegment[] }, nameOf: (n: number) => string) => `free-${number}`; change: (id: `free-${number}`, change: FreePieceChange) => void; remove: (id: `free-${number}`) => void };
   /** Seams sewn by hand with the 2D sewing tools: add one, unpick one. */
   sewing: { add: (seam: Omit<Seam, "id" | "from">) => void; flip: (id: string) => void; remove: (id: string) => void };
+  /** The design's internal lines (B4), for the line tool, its panel and the sheet. */
+  internalLines: InternalLineStudio;
+  /** The seam picked with a sewing tool (the studio's selection). */
+  seamPick: { selected: string | null; onPick: (id: string | null) => void };
   /** Pieces moved, turned or flipped on the sheet with the transform tool, and pieces scaled. */
   layout: { pieces: PieceLayout; onPlace: (piece: ClothPieceId, placement: PiecePlacement | null) => void; onScale: (piece: ClothPieceId, scale: number | null) => void };
   material: FabricId;
@@ -76,7 +82,7 @@ export default function PatternCanvas(props: PatternCanvasProps) {
   const [tool, setTool] = useState<PatternTool>("select");
   const { picked: segment, onPick: setSegment } = props.edge;
   const drawTool = tool === "polygon" || tool === "rectangle" || tool === "ellipse" ? tool : null;
-  const sewing = useSewingTool(tool === "sewSegment" ? "segment" : tool === "sewFree" ? "free" : null, pattern, props.sewing.add);
+  const sewing = useSewingTool(tool === "sewSegment" ? "segment" : tool === "sewFree" ? "free" : null, pattern, props.sewing.add, { selected: props.seamPick.selected, select: props.seamPick.onPick });
   const hasMovedPoints = Boolean(props.spec.pointMoves || props.spec.outlineEdits);
   usePatternCommands({ tool, setTool, hasMovedPoints, resetPoints: props.points.onReset, view });
   // 100% = the whole pattern fits the panel width; zoom buttons scale from there.
@@ -87,19 +93,20 @@ export default function PatternCanvas(props: PatternCanvasProps) {
   const draw = useShapeDraw(drawTool, scale, (shape) => onSelectPiece(props.drawn.add(shape, (n) => fillTemplate(t.drawing.pieceName, { n: String(n) }))));
 
   return (
+    <InternalLinesContext value={props.internalLines}>
     <section aria-label={t.studio.header.viewPattern} className={`relative min-h-[70vh] min-w-0 flex-1 flex-col max-md:min-h-0 lg:min-h-0 ${isHidden ? "hidden" : "flex"} ${isHiddenOnPhone ? "max-md:hidden" : ""}`}>
       <Pattern2DToolbar tool={tool} onTool={setTool} showDimensions={view.showDimensions} onToggleDimensions={view.toggleDimensions}
         hasMovedPoints={hasMovedPoints} onResetPoints={props.points.onReset} />
       <div className="relative flex min-h-0 flex-1 flex-col">
       <FitNote pattern={pattern} material={props.material} />
       <PatternToolPanels tool={tool} pattern={pattern} spec={props.spec} selectedPiece={selectedPiece} segment={segment} layout={props.layout} points={props.points}
-        drawn={props.drawn} seamTool={{ selected: sewing.selected, onFlip: props.sewing.flip, onUnpick: (id) => { props.sewing.remove(id); sewing.select(null); } }} sizing={{ isOpen: Boolean(draw.sizeAt), onPlace: draw.placeSized, onCancel: draw.closeSize }} />
+        drawn={props.drawn} seamTool={{ making: sewing.making, selected: sewing.selected, onFlip: props.sewing.flip, onUnpick: (id) => { props.sewing.remove(id); sewing.select(null); } }} sizing={{ isOpen: Boolean(draw.sizeAt), onPlace: draw.placeSized, onCancel: draw.closeSize }} />
       <div ref={setViewport} className="dot-grid flex-1 overflow-auto">
         <div className="flex min-h-full w-max min-w-full items-center px-6 pt-16 pb-20">
           <PatternSheet pattern={pattern} spec={props.spec} layout={props.layout.pieces} tool={tool} scale={scale} showDimensions={view.showDimensions}
             svgRef={svgRef} selectedPiece={selectedPiece} selectedPieces={props.selectedPieces} onPickPieces={props.onPickPieces} onSelectPiece={onSelectPiece} onPlace={props.layout.onPlace}
             onPointMove={props.points.onMove} onAddPoint={props.points.onAdd} onShape={props.points.onShape} onMeasurement={props.onMeasurement} segment={{ picked: segment, onPick: setSegment }} draw={drawTool ? { tool: drawTool, ...draw } : null}
-            sewing={tool === "sewSegment" || tool === "sewFree" ? { first: sewing.first, clicks: sewing.clicks, onPick: sewing.pick, selected: sewing.selected, onSelect: sewing.select } : null} flags={props.flags} />
+            sewing={tool === "sewSegment" || tool === "sewFree" ? { pending: sewing.pending, clicks: sewing.clicks, onPick: sewing.pick, selected: sewing.selected, onSelect: sewing.select } : null} flags={props.flags} />
         </div>
       </div>
       {message && (
@@ -121,5 +128,6 @@ export default function PatternCanvas(props: PatternCanvasProps) {
       />
       </div>
     </section>
+    </InternalLinesContext>
   );
 }

@@ -19,7 +19,9 @@ export default function PieceTackList({ piece, tacks = [], names, onChange }: Pi
   const t = useDictionary(), p = t.properties, tool = useTackTool();
   usePieceTacks(piece, tacks, onChange);
   const nameOf = (id: ClothPieceId) => pieceLabel(names.find((other) => other.id === id) ?? { id }, t.pattern.pieces);
-  const endOf = ({ to }: Tack) => ("piece" in to ? nameOf(to.piece) : "avatar" in to ? p.tackAvatar : p.tackPin);
+  // A cut of a piece cut twice (`sleeveLeft`) reads as its side, as edges do.
+  const sideOf = (cut?: string) => (cut?.endsWith("Left") ? `, ${p.edgeParts.left}` : cut?.endsWith("Right") ? `, ${p.edgeParts.right}` : "");
+  const endOf = ({ to }: Tack) => ("piece" in to ? nameOf(to.piece) + sideOf(to.cut) : "avatar" in to ? p.tackAvatar : p.tackPin);
   const isStarted = tool.start?.piece === piece;
   return (
     <div className="space-y-1.5">

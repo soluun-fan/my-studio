@@ -15,7 +15,7 @@ const DOT_M = 0.006;
  * line being drawn and the closed loops are drawn over everything, so they show through the body's curve.
  */
 export default function PenLayer3D({ body, pen }: { body: MannequinMesh; pen: Pen3D }) {
-  const geometry = useMannequinGeometry(body);
+  const geometry = useMannequinGeometry(body, false);
   const { surface } = pen;
   if (!surface) return null;
   const place = (points: Pen3D["current"]) => points.map((point) => surfacePosition(surface, point));

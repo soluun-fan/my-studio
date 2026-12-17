@@ -11,7 +11,7 @@ export type StudioCommandId =
   // 3D garment
   | "tool.pen3d" | "pen.flatten"
   | "sim.toggle" | "tool.move" | "tool.pin" | "pins.remove" | "view.detail" | "view.explode" | "view.front" | "view.side" | "view.back"
-  | "sim.quality" | "piece.freeze" | "piece.deactivate" | "piece.solidify" | "piece.strengthen" | "piece.hide" | "piece.layer"
+  | "quality.fast" | "quality.normal" | "quality.fitting" | "piece.freeze" | "piece.deactivate" | "piece.solidify" | "piece.strengthen" | "piece.hide" | "piece.layer"
   | "tool.foldArrange" | "tool.tack" | "garment.measure" | "garment.ease" | "arrange.reset"
   | "display.outlines" | "display.seams" | "display.stitches" | "display.internalLines" | "display.mesh" | "display.avatar" | "display.xray"
   // avatar
@@ -37,7 +37,7 @@ export type CommandState = { isEnabled: boolean; isChecked?: boolean };
 export type StudioCommand = CommandState & { run: () => void };
 
 /** A submenu of a menu, as CLO's 3D Garment › Display. */
-export type StudioSubmenuKey = "display";
+export type StudioSubmenuKey = "display" | "quality";
 
 /** A menu entry: its command, its shortcut as shown (and pressed, for single keys), a rule above it and the submenu it is in. */
 export type StudioMenuEntry = { id: StudioCommandId; shortcut?: string; separatorBefore?: boolean; submenu?: StudioSubmenuKey };

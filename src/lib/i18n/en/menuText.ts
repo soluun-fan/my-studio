@@ -4,7 +4,7 @@ export const menuText = {
     pattern2d: "2D Pattern", garment3d: "3D Garment", avatar: "Avatar", materials: "Materials", sewing: "Sewing",
     render: "Render", animation: "Animation", settings: "Settings", help: "Help",
   },
-  submenus: { display: "Display" },
+  submenus: { display: "Display", quality: "Simulation quality" },
   commands: {
     "tool.select": "Select piece", "tool.edit": "Edit pattern (points)", "points.reset": "Put moved points back",
     "pattern.dimensions": "Show dimensions", "pattern.zoomIn": "Zoom in", "pattern.zoomOut": "Zoom out", "pattern.zoomFit": "Fit to window",
@@ -18,7 +18,7 @@ export const menuText = {
     "piece.pasteMirror": "Paste mirrored", "piece.duplicate": "Duplicate pieces", "piece.delete": "Delete drawn pieces",
     "sim.toggle": "Simulate / stop", "tool.move": "Select / move", "tool.pin": "Pin", "pins.remove": "Remove pins",
     "view.detail": "Fabric close-up", "view.explode": "Pieces apart", "view.front": "Front view", "view.side": "Side view", "view.back": "Back view",
-    "sim.quality": "Simulation quality", "piece.freeze": "Freeze", "piece.deactivate": "Deactivate", "piece.solidify": "Solidify",
+    "quality.fast": "Fast (trying things)", "quality.normal": "Normal", "quality.fitting": "Fitting (final look)", "piece.freeze": "Freeze", "piece.deactivate": "Deactivate", "piece.solidify": "Solidify",
     "piece.strengthen": "Strengthen", "piece.hide": "Hide piece", "piece.layer": "Layer", "tool.foldArrange": "Fold arrangement",
     "tool.tack": "Tack", "garment.measure": "Tape measure (3D)", "garment.ease": "Ease table…", "arrange.reset": "Reset 3D arrangement",
     "tool.pen3d": "3D pen (draw on the avatar)", "pen.flatten": "Flatten pen regions",

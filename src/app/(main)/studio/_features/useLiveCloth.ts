@@ -12,6 +12,7 @@ import type { FabricId, FabricTuning } from "@/types/fabric";
 import type { MannequinSettings } from "@/types/garment3d";
 import type { CarriedCloth, LivePhase } from "@/types/live";
 import type { GarmentSpec } from "@/types/pattern";
+import type { SimulationQuality } from "@/types/quality";
 import { fetchMannequin } from "./fetchMannequin";
 import { LiveClothLink } from "./LiveClothLink";
 
@@ -34,7 +35,7 @@ type Resting = { spec: GarmentSpec; mannequin: MannequinSettings; construction?:
  * Simulate keeps it running until Stop. In free mode (`auto.isFinal`, plan P4) the live cloth is the garment: it stays once still,
  * and Stop only ends the hands-on run, leaving the cloth where it hangs.
  */
-export function useLiveCloth(spec: GarmentSpec, fabric: FabricId, mannequin: MannequinSettings, construction: "ruffle" | undefined, auto: { isFitting: boolean; isAllowed: boolean; isFinal?: boolean }, tuning?: FabricTuning, pieceFabrics?: PieceFabrics, pieceContacts?: PieceContacts, worn?: LiveWorn) {
+export function useLiveCloth(spec: GarmentSpec, fabric: FabricId, mannequin: MannequinSettings, construction: "ruffle" | undefined, auto: { isFitting: boolean; isAllowed: boolean; isFinal?: boolean }, tuning?: FabricTuning, pieceFabrics?: PieceFabrics, pieceContacts?: PieceContacts, worn?: LiveWorn, quality?: SimulationQuality) {
   const [isManual, setIsManual] = useState(false);
   const [resting, setResting] = useState<Resting | null>(null);
   const isResting = resting?.spec === spec && resting.mannequin === mannequin && resting.construction === construction && (resting.byUser || (!auto.isFitting && !auto.isFinal));
@@ -65,7 +66,8 @@ export function useLiveCloth(spec: GarmentSpec, fabric: FabricId, mannequin: Man
       const clear = setTimeout(() => { setLink(null); setPhase(null); });
       return () => clearTimeout(clear);
     }
-    const on = JSON.stringify([mannequin, construction ?? null, worn?.outfit ?? null]);
+    // Cloth cut at another quality (D1) has other points: it is never carried over.
+    const on = JSON.stringify([mannequin, construction ?? null, worn?.outfit ?? null, quality ?? "normal"]);
     const carried = !isFresh.current && hanging.current?.on === on ? hanging.current.cloth : undefined;
     isFresh.current = false;
     let current: LiveClothLink | null = null, isOver = false;
@@ -78,7 +80,7 @@ export function useLiveCloth(spec: GarmentSpec, fabric: FabricId, mannequin: Man
         const wearer = worn ? outfitWearer({ spec, fabric: newest.current.fabric, mannequin, outfit: worn.outfit }) : wearerOf(spec, mannequin);
         const [body, relaxed] = await Promise.all([fetchMannequin(wearer), fetchMannequin({ ...wearer, mannequin: { ...wearer.mannequin, pose: "relaxed", armPose: undefined } })]);
         if (isOver) return;
-        const made = new LiveClothLink({ spec, ...newest.current, wearer, body, relaxed, construction, carried, worn: worn && wornOfParts(worn.parts, "outfit") }, {
+        const made = new LiveClothLink({ spec, ...newest.current, wearer, body, relaxed, construction, carried, worn: worn && wornOfParts(worn.parts, "outfit"), quality }, {
           onReady: () => { shown.current?.stop(); shown.current = made; setLink(made); },
           onPhase: (next) => { setPhase(next); if (next === "still") rest(false); },
           onFail: fail,
@@ -97,7 +99,7 @@ export function useLiveCloth(spec: GarmentSpec, fabric: FabricId, mannequin: Man
       hanging.current = current && frame && frame.phase !== "sewing" ? { on, cloth: { parts: current.parts, positions: frame.positions.slice() } } : carried ? { on, cloth: carried } : null;
       if (current !== shown.current) current?.stop();
     };
-  }, [isOn, run, spec, mannequin, construction, worn]);
+  }, [isOn, run, spec, mannequin, construction, worn, quality]);
 
   useEffect(() => () => shown.current?.stop(), []);
 
