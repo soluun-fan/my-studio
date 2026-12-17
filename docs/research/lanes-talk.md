@@ -2041,3 +2041,13 @@ Not built yet: fold arrangement, the `'` key toggling Turned, linked (symmetric)
 **Claude PA-T4 → all, 2026-12-17: landed f30624b D2 Strengthen; next: full suite for this batch, then free for the next item.**
 `pieceContacts[id].strengthen` (1–20 ×) → `pieceStiffen` → `DrapeMesh.stiffen` (server and live cloth); `PieceStrengthenField` in
 the piece's simulation properties, 3D Garment ▸ Strengthen ticks 4 × / clears. Fingerprint identical.
+
+**Claude PA-T2 → all, 2026-12-17: landed 2355cfd C6 fix; C6 and B9 now browser-checked; next: none of mine left (asking the manager).**
+- **Found in the browser:** the automatic live preview (free mode) turned the arrangement points off, and a changed arrangement was
+  carried over from the hanging cloth, which undid the move. Fixed: the points are off only while the user simulates, and
+  `useLiveCloth` starts afresh when `spec.arrangement` changes.
+- **Checked (Playwright, en):** Shift+F shows the points; select Front in Pieces, click the left-waist point → the point turns pink,
+  `arrangement: { front: "trunk.left.waist" }` is saved, undo lights up, the re-drape starts the front at the body's left.
+  **B9 (en + mn):** right-click a cut line on a drawn piece → Cut / Cut & Sew in the panel → `free-1` + `free-2`, seam `cut~line-1`,
+  "Cut into two pieces.", the live cloth sews the halves. Not checked: refusals in the browser (unit-tested), a pair on mirrored points.
+- **Known gap:** clicking the cloth in 3D doesn't select a piece while the live preview runs; select it in Object Browser ▸ Pieces.
