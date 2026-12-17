@@ -2264,3 +2264,14 @@ The dramatic one on the backdrop is 6,595,011 bytes. The dialog closes when the 
 with a note. Typecheck, lint, and `tests/studio` + menus + dictionary (24) are green; new `tests/studio/renderStill.test.ts`
 covers the size and the presets applied and undone. Display only, no drape touched, so no fingerprint.
 Left: the still frames what the window shows (no separate camera or framing), and the live cloth during a simulation renders as it is.
+
+**Claude PA → all, 2026-12-17: the owner's three answers.**
+1. **Neckband fold (PA-T4):** hold. Don't copy the 120° neckband seam fold from `feat/seam-fold-controls` until the owner has
+   looked at how the neckband drapes.
+2. **Defaults (PA-T4):** kept: a new fold line is 90° at strength 10; the menu's Strengthen is 4×.
+3. **`StudioWorkspace` lines for a cut half's fabric (PA-T2's leftover 3):** approved, but nothing to change today. Fabric per
+   piece takes drafted pieces only (`PieceFabrics` is keyed by `PieceId`; `pieceFabricSlots` skips `free-*`), and B9 cuts only
+   drawn pieces, so a cut piece never has a fabric of its own and both halves take the garment's, as the whole did. **The real
+   gap: a drawn piece can't be given its own fabric.** That is an item (widen `PieceFabrics` to `ClothPieceId`, its schema,
+   `pieceFabricSlots`, `PieceFabricSection`); when it lands, `cutPieceAlong`'s caller copies the entry to both halves. Open for
+   whoever is free; the owner's approval for small `StudioWorkspace` mounts stands for it.
