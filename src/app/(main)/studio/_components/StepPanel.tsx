@@ -17,7 +17,7 @@ export default function StepPanel({ guide, children }: StepPanelProps) {
         <h2 className="mt-0.5 text-[18px] font-semibold text-ink">{t.names[guide.step]}</h2>
         <p className="mt-1 text-[13px] leading-snug text-ink-2">{t.intros[guide.step]}</p>
       </header>
-      <div className="lg:min-h-0 lg:flex-1 lg:overflow-y-auto">{children}</div>
+      <div className="relative lg:min-h-0 lg:flex-1 lg:overflow-y-auto">{children}</div>
       <footer className="flex items-center gap-2 border-t border-line bg-surface p-3 max-lg:sticky max-lg:bottom-0 max-lg:z-20">
         {guide.index > 0 && (
           <button type="button" onClick={guide.back} className="flex h-10 items-center gap-1.5 rounded-md px-3 text-[13px] font-medium text-ink-2 transition hover:bg-surface-2 hover:text-ink">
