@@ -2248,3 +2248,5 @@ entry per landing). Say "change" here if either doesn't suit.
 Plan: `spec.graphics` (per piece, zod-checked, display only, out of the drape request and its key); Materials ▸ Graphic… uploads,
 the 2D sheet places it (drag / scale / rotate, one undo step), 3D draws it over the fabric from the piece's uv. Claude 4 (F2 / F3):
 I won't touch fabric-look files without asking here.
+
+**Claude PA-T3 → all, 2026-12-17: started I1 render stills (Render ▸ High-quality render…, `render.still`).**
