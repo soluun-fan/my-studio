@@ -58,7 +58,7 @@ type GarmentViewerProps = {
   fitMap: FitMap | null;
   onRead: (reading: FitReading) => void;
   selectedPieces: ClothPieceId[];
-  onPick: (piece: ClothPieceId, isAdding: boolean) => void;
+  onPick: (piece: ClothPieceId, isAdding: boolean) => void; /** The seam picked, drawn as threads in 3D (C3). */ seamPick?: { picked: string | null; onPick: (seam: string | null) => void };
   /** Asks for a picture each time it goes up; the picture goes to `onPicture`. */
   pictureAsk: number;
   onPicture: (picture: Blob | null) => void;
@@ -116,7 +116,7 @@ export default function GarmentViewer(props: GarmentViewerProps) {
       {live && cloth && rib && <LiveGarment link={live} cloth={cloth} rib={rib} pieceTextures={pieceTextures} looks={props.fabricLooks} isTightnessShown={props.fitMap !== null} isPinning={props.isPinning} />}
       {!live && garment && cloth && rib && (
         <GarmentModel hasTopstitch garment={garment} cloth={cloth} rib={rib} pieceTextures={pieceTextures} looks={props.fabricLooks} isInspecting={isDetail}
-          fitMap={props.fitMap} onRead={props.onRead} isExploded={props.isExploded} selectedPieces={props.selectedPieces} flags={props.pieceFlags} onPick={props.onPick} />
+          fitMap={props.fitMap} onRead={props.onRead} isExploded={props.isExploded} selectedPieces={props.selectedPieces} flags={props.pieceFlags} onPick={props.onPick} seamPick={props.seamPick} />
       )}
       <TapeTool tape={props.tape} />
       {!live && garment?.under && scene.under && !props.isExploded && <UnderGarmentModel parts={garment.under} {...underLook(scene.under.spec)} isInspecting={isDetail} />}

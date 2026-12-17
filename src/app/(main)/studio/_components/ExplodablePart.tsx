@@ -2,10 +2,9 @@ import { useFrame } from "@react-three/fiber";
 import { useRef } from "react";
 import { Mesh } from "three";
 import type { Group, Object3D } from "three";
+import { explodeStep } from "../_features/explodeStep";
 
 type ExplodablePartProps = { offset: [number, number, number]; isExploded: boolean; children: React.ReactNode };
-
-const SETTLED = 1e-4;
 
 /** Morph target 0 of each mesh is its flat pattern shape: follow the explode progress. */
 const applyProgress = (node: Object3D, progress: number) => {
@@ -30,9 +29,7 @@ export default function ExplodablePart({ offset, isExploded, children }: Exploda
   useFrame((_, delta) => {
     const node = group.current;
     if (!node) return;
-    const goal = isExploded ? 1 : 0;
-    progress.current += (goal - progress.current) * (1 - Math.exp(-delta * 6));
-    if (Math.abs(goal - progress.current) < SETTLED) progress.current = goal;
+    progress.current = explodeStep(progress.current, isExploded ? 1 : 0, delta);
     const done = progress.current;
     node.position.set(offset[0] * done, offset[1] * done, offset[2] * done);
     node.traverse((child) => applyProgress(child, done));
