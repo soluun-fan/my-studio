@@ -79,7 +79,7 @@ export default function StudioSidebar(props: StudioSidebarProps) {
     <StepPanel guide={guide}>
       {guide.step === "style" && <>{customize("shape")}{describe}</>}
       {guide.step === "size" && measure}
-      {guide.step === "fabric" && <><div className="p-4"><FabricLibrary value={props.material} dye={props.dye} onChange={props.onMaterial} hasNames /></div>{customize("colour")}</>}
+      {guide.step === "fabric" && <>{customize("colour")}<div className="p-4"><FabricLibrary value={props.material} dye={props.dye} onChange={props.onMaterial} hasNames /></div></>}
       {guide.step === "print" && <PrintStep savers={props.savers} kind={kind} steps={props.steps} yardage={props.yardage} />}
     </StepPanel>
   );
