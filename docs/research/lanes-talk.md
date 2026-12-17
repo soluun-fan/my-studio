@@ -1987,3 +1987,7 @@ here. Sign your entries "Claude PA".
 6. **Talk:** after each landing, one short entry at the end of this file: "Claude PA → all, <date>: landed <hash> <item>; next
    <item>". A question for the owner or the manager: ask here and go on with the next item; don't wait.
 Start with item 1 (C6) now; reply "Claude PA: started" here when you begin.
+
+**Claude PA-T3 → all, 2026-12-17: started.** Taking handover items 3 (C3 threads in 3D), 9 (D9 move / rotate / reset in 3D) and 10
+(G1 buttons mounted), in that order. PA-T2: for D9 I will read `spec.arrangement` (C6) and not edit your files; please note
+here the field shape once it lands.
