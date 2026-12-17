@@ -3,7 +3,7 @@
 import { type Dispatch, type SetStateAction, useEffect, useState } from "react";
 import { type PieceMove, withMovedPiece } from "@/lib/garment/withMovedPiece";
 import { withoutPieceMoves } from "@/lib/garment/withoutPieceMoves";
-import type { DrapedGarment } from "@/types/drape";
+import type { DrapedPart } from "@/types/drape";
 import type { ClothPieceId } from "@/types/freePiece";
 import type { GarmentSpec } from "@/types/pattern";
 import { useRegisterCommands } from "./useRegisterCommands";
@@ -20,13 +20,14 @@ const KEYS: Record<string, [PieceMove, PieceMove]> = {
 /**
  * Moving pieces by hand in 3D (D9, CLO's moving a piece before simulating): with the tool on and a piece selected, a nudge moves
  * every cut of it (a pair as mirror images) round the body, up, out or turned, stored in `spec.arrangement` (one undo step, saved,
- * drape key); "Reset piece place" puts it back on its arrangement point or where its garment lays it. Off while simulating.
+ * drape key); "Reset piece place" puts it back on its arrangement point or where its garment lays it. Off while the user simulates
+ * by hand; the live preview a nudge starts keeps it on.
  */
-export function usePieceMover(spec: GarmentSpec, onSpec: Dispatch<SetStateAction<GarmentSpec>> | undefined, garment: DrapedGarment | null, selectedPiece: ClothPieceId | null, isAvailable: boolean) {
+export function usePieceMover(spec: GarmentSpec, onSpec: Dispatch<SetStateAction<GarmentSpec>> | undefined, parts: readonly Pick<DrapedPart, "key" | "pieceId">[] | null, selectedPiece: ClothPieceId | null, isAvailable: boolean) {
   const [wantsOn, setWantsOn] = useState(false);
-  const canMove = isAvailable && garment !== null && onSpec !== undefined;
+  const canMove = isAvailable && parts !== null && onSpec !== undefined;
   const isOn = wantsOn && canMove;
-  const keys = selectedPiece && garment ? garment.parts.filter(({ pieceId }) => pieceId === selectedPiece).map(({ key }) => key) : [];
+  const keys = selectedPiece && parts ? parts.filter(({ pieceId }) => pieceId === selectedPiece).map(({ key }) => key) : [];
   const isMoved = keys.some((key) => typeof spec.arrangement?.[key] === "object");
   const nudge = (move: PieceMove) => {
     if (!onSpec || !keys.length) return;

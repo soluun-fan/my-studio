@@ -36,6 +36,7 @@ export default function SeamThreadLine({ parts, threads, colour, isPicked, isExp
     const node = line.current;
     if (!node) return;
     progress.current = explodeStep(progress.current, isExploded ? 1 : 0, delta);
+    // Shown or hidden here only: drei's Line hands its props to the material too, so a `visible` prop would hide the material for good.
     node.visible = progress.current > SHOWN_FROM;
     if (node.visible) node.geometry.setPositions(seamThreadEnds(parts, threads, progress.current, ends));
   });
@@ -52,7 +53,7 @@ export default function SeamThreadLine({ parts, threads, colour, isPicked, isExp
   };
 
   return (
-    <Line ref={line} segments points={start} color={colour} lineWidth={isPicked ? 3.5 : isHovered ? 2.5 : 1.5} visible={false}
+    <Line ref={line} segments points={start} color={colour} lineWidth={isPicked ? 3.5 : isHovered ? 2.5 : 1.5}
       depthTest={!isPicked} renderOrder={isPicked ? 2 : 1} onClick={pick} onPointerOver={hover(true)} onPointerOut={hover(false)} />
   );
 }

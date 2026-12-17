@@ -1,6 +1,7 @@
 import { FlipHorizontal2, Undo2 } from "lucide-react";
 import { fillTemplate } from "@/lib/i18n/fillTemplate";
 import { useDictionary } from "@/lib/i18n/useDictionary";
+import { seamSourceId } from "@/lib/sewing/seamSourceId";
 import type { Seam } from "@/types/sewing";
 import SeamTypeFields from "./SeamTypeFields";
 
@@ -22,7 +23,8 @@ const button = "flex items-center gap-1.5 rounded-md border border-line px-2 py-
  */
 export default function SeamToolPanel({ mode, seams, making, selected, onFlip, onUnpick, onType }: SeamToolPanelProps) {
   const { toolbar: t } = useDictionary();
-  const index = selected ? seams.findIndex(({ id }) => id === selected) : seams.length - 1;
+  // A seam picked on a linked mirror is its source's copy: its buttons and fold edit the source, and the mirror follows.
+  const index = selected ? seams.findIndex(({ id }) => id === seamSourceId(selected)) : seams.length - 1;
   const seam = seams[index];
   return (
     <div className="absolute top-3 left-3 z-10 w-64 space-y-2 rounded-lg border border-line bg-surface/95 p-3 text-[12px] shadow-lg backdrop-blur">

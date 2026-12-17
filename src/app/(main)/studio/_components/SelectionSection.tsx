@@ -29,8 +29,11 @@ export default function SelectionSection({ spec, material, details, edge }: Sele
     : details && piece
       ? [[s.piece, pieceLabel(piece, t.pattern.pieces)], [s.cut, t.pattern.cut[piece.cut]],
           [s.size, `${lengthIn(details.widthCm, units)} × ${lengthIn(details.heightCm, units)}`], [s.area, fillTemplate(s.areaValue, { area: details.fabricM2.toFixed(2) })]]
-      : [[s.kind, t.studio.customize.kinds[garmentKind(spec)]], [s.fabric, t.studio.material.names[material]],
-          [t.studio.measurements.chest, lengthIn(spec.measurements.chest, units, 0)], [t.studio.measurements.length, lengthIn(spec.measurements.length, units, 0)]];
+      : spec.isDrawnOnly
+        // Started from nothing: no garment is drafted, so its measurements say nothing.
+        ? [[s.kind, s.drawnPieces], [s.fabric, t.studio.material.names[material]], [s.pieceCount, String(spec.freePieces?.length ?? 0)]]
+        : [[s.kind, t.studio.customize.kinds[garmentKind(spec)]], [s.fabric, t.studio.material.names[material]],
+            [t.studio.measurements.chest, lengthIn(spec.measurements.chest, units, 0)], [t.studio.measurements.length, lengthIn(spec.measurements.length, units, 0)]];
   return (
     <PanelSection title={s.title} hint={at || details ? undefined : s.hint} meta={at ? s.edge : details ? s.piece : s.garment}>
       <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-[12.5px]">

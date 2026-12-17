@@ -8,6 +8,7 @@ import { garmentFabricsOf } from "./garmentFabricsOf";
 import type { layOutGarment } from "./layOutGarment";
 import { moveArm } from "./moveArm";
 import { pieceDrapeState } from "./pieceDrapeState";
+import { pinnedLooseStart } from "./pinnedLooseStart";
 import { pieceSlots } from "./pieceSlots";
 import { sleeveSupport } from "./sleeveSupport";
 
@@ -18,10 +19,12 @@ const POSING_SECONDS = 0.8;
  * A sewn garment ready to fall: its cloth, and what it meets at each moment. The arms (and a walking or leg-posed body's legs) move into
  * their pose inside it (`armsAt`); after that it meets the mannequin as it stands (`form`).
  */
-export function prepareFall({ mannequin, field, trunk, stride, spread, pattern, design, cut, worn }: ReturnType<typeof layOutGarment>, loose: Float64Array, wearer: MannequinRequest, fabric: FabricId | FabricPreset | GarmentFabrics) {
+export function prepareFall({ mannequin, field, trunk, stride, spread, pattern, design, cut, worn, arranged }: ReturnType<typeof layOutGarment>, loose: Float64Array, wearer: MannequinRequest, fabric: FabricId | FabricPreset | GarmentFabrics) {
   const { main, pieces, contacts, trims } = garmentFabricsOf(fabric);
   // A piece switched off (D2, CLO's Deactivate) keeps its points but is not cloth while the garment drapes.
   const mesh = { ...clothOf(design, cut, loose, true, (piece) => contacts?.[piece.pieceId]?.state !== "off"), worn, ...pieceSlots(design, cut, main, pieces, contacts) };
+  // A pinned piece no seam joins starts where it was laid, not where it slid while the rest was sewn.
+  pinnedLooseStart(design, cut, arranged, mesh.positions, contacts);
   const state = pieceDrapeState(mesh, main, design, cut, contacts, undefined, trims, pattern);
   const { kind, display, pose, armPose, legPose } = wearer.mannequin;
   const isBareTorso = kind === "form" && display === "torso";

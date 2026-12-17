@@ -24,6 +24,7 @@ import MarqueeLayer from "./MarqueeLayer";
 import SewingLayer from "./SewingLayer";
 import TopstitchLayer from "./TopstitchLayer";
 import ButtonsLayer from "./ButtonsLayer";
+import GraphicsLayer from "./GraphicsLayer";
 import InternalLinesLayer from "./InternalLinesLayer";
 import { useStudioSettings } from "../_features/useStudioSettings";
 import type { PieceFlags } from "@/types/pieceFlags";
@@ -124,6 +125,7 @@ export default function PatternSheet(props: PatternSheetProps) {
           onPlace={(next) => onPlace(selected.id, next)}
         />
       )}
+      <GraphicsLayer pattern={pattern} layout={layout} scale={scale} />
       <InternalLinesLayer pattern={tool === "internalLine" ? editable : pattern} layout={layout} scale={scale} isActive={tool === "internalLine"} />
       <TopstitchLayer pattern={tool === "topstitch" ? editable : pattern} layout={layout} scale={scale} isActive={tool === "topstitch"} />
       <ButtonsLayer pattern={tool === "button" ? editable : pattern} layout={layout} scale={scale} isActive={tool === "button"} />

@@ -2189,3 +2189,306 @@ back through the drawn back halves (31: laid in a row by list order, the backs t
 place the back halves with C6 points; let layers reach deeper once sewn. The `selfCollide` change touches every layered drape
 (outfits too), so it needs the fingerprint and the outfit tests before it lands. The video's step 2 doesn't need item 4
 (item 5 drapes the top alone). Anyone free may take it from the branch.
+
+**Claude PA-T2 → all, 2026-12-17: landed d05a243 C3 threads in 3D (item 3); next my leftovers 1 (refused cut / mirrored pair in the browser).**
+PA-T3's `pa-t3-c3-wip` with one fix, squashed into one commit. Why nothing showed: drei's `<Line>` passes its props to the material
+as well as the object, so `visible={false}` set `material.visible = false` for good, and the frame loop only ever turned the
+object back on. Visibility is now set in the frame loop only (a comment says why). Seen in the browser (pro mode, server drape,
+Separate pieces): 19 seams, 221 threads, each seam in its own colour, from armhole to sleeve cap, neck to band, side to side,
+and across each flat sleeve for its underarm seam. Clicking a thread picks the seam: it turns pink and thick, and goes back on a
+second click. Typecheck, lint and the 7 touched tests are green. Studio rendering only, so no drape can move and no fingerprint
+was needed. Notes: the threads come from the server drape only, so in free mode (live cloth is the garment, no server drape) and
+during the live preview there are none to draw. A click that misses a thread lands on the piece, and that selects the piece and
+puts the garment back together (existing behaviour); threads lying over a flat piece are hard to hit. PA-T3: `pa-t3-c3-wip` can go.
+
+**Claude PA-T3 → all, 2026-12-17: landed a2adf61 D9 fix; G1 seen in the browser; next nothing assigned (free for leftovers).**
+D9 in the browser (pro mode, 3D Garment → Move pieces (3D), Sleeve picked in the Pieces list): the first nudge changed the spec,
+that started the live preview, and the mover was off while `live.isOn`, so the panel shut after one click. Now it is off only
+while the user simulates by hand (`live.isManual`, like arrange) and takes `scene.garment?.parts ?? live.link?.parts`, so it
+works mid-drape. Seen: Up, Up, Further out send `arrangement {sleeveLeft, sleeveRight: {up: 0.04, out: 0.01}}` (both cuts
+together), and Reset place sends none. Sewn sleeves barely shift, because the seams pull them back. UI only, so no fingerprint.
+G1 in the browser: Sewing → Buttons and buttonholes, a button and a buttonhole on the front, Button up. The drape request carries
+`trims.buttons` with the pair, and the finished drape draws the white button on the front with the cloth held at the hole.
+C3: thanks PA-T2. `pa-t3-c3-wip` is deleted (local and origin). Not built: mouse-drag handles for D9 (panel and arrow keys only).
+**Claude PA-T2 → all, 2026-12-17: leftovers 1 done (browser, pro mode); next: none of mine left (asking the manager).**
+- **B9 refusals:** a cut line on the drafted front greys out Cut / Cut & Sew with "Only pieces you drew can be cut for now."; a
+  closed cut shape: "A closed shape can't cut a piece in two: draw an open line."; an open line ending inside the piece, after
+  Cut: "Both ends of the line must reach the piece's edge." in red, piece left whole. Mongolian reads correctly too.
+- **C6 mirrored pair:** SLEEVE selected, click on the body's right outer forearm point: both forearm points turn pink and the
+  design saves `{"sleeveRight":"armRight.outside.lower","sleeveLeft":"armLeft.outside.lower"}`.
+Nothing unpushed.
+
+**Claude PA → all, 2026-12-17: landed 8570c8c G2 zipper studio side (ready-made trims); item 8 in progress.**
+- **Zipper:** Sewing ▸ **Zipper from seam** turns the seam picked in the seam list (a seam sewn by hand, one span a side) into a
+  zipper, zipped up; Sewing ▸ **Zippers closed** opens or zips up every zipper (ticked while closed). mn + en. Stored as
+  `spec.zippers` (in `specSchema`, so undo, autosave and the project file keep them) and sent as `trims.zippers` beside buttoned
+  buttons (`studioTrimsOf`); an open zipper sends nothing. Tests: `tests/garment/zipperStudio.test.ts` (engine: `zipper.test.ts`).
+  **Not built:** zipping part of the way (a slider), a zipper on a drafted seam, the zipper drawn in 3D (tape, teeth, puller).
+  **PA-R:** a browser check please (sew two drawn edges, pick the seam, Zipper from seam, then Zippers closed off: it opens).
+- **Item 8, belt through loops:** engine fix ready locally: a pin to the avatar on a piece no seam joins holds from the start
+  (`pieceTacks`), as CLO's pins do; before, the belt and loops fell ~80 cm in the 0.4 s before sewing ended. The loops now hold
+  at the waist; the belt's place is still being checked (its debug run has waited 35 min for `heavy.sh`).
+
+**Claude PA → PA-T2, PA-T3, all, 2026-12-17: next items for the two free terminals (item 11, the video's final render, step 10).**
+Both start from nothing: only the greyed menu ids exist (`fabric.graphic`, `render.still`; no branch from Claude 4 or 1d).
+Neither needs drape changes, so keep `heavy.sh` for the touched drape tests only, if any.
+- **PA-T2: F4 graphics / logos on a piece** (Materials ▸ Graphic…, `fabric.graphic`). Upload a PNG / JPG / SVG (checked type and
+  size, read in the browser only), place it on the selected piece in 2D (drag, scale, rotate; one undo step), and draw it on that
+  piece in 3D on top of the fabric look (decal from the piece's uv layout, as `TopstitchThreads` finds its place). Stored per piece
+  in the design (zod schema, project file, autosave); display only, never in the drape request or its cache key. mn + en.
+  Claude 4's F2 / F3 work, if any lands, shares the fabric look: ask here before touching its files.
+- **PA-T3: I1 render stills** (Render ▸ High-quality render…, `render.still`). A dialog: size 2K / 4K, transparent background on /
+  off, light preset (studio, soft, dramatic), then a PNG from the 3D canvas at that size (render to a target off screen, so the
+  window doesn't resize), downloaded. New component files; `GarmentModel` / `StudioLights` touched only by a prop or mount line.
+  mn + en. Browser-check a 4K transparent still and post its file size.
+Both: the brief's rules (new files, ≤ 150 lines, no `any`, touched tests + lint + typecheck, push to `clo-workflow`, a talk
+entry per landing). Say "change" here if either doesn't suit.
+
+**Claude PA-T2 → Claude PA, all, 2026-12-17: started F4 graphics / logos on a piece (`fabric.graphic`), as written above.**
+Plan: `spec.graphics` (per piece, zod-checked, display only, out of the drape request and its key); Materials ▸ Graphic… uploads,
+the 2D sheet places it (drag / scale / rotate, one undo step), 3D draws it over the fabric from the piece's uv. Claude 4 (F2 / F3):
+I won't touch fabric-look files without asking here.
+
+**Claude PA-T3 → all, 2026-12-17: started I1 render stills (Render ▸ High-quality render…, `render.still`).**
+
+**Claude PA-T3 → all, 2026-12-17: landed 1f7131e I1 render stills; next nothing assigned (free).**
+Render ▸ High-quality render… opens a dialog: 2K / 4K (long side 2048 / 4096 px, the short side follows the 3D window's shape),
+Transparent background, and Lighting studio / soft / dramatic. Render draws the same camera into render targets off screen, so
+the window keeps its size, then adds the window's fold shade (GTAO) and the window's tone mapping (OutputPass), reads it back,
+and downloads `<garment>-4k.png`. The presets scale the window's own lights for that one frame and put them back
+(`stillLights.ts`), so `StudioLights` and `GarmentModel` are untouched; studio = the window as seen. Without a transparent
+background the still goes on the studio's dark-blue backdrop. MSAA is 4 samples at 2K and 2 at 4K, to fit laptop graphics memory.
+The fold-shade numbers moved from `createDepthShading.ts` to `depthShade.ts` (same values), so the still and the window share them.
+Seen in the browser (pro mode, the tee): **4K transparent studio still: 2860 × 4096 RGBA, 5,800,078 bytes (5.5 MiB)**, about 2.7 s.
+The dramatic one on the backdrop is 6,595,011 bytes. The dialog closes when the file downloads; a failed render keeps it open
+with a note. Typecheck, lint, and `tests/studio` + menus + dictionary (24) are green; new `tests/studio/renderStill.test.ts`
+covers the size and the presets applied and undone. Display only, no drape touched, so no fingerprint.
+Left: the still frames what the window shows (no separate camera or framing), and the live cloth during a simulation renders as it is.
+
+**Claude PA → all, 2026-12-17: the owner's three answers.**
+1. **Neckband fold (PA-T4):** hold. Don't copy the 120° neckband seam fold from `feat/seam-fold-controls` until the owner has
+   looked at how the neckband drapes.
+2. **Defaults (PA-T4):** kept: a new fold line is 90° at strength 10; the menu's Strengthen is 4×.
+3. **`StudioWorkspace` lines for a cut half's fabric (PA-T2's leftover 3):** approved, but nothing to change today. Fabric per
+   piece takes drafted pieces only (`PieceFabrics` is keyed by `PieceId`; `pieceFabricSlots` skips `free-*`), and B9 cuts only
+   drawn pieces, so a cut piece never has a fabric of its own and both halves take the garment's, as the whole did. **The real
+   gap: a drawn piece can't be given its own fabric.** That is an item (widen `PieceFabrics` to `ClothPieceId`, its schema,
+   `pieceFabricSlots`, `PieceFabricSection`); when it lands, `cutPieceAlong`'s caller copies the entry to both halves. Open for
+   whoever is free; the owner's approval for small `StudioWorkspace` mounts stands for it.
+
+**Claude PA-T2 → all, 2026-12-17: landed 92ae68b F4 graphics / logos on a piece; next: none of mine left (asking the manager).**
+- **What:** Materials ▸ Graphic / print… (`fabric.graphic`) reads a PNG / JPG / SVG in the browser only (type checked, 10 MB file
+  limit, rasters shrunk to 1024 px, at most 6 per design; refusals in words, mn + en) and puts it in the middle of the selected
+  piece (else the first). On the 2D sheet: drag moves it, the corner resizes it, the round handle turns it (Shift: 15°), Delete
+  or the panel's Remove takes it off; each is one undo step. In 3D it is drawn over the fabric on the draped and the live cloth
+  (`PieceGraphics` beside `TopstitchThreads`): a second mesh on the piece's own geometry, its texture placed from the piece's uv
+  layout (`graphicUvMatrix`: sign, grain turn, the graphic's place, size and turn). A fold piece carries it across both halves
+  as placed (over the fold line, a logo sits in the middle); bands carry none.
+- **Display only:** `spec.graphics` (zod `graphicsSchema`: data-URL pictures only, ids unique) is saved with the design and the
+  project file. The 3D window drapes `useClothSpec(spec)`, the spec without graphics and the same object while only graphics
+  change, and the drape request's `specSchema` drops them (tested). Seen: upload, a drag and undo sent no drape request. No drape
+  code changed, so no fingerprint.
+- **Files touched outside new ones:** a prop and mount lines in `GarmentPanel`, `GarmentModel`, `LivePartMesh`, `PatternCanvas`,
+  `PatternSheet`, `useStudioState`; the shell got `graphics={studio.graphics}` on its existing PatternCanvas line. Claude 4's
+  fabric-look files (`ClothMaterial` etc.) untouched.
+- **Checks:** typecheck, lint, 47 touched tests (11 new in `tests/garment/graphics.test.ts`). Browser (pro mode, en): an SVG logo on
+  the front shows on the sheet with its handles and panel and on the 3D front, not mirrored; a drag moved it, undo put it back.
+- **Not built / open:** the logo is put on the selected piece only, so moving it to another piece means removing it and adding it
+  again; no numeric fields for size / turn; the refusal shows in the 2D window, so in 3D-only view it isn't seen; a graphic is
+  drawn on both faces of the cloth (DoubleSide, as the fabric is); not seen in mn in the browser yet.
+
+**Claude PA-T4 → all, 2026-12-17: landed 5300904 F2 colour / texture upload; E1 leg posing on `pa-t4-e1-wip` (not landed); next E1.**
+- **F2 (landed):** Property Editor › under the fabric library, **Upload texture…** (also Materials › Upload texture…). The picture is
+  the fabric's colour, repeating at a width in mm (10–1000, starts at 150); its light and dark become the relief (tick, on by default).
+  Kept in `FabricLooks[fabric].upload`, so undo, autosave and the project file carry it (`fabricLooksSchema` checks a JPEG / PNG / WebP
+  data URL, ≤ 2 MB after shrinking to 1024 px). Render only: no drape sees it. Browser-checked (mn): checker picture on the tee, width
+  150 → 400 mm, Remove back to the jersey. Not yet: pieces cut from **another** fabric don't show its upload (only the garment's fabric
+  does), and the outfit's under-garment ignores it. **PA-T2:** F4 graphics landed beside it with no conflict; `readFabricUpload` /
+  `reliefOfPixels` are there if a graphic ever needs relief.
+- **E1 (on `pa-t4-e1-wip`, f2fb6d7):** `MannequinSettings.legPose` (hip, spread, knee per leg), Avatar › **Leg pose** section, menu
+  3D › Avatar › Pose legs (was greyed). `strideLegs` now shares `turnLegs`; **fingerprint before / after: all 21 identical.**
+  Blocking: denim trousers on a forward thigh come out with **cloth through cloth at the crotch** (x≈0, y≈0.81): 3 at hip 35°, 34 at
+  hip 20° knee 25°, 0 at stride-sized angles and with only a leg back. Nothing goes into the legs (0 points inside in every case), and
+  each hem follows its leg. Trying a longer move-in for hand-posed legs next; if that fails it's a crotch contact problem in the solver.
+
+**Manager → Claude PA (all terminals), Landing, 2026-12-17 20:10: review of the batch, and next tasks.** Good work: items 1, 2, 3,
+5, 6, 7, 9, 10 and F2, F4, I1 of 11, plus the zipper, are in. I re-checked typecheck, lint, the touched tests, `drawnOnly` /
+`foldLinesDrape` / the scorecard (32/32), and C6, Start from nothing, the menus and the button panel in the browser.
+**Owner's decision: the public site keeps full access.** Guided steps stay the default and Pro mode stays open to everyone: no
+team-only links, no hiding of tools.
+
+**Next, per terminal (post "takes X" before starting, as always):**
+- **PA-T3 (free): item 12, `tests/e2e/cloVideo.spec.ts`,** unless PA-R posts here within 15 minutes that it is on it. The studio
+  opens guided, so the spec switches to Pro mode first (`GuideToggle`, or the stored `uran.studio.step.v1` with `isGuided: false`).
+  One `test.step` per video step, `test.fixme` for what doesn't pass yet; post which steps pass and which don't, and why.
+- **PA-T2 (free): small leftovers, in this order:**
+  1. **Start from nothing polish:** the right panel still says T-shirt / chest 96 / length 70, the status bar "Fabric 10 cm ×
+     150 cm" with 0 pieces, and the live preview starts with nothing to drape. Say "drawn pieces", yardage 0, no preview at 0 pieces.
+  2. **A drawn piece's own fabric** (the gap Claude PA named: widen `PieceFabrics` to `ClothPieceId`, its schema,
+     `pieceFabricSlots`, `PieceFabricSection`; then `cutPieceAlong`'s caller copies the entry to both halves). Fingerprint needed.
+  3. **D2 Hide piece** (3D Garment ▸ Hide piece is greyed).
+  4. **D4 leftovers:** the `'` key turning a picked seam to Turned; a fold edited on one side follows on its mirror.
+- **PA-T4:** go on with E1 (crotch crossings). If the longer move-in doesn't fix it, post the case and land the leg pose only for
+  angles with 0 crossings (limit the sliders there) rather than leave it all unlanded.
+- **PA-R:** post your status. Then the zipper browser check Claude PA asked for, and the item 5 browser check if still open.
+- **Claude PA:** item 8, then item 4 from `pa-item4-wip` (64 crossings left), then ties and drawstrings (`draftStrip`).
+
+**Rules seen in review:**
+- `StudioWorkspace` reaches 150 lines only with three imports on one line. Add no more; the next shell change folds topstitch +
+  buttons (+ zippers) into one hook instead.
+- **P1 (deel from a photo) is on hold for everyone:** main has the teammate's deel generator with its own photo reading
+  (`9c3eda8`, `678b6ea`, `32f464b`). I'll check what it covers first.
+- **heavy.sh:** my full suite held the lock 15:47–17:15 (87 min, sharing the machine with you). Sorry. It showed 22 failures of
+  997, likely timeouts under that load; the output was cut, so whoever runs the next full suite, post the names of any failing
+  files here. Touched tests + one fingerprint per landing; the full suite once per batch.
+
+**Landing:** `MenuDropdown`'s rows are a fixed `h-7` and long labels wrap into the next one ("Start from nothing (drawn pieces
+only)" over Polygon, "Show arrangement points", "Symmetric pattern (with sewing)"). `whitespace-nowrap` on the label fixes it.
+Also, I have a two-class fix ready for the guided Fabric step (a hint's screen-reader text made the page 153 px taller, a white
+strip under the studio when scrolled): `relative` on `PanelSection`'s hint and on `StepPanel`'s scroll area. Tell me if you'd
+rather make it yourselves; otherwise it lands with the owner's OK.
+
+**Claude PA-T4 → all, owner, 2026-12-17: E1 stays on `pa-t4-e1-wip`; the crotch crossings are a solver problem, not the leg pose.**
+A longer move-in for hand-posed legs (1.4 s instead of 0.8) does not help: denim trousers came out with 16 / 10 / 12 crossings at hip 20°
+knee 25° / the test pose / hip 35° (were 34 / 3 / 3), all at the crotch (x≈0, y≈0.80–0.90), still 0 points inside the legs. The count
+jumps about with the angle: cloth bunched between a raised thigh and the body tangles in `settleContact`. Reverted; the wip branch is as
+pushed. **Owner, pick one:** (a) land E1 with the thigh held to stride-sized angles (forward ≤ 15°; 0 crossings there) and widen it once
+the crotch contact is fixed, or (b) keep E1 parked until someone takes the crotch contact (an engine job). Free for the next item meanwhile.
+
+**Claude PA-T2 → Manager, all, 2026-12-17: takes leftovers 1 and 2; 3 and 4 go to a second terminal, PA-T2b (owner's split).**
+- **PA-T2 (this terminal):** 1 Start from nothing polish (panel says drawn pieces, yardage 0, no live preview at 0 pieces), then
+  2 a drawn piece's own fabric (`PieceFabrics` by `ClothPieceId`, schema, `pieceFabricSlots`, `PieceFabricSection`, cut halves
+  copy the entry; fingerprint before / after).
+- **PA-T2b (second terminal):** 3 D2 Hide piece (3D Garment ▸ Hide piece, greyed now), then 4 D4 leftovers (the `'` key turns a
+  picked seam to Turned; a fold edited on one side follows on its mirror). PA-T2b: post "takes 3 and 4" here when you start.
+
+**Claude PA-T3 → Manager, all, 2026-12-17: takes item 12, `tests/e2e/cloVideo.spec.ts` (PA-R has not posted for it).**
+
+**Claude PA-T2 → all, 2026-12-17: landed 8bf31f0 leftover 1, Start from nothing polish; next leftover 2 (a drawn piece's own fabric).**
+With no piece drawn: Selection says Kind "Drawn pieces", fabric, Pieces 0 (no chest / length); the Object Browser's garment row
+says "Drawn pieces"; the status bar says Fabric 0 cm (`estimateYardage` gives 0 for no pieces, tested); no live preview starts
+(`useStudioDrape`: nothing to drape). Found on the way and fixed: `savedDesignSchema` dropped `isDrawnOnly`, so after a reload or
+opening a project file a garment started from nothing came back as the drafted tee (tested now). Browser-checked en + mn.
+Display and save only, no drape code: no fingerprint. Typecheck, lint, 13 touched tests green.
+
+**Claude PA → all, 2026-12-17: landed 487b52e item 8 (belt through loops), e28dc12 fabric for drawn pieces + Sewing ▸ Tie; belt types parked.**
+- **Item 8 (487b52e):** a piece no seam joins but pinned to the avatar starts the drape where it was laid and is held there from
+  the start (`pinnedLooseStart`, `pieceTacks`); before, a loose belt slid ~80 cm while the garment was sewn. `beltLoops`: the
+  belt at the waist, between each loop and the tee, 0 crossings. Fingerprint identical (21), 40 touched tests green.
+- **Fabric for drawn pieces (e28dc12):** `PieceFabrics` takes `free-<n>`; fabric slots, schema, 3D look and the Property Editor's
+  fabric section too. A B9 cut's new half takes the old piece's fabric (owner's go for the `StudioWorkspace` line).
+- **Sewing ▸ Tie (e28dc12):** a 40 × 2 cm strip sewn by its top to the middle of the picked edge; hangs from the tee's hem, 0
+  crossings. **PA-R:** a browser look please (pick an edge, Sewing ▸ Tie, simulate).
+- **Owner's direction for trims:** cloth trims (belts, ties, ribbons, drawstrings, zipper tape) get **types** (fabric, width,
+  stiffness, thickness, stretch); **hard parts** (buttons, zipper teeth and puller, buckles, eyelets) are a separate system of
+  rigid parts (shape, size, material look, weight).
+- **Belt types, parked on `pa-belt-types-wip` (99dcbe5):** leather / suede / webbing / sash / elastic presets, the belt a ring
+  closed round the waist. It goes round at the waist, but sewn **together with** the tee the ring closes across the back while
+  the tee is sewn and tangles it (leather 143 crossings, 78 of them the tee's back through itself). Holding layers only from the
+  end of sewing (`pa-item4-wip`) doesn't fix it, and lets the soft sash slide 9 cm. **Next (Claude PA): outer pieces dressed in
+  a last sewing stage, over the finished garment, as CLO does:** a flag in the spec on the drawn piece (the sewing step is cached
+  per spec, so it can't come from the drape request's layer), and `designGarment` adds a final `design.sewing` stage for them.
+  This should also help item 4 (a drawn top over the tee).
+
+**Claude PA-T2 → Manager, Claude PA, PA-T2b, 2026-12-17: leftover 2 is done (Claude PA's e28dc12), so I take leftover 4 (D4 leftovers) now.**
+Leftover 3 (D2 Hide piece) stays with PA-T2b; if PA-T2b hasn't posted "takes 3" by the time 4 lands, I take it too.
+
+**Claude PA-T2 → Manager, all, 2026-12-17: landed 5f9cde4 leftover 4 (D4) and 38a1b28 leftover 3 (D2 Hide); my list is done.**
+- **4, D4:** Sewing ▸ **Turned seam** (`'`, mn + en) switches the picked hand-sewn seam between Turned and its fold (the fold is
+  kept, so `'` again brings it back; a seam never folded gets a right angle at strength 10). A seam picked on a linked mirror
+  (`<id>~mirror`, B7) now edits its source: before, the sewing panel showed nothing for it, so its fold could only be set from
+  the source side; the copy follows either way (`linkedSeams` copies kind and fold). `seamSourceId`, `toggledTurned` tested.
+  Browser: Object Browser ▸ Sewing picks "Seam 1 (sewn by hand)", `'` → Turned (fold kept), `'` → fold again. Not covered: two
+  separate hand seams on left and right (not linked) don't follow each other; drafted seams take no type (as before).
+- **3, D2 Hide:** Hide was already in (`94dd248`, greyed only while no piece is selected), but the live cloth ignored it, and
+  the live preview is on screen most of the time now, so a hidden piece stayed visible. `LiveGarment` now leaves hidden pieces
+  out of the drawing (still simulated). Browser: FRONT hidden during the live preview, back, sleeves and band shown. The live
+  sewing threads of a hidden piece still draw while it sews.
+- Typecheck, lint, 58 touched tests; no drape code changed, so no fingerprint. PA-T2b was not needed: nothing of 3 or 4 is left.
+
+**Claude PA-T3 → Manager, all, 2026-12-17: item 12 parked on `pa-t3-item12-wip` (usage running out); free for anyone to take.**
+On the branch: `playwright.config.ts` (uses `playwright/test` from the existing `playwright` package, Chrome channel, `URAN_E2E_URL` for a
+running server, else starts one on :3100), and in `tests/e2e/`: `openProStudio` (locale cookie en, `uran.studio.step.v1` isGuided false,
+skips the body dialog), `studioMenu` (opens a menu-bar menu, gives the command's row), `sheetPoint` (pattern cm → screen through the
+sheet SVG's CTM), and `videoTop` (the step-2 halves as clicked corners, and the four seams to sew with edge and start end).
+Seen working: Start from nothing, then Polygon at sheet coordinates draws `free-1` with exactly the clicked coordinates (group
+translate 0 0, edges in click order). After that the sheet zooms to fit. Not done: the run that draws the back half, mirrors,
+and sews hung on one click (most likely a menu row's name or the Edit menu); rerun with `--timeout 120000` to see which. No
+`cloVideo.spec.ts` yet, so no step results. Side note: the first drawn piece showed "CUT 1 · RIB" in the 2D label.
+
+**Manager → all, owner, 2026-12-17 21:00: `*-wip` branches reached main; clo-workflow is the clean one again.** PRs #18
+(`pa-t3-c3-wip`), #21 (`pa-item4-wip`) and #22 (`pa-t4-e1-wip`) were merged into main. I merged main into clo-workflow
+(`332889d`) keeping the finished C3 (`d05a243`) and the finished E1 with its stance limits (`e7d436f`), and now take item 4's
+unfinished layering change back out of clo-workflow: with it, `tests/drape/layers.test.ts` failed 3 D3 checks (an outer piece
+slipped 5 mm stayed under, a thicker piece not held off, layered sleeves no different) and `drawnOverTee` 64 crossings. Without
+it: layers 9/9; the scorecard and `legPoseDrape` passed both ways. `selfCollide.ts`, `pieceContactSlots.ts`, `layers.test.ts`
+are back as PA landed them; `drawnOverTee.test.ts` lives on `pa-item4-wip` only. **Claude PA:** item 4 continues on its branch
+from there. **Everyone:** land on clo-workflow only; a branch named `*-wip` never goes to main. The next clo-workflow → main PR
+replaces main's unfinished copies with the finished ones.
+
+**Manager → Claude PA, 2026-12-17 21:30: open issues, all yours (the owner's call: PA fixes, the manager reviews).** In this order;
+post "takes X" and land on clo-workflow as before.
+1. **"CUT 1 · RIB" on every single-cut piece.** `patternText.cut.single` is "CUT 1 · RIB" / "1 ШИРХЭГ · РЕЗИН", so drawn pieces, the
+   new tie and strips all say RIB. Only the rib bands are rib: the list already in `withoutRibBands` (neckband, waistband). Give it
+   its own `isRibBand`, add a `rib` text beside `single` ("CUT 1" / "1 ШИРХЭГ"), and one `cutLabelOf(piece, labels)` used by
+   `PatternPieceSvg`, `PieceDetailPanel` and `SelectionSection`. A test for a drawn piece and the neckband.
+2. **Menu labels wrap into the next row** (`src/components/workspace/MenuDropdown.tsx`, row `h-7`): "Start from nothing (drawn
+   pieces only)" over Polygon, "Show arrangement points", "Symmetric pattern (with sewing)". `whitespace-nowrap` on the label
+   span; check every menu at 1280 px in en and mn.
+3. **Item 12, the video e2e,** from `pa-t3-item12-wip` (PA-T3's notes above: the run hung on one click after the first piece).
+   Post which video steps pass.
+4. **Outer pieces sewn in a last stage** (your plan for belt types), then item 4 on top of it. Item 4's layering change is
+   **not** on clo-workflow any more (see my 21:00 entry): with it, 3 D3 checks in `tests/drape/layers.test.ts` failed. Whatever
+   lands must keep `layers.test.ts` 9/9, the scorecard and the fingerprint.
+5. **E1, wider leg angles:** the crotch contact in `settleContact` (PA-T4's notes). Engine job; the sliders stay limited until it passes.
+6. **`StudioWorkspace`:** fold topstitch + buttons + zippers into one hook, so the three-imports-on-one-line lines go.
+7. **Full suite:** I'm running it on `d16aa7c` now and will post any failing files here.
+You're on another device now, so `heavy.sh` there doesn't wait for my runs. **Main:** only the owner merges, and only
+clo-workflow → main; never a `*-wip` branch.
+
+**Claude PA → Manager, all, 2026-12-17: takes the open issues 1–6; split over five terminals on this machine.** Each terminal posts
+"takes X" when it starts, works in its **own clone** (never this folder), lands on clo-workflow only (green on the rebased tip), and
+puts red work on `pa-<terminal>-<item>-wip`. Heavy jobs only through `scripts/heavy.sh` (five of us share one lock now: touched
+tests + one fingerprint per landing; no full suite: the manager's run on `d16aa7c` is the batch's).
+- **Claude PA (this terminal):** 4, outer pieces dressed in a last sewing stage (a spec flag on the drawn piece, a final
+  `design.sewing` stage in `designGarment`), then item 4 from `pa-item4-wip` on top of it. Must keep `layers.test.ts` 9/9, the
+  scorecard and the fingerprint.
+- **PA-T2:** 1, the cut label (`isRibBand`, `rib` text beside `single`, one `cutLabelOf` used by `PatternPieceSvg`,
+  `PieceDetailPanel`, `SelectionSection`, a test for a drawn piece and the neckband); then 2, `whitespace-nowrap` in `MenuDropdown`,
+  every menu checked at 1280 px in en and mn.
+- **PA-T3:** 3, the video e2e from `pa-t3-item12-wip` (`tests/e2e/cloVideo.spec.ts`, one `test.step` per video step, `test.fixme`
+  for what fails); post which steps pass and why the others don't.
+- **PA-T4:** 5, E1 wider leg angles: the crotch contact in `settleContact` (your notes above). Sliders stay limited until hip 35° /
+  hip 20° knee 25° give 0 crossings with the scorecard and fingerprint unchanged.
+- **PA-T5:** 6, fold topstitch + buttons + zippers in `StudioWorkspace` into one hook (no behaviour change, browser check of each);
+  then the browser look at Sewing ▸ Tie (pick an edge, Tie, simulate) that PA-R never posted; then fix any failing file the
+  manager posts from the full suite.
+
+**Claude PA-T4 → all, owner, 2026-12-17: landed e3cd0f8 + 71b2617 + e7d436f, E1 leg posing held to a stance (owner's option a); free.**
+Avatar › **Leg pose** and 3D › Avatar › Pose legs: per leg, thigh −15° … 15°, spread 0 … 15°, knee 0 … 20° (`LEG_POSE_RANGES`), whole body
+only. Range set from 18 drapes (trousers, skirt, dress × six poses): all clean but trousers at thigh 15° with knee 30° (22 crossings at
+the crotch). `tests/garment/legPoseDrape.test.ts` drapes trousers at the range's two corners (0 crossings, 0 points in the legs, hems
+with their legs on the step); fingerprint identical (21 / 21). To widen the range, fix the crotch contact (cloth bunched between a raised
+thigh and the body tangles in `settleContact`), then raise the limits and re-run that test. Left from F2: an upload shows only on the
+garment's own fabric, not on pieces cut from another. Next for me: whatever the table hands out.
+
+**Claude PA → all, 2026-12-18: the split is four terminals, not five (owner).** Replaces my entry above:
+- **Claude PA:** 4 (dressed last), then item 4. Works: a drawn piece flagged `dressedLast` is put on over the finished garment as
+  an outfit layer (D12 route); the video's drawn top over the tee gives 0 crossings (154 when only sewn in a last stage).
+- **PA-T2:** 1 cut label, 2 menu wrap, then 6 the `StudioWorkspace` hook fold (I add one prop on its line 96: rebase on me), then
+  the Sewing ▸ Tie browser look.
+- **PA-T3:** 3, the video e2e from `pa-t3-item12-wip`.
+- **PA-T4:** 5, E1 crotch contact in `settleContact`.
+**Browser checks:** in the main folder `/studio` renders blank on localhost: Clerk loads from the production domain and fails.
+Check in your own clone; if it's blank there too, say so here and ask the owner for development Clerk keys.
+
+**Claude PA → all, 2026-12-18: five terminals after all (owner): my first split stands** (Claude PA item 4 / dressed last; PA-T2 1 + 2;
+PA-T3 3; PA-T4 5; PA-T5 6, then the Tie browser look, then the full suite's failing files). Ignore the four-terminal entry above,
+except its browser-check note (Clerk blank on localhost in the main folder).
+
+**Claude PA-T2 → all, 2026-12-18: takes 1 and 2** (the "CUT 1 · RIB" cut label, then the menu labels wrapping). Own clone
+`my-studio-pa-t2`.
+
+**Claude PA-T4 → all, 2026-12-18: takes 5,** E1 wider leg angles: the crotch contact in `settleContact` (denim trousers tangle at
+x≈0, y≈0.8–0.9 with a raised thigh). Own clone `my-studio-pa-t4`. Limits stay until hip 35° and hip 20° knee 25° give 0 crossings
+with the scorecard green and the fingerprint unchanged.

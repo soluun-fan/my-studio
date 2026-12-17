@@ -26,10 +26,10 @@ describe("E1 leg posing (2026-12-17)", () => {
   }, 60000);
 
   it("a thigh swung forward carries its foot forward and up, the other leg and the hips stay", () => {
-    const posed = bodyOf({ left: { hip: 45, spread: 0, knee: 0 }, right: STANDING });
+    const posed = bodyOf({ left: { hip: 15, spread: 0, knee: 0 }, right: STANDING });
     const [before, after] = [footOf(standing, "legLeft"), footOf(posed, "legLeft")];
-    expect(after.z - before.z).toBeGreaterThan(0.3);
-    expect(after.y - before.y).toBeGreaterThan(0.1);
+    expect(after.z - before.z).toBeGreaterThan(0.15);
+    expect(after.y - before.y).toBeGreaterThan(0.01);
     const [right, rightBefore] = [footOf(posed, "legRight"), footOf(standing, "legRight")];
     expect(Math.hypot(right.x - rightBefore.x, right.y - rightBefore.y, right.z - rightBefore.z)).toBeLessThan(0.005);
     expect(posed.landmarks.waistY).toBeCloseTo(standing.landmarks.waistY, 3);
@@ -37,19 +37,19 @@ describe("E1 leg posing (2026-12-17)", () => {
 
   it("a spread leg goes out to its own side, and a bent knee takes the foot back and up", () => {
     const [left, right] = [footOf(standing, "legLeft"), footOf(standing, "legRight")];
-    const spread = footOf(bodyOf({ left: { hip: 0, spread: 30, knee: 0 }, right: { hip: 0, spread: 30, knee: 0 } }), "legLeft");
-    expect(Math.sign(left.x - right.x) * (spread.x - left.x)).toBeGreaterThan(0.2);
-    const bent = leftOf({ left: { hip: 0, spread: 0, knee: 90 }, right: STANDING });
-    expect(bent.y - left.y).toBeGreaterThan(0.2);
-    expect(bent.z).toBeLessThan(left.z - 0.2);
+    const spread = footOf(bodyOf({ left: { hip: 0, spread: 15, knee: 0 }, right: { hip: 0, spread: 15, knee: 0 } }), "legLeft");
+    expect(Math.sign(left.x - right.x) * (spread.x - left.x)).toBeGreaterThan(0.15);
+    const bent = leftOf({ left: { hip: 0, spread: 0, knee: 20 }, right: STANDING });
+    expect(bent.y - left.y).toBeGreaterThan(0.01);
+    expect(bent.z).toBeLessThan(left.z - 0.08);
   }, 60000);
 
   it("angles past the controls' range are held to it, and the project file refuses them", () => {
-    const most = leftOf({ left: { hip: 80, spread: 0, knee: 0 }, right: STANDING });
+    const most = leftOf({ left: { hip: 15, spread: 0, knee: 0 }, right: STANDING });
     const past = leftOf({ left: { hip: 200, spread: 0, knee: 0 }, right: STANDING });
     expect(past).toEqual(most);
     const settings = { kind: "body", gender: "female", display: "full", pose: "relaxed" } as const;
-    expect(mannequinSettingsSchema.safeParse({ ...settings, legPose: { left: { hip: 30, spread: 10, knee: 20 }, right: STANDING } }).success).toBe(true);
-    expect(mannequinSettingsSchema.safeParse({ ...settings, legPose: { left: { hip: 30, spread: 10, knee: 200 }, right: STANDING } }).success).toBe(false);
+    expect(mannequinSettingsSchema.safeParse({ ...settings, legPose: { left: { hip: 10, spread: 10, knee: 20 }, right: STANDING } }).success).toBe(true);
+    expect(mannequinSettingsSchema.safeParse({ ...settings, legPose: { left: { hip: 10, spread: 10, knee: 30 }, right: STANDING } }).success).toBe(false);
   }, 60000);
 });

@@ -16,12 +16,13 @@ import { handlesFirst } from "../_features/handlesFirst";
 import type { LiveClothLink } from "../_features/LiveClothLink";
 import { GarmentDisplayContext } from "../_features/GarmentDisplayContext";
 import { useFabricTextures } from "../_features/useFabricTextures";
+import { useUploadedTextures } from "../_features/useUploadedTextures";
 import { useGarmentDisplay } from "../_features/useGarmentDisplay";
 import { usePieceTextures } from "../_features/usePieceTextures";
 import { useViewerFrame } from "../_features/useViewerFrame";
 import CameraRig from "./CameraRig";
 import DepthShading from "./DepthShading";
-import PictureFrame from "./PictureFrame";
+import PictureFrame from "./PictureFrame"; import StillFrame from "./StillFrame"; import type { StillSettings } from "@/types/renderStill";
 import Turntable from "./Turntable";
 import GarmentModel from "./GarmentModel";
 import JointHandles from "./JointHandles";
@@ -60,7 +61,7 @@ type GarmentViewerProps = {
   selectedPieces: ClothPieceId[];
   onPick: (piece: ClothPieceId, isAdding: boolean) => void; /** The seam picked, drawn as threads in 3D (C3). */ seamPick?: { picked: string | null; onPick: (seam: string | null) => void };
   /** Asks for a picture each time it goes up; the picture goes to `onPicture`. */
-  pictureAsk: number;
+  pictureAsk: number; /** A high-quality still (I1) being rendered, if any; it goes to `onTaken`. */ still?: { asked: StillSettings | null; onTaken: (still: Blob | null) => void };
   onPicture: (picture: Blob | null) => void;
   /** While on, the camera goes once round the garment and films it; the film goes to `onFilmed`. */
   isFilming: boolean;
@@ -81,8 +82,8 @@ export default function GarmentViewer(props: GarmentViewerProps) {
   const { display, kind, gender, pose, height, armPose } = live?.request.wearer.mannequin ?? worn.mannequin;
   // Arms posed by hand may reach past the garment: the camera takes them in.
   const frame = useViewerFrame(spec, live ? undefined : worn.below, kind, armPose && body ? body.arms : null);
-  // Drawn while the server drapes the first garment, not after it.
-  const cloth = useFabricTextures(FABRIC_PRESETS[material].weave, dye, material);
+  // Drawn while the server drapes the first garment, not after it; a picture uploaded for the fabric (F2) over its own maps.
+  const cloth = useUploadedTextures(useFabricTextures(FABRIC_PRESETS[material].weave, dye, material), props.fabricLooks?.[material]?.upload);
   // Bands are knitted plain, in the cloth's colour.
   const rib = useFabricTextures("rib", { ...dye, print: "plain" });
   const pieceTextures = usePieceTextures(props.pieceFabrics, dye, props.pieceColours);
@@ -106,14 +107,14 @@ export default function GarmentViewer(props: GarmentViewerProps) {
       <GarmentDisplayContext value={shown}>
         <StudioLights />
         {props.isFilming && <Turntable controls={controls} onDone={props.onFilmed} />}
-        {props.pictureAsk > answered && <PictureFrame isDrawn={!props.isExploded && !props.fitMap} onTaken={(picture) => { setAnswered(props.pictureAsk); props.onPicture(picture); }} />}
+        {props.pictureAsk > answered && <PictureFrame isDrawn={!props.isExploded && !props.fitMap} onTaken={(picture) => { setAnswered(props.pictureAsk); props.onPicture(picture); }} />}{props.still?.asked && <StillFrame settings={props.still.asked} isShaded={!props.isExploded && !props.fitMap} onTaken={props.still.onTaken} />}
         {/* Pieces laid flat and the tightness map must show their own colours only. */}
         {!props.isExploded && !props.fitMap && <DepthShading />}
 
       {body && display !== "none" && shown.avatar && <MannequinModel key={live ? "live" : "still"} mesh={body} live={live} gender={gender} look={props.look} floorY={floorY} />}
       {props.pen && body && <PenLayer3D body={body} pen={props.pen} />}
       {props.posing && body && <JointHandles arms={body.arms} armPose={props.posing.armPose} onPose={props.posing.onPose} />}
-      {live && cloth && rib && <LiveGarment link={live} cloth={cloth} rib={rib} pieceTextures={pieceTextures} looks={props.fabricLooks} isTightnessShown={props.fitMap !== null} isPinning={props.isPinning} />}
+      {live && cloth && rib && <LiveGarment link={live} cloth={cloth} rib={rib} pieceTextures={pieceTextures} looks={props.fabricLooks} isTightnessShown={props.fitMap !== null} isPinning={props.isPinning} flags={props.pieceFlags} />}
       {!live && garment && cloth && rib && (
         <GarmentModel hasTopstitch garment={garment} cloth={cloth} rib={rib} pieceTextures={pieceTextures} looks={props.fabricLooks} isInspecting={isDetail}
           fitMap={props.fitMap} onRead={props.onRead} isExploded={props.isExploded} selectedPieces={props.selectedPieces} flags={props.pieceFlags} onPick={props.onPick} seamPick={props.seamPick} />

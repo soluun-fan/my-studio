@@ -98,5 +98,11 @@ export type FabricTuning = Partial<FabricPhysics & Pick<FabricPreset, "friction"
  */
 export type FabricLook = { relief: number; sheen: number; roughness: number; scale: number };
 
-/** Each fabric's look where it differs from its preset. */
-export type FabricLooks = Partial<Record<FabricId, Partial<FabricLook>>>;
+/**
+ * A picture uploaded for a fabric (plan F2, CLO's texture): drawn as the cloth's colour, repeating every `widthMm` across (its height
+ * in proportion), and its light and dark as the cloth's relief when `hasRelief` (else the weave's relief stays). `image`: a data URL.
+ */
+export type FabricUpload = { image: string; widthMm: number; hasRelief: boolean };
+
+/** Each fabric's look where it differs from its preset, with a picture uploaded for it. */
+export type FabricLooks = Partial<Record<FabricId, Partial<FabricLook> & { upload?: FabricUpload }>>;

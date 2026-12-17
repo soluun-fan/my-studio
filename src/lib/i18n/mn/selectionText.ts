@@ -9,6 +9,8 @@ export const selectionText: Dictionary["selection"] = {
   piece: "Хэсэг",
   edge: "Ирмэг",
   kind: "Төрөл",
+  drawnPieces: "Зурсан хэсгүүд",
+  pieceCount: "Хэсгийн тоо",
   fabric: "Даавуу",
   size: "Хэмжээ",
   cut: "Эсгэх",

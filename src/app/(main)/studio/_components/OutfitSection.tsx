@@ -35,7 +35,7 @@ export default function OutfitSection({ edited, outfit, canAdd, onAdd, onFabric,
     <div className="p-2">
       <ul className="space-y-1 text-[12.5px]">
         <li aria-current="true" className="flex items-center gap-2 rounded-md bg-select/15 px-2 py-1.5 ring-1 ring-select/60">
-          <span className="flex-1 truncate font-medium">{kinds[garmentKind(edited)]}</span>
+          <span className="flex-1 truncate font-medium">{edited.isDrawnOnly ? t.selection.drawnPieces : kinds[garmentKind(edited)]}</span>
           <span className="text-[11px] text-ink-3">{o.editing}</span>
         </li>
         {rows.length > 0 && <li className="px-2 pt-1 text-[11px] text-ink-3">{o.under}</li>}
