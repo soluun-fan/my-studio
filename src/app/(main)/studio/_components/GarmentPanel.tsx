@@ -29,7 +29,7 @@ import FittingStatus from "./FittingStatus";
 import Garment3DToolbar from "./Garment3DToolbar";
 import FitMapPicker from "./FitMapPicker";
 import ViewerLoading from "./ViewerLoading";
-import ViewerToolStrip from "./ViewerToolStrip";
+import ViewerToolStrip from "./ViewerToolStrip"; import PieceMovePanel from "./PieceMovePanel"; import { usePieceMover } from "../_features/usePieceMover";
 import UnderGarmentPicker from "./UnderGarmentPicker";
 import PenPanel from "./PenPanel";
 import ViewerNotices from "./ViewerNotices";
@@ -85,7 +85,7 @@ export default function GarmentPanel({ spec, dye, material, mannequin, look = "s
     if (selection.isExploded) selection.toggleExploded(); if (isDetail) camera.showView("front"); live.start(); };
   const garment = !live.isOn ? scene.garment : null, savers = saved && garmentSavers(saved, dye, { pieceFabrics, pieceColours }, name, capture.fail);
   const tape = useTapeMeasure(scene.garment, scene.body, !live.isOn && !selection.isExploded);
-  const arrange = useArrangement(spec, onSpec, scene.garment, selection.selectedPiece, !live.isOn && !selection.isExploded);
+  const arrange = useArrangement(spec, onSpec, scene.garment, selection.selectedPiece, !live.isOn && !selection.isExploded), mover = usePieceMover(spec, onSpec, scene.garment, selection.selectedPiece, !live.isOn && !selection.isExploded);
   useGarmentCommands({
     live: { isOn: live.isOn, isManual: live.isManual, start: simulate, stop: live.stop, unpin: () => live.link?.unpin() }, pins: { isPinning, setIsPinning },
     pose: { isOn: isPosing, canPose, toggle: () => setWantsPose(!wantsPose) }, camera: { view: camera.view, showView: camera.showView, isDetail, toggleDetail },
@@ -135,7 +135,7 @@ export default function GarmentPanel({ spec, dye, material, mannequin, look = "s
       </ViewerNotices>
       <ViewerToolStrip view={camera.view} onView={camera.showView} isLive={live.isOn} isDetail={isDetail} onToggleDetail={toggleDetail} isExploded={selection.isExploded} onToggleExploded={selection.toggleExploded} />
       {isTop && !live.isManual && <UnderGarmentPicker value={underKind} onChange={setUnderKind} />}
-      {pen.isOn && <PenPanel pen={pen} />}
+      {pen.isOn && <PenPanel pen={pen} />}{mover.isOn && <PieceMovePanel hasPiece={mover.hasPiece} isMoved={mover.isMoved} step={mover.step} onNudge={mover.nudge} onReset={mover.reset} />}
       <FitMapPicker map={fitMap} reading={reading} isLive={live.isOn} onChange={setFitMap} />
       <EaseWindow spec={spec} mannequin={mannequin} garment={garment} body={scene.body} />{saved && <div className="contents md:hidden"><GarmentDownloads garment={saved} dye={dye} name={name} hasFailed={capture.hasFailed} isFilming={capture.isFilming} isLow={isTop} onPicture={capture.ask} onFilm={capture.film} onObj={() => savers?.obj()} /></div>}
       </div>

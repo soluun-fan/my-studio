@@ -12,7 +12,7 @@ export type StudioCommandId =
   | "tool.pen3d" | "pen.flatten"
   | "sim.toggle" | "tool.move" | "tool.pin" | "pins.remove" | "view.detail" | "view.explode" | "view.front" | "view.side" | "view.back"
   | "quality.fast" | "quality.normal" | "quality.fitting" | "piece.freeze" | "piece.deactivate" | "piece.solidify" | "piece.strengthen" | "piece.hide" | "piece.layer"
-  | "tool.foldArrange" | "tool.tack" | "garment.measure" | "garment.ease" | "tool.arrange" | "arrange.reset"
+  | "tool.foldArrange" | "tool.tack" | "garment.measure" | "garment.ease" | "tool.arrange" | "arrange.reset" | "tool.movePiece" | "piece.resetPlace"
   | "display.outlines" | "display.seams" | "display.stitches" | "display.internalLines" | "display.mesh" | "display.avatar" | "display.xray"
   // avatar
   | "tool.pose" | "pose.relaxed" | "pose.a_pose" | "pose.hands_on_hips" | "pose.crossed" | "pose.walking" | "avatar.reset"
