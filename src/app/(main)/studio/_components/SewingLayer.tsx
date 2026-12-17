@@ -42,7 +42,7 @@ export default function SewingLayer({ pattern, layout, scale, seams, tool }: Sew
           {piece.outline.map((segment, index) => {
             const from = index === 0 ? piece.start : piece.outline[index - 1].to;
             return (
-              <path key={index} d={pathOf(segmentPolyline(from, segment))} fill="none" stroke="transparent" strokeWidth={GRAB_PX / scale}
+              <path key={index} d={pathOf(segmentPolyline(from, segment))} fill="none" stroke="transparent" strokeWidth={GRAB_PX / scale} data-sew-piece={piece.id} data-sew-edge={index}
                 className="cursor-crosshair hover:[stroke:var(--accent)] hover:[stroke-opacity:0.35]"
                 onPointerDown={(event) => {
                   const frame = event.currentTarget.getScreenCTM();

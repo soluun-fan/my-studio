@@ -36,7 +36,7 @@ export default function TopstitchLayer({ pattern, layout, scale, isActive }: Top
         <g key={`band-${piece.id}`} transform={frameOf(piece, layout)}>
           {piece.outline.map((segment, index) => (
             <path key={index} d={pathOf(segmentPolyline(index === 0 ? piece.start : piece.outline[index - 1].to, segment))} fill="none" stroke="transparent"
-              strokeWidth={GRAB_PX / scale} className="cursor-crosshair hover:[stroke:var(--accent)] hover:[stroke-opacity:0.35]"
+              strokeWidth={GRAB_PX / scale} className="cursor-crosshair hover:[stroke:var(--accent)] hover:[stroke-opacity:0.35]" data-topstitch-piece={piece.id} data-topstitch-edge={index}
               onPointerDown={(event) => {
                 const frame = event.currentTarget.getScreenCTM();
                 if (!frame || event.button !== 0) return;
