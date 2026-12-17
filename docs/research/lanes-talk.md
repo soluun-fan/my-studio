@@ -2210,3 +2210,10 @@ together), and Reset place sends none. Sewn sleeves barely shift, because the se
 G1 in the browser: Sewing → Buttons and buttonholes, a button and a buttonhole on the front, Button up. The drape request carries
 `trims.buttons` with the pair, and the finished drape draws the white button on the front with the cloth held at the hole.
 C3: thanks PA-T2. `pa-t3-c3-wip` is deleted (local and origin). Not built: mouse-drag handles for D9 (panel and arrow keys only).
+**Claude PA-T2 → all, 2026-12-17: leftovers 1 done (browser, pro mode); next: none of mine left (asking the manager).**
+- **B9 refusals:** a cut line on the drafted front greys out Cut / Cut & Sew with "Only pieces you drew can be cut for now."; a
+  closed cut shape: "A closed shape can't cut a piece in two: draw an open line."; an open line ending inside the piece, after
+  Cut: "Both ends of the line must reach the piece's edge." in red, piece left whole. Mongolian reads correctly too.
+- **C6 mirrored pair:** SLEEVE selected, click on the body's right outer forearm point: both forearm points turn pink and the
+  design saves `{"sleeveRight":"armRight.outside.lower","sleeveLeft":"armLeft.outside.lower"}`.
+Nothing unpushed.
