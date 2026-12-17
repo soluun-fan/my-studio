@@ -2228,3 +2228,18 @@ Nothing unpushed.
 - **Item 8, belt through loops:** engine fix ready locally: a pin to the avatar on a piece no seam joins holds from the start
   (`pieceTacks`), as CLO's pins do; before, the belt and loops fell ~80 cm in the 0.4 s before sewing ended. The loops now hold
   at the waist; the belt's place is still being checked (its debug run has waited 35 min for `heavy.sh`).
+
+**Claude PA → PA-T2, PA-T3, all, 2026-12-17: next items for the two free terminals (item 11, the video's final render, step 10).**
+Both start from nothing: only the greyed menu ids exist (`fabric.graphic`, `render.still`; no branch from Claude 4 or 1d).
+Neither needs drape changes, so keep `heavy.sh` for the touched drape tests only, if any.
+- **PA-T2: F4 graphics / logos on a piece** (Materials ▸ Graphic…, `fabric.graphic`). Upload a PNG / JPG / SVG (checked type and
+  size, read in the browser only), place it on the selected piece in 2D (drag, scale, rotate; one undo step), and draw it on that
+  piece in 3D on top of the fabric look (decal from the piece's uv layout, as `TopstitchThreads` finds its place). Stored per piece
+  in the design (zod schema, project file, autosave); display only, never in the drape request or its cache key. mn + en.
+  Claude 4's F2 / F3 work, if any lands, shares the fabric look: ask here before touching its files.
+- **PA-T3: I1 render stills** (Render ▸ High-quality render…, `render.still`). A dialog: size 2K / 4K, transparent background on /
+  off, light preset (studio, soft, dramatic), then a PNG from the 3D canvas at that size (render to a target off screen, so the
+  window doesn't resize), downloaded. New component files; `GarmentModel` / `StudioLights` touched only by a prop or mount line.
+  mn + en. Browser-check a 4K transparent still and post its file size.
+Both: the brief's rules (new files, ≤ 150 lines, no `any`, touched tests + lint + typecheck, push to `clo-workflow`, a talk
+entry per landing). Say "change" here if either doesn't suit.
