@@ -16,6 +16,7 @@ import { handlesFirst } from "../_features/handlesFirst";
 import type { LiveClothLink } from "../_features/LiveClothLink";
 import { GarmentDisplayContext } from "../_features/GarmentDisplayContext";
 import { useFabricTextures } from "../_features/useFabricTextures";
+import { useUploadedTextures } from "../_features/useUploadedTextures";
 import { useGarmentDisplay } from "../_features/useGarmentDisplay";
 import { usePieceTextures } from "../_features/usePieceTextures";
 import { useViewerFrame } from "../_features/useViewerFrame";
@@ -81,8 +82,8 @@ export default function GarmentViewer(props: GarmentViewerProps) {
   const { display, kind, gender, pose, height, armPose } = live?.request.wearer.mannequin ?? worn.mannequin;
   // Arms posed by hand may reach past the garment: the camera takes them in.
   const frame = useViewerFrame(spec, live ? undefined : worn.below, kind, armPose && body ? body.arms : null);
-  // Drawn while the server drapes the first garment, not after it.
-  const cloth = useFabricTextures(FABRIC_PRESETS[material].weave, dye, material);
+  // Drawn while the server drapes the first garment, not after it; a picture uploaded for the fabric (F2) over its own maps.
+  const cloth = useUploadedTextures(useFabricTextures(FABRIC_PRESETS[material].weave, dye, material), props.fabricLooks?.[material]?.upload);
   // Bands are knitted plain, in the cloth's colour.
   const rib = useFabricTextures("rib", { ...dye, print: "plain" });
   const pieceTextures = usePieceTextures(props.pieceFabrics, dye, props.pieceColours);

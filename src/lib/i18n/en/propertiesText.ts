@@ -55,6 +55,13 @@ export const propertiesText = {
   look: "Look (render only)",
   lookHint: "Changes only how the cloth looks, never how it hangs.",
   lookNames: { relief: "Relief (surface shading)", sheen: "Sheen", roughness: "Roughness", scale: "Texture scale (×)" },
+  upload: {
+    pick: "Upload texture…", replace: "Replace…", remove: "Remove texture", reading: "Reading the picture…",
+    hint: "A photo or scan of the fabric, or a print: drawn on the cloth in place of the weave's colour.",
+    failed: "This file could not be read as a picture. Try a JPEG, PNG or WebP.",
+    width: "Repeat width (mm)", widthHint: "How wide one copy of the picture is on the cloth; its height follows.",
+    relief: "Relief from the picture", reliefHint: "Light parts stand up and dark parts sink, as yarn crests and gaps do.", alt: "Uploaded texture",
+  },
   names: {
     gsm: "Weight (g/m²)",
     bendingLengthCm: "Bending length (cm)",

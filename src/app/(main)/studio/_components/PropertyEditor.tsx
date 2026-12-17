@@ -5,7 +5,7 @@ import { FABRIC_TUNING_RANGES } from "@/lib/cloth/fabricTuningRanges";
 import { useDictionary } from "@/lib/i18n/useDictionary";
 import type { PieceFabrics } from "@/types/drape";
 import { fabricLookOfPreset } from "@/lib/cloth/fabricLookOfPreset";
-import type { FabricDye, FabricId, FabricLook, FabricLooks, FabricPhysics, FabricTuning } from "@/types/fabric";
+import type { FabricDye, FabricId, FabricLook, FabricLooks, FabricPhysics, FabricTuning, FabricUpload } from "@/types/fabric";
 import type { GarmentSpec, PieceId } from "@/types/pattern";
 import type { MannequinSettings } from "@/types/garment3d";
 import { usePieceEdgeNames } from "../_features/usePieceEdgeNames";
@@ -20,6 +20,7 @@ import FabricContactSection from "./FabricContactSection";
 import FabricLibrary from "./FabricLibrary";
 import FabricLookSection from "./FabricLookSection";
 import FabricSwatch from "./FabricSwatch";
+import FabricUploadField from "./FabricUploadField";
 import PieceFabricSection from "./PieceFabricSection";
 
 type PropertyEditorProps = {
@@ -30,7 +31,7 @@ type PropertyEditorProps = {
   material: FabricId; dye: FabricDye; tuning?: FabricTuning;
   onMaterial: (material: FabricId) => void; onProperty: (key: keyof FabricTuning, value: number) => void; onReset: () => void;
   /** Each fabric's look set by hand (render only), changed for the fabric shown. */
-  looks: { all: FabricLooks; onChange: (key: keyof FabricLook, value: number) => void; onReset: () => void };
+  looks: { all: FabricLooks; onChange: (key: keyof FabricLook, value: number) => void; onReset: () => void; onUpload: (upload: FabricUpload | undefined) => void };
   /** The selected piece (drafted or drawn, `drawn` names the latter), the pieces cut from other fabrics, and each piece's layer. */
   pieces: {
     selected: ClothPieceId | null; drawn?: FreePiece[]; fabrics?: PieceFabrics; onFabric: (piece: PieceId, fabric: FabricId | null) => void;
@@ -98,6 +99,7 @@ export default function PropertyEditor({ browser, selection, material, dye, tuni
             <p className="text-[11px] text-ink-3">{p.preset}</p>
             <FabricLibrary value={material} dye={dye} onChange={onMaterial} />
           </div>
+          <FabricUploadField upload={looks.all[material]?.upload} onUpload={looks.onUpload} />
         </div>
       </PanelSection>
       {/* The fabric's physics, contact and render look: for those who tune cloth, folded away until asked for. */}
