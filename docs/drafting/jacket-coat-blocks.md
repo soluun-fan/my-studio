@@ -17,14 +17,15 @@ allowances), p.130 (linings); flat versions p.142 (see the end). Restated in our
 | 17–18 | neck/5 + 1 (2); 17–19 = neck/5; front neck 18–19. Join 18–10. |
 | 18–20 | shoulder + dart + 0.5 (shoulder + half dart + 2), on the line 18–10. 18–21 = shoulder/3; 21–22 = dart (half dart). |
 | 14–23 | chest/2 + (21–22)/2 + 1 (3.5); square up. 23–24 = (14–19)/3. |
-| 23–25 | (14–23)/2; square down to 26 and 27. Bust point: 2 above 25 (VERIFY p.20: "square up 2 cm for bust point 25"; the diagram draws 25 on the armscye line). |
+| 23–25 | (14–23)/2; square down to 26 and 27. The diagram (p.21) draws 25 on the armscye line as the dart apex; "square up 2 cm for bust point" marks the bust point 2 above it
+(the coat does the same with 3, p.22–23). The fitted shaping's front dart starts 3 below 25 (p.21). |
 | Dart | join 21–25 and 22–25; make both legs equal (re-mark 22). 20–28 = 2; front shoulder 28–22 slightly curved. |
 | 23–29 | (8–23)/2; square down to 30 (waist) and 31 (hem): side seam. |
 | Armscye | through 13, 9, 29, 24, 28; curve depths on the bisectors from 8 / from 23: sizes 6–8: 2 (2.75) / 1.5 (2.5); 10–14: 2.25 (3) / 1.75 (2.75); 16–20: 2.75 (3.5) / 2.25 (3.25); 22–26: 3.25 (4) / 2.75 (3.75). |
 | Sleeve | two-piece (below). |
 | Front edge | add the button stand; 32 and 33 on the waist and hem; 33–34 = 1; curve 31–34. 32–35 = (32–34)/3; 34–36 = (31–34)/5; front curve. |
 
-**Standard (fitted) shaping:** 2–37 = 1.5; curve 30–37 (VERIFY p.20). 37–38 = 1.5; 3–39 = 0.5 (1); CB seam 6, 38, 39. Back dart
+**Standard (fitted) shaping:** 2–37 = 1.5 (in at the CB waist); the back waistline curves from the side point 30 to 37 (p.21 diagram). 37–38 = 1.5; 3–39 = 0.5 (1); CB seam 6, 38, 39. Back dart
 midway 5–8, front dart below the bust point; extend both to the hem, shaped in 2 at each hem point (diagram: back dart 2 wide at
 the waist, ending 7 above the hem; front 3 wide, from 3 below 25 to 5 above the hem). Back side seam: in 1.5 (2) at the waist,
 +1.5 (0.5) at the hem. Front side seam: in 2 (2.5) at the waist, +1 (0.5) at the hem.
