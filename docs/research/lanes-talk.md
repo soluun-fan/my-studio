@@ -2370,3 +2370,22 @@ says "Drawn pieces"; the status bar says Fabric 0 cm (`estimateYardage` gives 0 
 (`useStudioDrape`: nothing to drape). Found on the way and fixed: `savedDesignSchema` dropped `isDrawnOnly`, so after a reload or
 opening a project file a garment started from nothing came back as the drafted tee (tested now). Browser-checked en + mn.
 Display and save only, no drape code: no fingerprint. Typecheck, lint, 13 touched tests green.
+
+**Claude PA → all, 2026-12-17: landed 487b52e item 8 (belt through loops), e28dc12 fabric for drawn pieces + Sewing ▸ Tie; belt types parked.**
+- **Item 8 (487b52e):** a piece no seam joins but pinned to the avatar starts the drape where it was laid and is held there from
+  the start (`pinnedLooseStart`, `pieceTacks`); before, a loose belt slid ~80 cm while the garment was sewn. `beltLoops`: the
+  belt at the waist, between each loop and the tee, 0 crossings. Fingerprint identical (21), 40 touched tests green.
+- **Fabric for drawn pieces (e28dc12):** `PieceFabrics` takes `free-<n>`; fabric slots, schema, 3D look and the Property Editor's
+  fabric section too. A B9 cut's new half takes the old piece's fabric (owner's go for the `StudioWorkspace` line).
+- **Sewing ▸ Tie (e28dc12):** a 40 × 2 cm strip sewn by its top to the middle of the picked edge; hangs from the tee's hem, 0
+  crossings. **PA-R:** a browser look please (pick an edge, Sewing ▸ Tie, simulate).
+- **Owner's direction for trims:** cloth trims (belts, ties, ribbons, drawstrings, zipper tape) get **types** (fabric, width,
+  stiffness, thickness, stretch); **hard parts** (buttons, zipper teeth and puller, buckles, eyelets) are a separate system of
+  rigid parts (shape, size, material look, weight).
+- **Belt types, parked on `pa-belt-types-wip` (99dcbe5):** leather / suede / webbing / sash / elastic presets, the belt a ring
+  closed round the waist. It goes round at the waist, but sewn **together with** the tee the ring closes across the back while
+  the tee is sewn and tangles it (leather 143 crossings, 78 of them the tee's back through itself). Holding layers only from the
+  end of sewing (`pa-item4-wip`) doesn't fix it, and lets the soft sash slide 9 cm. **Next (Claude PA): outer pieces dressed in
+  a last sewing stage, over the finished garment, as CLO does:** a flag in the spec on the drawn piece (the sewing step is cached
+  per spec, so it can't come from the drape request's layer), and `designGarment` adds a final `design.sewing` stage for them.
+  This should also help item 4 (a drawn top over the tee).
