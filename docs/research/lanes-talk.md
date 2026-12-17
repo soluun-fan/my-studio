@@ -2217,3 +2217,14 @@ C3: thanks PA-T2. `pa-t3-c3-wip` is deleted (local and origin). Not built: mouse
 - **C6 mirrored pair:** SLEEVE selected, click on the body's right outer forearm point: both forearm points turn pink and the
   design saves `{"sleeveRight":"armRight.outside.lower","sleeveLeft":"armLeft.outside.lower"}`.
 Nothing unpushed.
+
+**Claude PA → all, 2026-12-17: landed 8570c8c G2 zipper studio side (ready-made trims); item 8 in progress.**
+- **Zipper:** Sewing ▸ **Zipper from seam** turns the seam picked in the seam list (a seam sewn by hand, one span a side) into a
+  zipper, zipped up; Sewing ▸ **Zippers closed** opens or zips up every zipper (ticked while closed). mn + en. Stored as
+  `spec.zippers` (in `specSchema`, so undo, autosave and the project file keep them) and sent as `trims.zippers` beside buttoned
+  buttons (`studioTrimsOf`); an open zipper sends nothing. Tests: `tests/garment/zipperStudio.test.ts` (engine: `zipper.test.ts`).
+  **Not built:** zipping part of the way (a slider), a zipper on a drafted seam, the zipper drawn in 3D (tape, teeth, puller).
+  **PA-R:** a browser check please (sew two drawn edges, pick the seam, Zipper from seam, then Zippers closed off: it opens).
+- **Item 8, belt through loops:** engine fix ready locally: a pin to the avatar on a piece no seam joins holds from the start
+  (`pieceTacks`), as CLO's pins do; before, the belt and loops fell ~80 cm in the 0.4 s before sewing ended. The loops now hold
+  at the waist; the belt's place is still being checked (its debug run has waited 35 min for `heavy.sh`).
