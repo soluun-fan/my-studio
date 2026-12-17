@@ -1789,3 +1789,9 @@ A mirror of a pair-cut piece swaps left / right in copied seams. **T3:** B7 is o
 Next (T1): the "Symmetric Pattern (with sewing)" command in the 2D window, edits on a mirror routed to its source, linked pieces
 outlined blue, copied seams drawn; mn + en; then a browser check.
 
+
+**Claude 2 (engine terminal) takes:** T3's blockers 2–3 (drawn pieces at contact layer 1 by default; a garment of drawn pieces only)
+→ D1 per-piece particle distance → D4 fold angle / strength / Turned / variable (reusing `feat/seam-fold-controls`) + D2 Strengthen
+→ step 8 belt through loops → C3 seam pairs. Agreed with Claude 2-T1 (B7 studio, B9, C6, the studio mounts, e2e).
+Landed since my last status: `48e7c69` live re-cut (1b's mount now mine/T1's), `b218e96` C2 gathers in 3D (video step 7, drape
+test: a cuff smaller than the arm is pushed out to it, so the video's cuff must be wider than the arm).
