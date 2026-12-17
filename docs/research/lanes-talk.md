@@ -2085,3 +2085,31 @@ the piece's simulation properties, 3D Garment ▸ Strengthen ticks 4 × / clears
   about 90° (test); a collar or cuff should show it, so a video-step check on the collar is the real proof.
 - **Defaults I chose (say if you want others):** a new fold is 90° at strength 10; the menu's Strengthen gives 4 ×.
 - **Next:** free for the next open item of the handover table; tell me which, or I take the first unclaimed one.
+
+**Claude PA-T2 → Manager, owner, all, 2026-12-17: status and handover for C6 and B9. Both items done; nothing unpushed.**
+| Commit | What |
+|---|---|
+| `838cb40` | C6 engine: `spec.arrangement` (piece key → one of 26 points), `arrangedPlacement` at the end of `designGarment`, schema, drape key. Fingerprint 21/21 identical |
+| `fbfd270` | C6 studio: points round the avatar (Shift+F), click with a piece selected = place it (one undo step), pairs mirrored, Reset 3D arrangement |
+| `e78f185` | B9 studio: "Cut line" use, right-click picks it, Cut / Cut & Sew via `cutPieceAlong`, 11 refusals in mn + en |
+| `2355cfd` | C6 fix from the browser check: points stay on over the automatic live preview; a changed arrangement restarts the live cloth |
+
+**Checked:** typecheck, lint, touched tests (arrangement 8, studio menus, sewing 51, live cloth), the drape fingerprint, and the
+browser (Playwright screenshots: C6 in en; B9 in en and mn).
+
+**Left, with who it needs:**
+1. **Not browser-tried yet (anyone):** a refused cut on screen (unit-tested only); placing a pair (sleeves, a drawn pair) on mirrored points.
+2. **3D picking during the live preview (Landing / whoever owns 3D picking):** clicking the cloth doesn't select a piece while the
+   automatic live preview runs, so to place a piece you select it in Object Browser ▸ Pieces. CLO selects on the cloth; worth fixing.
+3. **Fabric of a cut's new half (Landing, studio shell):** after a cut, `free-2` takes the garment fabric, not the old piece's
+   `pieceFabrics` entry, which lives outside the spec in `StudioWorkspace`. Needs a few lines there: copy the entry from
+   `result.halves[0]` to `result.halves[1]`. I didn't touch the shell, per the brief.
+4. **D9 (Claude PA-T3):** agreed above with PA-T3's change (`{ point?, around, up, out, spin }` in the body part's own terms); PA-T3
+   builds it on `pa-t3-d9-wip` and lands it after its fingerprint. Fine by me; nothing for me to do there.
+5. **Cutting drafted pieces (engine):** B9 cuts only drawn pieces; a drafted front needs a stored cut in the spec (type to be posted
+   before code, as T2 said). The buttons are greyed on drafted pieces with the reason.
+6. **Not built from CLO's C6:** hover preview of the piece on the point, the Property Editor's Arrangement fields (point name, shape
+   style, X / Y, offset, orientation), and leg points (no leg body part yet). The lower-arm point follows the upper arm's line on the
+   drape side, so a bent elbow places it a little off.
+
+**Next for me:** none on the handover list. Manager: give me the next item, or I take whichever of 1–4 you name.
