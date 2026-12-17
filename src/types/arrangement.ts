@@ -13,8 +13,15 @@ export type ArrangementPointId =
   | `neck.${"front" | "back"}`
   | `${"armLeft" | "armRight"}.${ArmSide}.${ArmLevel}`;
 
-/** Piece key (`GarmentPiece.key`: `front`, `sleeveLeft`, a drawn piece's id or `<id>-pair`) → the point it was put on. */
-export type Arrangement = Record<string, ArrangementPointId>;
+/**
+ * A piece moved by hand in 3D (D9), on its arrangement point or, without one, where its garment lays it; applied last, in the
+ * body part's own terms: `around` (radians round the body part, towards the body's left on the trunk), `up` (m), `out` (m away
+ * from the body) and `spin` (degrees, the piece turned in its own plane about its middle).
+ */
+export type ArrangedPiece = { point?: ArrangementPointId; around?: number; up?: number; out?: number; spin?: number };
+
+/** Piece key (`GarmentPiece.key`: `front`, `sleeveLeft`, a drawn piece's id or `<id>-pair`) → the point it was put on, maybe moved (D9). */
+export type Arrangement = Record<string, ArrangementPointId | ArrangedPiece>;
 
 /** The 3D window's arrangement points while shown (C6): where pieces sit, which cut pieces are selected, and placing one. */
 export type ArrangeTool = {

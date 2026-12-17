@@ -23,6 +23,8 @@ export type Placement = {
   layer?: number;
   /** The piece lies crosswise on its body part: pattern x runs down it and y round it (a sleeve cut in one with the body). */
   isCrosswise?: true;
+  /** Moved by hand in 3D (D9): this much further out from the body (m), and turned this much in its own plane (radians). */
+  out?: number; spin?: number;
 };
 
 /** One cut piece of cloth. Two sleeves are two pieces of the same pattern piece. */

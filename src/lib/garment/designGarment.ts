@@ -13,6 +13,8 @@ import { skirtDesign } from "./skirtDesign";
 import { topDesign } from "./topDesign";
 import { ruffleTopDesign } from "./ruffleTopDesign";
 import { arrangedPlacement } from "./arrangedPlacement";
+import { arrangedPointOf } from "./arrangedPointOf";
+import { movedPlacement } from "./movedPlacement";
 
 /**
  * How the drafted pattern is cut, sewn and put on the mannequin, with the pieces drawn by hand added (`freeGarmentPieces`). A new
@@ -23,7 +25,13 @@ export function designGarment(spec: GarmentSpec, pattern: DraftedPattern, manneq
   const design = withLineFolds(sewnDesign(spec, pattern, mannequin, construction), spec.internalLines, pattern, spec.freePieces && linkedFreePieces(spec.freePieces));
   const points = spec.arrangement;
   if (!points) return design;
-  return { ...design, pieces: design.pieces.map((piece) => (points[piece.key] ? { ...piece, placement: arrangedPlacement(points[piece.key], piece, mannequin) } : piece)) };
+  return { ...design, pieces: design.pieces.map((piece) => {
+    const value = points[piece.key], point = arrangedPointOf(value);
+    if (!value) return piece;
+    // On its point if it has one, else where its garment lays it; then the hand moves (D9).
+    const placed = point ? arrangedPlacement(point, piece, mannequin) : piece.placement;
+    return { ...piece, placement: typeof value === "string" ? placed : movedPlacement(placed, value) };
+  }) };
 }
 
 function sewnDesign(spec: GarmentSpec, pattern: DraftedPattern, mannequin: Mannequin, construction?: "ruffle"): GarmentDesign {

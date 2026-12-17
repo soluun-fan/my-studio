@@ -9,4 +9,10 @@ export const arrangementText: Dictionary["arrangement"] = {
   parts: { trunk: "Их бие", neck: "Хүзүү", armLeft: "Зүүн гар", armRight: "Баруун гар" },
   sides: { front: "урд тал", back: "ар тал", left: "зүүн тал", right: "баруун тал", outside: "гадна тал" },
   levels: { chest: "цээж", waist: "бэлхүүс", hip: "ташаа", upper: "мөрөөс тохой", lower: "тохойноос бугуй" },
+  /** Эсгүүрийг 3D-д гараар зөөх (D9). */
+  move: {
+    title: "Эсгүүр зөөх", pickFirst: "Зөөх эсгүүрээ 3D-д сонгоно уу.", hint: "Сумтай товчоор зөөнө · Shift+сумаар эргүүлж, холдуулна",
+    left: "Баруун тийш тойруулах", right: "Зүүн тийш тойруулах", up: "Дээш", down: "Доош", out: "Холдуулах", in: "Ойртуулах",
+    spinLeft: "Цагийн зүүний эсрэг эргүүлэх", spinRight: "Цагийн зүүгээр эргүүлэх", reset: "Байрлалыг буцаах",
+  },
 };

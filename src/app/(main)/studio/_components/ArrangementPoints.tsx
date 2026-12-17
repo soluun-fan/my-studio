@@ -3,6 +3,7 @@ import { arrangementSpots } from "@/lib/garment/arrangementSpots";
 import { fillTemplate } from "@/lib/i18n/fillTemplate";
 import { useDictionary } from "@/lib/i18n/useDictionary";
 import type { ArrangeTool, ArrangementPointId } from "@/types/arrangement";
+import { arrangedPointOf } from "@/lib/garment/arrangedPointOf";
 import type { Dictionary } from "@/types/i18n";
 import type { MannequinMesh } from "@/types/mannequin";
 import TapeLabel from "./TapeLabel";
@@ -26,7 +27,7 @@ export default function ArrangementPoints({ arrange, body }: { arrange: ArrangeT
   const t = useDictionary().arrangement;
   const spots = useMemo(() => arrangementSpots(body), [body]);
   const [hovered, setHovered] = useState<ArrangementPointId | null>(null);
-  const taken = new Set(arrange.selectedKeys.map((key) => arrange.placed[key]));
+  const taken = new Set(arrange.selectedKeys.map((key) => arrangedPointOf(arrange.placed[key])));
   const shown = spots.find(({ id }) => id === hovered);
   return (
     <group>
