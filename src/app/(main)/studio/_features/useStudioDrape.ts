@@ -25,7 +25,8 @@ type Drape = { spec: GarmentSpec; fabric: FabricId; mannequin: MannequinSettings
  * `free.askFine` (Fine drape). `saved` is the garment the Save menu writes: the server's, or in free mode the live cloth once still.
  */
 export function useStudioDrape({ spec, fabric, mannequin, construction, under, tuning, pieceFabrics, pieceContacts, outfit }: Drape) {
-  const isLiveAllowed = !under && !outfit?.length;
+  // Started from nothing with no piece drawn yet: nothing to drape, so no live preview.
+  const isLiveAllowed = !under && !outfit?.length && !(spec.isDrawnOnly && !spec.freePieces?.length);
   const { freeMode, quality } = useStudioSettings(), isFree = freeMode && isLiveAllowed;
   // Normal quality is left out of both requests, so every drape at normal is asked and kept exactly as before (D1).
   const asked = quality === "normal" ? undefined : quality;

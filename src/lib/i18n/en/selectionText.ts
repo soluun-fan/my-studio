@@ -7,6 +7,8 @@ export const selectionText = {
   piece: "Piece",
   edge: "Edge",
   kind: "Kind",
+  drawnPieces: "Drawn pieces",
+  pieceCount: "Pieces",
   fabric: "Fabric",
   size: "Size",
   cut: "Cut",

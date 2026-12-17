@@ -47,3 +47,20 @@ describe("start from nothing", () => {
     expect(applyGarmentKind(VIDEO_TOP, "tee")).toBe(VIDEO_TOP);
   });
 });
+
+describe("started from nothing, before any piece is drawn", async () => {
+  const { estimateYardage } = await import("@/lib/pattern/estimateYardage");
+  const { DEFAULT_SPEC } = await import("@/lib/constants");
+  it("needs no fabric", () => {
+    const empty = estimateYardage(draftPattern({ ...DEFAULT_SPEC, isDrawnOnly: true }));
+    expect([empty.lengthCm, empty.meters, empty.yards]).toEqual([0, 0, 0]);
+  });
+});
+
+describe("a garment started from nothing is saved as such", async () => {
+  const { DEFAULT_SPEC } = await import("@/lib/constants");
+  const { savedDesignSchema } = await import("@/app/(main)/studio/_features/savedDesignSchema");
+  it("survives autosave and the project file", () => {
+    expect(savedDesignSchema.parse({ spec: { ...DEFAULT_SPEC, isDrawnOnly: true }, fabricHex: null }).spec.isDrawnOnly).toBe(true);
+  });
+});

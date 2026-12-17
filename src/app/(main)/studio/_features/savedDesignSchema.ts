@@ -47,6 +47,7 @@ export const savedDesignSchema = z.object({
     pieceParticles: pieceParticlesSchema.optional().catch(undefined),
     outlineEdits: outlineEditsSchema.optional().catch(undefined),
     freePieces: freePiecesSchema.optional().catch(undefined),
+    isDrawnOnly: z.boolean().optional().catch(undefined),
     seams: seamEditsSchema.optional().catch(undefined),
     internalLines: internalLinesSchema.optional().catch(undefined),
     arrangement: arrangementSchema.optional().catch(undefined),
