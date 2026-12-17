@@ -6,6 +6,7 @@ import type { homeText } from "@/lib/i18n/en/homeText";
 import type { libraryText } from "@/lib/i18n/en/libraryText";
 import type { markerText } from "@/lib/i18n/en/markerText";
 import type { menuText } from "@/lib/i18n/en/menuText";
+import type { legPosingText } from "@/lib/i18n/en/legPosingText";
 import type { posingText } from "@/lib/i18n/en/posingText";
 import type { projectText } from "@/lib/i18n/en/projectText";
 import type { propertiesText } from "@/lib/i18n/en/propertiesText";
@@ -50,6 +51,7 @@ export type Dictionary = {
   properties: typeof propertiesText;
   toolbar: typeof toolbarText;
   posing: typeof posingText;
+  legPosing: typeof legPosingText;
   history: typeof historyText;
   project: typeof projectText;
   menus: typeof menuText;
