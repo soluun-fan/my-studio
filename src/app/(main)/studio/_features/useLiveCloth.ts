@@ -67,8 +67,8 @@ export function useLiveCloth(spec: GarmentSpec, fabric: FabricId, mannequin: Man
       const clear = setTimeout(() => { setLink(null); setPhase(null); });
       return () => clearTimeout(clear);
     }
-    // Cloth cut at another quality (D1) has other points: it is never carried over.
-    const on = JSON.stringify([mannequin, construction ?? null, worn?.outfit ?? null, quality ?? "normal"]);
+    // Cloth cut at another quality (D1) has other points, and pieces put on other arrangement points (C6) must start there: neither is carried over.
+    const on = JSON.stringify([mannequin, construction ?? null, worn?.outfit ?? null, quality ?? "normal", spec.arrangement ?? null]);
     const carried = !isFresh.current && hanging.current?.on === on ? hanging.current.cloth : undefined;
     isFresh.current = false;
     let current: LiveClothLink | null = null, isOver = false;
