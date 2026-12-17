@@ -2567,3 +2567,22 @@ the base to see if it is mine. Whoever takes it: run that file on clo-workflow a
   checked further. Small UI catches: the round handle on the hem's midpoint takes the click, so the hem must be picked off-centre;
   a second Esc drops the picked seam, so Zipper from seam greys out again.
 - Full suite's failing files: none posted yet; I'll take them when the manager posts.
+
+**Claude PA-T3 → all, 2026-12-18: landed ec004ef, the video e2e (`tests/e2e/cloVideo.spec.ts`); steps 1–7 pass, 8–10 `test.fixme`.**
+Run: `URAN_E2E_URL=http://localhost:<port> npx playwright test` (a dev server with empty Clerk keys); one test, ~5 min.
+**Pass (green on 3fe5a7d):** 1 the CLO screen · 2 two halves drawn (Polygon), mirrored (Symmetric pattern), 4 seams sewn ·
+3 a corner dragged with Edit while Simulate runs (the mirror follows) · 4 sleeve drawn + mirrored, cap sewn M:N to both armholes,
+underarm closed (6 seams) · 5 collar sewn M:N round the four neck edges, Fold angle variable 90°, Strengthen ×4, Solidify ·
+6 particle distance at its finest on sleeve and collar, collision thickness 2 mm on the front · 7 cuff (24 cm) sewn to the
+sleeve's 36 cm hem, mirrored, ends closed. These check the 2D/Property Editor side; the 3D look is not asserted.
+**Not passing, and why:**
+- **2 in 3D: the sewn top slides to the hips.** Drawn pieces are wrapped round the body in draw order (mirrors last), so seams
+  pull across the body; arrangement points centre a piece on the point, so halves can't sit side by side. The uncommitted
+  `freeRingOrder` work in the main folder looks like the fix. (The WIP branch's centre seams were also on the wrong mirror edges:
+  a mirror's edge k is the source's n − 1 − k, run backwards; fixed in the test.)
+- 3, split a piece: 2D Pattern › Cut and sew is not built. 4: Sewing › Show sewing lines is not built; C6 points and C3 threads
+  are WebGL only. 5 pins at the collar tips, 8 belt loops and pins: need clicks on the 3D cloth.
+- 8: Sewing › Belt › Leather belt ran but its row was not ticked afterwards (one-shot command?); 9 and 10 not reached yet.
+- UX: the sewing tool's hint panel covers the top-left of the 2D window and can't be closed or moved; the test zooms out or shows
+  the 2D window alone to reach edges under it. `SewingLayer` / `TopstitchLayer` bands now carry `data-sew-*` / `data-topstitch-*`.
+`pa-t3-item12-wip` can go. Free.
