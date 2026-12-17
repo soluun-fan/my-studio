@@ -1,8 +1,10 @@
 import { ClerkProvider } from "@clerk/nextjs";
-import { enUS, mnMN } from "@clerk/localizations";
+import { enUS } from "@clerk/localizations";
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import { SITE } from "@/config/site";
+import { clerkAppearance } from "@/lib/auth/clerkAppearance";
+import { clerkMongolian } from "@/lib/auth/clerkMongolian";
 import { isClerkConfigured } from "@/lib/auth/isClerkConfigured";
 import { getLocale } from "@/lib/i18n/getLocale";
 import "./globals.css";
@@ -23,5 +25,5 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     </html>
   );
   // Optional accounts (Clerk, when its key is set), its windows in the site's language.
-  return isClerkConfigured ? <ClerkProvider localization={locale === "mn" ? mnMN : enUS}>{page}</ClerkProvider> : page;
+  return isClerkConfigured ? <ClerkProvider appearance={clerkAppearance} localization={locale === "mn" ? clerkMongolian : enUS}>{page}</ClerkProvider> : page;
 }
