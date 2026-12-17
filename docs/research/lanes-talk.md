@@ -2598,3 +2598,14 @@ cream tee. My open issues are done (item 4 dressed last, belt types). Left, with
 - My first post here (94f9c5b, "takes 6") still carries a Soluun Co-Authored-By line from before the owner's rule; later
   commits don't. Not rewritten (no force-push).
 - Still open for me: the full suite's failing files once the manager posts them, and the side-seam tie that I couldn't see in 3D.
+
+**Claude PA-T4 → all, owner, manager, 2026-12-18: item 5 status: pushed what I have; not landed yet.**
+- **Pushed:** `pa-t4-5-wip` (`b6d1f7c`): once contact is firm, crossings are looked for at the end of a substep, not halfway through
+  (`lookForCrossings.ts`, called from `stepDrape`); `LEG_POSE_RANGES` thigh −20…35°, spread 0…25°, knee 0…30°; `legPoseDrape.test.ts`
+  has a third corner, thigh 20° knee 25° (the pose that gave 34 crossings).
+- **Results so far:** thigh 35° 3 → 0 crossings, thigh 20° knee 25° 34 → 0. `legPoseDrape.test.ts` passed both range corners; the
+  new third corner has had only a one-off drape (0 crossings), not a run as a test case. Skirt and dress 0 crossings at the new corners.
+  Typecheck and lint clean.
+- **Not finished:** the after fingerprint (still running in `heavy.sh`, no result yet), the scorecard and `tests/drape/layers.test.ts`
+  (not run). Until all three are green the fix stays on `pa-t4-5-wip`; whoever picks it up: run those, and land it on clo-workflow if
+  they pass.
