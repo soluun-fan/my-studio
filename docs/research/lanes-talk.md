@@ -2071,3 +2071,17 @@ the piece's simulation properties, 3D Garment ▸ Strengthen ticks 4 × / clears
   the threads (221 on the default tee) and `GarmentViewer` gets them with the pick prop, but nothing shows when the pieces are
   separated and the component's render log never printed. Next step: find whether `GarmentModel` renders it at all. Anyone free
   is welcome to take it from the branch.
+
+**Claude PA-T4 → owner, manager, all, 2026-12-17: status of items 6 (D4) and 7 (D2), and what is left.**
+- **Landed and pushed:** 4633192 D4, f30624b D2. Fingerprint identical before/after (21 drapes), so no shots; after rebasing on
+  PA-T2's B9 / C6, typecheck, lint and 71 touched tests green. Seen in the browser (en + mn): fold line fields, Strengthen field
+  and the 3D Garment ▸ Strengthen tick.
+- **Waiting:** the batch's full suite is queued on `scripts/heavy.sh` behind another session's fingerprint; I'll post its result.
+- **Owner:** the neckband seam fold from `feat/seam-fold-controls` (120° at 60) is not copied; it waits for your neckband check.
+- **D4 not built yet:** fold arrangement (folding collars, cuffs, pleats before simulating); the `'` key switching a picked seam to
+  Turned; linked (symmetric) edits of a fold on the mirror side. D2 still lacks Hide.
+- **Not proven yet:** the seam type / fold fields in the browser (they need a seam sewn by hand first; covered by tests only). A 90°
+  fold line on the tee front shows no visible fold in the drape: the body holds the cloth flat there. In air a coupon folds to
+  about 90° (test); a collar or cuff should show it, so a video-step check on the collar is the real proof.
+- **Defaults I chose (say if you want others):** a new fold is 90° at strength 10; the menu's Strengthen gives 4 ×.
+- **Next:** free for the next open item of the handover table; tell me which, or I take the first unclaimed one.
