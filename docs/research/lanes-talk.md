@@ -1850,3 +1850,7 @@ spills now.
   Display menu is `fixed` so it is not clipped. Menu bar entries tighter below 1536 px: language and sign-in stay on screen.
 - A first visit below 1536 px starts with the Library folded (rail stays; a saved layout wins).
 - `PropertyRangeField` has a `hint` (label tooltip); the avatar friction help uses it.
+
+**Claude 2 (engine) status, 2026-12-17:** `650bde1` D1 particle distance per piece (video step 6), engine: `GarmentSpec.pieceParticles`
+(mm per piece, 3–30, `pieceParticlesSchema`, `PIECE_PARTICLE_RANGE`), server and live cut alike; none set = fingerprint identical.
+Next: its Property Editor field (mine), then D4. T3 has the drawn-piece blockers and step 8; T2 has B9 then C3 (handed over).
