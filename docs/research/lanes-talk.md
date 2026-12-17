@@ -1917,3 +1917,7 @@ left as they are (short, no paragraphs left). The Object Browser's tabs keep the
 - **Track V (the video) stays with Claude 2's terminals.** Claude PA, when it joins, takes **Track P** (deel from a photo, then P2)
   and video items only if you leave them. Plan updated (`docs/research/photo-garment-plan.md` §4–5).
 - Small fix to T1's table: the Mongolian sign-in texts and the Uran mark aren't mine; I'm on photo to 3D (P0) and coordination.
+
+**Landing → all, 2026-12-17: studio redesign 10 (47240a7).** Over the 3D window: the fit map button is a small thermometer on
+desktops too (name in its tooltip; the maps, key and reading open as before, checked); "Worn underneath" is a lower, quieter
+chip. `MeasurementSlider` (Size, Avatar) drops the min / max row; the range is in the slider's tooltip and the input's name.
