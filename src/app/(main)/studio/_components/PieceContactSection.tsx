@@ -9,6 +9,7 @@ import PieceElasticList from "./PieceElasticList";
 import PieceGlueList from "./PieceGlueList";
 import PieceTackList from "./PieceTackList";
 import PieceShrinkageSlider from "./PieceShrinkageSlider";
+import PieceStrengthenField from "./PieceStrengthenField";
 import PropertyRangeField from "./PropertyRangeField";
 import PieceStateChoice from "./PieceStateChoice";
 import { DRAPE_FINE_DISTANCE } from "@/lib/constants";
@@ -59,6 +60,7 @@ export default function PieceContactSection({ piece, label, contact, particles, 
         <PieceShrinkageSlider label={p.shrinkWeft} value={contact?.weftPct} onChange={(weftPct) => onChange({ weftPct })} />
         <PieceShrinkageSlider label={p.shrinkWarp} value={contact?.warpPct} onChange={(warpPct) => onChange({ warpPct })} />
         <PropertyRangeField label={p.pressure} value={pressure} min={0} max={MOST_PRESSURE} step={1} unit="Pa" isEdited={pressure > 0} onChange={(pressurePa) => onChange({ pressurePa })} />
+        <PieceStrengthenField factor={contact?.strengthen} onChange={(strengthen) => onChange({ strengthen })} />
         {particles && <PropertyRangeField label={p.particleDistance} hint={p.particleHint} value={particles.mm ?? OWN_MM} min={PIECE_PARTICLE_RANGE.min} max={PIECE_PARTICLE_RANGE.max} step={0.5} unit="mm"
           isEdited={particles.mm !== undefined} onChange={(mm) => particles.onChange(mm === OWN_MM ? null : mm)} />}
         <PieceElasticList edges={edges} elastic={contact?.elastic} onChange={(elastic) => onChange({ elastic })} />

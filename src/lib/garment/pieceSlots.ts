@@ -5,6 +5,7 @@ import type { PieceContacts } from "@/types/layers";
 import type { CutGarment } from "./cutGarment";
 import { pieceContactSlots } from "./pieceContactSlots";
 import { pieceFabricSlots } from "./pieceFabricSlots";
+import { pieceStiffen } from "./pieceStiffen";
 import { steamShare } from "./steamShare";
 
 /** Size (share) of a piece's cloth across and along the grain from its shrinkage (%), kept within what the schema allows. */
@@ -16,13 +17,13 @@ function changeOf(area: number): [string, (fabric: FabricPreset) => FabricPreset
 }
 
 /**
- * What the sewn cloth takes from its pieces' own settings: fabric per piece, layer and contact thickness (D3), shrinkage (D6,
+ * What the sewn cloth takes from its pieces' own settings: fabric per piece, layer and contact thickness (D3), Strengthen (D2), shrinkage (D6,
  * CLO's Shrinkage Weft / Warp). A shrunk piece's flat shape is scaled across (x) and along (y) the grain, the
  * solver's rest shape, so the cloth draws up as washed cloth does; its fabric is made heavier per m² by the same share (and so
  * bends that much stiffer, as shrunk cloth does). With none of these the cloth is
  * what `clothOf` and `pieceFabricSlots` give, to the bit. Steamed spots (D7) scale the rest shape there only, the mass unchanged. Every field is set, so a live cloth changed back to plain loses them.
  */
-export function pieceSlots(design: GarmentDesign, cut: CutGarment, main: FabricPreset, pieces?: PieceFabrics, contacts?: PieceContacts): Pick<DrapeMesh, "fabrics" | "cloth" | "contactLayers" | "corners"> {
+export function pieceSlots(design: GarmentDesign, cut: CutGarment, main: FabricPreset, pieces?: PieceFabrics, contacts?: PieceContacts): Pick<DrapeMesh, "fabrics" | "cloth" | "contactLayers" | "corners" | "stiffen"> {
   const { fabrics, cloth } = pieceFabricSlots(design, cut, main, pieces);
   const sizes = design.pieces.map((piece) => [sizeOf(contacts?.[piece.pieceId]?.weftPct), sizeOf(contacts?.[piece.pieceId]?.warpPct)]);
   const corners: number[] = [];
@@ -40,9 +41,9 @@ export function pieceSlots(design: GarmentDesign, cut: CutGarment, main: FabricP
       for (const point of [a, b, c]) corners.push(share === 1 ? point.x * gather * weft : point.x * gather * weft * share, share === 1 ? point.y * warp : point.y * warp * share);
     }
   });
-  const contactLayers = pieceContactSlots(design, cut, contacts);
+  const contactLayers = pieceContactSlots(design, cut, contacts), stiffen = pieceStiffen(design, cut, contacts);
   const changes = design.pieces.map((piece, k) => changeOf(sizes[k][0] * sizes[k][1]));
-  if (changes.every((change) => !change)) return { fabrics, cloth, contactLayers, corners: Float64Array.from(corners) };
+  if (changes.every((change) => !change)) return { fabrics, cloth, contactLayers, corners: Float64Array.from(corners), stiffen };
   const base = cloth ?? new Uint8Array(cut.sewnCount), slots = Uint8Array.from(base), presets = [...(fabrics ?? [main])];
   const made = new Map<string, number>();
   changes.forEach((change, k) => {
@@ -55,5 +56,5 @@ export function pieceSlots(design: GarmentDesign, cut: CutGarment, main: FabricP
       slots[particle] = made.get(key)!;
     }
   });
-  return { fabrics: presets, cloth: slots, contactLayers, corners: Float64Array.from(corners) };
+  return { fabrics: presets, cloth: slots, contactLayers, corners: Float64Array.from(corners), stiffen };
 }
