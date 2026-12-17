@@ -15,16 +15,16 @@ export default function HomeNav({ text, locale, signIn }: HomeNavProps) {
   ];
 
   return (
-    <header className="absolute inset-x-0 top-0 z-30 bg-gradient-to-b from-black/70 to-transparent">
+    <header className="absolute inset-x-0 top-0 z-30 uran light text-ink-black">
       <div className="mx-auto flex h-14 max-w-[1440px] items-center justify-between gap-3 px-4 sm:px-8">
         <div className="flex items-center gap-6">
           <Link href="/" className="flex items-center gap-2.5 max-md:min-h-11">
             <BrandLogo className="size-8" />
             <span className="text-[15px] font-semibold tracking-tight">Uran</span>
           </Link>
-          <nav className="hidden items-center gap-0.5 text-[13px] text-white/70 lg:flex">
+          <nav className="hidden items-center gap-0.5 text-[13px] text-ink-black/75 lg:flex">
             {links.map((link) => (
-              <Link key={link.href} href={link.href} className="rounded-lg px-3 py-2 transition hover:bg-white/10 hover:text-white">
+              <Link key={link.href} href={link.href} className="rounded-lg px-3 py-2 transition hover:bg-ink-black/5 hover:text-ink-black">
                 {link.label}
               </Link>
             ))}

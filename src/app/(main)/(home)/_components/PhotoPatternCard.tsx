@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, LoaderCircle, Sparkles } from "lucide-react";
+import { ArrowRight, LoaderCircle } from "lucide-react";
 import type { Dictionary } from "@/types/i18n";
 import { usePasteImage } from "../_features/usePasteImage";
 import { usePhotoToPattern } from "../_features/usePhotoToPattern";
@@ -51,7 +51,7 @@ export default function PhotoPatternCard({ text, examples }: PhotoPatternCardPro
         disabled={isBusy}
         className="flex h-13 w-full items-center justify-center gap-2 rounded-full bg-accent text-[16px] font-semibold text-accent-ink shadow-[0_12px_28px_-12px_var(--accent)] transition hover:brightness-110 disabled:opacity-70"
       >
-        {isBusy ? <LoaderCircle aria-hidden className="size-5 animate-spin" /> : <Sparkles aria-hidden className="size-5" />}
+        {isBusy && <LoaderCircle aria-hidden className="size-5 animate-spin" />}
         {card.status === "reading" ? text.reading : card.status === "opening" ? text.opening : text.submit}
       </button>
 

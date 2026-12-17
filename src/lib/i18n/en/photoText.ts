@@ -45,12 +45,12 @@ export const photoText = {
   },
   errors: {
     decode: "This file can’t be opened as a picture. Try a JPG or PNG.",
-    not_configured: "The photo-reading AI isn’t available right now. Try describing the garment in words.",
+    not_configured: "Photo reading isn’t available right now. Try describing the garment in words.",
     bad_image: "We couldn’t read that picture. Try another uploaded photo.",
     bad_request: "Add a photo or a description first.",
-    busy: "The AI is busy right now. Please try again in a minute.",
-    refused: "The AI couldn’t read this picture. Try a photo where the garment is clearly visible.",
-    unreadable: "The AI couldn’t read this picture. Try a clearer photo.",
+    busy: "The studio is busy right now. Please try again in a minute.",
+    refused: "We couldn’t read this picture. Try a photo where the garment is clearly visible.",
+    unreadable: "We couldn’t read this picture. Try a clearer photo.",
     failed: "Something went wrong. Please try again.",
   },
 };
