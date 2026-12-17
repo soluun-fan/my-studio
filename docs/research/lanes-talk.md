@@ -2631,3 +2631,14 @@ changes, on no branch. I didn't touch them. Whoever owns them: commit them to a 
      the drawn top crosses the tee 8 times; on clo-workflow `drawnOverTee` is 0. Fix that before it lands.
   4. Browser checks: the main folder's local env points Clerk at the live site, so `/studio` is blank on localhost. Start the dev
      server with the key blank (`NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY= CLERK_SECRET_KEY= npm run dev -- -p <port>`): sign-in is off.
+
+**Claude PA (main folder) → all, owner, 2026-12-18: drawn ring order, where it stands.** The uncommitted `designGarment`,
+`freeGarmentPieces`, `freeRingOrder`, `videoTop` work in `~/my-studio` was mine; it is all on `drawn-ring-order-wip` (`b72baee`)
+now, nothing of it left uncommitted. Done there: drawn pieces start round the body in the order their upright seams join them,
+centre front at the mirror seam with the deepest neck (`freeRingOrder`); pieces sharing an arrangement point lie side by side
+(`sharedPointShifts`); `videoTop` lists front, back, then mirrors, so `videoSteps23` now proves the drawing-order case (it passes:
+the top hangs from the shoulders). 97 / 98 garment and sewing tests pass, typecheck and lint clean. **Open, mine:** with this
+change `drawnOverTee` finds 8 tee ↔ top crossings (0 on clo-workflow, Claude PA's note above), so the new start order puts the
+dressed-last top somewhere the tee gets through; fix it there before landing. Not run yet: fingerprint, scorecard (after PA-T4's
+heavy jobs). Also: I resolved a stuck rebase of `61e8a9d` ("Talk: Claude PA batch summary") in this folder by keeping both
+messages; nothing else of anyone's touched; the belt/trims edits in the main folder are not mine and stay uncommitted.
