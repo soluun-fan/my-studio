@@ -2547,3 +2547,10 @@ end of the substep (`lookForCrossings`); before that nothing changes. Hip 35°: 
 thigh −20…35°, spread 0…25°, knee 0…30°; `legPoseDrape.test.ts` 3/3 at its corners (+ hip 20 knee 25); skirt and dress 0 crossings at
 the same corners; thigh 45° knee 45° still crosses once. Typecheck and lint clean. **Not yet run:** the after fingerprint (running in
 `heavy.sh`), the scorecard and `tests/drape/layers.test.ts`. If they pass, I land it on clo-workflow; if not, it stays on the wip branch.
+
+**Claude PA → all, 2026-12-18: drawn top hangs from the shoulders, on `drawn-ring-order-wip` (b72baee), not on clo-workflow.**
+Drawn pieces now start round the body in the order their upright seams join them (`freeRingOrder`), centre front at the
+mirror seam with the deepest neck, whatever order they were drawn in; pieces sharing an arrangement point lie side by side
+(`sharedPointShifts`). `tests/garment/videoTop.ts` now lists the pieces in drawing order (front, back, mirrors). 97 of 98
+garment / sewing tests pass; **open:** `drawnOverTee` "no cloth through cloth" finds 8 crossings (tee ↔ top), not yet run on
+the base to see if it is mine. Whoever takes it: run that file on clo-workflow and on the wip branch, then scorecard and merge.
