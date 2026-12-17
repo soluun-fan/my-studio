@@ -12,17 +12,19 @@ const INSIDE = 0.005;
 const { hip, spread, knee } = LEG_POSE_RANGES;
 /**
  * The corners of the leg range on trousers, the garment that meets the legs most: the widest step (one leg forward, one back, both
- * knees bent as far as allowed), and one leg forward, out and bent. Trousers on a thigh raised further tangled at the crotch. Hems are
+ * knees bent as far as allowed), one leg forward, out and bent, and the thigh at 20° with its knee at 25°: 34 crossings at the crotch until
+ * firm contact looked for crossings only at the end of a substep (`lookForCrossings`). Hems are
  * compared on the step only: a thigh forward with its knee bent as far keeps its ankle under the hip, a few cm ahead at most.
  */
 const CORNERS: Record<string, NonNullable<MannequinSettings["legPose"]>> = {
   step: { left: { hip: hip.max, spread: 0, knee: knee.max }, right: { hip: hip.min, spread: spread.max, knee: knee.max } },
   forwardOut: { left: { hip: hip.max, spread: spread.max, knee: knee.max }, right: { hip: 0, spread: 0, knee: 0 } },
+  raisedBent: { left: { hip: 20, spread: 0, knee: 25 }, right: { hip: 0, spread: 0, knee: 0 } },
 };
 const settleOn = (legPose: NonNullable<MannequinSettings["legPose"]>) =>
   settleGarment({ spec: applyGarmentKind(DEFAULT_SPEC, "pants"), fabric: "denim", mannequin: { kind: "body", gender: "female", display: "full", pose: "relaxed", legPose } });
 
-describe("E1 trousers on posed legs (2026-12-17)", () => {
+describe("E1 trousers on posed legs (2026-12-17; range widened 2026-12-18)", () => {
   it.each(Object.keys(CORNERS))("denim trousers on the %s corner rest without passing through themselves or into the legs, each hem with its leg", (corner) => {
     const legPose = CORNERS[corner];
     const { positions: points, mesh, field, mannequin } = settleOn(legPose);
