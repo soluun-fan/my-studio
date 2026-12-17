@@ -36,7 +36,7 @@ export default async function HomePage() {
 
   return (
     <div className="uran isolate min-h-screen bg-black font-sans text-ink">
-      <HomeNav text={t.home.nav} cta={t.home.primaryCta} locale={locale} signIn={t.account.signIn} />
+      <HomeNav text={t.home.nav} locale={locale} signIn={t.account.signIn} />
       <main>
         <LandingHero text={t.home.landing.hero} cta={t.home.primaryCta} />
         <HowItWorks text={t.home.how} cta={t.home.primaryCta} photoText={t.photo} presetText={t.studio.presets} patternText={t.pattern} />

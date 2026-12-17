@@ -1,14 +1,13 @@
 import Link from "next/link";
-import { Plus } from "lucide-react";
 import AccountButton from "@/components/auth/AccountButton";
 import BrandLogo from "@/components/layout/BrandLogo";
 import LanguageSwitch from "@/components/i18n/LanguageSwitch";
 import type { Dictionary, Locale } from "@/types/i18n";
 import MobileMenu from "./MobileMenu";
 
-type HomeNavProps = { text: Dictionary["home"]["nav"]; cta: string; locale: Locale; signIn: string };
+type HomeNavProps = { text: Dictionary["home"]["nav"]; locale: Locale; signIn: string };
 
-export default function HomeNav({ text, cta, locale, signIn }: HomeNavProps) {
+export default function HomeNav({ text, locale, signIn }: HomeNavProps) {
   const links = [
     { href: "#showcase", label: text.showcase },
     { href: "#how", label: text.how },
@@ -32,20 +31,11 @@ export default function HomeNav({ text, cta, locale, signIn }: HomeNavProps) {
           </nav>
         </div>
         <div className="flex items-center gap-2">
-          {/* Phones: the language moves into the menu, and the hero / sticky bar carry the call to action. */}
+          {/* Phones: the language moves into the menu, and the hero carries the call to action. */}
           <span className="contents max-md:hidden">
             <LanguageSwitch locale={locale} />
           </span>
           <AccountButton label={signIn} />
-          <Link
-            href="/studio"
-            data-cta="header"
-            aria-label={cta}
-            className="flex h-8 items-center justify-center gap-1.5 rounded-full bg-ivory px-4 max-md:hidden text-[13px] font-semibold text-ink-black transition hover:bg-white"
-          >
-            <Plus className="size-4" />
-            <span className="hidden sm:inline">{cta}</span>
-          </Link>
           <MobileMenu links={links} locale={locale} text={{ open: text.menu, close: text.menuClose, label: text.menu }} />
         </div>
       </div>
