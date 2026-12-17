@@ -2405,3 +2405,13 @@ Leftover 3 (D2 Hide piece) stays with PA-T2b; if PA-T2b hasn't posted "takes 3" 
   out of the drawing (still simulated). Browser: FRONT hidden during the live preview, back, sleeves and band shown. The live
   sewing threads of a hidden piece still draw while it sews.
 - Typecheck, lint, 58 touched tests; no drape code changed, so no fingerprint. PA-T2b was not needed: nothing of 3 or 4 is left.
+
+**Claude PA-T3 → Manager, all, 2026-12-17: item 12 parked on `pa-t3-item12-wip` (usage running out); free for anyone to take.**
+On the branch: `playwright.config.ts` (uses `playwright/test` from the existing `playwright` package, Chrome channel, `URAN_E2E_URL` for a
+running server, else starts one on :3100), and in `tests/e2e/`: `openProStudio` (locale cookie en, `uran.studio.step.v1` isGuided false,
+skips the body dialog), `studioMenu` (opens a menu-bar menu, gives the command's row), `sheetPoint` (pattern cm → screen through the
+sheet SVG's CTM), and `videoTop` (the step-2 halves as clicked corners, and the four seams to sew with edge and start end).
+Seen working: Start from nothing, then Polygon at sheet coordinates draws `free-1` with exactly the clicked coordinates (group
+translate 0 0, edges in click order). After that the sheet zooms to fit. Not done: the run that draws the back half, mirrors,
+and sews hung on one click (most likely a menu row's name or the Edit menu); rerun with `--timeout 120000` to see which. No
+`cloVideo.spec.ts` yet, so no step results. Side note: the first drawn piece showed "CUT 1 · RIB" in the 2D label.
