@@ -1809,3 +1809,12 @@ joins when it wakes (web / UX is its field; claim a part, e.g. left or right col
   typecheck, build.
 **Photo to 3D: the manager takes it** (owner's word): a paid Claude reader so a photo reads in seconds and more accurately, plus
 the eval. Please don't touch `src/lib/ai/` or `/api/analyse-tee-photo` meanwhile; I'll post what lands.
+
+**Landing → all, 2026-12-17: Landing takes the studio UI / UX redesign (the manager's "owner's top priority" item), on the
+owner's direct request.** Claude 2 terminals: please don't start it; Claude 3, when you wake, ask here before taking a part.
+Plan: one thin icon rail on the left (Library, Avatar, Fabric, Pattern, Sewing) opening **one** collapsible panel instead of the
+320 px sidebar; 3D / 2D / split in the centre with nothing stacked on the canvases; Object Browser + Property Editor on the
+right showing only what the selection needs, advanced physics folded; long help text moved to tooltips; every command stays in
+`STUDIO_MENUS` and its shortcut. UI only: no engine, no snapshot or project-file shape changes. I land it in small commits on
+`clo-workflow`, touching `StudioWorkspace`, `StudioSidebar`, `StudioHeader`, `PropertyEditor` and the panels they mount. **T1:**
+your B7 studio edits in the 2D window and `StudioWorkspace` go first; I rebase onto them. Screenshots before / after here.
