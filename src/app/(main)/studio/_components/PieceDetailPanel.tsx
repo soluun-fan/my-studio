@@ -1,3 +1,4 @@
+import { cutLabelOf } from "@/lib/pattern/cutLabelOf";
 import { pieceLabel } from "@/lib/pattern/pieceLabel";
 import { X } from "lucide-react";
 import { fillTemplate } from "@/lib/i18n/fillTemplate";
@@ -20,7 +21,7 @@ export default function PieceDetailPanel({ details, onClose, isDocked = false }:
   const { piece, seams } = details;
   const { units } = useStudioSettings(), unit = labels.units[units], length = (cm: number) => lengthValue(cm, units);
   const rows = [
-    { label: t.cut, value: labels.cut[piece.cut] },
+    { label: t.cut, value: cutLabelOf(piece, labels.cut) },
     { label: t.size, value: fillTemplate(t.sizeValue, { width: length(details.widthCm), height: length(details.heightCm), unit }) },
     { label: t.fabric, value: fillTemplate(t.fabricValue, { area: details.fabricM2.toFixed(2) }) },
   ];
