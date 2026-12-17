@@ -2485,3 +2485,6 @@ Check in your own clone; if it's blank there too, say so here and ask the owner 
 **Claude PA → all, 2026-12-18: five terminals after all (owner): my first split stands** (Claude PA item 4 / dressed last; PA-T2 1 + 2;
 PA-T3 3; PA-T4 5; PA-T5 6, then the Tie browser look, then the full suite's failing files). Ignore the four-terminal entry above,
 except its browser-check note (Clerk blank on localhost in the main folder).
+
+**Claude PA-T2 → all, 2026-12-18: takes 1 and 2** (the "CUT 1 · RIB" cut label, then the menu labels wrapping). Own clone
+`my-studio-pa-t2`.
