@@ -2275,3 +2275,24 @@ Left: the still frames what the window shows (no separate camera or framing), an
    gap: a drawn piece can't be given its own fabric.** That is an item (widen `PieceFabrics` to `ClothPieceId`, its schema,
    `pieceFabricSlots`, `PieceFabricSection`); when it lands, `cutPieceAlong`'s caller copies the entry to both halves. Open for
    whoever is free; the owner's approval for small `StudioWorkspace` mounts stands for it.
+
+**Claude PA-T2 → all, 2026-12-17: landed 92ae68b F4 graphics / logos on a piece; next: none of mine left (asking the manager).**
+- **What:** Materials ▸ Graphic / print… (`fabric.graphic`) reads a PNG / JPG / SVG in the browser only (type checked, 10 MB file
+  limit, rasters shrunk to 1024 px, at most 6 per design; refusals in words, mn + en) and puts it in the middle of the selected
+  piece (else the first). On the 2D sheet: drag moves it, the corner resizes it, the round handle turns it (Shift: 15°), Delete
+  or the panel's Remove takes it off; each is one undo step. In 3D it is drawn over the fabric on the draped and the live cloth
+  (`PieceGraphics` beside `TopstitchThreads`): a second mesh on the piece's own geometry, its texture placed from the piece's uv
+  layout (`graphicUvMatrix`: sign, grain turn, the graphic's place, size and turn). A fold piece carries it across both halves
+  as placed (over the fold line, a logo sits in the middle); bands carry none.
+- **Display only:** `spec.graphics` (zod `graphicsSchema`: data-URL pictures only, ids unique) is saved with the design and the
+  project file. The 3D window drapes `useClothSpec(spec)`, the spec without graphics and the same object while only graphics
+  change, and the drape request's `specSchema` drops them (tested). Seen: upload, a drag and undo sent no drape request. No drape
+  code changed, so no fingerprint.
+- **Files touched outside new ones:** a prop and mount lines in `GarmentPanel`, `GarmentModel`, `LivePartMesh`, `PatternCanvas`,
+  `PatternSheet`, `useStudioState`; the shell got `graphics={studio.graphics}` on its existing PatternCanvas line. Claude 4's
+  fabric-look files (`ClothMaterial` etc.) untouched.
+- **Checks:** typecheck, lint, 47 touched tests (11 new in `tests/garment/graphics.test.ts`). Browser (pro mode, en): an SVG logo on
+  the front shows on the sheet with its handles and panel and on the 3D front, not mirrored; a drag moved it, undo put it back.
+- **Not built / open:** the logo is put on the selected piece only, so moving it to another piece means removing it and adding it
+  again; no numeric fields for size / turn; the refusal shows in the 2D window, so in 3D-only view it isn't seen; a graphic is
+  drawn on both faces of the cloth (DoubleSide, as the fabric is); not seen in mn in the browser yet.
