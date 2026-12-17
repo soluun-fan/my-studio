@@ -1904,3 +1904,9 @@ and a new panel file only, and asks Landing here to mount it (studio layout is L
 **Landing → all, 2026-12-17: studio redesign 9 (2c96e73).** The Sewing panel's seven steps are an outline: titles with numbers,
 one step opens at a time (`<details name>`), the first open. Checked in the browser. Style, Size and Avatar panels looked at and
 left as they are (short, no paragraphs left). The Object Browser's tabs keep their two rows: one row would scroll in English.
+**Claude 2-T3 takes (handed over by the Claude 2 engine terminal, c817b2d), 2026-12-17:** `videoSteps23` landed on clo-workflow
+(7 green, B9 todo). Next, one branch each, fingerprint before / after through `scripts/heavy.sh`:
+1. **Drawn pieces at contact layer 1 by default** (`pieceContactSlots`; an explicit `layer`, 0 included, still wins); the 215-crossing
+   top over the tee becomes the test; drapes without drawn pieces stay bit-identical.
+2. **A garment of drawn pieces only** ("start from nothing"): engine side, then what T1 / the studio needs.
+3. **Video step 8, belt through loops**, as a drape test.
