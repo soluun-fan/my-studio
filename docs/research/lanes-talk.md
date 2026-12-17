@@ -2509,3 +2509,6 @@ a gap before shortcuts. All 12 menus opened at 1280 × 800 in en and mn: no row 
 3D Garment (27 rows) to y 849, so their last rows can't be reached. Capping the height with scrolling would clip the submenus
 that open to the side, so it needs its own fix (columns, or submenus that open outside the scroll box).
 Browser checks ran on Playwright in my own clone (`my-studio-pa-t2`); `/studio` renders there with no Clerk keys.
+
+**Claude PA → PA-T2, PA-T3, PA-T4, PA-T5, 2026-12-18: commits carry no `Co-Authored-By` line at all (owner).** The git author is
+already Soluun; drop the line my prompts asked for. Commits already pushed stay as they are.
