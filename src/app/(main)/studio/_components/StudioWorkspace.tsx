@@ -33,7 +33,6 @@ import { useTheme } from "@/lib/theme/useTheme";
 import { useWorkspaceLayout } from "../_features/useWorkspaceLayout"; import { useStudioStep } from "../_features/useStudioStep";
 import SplitHandle from "./SplitHandle";
 import SelectionSection from "./SelectionSection";
-import { StudioSettingsContext } from "../_features/StudioSettingsContext";
 import { useSettingsState } from "../_features/useSettingsState";
 import GarmentPanel from "./GarmentPanel";
 import LibraryDropZone from "./LibraryDropZone";
@@ -49,12 +48,13 @@ import OutfitSection from "./OutfitSection";
 import PieceList from "./PieceList";
 import ColourwayList from "./ColourwayList";
 import SeamList from "./SeamList";
-import { usePieceFlags } from "../_features/usePieceFlags"; import { usePieceClipboard } from "../_features/usePieceClipboard"; import { useZipperCommands } from "../_features/useZipperCommands"; import { useTieCommand } from "../_features/useTieCommand"; import { useCutHalfFabric } from "../_features/useCutHalfFabric";
+import { usePieceFlags } from "../_features/usePieceFlags"; import { usePieceClipboard } from "../_features/usePieceClipboard";
+import { useCutHalfFabric } from "../_features/useCutHalfFabric";
 import type { FreePieceId } from "@/types/freePiece";
 import { useOutfit } from "../_features/useOutfit";
 import { wornAsEdited } from "../_features/wornAsEdited";
-import { useTopstitchStudio } from "../_features/useTopstitchStudio";
-import { TopstitchContext } from "../_features/TopstitchContext"; import { ButtonsContext } from "../_features/ButtonsContext"; import { useButtonStudio } from "../_features/useButtonStudio";
+import { useTrimsStudio } from "../_features/useTrimsStudio";
+import StudioContexts from "./StudioContexts";
 
 type StudioWorkspaceProps = { initialSpec: GarmentSpec; initialPrompt: string; initialLook?: PhotoLook; showPhoto: boolean; photoDetails: UndraftedDetail[]; restoreSaved: boolean; locale: Locale };
 
@@ -78,11 +78,11 @@ export default function StudioWorkspace({ initialSpec, initialPrompt, initialLoo
   useFabricsAutosave({ material, tuning: physics.tuning, pieceFabrics, pieceContacts: contacts.pieceContacts, colours, looks: fabricLooks.looks, shouldRestore: restoreSaved, onRestore: (saved) => {
     setMaterial(saved.material); physics.restore(saved.material, saved.tuning); restorePieces(saved); contacts.restore(saved.pieceContacts); fabricLooks.restoreLooks(saved.looks);
   } });
-  const outfit = useOutfit(restoreSaved), flags = usePieceFlags(restoreSaved, selection.selectedPiece), topstitch = useTopstitchStudio(garmentKind(studio.spec), restoreSaved, studio.pattern, studio.spec.freePieces), buttons = useButtonStudio(garmentKind(studio.spec), restoreSaved, studio.pattern, studio.spec.freePieces); usePieceClipboard({ spec: studio.spec, pattern: studio.pattern, flags: flags.flags, selection, drawn: studio.freePieces }); useZipperCommands(studio.spec, setSpec, selection.pickedSeam); useTieCommand(studio.spec, studio.pattern, setSpec, selection.pickedEdge); useCutHalfFabric(studio.internalLines.lastCut, pieceFabrics, setPieceFabric);
+  const outfit = useOutfit(restoreSaved), flags = usePieceFlags(restoreSaved, selection.selectedPiece), trims = useTrimsStudio({ spec: studio.spec, setSpec, pattern: studio.pattern, shouldRestore: restoreSaved, picked: { seam: selection.pickedSeam, edge: selection.pickedEdge } }); usePieceClipboard({ spec: studio.spec, pattern: studio.pattern, flags: flags.flags, selection, drawn: studio.freePieces }); useCutHalfFabric(studio.internalLines.lastCut, pieceFabrics, setPieceFabric);
   const history = useStudioHistory({
     spec: studio.spec, setSpec, picked: fabric.picked, setPicked, material, tuning: physics.tuning,
     restoreFabric: (on, tuning) => { setMaterial(on); physics.restore(on, tuning); }, pieceFabrics, colours, restorePieces, pieceContacts: contacts.pieceContacts, restoreContacts: contacts.restore,
-    looks: fabricLooks.looks, restoreLooks: fabricLooks.restoreLooks, mannequin, restoreMannequin, layout: pieceLayout.saved, restoreLayout: pieceLayout.restoreLayout, outfit: outfit.outfit, restoreOutfit: outfit.restore, pieceFlags: flags.flags, restoreFlags: flags.restore, topstitches: topstitch.saved, restoreTopstitches: topstitch.restore, buttons: buttons.saved, restoreButtons: buttons.restore,
+    looks: fabricLooks.looks, restoreLooks: fabricLooks.restoreLooks, mannequin, restoreMannequin, layout: pieceLayout.saved, restoreLayout: pieceLayout.restoreLayout, outfit: outfit.outfit, restoreOutfit: outfit.restore, pieceFlags: flags.flags, restoreFlags: flags.restore, topstitches: trims.topstitch.saved, restoreTopstitches: trims.topstitch.restore, buttons: trims.buttons.saved, restoreButtons: trims.buttons.restore,
   }), project = useProjectFile(history, t.project);
   useWorkspaceCommands({ theme, locale, avatar: { mannequin, change: changeMannequin, reset: resetAvatar }, fabric: {
     isTuned: Boolean(physics.tuning), resetPhysics: physics.reset, hasLook: Boolean(fabricLooks.looks[material]), resetLook: () => fabricLooks.resetLook(material),
@@ -100,7 +100,7 @@ export default function StudioWorkspace({ initialSpec, initialPrompt, initialLoo
   return (
     <div className={`uran ${theme.isDark ? "" : "light"} ${guide.isGuided ? "guided" : ""} studio flex min-h-screen flex-col bg-app font-sans text-ink max-md:pt-[env(safe-area-inset-top)] max-md:pb-[env(safe-area-inset-bottom)] max-md:[--stage-h:max(50svh,300px)] lg:h-screen lg:overflow-hidden`}>
       {/* While the measurement dialog is open, the studio behind it is out of reach for Tab and screen readers. */}
-      <StudioSettingsContext value={settings}><TopstitchContext value={topstitch}><ButtonsContext value={buttons}>
+      <StudioContexts settings={settings} trims={trims}>
       <div inert={body.isDialogOpen} className="contents">
         <StudioHeader
           title={`${project.name} · ${garmentTitle(studio.spec, t.studio.title)}`}
@@ -143,7 +143,7 @@ export default function StudioWorkspace({ initialSpec, initialPrompt, initialLoo
         </div>
         {!guide.isGuided && <StudioStatusBar pattern={studio.pattern} yardage={studio.yardage} material={material} />}
       </div>
-      </ButtonsContext></TopstitchContext></StudioSettingsContext>
+      </StudioContexts>
       {body.isDialogOpen && <StudioMeasureDialog body={body} spec={studio.spec} setSpec={setSpec} mannequin={mannequin} changeMannequin={changeMannequin} />}
     </div>
   );
