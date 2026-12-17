@@ -93,7 +93,7 @@ export default function GarmentPanel({ spec, dye, material, mannequin, look = "s
   });
   const settledText = isPosing ? t.toolbar.poseHint : isPinning ? t.studio.viewer.pinHint : live.isManual ? t.studio.viewer.liveHint : free.isFinal ? t.studio.viewer.liveFree : t.studio.viewer.liveRefining;
   const liveText = live.phase === null ? t.studio.viewer.liveStarting : live.phase === "sewing" ? t.studio.viewer.liveSewing : settledText;
-  const stillText = isDetail ? `${t.studio.material.names[material]} · ${t.studio.viewer.detailHint}` : tape.isOn ? t.toolbar.tapeHint : isPosing ? t.toolbar.poseHint : t.studio.viewer.hint;
+  const stillText = isDetail ? `${t.studio.material.names[material]} · ${t.studio.viewer.detailHint}` : tape.isOn ? t.toolbar.tapeHint : isPosing ? t.toolbar.poseHint : undefined;
 
   return (
     <section aria-label={t.studio.viewer.stageLabel} aria-busy={isFitting} className="studio-stage flex min-h-[60vh] min-w-0 flex-1 flex-col max-md:min-h-0 lg:min-h-0">
@@ -136,7 +136,7 @@ export default function GarmentPanel({ spec, dye, material, mannequin, look = "s
       {isTop && !live.isManual && <UnderGarmentPicker value={underKind} onChange={setUnderKind} />}
       {pen.isOn && <PenPanel pen={pen} />}
       <FitMapPicker map={fitMap} reading={reading} isLive={live.isOn} onChange={setFitMap} />
-      <EaseWindow spec={spec} mannequin={mannequin} garment={garment} body={scene.body} />{saved && <GarmentDownloads garment={saved} dye={dye} name={name} hasFailed={capture.hasFailed} isFilming={capture.isFilming} isLow={isTop} onPicture={capture.ask} onFilm={capture.film} onObj={() => savers?.obj()} />}
+      <EaseWindow spec={spec} mannequin={mannequin} garment={garment} body={scene.body} />{saved && <div className="contents md:hidden"><GarmentDownloads garment={saved} dye={dye} name={name} hasFailed={capture.hasFailed} isFilming={capture.isFilming} isLow={isTop} onPicture={capture.ask} onFilm={capture.film} onObj={() => savers?.obj()} /></div>}
       </div>
     </section>
   );
