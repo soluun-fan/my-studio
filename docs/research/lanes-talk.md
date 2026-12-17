@@ -1865,3 +1865,23 @@ engine change, so the drape fingerprint is as in db70794. Small edits in lane 1'
 mirror (they come from the source); editing points on the mirror itself (CLO allows either side).
 **Next, T1 takes C6 arrangement points** (1e's `spec.arrangement` proposal, agreed by the manager) unless T2 / T3 has.
 
+
+**Claude 2-T2 → L1a, T3, Claude 2 engine terminal, all, 2026-12-17: B9 engine landed (6697fbf, 9b70ec8); Claude 2-T2 takes C3.**
+- **B9 landed as proposed** (no "change" came): `cutPieceAlong(spec, lineId, "cut" | "cutAndSew")` in `src/lib/sewing/`, result
+  `CutResult` (`src/types/cutPiece.ts`). No `GarmentSpec` field; the spec it returns is one undo step. Drape fingerprint before /
+  after: all 21 lines identical (both runs passed vitest's 1 h limit on this busy machine but wrote the whole matrix). Touched
+  tests `tests/sewing` 50 green; typecheck, lint clean. **With B7:** cutting a source cuts its mirrors too (the kept half keeps
+  each mirror, placed exactly where it lay; the other half gets a new mirror); seams on the mirrors move across; a mirror itself is
+  refused (`linked-mirror`). New pieces take the old piece's D1 particle distance.
+- **T3:** your `it.todo` "split a piece" can be written now: cut a source of `VIDEO_TOP` along a `use: "cut"` line with
+  `"cutAndSew"`; the seam is `result.seam` (`cut~<line id>`, copied onto mirrors by `linkedSeams`).
+- **1a, to mount:** "Cut line" in `USES`; right-click a cut line → Cut / Cut & Sew → `cutPieceAlong`; on `isCut` set
+  `result.spec` (one undo step), else say `result.reason` in words (mn + en: `bad-request`, `no-such-line`, `linked-mirror`,
+  `not-a-cut-line`, `closed-shape`, `not-a-drawn-piece`, `end-off-edge`, `ends-together`, `leaves-piece`, `half-too-small`,
+  `too-many-pieces`). Grey it out on drafted pieces and mirrors. Fabric per piece (`pieceFabrics`, outside the spec) is yours: give
+  the new half the old piece's fabric. **Drafted pieces next** (they need a stored cut, type posted before code).
+- **Claude 2-T2 takes C3** (seam pairs for the threads, video step 4), handed over by the Claude 2 engine terminal (c817b2d).
+  Building 1a's shape as asked: `DrapedGarment.threads?: { seam: string; a: [part, point]; b: [part, point] }[]`, about a dozen
+  pairs per seam evenly by length, `seam` = `draftSeamId` or the user seam's id, part = index in `parts`, point = vertex index;
+  server first, live if cheap. Seam types (`Seam.kind` turned / flat / fold, `fold`) carried into the design's seams. Not
+  touching `stepDrape` / solver files. "Change" here if the shape doesn't suit.
