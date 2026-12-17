@@ -14,6 +14,7 @@ import type { useFreePieces } from "./useFreePieces";
 import type { usePieceSelection } from "./usePieceSelection";
 import { useRegisterCommands } from "./useRegisterCommands";
 import { useSelectionKeys } from "./useSelectionKeys";
+import { symmetricShapes } from "./symmetricShapes";
 
 type ClipboardInput = {
   spec: GarmentSpec; pattern: DraftedPattern; flags: PieceFlags;
@@ -57,6 +58,7 @@ export function usePieceClipboard({ spec, pattern, flags, selection, drawn }: Cl
     "piece.copy": { run: () => setCopied(copiesOf()), isEnabled: chosen.length > 0 },
     "piece.paste": { run: () => paste(copied), isEnabled: copied.length > 0 },
     "piece.pasteMirror": { run: () => paste(copied.map((shape) => ({ ...shape, ...mirroredShape(shape) }))), isEnabled: copied.length > 0 },
+    "pattern.symmetric": { run: () => { const shapes = symmetricShapes(chosen, spec.freePieces ?? [], t.selection.mirrorName, pattern.width + GAP_CM, GAP_CM); selection.selectAll(drawn.addAll(shapes, (n) => String(n))); }, isEnabled: symmetricShapes(chosen, spec.freePieces ?? [], "", 0, GAP_CM).length > 0 },
     "piece.duplicate": { run: () => paste(copiesOf()), isEnabled: chosen.length > 0 },
     "piece.delete": { run: () => { drawn.removeAll(deletable); selection.selectPiece(null); }, isEnabled: deletable.length > 0 },
   } as const;

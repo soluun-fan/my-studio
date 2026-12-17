@@ -27,6 +27,8 @@ import InternalLinesLayer from "./InternalLinesLayer";
 import { useStudioSettings } from "../_features/useStudioSettings";
 import type { PieceFlags } from "@/types/pieceFlags";
 import { withoutFlagged } from "../_features/withoutFlagged";
+import { linkedPieceIds } from "../_features/linkedPieceIds";
+import { linkedSeams } from "@/lib/sewing/linkedSeams";
 
 /** Free sheet (cm) added right of and below the pieces while a drawing tool is in use. */
 const DRAW_ROOM_CM = 80;
@@ -68,7 +70,10 @@ type PatternSheetProps = {
 export default function PatternSheet(props: PatternSheetProps) {
   const { spec, layout, tool, scale, showDimensions, svgRef, selectedPiece, onSelectPiece, onPlace, onPointMove, onMeasurement, segment, flags } = props;
   const pattern = withoutFlagged(props.pattern, flags, "hidden"), editable = withoutFlagged(pattern, flags, "locked");
-  const picked = tool === "edit" ? editable.pieces.find((piece) => piece.id === segment.picked?.piece) : undefined;
+  // A linked mirror (B7) follows its source: its outline is edited on the source, so the edit tool leaves it alone.
+  const linked = linkedPieceIds(spec.freePieces), mirrors = new Set<string>(spec.freePieces?.filter(({ mirror }) => mirror).map(({ id }) => id));
+  const outlined = { ...editable, pieces: editable.pieces.filter(({ id }) => !mirrors.has(id)) };
+  const picked = tool === "edit" ? outlined.pieces.find((piece) => piece.id === segment.picked?.piece) : undefined;
   const t = useDictionary(), settings = useStudioSettings();
   const drafted = sheetBoxOf(pattern, layout);
   // While drawing, the sheet gets room beside and below the pieces to draw new ones in.
@@ -95,19 +100,20 @@ export default function PatternSheet(props: PatternSheetProps) {
           scale={scale}
           showDimensions={showDimensions}
           isSelected={props.selectedPieces.includes(piece.id)}
+          isLinked={linked.has(piece.id)}
           onSelect={(isAdding) => onSelectPiece(piece.id, isAdding)}
           onPlace={(next) => onPlace(piece.id, next)}
         />
       ))}
       {tool === "edit" && (
-        <SegmentHandles pattern={editable} layout={layout} spec={spec} scale={scale} picked={segment.picked} onPick={segment.onPick} onPointMove={onPointMove} onAddPoint={props.onAddPoint} />
+        <SegmentHandles pattern={outlined} layout={layout} spec={spec} scale={scale} picked={segment.picked} onPick={segment.onPick} onPointMove={onPointMove} onAddPoint={props.onAddPoint} />
       )}
       {picked && segment.picked && (
         <CurveHandles piece={picked} index={segment.picked.index} scale={scale} placement={layout[picked.id]} onShape={(key, shape) => props.onShape(picked.id, key, shape)}
           edge={segmentName(outlineSegments(picked).map((at) => at.segment), segment.picked.index, t.segments)} />
       )}
-      {tool === "edit" && <PointHandles pattern={editable} layout={layout} spec={spec} scale={scale} onPointMove={onPointMove} />}
-      {tool === "edit" && <HemHandles pattern={editable} layout={layout} spec={spec} scale={scale} onMeasurement={onMeasurement} />}
+      {tool === "edit" && <PointHandles pattern={outlined} layout={layout} spec={spec} scale={scale} onPointMove={onPointMove} />}
+      {tool === "edit" && <HemHandles pattern={outlined} layout={layout} spec={spec} scale={scale} onMeasurement={onMeasurement} />}
       {selected && (
         <PieceTurnHandle
           piece={selected}
@@ -119,7 +125,7 @@ export default function PatternSheet(props: PatternSheetProps) {
       )}
       <InternalLinesLayer pattern={tool === "internalLine" ? editable : pattern} layout={layout} scale={scale} isActive={tool === "internalLine"} />
       <TopstitchLayer pattern={tool === "topstitch" ? editable : pattern} layout={layout} scale={scale} isActive={tool === "topstitch"} />
-      <SewingLayer pattern={pattern} layout={layout} scale={scale} seams={spec.seams?.added ?? []} tool={props.sewing} />
+      <SewingLayer pattern={pattern} layout={layout} scale={scale} seams={linkedSeams(spec.seams?.added ?? [], spec.freePieces ?? [], props.pattern)} tool={props.sewing} />
       {props.draw && <DrawLayer {...props.draw} sheet={box} scale={scale} />}
       <ScaleBar x={CANVAS_GAP_CM} y={pattern.height - 2.5} />
     </svg>

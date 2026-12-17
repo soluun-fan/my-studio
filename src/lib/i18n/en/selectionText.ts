@@ -2,6 +2,7 @@
 export const selectionText = {
   title: "Selection",
   copyName: "{name} copy",
+  mirrorName: "{name} mirror",
   garment: "Garment",
   piece: "Piece",
   edge: "Edge",
