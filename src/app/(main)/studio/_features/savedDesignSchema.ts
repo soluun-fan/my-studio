@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { arrangementSchema } from "@/lib/garment/arrangementSchema";
+import { graphicsSchema } from "@/lib/graphics/graphicsSchema";
 import { FABRIC_PRINTS } from "@/lib/cloth/fabricPrints";
 import { COLOURWAYS_MAX, GARMENT_KINDS } from "@/lib/constants";
 import { styleSchema } from "@/lib/pattern/styleSchema";
@@ -49,6 +50,7 @@ export const savedDesignSchema = z.object({
     seams: seamEditsSchema.optional().catch(undefined),
     internalLines: internalLinesSchema.optional().catch(undefined),
     arrangement: arrangementSchema.optional().catch(undefined),
+    graphics: graphicsSchema.optional().catch(undefined),
   }),
   ...dye,
   colourways: z.array(z.object(dye)).max(COLOURWAYS_MAX).default([]),

@@ -6,6 +6,7 @@ import { useLiveGeometry } from "../_features/useLiveGeometry";
 import ClothDisplayLines from "./ClothDisplayLines";
 import ClothMaterial from "./ClothMaterial";
 import TightnessMaterial from "./TightnessMaterial";
+import PieceGraphics from "./PieceGraphics";
 import TopstitchThreads from "./TopstitchThreads";
 
 type LivePartMeshProps = {
@@ -30,6 +31,7 @@ export default function LivePartMesh({ link, part, fabric, textures, textureScal
       </mesh>
       <ClothDisplayLines geometry={geometry} hex={textures.hex} />
       <TopstitchThreads geometry={geometry} pieceId={part.pieceId} finish={part.finish} />
+      <PieceGraphics geometry={geometry} pieceId={part.pieceId} finish={part.finish} />
     </>
   );
 }

@@ -127,7 +127,7 @@ export default function StudioWorkspace({ initialSpec, initialPrompt, initialLoo
             <PatternCanvas
               pattern={studio.pattern}
               material={material} spec={studio.spec} onMeasurement={studio.setMeasurement}
-              points={{ onMove: studio.movePoint, onReset: studio.resetPoints, onAdd: studio.addPoint, onShape: studio.shapePart }} drawn={studio.freePieces} sewing={studio.seams} internalLines={studio.internalLines}
+              points={{ onMove: studio.movePoint, onReset: studio.resetPoints, onAdd: studio.addPoint, onShape: studio.shapePart }} drawn={studio.freePieces} sewing={studio.seams} internalLines={studio.internalLines} graphics={studio.graphics}
               layout={{ pieces: pieceLayout.layout, onPlace: pieceLayout.place, onScale: (piece, scale) => setSpec((current) => withPieceScale(current, piece, scale)) }}
               svgRef={exporter.svgRef}
               message={exporter.message}

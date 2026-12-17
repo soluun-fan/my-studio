@@ -9,6 +9,7 @@ import { useGarmentParts } from "../_features/useGarmentParts";
 import ExplodablePart from "./ExplodablePart";
 import GarmentPartMesh from "./GarmentPartMesh";
 import SeamThreads3D from "./SeamThreads3D";
+import PieceGraphics from "./PieceGraphics";
 import TopstitchThreads from "./TopstitchThreads";
 import ButtonsOnCloth from "./ButtonsOnCloth";
 import { isFreePieceId } from "@/lib/pattern/isFreePieceId";
@@ -45,6 +46,7 @@ export default function GarmentModel({ garment, cloth, rib, pieceTextures, looks
         <ExplodablePart key={part.key} offset={part.offset} isExploded={isExploded}>
           <GarmentPartMesh {...fabricLookOf((isFreePieceId(part.pieceId) ? undefined : pieceTextures[part.pieceId]) ?? (part.finish === "band" ? rib : cloth), looks)} part={part} isInspecting={isInspecting} fitMap={fitMap} isSelected={selectedPieces.includes(part.pieceId)} onPick={onPick} onRead={onRead} />
           {hasTopstitch && <TopstitchThreads geometry={part.geometry} pieceId={part.pieceId} finish={part.finish} />}
+          {hasTopstitch && <PieceGraphics geometry={part.geometry} pieceId={part.pieceId} finish={part.finish} />}
           {hasTopstitch && <ButtonsOnCloth part={part} />}
         </ExplodablePart>
       ))}

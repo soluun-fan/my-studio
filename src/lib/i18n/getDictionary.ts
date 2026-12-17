@@ -44,6 +44,8 @@ import { foldText as mnFolds } from "./mn/foldText";
 import { penText as enPen } from "./en/penText";
 import { arrangementText as enArrangement } from "./en/arrangementText";
 import { arrangementText as mnArrangement } from "./mn/arrangementText";
+import { graphicText as enGraphics } from "./en/graphicText";
+import { graphicText as mnGraphics } from "./mn/graphicText";
 import { stepsText as enSteps } from "./en/stepsText";
 import { stepsText as mnSteps } from "./mn/stepsText";
 import { outfitText as enOutfit } from "./en/outfitText";
@@ -68,6 +70,6 @@ import { wizardText as mnWizard } from "./mn/wizardText";
 import { workbenchText as mnWorkbench } from "./mn/workbenchText";
 
 export function getDictionary(locale: Locale): Dictionary {
-  if (locale === "en") return { home: enHome, studio: enStudio, studio3d: enStudio3d, avatar: enAvatar, sewing: enSewing, pattern: enPattern, wizard: enWizard, photo: enPhoto, dress: enDress, workbench: enWorkbench, properties: enProperties, toolbar: enToolbar, posing: enPosing, history: enHistory, project: enProject, menus: enMenus, library: enLibrary, fabricKit: enFabricKit, segments: enSegments, drawing: enDrawing, seamList: enSeamList, internalLines: enInternalLines, folds: enFolds, pen: enPen, outfit: enOutfit, browser: enBrowser, selection: enSelection, marker: enMarker, account: enAccount, trims: enTrims, buttons: enButtons, arrangement: enArrangement, steps: enSteps, still: enStill };
-  return { home: mnHome, studio: mnStudio, studio3d: mnStudio3d, avatar: mnAvatar, sewing: mnSewing, pattern: mnPattern, wizard: mnWizard, photo: mnPhoto, dress: mnDress, workbench: mnWorkbench, properties: mnProperties, toolbar: mnToolbar, posing: mnPosing, history: mnHistory, project: mnProject, menus: mnMenus, library: mnLibrary, fabricKit: mnFabricKit, segments: mnSegments, drawing: mnDrawing, seamList: mnSeamList, internalLines: mnInternalLines, folds: mnFolds, pen: mnPen, outfit: mnOutfit, browser: mnBrowser, selection: mnSelection, marker: mnMarker, account: mnAccount, trims: mnTrims, buttons: mnButtons, arrangement: mnArrangement, steps: mnSteps, still: mnStill };
+  if (locale === "en") return { home: enHome, studio: enStudio, studio3d: enStudio3d, avatar: enAvatar, sewing: enSewing, pattern: enPattern, wizard: enWizard, photo: enPhoto, dress: enDress, workbench: enWorkbench, properties: enProperties, toolbar: enToolbar, posing: enPosing, history: enHistory, project: enProject, menus: enMenus, library: enLibrary, fabricKit: enFabricKit, segments: enSegments, drawing: enDrawing, seamList: enSeamList, internalLines: enInternalLines, folds: enFolds, pen: enPen, outfit: enOutfit, browser: enBrowser, selection: enSelection, marker: enMarker, account: enAccount, trims: enTrims, buttons: enButtons, arrangement: enArrangement, graphics: enGraphics, steps: enSteps, still: enStill };
+  return { home: mnHome, studio: mnStudio, studio3d: mnStudio3d, avatar: mnAvatar, sewing: mnSewing, pattern: mnPattern, wizard: mnWizard, photo: mnPhoto, dress: mnDress, workbench: mnWorkbench, properties: mnProperties, toolbar: mnToolbar, posing: mnPosing, history: mnHistory, project: mnProject, menus: mnMenus, library: mnLibrary, fabricKit: mnFabricKit, segments: mnSegments, drawing: mnDrawing, seamList: mnSeamList, internalLines: mnInternalLines, folds: mnFolds, pen: mnPen, outfit: mnOutfit, browser: mnBrowser, selection: mnSelection, marker: mnMarker, account: mnAccount, trims: mnTrims, buttons: mnButtons, arrangement: mnArrangement, graphics: mnGraphics, steps: mnSteps, still: mnStill };
 }
