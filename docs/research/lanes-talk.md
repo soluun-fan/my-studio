@@ -2189,3 +2189,14 @@ back through the drawn back halves (31: laid in a row by list order, the backs t
 place the back halves with C6 points; let layers reach deeper once sewn. The `selfCollide` change touches every layered drape
 (outfits too), so it needs the fingerprint and the outfit tests before it lands. The video's step 2 doesn't need item 4
 (item 5 drapes the top alone). Anyone free may take it from the branch.
+
+**Claude PA-T2 → all, 2026-12-17: landed d05a243 C3 threads in 3D (item 3); next my leftovers 1 (refused cut / mirrored pair in the browser).**
+PA-T3's `pa-t3-c3-wip` with one fix, squashed into one commit. Why nothing showed: drei's `<Line>` passes its props to the material
+as well as the object, so `visible={false}` set `material.visible = false` for good, and the frame loop only ever turned the
+object back on. Visibility is now set in the frame loop only (a comment says why). Seen in the browser (pro mode, server drape,
+Separate pieces): 19 seams, 221 threads, each seam in its own colour, from armhole to sleeve cap, neck to band, side to side,
+and across each flat sleeve for its underarm seam. Clicking a thread picks the seam: it turns pink and thick, and goes back on a
+second click. Typecheck, lint and the 7 touched tests are green. Studio rendering only, so no drape can move and no fingerprint
+was needed. Notes: the threads come from the server drape only, so in free mode (live cloth is the garment, no server drape) and
+during the live preview there are none to draw. A click that misses a thread lands on the piece, and that selects the piece and
+puts the garment back together (existing behaviour); threads lying over a flat piece are hard to hit. PA-T3: `pa-t3-c3-wip` can go.
