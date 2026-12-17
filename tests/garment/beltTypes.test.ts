@@ -1,0 +1,78 @@
+import { describe, expect, it } from "vitest";
+import { DEFAULT_SPEC } from "@/lib/constants";
+import { drapedParts } from "@/lib/garment/drapedParts";
+import { requestWearer } from "@/lib/garment/requestWearer";
+import { settleGarment } from "@/lib/garment/settleGarment";
+import { buildMannequin } from "@/lib/mannequin/buildMannequin";
+import { withBelt } from "@/lib/trims/withBelt";
+import type { BeltType } from "@/types/belt";
+import type { DrapeRequest } from "@/types/drape";
+import { garmentCrossings } from "./garmentCrossings";
+
+// Belt types (owner, 2026-12-17): the same tee with a leather belt and with a sash, each a ring closed round the waist. Both sit
+// at the waist outside the tee; leather, stiff and thick, stays flat and narrow, the soft sash wrinkles and rolls.
+const MANNEQUIN = { kind: "form", gender: "female", display: "torso", pose: "relaxed" } as const;
+const AT = { x: 200, y: 10 };
+
+/** A drape request for the tee with a belt of `type`, and the belt's piece id. */
+function belted(type: BeltType): { request: DrapeRequest; piece: string } {
+  const added = withBelt(DEFAULT_SPEC, type, AT, "Belt")!;
+  return {
+    piece: added.piece,
+    request: {
+      spec: added.spec, fabric: "jersey", mannequin: MANNEQUIN,
+      pieceContacts: { [added.piece]: added.contact },
+      ...(added.fabric ? { pieceFabrics: { [added.piece]: added.fabric } } : {}),
+    },
+  };
+}
+
+describe("withBelt", () => {
+  it("adds a strap of its type round the waist, one layer out, closed into a ring, cut from its own fabric", () => {
+    const leather = withBelt(DEFAULT_SPEC, "leather", AT, "Belt")!;
+    const strap = leather.spec.freePieces![0];
+    expect(strap).toMatchObject({ id: "free-1", allowance: 0, name: "Belt" });
+    expect(leather.spec.arrangement).toEqual({ "free-1": "trunk.front.waist" });
+    expect(leather.contact).toMatchObject({ layer: 1, strengthen: 12, thicknessMm: 3 });
+    expect(leather.contact.tacks).toBeUndefined();
+    const ring = leather.spec.seams!.added[0];
+    expect([ring.a[0].piece, ring.b[0].piece]).toEqual(["free-1", "free-1"]);
+    expect([ring.a[0].from.segment, ring.b[0].from.segment]).toEqual([1, 3]);
+    expect(leather.fabric).toBe("fauxLeather");
+    expect(withBelt(DEFAULT_SPEC, "sash", AT, "Sash")!.fabric).toBeNull();
+    expect(withBelt(DEFAULT_SPEC, "elastic", AT, "Belt")!.contact.weftPct).toBe(90);
+  });
+});
+
+describe.each(["leather", "sash"] as const)("a %s belt draped", (type) => {
+  const { request, piece } = belted(type);
+  const { design, cut, mesh, positions: p } = settleGarment(request);
+  const { landmarks } = buildMannequin(requestWearer(request));
+  const belt = drapedParts(design, cut, p).find(({ key }) => key === piece)!.position;
+  const heights = Array.from(belt).filter((_, k) => k % 3 === 1);
+
+  it("goes round the body at the waist, outside the tee, nothing through anything", () => {
+    expect(Array.from(p).every(Number.isFinite)).toBe(true);
+    const angles = Array.from({ length: belt.length / 3 }, (_, v) => Math.atan2(belt[v * 3], belt[v * 3 + 2]));
+    // Round the body: points at the front (|angle| < 0.5) and at the back (|angle| > 2.6).
+    expect(angles.some((angle) => Math.abs(angle) < 0.5), "front").toBe(true);
+    expect(angles.some((angle) => Math.abs(angle) > 2.6), "back").toBe(true);
+    const middle = heights.reduce((sum, y) => sum + y, 0) / heights.length;
+    expect(Math.abs(middle - landmarks.waistY), JSON.stringify({ middle, waistY: landmarks.waistY })).toBeLessThan(0.06);
+    const ownerOf = new Map<number, string>(), where = new Map<string, number>();
+    design.pieces.forEach(({ key }, k) => cut.panels[k].particleOf.forEach((v) => { if (!ownerOf.has(v)) ownerOf.set(v, key); }));
+    const count = garmentCrossings(p, mesh.triangles, ([v], t) => {
+      const pair = [ownerOf.get(v), ownerOf.get(mesh.triangles[t])].sort().join(" through ");
+      where.set(pair, (where.get(pair) ?? 0) + 1);
+    });
+    expect(count, JSON.stringify([...where])).toBe(0);
+  });
+
+  it("is closed round the body: its two ends meet", () => {
+    const { a, b } = cut.threads, own = new Set(cut.panels[design.pieces.findIndex(({ key }) => key === piece)].particleOf);
+    expect(Array.from(a).some((v, s) => own.has(v) && own.has(b[s]))).toBe(true);
+    const spread = Math.max(...heights) - Math.min(...heights);
+    // Flat round the waist: not much taller than its width (3.5 or 5 cm) plus a little roll.
+    expect(spread, `${type}: ${spread.toFixed(3)} m tall`).toBeLessThan(0.1);
+  });
+}, 900000);
