@@ -21,7 +21,7 @@ type StudioPageProps = { searchParams: Promise<{ [key: string]: string | string[
 
 /**
  * `?model=` opens a preset; `?fit=…` (photo reading) or `?prompt=…` (description) opens that garment
- * instead of the saved one. A photo reading also names its fabric and colours (`?fabric=…`), `?photo=1` shows the photo beside it
+ * instead of the saved one. A photo reading or a preset's link may also name its fabric and colours (`?fabric=…`), `?photo=1` shows the photo beside it
  * and `?details=` lists what the photo showed that Uran does not draft.
  */
 export default async function StudioPage({ searchParams }: StudioPageProps) {
@@ -35,13 +35,13 @@ export default async function StudioPage({ searchParams }: StudioPageProps) {
   const photoSpec = linkSpec && measuredSpec(linkSpec, hem, sleeveAt);
   const linkedSpec = photoSpec ?? (prompt ? parsePrompt(prompt, DEFAULT_SPEC).spec : undefined);
   const isPhotoLink = !preset && Boolean(photoSpec);
-  const photoLook = isPhotoLink ? readLookParams(params) : undefined;
+  const linkLook = isPhotoLink || preset ? readLookParams(params) : undefined;
 
   return (
     <PatternStudio
       initialSpec={preset?.spec ?? linkedSpec ?? DEFAULT_SPEC}
       initialPrompt={preset ? dictionary.studio.presets[preset.slug].prompt : prompt}
-      initialLook={photoLook}
+      initialLook={linkLook}
       showPhoto={isPhotoLink && params.photo === "1"}
       photoDetails={isPhotoLink ? readDetailsParam(params.details) : []}
       restoreSaved={!preset && !linkedSpec}

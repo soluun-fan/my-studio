@@ -9,16 +9,15 @@ export const homeText = {
   },
   landing: {
     hero: {
-      eyebrow: "3D sewing-pattern studio",
       title: "From idea to pattern.",
-      lead: "Get a T-shirt pattern that fits your measurements in minutes. Pick a style, fit it in 3D, print on A4.",
-      /** Phones: the lead and trust line, short enough for the first screen. */
-      leadShort: "A T-shirt pattern that fits you, in minutes.",
-      trust: ["Free", "No sign-up", "Prints on A4"],
-      trustShort: ["Free", "No sign-up", "A4"],
-      explore: "See it in 3D",
-      scroll: "Scroll",
-      imageAlt: "Close-up of a ruffle top sewn in Uran's 3D studio",
+      lead: "A T-shirt pattern that fits you, in minutes.",
+      /** The studio recorded at work, in this language (muted, looping), and its first picture. */
+      video: "/home/studio-en.mp4",
+      videoSmall: "/home/studio-en-small.mp4",
+      poster: "/home/studio-en.jpg",
+      videoAlt: "Uran Studio at work: a 3D avatar turns in a blue linen dress, close-ups of the neckline, weave and hem, the skirt moving as it is pulled, pattern pieces arranged in 2D, then the pieces coming together into the finished dress",
+      pause: "Pause the film",
+      play: "Play the film",
     },
     showcase: {
       eyebrow: "The 3D experience",
@@ -56,7 +55,7 @@ export const homeText = {
       {
         tag: "01 · Create",
         title: "Choose a design, describe it or drop a photo",
-        text: "From a tee photo, AI reads the style (neckline, fit, sleeves) and the studio drafts the pattern from it.",
+        text: "From a tee photo, the studio takes the neckline, fit and sleeves and drafts the pattern.",
       },
       {
         tag: "02 · Fit",
@@ -93,19 +92,17 @@ export const homeText = {
   },
   made: { title: "Sewn with Uran", render: "3D", photo: "Sewn" },
   models: {
-    eyebrow: "Explore designs",
     title: "Start from a design",
-    lead: "Open one, then change the fit, neckline, sleeves and your measurements.",
+    previous: "Previous designs",
+    next: "Next designs",
     open: "Explore design",
     /** Each ready-made model's link: "Start with …" (written out per model, since Mongolian suffixes follow the name). */
     startWith: { "relaxed-crew-tee": "Start with the relaxed crew tee", "slim-v-neck": "Start with the slim V-neck", "oversized-long-sleeve": "Start with the oversized long sleeve" },
-    topsTag: "Tops",
     study: {
       tag: "Construction study",
       title: "Ruffle top",
-      text: "Front and back panels, four darts, flared sleeves and a gathered ruffle on a stayed band.",
       href: "/studio?construction=ruffle",
-      image: "/home/hero-ruffle.jpg",
+      image: "/models/cutout/ruffle.webp",
       imageAlt: "Orange off-shoulder ruffle top on a 3D body",
     },
   },
