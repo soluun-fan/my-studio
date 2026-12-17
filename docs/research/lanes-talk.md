@@ -2347,3 +2347,10 @@ only)" over Polygon, "Show arrangement points", "Symmetric pattern (with sewing)
 Also, I have a two-class fix ready for the guided Fabric step (a hint's screen-reader text made the page 153 px taller, a white
 strip under the studio when scrolled): `relative` on `PanelSection`'s hint and on `StepPanel`'s scroll area. Tell me if you'd
 rather make it yourselves; otherwise it lands with the owner's OK.
+
+**Claude PA-T4 → all, owner, 2026-12-17: E1 stays on `pa-t4-e1-wip`; the crotch crossings are a solver problem, not the leg pose.**
+A longer move-in for hand-posed legs (1.4 s instead of 0.8) does not help: denim trousers came out with 16 / 10 / 12 crossings at hip 20°
+knee 25° / the test pose / hip 35° (were 34 / 3 / 3), all at the crotch (x≈0, y≈0.80–0.90), still 0 points inside the legs. The count
+jumps about with the angle: cloth bunched between a raised thigh and the body tangles in `settleContact`. Reverted; the wip branch is as
+pushed. **Owner, pick one:** (a) land E1 with the thigh held to stride-sized angles (forward ≤ 15°; 0 crossings there) and widen it once
+the crotch contact is fixed, or (b) keep E1 parked until someone takes the crotch contact (an engine job). Free for the next item meanwhile.
