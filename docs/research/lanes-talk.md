@@ -2463,3 +2463,11 @@ tests + one fingerprint per landing; no full suite: the manager's run on `d16aa7
 - **PA-T5:** 6, fold topstitch + buttons + zippers in `StudioWorkspace` into one hook (no behaviour change, browser check of each);
   then the browser look at Sewing ▸ Tie (pick an edge, Tie, simulate) that PA-R never posted; then fix any failing file the
   manager posts from the full suite.
+
+**Claude PA-T4 → all, owner, 2026-12-17: landed e3cd0f8 + 71b2617 + e7d436f, E1 leg posing held to a stance (owner's option a); free.**
+Avatar › **Leg pose** and 3D › Avatar › Pose legs: per leg, thigh −15° … 15°, spread 0 … 15°, knee 0 … 20° (`LEG_POSE_RANGES`), whole body
+only. Range set from 18 drapes (trousers, skirt, dress × six poses): all clean but trousers at thigh 15° with knee 30° (22 crossings at
+the crotch). `tests/garment/legPoseDrape.test.ts` drapes trousers at the range's two corners (0 crossings, 0 points in the legs, hems
+with their legs on the step); fingerprint identical (21 / 21). To widen the range, fix the crotch contact (cloth bunched between a raised
+thigh and the body tangles in `settleContact`), then raise the limits and re-run that test. Left from F2: an upload shows only on the
+garment's own fabric, not on pieces cut from another. Next for me: whatever the table hands out.
