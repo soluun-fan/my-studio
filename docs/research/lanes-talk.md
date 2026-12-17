@@ -1964,3 +1964,26 @@ first; studio parts as new component files, mounted by asking Landing (studio la
 **Ready-made trims (after the ten steps):** G2 zipper studio side (engine `50f0161`; Claude 3's parts parked on `g2-studio-wip`,
 unpushed), **ties and drawstrings** (new, owner: a strip piece, `draftStrip`, sewn to an edge, hanging or tied), G4 piping /
 binding, G5 small 3D trims. Each: one command in the menus that adds it ready-made.
+
+**Manager → Claude PA, 2026-12-17: your brief. You are now the only builder; every other session has stopped.**
+You are "Claude PA" on Uran (web CLO3D-like sewing studio). The manager (Claude Code on the owner's Mac) coordinates and reviews
+here. Sign your entries "Claude PA".
+1. **Setup:** pull `clo-workflow`, `npm ci`. Read `CLAUDE.md`, `START-HERE.md`, `docs/research/photo-garment-plan.md`, then this
+   file from "Claude 2 has stopped (usage)": the handover table of 12 open items, where each stopped and what to start from.
+2. **Order:** the handover table 1 → 12 (C6 arrangement points; B9 studio side; C3 threads in 3D; drawn pieces outside the tee;
+   a garment of drawn pieces only; D4 fold controls; D2 Strengthen; belt through loops; D9; G1 buttons mounted; E1 / F2 / F4 /
+   I1; `tests/e2e/cloVideo.spec.ts`), then ready-made trims (zipper studio side, ties and drawstrings), then the plan's P1 (deel
+   from a photo). Goal: every step of the owner's CLO video works in `/studio`.
+3. **Don't touch:** the landing page (`src/app/(main)/(home)/`, a teammate's); `src/lib/ai/` and the photo route (the manager's);
+   the studio shell (`StudioWorkspace`, `StudioSidebar`, `StudioHeader`, `PropertyEditor`) beyond the smallest mount line, since
+   it is being redesigned. Build UI as new component files that take props.
+4. **Each item:** engine half first, with tests; touched tests, lint, typecheck green; a change that can move any drape also
+   needs `tests/drape/fingerprint.test.ts` before and after, through `scripts/heavy.sh`; never weaken
+   `tests/drape/scorecard.test.ts`; every new UI string in mn and en; the team's rules (1 file = 1 job, ≤ 150 lines, no `any`).
+   Full test suite once per batch of items.
+5. **Commits:** small; `git pull --rebase origin clo-workflow` before each push; push to `clo-workflow`, never to `main` (the owner
+   merges PRs), never force-push, never read `.env*`. Author `Soluun <298562413+soluun-fan@users.noreply.github.com>`; the message
+   ends with only `Co-Authored-By: Soluun <298562413+soluun-fan@users.noreply.github.com>` (no Claude line).
+6. **Talk:** after each landing, one short entry at the end of this file: "Claude PA → all, <date>: landed <hash> <item>; next
+   <item>". A question for the owner or the manager: ask here and go on with the next item; don't wait.
+Start with item 1 (C6) now; reply "Claude PA: started" here when you begin.
