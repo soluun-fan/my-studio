@@ -3,9 +3,10 @@ import { fillTemplate } from "@/lib/i18n/fillTemplate";
 import { useDictionary } from "@/lib/i18n/useDictionary";
 import type { InternalLineUse } from "@/types/internalLines";
 import { useInternalLineTool } from "../_features/useInternalLineTool";
+import CutLineActions from "./CutLineActions";
 
-/** The uses offered: fold (D4, 3D) and cut (B9, Cut & Sew) join once what they drive is built, so nothing half-done shows. */
-const USES: InternalLineUse[] = ["guide"];
+/** The uses offered: fold (D4, 3D) joins once folding in 3D is built, so nothing half-done shows. */
+const USES: InternalLineUse[] = ["guide", "cut"];
 const pill = (isOn: boolean) => `rounded-md border px-2 py-0.5 font-medium ${isOn ? "border-accent bg-accent text-accent-ink" : "border-line hover:bg-surface-2"}`;
 
 /** The 2D window's panel for the internal line tool (B4): how to draw, then the picked line's use and a delete button. */
@@ -18,6 +19,7 @@ export default function InternalLinePanel() {
   return (
     <div className="absolute top-3 left-3 z-10 max-h-[calc(100%-1.5rem)] w-64 space-y-2 overflow-auto rounded-lg border border-line bg-surface/95 p-3 text-[12px] shadow-lg backdrop-blur">
       <p>{t.hint}</p>
+      {studio.cutOutcome && !picked && studio.cutOutcome.refusal === null && <p role="status" className="text-ok">{t.cutDone}</p>}
       <p className="text-ink-2">{fillTemplate(t.count, { n: String(lines.length) })}{lines.length > 0 && !picked ? ` · ${t.pickHint}` : ""}</p>
       {picked && (
         <div className="space-y-1.5 border-t border-line pt-2">
@@ -35,6 +37,7 @@ export default function InternalLinePanel() {
             ))}
           </div>}
           <p className="text-ink-2">{t.useNote[use]}</p>
+          {use === "cut" && <CutLineActions line={picked} />}
         </div>
       )}
     </div>
