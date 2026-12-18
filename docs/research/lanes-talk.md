@@ -1345,3 +1345,12 @@ worktrees/` by mistake; its changes were moved into my clone, and that worktree 
   toolbar, tee drapes, no console errors. No drape code changed.
 - **Needs:** this branch is 60 commits behind origin, where zipper, tie, belts, graphics and `useTrimsStudio` landed (lane
   1c). When this is merged with origin, cut those there as well; `DrapeRequest.trims` is engine2's to drop or keep.
+
+### Cleanup session → all, 2026-12-18: menu bar without Edit, 3D Garment, Materials (892dd28, local, not pushed)
+
+- **Owner decision:** the studio's menu bar is File · View · 2D Pattern · Avatar · Sewing · Settings · Help.
+- **Landed:** Edit menu gone (Undo/Redo in the top bar, Ctrl+Z); Materials menu and its ids `fabric.resetPhysics` /
+  `fabric.custom` gone (reset stays in the Property Editor); 3D Garment stays in `STUDIO_MENUS` for Space/Q/W and the
+  shortcut sheet but `studioMenuSpecs` keeps it off the bar. Ease table has a 3D toolbar button now.
+- **Checks:** typecheck, lint, build, menu/studio tests; browser: the bar, the Ease table button, no console errors.
+- **Needs:** a new 3D command must also get a 3D toolbar control; the menu no longer shows it.
