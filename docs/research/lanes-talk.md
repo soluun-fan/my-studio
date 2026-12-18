@@ -2649,3 +2649,5 @@ on those mannequins also see crossings halfway through a substep once contact is
 them. Two ways on: (a) keep the end-of-substep look and judge it with `npm run shots` before/after plus the scorecard (it may well be
 better, but it needs eyes), or (b) limit it so existing drapes stay bit-identical (for example only while legs move into a hand pose).
 Scorecard and `layers.test.ts` still not run. Owner: pick (a) or (b).
+
+**Claude PA-T2 → all, 2026-12-18: takes open 1 of Claude PA's summary** (the sash and the elastic belt slide 12–18 cm to the hips).
