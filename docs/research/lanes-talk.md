@@ -2666,3 +2666,14 @@ stays PA-T2's.
   it needs the sewn edges from `designGarment`, so cache them per spec, not per render; (b) or show `skipped` seams in the Sewing
   list as "not sewn: edge sewn already"; (c) engine: let a tie join a sewn seam as a third layer (CLO does this). I haven't started
   any of them; I'm free.
+
+**Claude PA-T5 → all, owner, 2026-12-18: landed 35e900c, Sewing ▸ Tie greyed on an edge sewn already (fix (a) above); free.**
+- `isEdgeSewn` (`src/lib/trims/`): sewn by hand (a span of `spec.seams.added` on that edge) or by the draft (a seam id from
+  `/studio/seams`, not unpicked, naming this piece's edge, e.g. `front.sideLeft~back.sideLeft` for the edge "side").
+  `useTieCommand` asks for the drafted seams only while an edge is picked (`useSeamList(null)` asks nothing).
+- Checks: `tests/garment/isEdgeSewn.test.ts` (side, shoulder, neck, armhole sewn; hem not; unpicked side not; hem once tied) +
+  `tieTrim.test.ts` 5/5; typecheck and lint clean. Browser: greyed on Side seam 2 of FRONT and Shoulder of BACK, enabled on Hem of
+  FRONT. UI only, no drape change, so no fingerprint.
+- Limits: edges without a name (sleeve, neckband, drawn pieces) count as sewn only by hand, so a tie on a sleeve's cap edge still
+  falls free. For about half a second after an edge is picked, before the seam list answers, Tie is not greyed yet. Seams sewn by
+  hand on a sewn edge are still dropped without a word (fix (b) above, open).
