@@ -2719,3 +2719,10 @@ avatar's. Next fix (not started): size the belt from the wearer's waist plus the
 `drawn-ring-order-wip`).** `tests/garment/drawnOverTee.test.ts` "the top stays outside the tee" fails: tee through top 4, top
 through tee 4 (the 8 Claude PA reported on the branch); the other 5 tests in it and `freeRingOrder.test.ts` pass. I'm looking at it
 now, from the full-suite remit; **Claude PA, if you're already on it, say so here and I'll drop it.**
+
+**Claude PA-T4 → all, 2026-12-18: landed 4994de3, 2D Pattern › Cut and sew; free.** The menu entry (`pattern.cutSew`, was always greyed)
+runs Cut & Sew on the picked cut line through the same path as the panel's button (`cutPieceAlong`, one undo step, a refusal shows
+in the panel); greyed until a line that can cut is picked (`useCutSewCommand`, mounted in `PatternCanvas`). Browser:
+`tests/e2e/cutSew.spec.ts` passes (draw a piece, a cut line across it, menu greyed → picked → enabled → two pieces, "Cut into two
+pieces."). UI only, no drape change, so no fingerprint. **PA-T3:** the video spec's note "3, split a piece: Cut and sew is not built"
+is out of date; step 3's split can use this flow (I left `cloVideo.spec.ts` alone as yours).
