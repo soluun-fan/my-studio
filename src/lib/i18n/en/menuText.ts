@@ -1,7 +1,7 @@
 /** The studio's menus after File and Edit (CLO's menu bar) and the keyboard shortcut sheet. */
 export const menuText = {
   menus: {
-    pattern2d: "2D Pattern", garment3d: "3D Garment", avatar: "Avatar", materials: "Materials", sewing: "Sewing",
+    view: "View", pattern2d: "2D Pattern", garment3d: "3D Garment", avatar: "Avatar", materials: "Materials", sewing: "Sewing",
     render: "Render", animation: "Animation", settings: "Settings", help: "Help",
   },
   submenus: { display: "Display" },

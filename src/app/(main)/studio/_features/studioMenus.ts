@@ -4,10 +4,14 @@ import type { StudioCommandId, StudioMenuEntry, StudioMenuKey } from "@/types/st
 const DISPLAY: StudioCommandId[] = ["display.outlines", "display.seams", "display.stitches", "display.internalLines", "display.mesh", "display.avatar", "display.xray"];
 
 /**
- * The studio's menus after File and Edit, laid out as CLO's: every command, with its shortcut. A command no window has
- * registered yet (a tool still to be built) shows greyed out. Single-key shortcuts are pressed through `useMenuShortcuts`.
+ * The studio's menus after File and Edit, laid out as CLO's: every command, with its shortcut. A command still to be built
+ * (`PLANNED_COMMANDS`) stays listed here but is left out of the menus (`shownStudioMenus`). Single-key shortcuts are pressed through `useMenuShortcuts`.
  */
 export const STUDIO_MENUS: { key: StudioMenuKey; entries: StudioMenuEntry[] }[] = [
+  { key: "view", entries: [
+    { id: "view.front", shortcut: "1" }, { id: "view.side", shortcut: "3" }, { id: "view.back", shortcut: "2" },
+    { id: "view.detail", separatorBefore: true }, { id: "view.explode" },
+  ] },
   { key: "pattern2d", entries: [
     { id: "tool.select" }, { id: "tool.edit", shortcut: "Z" }, { id: "tool.transform", shortcut: "A" }, { id: "tool.curvePoint", shortcut: "V" },
     { id: "tool.addPoint", shortcut: "X" }, { id: "points.reset" },
@@ -28,8 +32,6 @@ export const STUDIO_MENUS: { key: StudioMenuKey; entries: StudioMenuEntry[] }[] 
     { id: "tool.tack" }, { id: "garment.measure" }, { id: "garment.ease" }, { id: "arrange.reset" }, { id: "tool.pen3d", separatorBefore: true }, { id: "pen.flatten" },
     { id: "piece.freeze", separatorBefore: true }, { id: "piece.deactivate" }, { id: "piece.solidify" }, { id: "piece.strengthen" },
     { id: "piece.hide" }, { id: "piece.layer" },
-    { id: "view.front", shortcut: "1", separatorBefore: true }, { id: "view.side", shortcut: "3" }, { id: "view.back", shortcut: "2" },
-    { id: "view.detail" }, { id: "view.explode" },
     ...DISPLAY.map((id, k): StudioMenuEntry => ({ id, submenu: "display", separatorBefore: k === 0 })),
   ] },
   { key: "avatar", entries: [

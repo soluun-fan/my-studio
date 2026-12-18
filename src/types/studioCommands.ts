@@ -1,5 +1,5 @@
 /** The studio's menu commands (CLO's menus): each has one id, a label in both languages and, where it has one, a shortcut. */
-export type StudioMenuKey = "pattern2d" | "garment3d" | "avatar" | "materials" | "sewing" | "render" | "animation" | "settings" | "help";
+export type StudioMenuKey = "view" | "pattern2d" | "garment3d" | "avatar" | "materials" | "sewing" | "render" | "animation" | "settings" | "help";
 
 export type StudioCommandId =
   // 2D pattern

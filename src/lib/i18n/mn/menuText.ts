@@ -3,7 +3,7 @@ import type { Dictionary } from "@/types/i18n";
 /** Студийн «Файл», «Засах»-аас хойших цэсүүд ба товчлуурын жагсаалт. */
 export const menuText: Dictionary["menus"] = {
   menus: {
-    pattern2d: "2D эсгүүр", garment3d: "3D хувцас", avatar: "Аватар", materials: "Материал", sewing: "Оёдол",
+    view: "Харах", pattern2d: "2D эсгүүр", garment3d: "3D хувцас", avatar: "Аватар", materials: "Материал", sewing: "Оёдол",
     render: "Дүрслэл", animation: "Хөдөлгөөн", settings: "Тохиргоо", help: "Тусламж",
   },
   submenus: { display: "Харагдац" },

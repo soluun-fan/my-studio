@@ -12,7 +12,7 @@ import ToolButton from "@/components/workspace/ToolButton";
 import { useDictionary } from "@/lib/i18n/useDictionary";
 import type { StudioLayout } from "../_features/useWorkspaceLayout";
 import type { Locale } from "@/types/i18n";
-import type { MenuSpec } from "@/types/workspace";
+import type { MenuItem, MenuSpec } from "@/types/workspace";
 import type { HistoryControls } from "../_features/editHistoryStep";
 import { editMenu } from "../_features/editMenu";
 import { fileMenu } from "../_features/fileMenu";
@@ -47,7 +47,7 @@ type StudioHeaderProps = {
   onPrint?: () => void;
 };
 
-/** Tee studio menu bar: Project / View / Export menus, the 3D · Pattern · Both switch, export buttons. */
+/** Tee studio menu bar: File / Edit / View (layout, then the camera views) and the catalogue menus, the 3D · Pattern · Both switch, export buttons. */
 export default function StudioHeader(props: StudioHeaderProps) {
   const router = useRouter();
   const dictionary = useDictionary(), studio = dictionary.studio;
@@ -61,22 +61,19 @@ export default function StudioHeader(props: StudioHeaderProps) {
   useRegisterCommands({ "help.shortcuts": { run: () => setIsSheetOpen(true), isEnabled: true } });
   const exports = [{ label: m.exportSvg, onSelect: props.onDownloadSvg }, { label: m.exportDxf, onSelect: props.onDownloadDxf }, ...(onPrint ? [{ label: m.printPdf, onSelect: onPrint }] : [])];
   const links = [{ label: m.home, onSelect: () => router.push("/") }, { label: m.dressStudio, onSelect: () => router.push("/dress") }];
+  const layoutItems: MenuItem[] = [
+    { label: t.view3d, checked: layout.viewMode === "3d", onSelect: () => layout.setViewMode("3d") },
+    { label: t.viewPattern, checked: layout.viewMode === "pattern", onSelect: () => layout.setViewMode("pattern") },
+    { label: t.viewSplit, checked: layout.viewMode === "split", onSelect: () => layout.setViewMode("split") },
+    { label: t.showLibrary, checked: layout.showLibrary, onSelect: layout.toggleLibrary, separatorBefore: true },
+    { label: t.showProperties, checked: layout.showProperties, onSelect: layout.toggleProperties },
+    { label: t.fullScreen3d, onSelect: () => { if (layout.viewMode === "pattern") layout.setViewMode("split"); layout.fullScreen3d(); }, separatorBefore: true },
+    { label: t.resetLayout, onSelect: layout.reset },
+  ];
   const menus: MenuSpec[] = [
     fileMenu(props.project, dictionary.project, [...exports, ...links.map((link, k) => ({ ...link, separatorBefore: k === 0 }))], [{ label: dictionary.photo.studioImport.open, onSelect: photo.choose }]),
     editMenu(props.history, dictionary.history),
-    {
-      label: m.view,
-      items: [
-        { label: t.view3d, checked: layout.viewMode === "3d", onSelect: () => layout.setViewMode("3d") },
-        { label: t.viewPattern, checked: layout.viewMode === "pattern", onSelect: () => layout.setViewMode("pattern") },
-        { label: t.viewSplit, checked: layout.viewMode === "split", onSelect: () => layout.setViewMode("split") },
-        { label: t.showLibrary, checked: layout.showLibrary, onSelect: layout.toggleLibrary, separatorBefore: true },
-        { label: t.showProperties, checked: layout.showProperties, onSelect: layout.toggleProperties },
-        { label: t.fullScreen3d, onSelect: () => { if (layout.viewMode === "pattern") layout.setViewMode("split"); layout.fullScreen3d(); }, separatorBefore: true },
-        { label: t.resetLayout, onSelect: layout.reset },
-      ],
-    },
-    ...studioMenuSpecs(states, (id) => store.run(id), dictionary.menus),
+    ...studioMenuSpecs(states, (id) => store.run(id), dictionary.menus, { view: layoutItems }),
   ];
 
   const brand = (
