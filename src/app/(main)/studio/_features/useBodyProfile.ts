@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { reportActivity } from "@/lib/activity/reportActivity";
 import type { BodyProfile } from "@/types/pattern";
 import { readBodyProfile } from "./readBodyProfile";
 import { writeBodyProfile } from "./writeBodyProfile";
@@ -35,7 +36,11 @@ export function useBodyProfile() {
     profile,
     isDialogOpen,
     openDialog: () => setIsDialogOpen(true),
-    save: keep,
+    save: (next: BodyProfile) => {
+      keep(next);
+      // Measurements entered (not skipped): a step of the member's journey, counted for the admin's analytics.
+      reportActivity("measurements_submit").catch(() => undefined);
+    },
     skip: () => keep(profile ?? SKIPPED),
   };
 }

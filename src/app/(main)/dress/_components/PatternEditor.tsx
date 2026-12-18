@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef } from "react";
 import { assembleDress } from "@/lib/dress/assemble/assembleDress";
 import { measurementsCmToMm } from "@/lib/dress/measurements/measurementsCmToMm";
+import { reportActivity } from "@/lib/activity/reportActivity";
 import { downloadFile } from "@/lib/projects/downloadFile";
 import type { Dictionary, Locale } from "@/types/i18n";
 import type { PatternProject } from "@/types/project";
@@ -28,6 +29,7 @@ export default function PatternEditor({ initial, text, locale, resume, savedName
   const exportSvg = () => {
     if (!canExport || result.status !== "ok") return;
     downloadFile(exportPatternSvg(result.pattern, text.dress, project.name, text.workbench.draftNote), "uran-pattern.svg", "image/svg+xml");
+    reportActivity("pattern_download").catch(() => undefined);
   };
   const print = () => {
     if (!canExport || result.status !== "ok") return;
@@ -38,6 +40,7 @@ export default function PatternEditor({ initial, text, locale, resume, savedName
     popup.document.write(buildPatternPrint(exportPatternSvg(result.pattern, text.dress, project.name), layout.width, layout.height, project.name, `${text.workbench.printHelp} ${text.workbench.draftNote}`));
     popup.document.close();
     popup.focus();
+    reportActivity("pattern_download").catch(() => undefined);
     setTimeout(() => popup.print(), 300);
   };
   const shell = { design: project.design, measurementsCm: project.measurements, text: text.dress, locale, modes: [],
