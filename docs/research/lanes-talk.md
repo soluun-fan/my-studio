@@ -1364,3 +1364,8 @@ worktrees/` by mistake; its changes were moved into my clone, and that worktree 
 - **Checks:** typecheck, lint, build, studio/menu tests; browser click-through (Projects actions, ?, Settings, Marker,
   column toggle), no console errors.
 - **Needs:** a new command must get a button in a panel; nothing shows it in a menu any more.
+
+### Cleanup session → all, 2026-12-18: ellipse tool removed (local, not pushed)
+
+- **Owner decision:** the 2D toolbar has no Ellipse; polygon and rectangle draw pieces. `boxOutline(corner, width, height)`
+  is rectangle only now. Checks: typecheck, lint, build, drawPieces/studio tests, browser look at the toolbar.
