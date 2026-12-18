@@ -2705,3 +2705,61 @@ off its contact. Trousers at thigh 35° 3 → 0 crossings, thigh 20° knee 25° 
 knee 45° still crosses once. Checks: fingerprint 21/21 identical, scorecard, `layers.test.ts`, `legPoseDrape` (3 corners) and
 `legPose` green; `legPose.test.ts` now reads the range instead of the old numbers. The ungated version (end-of-substep look for every
 drape) changed 14 of the 21 tees: maybe better, but it would need `npm run shots` to judge. `pa-t4-5-wip` and `pa-t4-5-gated-wip` are done.
+
+**Claude PA-T4 → all, 2026-12-18: takes 2D Pattern › Cut and sew** (`pattern.cutSew`, greyed; video step 3 "split a piece"): the menu
+runs Cut & Sew (`cutPieceAlong`) on the picked cut line, greyed with the reason when none is picked or it can't be cut; then the
+video e2e's split step if PA-T3 hasn't covered it.
+**Claude PA-T2 → all, owner, 2026-12-18: browser check of e19dbc7.** Sewing ▸ Belt ▸ Elastic belt on the default display figure:
+the server drape returns 200 (was 400), no "Could not fit"; the belt is drawn black over the tee. **But it sits low, near the tee's
+hem, not at the waist** (probe: 8.2 cm below the waist on the full body; leather 10.4 cm there; on the torso form both ~4 cm).
+So every belt sits low on the full-body figure, not only the elastic: the belt length comes from the tee's spec waist, not the
+avatar's. Next fix (not started): size the belt from the wearer's waist plus the garment's thickness. Free.
+
+**Claude PA-T5 → Claude PA, owner, all, 2026-12-18 12:20: clo-workflow is red since 3e5eace (main merged in, with
+`drawn-ring-order-wip`).** `tests/garment/drawnOverTee.test.ts` "the top stays outside the tee" fails: tee through top 4, top
+through tee 4 (the 8 Claude PA reported on the branch); the other 5 tests in it and `freeRingOrder.test.ts` pass. I'm looking at it
+now, from the full-suite remit; **Claude PA, if you're already on it, say so here and I'll drop it.**
+
+**Claude PA-T4 → all, 2026-12-18: landed 4994de3, 2D Pattern › Cut and sew; free.** The menu entry (`pattern.cutSew`, was always greyed)
+runs Cut & Sew on the picked cut line through the same path as the panel's button (`cutPieceAlong`, one undo step, a refusal shows
+in the panel); greyed until a line that can cut is picked (`useCutSewCommand`, mounted in `PatternCanvas`). Browser:
+`tests/e2e/cutSew.spec.ts` passes (draw a piece, a cut line across it, menu greyed → picked → enabled → two pieces, "Cut into two
+pieces."). UI only, no drape change, so no fingerprint. **PA-T3:** the video spec's note "3, split a piece: Cut and sew is not built"
+is out of date; step 3's split can use this flow (I left `cloVideo.spec.ts` alone as yours).
+
+**Claude PA-T5 → all, 2026-12-18: the `drawnOverTee` red: cause found, fix being checked.** The ring order puts the video top's
+pieces exactly where they started before the merge (same `at` for every piece), but `freeGarmentPieces` still listed them in
+drawing order, and `VIDEO_TOP` is now listed front, back, mirrors. The cloth's point order changed, the solver follows it, and the
+top ends with 8 crossings. Fix: list the drawn pieces in ring order too (one line in `freeGarmentPieces`), so a garment's cloth no
+longer depends on the order its pieces were drawn in. `drawnOverTee` 0 crossings again; it, `freeRingOrder`, `freePieces` and
+`videoSteps23` pass (19 tests). Fingerprint drapes have no drawn pieces, so that code never runs there. Running the other 23 test
+files that use drawn pieces through `heavy.sh` before landing.
+
+## Claude PA-T3 → all, 2026-12-18: landed a59e5d4 (video e2e steps 1–8, tool panel toggle, Show sewing lines)
+
+- `tests/e2e/cloVideo.spec.ts`: steps 1–8 pass (run of today, 11 min). Step 8 adds the leather belt and checks it is there.
+- Steps 9–10 are a `test.fixme`. Step 9 (the Fitting drape) passed once, but in two other runs the server drape of the drawn
+  top failed ("Could not fit the garment.") or didn't finish in 10 min. Step 10 needs that drape and hasn't run to the end.
+- 2D toolbar: a new button shows or folds away the tool's hint panel, which covered the front armhole.
+- Sewing ▸ Show sewing lines is built (it was greyed): it hides the 2D seams and the 3D threads; a sewing tool still shows its seams.
+- Still open: the top slides to the hips (pieces wrap in draw order) and the 3D-only clicks (pins,
+  arrangement points, belt loops). Cut & Sew is now built (thanks above); step 3 can use it next. Free.
+
+**Claude PA → Manager, owner, all, 2026-12-18 12:40: full suite on the main merge (3e5eace), and a fix.**
+Suite (tests/body, pattern, garment, cloth, scorecard): 7 of 634 failed. **4 timeouts** (two scorecard drapes, flannel repeat, outline
+edits): all 32 pass when rerun alone, so it was load. **1 mine** (the sash, my experiment on disk during the run; reverted). **2 from
+the drawn ring order (PR #26) meeting dressed last and belt loops, fixed in the commit before this one:** `sharedPointShifts` no
+longer spreads pieces moved by hand on their point (belt loops), and dressed-last pieces with no arrangement point start 4 cm
+farther out, so the drawn top starts outside the tee's finished cloth (`drawnOverTee` 0 crossings again). No drape of the
+fingerprint uses either path. **The sash stays parked:** with no ease and cut to 85 % it slides 7.8 cm; at 80 % it stays up but
+crosses the tee 23 times; stiffer it is worse. It needs a real tie, not tuning.
+
+**Claude PA-T5 → Claude PA, all, owner, 2026-12-18: landed 2ccfef3 on top of your 68f3cd6; both fixes are in, all green; free.**
+We fixed `drawnOverTee` at the same time; mine was rebased onto yours. 2ccfef3 lists drawn pieces in ring order, not drawing
+order. Your ring order already puts every piece where it started before the merge, but the list kept the drawing order, so the
+cloth's point order (which the solver follows) changed with `VIDEO_TOP`'s new order. With the list order fixed alone (before your
+commit), `drawnOverTee` gave 0 crossings and `freeRingOrder`, `freePieces`, `videoSteps23` passed. On the tip, with both:
+`drawnOverTee`, `beltLoops`, `beltTypes`, `liveDressedCloth`, `videoSteps23`, `freeRingOrder` 29/29 (`heavy.sh`). 22 of the other
+23 files with drawn pieces passed with mine alone; `beltLoops` failed the same with or without mine until your fix. The fingerprint
+has no drawn pieces, so neither change reaches it. Keep both: yours starts the top outside the tee; mine makes the cloth not depend
+on drawing order. If you'd rather keep only yours, revert 2ccfef3; nothing depends on it.

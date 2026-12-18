@@ -2,6 +2,25 @@ import type { FreePiece } from "@/types/freePiece";
 import type { GarmentSpec } from "@/types/pattern";
 import type { Seam } from "@/types/sewing";
 
+/**
+ * How much farther out (m) the dressed-last pieces start than a garment's own pieces: laid round the body, they start outside the
+ * finished cloth they go over, not under it.
+ */
+const OUTSIDE_M = 0.04;
+
+/**
+ * The outer garment's arrangement with every piece (a pair's second cut too) that lies where its garment lays it moved `OUTSIDE_M`
+ * out (D9). A piece the user put on an arrangement point (a belt at the waist) stays there.
+ */
+function startedOutside(outer: GarmentSpec): GarmentSpec["arrangement"] {
+  const keys = (outer.freePieces ?? []).flatMap((free) => (free.cut === "pair" ? [free.id, `${free.id}-pair`] : [free.id]));
+  return Object.fromEntries(keys.map((key) => {
+    const value = outer.arrangement?.[key];
+    if (typeof value === "string" || value?.point) return [key, value];
+    return [key, { ...value, out: (value?.out ?? 0) + OUTSIDE_M }];
+  }));
+}
+
 /** The pieces a key or id belongs to: a drawn piece's id, or `<id>-pair` for its second cut. */
 const pieceOfKey = (key: string) => key.replace(/-pair$/, "");
 
@@ -42,5 +61,6 @@ export function dressedLastSplit(spec: GarmentSpec): { inner: GarmentSpec; outer
     arrangement: spec.arrangement && Object.fromEntries(Object.entries(spec.arrangement).filter(([key]) => isOut(key) === wanted)),
     internalLines: spec.internalLines?.filter((line) => isOut(line.piece) === wanted),
   });
-  return { inner: { ...spec, ...keep(false) }, outer: { ...spec, ...keep(true), isDrawnOnly: true } };
+  const outer = { ...spec, ...keep(true), isDrawnOnly: true };
+  return { inner: { ...spec, ...keep(false) }, outer: { ...outer, arrangement: startedOutside(outer) } };
 }

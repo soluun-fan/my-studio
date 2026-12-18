@@ -46,7 +46,7 @@ function cutPiece(free: FreePiece, key: string, isMirrored: boolean): GarmentPie
 /**
  * The pieces drawn by hand as cut pieces of the garment (a pair cut twice, the second mirrored), laid flat side by side round the
  * front of the body, one layer out from the drafted pieces, their tops at the neck. Sewn pieces lie in the order their seams join
- * them (`freeRingOrder`), the centre front on the body's front line, whatever order they were drawn in; unsewn, nothing holds
+ * them (`freeRingOrder`) and are listed so, the centre front on the body's front line, whatever order they were drawn in; unsewn, nothing holds
  * them: they slide off and fall, as unsewn pieces do in CLO.
  */
 export function freeGarmentPieces(freePieces: readonly FreePiece[], seams: readonly Seam[] = []): GarmentPiece[] {
@@ -68,5 +68,6 @@ export function freeGarmentPieces(freePieces: readonly FreePiece[], seams: reado
     ats.set(k, { x: bounds[k].left - from, y: bounds[k].top });
     from += widths[k] + APART;
   }
-  return pieces.map((piece, k) => ({ ...piece, placement: { ...piece.placement, at: ats.get(k)! } }));
+  // Listed in that order too, so the cloth (its points' order, which the solver follows) is the same whatever order they were drawn in.
+  return order.map((k) => ({ ...pieces[k], placement: { ...pieces[k].placement, at: ats.get(k)! } }));
 }

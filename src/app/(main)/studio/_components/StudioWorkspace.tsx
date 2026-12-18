@@ -133,7 +133,7 @@ export default function StudioWorkspace({ initialSpec, initialPrompt, initialLoo
               message={exporter.message}
               isHidden={viewMode === "3d"} isHiddenOnPhone={viewMode === "split"}
               view={canvasView}
-              selectedPiece={selection.selectedPiece} flags={flags.flags} edge={{ picked: selection.pickedEdge, onPick: selection.pickEdge }} seamPick={{ selected: selection.pickedSeam, onPick: selection.pickSeam }}
+              selectedPiece={selection.selectedPiece} flags={flags.flags} edge={{ picked: selection.pickedEdge, onPick: selection.pickEdge }} seamPick={{ selected: selection.pickedSeam, onPick: selection.pickSeam, isShown: selection.showSeams }}
               onSelectPiece={selection.selectPiece} selectedPieces={selection.selectedPieces} onPickPieces={selection.pickPieces}
             />
             {reference}

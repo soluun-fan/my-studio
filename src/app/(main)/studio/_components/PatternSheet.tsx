@@ -63,6 +63,7 @@ type PatternSheetProps = {
   flags?: PieceFlags;
   /** The sewing tool in use and what is clicked so far (`useSewingTool`); none for the other tools, which only show the seams. */
   sewing: ComponentProps<typeof SewingLayer>["tool"];
+  /** Sewing › Show sewing lines: off hides the seams unless a sewing tool is on. */ showSeams?: boolean;
 };
 
 /**
@@ -129,7 +130,7 @@ export default function PatternSheet(props: PatternSheetProps) {
       <InternalLinesLayer pattern={tool === "internalLine" ? editable : pattern} layout={layout} scale={scale} isActive={tool === "internalLine"} />
       <TopstitchLayer pattern={tool === "topstitch" ? editable : pattern} layout={layout} scale={scale} isActive={tool === "topstitch"} />
       <ButtonsLayer pattern={tool === "button" ? editable : pattern} layout={layout} scale={scale} isActive={tool === "button"} />
-      <SewingLayer pattern={pattern} layout={layout} scale={scale} seams={linkedSeams(spec.seams?.added ?? [], spec.freePieces ?? [], props.pattern)} tool={props.sewing} />
+      <SewingLayer pattern={pattern} layout={layout} scale={scale} seams={props.showSeams === false && !props.sewing ? [] : linkedSeams(spec.seams?.added ?? [], spec.freePieces ?? [], props.pattern)} tool={props.sewing} />
       {props.draw && <DrawLayer {...props.draw} sheet={box} scale={scale} />}
       <ScaleBar x={CANVAS_GAP_CM} y={pattern.height - 2.5} />
     </svg>

@@ -1,4 +1,4 @@
-import { Circle, CircleDot, Ellipsis, Link2, PenLine, Move, MousePointer2, Pentagon, RotateCcw, Ruler, Spline, Square, Waypoints } from "lucide-react";
+import { Circle, CircleDot, Ellipsis, Link2, PanelTopClose, PenLine, Move, MousePointer2, Pentagon, RotateCcw, Ruler, Spline, Square, Waypoints } from "lucide-react";
 import ToolButton from "@/components/workspace/ToolButton";
 import ToolDivider from "@/components/workspace/ToolDivider";
 import { useDictionary } from "@/lib/i18n/useDictionary";
@@ -8,12 +8,14 @@ export type PatternTool = "select" | "transform" | "edit" | "polygon" | "rectang
 
 type Pattern2DToolbarProps = {
   tool: PatternTool; onTool: (tool: PatternTool) => void; showDimensions: boolean; onToggleDimensions: () => void;
+  /** The tool's panel over the sheet's top-left corner (hints, seam settings), shown or folded away so it covers nothing. */
+  showToolPanel: boolean; onToggleToolPanel: () => void;
   /** Outline points moved by hand can all be put back where the draft has them. */
   hasMovedPoints: boolean; onResetPoints: () => void;
 };
 
 /** The 2D window's tools, as CLO's: select a piece, transform it (move, turn, flip, scale), or edit the pattern (its points and hems drag), then what is drawn on it. */
-export default function Pattern2DToolbar({ tool, onTool, showDimensions, onToggleDimensions, hasMovedPoints, onResetPoints }: Pattern2DToolbarProps) {
+export default function Pattern2DToolbar({ tool, onTool, showDimensions, onToggleDimensions, showToolPanel, onToggleToolPanel, hasMovedPoints, onResetPoints }: Pattern2DToolbarProps) {
   const { toolbar: t, drawing, trims, internalLines, buttons } = useDictionary();
   return (
     <WindowToolbar title={t.window2d} label={t.tools2d}>
@@ -54,6 +56,9 @@ export default function Pattern2DToolbar({ tool, onTool, showDimensions, onToggl
       <ToolDivider />
       <ToolButton label={t.dimensions} variant="toggle" isActive={showDimensions} onClick={onToggleDimensions}>
         <Ruler className="size-4" aria-hidden />
+      </ToolButton>
+      <ToolButton label={t.toolPanel} variant="toggle" isActive={showToolPanel} onClick={onToggleToolPanel}>
+        <PanelTopClose className="size-4" aria-hidden />
       </ToolButton>
     </WindowToolbar>
   );

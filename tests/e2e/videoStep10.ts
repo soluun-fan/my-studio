@@ -12,7 +12,7 @@ const file = (name: string) => ({ name, mimeType: "image/png", buffer: PICTURE }
  * (G1), a red topstitch along the front's hem (G3), then a 2K render downloaded (I1).
  */
 export async function videoStep10(page: Page) {
-  await page.getByRole("button", { name: "Style", exact: true }).click();
+  await page.getByRole("tab", { name: "Style", exact: true }).click();
   await page.getByLabel("Choose your own colour").first().fill("#2a4b8d");
   await selectPiece(page, "free-1");
   const upload = page.waitForEvent("filechooser");
