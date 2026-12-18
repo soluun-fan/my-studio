@@ -133,7 +133,7 @@ export type DrapeState = {
   stitches?: DrapeState["threads"];
   stays?: StayLengths;
   /** Share of gravity that acts; simulated seconds so far; pressure (Pa) on each grain triangle, pieces with pressure only (D7). */
-  weight: number; elapsed: number; pressure?: Float32Array;
+  weight: number; elapsed: number; pressure?: Float32Array; /** E1: firm contact looks for crossings at a substep's end (`lookForCrossings`); set for hand-posed legs. */ crossingsAtEnd?: boolean;
   /** Static and kinetic friction per particle (μ, J4; absent: 0.35 for all); elastic edges (D5); tacks and kept pins (D8). */
   friction?: { static: Float32Array; kinetic: Float32Array }; elastic?: import("./layers").ElasticChain; tacks?: import("./layers").TackChain;
   /** Bending passes, then stretch and shear passes, per substep (1 when absent; λ carried between passes, XPBD). */

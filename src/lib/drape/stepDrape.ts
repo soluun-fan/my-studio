@@ -118,8 +118,8 @@ export function stepDrape(state: DrapeState, form: ClothForm, dt: number) {
   solveTacks(state);
   const substep = Math.round(state.elapsed / dt);
   solveBandSeams(state, dt);
-  const looks = substep % (state.contact.isTangled ? UNTANGLE_EVERY : LOOK_EVERY) === 0, wasFirm = state.contact.isFirm;
-  if (looks && !wasFirm) lookForCrossings(state);
+  const looks = substep % (state.contact.isTangled ? UNTANGLE_EVERY : LOOK_EVERY) === 0, atEnd = state.contact.isFirm && state.crossingsAtEnd;
+  if (looks && !atEnd) lookForCrossings(state);
   // Solid pieces (D2) take back their own shape, then the body pushes them out like any cloth.
   if (state.solids) solveSolids(p, w, state.solids);
   for (let v = 0; v < count; v++) {
@@ -141,6 +141,6 @@ export function stepDrape(state: DrapeState, form: ClothForm, dt: number) {
   solveConstructionStitches(state, form, dt);
   solveBandContact(state, form);
   calmChatter(state);
-  if (looks && wasFirm) lookForCrossings(state);
+  if (looks && atEnd) lookForCrossings(state);
   state.elapsed += dt;
 }

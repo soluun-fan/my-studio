@@ -20,7 +20,7 @@ export type StudioCommandId =
   // materials
   | "fabric.resetPhysics" | "fabric.resetLook" | "colourway.add" | "fabric.upload" | "fabric.graphic" | "fabric.custom"
   // sewing
-  | "sew.segment" | "sew.free" | "sew.turned" | "sew.topstitch" | "sew.button" | "sew.zipper" | "sew.zipperClosed" | "sew.tie" | "belt.leather" | "belt.suede" | "belt.webbing" | "sew.multi" | "sew.check" | "sew.show"
+  | "sew.segment" | "sew.free" | "sew.turned" | "sew.topstitch" | "sew.button" | "sew.zipper" | "sew.zipperClosed" | "sew.tie" | "belt.leather" | "belt.suede" | "belt.webbing" | "belt.elastic" | "sew.multi" | "sew.check" | "sew.show"
   // render
   | "render.picture" | "render.turntable" | "render.still" | "export.glb" | "export.obj" | "export.dxf" | "export.techPack"
   // animation
