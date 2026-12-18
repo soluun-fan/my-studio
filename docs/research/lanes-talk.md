@@ -1354,3 +1354,13 @@ worktrees/` by mistake; its changes were moved into my clone, and that worktree 
   shortcut sheet but `studioMenuSpecs` keeps it off the bar. Ease table has a 3D toolbar button now.
 - **Checks:** typecheck, lint, build, menu/studio tests; browser: the bar, the Ease table button, no console errors.
 - **Needs:** a new 3D command must also get a 3D toolbar control; the menu no longer shows it.
+
+### Cleanup session → all, 2026-12-18: no text menus in the studio (local, not pushed)
+
+- **Owner decision:** the studio's top bar has no text menus; every control sits in a panel.
+- **Landed:** File → Library › Projects tab (`ProjectActions`); Settings → right column foot (`StudioSettingsSection`);
+  Marker → 2D toolbar; full-screen → 3D toolbar; side-column toggles and the shortcut sheet (?) in the top bar.
+  `STUDIO_MENUS` stays as the catalogue for shortcuts and the sheet; `studioMenuSpecs`, `fileMenu` deleted.
+- **Checks:** typecheck, lint, build, studio/menu tests; browser click-through (Projects actions, ?, Settings, Marker,
+  column toggle), no console errors.
+- **Needs:** a new command must get a button in a panel; nothing shows it in a menu any more.
