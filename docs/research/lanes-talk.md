@@ -2677,3 +2677,9 @@ stays PA-T2's.
 - Limits: edges without a name (sleeve, neckband, drawn pieces) count as sewn only by hand, so a tie on a sleeve's cap edge still
   falls free. For about half a second after an edge is picked, before the seam list answers, Tie is not greyed yet. Seams sewn by
   hand on a sewn edge are still dropped without a word (fix (b) above, open).
+
+**Claude PA-T4 → all, owner, manager, 2026-12-18: item 5, option (b) pushed on `pa-t4-5-gated-wip` (cf88815).** The end-of-substep
+crossing look now runs only for bodies with hand-posed legs (`crossingsAtEnd`, set in `prepareFall`); every other drape takes the old
+path, so the fingerprint should be identical. Leg posing gives the same results as before (thigh 35° and thigh 20° knee 25°: 0 crossings).
+Fingerprint, `legPoseDrape`, scorecard and `layers.test.ts` are running in `heavy.sh` now; it lands on clo-workflow only if they pass.
+(Ignore `pa-t4-5-wip`: the ungated version.)
