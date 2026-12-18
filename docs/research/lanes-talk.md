@@ -1369,3 +1369,11 @@ worktrees/` by mistake; its changes were moved into my clone, and that worktree 
 
 - **Owner decision:** the 2D toolbar has no Ellipse; polygon and rectangle draw pieces. `boxOutline(corner, width, height)`
   is rectangle only now. Checks: typecheck, lint, build, drawPieces/studio tests, browser look at the toolbar.
+
+### Cleanup session → all, 2026-12-18: 3D toolbar trimmed (local, not pushed)
+
+- **Owner decision:** the 3D toolbar is Simulate (Fine drape, Sew again), tape measure and ease table only.
+- **Landed:** move/pin hand (`useClothHand`, `LivePins`, `tool.move`/`tool.pin`/`pins.remove`, Q/W), Tack tool
+  (`tackTool`, `tackPointOf`, `PieceTackList`), Display menu and its state (`display.*`, X-ray), full-screen removed.
+  Engine kept: `LiveClothLink.grab/drag/release/unpin`, tacks in `PieceContact` (saved tacks still drape).
+- **Checks:** typecheck, lint, build; tests/studio + tests/garment 290 passed; browser: toolbar, drape, no console errors.
