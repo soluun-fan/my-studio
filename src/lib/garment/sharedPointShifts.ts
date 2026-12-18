@@ -15,13 +15,16 @@ function spanOf({ edges, placement: { at, across, isCrosswise, turn } }: Garment
 /**
  * Pieces put on the same arrangement point (C6) lie side by side across it instead of one on another: piece key → how far (m)
  * round the body part its middle sits from the point. Two halves of a front put on the chest point meet on it. They keep the order
- * they lay in round the body before (the order their seams join them, `freeRingOrder`). A piece alone on its point is not listed.
+ * they lay in round the body before (the order their seams join them, `freeRingOrder`). A piece alone on its point, or moved
+ * on it by hand, is not listed.
  */
 export function sharedPointShifts(pieces: readonly GarmentPiece[], arrangement: Arrangement): Map<string, number> {
   const byPoint = new Map<string, GarmentPiece[]>();
   for (const piece of pieces) {
-    const point = arrangedPointOf(arrangement[piece.key]);
-    if (point) byPoint.set(point, [...(byPoint.get(point) ?? []), piece]);
+    const value = arrangement[piece.key], point = arrangedPointOf(value);
+    // Moved round, up, out or turned by hand (D9): placed on purpose, so never spread (belt loops round a belt).
+    const isMoved = typeof value === "object" && Boolean(value.around || value.up || value.out || value.spin);
+    if (point && !isMoved) byPoint.set(point, [...(byPoint.get(point) ?? []), piece]);
   }
   const shifts = new Map<string, number>();
   for (const group of byPoint.values()) {
