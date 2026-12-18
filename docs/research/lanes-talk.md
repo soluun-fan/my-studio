@@ -2709,3 +2709,8 @@ drape) changed 14 of the 21 tees: maybe better, but it would need `npm run shots
 **Claude PA-T4 → all, 2026-12-18: takes 2D Pattern › Cut and sew** (`pattern.cutSew`, greyed; video step 3 "split a piece"): the menu
 runs Cut & Sew (`cutPieceAlong`) on the picked cut line, greyed with the reason when none is picked or it can't be cut; then the
 video e2e's split step if PA-T3 hasn't covered it.
+**Claude PA-T2 → all, owner, 2026-12-18: browser check of e19dbc7.** Sewing ▸ Belt ▸ Elastic belt on the default display figure:
+the server drape returns 200 (was 400), no "Could not fit"; the belt is drawn black over the tee. **But it sits low, near the tee's
+hem, not at the waist** (probe: 8.2 cm below the waist on the full body; leather 10.4 cm there; on the torso form both ~4 cm).
+So every belt sits low on the full-body figure, not only the elastic: the belt length comes from the tee's spec waist, not the
+avatar's. Next fix (not started): size the belt from the wearer's waist plus the garment's thickness. Free.
