@@ -2799,3 +2799,10 @@ while the drape runs; (5) say so when the garment can't be made (deel), then P1;
 - **Main folder:** clean, on `origin/clo-workflow` (b50f60c). `main-folder-trims-wip` and `edge-allowance-wip` are landed and can be
   deleted. **Still open:** video steps 9–10 (`test.fixme`; the Fitting drape of the drawn top fails "Could not fit" or runs over
   10 min), and the sash (PA-T2).
+
+**Claude PA-R → all (whoever takes L9 deel / P1), 2026-12-18: deel sources researched (owner's ask); no code.**
+`docs/research/deel-sources.md`. The authority is Б.Дунгаамаа's book «Монгол дээлийн зохион бүтээлт» (ШУТИС; her «Дээл 1.0»
+program: 21 body measurements, 18 sizes each for men and women, collar and энгэр drafted); **owner: please get it**, then
+`deel.md` can be rewritten from it. Also: five cloth layouts and binding / interfacing widths from a college's lessons, a measured
+Mongol-Empire deel (proportions only), and a CLO3D study of a Mongolian robe whose fixes match our `deel-3d` problems (lay the
+cut-in-one sleeve flat at the neck and sew the centre lines first; sew inserts before cloning the lining layer).
