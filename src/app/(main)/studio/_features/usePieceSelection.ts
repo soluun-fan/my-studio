@@ -3,6 +3,7 @@
 import { useState } from "react";
 import type { ClothPieceId } from "@/types/freePiece";
 import type { PickedSegment } from "@/types/outlineEdits";
+import { useRegisterCommands } from "./useRegisterCommands";
 
 /**
  * Shared between the 3D garment, the 2D pattern and the Property Editor: the pieces selected (shift-click adds or takes one
@@ -16,6 +17,9 @@ export function usePieceSelection() {
   /** The seam picked with a 2D sewing tool (C3), by `Seam.id`: the sewing panel and the Property Editor's seam fold (D4) read it. */
   const [pickedSeam, pickSeam] = useState<string | null>(null);
   const [isExploded, setIsExploded] = useState(false);
+  /** Sewing › Show sewing lines (C3): the seams on the 2D sheet and the threads in 3D; a sewing tool shows its seams anyway. */
+  const [showSeams, setShowSeams] = useState(true);
+  useRegisterCommands({ "sew.show": { run: () => setShowSeams(!showSeams), isEnabled: true, isChecked: showSeams } });
   const selectedPiece = selectedPieces.at(-1) ?? null;
 
   const selectAll = (pieces: ClothPieceId[]) => {
@@ -41,5 +45,5 @@ export function usePieceSelection() {
   };
   const toggleExploded = () => setIsExploded((exploded) => !exploded);
 
-  return { selectedPiece, selectedPieces, pickedEdge, pickedSeam, pickSeam, isExploded, selectPiece, selectAll, pickPieces, pickEdge, clickGarmentPiece, toggleExploded };
+  return { selectedPiece, selectedPieces, pickedEdge, pickedSeam, pickSeam, showSeams, isExploded, selectPiece, selectAll, pickPieces, pickEdge, clickGarmentPiece, toggleExploded };
 }

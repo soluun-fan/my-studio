@@ -15,6 +15,7 @@ export const toolbarText = {
   select: "Select piece",
   edit: "Edit pattern: drag a point to reshape, a hem to change length",
   dimensions: "Dimensions",
+  toolPanel: "Tool panel: show or fold away",
   pose: "Pose: drag the elbows and wrists",
   needsArms: "Pose needs an avatar with arms",
   poseHint: "Drag an elbow to turn the arm at the shoulder, a wrist to bend the elbow",

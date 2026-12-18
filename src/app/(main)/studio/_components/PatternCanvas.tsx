@@ -53,7 +53,7 @@ type PatternCanvasProps = {
   /** The design's graphics and logos on pieces (F4). */
   graphics: GraphicStudio;
   /** The seam picked with a sewing tool (the studio's selection). */
-  seamPick: { selected: string | null; onPick: (id: string | null) => void };
+  seamPick: { selected: string | null; onPick: (id: string | null) => void; /** Sewing › Show sewing lines. */ isShown?: boolean };
   /** Pieces moved, turned or flipped on the sheet with the transform tool, and pieces scaled. */
   layout: { pieces: PieceLayout; onPlace: (piece: ClothPieceId, placement: PiecePlacement | null) => void; onScale: (piece: ClothPieceId, scale: number | null) => void };
   material: FabricId;
@@ -85,6 +85,7 @@ export default function PatternCanvas(props: PatternCanvasProps) {
   useScrollToPiece(viewport, selectedPiece);
   // As in CLO, a piece's shape is changed only with the edit tool: its outline points and hem handles show then.
   const [tool, setTool] = useState<PatternTool>("select");
+  const [showToolPanel, setShowToolPanel] = useState(true);
   const { picked: segment, onPick: setSegment } = props.edge;
   const drawTool = tool === "polygon" || tool === "rectangle" || tool === "ellipse" ? tool : null;
   const sewing = useSewingTool(tool === "sewSegment" ? "segment" : tool === "sewFree" ? "free" : null, pattern, props.sewing.add, { selected: props.seamPick.selected, select: props.seamPick.onPick });
@@ -104,18 +105,18 @@ export default function PatternCanvas(props: PatternCanvasProps) {
     <InternalLinesContext value={props.internalLines}><GraphicStudioContext value={props.graphics}>
     <section aria-label={t.studio.header.viewPattern} className={`relative min-h-[70vh] min-w-0 flex-1 flex-col max-md:min-h-0 lg:min-h-0 ${isHidden ? "hidden" : "flex"} ${isHiddenOnPhone ? "max-md:hidden" : ""}`}>
       <Pattern2DToolbar tool={tool} onTool={setTool} showDimensions={view.showDimensions} onToggleDimensions={view.toggleDimensions}
-        hasMovedPoints={hasMovedPoints} onResetPoints={props.points.onReset} />
+        showToolPanel={showToolPanel} onToggleToolPanel={() => setShowToolPanel(!showToolPanel)} hasMovedPoints={hasMovedPoints} onResetPoints={props.points.onReset} />
       <div className="relative flex min-h-0 flex-1 flex-col">
         <GraphicPanel />
       <FitNote pattern={pattern} material={props.material} />
-      <PatternToolPanels tool={tool} pattern={pattern} spec={props.spec} selectedPiece={selectedPiece} segment={segment} layout={props.layout} points={props.points}
-        drawn={props.drawn} seamTool={{ making: sewing.making, selected: sewing.selected, onFlip: props.sewing.flip, onType: props.sewing.setType, onUnpick: (id) => { props.sewing.remove(id); sewing.select(null); } }} sizing={{ isOpen: Boolean(draw.sizeAt), onPlace: draw.placeSized, onCancel: draw.closeSize }} />
+      {showToolPanel && <PatternToolPanels tool={tool} pattern={pattern} spec={props.spec} selectedPiece={selectedPiece} segment={segment} layout={props.layout} points={props.points}
+        drawn={props.drawn} seamTool={{ making: sewing.making, selected: sewing.selected, onFlip: props.sewing.flip, onType: props.sewing.setType, onUnpick: (id) => { props.sewing.remove(id); sewing.select(null); } }} sizing={{ isOpen: Boolean(draw.sizeAt), onPlace: draw.placeSized, onCancel: draw.closeSize }} />}
       <div ref={setViewport} className="dot-grid flex-1 overflow-auto">
         <div className="flex min-h-full w-max min-w-full items-center px-6 pt-16 pb-20">
           <PatternSheet pattern={pattern} spec={props.spec} layout={props.layout.pieces} tool={tool} scale={scale} showDimensions={view.showDimensions}
             svgRef={svgRef} selectedPiece={selectedPiece} selectedPieces={props.selectedPieces} onPickPieces={props.onPickPieces} onSelectPiece={onSelectPiece} onPlace={props.layout.onPlace}
             onPointMove={props.points.onMove} onAddPoint={props.points.onAdd} onShape={props.points.onShape} onMeasurement={props.onMeasurement} segment={{ picked: segment, onPick: setSegment }} draw={drawTool ? { tool: drawTool, ...draw } : null}
-            sewing={tool === "sewSegment" || tool === "sewFree" ? { pending: sewing.pending, clicks: sewing.clicks, onPick: sewing.pick, selected: sewing.selected, onSelect: sewing.select } : null} flags={props.flags} />
+            sewing={tool === "sewSegment" || tool === "sewFree" ? { pending: sewing.pending, clicks: sewing.clicks, onPick: sewing.pick, selected: sewing.selected, onSelect: sewing.select } : null} showSeams={props.seamPick.isShown !== false} flags={props.flags} />
         </div>
       </div>
       {message && (

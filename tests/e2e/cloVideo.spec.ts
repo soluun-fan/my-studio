@@ -31,21 +31,16 @@ test("the CLO video, start to finish", async ({ page, baseURL }) => {
   await test.step("5. stand collar: sewn round the neck, starched, folded, solidified", () => videoStep5(page));
   await test.step("6. finer particles on the sleeve and collar, more collision thickness on a piece", () => videoStep6(page));
   await test.step("7. a sleeve wider than its cuff gathers into it", () => videoStep7(page));
+  await test.step("8. a leather belt over the garment", () => videoStep8(page));
 });
 
 /**
- * Not passing yet (2026-12-18, PA-T3). Each runs on top of steps 1–7, so they are switched on by moving them back into the test above.
- * - 2 in 3D: the sewn top slides to the hips. Drawn pieces are wrapped round the body in the order they were drawn (mirrors last),
- *   and an arrangement point centres a piece on itself, so halves cannot be laid beside each other. A seam-based ring order is
- *   in progress (uncommitted `freeRingOrder` in the main folder).
- * - 3, split a piece: 2D Pattern › Cut and sew is not built (greyed).
- * - 4, arrangement points (C6) and the 3D threads: WebGL only, no DOM to drive; Sewing › Show sewing lines is not built.
- * - 5, pins at the collar tips; 8, belt loops and pins: they need clicks on the cloth in 3D.
- * - 8: Sewing › Belt › Leather belt ran, but its row was not ticked afterwards: check whether it is a one-shot command.
- * - 9 and 10: not reached yet in a run (they wait on step 8).
+ * Step 9 passed once (2026-12-18), but in two other runs the server's Fitting drape of the drawn top failed ("Could not fit
+ * the garment.") or didn't finish in 10 minutes. Step 10 needs that drape, and it hasn't yet run to the end.
  */
-test.fixme("8–10: belt, Fitting simulation, final render", async ({ page }) => {
-  await videoStep8(page);
-  await videoStep9(page);
-  await videoStep10(page);
+test.fixme("the CLO video, steps 9–10: Fitting drape, then the final render", async ({ page, baseURL }) => {
+  await openProStudio(page, baseURL!);
+  for (const step of [videoStep2, videoStep3, videoStep4, videoStep5, videoStep6, videoStep7, videoStep8]) await step(page);
+  await test.step("9. final simulation at Fitting quality", () => videoStep9(page));
+  await test.step("10. final render: colour, texture, graphic, button, red topstitch", () => videoStep10(page));
 });
