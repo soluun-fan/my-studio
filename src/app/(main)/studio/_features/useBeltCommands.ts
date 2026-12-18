@@ -12,12 +12,15 @@ import { useRegisterCommands } from "./useRegisterCommands";
 
 /** Room (cm) between the pattern and a new belt drawn beside it on the sheet, below where ties go. */
 const GAP_CM = 5, BELOW_CM = 50;
-/** The belts the menu offers: those stiff enough to hold their round at the waist over a loose garment. The soft sash and the elastic belt slide to the hips until they can be tied or held snug. */
-type OfferedBelt = Exclude<BeltType, "sash" | "elastic">;
-const OFFERED: OfferedBelt[] = ["leather", "suede", "webbing"];
+/**
+ * The belts the menu offers: those that stay at the waist over a loose garment (the stiff ones hold their round, the elastic is
+ * cut snug). The soft sash is left out: it holds only in one exact setting and crosses the garment in others, until it can be tied.
+ */
+type OfferedBelt = Exclude<BeltType, "sash">;
+const OFFERED: OfferedBelt[] = ["leather", "suede", "webbing", "elastic"];
 
 /**
- * Sewing ▸ Belt ▸ leather, suede, webbing (ready-made trims): a strap of that type closed round the waist, dressed over the
+ * Sewing ▸ Belt ▸ leather, suede, webbing, elastic (ready-made trims): a strap of that type closed round the waist, dressed over the
  * garment once it is finished, cut from its own fabric with its type's stiffness and thickness. Named as the command, numbered.
  * Greyed when no drawn piece is left. Spec, contact and fabric change in one gesture, so one undo step.
  */
