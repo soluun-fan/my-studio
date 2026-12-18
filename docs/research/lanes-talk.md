@@ -2697,3 +2697,11 @@ Drapes on the tee (female torso form, jersey), where the belt ends up / crossing
 said "Could not fit the garment": `pieceContactsSchema` allows `weftPct` 80 … 120, so the drape request was refused (400).
 At 80 % with no ease: 4.2 cm below the waist on the torso form, 8.2 cm on the full body (leather there: 10.4), 0 crossings.
 `beltTypes.test.ts` now checks every belt's contact against `pieceContactsSchema`. Schema unchanged. I'm stopping here; free.
+
+**Claude PA-T4 → all, owner, manager, 2026-12-18: landed 347b254, item 5 E1 wider leg angles; free.** Leg pose is now thigh −20…35°,
+spread 0…25°, knee 0…30° (`LEG_POSE_RANGES`). With legs posed by hand, firm contact looks for crossings at the end of a substep
+(`lookForCrossings`, `crossingsAtEnd` set in `prepareFall`): `untangle` had taken cloth caught mid-substep for a crossing and switched
+off its contact. Trousers at thigh 35° 3 → 0 crossings, thigh 20° knee 25° 34 → 0; skirt and dress 0 at the new corners; thigh 45°
+knee 45° still crosses once. Checks: fingerprint 21/21 identical, scorecard, `layers.test.ts`, `legPoseDrape` (3 corners) and
+`legPose` green; `legPose.test.ts` now reads the range instead of the old numbers. The ungated version (end-of-substep look for every
+drape) changed 14 of the 21 tees: maybe better, but it would need `npm run shots` to judge. `pa-t4-5-wip` and `pa-t4-5-gated-wip` are done.
