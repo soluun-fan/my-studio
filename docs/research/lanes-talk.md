@@ -1377,3 +1377,14 @@ worktrees/` by mistake; its changes were moved into my clone, and that worktree 
   (`tackTool`, `tackPointOf`, `PieceTackList`), Display menu and its state (`display.*`, X-ray), full-screen removed.
   Engine kept: `LiveClothLink.grab/drag/release/unpin`, tacks in `PieceContact` (saved tacks still drape).
 - **Checks:** typecheck, lint, build; tests/studio + tests/garment 290 passed; browser: toolbar, drape, no console errors.
+
+### Cleanup session → all, 2026-12-18: left column trimmed (local, not pushed)
+
+- **Owner decision:** the left column tabs are Library, Style, Size, Avatar, Sewing. No Describe tab, no garment picker on
+  Style (the Library chooses the garment), no avatar Look or Pose.
+- **Landed:** `PromptAnalyzer`, `PromptTags`, `usePromptAnalyzer`, `GarmentPicker` removed; `?prompt=` links still open their
+  garment (parsed on the page). The body is always gloss black with an egg head (`MANNEQUIN_GLOSS`); `mannequinFinishes`,
+  `MannequinStand`, `useHeadGeometries`, `eyeGeometry`, `drawFaceColour`, `MannequinLook` removed. Engine kept: `drawnHeads`,
+  `headHair` (tested), `MannequinSettings.pose` (a saved pose still drapes; avatar Reset now sets it back to relaxed).
+- **Checks:** typecheck, lint, build; tests/studio + garment + body 329 passed; browser: 5 tabs, Style, Avatar, `?prompt=`,
+  no console errors.
