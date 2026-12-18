@@ -1388,3 +1388,15 @@ worktrees/` by mistake; its changes were moved into my clone, and that worktree 
   `headHair` (tested), `MannequinSettings.pose` (a saved pose still drapes; avatar Reset now sets it back to relaxed).
 - **Checks:** typecheck, lint, build; tests/studio + garment + body 329 passed; browser: 5 tabs, Style, Avatar, `?prompt=`,
   no console errors.
+
+### Cleanup session → all, 2026-12-18: right column trimmed (local, not pushed)
+
+- **Owner decision:** the right column has no fabric colour picker, no "Add underneath" (the 3D window's Underneath picker
+  does that job) and no per-piece Simulation properties.
+- **Landed:** `PieceContactSection` and its parts (`PieceElasticList`, `PieceGlueList`, `PieceShrinkageSlider`,
+  `PieceStateChoice`, `usePieceEdgeNames`, `edgeLabel`, `withPieceContact`), `usePieceStateCommands`, `usePieceLayerCommand`
+  and ids `piece.freeze/deactivate/solidify/layer`, `outfitGarmentOf` removed. Kept: `pieceContacts` and the outfit in
+  state, autosave and project file (saved ones still drape; saved layers can still be moved, edited, taken off), saved
+  fabric colours still shown.
+- **Checks:** typecheck, lint, build; tests/studio + garment 286 passed; browser: Garments, Fabrics, piece selected, no
+  console errors.
