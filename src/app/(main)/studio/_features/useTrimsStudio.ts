@@ -35,7 +35,7 @@ export function useTrimsStudio({ spec, setSpec, pattern, shouldRestore, picked, 
   const topstitch = useTopstitchStudio(kind, shouldRestore, pattern, spec.freePieces);
   const buttons = useButtonStudio(kind, shouldRestore, pattern, spec.freePieces);
   useZipperCommands(spec, setSpec, picked.seam);
-  useTieCommand(spec, pattern, setSpec, picked.edge);
+  useTieCommand(spec, pattern, setSpec, picked.edge, pieces.setContact);
   useBeltCommands(spec, pattern, setSpec, pieces.setContact, pieces.setFabric, { all: pieces.colours, set: pieces.setColour });
   return { topstitch, buttons };
 }
