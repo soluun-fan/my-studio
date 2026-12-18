@@ -28,6 +28,7 @@ import ProjectNotice from "./ProjectNotice";
 import ShortcutSheet from "./ShortcutSheet";
 import SaveStatus from "./SaveStatus";
 import StudioMoreMenu from "./StudioMoreMenu";
+import StudioMenuRow from "./StudioMenuRow";
 import UndoRedoButtons from "./UndoRedoButtons";
 import ViewModeToggle from "./ViewModeToggle";
 import GuideToggle from "./GuideToggle";
@@ -119,8 +120,9 @@ export default function StudioHeader(props: StudioHeaderProps) {
 
   return (
     <>
-      <MenuBar brand={brand} menus={guide.isGuided ? [] : menus} label={studio.a11y.menu} right={right}
+      <MenuBar brand={brand} menus={[]} label={studio.a11y.menu} right={right}
         center={guide.isGuided ? <span className="contents max-md:hidden"><StepBar guide={guide} /></span> : <span className="contents max-md:hidden"><ViewModeToggle value={layout.viewMode} onChange={layout.setViewMode} /></span>} />
+      {!guide.isGuided && <StudioMenuRow menus={menus} onTrims={() => store.run("panel.trims")} />}
       {guide.isGuided && <div className="flex justify-center border-b border-line bg-app px-2 py-1.5 md:hidden"><StepBar guide={guide} /></div>}
       {isSheetOpen && <ShortcutSheet states={states} onClose={() => setIsSheetOpen(false)} />}
     </>

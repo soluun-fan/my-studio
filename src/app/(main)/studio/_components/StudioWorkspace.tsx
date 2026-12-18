@@ -115,7 +115,7 @@ export default function StudioWorkspace({ initialSpec, initialPrompt, initialLoo
           onPrint={exporter.savePdf} guide={guide}
         />
         <div className="flex flex-1 flex-col-reverse max-md:flex-col lg:grid lg:min-h-0" style={{ gridTemplateColumns: guide.isGuided ? "minmax(0,1fr) auto" : `auto minmax(0,1fr)${showProperties ? " 272px" : ""}` }}>
-          <StudioSidebar guide={guide} savers={{ onPrint: exporter.savePdf, onSvg: exporter.saveSvg, onDxf: exporter.saveDxf }} isOpen={layout.showLibrary} onToggle={layout.toggleLibrary} spec={studio.spec} steps={studio.steps} yardage={studio.yardage} material={material} mannequin={mannequin}
+          <StudioSidebar onViewMode={layout.setViewMode} trimSelection={{ pattern: studio.pattern, edge: selection.pickedEdge, pickEdge: selection.pickEdge, seam: selection.pickedSeam, pickSeam: selection.pickSeam }} guide={guide} savers={{ onPrint: exporter.savePdf, onSvg: exporter.saveSvg, onDxf: exporter.saveDxf }} isOpen={layout.showLibrary} onToggle={layout.toggleLibrary} spec={studio.spec} steps={studio.steps} yardage={studio.yardage} material={material} mannequin={mannequin}
             onMaterial={setMaterial} onMannequin={changeMannequin} onResetAvatar={resetAvatar}
             onSizeToAvatar={({ bust, waist, hip }) => setSpec((current) => ({ ...current, measurements: { ...current.measurements, chest: bust, waist, hip } }))}
             look={look} onLook={setLook} dye={fabric.dye} colourways={fabric.colourways} analyzer={analyzer} wearer={body.profile?.wearer ?? null}
