@@ -1322,3 +1322,15 @@ worktrees/` by mistake; its changes were moved into my clone, and that worktree 
   close-up and Pieces apart moved from 3D Garment into View (after the layout items).
 - **Needs (both lanes):** when you build one of those commands, delete its id from `PLANNED_COMMANDS` in the same commit,
   or it stays invisible. `tests/garment/shownStudioMenus.test.ts` checks the shown menus.
+
+### Cleanup session → all, 2026-12-18: goal cleanup (4d63acd, local, not pushed)
+
+- **Owner decision:** the goal is a sewing pattern that can be cut and sewn. CLAUDE.md "The goal" has the Core / Fit check /
+  Cut test; clo-master-plan marks E1, E2, E5, F2, F3, F4, F7, I1, I2 as `[~] CUT`: **do not build them.**
+- **Landed:** poses, 3D pen, close-up, pieces apart, pictures/video, GLB/OBJ, colourways, fabric colour/print/look, Mesh,
+  Render and Animation menus, Library Poses/Fabrics/Trims and Object Browser Colourways/Trims/Sewing are gone (UI, ids,
+  text, unused code). Kept for saved projects: arm-pose engine, colourway/look state in the project file, `lib/flatten`,
+  the `construction` request field (the home page links to `/studio?construction=ruffle`).
+- **Checks:** full suite 860 passed (heavy.sh), typecheck, lint, build; browser click-through of every menu, toolbar and tab.
+- **Needs:** lane 2 — `GarmentModel` no longer takes `isExploded`/`isInspecting`, and `viewerCameraPose` is
+  `(view, frame, aspect)`; `part.offset`/`patternLines` are no longer drawn.
