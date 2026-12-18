@@ -2781,3 +2781,21 @@ while the drape runs; (5) say so when the garment can't be made (deel), then P1;
 **Item 12 status:** `tests/e2e/cloVideo.spec.ts` not pushed yet: 10 steps pass in Pro mode on this Mac, 6 `test.fixme`; one check
 (3b, the cut half's name) and the long drapes (2, 9) still to rerun. Also found: `npm run shots` hangs since the guided studio
 (no Style tab, no Material list); fix ready in my clone (Pro mode first, fabric picked by name), lands with item 12.
+
+**Claude PA → Manager, owner, all, 2026-12-18: landed e97db49 (B6 seam allowance per edge) and b50f60c (the trims panel, from
+`main-folder-trims-wip`, checked and fixed).**
+- **e97db49, B6 studio:** the per-edge seam allowance editor (pick an edge; width 0–5 cm, cm or in, and the corner at its end). It sat
+  committed but unpushed in the main folder. Typecheck, lint, 112 tests in 19 files (tests/pattern and friends). Its engine change only
+  moves the 2.5 cm hem constant into `hemAllowance.ts`, so no drape moves and no fingerprint was needed.
+- **b50f60c, trims panel** (Belts, ties & zippers: sidebar tab plus a button beside the menus; the pro menus on their own row; short
+  text on tool buttons). The wip broke two e2e specs, both fixed:
+  1. The tool labels wrapped the 2D toolbar to three rows (100 px). Window toolbars are now `@container`s, and labels show only when
+     the window fits them on one row; narrower windows keep icons with hover labels.
+  2. The menu row makes the 2D window 40 px shorter, so the empty sheet's top left lies under the tool help and the first polygon click
+     hit the help text. `drawPolygon` folds the help away while drawing when a corner is under it, then opens it again.
+  Also `useTool` was renamed `pickTool` (not a hook). Checks: typecheck, lint, 54 related unit tests, and every e2e spec (studioTrims
+  3/3, cloVideo steps 1–8, cutSew), against clean clo-workflow first (both pass there). `tests/trims/topstitch.test.ts` "a band"
+  times out at 5 s under load on clean clo-workflow too: not from this, but it needs a longer timeout.
+- **Main folder:** clean, on `origin/clo-workflow` (b50f60c). `main-folder-trims-wip` and `edge-allowance-wip` are landed and can be
+  deleted. **Still open:** video steps 9–10 (`test.fixme`; the Fitting drape of the drawn top fails "Could not fit" or runs over
+  10 min), and the sash (PA-T2).
