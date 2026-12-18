@@ -3,6 +3,7 @@ import { DEFAULT_SPEC, STUDIO_PROMPT_MAX_CHARS } from "@/lib/constants";
 import { getDictionary } from "@/lib/i18n/getDictionary";
 import { getLocale } from "@/lib/i18n/getLocale";
 import PatternStudio from "./_components/PatternStudio";
+import { requireStudioSignIn } from "./_middleware/requireStudioSignIn";
 import { findPreset } from "./_features/findPreset";
 import { parsePrompt } from "./_features/parsePrompt";
 import { measuredSpec } from "./_features/measuredSpec";
@@ -25,6 +26,7 @@ type StudioPageProps = { searchParams: Promise<{ [key: string]: string | string[
  * and `?details=` lists what the photo showed that Uran does not draft.
  */
 export default async function StudioPage({ searchParams }: StudioPageProps) {
+  await requireStudioSignIn();
   const locale = await getLocale();
   const dictionary = getDictionary(locale);
   const params = await searchParams;

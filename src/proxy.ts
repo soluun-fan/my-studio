@@ -1,5 +1,5 @@
 import { clerkMiddleware, createRouteMatcher } from "@clerk/nextjs/server";
-import { NextResponse } from "next/server";
+import { NextResponse, type NextRequest } from "next/server";
 import { AUTH_PATHS } from "@/lib/auth/authPaths";
 import { isClerkConfigured } from "@/lib/auth/isClerkConfigured";
 
@@ -8,7 +8,8 @@ import { isClerkConfigured } from "@/lib/auth/isClerkConfigured";
  * share image, the files crawlers read and the photo reader its "photo → pattern" card calls) and the sign-in pages are
  * open; every other page and route asks the visitor to sign in first, then returns them to where they were going. A
  * protected API route answers a signed-out fetch with the sign-in page, which the card can only show as "failed".
- * Without Clerk's key, a pass-through.
+ * Without Clerk's key nobody can sign in, so a production server refuses every product page and route (503) rather than
+ * opening them to guests; only a local development server passes requests through.
  */
 const isOpenRoute = createRouteMatcher([
   "/",
@@ -29,7 +30,10 @@ export default isClerkConfigured
       },
       { signInUrl: AUTH_PATHS.signIn, signUpUrl: AUTH_PATHS.signUp },
     )
-  : () => NextResponse.next();
+  : (request: NextRequest) =>
+      process.env.NODE_ENV !== "production" || isOpenRoute(request)
+        ? NextResponse.next()
+        : new NextResponse("Sign-in is not available right now.", { status: 503 });
 
 export const config = {
   matcher: [

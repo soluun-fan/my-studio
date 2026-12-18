@@ -1,3 +1,4 @@
+import { memberOrRefusal } from "@/lib/auth/memberOrRefusal";
 import { mannequinLimiter } from "@/lib/limits/mannequinLimiter";
 import { tooManyRequests } from "@/lib/limits/tooManyRequests";
 import { requesterOf } from "@/lib/limits/requesterOf";
@@ -10,6 +11,8 @@ export const runtime = "nodejs";
 
 /** POST /studio/mannequin: the mannequin for a set of measurements, ready to draw. */
 export async function POST(request: Request) {
+  const member = await memberOrRefusal();
+  if (!member.ok) return member.response;
   const parsed = mannequinRequestSchema.safeParse(await request.json().catch(() => null));
   if (!parsed.success) return Response.json({ error: "This mannequin cannot be made." }, { status: 400 });
   const requester = await requesterOf(request);
