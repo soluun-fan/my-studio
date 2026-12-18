@@ -25,8 +25,7 @@ export const STUDIO_MENUS: { key: StudioMenuKey; entries: StudioMenuEntry[] }[] 
   { key: "garment3d", entries: [
     { id: "sim.toggle", shortcut: "Space" }, { id: "sim.quality" },
     { id: "tool.foldArrange", separatorBefore: true }, { id: "garment.measure" }, { id: "garment.ease" }, { id: "arrange.reset" },
-    { id: "piece.freeze", separatorBefore: true }, { id: "piece.deactivate" }, { id: "piece.solidify" }, { id: "piece.strengthen" },
-    { id: "piece.hide" }, { id: "piece.layer" },
+    { id: "piece.strengthen", separatorBefore: true }, { id: "piece.hide" },
   ] },
   { key: "avatar", entries: [
     { id: "avatar.body" }, { id: "avatar.form" }, { id: "avatar.reset" }, { id: "avatar.tapes" }, { id: "avatar.fittingSuit" },

@@ -5,15 +5,10 @@ import { FABRIC_TUNING_RANGES } from "@/lib/cloth/fabricTuningRanges";
 import { useDictionary } from "@/lib/i18n/useDictionary";
 import type { PieceFabrics } from "@/types/drape";
 import type { FabricDye, FabricId, FabricPhysics, FabricTuning } from "@/types/fabric";
-import type { GarmentSpec, PieceId } from "@/types/pattern";
-import type { MannequinSettings } from "@/types/garment3d";
-import { usePieceEdgeNames } from "../_features/usePieceEdgeNames";
+import type { PieceId } from "@/types/pattern";
 import StudioSettingsSection from "./StudioSettingsSection";
-import type { ClothPieceId, FreePiece } from "@/types/freePiece";
-import type { PieceContact, PieceContacts } from "@/types/layers";
+import type { ClothPieceId } from "@/types/freePiece";
 import { isFreePieceId } from "@/lib/pattern/isFreePieceId";
-import { pieceLabel } from "@/lib/pattern/pieceLabel";
-import PieceContactSection from "./PieceContactSection";
 import ObjectBrowserTabs from "./ObjectBrowserTabs";
 import FabricPropertySlider from "./FabricPropertySlider";
 import FabricContactSection from "./FabricContactSection";
@@ -28,15 +23,10 @@ type PropertyEditorProps = {
   selection?: ReactNode;
   material: FabricId; dye: FabricDye; tuning?: FabricTuning;
   onMaterial: (material: FabricId) => void; onProperty: (key: keyof FabricTuning, value: number) => void; onReset: () => void;
-  /** The selected piece (drafted or drawn, `drawn` names the latter), the pieces cut from other fabrics, and each piece's layer. */
+  /** The selected piece (drafted or drawn), the pieces cut from other fabrics and their colours (shown, not picked here). */
   pieces: {
-    selected: ClothPieceId | null; drawn?: FreePiece[]; fabrics?: PieceFabrics; onFabric: (piece: PieceId, fabric: FabricId | null) => void;
-    contacts?: PieceContacts; onContact: (piece: ClothPieceId, change: PieceContact) => void;
-    colours: Partial<Record<FabricId, string>>; onColour: (fabric: FabricId, hex: string) => void;
-    /** The garment and avatar, to name the selected piece's edges as the 3D garment does (elastic, D5). */
-    design: { spec: GarmentSpec; mannequin: MannequinSettings };
-    /** Every piece of the garment (drafted and drawn), to glue the selected one to. */
-    all: { id: ClothPieceId; name?: string }[];
+    selected: ClothPieceId | null; fabrics?: PieceFabrics; onFabric: (piece: PieceId, fabric: FabricId | null) => void;
+    colours: Partial<Record<FabricId, string>>;
   };
 };
 
@@ -50,7 +40,7 @@ export default function PropertyEditor({ browser, selection, material, dye, tuni
   const t = useDictionary(), p = t.properties;
   const others = Object.entries(pieces.fabrics ?? {}).reduce<Partial<Record<FabricId, PieceId[]>>>((used, [piece, id]) => ({ ...used, [id]: [...(used[id] ?? []), piece as PieceId] }), {});
   const preset = FABRIC_PRESETS[material];
-  const { selected } = pieces, edges = usePieceEdgeNames(pieces.design.spec, pieces.design.mannequin, selected), drafted = selected && !isFreePieceId(selected) ? selected : null;
+  const { selected } = pieces, drafted = selected && !isFreePieceId(selected) ? selected : null;
   const fabrics = (
     <ul className="space-y-1 p-2 text-[13px]">
       <li aria-current="true" className="flex items-center gap-2 rounded-md bg-select/15 px-2 py-1.5 text-ink ring-1 ring-select/60">
@@ -62,7 +52,6 @@ export default function PropertyEditor({ browser, selection, material, dye, tuni
         <li key={id} className="flex items-center gap-2 px-2 py-1.5 text-ink">
           <FabricSwatch weave={FABRIC_PRESETS[id].weave} dye={{ ...dye, hex: pieces.colours[id] ?? dye.hex }} />
           <span className="flex-1 truncate">{t.studio.material.names[id]}</span>
-          <input type="color" value={pieces.colours[id] ?? dye.hex} onChange={(event) => pieces.onColour(id, event.target.value)} aria-label={p.colour.replace("{name}", t.studio.material.names[id])} className="size-5 shrink-0 cursor-pointer rounded border-0 bg-transparent p-0" />
           <span className="truncate text-[11px] text-ink-3">{p.usedBy} {used.map((piece) => t.pattern.pieces[piece]).join(", ")}</span>
         </li>
       ))}
@@ -84,8 +73,6 @@ export default function PropertyEditor({ browser, selection, material, dye, tuni
       </PanelSection>
       {selection}
       {drafted && <PieceFabricSection piece={drafted} material={material} fabric={pieces.fabrics?.[drafted]} onFabric={(fabric) => pieces.onFabric(drafted, fabric)} />}
-      {selected && <PieceContactSection key={selected} label={pieceLabel({ id: selected, name: pieces.drawn?.find(({ id }) => id === selected)?.name }, t.pattern.pieces)}
-        contact={pieces.contacts?.[selected]} edges={edges} others={pieces.all.filter(({ id }) => id !== selected)} onChange={(change) => pieces.onContact(selected, change)} />}
       <PanelSection title={p.editor}>
         <div className="space-y-4">
           <div className="space-y-1">

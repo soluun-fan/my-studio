@@ -10,7 +10,7 @@ export type StudioCommandId =
   | "pattern.marker" | "select.all" | "select.none" | "piece.copy" | "piece.paste" | "piece.pasteMirror" | "piece.duplicate" | "piece.delete"
   // 3D garment
   | "sim.toggle" | "view.front" | "view.side" | "view.back"
-  | "sim.quality" | "piece.freeze" | "piece.deactivate" | "piece.solidify" | "piece.strengthen" | "piece.hide" | "piece.layer"
+  | "sim.quality" | "piece.strengthen" | "piece.hide"
   | "tool.foldArrange" | "garment.measure" | "garment.ease" | "arrange.reset"
   // avatar
   | "avatar.reset" | "avatar.form" | "avatar.body" | "avatar.fittingSuit" | "avatar.tapes"

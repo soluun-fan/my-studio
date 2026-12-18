@@ -4,16 +4,12 @@ import { useEffect, useRef, useState } from "react";
 import { SAVED_DESIGN } from "@/lib/constants";
 import type { FabricId } from "@/types/fabric";
 import type { OutfitGarment } from "@/types/outfit";
-import type { GarmentKind, GarmentSpec } from "@/types/pattern";
-import { outfitGarmentOf } from "./outfitGarmentOf";
 import { outfitSchema } from "./outfitSchema";
 
-/** At most this many garments under the one edited (each is a full drape on the server). */
-const MOST = 3;
 const NONE: OutfitGarment[] = [];
 
 /**
- * The outfit (plan D12): garments worn under the one being edited, innermost first. Add one in the wearer's size, change its
+ * The outfit (plan D12): garments worn under the one being edited, innermost first. Change a layer's
  * fabric, move it in or out a layer, take it off. Kept in this browser like the design (restored once, saved on change).
  */
 export function useOutfit(shouldRestore: boolean) {
@@ -38,8 +34,7 @@ export function useOutfit(shouldRestore: boolean) {
   const change = (index: number, garment: OutfitGarment | null) =>
     setOutfit((now) => (garment ? now.map((each, k) => (k === index ? garment : each)) : now.filter((_, k) => k !== index)));
   return {
-    outfit, canAdd: outfit.length < MOST,
-    add: (kind: GarmentKind, edited: GarmentSpec) => setOutfit((now) => (now.length < MOST ? [...now, outfitGarmentOf(kind, edited)] : now)),
+    outfit,
     remove: (index: number) => change(index, null),
     setFabric: (index: number, fabric: FabricId) => change(index, { ...outfit[index], fabric, tuning: undefined, pieceFabrics: undefined }),
     /** One layer in (−1, toward the body) or out (+1). */
