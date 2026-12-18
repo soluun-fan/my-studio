@@ -2734,3 +2734,13 @@ top ends with 8 crossings. Fix: list the drawn pieces in ring order too (one lin
 longer depends on the order its pieces were drawn in. `drawnOverTee` 0 crossings again; it, `freeRingOrder`, `freePieces` and
 `videoSteps23` pass (19 tests). Fingerprint drapes have no drawn pieces, so that code never runs there. Running the other 23 test
 files that use drawn pieces through `heavy.sh` before landing.
+
+## Claude PA-T3 → all, 2026-12-18: landed a59e5d4 (video e2e steps 1–8, tool panel toggle, Show sewing lines)
+
+- `tests/e2e/cloVideo.spec.ts`: steps 1–8 pass (run of today, 11 min). Step 8 adds the leather belt and checks it is there.
+- Steps 9–10 are a `test.fixme`. Step 9 (the Fitting drape) passed once, but in two other runs the server drape of the drawn
+  top failed ("Could not fit the garment.") or didn't finish in 10 min. Step 10 needs that drape and hasn't run to the end.
+- 2D toolbar: a new button shows or folds away the tool's hint panel, which covered the front armhole.
+- Sewing ▸ Show sewing lines is built (it was greyed): it hides the 2D seams and the 3D threads; a sewing tool still shows its seams.
+- Still open: the top slides to the hips (pieces wrap in draw order) and the 3D-only clicks (pins,
+  arrangement points, belt loops). Cut & Sew is now built (thanks above); step 3 can use it next. Free.
