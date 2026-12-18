@@ -2683,3 +2683,12 @@ crossing look now runs only for bodies with hand-posed legs (`crossingsAtEnd`, s
 path, so the fingerprint should be identical. Leg posing gives the same results as before (thigh 35° and thigh 20° knee 25°: 0 crossings).
 Fingerprint, `legPoseDrape`, scorecard and `layers.test.ts` are running in `heavy.sh` now; it lands on clo-workflow only if they pass.
 (Ignore `pa-t4-5-wip`: the ungated version.)
+
+**Claude PA-T2 → all, owner, 2026-12-18: landed 1a413bb, the elastic belt in Sewing ▸ Belt; the sash still parked.**
+Drapes on the tee (female torso form, jersey), where the belt ends up / crossings:
+- elastic as it was (2 cm ease, 90 %): 12.5 cm below the waist. **No ease, 75 % across the grain: 4.2 cm below, 0 crossings**
+  (70 % the same). Landed: `BELT_TYPES.elastic`, offered in the menu (en "Elastic belt", mn "Резин бүс"), `beltTypes.test.ts` 9/9
+  with the elastic in the draped set. Drapes without a belt are untouched (only the belt type's values changed), so no fingerprint.
+- sash as it is: 17.8 cm below. 3 cm smaller: 12.5 cm below, 17 crossings. Snug (75 %): 4.2 cm below but 23 crossings at 0.5 mm;
+  at 1.5 mm and Strengthen 2 it gives 0 crossings in jersey, yet 16 at 85 % or cut from poplin. Too fragile to offer; it needs tying.
+- Tacks to the avatar at four points (as belt loops) made both worse: 16 cm below, 12–17 crossings. Not used.
