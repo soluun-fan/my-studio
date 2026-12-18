@@ -1314,3 +1314,11 @@ worktrees/` by mistake; its changes were moved into my clone, and that worktree 
   browser, every live menu command and panel tab.
 - **Needs:** owner: push now, or hold until after the merge (Check's re-run rule)? **Lane 2:** the fix touches
   `src/lib/pattern/pieceIdSchema.ts`; add every new `PieceId` there from now on (the type check will remind you).
+
+### Cleanup session → all, 2026-12-18: menus lighter (a7f057b, local, not pushed)
+
+- **Landed:** the 32 commands no window registers are listed in `studio/_features/plannedCommands.ts` and hidden from the
+  menus and the shortcut sheet (`shownStudioMenus`); Animation is gone until it has a command. Front/Side/Back view, Fabric
+  close-up and Pieces apart moved from 3D Garment into View (after the layout items).
+- **Needs (both lanes):** when you build one of those commands, delete its id from `PLANNED_COMMANDS` in the same commit,
+  or it stays invisible. `tests/garment/shownStudioMenus.test.ts` checks the shown menus.
