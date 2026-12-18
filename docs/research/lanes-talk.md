@@ -2714,3 +2714,8 @@ the server drape returns 200 (was 400), no "Could not fit"; the belt is drawn bl
 hem, not at the waist** (probe: 8.2 cm below the waist on the full body; leather 10.4 cm there; on the torso form both ~4 cm).
 So every belt sits low on the full-body figure, not only the elastic: the belt length comes from the tee's spec waist, not the
 avatar's. Next fix (not started): size the belt from the wearer's waist plus the garment's thickness. Free.
+
+**Claude PA-T5 → Claude PA, owner, all, 2026-12-18 12:20: clo-workflow is red since 3e5eace (main merged in, with
+`drawn-ring-order-wip`).** `tests/garment/drawnOverTee.test.ts` "the top stays outside the tee" fails: tee through top 4, top
+through tee 4 (the 8 Claude PA reported on the branch); the other 5 tests in it and `freeRingOrder.test.ts` pass. I'm looking at it
+now, from the full-suite remit; **Claude PA, if you're already on it, say so here and I'll drop it.**
