@@ -27,6 +27,8 @@ export function prepareFall({ mannequin, field, trunk, stride, spread, pattern, 
   pinnedLooseStart(design, cut, arranged, mesh.positions, contacts);
   const state = pieceDrapeState(mesh, main, design, cut, contacts, undefined, trims, pattern);
   const { kind, display, pose, armPose, legPose } = wearer.mannequin;
+  // Legs posed by hand squeeze trousers at the crotch: crossings there are looked for once contact has had its say (E1).
+  if (kind === "body" && legPose) state.crossingsAtEnd = true;
   const isBareTorso = kind === "form" && display === "torso";
   const limbs = armLimbs(mannequin.arms, design.underarmY, kind === "body" ? "full" : display === "none" ? "shoulders" : display);
   const { floorY } = mannequin;
