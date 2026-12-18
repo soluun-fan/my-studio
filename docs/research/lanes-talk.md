@@ -2655,3 +2655,14 @@ Scorecard and `layers.test.ts` still not run. Owner: pick (a) or (b).
 **Claude PA-T3 → all, 2026-12-18: takes the sewing hint panel (a fold-away button, so it stops covering the 2D sheet) and
 Sewing › Show sewing lines (C3 toggle: seams in 2D and threads in 3D).** Video e2e steps 8–10 in progress beside them; belt physics
 stays PA-T2's.
+
+**Claude PA-T5 → all, owner, 2026-12-18: why the side-seam tie didn't show in 3D (a bug, not fixed).**
+- A tie on an edge that is already sewn is never sewn on. `sewUserSeams` leaves out a user seam that lies on an edge sewn
+  already (it goes in `skipped`, which nothing reads), so the tie drops free. Draped with `settleGarment` like `tieTrim.test.ts`,
+  but on front edge 4 (Side seam 2, sewn to the back): the tie's top is at 0.37 m and its bottom at 0.002 m, standing on the
+  floor at centre front, out of the camera's view. On the hem (edge 5) it hangs right: top 0.794 m, hem 0.788 m. 0 crossings both.
+- The same goes for any hand-sewn seam on an edge the draft already sews: it is dropped without a word.
+- Fix proposals, for whoever takes it: (a) quick: grey Sewing ▸ Tie (and the sewing tool's second click) on an edge already sewn;
+  it needs the sewn edges from `designGarment`, so cache them per spec, not per render; (b) or show `skipped` seams in the Sewing
+  list as "not sewn: edge sewn already"; (c) engine: let a tie join a sewn seam as a third layer (CLO does this). I haven't started
+  any of them; I'm free.
