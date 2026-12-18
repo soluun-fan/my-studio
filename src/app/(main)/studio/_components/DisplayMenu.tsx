@@ -40,8 +40,9 @@ export default function DisplayMenu() {
           const box = event.currentTarget.getBoundingClientRect();
           setAt(isOpen ? null : { top: box.bottom + 4, left: box.left });
         }}
-        className={`flex h-8 items-center gap-0.5 rounded px-1.5 transition ${isOpen ? "bg-surface-3 text-ink" : "text-ink-2 hover:bg-surface-3 hover:text-ink"}`}>
+        className={`flex h-8 items-center gap-1.5 rounded px-2 transition ${isOpen ? "bg-surface-3 text-ink" : "text-ink-2 hover:bg-surface-3 hover:text-ink"}`}>
         <Eye className="size-4" aria-hidden />
+        <span className="text-[11.5px] font-medium">{label}</span>
         <ChevronDown className="size-3" aria-hidden />
       </button>
       {isOpen && (

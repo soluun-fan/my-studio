@@ -5,21 +5,26 @@ import { useDictionary } from "@/lib/i18n/useDictionary";
 import type { FabricDye, FabricId } from "@/types/fabric";
 import type { MannequinSettings } from "@/types/garment3d";
 import type { GarmentSpec } from "@/types/pattern";
+import type { TrimSelection } from "@/types/studioTrims";
 import { libraryEntries, type LibraryTab } from "../_features/libraryEntries";
 import type { LibraryItem } from "../_features/libraryItemSchema";
 import type { ProjectFile } from "../_features/projectFileSchema";
 import LibraryCard from "./LibraryCard";
+import TrimsPanel from "./TrimsPanel";
+import type { ViewMode } from "@/types/garment3d";
 
-// Trims are not built yet, so their tab stays out of sight until they are.
-const TABS: LibraryTab[] = ["garments", "avatars", "poses", "fabrics", "projects"];
+// Ready-made trims use the same commands as the visible studio panel.
+const TABS: LibraryTab[] = ["garments", "avatars", "poses", "fabrics", "trims", "projects"];
 
 type LibraryPanelProps = {
+  onViewMode: (mode: ViewMode) => void;
+  selection: TrimSelection;
   spec: GarmentSpec; material: FabricId; mannequin: MannequinSettings; dye: FabricDye;
   library: { recent: ProjectFile[]; load: (item: LibraryItem) => void };
 };
 
 /** CLO's Library window: tabs of things to load, each card drawn by the engine (draped garments, avatars, poses, swatches). */
-export default function LibraryPanel({ spec, material, mannequin, dye, library }: LibraryPanelProps) {
+export default function LibraryPanel({ spec, material, mannequin, dye, library, onViewMode, selection }: LibraryPanelProps) {
   const t = useDictionary();
   const [tab, setTab] = useState<LibraryTab>("garments");
   const entries = libraryEntries(tab, { spec, material, mannequin, colour: dye.hex, recent: library.recent }, t);
@@ -34,7 +39,7 @@ export default function LibraryPanel({ spec, material, mannequin, dye, library }
           </button>
         ))}
       </div>
-      {empty ? <p className="rounded-md border border-dashed border-line p-4 text-center text-[12px] text-ink-3">{empty}</p> : (
+      {tab === "trims" ? <TrimsPanel onViewMode={onViewMode} spec={spec} selection={selection} /> : empty ? <p className="rounded-md border border-dashed border-line p-4 text-center text-[12px] text-ink-3">{empty}</p> : (
         <div role="tabpanel" className={`grid gap-2 ${tab === "fabrics" ? "grid-cols-4" : "grid-cols-3"}`}>
           {entries.map((entry) => <LibraryCard key={entry.id} entry={entry} dye={dye} onLoad={() => library.load(entry.item)} />)}
         </div>

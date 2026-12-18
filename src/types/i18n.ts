@@ -1,3 +1,4 @@
+import type { toolboxText } from "@/lib/i18n/en/toolboxText";
 import type { avatarText } from "@/lib/i18n/en/avatarText";
 import type { dressText } from "@/lib/i18n/en/dressText";
 import type { fabricKitText } from "@/lib/i18n/en/fabricKitText";
@@ -38,6 +39,7 @@ import type { stepsText } from "@/lib/i18n/en/stepsText";
 export type Locale = "mn" | "en";
 
 export type Dictionary = {
+  toolbox: typeof toolboxText;
   home: typeof homeText;
   studio: typeof studioText;
   studio3d: typeof studio3dText;

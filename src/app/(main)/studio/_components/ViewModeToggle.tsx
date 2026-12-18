@@ -31,7 +31,7 @@ export default function ViewModeToggle({ value, onChange, hasSplit = true }: Vie
           } ${mode === "split" ? "hidden lg:flex" : ""}`}
         >
           <Icon className="size-3.5" aria-hidden />
-          <span className="hidden 2xl:inline">{label}</span>
+          <span className="max-sm:hidden">{label}</span>
         </button>
       ))}
     </div>

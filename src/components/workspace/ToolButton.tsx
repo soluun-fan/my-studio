@@ -1,6 +1,8 @@
 type ToolButtonProps = {
   label: string;
   shortcut?: string;
+  /** A short visible label, shown inside a wide enough `@container` (a window toolbar); the full label stays the accessible name. */
+  text?: string;
   isActive?: boolean;
   disabled?: boolean;
   onClick?: () => void;
@@ -20,17 +22,19 @@ export default function ToolButton(props: ToolButtonProps) {
     <button
       type="button"
       aria-label={label}
+      title={shortcut ? `${label} (${shortcut})` : label}
       aria-pressed={isActive}
       disabled={disabled}
       onClick={onClick}
-      className={`group relative flex size-8 shrink-0 items-center justify-center rounded transition ${
+      className={`group relative flex h-8 ${props.text ? "gap-1.5 px-2" : "w-8"} shrink-0 items-center justify-center rounded transition ${
         isActive ? activeClass : `${idleClass} enabled:hover:bg-surface-3 enabled:hover:text-ink disabled:opacity-35`
       }`}
     >
       {children}
+      {props.text && <span className="hidden whitespace-nowrap text-[11.5px] font-medium @[72rem]:inline">{props.text}</span>}
       <span
         role="tooltip"
-        className={`pointer-events-none absolute z-50 hidden whitespace-nowrap rounded bg-surface-3 px-2 py-1 text-[11.5px] text-ink shadow-lg group-hover:block ${tooltipPosition}`}
+        className={`pointer-events-none absolute z-50 hidden whitespace-nowrap rounded bg-surface-3 px-2 py-1 text-[11.5px] text-ink shadow-lg group-hover:block group-focus-visible:block ${tooltipPosition}`}
       >
         {label}
         {shortcut && <kbd className="ml-2 font-sans text-ink-3">{shortcut}</kbd>}
