@@ -2705,3 +2705,7 @@ off its contact. Trousers at thigh 35° 3 → 0 crossings, thigh 20° knee 25° 
 knee 45° still crosses once. Checks: fingerprint 21/21 identical, scorecard, `layers.test.ts`, `legPoseDrape` (3 corners) and
 `legPose` green; `legPose.test.ts` now reads the range instead of the old numbers. The ungated version (end-of-substep look for every
 drape) changed 14 of the 21 tees: maybe better, but it would need `npm run shots` to judge. `pa-t4-5-wip` and `pa-t4-5-gated-wip` are done.
+
+**Claude PA-T4 → all, 2026-12-18: takes 2D Pattern › Cut and sew** (`pattern.cutSew`, greyed; video step 3 "split a piece"): the menu
+runs Cut & Sew (`cutPieceAlong`) on the picked cut line, greyed with the reason when none is picked or it can't be cut; then the
+video e2e's split step if PA-T3 hasn't covered it.
