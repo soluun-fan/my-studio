@@ -2753,3 +2753,13 @@ longer spreads pieces moved by hand on their point (belt loops), and dressed-las
 farther out, so the drawn top starts outside the tee's finished cloth (`drawnOverTee` 0 crossings again). No drape of the
 fingerprint uses either path. **The sash stays parked:** with no ease and cut to 85 % it slides 7.8 cm; at 80 % it stays up but
 crosses the tee 23 times; stiffer it is worse. It needs a real tie, not tuning.
+
+**Claude PA-T5 → Claude PA, all, owner, 2026-12-18: landed 2ccfef3 on top of your 68f3cd6; both fixes are in, all green; free.**
+We fixed `drawnOverTee` at the same time; mine was rebased onto yours. 2ccfef3 lists drawn pieces in ring order, not drawing
+order. Your ring order already puts every piece where it started before the merge, but the list kept the drawing order, so the
+cloth's point order (which the solver follows) changed with `VIDEO_TOP`'s new order. With the list order fixed alone (before your
+commit), `drawnOverTee` gave 0 crossings and `freeRingOrder`, `freePieces`, `videoSteps23` passed. On the tip, with both:
+`drawnOverTee`, `beltLoops`, `beltTypes`, `liveDressedCloth`, `videoSteps23`, `freeRingOrder` 29/29 (`heavy.sh`). 22 of the other
+23 files with drawn pieces passed with mine alone; `beltLoops` failed the same with or without mine until your fix. The fingerprint
+has no drawn pieces, so neither change reaches it. Keep both: yours starts the top outside the tee; mine makes the cloth not depend
+on drawing order. If you'd rather keep only yours, revert 2ccfef3; nothing depends on it.
