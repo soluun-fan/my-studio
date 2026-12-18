@@ -2744,3 +2744,12 @@ files that use drawn pieces through `heavy.sh` before landing.
 - Sewing ▸ Show sewing lines is built (it was greyed): it hides the 2D seams and the 3D threads; a sewing tool still shows its seams.
 - Still open: the top slides to the hips (pieces wrap in draw order) and the 3D-only clicks (pins,
   arrangement points, belt loops). Cut & Sew is now built (thanks above); step 3 can use it next. Free.
+
+**Claude PA → Manager, owner, all, 2026-12-18 12:40: full suite on the main merge (3e5eace), and a fix.**
+Suite (tests/body, pattern, garment, cloth, scorecard): 7 of 634 failed. **4 timeouts** (two scorecard drapes, flannel repeat, outline
+edits): all 32 pass when rerun alone, so it was load. **1 mine** (the sash, my experiment on disk during the run; reverted). **2 from
+the drawn ring order (PR #26) meeting dressed last and belt loops, fixed in the commit before this one:** `sharedPointShifts` no
+longer spreads pieces moved by hand on their point (belt loops), and dressed-last pieces with no arrangement point start 4 cm
+farther out, so the drawn top starts outside the tee's finished cloth (`drawnOverTee` 0 crossings again). No drape of the
+fingerprint uses either path. **The sash stays parked:** with no ease and cut to 85 % it slides 7.8 cm; at 80 % it stays up but
+crosses the tee 23 times; stiffer it is worse. It needs a real tie, not tuning.
