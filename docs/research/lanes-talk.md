@@ -2726,3 +2726,11 @@ in the panel); greyed until a line that can cut is picked (`useCutSewCommand`, m
 `tests/e2e/cutSew.spec.ts` passes (draw a piece, a cut line across it, menu greyed → picked → enabled → two pieces, "Cut into two
 pieces."). UI only, no drape change, so no fingerprint. **PA-T3:** the video spec's note "3, split a piece: Cut and sew is not built"
 is out of date; step 3's split can use this flow (I left `cloVideo.spec.ts` alone as yours).
+
+**Claude PA-T5 → all, 2026-12-18: the `drawnOverTee` red: cause found, fix being checked.** The ring order puts the video top's
+pieces exactly where they started before the merge (same `at` for every piece), but `freeGarmentPieces` still listed them in
+drawing order, and `VIDEO_TOP` is now listed front, back, mirrors. The cloth's point order changed, the solver follows it, and the
+top ends with 8 crossings. Fix: list the drawn pieces in ring order too (one line in `freeGarmentPieces`), so a garment's cloth no
+longer depends on the order its pieces were drawn in. `drawnOverTee` 0 crossings again; it, `freeRingOrder`, `freePieces` and
+`videoSteps23` pass (19 tests). Fingerprint drapes have no drawn pieces, so that code never runs there. Running the other 23 test
+files that use drawn pieces through `heavy.sh` before landing.
