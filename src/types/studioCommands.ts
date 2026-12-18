@@ -4,7 +4,7 @@ export type StudioMenuKey = "view" | "pattern2d" | "garment3d" | "avatar" | "sew
 export type StudioCommandId =
   // 2D pattern
   | "tool.select" | "tool.edit" | "points.reset" | "pattern.dimensions" | "pattern.zoomIn" | "pattern.zoomOut" | "pattern.zoomFit"
-  | "tool.transform" | "tool.curvePoint" | "tool.addPoint" | "tool.polygon" | "tool.rectangle" | "tool.ellipse" | "tool.internalLine"
+  | "tool.transform" | "tool.curvePoint" | "tool.addPoint" | "tool.polygon" | "tool.rectangle" | "tool.internalLine"
   | "tool.dart" | "tool.notch" | "pattern.seamAllowance" | "pattern.symmetric" | "pattern.slashSpread" | "pattern.pleats"
   | "pattern.cutSew" | "pattern.grading" | "pattern.measure" | "pattern.grainLine" | "pattern.importDxf"
   | "pattern.marker" | "select.all" | "select.none" | "piece.copy" | "piece.paste" | "piece.pasteMirror" | "piece.duplicate" | "piece.delete"

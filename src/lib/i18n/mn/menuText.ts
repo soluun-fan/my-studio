@@ -10,7 +10,7 @@ export const menuText: Dictionary["menus"] = {
     "tool.select": "Хэсэг сонгох", "tool.edit": "Эсгүүр засах (цэг)", "points.reset": "Зөөсөн цэгүүдийг буцаах",
     "pattern.dimensions": "Хэмжээ харуулах", "pattern.zoomIn": "Томруулах", "pattern.zoomOut": "Жижигрүүлэх", "pattern.zoomFit": "Цонхонд багтаах",
     "tool.transform": "Эсгүүр хувиргах", "tool.curvePoint": "Муруйн цэг засах", "tool.addPoint": "Цэг нэмэх / шугам хуваах",
-    "tool.polygon": "Олон өнцөгт", "tool.rectangle": "Тэгш өнцөгт", "tool.ellipse": "Эллипс", "tool.internalLine": "Дотоод шугам / хэлбэр",
+    "tool.polygon": "Олон өнцөгт", "tool.rectangle": "Тэгш өнцөгт", "tool.internalLine": "Дотоод шугам / хэлбэр",
     "tool.dart": "Вытачка", "tool.notch": "Тэмдэг (насечка)", "pattern.seamAllowance": "Оёдлын нэмэгдэл", "pattern.symmetric": "Тэгш хэмтэй эсгүүр",
     "pattern.slashSpread": "Зүсэж дэлгэх", "pattern.pleats": "Нугалаас / хуниас", "pattern.cutSew": "Зүсээд оёх",
     "pattern.grading": "Хэмжээний шатлал", "pattern.measure": "Хэмжих (2D)", "pattern.grainLine": "Утасны чиглэл", "pattern.importDxf": "DXF оруулах…",

@@ -1,4 +1,4 @@
-import { Circle, LayoutGrid, Link2, Move, MousePointer2, Pentagon, RotateCcw, Ruler, Spline, Square, Waypoints } from "lucide-react";
+import { LayoutGrid, Link2, Move, MousePointer2, Pentagon, RotateCcw, Ruler, Spline, Square, Waypoints } from "lucide-react";
 import ToolButton from "@/components/workspace/ToolButton";
 import ToolDivider from "@/components/workspace/ToolDivider";
 import { useDictionary } from "@/lib/i18n/useDictionary";
@@ -6,7 +6,7 @@ import { useCommandStates } from "../_features/useCommandStates";
 import { useCommandStore } from "../_features/useCommandStore";
 import WindowToolbar from "./WindowToolbar";
 
-export type PatternTool = "select" | "transform" | "edit" | "polygon" | "rectangle" | "ellipse" | "sewSegment" | "sewFree";
+export type PatternTool = "select" | "transform" | "edit" | "polygon" | "rectangle" | "sewSegment" | "sewFree";
 
 type Pattern2DToolbarProps = {
   tool: PatternTool; onTool: (tool: PatternTool) => void; showDimensions: boolean; onToggleDimensions: () => void;
@@ -38,9 +38,6 @@ export default function Pattern2DToolbar({ tool, onTool, showDimensions, onToggl
       </ToolButton>
       <ToolButton label={drawing.rectangle} shortcut="S" isActive={tool === "rectangle"} onClick={() => onTool("rectangle")}>
         <Square className="size-4" aria-hidden />
-      </ToolButton>
-      <ToolButton label={drawing.ellipse} isActive={tool === "ellipse"} onClick={() => onTool("ellipse")}>
-        <Circle className="size-4" aria-hidden />
       </ToolButton>
       <ToolDivider />
       <ToolButton label={t.sewSegment} shortcut="N" isActive={tool === "sewSegment"} onClick={() => onTool("sewSegment")}>

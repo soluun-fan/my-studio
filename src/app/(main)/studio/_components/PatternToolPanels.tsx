@@ -21,7 +21,7 @@ type PatternToolPanelsProps = {
     onMove: (piece: ClothPieceId, point: string, offset: Point | null) => void;
     onAdd: (piece: ClothPieceId, partKey: string, along: number) => void; onShape: (piece: ClothPieceId, partKey: string, shape: PartShape | null) => void;
   };
-  /** Rectangle or ellipse clicked once: the size to type, then place or cancel. */
+  /** Rectangle clicked once: the size to type, then place or cancel. */
   sizing: { isOpen: boolean; onPlace: (width: number, height: number) => void; onCancel: () => void };
   drawn: { change: (id: `free-${number}`, change: FreePieceChange) => void; remove: (id: `free-${number}`) => void };
   /** The seam picked with a sewing tool (C3), to flip or unpick. */
@@ -51,7 +51,7 @@ export default function PatternToolPanels({ tool, pattern, spec, selectedPiece, 
         onShape={(key, shape) => segment && points.onShape(segment.piece, key, shape)} />
     );
   }
-  if (tool === "rectangle" || tool === "ellipse") {
+  if (tool === "rectangle") {
     if (sizing.isOpen) return <ShapeSizePanel shape={tool} onPlace={sizing.onPlace} onCancel={sizing.onCancel} />;
     return <p className={hintBox}>{t.drawing.hint[tool]}</p>;
   }

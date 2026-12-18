@@ -8,7 +8,7 @@ export const menuText = {
     "tool.select": "Select piece", "tool.edit": "Edit pattern (points)", "points.reset": "Put moved points back",
     "pattern.dimensions": "Show dimensions", "pattern.zoomIn": "Zoom in", "pattern.zoomOut": "Zoom out", "pattern.zoomFit": "Fit to window",
     "tool.transform": "Transform pattern", "tool.curvePoint": "Edit curve point", "tool.addPoint": "Add point / divide line",
-    "tool.polygon": "Polygon", "tool.rectangle": "Rectangle", "tool.ellipse": "Ellipse", "tool.internalLine": "Internal line / shape",
+    "tool.polygon": "Polygon", "tool.rectangle": "Rectangle", "tool.internalLine": "Internal line / shape",
     "tool.dart": "Dart", "tool.notch": "Notch", "pattern.seamAllowance": "Seam allowance", "pattern.symmetric": "Symmetric pattern",
     "pattern.slashSpread": "Slash and spread", "pattern.pleats": "Fold pattern / pleats", "pattern.cutSew": "Cut and sew",
     "pattern.grading": "Grading", "pattern.measure": "Measure (2D)", "pattern.grainLine": "Grain line", "pattern.importDxf": "Import DXF…",

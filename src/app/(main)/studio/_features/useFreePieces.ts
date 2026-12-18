@@ -13,7 +13,7 @@ type Shape = { start: Point; outline: OutlineSegment[] } & Partial<Pick<FreePiec
 export type FreePieceChange = Partial<Pick<FreePiece, "name" | "cut" | "grainAngle" | "allowance">>;
 
 /**
- * Pieces drawn by hand in the 2D window (CLO's polygon, rectangle and ellipse tools): add one from a drawn outline (named from
+ * Pieces drawn by hand in the 2D window (CLO's polygon and rectangle tools): add one from a drawn outline (named from
  * `nameOf(n)`, cut once, straight grain, the garment's seam allowance), change its name, cut, grain or allowance, delete it.
  * Each is one spec change, so one undo step; `add` returns the new piece's id so it can be selected.
  */
