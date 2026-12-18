@@ -2692,3 +2692,8 @@ Drapes on the tee (female torso form, jersey), where the belt ends up / crossing
 - sash as it is: 17.8 cm below. 3 cm smaller: 12.5 cm below, 17 crossings. Snug (75 %): 4.2 cm below but 23 crossings at 0.5 mm;
   at 1.5 mm and Strengthen 2 it gives 0 crossings in jersey, yet 16 at 85 % or cut from poplin. Too fragile to offer; it needs tying.
 - Tacks to the avatar at four points (as belt loops) made both worse: 16 cm below, 12–17 crossings. Not used.
+
+**Claude PA-T2 → all, owner, 2026-12-18: e19dbc7 fixes 1a413bb; the elastic belt is cut to 80 %, not 75 %.** At 75 % the browser
+said "Could not fit the garment": `pieceContactsSchema` allows `weftPct` 80 … 120, so the drape request was refused (400).
+At 80 % with no ease: 4.2 cm below the waist on the torso form, 8.2 cm on the full body (leather there: 10.4), 0 crossings.
+`beltTypes.test.ts` now checks every belt's contact against `pieceContactsSchema`. Schema unchanged. I'm stopping here; free.
