@@ -1,8 +1,9 @@
-import { Hand, Paperclip, Sparkles, Pin, PinOff, Play, RotateCcw, Ruler, Square, Table2 } from "lucide-react";
+import { Hand, Paperclip, Sparkles, Pin, PinOff, Play, RotateCcw, Ruler, Square, Table2, Maximize } from "lucide-react";
 import ToolButton from "@/components/workspace/ToolButton";
 import ToolDivider from "@/components/workspace/ToolDivider";
 import { useDictionary } from "@/lib/i18n/useDictionary";
 import type { TapeMeasure } from "@/types/tape";
+import { fullScreen3d } from "../_features/fullScreen3d";
 import { tackTool } from "../_features/tackTool";
 import { useTackCommand } from "../_features/useTackCommand";
 import { useCommandStore } from "../_features/useCommandStore";
@@ -26,7 +27,7 @@ type Garment3DToolbarProps = {
 
 /** The 3D window's tools, as CLO's: simulate, then what the hand does to the cloth (pull it, or pin it), then remove pins; the tape measure, tack, the ease table and what the window shows (Display). */
 export default function Garment3DToolbar(props: Garment3DToolbarProps) {
-  const { toolbar: t, menus } = useDictionary();
+  const { toolbar: t, menus, studio } = useDictionary();
   const store = useCommandStore();
   const isTacking = useTackCommand(props.tape.isAvailable);
   const hint = (label: string) => (props.isRunning ? label : `${label} · ${t.needsSimulate}`);
@@ -70,6 +71,9 @@ export default function Garment3DToolbar(props: Garment3DToolbarProps) {
       </ToolButton>
       <ToolDivider />
       <DisplayMenu />
+      <ToolButton label={studio.header.fullScreen3d} onClick={fullScreen3d}>
+        <Maximize className="size-4" aria-hidden />
+      </ToolButton>
     </WindowToolbar>
   );
 }

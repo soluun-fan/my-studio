@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { useDictionary } from "@/lib/i18n/useDictionary";
 import type { FabricDye } from "@/types/fabric";
 import type { MannequinSettings } from "@/types/garment3d";
@@ -15,10 +15,12 @@ const TABS: LibraryTab[] = ["garments", "avatars", "projects"];
 type LibraryPanelProps = {
   spec: GarmentSpec; mannequin: MannequinSettings; dye: FabricDye;
   library: { recent: ProjectFile[]; load: (item: LibraryItem) => void };
+  /** New, open, save and the exports (File, owner 2026-12-18), shown on the Projects tab. */
+  projectActions: ReactNode;
 };
 
 /** CLO's Library window: tabs of things to load, each card drawn by the engine (draped garments, avatars, projects). */
-export default function LibraryPanel({ spec, mannequin, dye, library }: LibraryPanelProps) {
+export default function LibraryPanel({ spec, mannequin, dye, library, projectActions }: LibraryPanelProps) {
   const t = useDictionary();
   const [tab, setTab] = useState<LibraryTab>("garments");
   const entries = libraryEntries(tab, { spec, mannequin, colour: dye.hex, recent: library.recent }, t);
@@ -33,6 +35,7 @@ export default function LibraryPanel({ spec, mannequin, dye, library }: LibraryP
           </button>
         ))}
       </div>
+      {tab === "projects" && projectActions}
       <p className="text-[11px] leading-relaxed text-ink-3">{t.library.hint}</p>
       {empty ? <p className="rounded-md border border-dashed border-line p-4 text-center text-[12px] text-ink-3">{empty}</p> : (
         <div role="tabpanel" className="grid grid-cols-3 gap-2">

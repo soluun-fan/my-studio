@@ -45,6 +45,8 @@ type StudioSidebarProps = {
   library: { recent: ProjectFile[]; load: (item: LibraryItem) => void };
   /** The Objects + Property Editor panel: beside the windows from md up, under the Library tab on phones. */
   fabricPanel: React.ReactNode;
+  /** File's actions, on the Library's Projects tab. */
+  projectActions: React.ReactNode;
 };
 
 export default function StudioSidebar(props: StudioSidebarProps) {
@@ -60,7 +62,7 @@ export default function StudioSidebar(props: StudioSidebarProps) {
     <aside className="flex flex-col border-line bg-surface lg:min-h-0 lg:border-r">
       <SidebarTabs active={tab} onSelect={setTab} />
       <div role="tabpanel" className="lg:flex-1 lg:overflow-y-auto">
-        {tab === "library" && <LibraryPanel spec={spec} mannequin={props.mannequin} dye={props.dye} library={props.library} />}
+        {tab === "library" && <LibraryPanel spec={spec} mannequin={props.mannequin} dye={props.dye} library={props.library} projectActions={props.projectActions} />}
         {tab === "library" && <div className="md:hidden">{props.fabricPanel}</div>}
         {tab === "describe" && (
           <PromptAnalyzer

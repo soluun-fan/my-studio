@@ -5,11 +5,10 @@ import { fabricNames } from "./fabricNames";
 
 export const studioText = {
   construction: constructionText,
-  header: { back: "Home", light: "Light", dark: "Dark", svg: "Download SVG (1:1)", view3d: "3D", viewPattern: "Pattern", viewSplit: "Both", showLibrary: "Library panel (left)", showProperties: "Object Browser and Property Editor (right)", fullScreen3d: "Full-screen 3D", resetLayout: "Reset layout", split: "Divider between the 3D and 2D windows" },
+  header: { back: "Home", light: "Light", dark: "Dark", svg: "Download SVG (1:1)", view3d: "3D", viewPattern: "Pattern", viewSplit: "Both", showLibrary: "Library panel (left)", showProperties: "Object Browser and Property Editor (right)", fullScreen3d: "Full-screen 3D", split: "Divider between the 3D and 2D windows" },
   a11y: { patternPieces: "Sewing pattern pieces: front, back, sleeve and neckband", tabs: "Studio panels", loading: "Loading", viewMode: "View", menu: "Menu", dragHem: "Drag the hem up or down to change: {name}" },
   menus: {
     view: "View",
-    home: "Back to home",
     dressStudio: "Open the dress studio",
     exportSvg: "Export SVG (1:1)",
     exportDxf: "Export DXF (mm, for CAD)",

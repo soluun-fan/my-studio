@@ -43,6 +43,8 @@ import PhotoReference from "./PhotoReference";
 import PieceDetailPanel from "./PieceDetailPanel";
 import PropertyEditor from "./PropertyEditor";
 import StudioHeader from "./StudioHeader";
+import ProjectActions from "./ProjectActions";
+import { usePhotoImport } from "../_features/usePhotoImport";
 import StudioSidebar from "./StudioSidebar";
 import StudioStatusBar from "./StudioStatusBar";
 import OutfitSection from "./OutfitSection";
@@ -63,7 +65,7 @@ export default function StudioWorkspace({ initialSpec, initialPrompt, initialLoo
   const exporter = usePatternExport(studio.pattern, garmentKind(studio.spec), t.studio.customize.kinds[garmentKind(studio.spec)], t.pattern.print);
   const theme = useTheme(), layout = useWorkspaceLayout(), { viewMode } = layout, settings = useSettingsState();
   const fabric = useFabricChoice(initialLook);
-  const photo = useStudioPhoto(showPhoto), { material, setMaterial } = fabric;
+  const photo = useStudioPhoto(showPhoto), { material, setMaterial } = fabric, photoImport = usePhotoImport();
   const physics = useFabricTuning(material);
   const { pieceFabrics, setPieceFabric, colours, setFabricColour, restore: restorePieces } = usePieceFabrics(), contacts = usePieceContacts();
   const { mannequin, changeMannequin, resetAvatar, look, setLook, restoreMannequin } = useMannequinSettings();
@@ -100,11 +102,10 @@ export default function StudioWorkspace({ initialSpec, initialPrompt, initialLoo
           locale={locale}
           isDark={theme.isDark}
           saveStatus={saveStatus}
-          history={history} project={project}
+          history={history} project={project} photo={photoImport}
           layout={layout}
           onToggleTheme={theme.toggleTheme}
           onDownloadSvg={exporter.saveSvg}
-          onDownloadDxf={exporter.saveDxf}
           onPrint={exporter.savePdf}
         />
         <div className="flex flex-1 flex-col-reverse max-md:flex-col lg:grid lg:min-h-0" style={{ gridTemplateColumns: `${layout.showLibrary ? "320px " : ""}minmax(0,1fr)${layout.showProperties ? " 272px" : ""}` }}>
@@ -113,7 +114,7 @@ export default function StudioWorkspace({ initialSpec, initialPrompt, initialLoo
             onSizeToAvatar={({ bust, waist, hip }) => setSpec((current) => ({ ...current, measurements: { ...current.measurements, chest: bust, waist, hip } }))}
             look={look} onLook={setLook} dye={fabric.dye} colourways={fabric.colourways} analyzer={analyzer} wearer={body.profile?.wearer ?? null}
             onKind={studio.setKind} onMeasurement={studio.setMeasurement} onOpenMeasureDialog={body.openDialog} onStyle={studio.setStyle}
-            onDye={fabric.changeDye} library={library} fabricPanel={fabricPanel} />}
+            onDye={fabric.changeDye} library={library} fabricPanel={fabricPanel} projectActions={<ProjectActions project={project} onOpenPhoto={photoImport.choose} exporter={exporter} />} />}
           <LibraryDropZone onLoad={library.load} className="relative flex flex-col max-md:sticky max-md:top-[env(safe-area-inset-top)] max-md:z-30 max-md:order-first max-md:h-[var(--stage-h)] max-md:bg-app lg:min-h-0 lg:flex-row lg:divide-x lg:divide-line">
             {viewMode !== "pattern" && <div style={{ "--split": `${layout.split * 100}%` } as CSSProperties} className={`flex min-w-0 flex-col lg:min-h-0 ${viewMode === "split" ? "flex-1 lg:shrink-0 lg:grow-0 lg:basis-(--split)" : "flex-1"}`}><GarmentPanel mannequin={mannequin} look={look} material={material} spec={studio.spec} dye={fabric.dye} tuning={physics.tuning} pieceFabrics={pieceFabrics} pieceContacts={contacts.pieceContacts} pieceColours={colours} fabricLooks={fabricLooks.looks} selection={selection} pieceFlags={flags.flags} outfit={outfit.outfit.length > 0 ? outfit.outfit : undefined} /></div>}
             {viewMode === "split" && <div className="contents max-md:hidden"><SplitHandle split={layout.split} label={t.studio.header.split} onSplit={layout.setSplit} /></div>}

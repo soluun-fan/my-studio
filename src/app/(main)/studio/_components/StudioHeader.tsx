@@ -1,9 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { Moon, Sun } from "lucide-react";
+import { CircleHelp, Moon, PanelLeft, PanelRight, Sun } from "lucide-react";
 import BrandLogo from "@/components/layout/BrandLogo";
 import AccountButton from "@/components/auth/AccountButton";
 import LanguageSwitch from "@/components/i18n/LanguageSwitch";
@@ -12,13 +11,9 @@ import ToolButton from "@/components/workspace/ToolButton";
 import { useDictionary } from "@/lib/i18n/useDictionary";
 import type { StudioLayout } from "../_features/useWorkspaceLayout";
 import type { Locale } from "@/types/i18n";
-import type { MenuItem, MenuSpec } from "@/types/workspace";
 import type { HistoryControls } from "../_features/editHistoryStep";
-import { fileMenu } from "../_features/fileMenu";
-import { studioMenuSpecs } from "../_features/studioMenuSpecs";
 import { useCommandStates } from "../_features/useCommandStates";
-import { usePhotoImport } from "../_features/usePhotoImport";
-import { useCommandStore } from "../_features/useCommandStore";
+import type { usePhotoImport } from "../_features/usePhotoImport";
 import { useRegisterCommands } from "../_features/useRegisterCommands";
 import type { useProjectFile } from "../_features/useProjectFile";
 import type { SaveStatus as Status } from "../_features/useDesignAutosave";
@@ -37,42 +32,28 @@ type StudioHeaderProps = {
   saveStatus: Status;
   history: HistoryControls;
   project: ReturnType<typeof useProjectFile>;
-  /** The window layout (A7): which windows show, the side panels, full-screen 3D. */
+  /** A photo being opened (File's Open photo now sits on the Library's Projects tab): its notice shows here. */
+  photo: ReturnType<typeof usePhotoImport>;
+  /** The window layout (A7): which windows show, the side panels. */
   layout: StudioLayout;
   onToggleTheme: () => void;
   onDownloadSvg: () => void;
-  onDownloadDxf: () => void;
-  /** Left out when the garment has no tiled print: the print button and menu item are hidden. */
+  /** Left out when the garment has no tiled print: the print item is hidden. */
   onPrint?: () => void;
 };
 
-/** Tee studio menu bar: File / View (layout, then the camera views) and the catalogue menus, the 3D · Pattern · Both switch, export buttons. */
+/**
+ * Tee studio top bar, without text menus (owner, 2026-12-18: File went to the Library's Projects tab, the tools to the
+ * windows' toolbars, Settings to the right column): the 3D · Pattern · Both switch with the two side columns, then undo/redo,
+ * save state, theme, the shortcut sheet (?), language and account. Every shortcut still works.
+ */
 export default function StudioHeader(props: StudioHeaderProps) {
-  const router = useRouter();
   const dictionary = useDictionary(), studio = dictionary.studio;
   const t = studio.header;
-  const m = studio.menus;
-  const { onPrint, layout } = props;
+  const { onPrint, layout, photo } = props;
   const [isSheetOpen, setIsSheetOpen] = useState(false);
-  const store = useCommandStore();
   const states = useCommandStates();
-  const photo = usePhotoImport();
   useRegisterCommands({ "help.shortcuts": { run: () => setIsSheetOpen(true), isEnabled: true } });
-  const exports = [{ label: m.exportSvg, onSelect: props.onDownloadSvg }, { label: m.exportDxf, onSelect: props.onDownloadDxf }, ...(onPrint ? [{ label: m.printPdf, onSelect: onPrint }] : [])];
-  const links = [{ label: m.home, onSelect: () => router.push("/") }, { label: m.dressStudio, onSelect: () => router.push("/dress") }];
-  const layoutItems: MenuItem[] = [
-    { label: t.view3d, checked: layout.viewMode === "3d", onSelect: () => layout.setViewMode("3d") },
-    { label: t.viewPattern, checked: layout.viewMode === "pattern", onSelect: () => layout.setViewMode("pattern") },
-    { label: t.viewSplit, checked: layout.viewMode === "split", onSelect: () => layout.setViewMode("split") },
-    { label: t.showLibrary, checked: layout.showLibrary, onSelect: layout.toggleLibrary, separatorBefore: true },
-    { label: t.showProperties, checked: layout.showProperties, onSelect: layout.toggleProperties },
-    { label: t.fullScreen3d, onSelect: () => { if (layout.viewMode === "pattern") layout.setViewMode("split"); layout.fullScreen3d(); }, separatorBefore: true },
-    { label: t.resetLayout, onSelect: layout.reset },
-  ];
-  const menus: MenuSpec[] = [
-    fileMenu(props.project, dictionary.project, [...exports, ...links.map((link, k) => ({ ...link, separatorBefore: k === 0 }))], [{ label: dictionary.photo.studioImport.open, onSelect: photo.choose }]),
-    ...studioMenuSpecs(states, (id) => store.run(id), dictionary.menus, { view: layoutItems }),
-  ];
 
   const brand = (
     <Link href="/" className="mr-1 flex shrink-0 items-center gap-1.5 rounded px-1.5 py-1 hover:bg-surface-2">
@@ -80,6 +61,14 @@ export default function StudioHeader(props: StudioHeaderProps) {
       <span className="sr-only text-[13px] font-semibold tracking-tight 2xl:not-sr-only">Uran</span>
       <span className="hidden truncate text-[12px] text-ink-3 2xl:inline">· {props.title}</span>
     </Link>
+  );
+
+  const center = (
+    <span className="flex items-center gap-1 max-md:hidden">
+      <ToolButton label={t.showLibrary} variant="toggle" isActive={layout.showLibrary} onClick={layout.toggleLibrary}><PanelLeft className="size-4" aria-hidden /></ToolButton>
+      <ViewModeToggle value={layout.viewMode} onChange={layout.setViewMode} />
+      <ToolButton label={t.showProperties} variant="toggle" isActive={layout.showProperties} onClick={layout.toggleProperties}><PanelRight className="size-4" aria-hidden /></ToolButton>
+    </span>
   );
 
   const right = (
@@ -93,6 +82,9 @@ export default function StudioHeader(props: StudioHeaderProps) {
           {props.isDark ? <Sun className="size-4" aria-hidden /> : <Moon className="size-4" aria-hidden />}
         </ToolButton>
       </span>
+      <span className="contents max-md:hidden">
+        <ToolButton label={dictionary.menus.commands["help.shortcuts"]} onClick={() => setIsSheetOpen(true)}><CircleHelp className="size-4" aria-hidden /></ToolButton>
+      </span>
       <StudioMoreMenu viewMode={layout.viewMode} onViewMode={layout.setViewMode} isDark={props.isDark} onToggleTheme={props.onToggleTheme} onDownloadSvg={props.onDownloadSvg} onPrint={onPrint} />
       <LanguageSwitch locale={props.locale} />
       <AccountButton label={dictionary.account.signIn} className="flex h-7 items-center rounded-md px-2.5 text-[12px] font-medium text-ink-2 transition hover:bg-surface-2 hover:text-ink" />
@@ -101,7 +93,7 @@ export default function StudioHeader(props: StudioHeaderProps) {
 
   return (
     <>
-      <MenuBar brand={brand} menus={menus} label={studio.a11y.menu} center={<span className="contents max-md:hidden"><ViewModeToggle value={layout.viewMode} onChange={layout.setViewMode} /></span>} right={right} />
+      <MenuBar brand={brand} menus={[]} label={studio.a11y.menu} center={center} right={right} />
       {isSheetOpen && <ShortcutSheet states={states} onClose={() => setIsSheetOpen(false)} />}
     </>
   );

@@ -1,7 +1,9 @@
-import { Circle, Link2, Move, MousePointer2, Pentagon, RotateCcw, Ruler, Spline, Square, Waypoints } from "lucide-react";
+import { Circle, LayoutGrid, Link2, Move, MousePointer2, Pentagon, RotateCcw, Ruler, Spline, Square, Waypoints } from "lucide-react";
 import ToolButton from "@/components/workspace/ToolButton";
 import ToolDivider from "@/components/workspace/ToolDivider";
 import { useDictionary } from "@/lib/i18n/useDictionary";
+import { useCommandStates } from "../_features/useCommandStates";
+import { useCommandStore } from "../_features/useCommandStore";
 import WindowToolbar from "./WindowToolbar";
 
 export type PatternTool = "select" | "transform" | "edit" | "polygon" | "rectangle" | "ellipse" | "sewSegment" | "sewFree";
@@ -14,7 +16,8 @@ type Pattern2DToolbarProps = {
 
 /** The 2D window's tools, as CLO's: select a piece, transform it (move, turn, flip, scale), or edit the pattern (its points and hems drag), then what is drawn on it. */
 export default function Pattern2DToolbar({ tool, onTool, showDimensions, onToggleDimensions, hasMovedPoints, onResetPoints }: Pattern2DToolbarProps) {
-  const { toolbar: t, drawing } = useDictionary();
+  const { toolbar: t, drawing, menus } = useDictionary();
+  const store = useCommandStore(), marker = useCommandStates()["pattern.marker"];
   return (
     <WindowToolbar title={t.window2d} label={t.tools2d}>
       <ToolButton label={t.select} isActive={tool === "select"} onClick={() => onTool("select")}>
@@ -49,6 +52,9 @@ export default function Pattern2DToolbar({ tool, onTool, showDimensions, onToggl
       <ToolDivider />
       <ToolButton label={t.dimensions} variant="toggle" isActive={showDimensions} onClick={onToggleDimensions}>
         <Ruler className="size-4" aria-hidden />
+      </ToolButton>
+      <ToolButton label={menus.commands["pattern.marker"]} disabled={!marker?.isEnabled} onClick={() => store.run("pattern.marker")}>
+        <LayoutGrid className="size-4" aria-hidden />
       </ToolButton>
     </WindowToolbar>
   );

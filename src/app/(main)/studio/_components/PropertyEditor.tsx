@@ -8,6 +8,7 @@ import type { FabricDye, FabricId, FabricPhysics, FabricTuning } from "@/types/f
 import type { GarmentSpec, PieceId } from "@/types/pattern";
 import type { MannequinSettings } from "@/types/garment3d";
 import { usePieceEdgeNames } from "../_features/usePieceEdgeNames";
+import StudioSettingsSection from "./StudioSettingsSection";
 import type { ClothPieceId, FreePiece } from "@/types/freePiece";
 import type { PieceContact, PieceContacts } from "@/types/layers";
 import { isFreePieceId } from "@/lib/pattern/isFreePieceId";
@@ -104,6 +105,7 @@ export default function PropertyEditor({ browser, selection, material, dye, tuni
           <FabricContactSection preset={preset} tuning={tuning} onChange={onProperty} />
         </div>
       </PanelSection>
+      <StudioSettingsSection />
     </aside>
   );
 }

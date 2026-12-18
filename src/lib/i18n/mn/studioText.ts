@@ -6,11 +6,10 @@ import { fabricNames } from "./fabricNames";
 
 export const studioText: Dictionary["studio"] = {
   construction: constructionText,
-  header: { back: "Нүүр", light: "Цайвар", dark: "Бараан", svg: "SVG татах (1:1)", view3d: "3D", viewPattern: "Эсгүүр", viewSplit: "Хоёулаа", showLibrary: "Сангийн самбар (зүүн)", showProperties: "Объект хөтөч ба шинж чанар (баруун)", fullScreen3d: "3D бүтэн дэлгэцээр", resetLayout: "Байрлалыг анхны болгох", split: "3D ба 2D цонхны хооронд хуваагч" },
+  header: { back: "Нүүр", light: "Цайвар", dark: "Бараан", svg: "SVG татах (1:1)", view3d: "3D", viewPattern: "Эсгүүр", viewSplit: "Хоёулаа", showLibrary: "Сангийн самбар (зүүн)", showProperties: "Объект хөтөч ба шинж чанар (баруун)", fullScreen3d: "3D бүтэн дэлгэцээр", split: "3D ба 2D цонхны хооронд хуваагч" },
   a11y: { patternPieces: "Оёдлын эсгүүрийн хэсгүүд: урд, ар, ханцуй, зах", tabs: "Студийн самбарууд", loading: "Ачаалж байна", viewMode: "Харагдац", menu: "Цэс", dragHem: "Захыг дээш доош чирж өөрчилнө: {name}" },
   menus: {
     view: "Харах",
-    home: "Нүүр хуудас руу",
     dressStudio: "Даашинзны студи нээх",
     exportSvg: "SVG гаргах (1:1)",
     exportDxf: "DXF гаргах (мм, CAD-д)",
