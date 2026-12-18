@@ -22,7 +22,7 @@ export const menuText = {
     "avatar.form": "Dress form", "avatar.body": "Body",
     "avatar.fittingSuit": "Fitting suit", "avatar.tapes": "Measuring tapes",
     "fabric.resetPhysics": "Fabric properties back to preset", "fabric.custom": "New fabric from test results…",
-    "sew.segment": "Segment sewing", "sew.free": "Free sewing", "sew.topstitch": "Topstitch", "sew.multi": "M:N sewing", "sew.check": "Check sewing lengths", "sew.show": "Show sewing lines",
+    "sew.segment": "Segment sewing", "sew.free": "Free sewing", "sew.multi": "M:N sewing", "sew.check": "Check sewing lengths", "sew.show": "Show sewing lines",
     "export.techPack": "Tech pack (PDF)…",
     "settings.units": "Units (cm / in)", "settings.grid": "Grid", "settings.snap": "Snapping", "settings.free": "Free mode (drape in this browser)",
     "display.outlines": "3D pattern outlines", "display.seams": "Seams", "display.stitches": "Stitches", "display.internalLines": "Internal lines", "display.avatar": "Avatar", "display.xray": "X-ray (see-through garment)",

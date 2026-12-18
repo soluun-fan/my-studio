@@ -95,7 +95,7 @@ export default function GarmentViewer(props: GarmentViewerProps) {
       {body && display !== "none" && shown.avatar && <MannequinModel key={live ? "live" : "still"} mesh={body} live={live} gender={gender} look={props.look} />}
       {live && cloth && rib && <LiveGarment link={live} cloth={cloth} rib={rib} pieceTextures={pieceTextures} looks={props.fabricLooks} isTightnessShown={props.fitMap !== null} isPinning={props.isPinning} />}
       {!live && garment && cloth && rib && (
-        <GarmentModel hasTopstitch garment={garment} cloth={cloth} rib={rib} pieceTextures={pieceTextures} looks={props.fabricLooks}
+        <GarmentModel garment={garment} cloth={cloth} rib={rib} pieceTextures={pieceTextures} looks={props.fabricLooks}
           fitMap={props.fitMap} onRead={props.onRead} selectedPieces={props.selectedPieces} flags={props.pieceFlags} onPick={props.onPick} />
       )}
       <TapeTool tape={props.tape} />

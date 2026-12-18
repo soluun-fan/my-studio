@@ -294,11 +294,11 @@ AI reads style choices only, never geometry (CLAUDE.md rule).
 
 ## Phase G — trims and details
 
-- [ ] G1 **Buttons and buttonholes**: place on pieces, link button to hole, buttoned in 3D (held to each other).
-- [ ] G2 **Zipper** along two edges: puller, tape, open / closed.
-- [x] G3 (e575493; bands 3D and seam / internal-line topstitch to follow) **Topstitch**: single, double, triple, stitch length, thread colour and thickness, distance from edge; on seams and lines.
+- [~] **CUT 2026-12-18 (goal: a pattern to cut and sew; see CLAUDE.md), do not build.** G1 **Buttons and buttonholes**: place on pieces, link button to hole, buttoned in 3D (held to each other).
+- [~] **CUT 2026-12-18 (goal: a pattern to cut and sew; see CLAUDE.md), do not build.** G2 **Zipper** along two edges: puller, tape, open / closed.
+- [~] **CUT 2026-12-18 (goal: a pattern to cut and sew; see CLAUDE.md), do not build.** G3 (built in e575493, removed 2026-12-18) **Topstitch**: single, double, triple, stitch length, thread colour and thickness, distance from edge; on seams and lines.
 - [ ] G4 **Puckering** along a seam (intensity); **seam taping**, **binding** and **piping** along an edge.
-- [ ] G5 **Trims (3D objects)**: place a simple trim (label, rivet, eyelet) on the cloth; it moves with the cloth.
+- [~] **CUT 2026-12-18 (goal: a pattern to cut and sew; see CLAUDE.md), do not build.** G5 **Trims (3D objects)**: place a simple trim (label, rivet, eyelet) on the cloth; it moves with the cloth.
 
 ## Phase H — fit analysis
 

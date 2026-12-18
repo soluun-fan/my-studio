@@ -16,7 +16,7 @@ keeping any menu item, toolbar button, tab or panel section, classify it:
 | --- | --- | --- |
 | **Core** | Makes, edits or exports the pattern: drafting, 2D tools, size, style, seam allowance, marker, SVG/DXF/PDF export, project files, photo/describe input, sewing steps, fabric needed | Keep and polish |
 | **Fit check** | Shows whether the pattern fits before cutting: simulate, sewing, avatar and its size, tape measure, ease table, fit map, basic fabrics and their physics (Property Editor) | Keep, lean |
-| **Cut** | Poses, rendered pictures/video, 3D file export (GLB/OBJ), colourways, fabric colour/print/look, graphics, 3D pen, demos, decorative extras, duplicate controls | Do not build; remove if found |
+| **Cut** | Poses, rendered pictures/video, 3D file export (GLB/OBJ), colourways, fabric colour/print/look, graphics, trims (topstitch, buttons, zips, 3D trim objects), 3D pen, demos, decorative extras, duplicate controls | Do not build; remove if found |
 
 Test for anything new: *does it change, check or export the pattern a person will cut?* If not, it is Cut. One control per
 job: a second control doing the same job is Cut, except a command offered in both its menu and its window toolbar (and

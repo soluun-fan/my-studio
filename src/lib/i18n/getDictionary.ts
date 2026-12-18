@@ -7,10 +7,6 @@ import { dressText as enDress } from "./en/dressText";
 import { fabricKitText as enFabricKit } from "./en/fabricKitText";
 import { fabricKitText as mnFabricKit } from "./mn/fabricKitText";
 import { historyText as enHistory } from "./en/historyText";
-import { trimsText as enTrims } from "./en/trimsText";
-import { trimsText as mnTrims } from "./mn/trimsText";
-import { buttonsText as enButtons } from "./en/buttonsText";
-import { buttonsText as mnButtons } from "./mn/buttonsText";
 import { historyText as mnHistory } from "./mn/historyText";
 import { homeText as enHome } from "./en/homeText";
 import { libraryText as enLibrary } from "./en/libraryText";
@@ -53,6 +49,6 @@ import { wizardText as mnWizard } from "./mn/wizardText";
 import { workbenchText as mnWorkbench } from "./mn/workbenchText";
 
 export function getDictionary(locale: Locale): Dictionary {
-  if (locale === "en") return { home: enHome, studio: enStudio, studio3d: enStudio3d, avatar: enAvatar, sewing: enSewing, pattern: enPattern, wizard: enWizard, photo: enPhoto, dress: enDress, workbench: enWorkbench, properties: enProperties, toolbar: enToolbar, history: enHistory, project: enProject, menus: enMenus, library: enLibrary, fabricKit: enFabricKit, segments: enSegments, drawing: enDrawing, outfit: enOutfit, browser: enBrowser, selection: enSelection, marker: enMarker, account: enAccount, trims: enTrims, buttons: enButtons };
-  return { home: mnHome, studio: mnStudio, studio3d: mnStudio3d, avatar: mnAvatar, sewing: mnSewing, pattern: mnPattern, wizard: mnWizard, photo: mnPhoto, dress: mnDress, workbench: mnWorkbench, properties: mnProperties, toolbar: mnToolbar, history: mnHistory, project: mnProject, menus: mnMenus, library: mnLibrary, fabricKit: mnFabricKit, segments: mnSegments, drawing: mnDrawing, outfit: mnOutfit, browser: mnBrowser, selection: mnSelection, marker: mnMarker, account: mnAccount, trims: mnTrims, buttons: mnButtons };
+  if (locale === "en") return { home: enHome, studio: enStudio, studio3d: enStudio3d, avatar: enAvatar, sewing: enSewing, pattern: enPattern, wizard: enWizard, photo: enPhoto, dress: enDress, workbench: enWorkbench, properties: enProperties, toolbar: enToolbar, history: enHistory, project: enProject, menus: enMenus, library: enLibrary, fabricKit: enFabricKit, segments: enSegments, drawing: enDrawing, outfit: enOutfit, browser: enBrowser, selection: enSelection, marker: enMarker, account: enAccount };
+  return { home: mnHome, studio: mnStudio, studio3d: mnStudio3d, avatar: mnAvatar, sewing: mnSewing, pattern: mnPattern, wizard: mnWizard, photo: mnPhoto, dress: mnDress, workbench: mnWorkbench, properties: mnProperties, toolbar: mnToolbar, history: mnHistory, project: mnProject, menus: mnMenus, library: mnLibrary, fabricKit: mnFabricKit, segments: mnSegments, drawing: mnDrawing, outfit: mnOutfit, browser: mnBrowser, selection: mnSelection, marker: mnMarker, account: mnAccount };
 }

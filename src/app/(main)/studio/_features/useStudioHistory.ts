@@ -7,7 +7,6 @@ import type { MannequinSettings } from "@/types/garment3d";
 import type { GarmentSpec } from "@/types/pattern";
 import type { OutfitGarment } from "@/types/outfit";
 import type { PieceFlags } from "@/types/pieceFlags";
-import type { SavedTopstitches } from "@/types/trims";
 import { editPartOf, type StudioSnapshot } from "./editPartOf";
 import type { SavedPieceLayout } from "./pieceLayoutSchema";
 import type { PickedDye } from "./savedDesignSchema";
@@ -28,8 +27,6 @@ type StudioParts = {
   /** Garments worn under the edited one (D12; optional until the Object Browser shows them). */
   outfit?: OutfitGarment[]; restoreOutfit?: (outfit: OutfitGarment[] | undefined) => void;
   pieceFlags?: PieceFlags; restoreFlags?: (flags: PieceFlags | undefined) => void;
-  /** Topstitches (G3); a garment with none keeps them out of the snapshot. */
-  topstitches?: SavedTopstitches | null; restoreTopstitches?: (saved: SavedTopstitches | null) => void;
 };
 
 /**
@@ -42,7 +39,6 @@ export function useStudioHistory(parts: StudioParts) {
     colours: parts.colours, looks: parts.looks, mannequin: parts.mannequin, layout: parts.layout,
     ...(parts.outfit && parts.outfit.length > 0 ? { outfit: parts.outfit } : {}),
     ...(parts.pieceFlags && Object.keys(parts.pieceFlags).length > 0 ? { pieceFlags: parts.pieceFlags } : {}),
-    ...(parts.topstitches?.stitches.length ? { topstitches: parts.topstitches } : {}),
   };
   const restore = (saved: StudioSnapshot) => {
     parts.setSpec(saved.spec);
@@ -55,7 +51,6 @@ export function useStudioHistory(parts: StudioParts) {
     parts.restoreLayout(saved.layout ?? null);
     parts.restoreOutfit?.(saved.outfit);
     parts.restoreFlags?.(saved.pieceFlags);
-    parts.restoreTopstitches?.(saved.topstitches ?? null);
   };
   const history = useEditHistory(snapshot, restore, editPartOf);
   useUndoShortcuts(history.undo, history.redo);

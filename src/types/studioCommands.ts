@@ -18,7 +18,7 @@ export type StudioCommandId =
   // materials
   | "fabric.resetPhysics" | "fabric.custom"
   // sewing
-  | "sew.segment" | "sew.free" | "sew.topstitch" | "sew.multi" | "sew.check" | "sew.show"
+  | "sew.segment" | "sew.free" | "sew.multi" | "sew.check" | "sew.show"
   // export
   | "export.techPack"
   // settings

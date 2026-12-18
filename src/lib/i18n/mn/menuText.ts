@@ -24,7 +24,7 @@ export const menuText: Dictionary["menus"] = {
     "avatar.form": "Манекен", "avatar.body": "Бие",
     "avatar.fittingSuit": "Таарцын хувцас", "avatar.tapes": "Хэмжих тууз",
     "fabric.resetPhysics": "Даавууны шинжийг анхны утганд", "fabric.custom": "Туршилтын үр дүнгээр шинэ даавуу…",
-    "sew.segment": "Хэсгээр оёх", "sew.free": "Чөлөөтэй оёх", "sew.topstitch": "Дээд оёдол", "sew.multi": "M:N оёдол", "sew.check": "Оёдлын урт шалгах", "sew.show": "Оёдлын шугам харуулах",
+    "sew.segment": "Хэсгээр оёх", "sew.free": "Чөлөөтэй оёх", "sew.multi": "M:N оёдол", "sew.check": "Оёдлын урт шалгах", "sew.show": "Оёдлын шугам харуулах",
     "export.techPack": "Техникийн баримт (PDF)…",
     "settings.units": "Нэгж (см / инч)", "settings.grid": "Тор", "settings.snap": "Наалдах", "settings.free": "Үнэгүй горим (энэ хөтөч дээр унжуулна)",
     "display.outlines": "3D эсгүүрийн хүрээ", "display.seams": "Оёдлын зураас", "display.stitches": "Шидээс", "display.internalLines": "Дотоод шугам", "display.avatar": "Аватар", "display.xray": "Рентген (хувцас тунгалаг)",

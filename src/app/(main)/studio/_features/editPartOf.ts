@@ -8,7 +8,6 @@ import type { SavedPieceLayout } from "./pieceLayoutSchema";
 import type { PickedDye } from "./savedDesignSchema";
 import type { OutfitGarment } from "@/types/outfit";
 import type { PieceFlags } from "@/types/pieceFlags";
-import type { SavedTopstitches } from "@/types/trims";
 
 /** Everything the user has made in the studio, as one value: what Undo and Redo step through. */
 export type StudioSnapshot = {
@@ -22,8 +21,6 @@ export type StudioSnapshot = {
   outfit?: OutfitGarment[];
   /** Pieces hidden or locked (A5). */
   pieceFlags?: PieceFlags;
-  /** Topstitches (G3, render only). */
-  topstitches?: SavedTopstitches;
 };
 
 const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
@@ -44,7 +41,6 @@ export function editPartOf(before: StudioSnapshot, after: StudioSnapshot): EditP
   if (!same(before.tuning, after.tuning)) return "physics";
   if (!same(before.pieceFabrics, after.pieceFabrics)) return "pieceFabric";
   if (!same(before.pieceContacts, after.pieceContacts)) return "layer";
-  if (!same(before.topstitches ?? null, after.topstitches ?? null)) return "topstitch";
   if (!same(before.looks, after.looks)) return "look";
   if (!same(before.mannequin.armPose, after.mannequin.armPose) || before.mannequin.pose !== after.mannequin.pose) return "pose";
   if (!same(before.mannequin, after.mannequin)) return "avatar";

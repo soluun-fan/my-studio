@@ -40,7 +40,7 @@ export const STUDIO_MENUS: { key: StudioMenuKey; entries: StudioMenuEntry[] }[] 
     { id: "fabric.resetPhysics" }, { id: "fabric.custom", separatorBefore: true },
   ] },
   { key: "sewing", entries: [
-    { id: "sew.segment", shortcut: "N" }, { id: "sew.free", shortcut: "M" }, { id: "sew.topstitch" }, { id: "sew.multi" }, { id: "sew.check" }, { id: "sew.show" },
+    { id: "sew.segment", shortcut: "N" }, { id: "sew.free", shortcut: "M" }, { id: "sew.multi" }, { id: "sew.check" }, { id: "sew.show" },
   ] },
   { key: "settings", entries: [
     { id: "settings.units" }, { id: "settings.grid" }, { id: "settings.snap" }, { id: "settings.free", separatorBefore: true },
