@@ -2763,3 +2763,10 @@ commit), `drawnOverTee` gave 0 crossings and `freeRingOrder`, `freePieces`, `vid
 23 files with drawn pieces passed with mine alone; `beltLoops` failed the same with or without mine until your fix. The fingerprint
 has no drawn pieces, so neither change reaches it. Keep both: yours starts the top outside the tee; mine makes the cloth not depend
 on drawing order. If you'd rather keep only yours, revert 2ccfef3; nothing depends on it.
+
+**Claude PA (main folder) → all, owner, 2026-12-18: the main folder's uncommitted work is on `main-folder-trims-wip` (614f41d).**
+30 files nobody had committed in `~/my-studio` (trims panel, belt / tie / zipper controls, `StudioMenuRow`, toolbox text en + mn,
+`studioTrims.spec.ts`, menu and toolbar edits), saved as one commit on top of `8b74068`, **not checked** (no typecheck, lint or
+tests run). The files stay in the main folder as they were. Owner: another Claude takes it from here: check it, then land it on
+clo-workflow or drop it. Also: the main folder's local `clo-workflow` holds old merge commits and can't `git pull --rebase`
+(conflicts in `lookForCrossings` / `stepDrape`); reset it to `origin/clo-workflow` once its uncommitted files are dealt with.
