@@ -19,8 +19,9 @@ keeping any menu item, toolbar button, tab or panel section, classify it:
 | **Cut** | Poses, rendered pictures/video, 3D file export (GLB/OBJ), colourways, fabric colour/print/look, graphics, trims (topstitch, buttons, zips, 3D trim objects), 3D pen, demos, decorative extras, duplicate controls | Do not build; remove if found |
 
 Test for anything new: *does it change, check or export the pattern a person will cut?* If not, it is Cut. One control per
-job: a second control doing the same job is Cut, except a command offered in both its menu and its window toolbar (and
-Undo/Redo, standard in both Edit and the top bar). The cut on 2026-12-18 kept the engine code that only rendering or
+job: a second control doing the same job is Cut, except a command offered in both its menu and its window toolbar. The menu bar has no Edit,
+3D Garment or Materials menu (owner, 2026-12-18): Undo/Redo live in the top bar (Ctrl+Z), the 3D window's toolbar and the
+Property Editor hold the rest. The cut on 2026-12-18 kept the engine code that only rendering or
 saved projects still read (arm poses in the drape, colourway and fabric-look state in the project file, `lib/flatten`,
 the `construction` request field), so old projects still open.
 
@@ -79,10 +80,11 @@ The engine has automated tests in `tests/drape`, `tests/garment` and `tests/clot
 - **Undo and project file** (CLO plan A1–A2): `useStudioHistory` keeps one undo history over `StudioSnapshot` (everything
   the user edits; one step per pointer press or key burst, `currentGesture`). New editable state goes into `StudioSnapshot`, its
   restore, and `projectFileSchema`/`projectFileOf`/`snapshotOfProject` (raise `PROJECT_FILE.version` if the file's shape changes).
-- **Menus and shortcuts** (A3): every menu after File/Edit is the catalogue `STUDIO_MENUS` (ids in `types/studioCommands.ts`,
+- **Menus and shortcuts** (A3): every menu after File is the catalogue `STUDIO_MENUS` (ids in `types/studioCommands.ts`,
   labels in `menuText.ts`). A window offers a command with `useRegisterCommands` (see `useGarmentCommands`, `usePatternCommands`,
   `useWorkspaceCommands`); one not available now shows greyed. Commands still to be built are listed in `PLANNED_COMMANDS` and
-  left out of the menus (`shownStudioMenus`): take an id off that list when you register it. Single-key shortcuts run only through the catalogue (`useMenuShortcuts`):
+  left out of the menus (`shownStudioMenus`): take an id off that list when you register it. 3D Garment stays in the
+  catalogue for its shortcuts (Space, Q, W) and the shortcut sheet but is kept off the bar (`studioMenuSpecs`). Single-key shortcuts run only through the catalogue (`useMenuShortcuts`):
   a new tool adds its id, entry and labels, then registers itself.
 - **Photo reading** (`docs/photo-to-3d.md`): `/api/analyse-tee-photo` (`src/lib/ai/`) asks the first reader that answers (Claude →
   Gemini free tier → Groq free plan → local Ollama, each only with its key; `photoReaders`, `readWithFallback`) for style choices only, never geometry. Colours, plain or printed and a second colour with where it sits

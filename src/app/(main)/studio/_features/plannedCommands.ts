@@ -12,8 +12,6 @@ export const PLANNED_COMMANDS: ReadonlySet<StudioCommandId> = new Set<StudioComm
   "sim.quality", "tool.foldArrange", "display.stitches", "display.internalLines", "arrange.reset", "piece.strengthen", "piece.hide",
   // Avatar
   "avatar.tapes", "avatar.fittingSuit",
-  // Materials
-  "fabric.custom",
   // Sewing
   "sew.multi", "sew.check", "sew.show",
   // Export

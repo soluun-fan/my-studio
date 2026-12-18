@@ -1,5 +1,5 @@
 /** The studio's menu commands (CLO's menus): each has one id, a label in both languages and, where it has one, a shortcut. */
-export type StudioMenuKey = "view" | "pattern2d" | "garment3d" | "avatar" | "materials" | "sewing" | "settings" | "help";
+export type StudioMenuKey = "view" | "pattern2d" | "garment3d" | "avatar" | "sewing" | "settings" | "help";
 
 export type StudioCommandId =
   // 2D pattern
@@ -16,7 +16,6 @@ export type StudioCommandId =
   // avatar
   | "avatar.reset" | "avatar.form" | "avatar.body" | "avatar.fittingSuit" | "avatar.tapes"
   // materials
-  | "fabric.resetPhysics" | "fabric.custom"
   // sewing
   | "sew.segment" | "sew.free" | "sew.multi" | "sew.check" | "sew.show"
   // export

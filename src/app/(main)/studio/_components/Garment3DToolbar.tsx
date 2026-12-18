@@ -1,10 +1,11 @@
-import { Hand, Paperclip, Sparkles, Pin, PinOff, Play, RotateCcw, Ruler, Square } from "lucide-react";
+import { Hand, Paperclip, Sparkles, Pin, PinOff, Play, RotateCcw, Ruler, Square, Table2 } from "lucide-react";
 import ToolButton from "@/components/workspace/ToolButton";
 import ToolDivider from "@/components/workspace/ToolDivider";
 import { useDictionary } from "@/lib/i18n/useDictionary";
 import type { TapeMeasure } from "@/types/tape";
 import { tackTool } from "../_features/tackTool";
 import { useTackCommand } from "../_features/useTackCommand";
+import { useCommandStore } from "../_features/useCommandStore";
 import DisplayMenu from "./DisplayMenu";
 import WindowToolbar from "./WindowToolbar";
 
@@ -23,9 +24,10 @@ type Garment3DToolbarProps = {
   tape: Pick<TapeMeasure, "isOn" | "isAvailable" | "toggle">;
 };
 
-/** The 3D window's tools, as CLO's: simulate, then what the hand does to the cloth (pull it, or pin it), then remove pins; the tape measure, tack and what the window shows (Display). */
+/** The 3D window's tools, as CLO's: simulate, then what the hand does to the cloth (pull it, or pin it), then remove pins; the tape measure, tack, the ease table and what the window shows (Display). */
 export default function Garment3DToolbar(props: Garment3DToolbarProps) {
-  const { toolbar: t } = useDictionary();
+  const { toolbar: t, menus } = useDictionary();
+  const store = useCommandStore();
   const isTacking = useTackCommand(props.tape.isAvailable);
   const hint = (label: string) => (props.isRunning ? label : `${label} · ${t.needsSimulate}`);
   return (
@@ -62,6 +64,9 @@ export default function Garment3DToolbar(props: Garment3DToolbarProps) {
       </ToolButton>
       <ToolButton label={props.tape.isAvailable ? t.tack : t.tapeNeedsGarment} isActive={isTacking} disabled={!props.tape.isAvailable} onClick={() => tackTool.setOn(!isTacking)}>
         <Paperclip className="size-4" aria-hidden />
+      </ToolButton>
+      <ToolButton label={menus.commands["garment.ease"]} onClick={() => store.run("garment.ease")}>
+        <Table2 className="size-4" aria-hidden />
       </ToolButton>
       <ToolDivider />
       <DisplayMenu />

@@ -1,7 +1,7 @@
 /** The studio's menus after File and Edit (CLO's menu bar) and the keyboard shortcut sheet. */
 export const menuText = {
   menus: {
-    view: "View", pattern2d: "2D Pattern", garment3d: "3D Garment", avatar: "Avatar", materials: "Materials", sewing: "Sewing", settings: "Settings", help: "Help",
+    view: "View", pattern2d: "2D Pattern", garment3d: "3D Garment", avatar: "Avatar", sewing: "Sewing", settings: "Settings", help: "Help",
   },
   submenus: { display: "Display" },
   commands: {
@@ -21,7 +21,6 @@ export const menuText = {
     "tool.tack": "Tack", "garment.measure": "Tape measure (3D)", "garment.ease": "Ease table…", "arrange.reset": "Reset 3D arrangement", "avatar.reset": "Avatar back to the usual size",
     "avatar.form": "Dress form", "avatar.body": "Body",
     "avatar.fittingSuit": "Fitting suit", "avatar.tapes": "Measuring tapes",
-    "fabric.resetPhysics": "Fabric properties back to preset", "fabric.custom": "New fabric from test results…",
     "sew.segment": "Segment sewing", "sew.free": "Free sewing", "sew.multi": "M:N sewing", "sew.check": "Check sewing lengths", "sew.show": "Show sewing lines",
     "export.techPack": "Tech pack (PDF)…",
     "settings.units": "Units (cm / in)", "settings.grid": "Grid", "settings.snap": "Snapping", "settings.free": "Free mode (drape in this browser)",

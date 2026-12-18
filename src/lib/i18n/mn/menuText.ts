@@ -3,7 +3,7 @@ import type { Dictionary } from "@/types/i18n";
 /** Студийн «Файл», «Засах»-аас хойших цэсүүд ба товчлуурын жагсаалт. */
 export const menuText: Dictionary["menus"] = {
   menus: {
-    view: "Харах", pattern2d: "2D эсгүүр", garment3d: "3D хувцас", avatar: "Аватар", materials: "Материал", sewing: "Оёдол", settings: "Тохиргоо", help: "Тусламж",
+    view: "Харах", pattern2d: "2D эсгүүр", garment3d: "3D хувцас", avatar: "Аватар", sewing: "Оёдол", settings: "Тохиргоо", help: "Тусламж",
   },
   submenus: { display: "Харагдац" },
   commands: {
@@ -23,7 +23,6 @@ export const menuText: Dictionary["menus"] = {
     "tool.tack": "Түр холбох", "garment.measure": "Хэмжих тууз (3D)", "garment.ease": "Чөлөөний хүснэгт…", "arrange.reset": "3D байрлалыг буцаах", "avatar.reset": "Аватарыг ердийн хэмжээнд",
     "avatar.form": "Манекен", "avatar.body": "Бие",
     "avatar.fittingSuit": "Таарцын хувцас", "avatar.tapes": "Хэмжих тууз",
-    "fabric.resetPhysics": "Даавууны шинжийг анхны утганд", "fabric.custom": "Туршилтын үр дүнгээр шинэ даавуу…",
     "sew.segment": "Хэсгээр оёх", "sew.free": "Чөлөөтэй оёх", "sew.multi": "M:N оёдол", "sew.check": "Оёдлын урт шалгах", "sew.show": "Оёдлын шугам харуулах",
     "export.techPack": "Техникийн баримт (PDF)…",
     "settings.units": "Нэгж (см / инч)", "settings.grid": "Тор", "settings.snap": "Наалдах", "settings.free": "Үнэгүй горим (энэ хөтөч дээр унжуулна)",

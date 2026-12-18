@@ -2,7 +2,6 @@ import type { Dictionary } from "@/types/i18n";
 
 /** «Засах» цэсний буцаах, дахин хийх ба тэдгээрийн алхам болох засварын нэрс. */
 export const historyText: Dictionary["history"] = {
-  edit: "Засах",
   undo: "Буцаах",
   redo: "Дахин хийх",
   undoWhat: "Буцаах: {part}",

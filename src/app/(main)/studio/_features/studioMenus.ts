@@ -36,9 +36,6 @@ export const STUDIO_MENUS: { key: StudioMenuKey; entries: StudioMenuEntry[] }[] 
   { key: "avatar", entries: [
     { id: "avatar.body" }, { id: "avatar.form" }, { id: "avatar.reset" }, { id: "avatar.tapes" }, { id: "avatar.fittingSuit" },
   ] },
-  { key: "materials", entries: [
-    { id: "fabric.resetPhysics" }, { id: "fabric.custom", separatorBefore: true },
-  ] },
   { key: "sewing", entries: [
     { id: "sew.segment", shortcut: "N" }, { id: "sew.free", shortcut: "M" }, { id: "sew.multi" }, { id: "sew.check" }, { id: "sew.show" },
   ] },

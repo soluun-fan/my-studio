@@ -1,6 +1,5 @@
 /** The Edit menu's undo and redo, and the names of the edits they step through. */
 export const historyText = {
-  edit: "Edit",
   undo: "Undo",
   redo: "Redo",
   undoWhat: "Undo {part}",

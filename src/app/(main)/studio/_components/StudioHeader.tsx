@@ -14,7 +14,6 @@ import type { StudioLayout } from "../_features/useWorkspaceLayout";
 import type { Locale } from "@/types/i18n";
 import type { MenuItem, MenuSpec } from "@/types/workspace";
 import type { HistoryControls } from "../_features/editHistoryStep";
-import { editMenu } from "../_features/editMenu";
 import { fileMenu } from "../_features/fileMenu";
 import { studioMenuSpecs } from "../_features/studioMenuSpecs";
 import { useCommandStates } from "../_features/useCommandStates";
@@ -47,7 +46,7 @@ type StudioHeaderProps = {
   onPrint?: () => void;
 };
 
-/** Tee studio menu bar: File / Edit / View (layout, then the camera views) and the catalogue menus, the 3D · Pattern · Both switch, export buttons. */
+/** Tee studio menu bar: File / View (layout, then the camera views) and the catalogue menus, the 3D · Pattern · Both switch, export buttons. */
 export default function StudioHeader(props: StudioHeaderProps) {
   const router = useRouter();
   const dictionary = useDictionary(), studio = dictionary.studio;
@@ -72,7 +71,6 @@ export default function StudioHeader(props: StudioHeaderProps) {
   ];
   const menus: MenuSpec[] = [
     fileMenu(props.project, dictionary.project, [...exports, ...links.map((link, k) => ({ ...link, separatorBefore: k === 0 }))], [{ label: dictionary.photo.studioImport.open, onSelect: photo.choose }]),
-    editMenu(props.history, dictionary.history),
     ...studioMenuSpecs(states, (id) => store.run(id), dictionary.menus, { view: layoutItems }),
   ];
 

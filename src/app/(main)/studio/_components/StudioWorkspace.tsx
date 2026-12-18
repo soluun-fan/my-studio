@@ -81,7 +81,7 @@ export default function StudioWorkspace({ initialSpec, initialPrompt, initialLoo
     restoreFabric: (on, tuning) => { setMaterial(on); physics.restore(on, tuning); }, pieceFabrics, colours, restorePieces, pieceContacts: contacts.pieceContacts, restoreContacts: contacts.restore,
     looks: fabricLooks.looks, restoreLooks: fabricLooks.restoreLooks, mannequin, restoreMannequin, layout: pieceLayout.saved, restoreLayout: pieceLayout.restoreLayout, outfit: outfit.outfit, restoreOutfit: outfit.restore, pieceFlags: flags.flags, restoreFlags: flags.restore,
   }), project = useProjectFile(history, t.project);
-  useWorkspaceCommands({ avatar: { mannequin, change: changeMannequin, reset: resetAvatar }, fabric: { isTuned: Boolean(physics.tuning), resetPhysics: physics.reset } });
+  useWorkspaceCommands({ avatar: { mannequin, change: changeMannequin, reset: resetAvatar } });
   const library = useLibraryLoader({ setKind: studio.setKind, applyPreset: analyzer.applyPreset, presets: t.studio.presets, changeMannequin, recent: project.recent, openRecent: project.openRecent });
   const details = pieceDetails(studio.pattern, selection.selectedPiece);
   const body = useBodyProfile();
