@@ -5,7 +5,7 @@ import { fabricNames } from "./fabricNames";
 
 export const studioText = {
   construction: constructionText,
-  header: { back: "Home", light: "Light", dark: "Dark", svg: "Download SVG (1:1)", view3d: "3D", viewPattern: "Pattern", viewSplit: "Both", showLibrary: "Library panel (left)", showProperties: "Object Browser and Property Editor (right)", fullScreen3d: "Full-screen 3D", split: "Divider between the 3D and 2D windows" },
+  header: { back: "Home", light: "Light", dark: "Dark", svg: "Download SVG (1:1)", view3d: "3D", viewPattern: "Pattern", viewSplit: "Both", showLibrary: "Library panel (left)", showProperties: "Object Browser and Property Editor (right)", split: "Divider between the 3D and 2D windows" },
   a11y: { patternPieces: "Sewing pattern pieces: front, back, sleeve and neckband", tabs: "Studio panels", loading: "Loading", viewMode: "View", menu: "Menu", dragHem: "Drag the hem up or down to change: {name}" },
   menus: {
     view: "View",
@@ -90,11 +90,10 @@ export const studioText = {
     hint: "Click a piece to select it. Drag to rotate.",
     selected: "Selected:",
     wornUnder: "Underneath", wornNothing: "Nothing",
-    liveRefining: "Live preview. The finer drape replaces it when ready.", liveFree: "Free mode: draped in this browser. Fine drape asks the server for a finer one.", liveStarting: "Laying out the pieces…", liveSewing: "The threads are pulling the pieces together", liveHint: "Drag the cloth to pull it. Drag beside it to rotate.",
+    liveRefining: "Live preview. The finer drape replaces it when ready.", liveFree: "Free mode: draped in this browser. Fine drape asks the server for a finer one.", liveStarting: "Laying out the pieces…", liveSewing: "The threads are pulling the pieces together", liveHint: "Simulating. Drag to rotate.",
     liveFailed: "Could not simulate the cloth. Try again.",
     fitting: "Fitting the garment…", fittingFailed: "Could not fit the garment.", retry: "Try again",
-    front: "Front", side: "Side", back: "Back", reset: "Reset view",
-    pinHint: "Drag the cloth and let go: it stays pinned there." },
+    front: "Front", side: "Side", back: "Back", reset: "Reset view" },
   save: {
     saved: "Saved",
     savedHint: "Your design is saved in this browser.",

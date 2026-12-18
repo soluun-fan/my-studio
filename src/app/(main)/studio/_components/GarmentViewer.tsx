@@ -14,9 +14,7 @@ import type { MannequinMesh } from "@/types/mannequin"; import type { GarmentSpe
 import { cameraPosition } from "../_features/cameraPosition";
 import { handlesFirst } from "../_features/handlesFirst";
 import type { LiveClothLink } from "../_features/LiveClothLink";
-import { GarmentDisplayContext } from "../_features/GarmentDisplayContext";
 import { useFabricTextures } from "../_features/useFabricTextures";
-import { useGarmentDisplay } from "../_features/useGarmentDisplay";
 import { usePieceTextures } from "../_features/usePieceTextures";
 import { useViewerFrame } from "../_features/useViewerFrame";
 import CameraRig from "./CameraRig";
@@ -37,8 +35,6 @@ type GarmentViewerProps = {
   scene: { spec: GarmentSpec; mannequin: MannequinSettings; body: MannequinMesh | null; garment: DrapedGarment | null; under?: DrapeRequest["under"]; outfit?: DrapeRequest["outfit"] };
   /** Live cloth to draw instead of the finished garment, while it is simulated. */
   live: LiveClothLink | null;
-  /** Live cloth let go of stays pinned there. */
-  isPinning: boolean;
   /** Pieces cut from another fabric than `material`, and those fabrics' own colours (#rrggbb). */
   pieceFabrics?: PieceFabrics; pieceColours: Partial<Record<FabricId, string>>;
   /** Each fabric's look set by hand in the Property Editor (render only). */
@@ -77,7 +73,6 @@ export default function GarmentViewer(props: GarmentViewerProps) {
   // A body mid-stride keeps its hips where they were, so its feet are lifted, and a body of its own height stands where its feet
   // reach: the floor goes to them.
   const floorY = useMemo(() => ((pose === "walking" || height) && kind === "body" && body ? lowestY(body.position) : 0), [pose, height, kind, body]);
-  const shown = useGarmentDisplay();
 
   return (
     <Canvas
@@ -87,13 +82,12 @@ export default function GarmentViewer(props: GarmentViewerProps) {
       gl={{ antialias: true, preserveDrawingBuffer: false, toneMapping: NeutralToneMapping }}
       events={handlesFirst}
     >
-      <GarmentDisplayContext value={shown}>
         <StudioLights />
         {/* The tightness map must show its own colours only. */}
         {!props.fitMap && <DepthShading />}
 
-      {body && display !== "none" && shown.avatar && <MannequinModel key={live ? "live" : "still"} mesh={body} live={live} gender={gender} look={props.look} />}
-      {live && cloth && rib && <LiveGarment link={live} cloth={cloth} rib={rib} pieceTextures={pieceTextures} looks={props.fabricLooks} isTightnessShown={props.fitMap !== null} isPinning={props.isPinning} />}
+      {body && display !== "none" && <MannequinModel key={live ? "live" : "still"} mesh={body} live={live} gender={gender} look={props.look} />}
+      {live && cloth && rib && <LiveGarment link={live} cloth={cloth} rib={rib} pieceTextures={pieceTextures} looks={props.fabricLooks} isTightnessShown={props.fitMap !== null} />}
       {!live && garment && cloth && rib && (
         <GarmentModel garment={garment} cloth={cloth} rib={rib} pieceTextures={pieceTextures} looks={props.fabricLooks}
           fitMap={props.fitMap} onRead={props.onRead} selectedPieces={props.selectedPieces} flags={props.pieceFlags} onPick={props.onPick} />
@@ -117,7 +111,6 @@ export default function GarmentViewer(props: GarmentViewerProps) {
         maxPolarAngle={Math.PI / 2 + 0.05}
       />
       <CameraRig view={view} request={viewRequest} frame={frame} controls={controls} />
-      </GarmentDisplayContext>
     </Canvas>
   );
 }

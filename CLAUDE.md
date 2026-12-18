@@ -63,10 +63,11 @@ The engine has automated tests in `tests/drape`, `tests/garment` and `tests/clot
   size and cm detail measurements (`MannequinSettings.girths`/`details`, `measureDetails`, Avatar tab, D-42), apart from the
   garment's Size tab.
 - **Server simulation:** `getDrapedGarment` → `DrapeWorkerPool` → `drapeWorker`; the browser receives finished and flat geometry.
-  The flat shapes are kept for the Tack tool (`tackPointOf`); there is no separate-pieces view.
+  There is no separate-pieces view.
 - **Live cloth (Simulate button):** the same solver in a browser worker, coarser: `useLiveCloth` → `LiveClothLink` → `liveClothWorker` →
-  `LiveCloth`. Server and browser share `layOutGarment`, `sewingSteps` and `prepareFall`: change those, never one side only. `ClothHand`
-  is the dragging hand. Stopping returns to the server's garment, which stays the one to judge.
+  `LiveCloth`. Server and browser share `layOutGarment`, `sewingSteps` and `prepareFall`: change those, never one side only. The
+  3D toolbar has only Simulate, the tape measure and the ease table (owner, 2026-12-18: no move/pin hand, tack, Display
+  or full-screen; saved tacks still drape). Stopping returns to the server's garment, which stays the one to judge.
 - **Light:** `StudioLights` turns with the viewer; `DepthShading` adds shade in folds from depth, never on the cloth, and not on flat pieces or the map.
 - **Hanging length:** `drapeTethers` removes the solver's false stretch; without it cloth stands off the body instead of folding.
 - **Cloth on cloth:** `settleContact` (points on triangles, edges on edges, taking turns with the body) looks only at what `near` lists.

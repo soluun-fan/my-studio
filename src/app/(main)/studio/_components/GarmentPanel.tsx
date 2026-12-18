@@ -52,8 +52,6 @@ export default function GarmentPanel({ spec, dye, material, mannequin, look = "s
   const under = useMemo(() => (isTop && underKind ? { spec: applyGarmentKind(spec, underKind), fabric: UNDER_GARMENTS[underKind].fabric } : undefined), [isTop, underKind, spec]);
   const { scene, isFitting, hasFailed, retry, worn, live, free } = useStudioDrape({ spec, fabric: material, mannequin, construction, under, tuning, pieceFabrics, pieceContacts, outfit });
   const [fitMap, setFitMap] = useState<FitMap | null>(null);
-  const [wantsPins, setIsPinning] = useState(false);
-  const isPinning = wantsPins && live.isManual;
   // A reading belongs to the garment it was taken on.
   const [read, setRead] = useState<{ on: unknown; reading: FitReading } | null>(null);
   const reading = fitMap && read?.on === scene.garment ? read.reading : null;
@@ -62,23 +60,22 @@ export default function GarmentPanel({ spec, dye, material, mannequin, look = "s
   const garment = !live.isOn ? scene.garment : null;
   const tape = useTapeMeasure(scene.garment, scene.body, !live.isOn);
   useGarmentCommands({
-    live: { isOn: live.isOn, isManual: live.isManual, start: simulate, stop: live.stop, unpin: () => live.link?.unpin() }, pins: { isPinning, setIsPinning },
+    live: { isOn: live.isOn, start: simulate, stop: live.stop },
     camera: { view: camera.view, showView: camera.showView },
   });
-  const settledText = isPinning ? t.studio.viewer.pinHint : live.isManual ? t.studio.viewer.liveHint : free.isFinal ? t.studio.viewer.liveFree : t.studio.viewer.liveRefining;
+  const settledText = live.isManual ? t.studio.viewer.liveHint : free.isFinal ? t.studio.viewer.liveFree : t.studio.viewer.liveRefining;
   const liveText = live.phase === null ? t.studio.viewer.liveStarting : live.phase === "sewing" ? t.studio.viewer.liveSewing : settledText;
   const stillText = tape.isOn ? t.toolbar.tapeHint : t.studio.viewer.hint;
 
   return (
     <section aria-label={t.studio.viewer.stageLabel} aria-busy={isFitting} className="studio-stage flex min-h-[60vh] min-w-0 flex-1 flex-col max-md:min-h-0 lg:min-h-0">
-      <Garment3DToolbar isLive={free.isFinal ? live.isManual : live.isOn} isRunning={live.isManual} isPinning={isPinning} onSimulate={simulate} onStop={live.stop} onPinning={setIsPinning} onUnpin={() => live.link?.unpin()} onFine={free.isFinal ? free.askFine : undefined} tape={tape} />
+      <Garment3DToolbar isLive={free.isFinal ? live.isManual : live.isOn} isRunning={live.isManual} onSimulate={simulate} onStop={live.stop} onFine={free.isFinal ? free.askFine : undefined} tape={tape} />
       <div className="relative min-h-0 flex-1">
       <div className="absolute inset-0">
         <GarmentViewer pieceFlags={pieceFlags}
           scene={scene}
           live={live.link}
           tape={tape}
-          isPinning={isPinning}
           pieceFabrics={pieceFabrics} pieceColours={pieceColours}
           fabricLooks={fabricLooks}
           look={look} material={material} dye={dye}

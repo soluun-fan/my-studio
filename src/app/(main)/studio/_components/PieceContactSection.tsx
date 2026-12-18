@@ -7,12 +7,11 @@ import { usePieceLayerCommand } from "../_features/usePieceLayerCommand";
 import { usePieceStateCommands } from "../_features/usePieceStateCommands";
 import PieceElasticList from "./PieceElasticList";
 import PieceGlueList from "./PieceGlueList";
-import PieceTackList from "./PieceTackList";
 import PieceShrinkageSlider from "./PieceShrinkageSlider";
 import PropertyRangeField from "./PropertyRangeField";
 import PieceStateChoice from "./PieceStateChoice";
 
-type PieceContactSectionProps = { piece: ClothPieceId; label: string; contact?: PieceContact; /** The piece's edges as the 3D garment names them; null until known. */ edges: string[] | null; /** The garment's other pieces, to glue this one to. */ others: { id: ClothPieceId; name?: string }[]; onChange: (change: PieceContact) => void };
+type PieceContactSectionProps = { label: string; contact?: PieceContact; /** The piece's edges as the 3D garment names them; null until known. */ edges: string[] | null; /** The garment's other pieces, to glue this one to. */ others: { id: ClothPieceId; name?: string }[]; onChange: (change: PieceContact) => void };
 
 const LAYERS = Array.from({ length: 10 }, (_, layer) => layer);
 /** mm, as `pieceContactsSchema` allows, in half-millimetre steps. */
@@ -26,7 +25,7 @@ const MOST_PRESSURE = 50;
  * quilted piece). Its Shrinkage Weft / Warp (D6), Pressure (D7: pushes it out along its face, so a piece sewn at its edges
  * puffs up) and its state, Normal / Freeze / Deactivate / Solidify (D2).
  */
-export default function PieceContactSection({ piece, label, contact, edges, others, onChange }: PieceContactSectionProps) {
+export default function PieceContactSection({ label, contact, edges, others, onChange }: PieceContactSectionProps) {
   const p = useDictionary().properties;
   const layerId = useId(), thicknessId = useId();
   const layer = contact?.layer ?? 0, thickness = contact?.thicknessMm ?? 0;
@@ -57,7 +56,6 @@ export default function PieceContactSection({ piece, label, contact, edges, othe
         <PropertyRangeField label={p.pressure} value={pressure} min={0} max={MOST_PRESSURE} step={1} unit="Pa" isEdited={pressure > 0} onChange={(pressurePa) => onChange({ pressurePa })} />
         <PieceElasticList edges={edges} elastic={contact?.elastic} onChange={(elastic) => onChange({ elastic })} />
         <PieceGlueList others={others} glued={contact?.glue} onChange={(glue) => onChange({ glue })} />
-        <PieceTackList piece={piece} tacks={contact?.tacks} names={others} onChange={(tacks) => onChange({ tacks })} />
         <PieceStateChoice state={contact?.state} onChange={(state) => onChange({ state })} />
         <p className="text-[11px] leading-relaxed text-ink-3">{p.stateHint}</p>
       </div>

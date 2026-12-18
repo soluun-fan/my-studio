@@ -43,13 +43,13 @@ describe("the command store", () => {
     const store = createCommandStore();
     const listener = vi.fn();
     store.subscribe(listener);
-    store.register("tool.pin", { run: () => {}, isEnabled: true, isChecked: false });
+    store.register("settings.grid", { run: () => {}, isEnabled: true, isChecked: false });
     const first = store.states();
-    store.register("tool.pin", { run: () => {}, isEnabled: true, isChecked: false });
+    store.register("settings.grid", { run: () => {}, isEnabled: true, isChecked: false });
     expect(listener).toHaveBeenCalledOnce();
     expect(store.states()).toBe(first);
-    store.register("tool.pin", { run: () => {}, isEnabled: true, isChecked: true });
+    store.register("settings.grid", { run: () => {}, isEnabled: true, isChecked: true });
     expect(listener).toHaveBeenCalledTimes(2);
-    expect(store.states()["tool.pin"]).toEqual({ isEnabled: true, isChecked: true });
+    expect(store.states()["settings.grid"]).toEqual({ isEnabled: true, isChecked: true });
   });
 });

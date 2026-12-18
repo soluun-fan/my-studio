@@ -9,10 +9,9 @@ export type StudioCommandId =
   | "pattern.cutSew" | "pattern.grading" | "pattern.measure" | "pattern.grainLine" | "pattern.importDxf"
   | "pattern.marker" | "select.all" | "select.none" | "piece.copy" | "piece.paste" | "piece.pasteMirror" | "piece.duplicate" | "piece.delete"
   // 3D garment
-  | "sim.toggle" | "tool.move" | "tool.pin" | "pins.remove" | "view.front" | "view.side" | "view.back"
+  | "sim.toggle" | "view.front" | "view.side" | "view.back"
   | "sim.quality" | "piece.freeze" | "piece.deactivate" | "piece.solidify" | "piece.strengthen" | "piece.hide" | "piece.layer"
-  | "tool.foldArrange" | "tool.tack" | "garment.measure" | "garment.ease" | "arrange.reset"
-  | "display.outlines" | "display.seams" | "display.stitches" | "display.internalLines" | "display.avatar" | "display.xray"
+  | "tool.foldArrange" | "garment.measure" | "garment.ease" | "arrange.reset"
   // avatar
   | "avatar.reset" | "avatar.form" | "avatar.body" | "avatar.fittingSuit" | "avatar.tapes"
   // materials
@@ -31,8 +30,5 @@ export type CommandState = { isEnabled: boolean; isChecked?: boolean };
 /** A command as a window registers it: what it does and its present state. */
 export type StudioCommand = CommandState & { run: () => void };
 
-/** A submenu of a menu, as CLO's 3D Garment › Display. */
-export type StudioSubmenuKey = "display";
-
-/** A menu entry: its command, its shortcut as shown (and pressed, for single keys), a rule above it and the submenu it is in. */
-export type StudioMenuEntry = { id: StudioCommandId; shortcut?: string; separatorBefore?: boolean; submenu?: StudioSubmenuKey };
+/** A menu entry: its command, its shortcut as shown (and pressed, for single keys), and a rule above it. */
+export type StudioMenuEntry = { id: StudioCommandId; shortcut?: string; separatorBefore?: boolean };

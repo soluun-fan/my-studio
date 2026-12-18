@@ -6,7 +6,7 @@ import { fabricNames } from "./fabricNames";
 
 export const studioText: Dictionary["studio"] = {
   construction: constructionText,
-  header: { back: "Нүүр", light: "Цайвар", dark: "Бараан", svg: "SVG татах (1:1)", view3d: "3D", viewPattern: "Эсгүүр", viewSplit: "Хоёулаа", showLibrary: "Сангийн самбар (зүүн)", showProperties: "Объект хөтөч ба шинж чанар (баруун)", fullScreen3d: "3D бүтэн дэлгэцээр", split: "3D ба 2D цонхны хооронд хуваагч" },
+  header: { back: "Нүүр", light: "Цайвар", dark: "Бараан", svg: "SVG татах (1:1)", view3d: "3D", viewPattern: "Эсгүүр", viewSplit: "Хоёулаа", showLibrary: "Сангийн самбар (зүүн)", showProperties: "Объект хөтөч ба шинж чанар (баруун)", split: "3D ба 2D цонхны хооронд хуваагч" },
   a11y: { patternPieces: "Оёдлын эсгүүрийн хэсгүүд: урд, ар, ханцуй, зах", tabs: "Студийн самбарууд", loading: "Ачаалж байна", viewMode: "Харагдац", menu: "Цэс", dragHem: "Захыг дээш доош чирж өөрчилнө: {name}" },
   menus: {
     view: "Харах",
@@ -91,11 +91,10 @@ export const studioText: Dictionary["studio"] = {
     hint: "Хэсэг дээр дарж сонгоно. Чирж эргүүлнэ.",
     selected: "Сонгосон:",
     wornUnder: "Доор нь", wornNothing: "Юу ч үгүй",
-    liveRefining: "Шууд урьдчилан харах. Нарийн хувилбар бэлэн болмогц солигдоно.", liveFree: "Үнэгүй горим: энэ хөтөч дээр унжуулсан. «Нарийн унжуулалт» серверээс илүү нарийныг гаргана.", liveStarting: "Хэсгүүдийг байрлуулж байна…", liveSewing: "Утаснууд хэсгүүдийг татаж нийлүүлж байна", liveHint: "Даавууг чирж татна. Хажууд нь чирж эргүүлнэ.",
+    liveRefining: "Шууд урьдчилан харах. Нарийн хувилбар бэлэн болмогц солигдоно.", liveFree: "Үнэгүй горим: энэ хөтөч дээр унжуулсан. «Нарийн унжуулалт» серверээс илүү нарийныг гаргана.", liveStarting: "Хэсгүүдийг байрлуулж байна…", liveSewing: "Утаснууд хэсгүүдийг татаж нийлүүлж байна", liveHint: "Симуляц явж байна. Чирж эргүүлнэ.",
     liveFailed: "Даавууг хөдөлгөж чадсангүй. Дахин оролдоно уу.",
     fitting: "Хувцсыг өмсгөж байна…", fittingFailed: "Хувцсыг өмсгөж чадсангүй.", retry: "Дахин оролдох",
-    front: "Урд", side: "Хажуу", back: "Ар", reset: "Буцаах",
-    pinHint: "Даавууг чирээд тавь: тэр газраа зүүгээр тогтоно." },
+    front: "Урд", side: "Хажуу", back: "Ар", reset: "Буцаах" },
   save: {
     saved: "Хадгалсан",
     savedHint: "Таны загвар энэ хөтөчид хадгалагдсан.",

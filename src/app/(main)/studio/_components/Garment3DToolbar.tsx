@@ -1,36 +1,27 @@
-import { Hand, Paperclip, Sparkles, Pin, PinOff, Play, RotateCcw, Ruler, Square, Table2, Maximize } from "lucide-react";
+import { Sparkles, Play, RotateCcw, Ruler, Square, Table2 } from "lucide-react";
 import ToolButton from "@/components/workspace/ToolButton";
 import ToolDivider from "@/components/workspace/ToolDivider";
 import { useDictionary } from "@/lib/i18n/useDictionary";
 import type { TapeMeasure } from "@/types/tape";
-import { fullScreen3d } from "../_features/fullScreen3d";
-import { tackTool } from "../_features/tackTool";
-import { useTackCommand } from "../_features/useTackCommand";
 import { useCommandStore } from "../_features/useCommandStore";
-import DisplayMenu from "./DisplayMenu";
 import WindowToolbar from "./WindowToolbar";
 
 type Garment3DToolbarProps = {
-  /** Live cloth is running; `isRunning` when the user started it (Simulate), so its cloth can be pulled and pinned. */
+  /** Live cloth is running; `isRunning` when the user started it (Simulate). */
   isLive: boolean;
   isRunning: boolean;
-  isPinning: boolean;
   onSimulate: () => void;
   onStop: () => void;
-  onPinning: (isPinning: boolean) => void;
-  onUnpin: () => void;
   /** Free mode (plan P4): the server drapes this garment finer, once asked. Left out when the server drapes anyway. */
   onFine?: () => void;
   /** The tape measure (D10): girths and lengths on the finished garment. */
   tape: Pick<TapeMeasure, "isOn" | "isAvailable" | "toggle">;
 };
 
-/** The 3D window's tools, as CLO's: simulate, then what the hand does to the cloth (pull it, or pin it), then remove pins; the tape measure, tack, the ease table and what the window shows (Display). */
+/** The 3D window's tools (owner, 2026-12-18: only what checks the fit): simulate, then the tape measure and the ease table. */
 export default function Garment3DToolbar(props: Garment3DToolbarProps) {
-  const { toolbar: t, menus, studio } = useDictionary();
+  const { toolbar: t, menus } = useDictionary();
   const store = useCommandStore();
-  const isTacking = useTackCommand(props.tape.isAvailable);
-  const hint = (label: string) => (props.isRunning ? label : `${label} · ${t.needsSimulate}`);
   return (
     <WindowToolbar title={t.window3d} label={t.tools3d}>
       <button type="button" onClick={props.isLive ? props.onStop : props.onSimulate} aria-pressed={props.isLive} aria-keyshortcuts="Space"
@@ -50,29 +41,11 @@ export default function Garment3DToolbar(props: Garment3DToolbarProps) {
         </ToolButton>
       )}
       <ToolDivider />
-      <ToolButton label={hint(t.move)} shortcut="Q" isActive={props.isRunning && !props.isPinning} disabled={!props.isRunning} onClick={() => props.onPinning(false)}>
-        <Hand className="size-4" aria-hidden />
-      </ToolButton>
-      <ToolButton label={hint(t.pin)} shortcut="W" isActive={props.isRunning && props.isPinning} disabled={!props.isRunning} onClick={() => props.onPinning(true)}>
-        <Pin className="size-4" aria-hidden />
-      </ToolButton>
-      <ToolButton label={t.unpin} disabled={!props.isRunning} onClick={props.onUnpin}>
-        <PinOff className="size-4" aria-hidden />
-      </ToolButton>
-      <ToolDivider />
       <ToolButton label={props.tape.isAvailable ? t.tape : t.tapeNeedsGarment} isActive={props.tape.isOn} disabled={!props.tape.isAvailable} onClick={props.tape.toggle}>
         <Ruler className="size-4" aria-hidden />
       </ToolButton>
-      <ToolButton label={props.tape.isAvailable ? t.tack : t.tapeNeedsGarment} isActive={isTacking} disabled={!props.tape.isAvailable} onClick={() => tackTool.setOn(!isTacking)}>
-        <Paperclip className="size-4" aria-hidden />
-      </ToolButton>
       <ToolButton label={menus.commands["garment.ease"]} onClick={() => store.run("garment.ease")}>
         <Table2 className="size-4" aria-hidden />
-      </ToolButton>
-      <ToolDivider />
-      <DisplayMenu />
-      <ToolButton label={studio.header.fullScreen3d} onClick={fullScreen3d}>
-        <Maximize className="size-4" aria-hidden />
       </ToolButton>
     </WindowToolbar>
   );

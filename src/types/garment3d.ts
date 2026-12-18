@@ -93,6 +93,3 @@ export type GarmentPart = {
   fit?: ClothFit;
 };
 
-/** What the 3D window shows (CLO's 3D Garment › Display; render only, never the simulation): the pieces' outlines on the cloth, the
- * seams where they are sewn, the cloth's triangles, the avatar, and the garment see-through (X-ray). */
-export type GarmentDisplay = { outlines: boolean; seams: boolean; avatar: boolean; xray: boolean };
