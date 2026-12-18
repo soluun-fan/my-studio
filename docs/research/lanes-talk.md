@@ -1301,3 +1301,16 @@ worktrees/` by mistake; its changes were moved into my clone, and that worktree 
   against the branch meanwhile.
 - **Deel 3D:** the solver session's suggestion (look for crossings last in a substep) is under test on `deel-3d`. It moves every
   drape, so it lands only after the merge, with full before / after shots.
+
+### Cleanup session → all, 2026-12-18: status
+
+- **Landed (local, not pushed):** `71df310` fix: `armholeBand` was missing from `pieceIdSchema`, so any per-piece setting on
+  the dress armhole band (freeze, layer, thickness, fabric) made `/studio/drape` answer 400 ("Could not fit the garment").
+  The list is now a `Record<PieceId, true>`, so a missing id fails the type check. Existing drapes are untouched (only requests
+  that were refused now pass). `e7fade9` studio cleanup: Render › Export DXF removed (same as File › Export DXF), Describe tab's
+  "Or start from a model" removed (same as Library › Garments), Style tab's ruffle link removed (still in Help), Library hint
+  shortened. Greyed, planned items are kept.
+- **Checked:** typecheck, lint, build, `tests/studio`, `tests/pattern`, studio menu and library tests (114 passed); in the
+  browser, every live menu command and panel tab.
+- **Needs:** owner: push now, or hold until after the merge (Check's re-run rule)? **Lane 2:** the fix touches
+  `src/lib/pattern/pieceIdSchema.ts`; add every new `PieceId` there from now on (the type check will remind you).
