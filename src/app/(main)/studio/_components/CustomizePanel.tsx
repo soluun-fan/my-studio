@@ -1,6 +1,5 @@
 import { useDictionary } from "@/lib/i18n/useDictionary";
 import type { GarmentKind, StyleOptions } from "@/types/pattern";
-import GarmentPicker from "./GarmentPicker";
 import PanelSection from "./PanelSection";
 import PillGroup from "./PillGroup";
 import DressStyleSection from "./DressStyleSection";
@@ -10,19 +9,15 @@ const DRESS_NECKLINES = ["crew", "vneck", "scoop", "square", "boat", "offShoulde
 
 type CustomizePanelProps = {
   kind: GarmentKind;
-  onKind: (value: GarmentKind) => void;
   style: StyleOptions;
   onChange: <K extends keyof StyleOptions>(key: K, value: StyleOptions[K]) => void;
 };
 
-export default function CustomizePanel({ kind, onKind, style, onChange }: CustomizePanelProps) {
+export default function CustomizePanel({ kind, style, onChange }: CustomizePanelProps) {
   const { customize: t, fitNames, necklineNames, measure } = useDictionary().studio;
 
   return (
     <>
-      <PanelSection title={t.garment}>
-        <GarmentPicker value={kind} onChange={onKind} />
-      </PanelSection>
       <PanelSection title={t.fit}>
         <PillGroup
           value={style.fit}

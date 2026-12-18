@@ -51,6 +51,8 @@ The engine has automated tests in `tests/drape`, `tests/garment` and `tests/clot
 - **Pattern:** `src/lib/pattern/` drafts the flat pattern from `GarmentSpec`; `src/lib/dress/` remains the separate Aldrich engine.
   Outline corners dragged in 2D (Edit, Z) are `spec.pointMoves`, offsets applied after drafting (`editedPattern`), so 2D and 3D share them.
 - **Studio:** `StudioWorkspace` composes hooks under `studio/_features/`, the pattern canvas and garment viewer. UI is in `_components/`.
+  Left column tabs (owner, 2026-12-18): Library, Style, Size, Avatar, Sewing. No Describe tab (a `?prompt=` link still opens its
+  garment) and no garment picker on Style: the garment is chosen in the Library.
 - **3D pipeline:** `designGarment` → `cutGarment` → `arrangePieces` → `sewOnMannequin` → `clothOf` → `settleGarment` → `refineDrape` (10 mm) → `drapedParts`.
   Tee, dress, skirt and trousers share the same solver. External seams weld; internal dart stitches retain the folded intake.
 - **Stage 3:** `construction.ts` describes internal darts, signed folds and band stays; unequal seams match arc fractions.
@@ -59,7 +61,9 @@ The engine has automated tests in `tests/drape`, `tests/garment` and `tests/clot
   `solveBandContact` alternates stay and body constraints; never lock body-contact vertices for the grain stretch limit.
   That experiment diverged beside the ruffle band. `hashTriangles` now rejects nonfinite or excessively large triangles promptly.
 - **Mannequin:** `buildMannequin` and `clothFormOf` use the same fitted body surface for display and collision. A body's
-  heads and hair (`drawnHeads`, `headHair`; four looks) are drawn only: cloth never meets them. The avatar has its own
+  head is drawn only, as a gloss-black showroom egg (`MANNEQUIN_GLOSS`; the face and hair in `drawnHeads`/`headHair` are no
+  longer shown): cloth never meets it. The Avatar tab has no look or pose choice (owner, 2026-12-18); a saved pose still drapes
+  and Reset puts it back to standing. The avatar has its own
   size and cm detail measurements (`MannequinSettings.girths`/`details`, `measureDetails`, Avatar tab, D-42), apart from the
   garment's Size tab.
 - **Server simulation:** `getDrapedGarment` → `DrapeWorkerPool` → `drapeWorker`; the browser receives finished and flat geometry.

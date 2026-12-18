@@ -1,14 +1,13 @@
-import { LibraryBig, PersonStanding, Ruler, Scissors, Shirt, Sparkles } from "lucide-react";
+import { LibraryBig, PersonStanding, Ruler, Scissors, Shirt } from "lucide-react";
 import { useDictionary } from "@/lib/i18n/useDictionary";
 
-export type SidebarTab = "library" | "describe" | "customize" | "measure" | "avatar" | "sewing";
+export type SidebarTab = "library" | "customize" | "measure" | "avatar" | "sewing";
 
 const TABS = [
   { id: "library", icon: LibraryBig },
   { id: "customize", icon: Shirt },
   { id: "measure", icon: Ruler },
   { id: "avatar", icon: PersonStanding },
-  { id: "describe", icon: Sparkles },
   { id: "sewing", icon: Scissors },
 ] as const;
 
@@ -18,7 +17,7 @@ export default function SidebarTabs({ active, onSelect }: SidebarTabsProps) {
   const dictionary = useDictionary(), { tabs: t, a11y } = dictionary.studio;
 
   return (
-    <nav role="tablist" aria-label={a11y.tabs} className="grid shrink-0 grid-cols-6 border-b border-line max-md:sticky max-md:top-[calc(env(safe-area-inset-top)+var(--stage-h))] max-md:z-20 max-md:auto-cols-[minmax(3.5rem,1fr)] max-md:grid-flow-col max-md:grid-cols-none max-md:overflow-x-auto max-md:bg-surface">
+    <nav role="tablist" aria-label={a11y.tabs} className="grid shrink-0 grid-cols-5 border-b border-line max-md:sticky max-md:top-[calc(env(safe-area-inset-top)+var(--stage-h))] max-md:z-20 max-md:auto-cols-[minmax(3.5rem,1fr)] max-md:grid-flow-col max-md:grid-cols-none max-md:overflow-x-auto max-md:bg-surface">
       {TABS.map(({ id, icon: Icon }) => {
         const isActive = id === active;
         return (

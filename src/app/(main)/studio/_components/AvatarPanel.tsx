@@ -2,7 +2,7 @@ import { RotateCcw } from "lucide-react";
 import { useId } from "react";
 import { AVATAR_DETAIL_RANGES } from "@/lib/body/avatarDetailRanges";
 import { useDictionary } from "@/lib/i18n/useDictionary";
-import type { AvatarDetail, AvatarGirths, MannequinLook, MannequinSettings } from "@/types/garment3d";
+import type { AvatarDetail, AvatarGirths, MannequinSettings } from "@/types/garment3d";
 import type { GarmentSpec } from "@/types/pattern";
 import { useAvatarMeasures } from "../_features/useAvatarMeasures";
 import AvatarBodyControls from "./AvatarBodyControls";
@@ -17,9 +17,7 @@ type AvatarPanelProps = {
   needsLegs: boolean;
   mannequin: MannequinSettings;
   girths: AvatarGirths;
-  look: MannequinLook;
   onChange: (change: Partial<MannequinSettings>) => void;
-  onLook: (look: MannequinLook) => void;
   onReset: () => void;
 };
 
@@ -27,7 +25,7 @@ type AvatarPanelProps = {
  * The avatar editor, as CLO's: what the mannequin is and how it stands, its own height and girths, and detail measurements in cm that
  * follow the body's usual shape until set. Never touches the pattern.
  */
-export default function AvatarPanel({ spec, needsLegs, mannequin, girths, look, onChange, onLook, onReset }: AvatarPanelProps) {
+export default function AvatarPanel({ spec, needsLegs, mannequin, girths, onChange, onReset }: AvatarPanelProps) {
   const id = useId();
   const { avatar: t } = useDictionary();
   const reading = useAvatarMeasures(spec, mannequin);
@@ -37,7 +35,7 @@ export default function AvatarPanel({ spec, needsLegs, mannequin, girths, look, 
   return (
     <>
       <PanelSection title={t.title} hint={t.hint}>
-        <MannequinDisplayControls needsLegs={needsLegs} mannequin={mannequin} look={look} onChange={onChange} onLook={onLook} />
+        <MannequinDisplayControls needsLegs={needsLegs} mannequin={mannequin} onChange={onChange} />
         <div className="mt-4"><PropertyRangeField label={t.friction} value={mannequin.friction ?? 1} min={0.25} max={3} step={0.05} unit="×" isEdited={mannequin.friction !== undefined}
           onChange={(friction) => onChange({ friction: friction === 1 ? undefined : friction })} />
           <p className="mt-1 text-[11px] leading-relaxed text-ink-3">{t.frictionHint}</p></div>

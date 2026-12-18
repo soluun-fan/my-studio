@@ -1,16 +1,15 @@
 import type { FabricDye, FabricId } from "@/types/fabric";
 import type { Colourways } from "@/types/colourways";
-import type { AvatarGirths, MannequinLook, MannequinSettings } from "@/types/garment3d";
+import type { AvatarGirths, MannequinSettings } from "@/types/garment3d";
 import { useState } from "react";
 import { garmentKind } from "@/lib/pattern/garmentKind";
 import type { LibraryItem } from "../_features/libraryItemSchema";
 import type { ProjectFile } from "../_features/projectFileSchema";
-import type { GarmentSpec, GarmentKind, MeasurementKey, PromptTag, SewingStep, StyleOptions, Wearer, YardageEstimate } from "@/types/pattern";
+import type { GarmentSpec, MeasurementKey, SewingStep, StyleOptions, Wearer, YardageEstimate } from "@/types/pattern";
 import AvatarPanel from "./AvatarPanel";
 import CustomizePanel from "./CustomizePanel";
 import LibraryPanel from "./LibraryPanel";
 import MeasurePanel from "./MeasurePanel";
-import PromptAnalyzer from "./PromptAnalyzer";
 import SewingPanel from "./SewingPanel";
 import SidebarTabs, { type SidebarTab } from "./SidebarTabs";
 
@@ -22,17 +21,7 @@ type StudioSidebarProps = {
   colourways: Colourways;
   material: FabricId;
   mannequin: MannequinSettings;
-  look: MannequinLook;
-  analyzer: {
-    prompt: string;
-    tags: PromptTag[];
-    isAnalyzing: boolean;
-    setPrompt: (value: string) => void;
-    analyze: () => void;
-    applyPreset: (spec: GarmentSpec, prompt: string) => void;
-  };
   wearer: Wearer | null;
-  onKind: (garment: GarmentKind) => void;
   onMeasurement: (key: MeasurementKey, value: number) => void;
   onOpenMeasureDialog: () => void;
   onStyle: <K extends keyof StyleOptions>(key: K, value: StyleOptions[K]) => void;
@@ -41,7 +30,6 @@ type StudioSidebarProps = {
   onMannequin: (change: Partial<MannequinSettings>) => void;
   onResetAvatar: () => void;
   onSizeToAvatar: (girths: AvatarGirths) => void;
-  onLook: (look: MannequinLook) => void;
   library: { recent: ProjectFile[]; load: (item: LibraryItem) => void };
   /** The Objects + Property Editor panel: beside the windows from md up, under the Library tab on phones. */
   fabricPanel: React.ReactNode;
@@ -50,7 +38,7 @@ type StudioSidebarProps = {
 };
 
 export default function StudioSidebar(props: StudioSidebarProps) {
-  const { spec, analyzer } = props;
+  const { spec } = props;
   const kind = garmentKind(spec);
   const { girths = { bust: spec.measurements.chest, waist: spec.measurements.waist, hip: spec.measurements.hip } } = props.mannequin;
   const { chest, waist, hip } = spec.measurements;
@@ -64,20 +52,11 @@ export default function StudioSidebar(props: StudioSidebarProps) {
       <div role="tabpanel" className="lg:flex-1 lg:overflow-y-auto">
         {tab === "library" && <LibraryPanel spec={spec} mannequin={props.mannequin} dye={props.dye} library={props.library} projectActions={props.projectActions} />}
         {tab === "library" && <div className="md:hidden">{props.fabricPanel}</div>}
-        {tab === "describe" && (
-          <PromptAnalyzer
-            prompt={analyzer.prompt}
-            tags={analyzer.tags}
-            isAnalyzing={analyzer.isAnalyzing}
-            onPromptChange={analyzer.setPrompt}
-            onAnalyze={analyzer.analyze}
-          />
-        )}
         {tab === "customize" && (
-          <CustomizePanel kind={kind} onKind={props.onKind} style={spec.style} onChange={props.onStyle} />
+          <CustomizePanel kind={kind} style={spec.style} onChange={props.onStyle} />
         )}
         {tab === "measure" && <MeasurePanel kind={kind} measurements={spec.measurements} wearer={props.wearer} onChange={props.onMeasurement} onOpenDialog={props.onOpenMeasureDialog} onSizeToAvatar={fitsAvatar ? undefined : () => props.onSizeToAvatar(girths)} />}
-        {tab === "avatar" && <AvatarPanel spec={spec} needsLegs={kind === "pants"} mannequin={props.mannequin} girths={girths} look={props.look} onChange={props.onMannequin} onLook={props.onLook} onReset={props.onResetAvatar} />}
+        {tab === "avatar" && <AvatarPanel spec={spec} needsLegs={kind === "pants"} mannequin={props.mannequin} girths={girths} onChange={props.onMannequin} onReset={props.onResetAvatar} />}
         {tab === "sewing" && <SewingPanel kind={kind} steps={props.steps} yardage={props.yardage} />}
       </div>
     </aside>

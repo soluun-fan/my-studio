@@ -2,13 +2,12 @@
 
 import { STYLE_PRESETS } from "@/lib/constants";
 import type { MannequinSettings } from "@/types/garment3d";
-import type { Dictionary } from "@/types/i18n";
 import type { GarmentKind, GarmentSpec } from "@/types/pattern";
 import type { LibraryItem } from "./libraryItemSchema";
 import type { ProjectFile } from "./projectFileSchema";
 
 type LibraryTargets = {
-  setKind: (kind: GarmentKind) => void; applyPreset: (spec: GarmentSpec, prompt: string) => void; presets: Dictionary["studio"]["presets"];
+  setKind: (kind: GarmentKind) => void; applyPreset: (spec: GarmentSpec) => void;
   changeMannequin: (change: Partial<MannequinSettings>) => void;
   recent: ProjectFile[]; openRecent: (project: ProjectFile) => void;
 };
@@ -22,7 +21,7 @@ export function useLibraryLoader(targets: LibraryTargets) {
     if (item.type === "garment") return targets.setKind(item.garment);
     if (item.type === "preset") {
       const preset = STYLE_PRESETS.find((candidate) => candidate.slug === item.slug);
-      if (preset) targets.applyPreset(preset.spec, targets.presets[preset.slug].prompt);
+      if (preset) targets.applyPreset(preset.spec);
       return;
     }
     if (item.type === "avatar") return targets.changeMannequin({ kind: item.body, gender: item.gender });

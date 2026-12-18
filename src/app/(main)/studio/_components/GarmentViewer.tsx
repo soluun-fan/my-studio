@@ -9,7 +9,7 @@ import { NeutralToneMapping } from "three";
 import { FABRIC_PRESETS } from "@/lib/cloth/fabricPresets";
 import { VIEWER } from "@/lib/constants";
 import type { DrapedGarment, DrapeRequest, PieceFabrics } from "@/types/drape";
-import type { CameraView, FitMap, FitReading, MannequinLook, MannequinSettings } from "@/types/garment3d";
+import type { CameraView, FitMap, FitReading, MannequinSettings } from "@/types/garment3d";
 import type { MannequinMesh } from "@/types/mannequin"; import type { GarmentSpec } from "@/types/pattern"; import type { TapeMeasure } from "@/types/tape";
 import { cameraPosition } from "../_features/cameraPosition";
 import { handlesFirst } from "../_features/handlesFirst";
@@ -39,7 +39,6 @@ type GarmentViewerProps = {
   pieceFabrics?: PieceFabrics; pieceColours: Partial<Record<FabricId, string>>;
   /** Each fabric's look set by hand in the Property Editor (render only). */
   fabricLooks: FabricLooks;
-  look: MannequinLook;
   dye: FabricDye;
   material: FabricId;
   view: CameraView; viewRequest: number;
@@ -60,7 +59,7 @@ export default function GarmentViewer(props: GarmentViewerProps) {
   const { spec, body } = live?.request ?? scene;
   // With garments underneath, all are on the mannequin they need (trousers need legs), and framed together.
   const worn = sceneWearer(scene);
-  const { display, kind, gender, pose, height, armPose } = live?.request.wearer.mannequin ?? worn.mannequin;
+  const { display, kind, pose, height, armPose } = live?.request.wearer.mannequin ?? worn.mannequin;
   // Arms posed by hand may reach past the garment: the camera takes them in.
   const frame = useViewerFrame(spec, live ? undefined : worn.below, kind, armPose && body ? body.arms : null);
   // Drawn while the server drapes the first garment, not after it.
@@ -86,7 +85,7 @@ export default function GarmentViewer(props: GarmentViewerProps) {
         {/* The tightness map must show its own colours only. */}
         {!props.fitMap && <DepthShading />}
 
-      {body && display !== "none" && <MannequinModel key={live ? "live" : "still"} mesh={body} live={live} gender={gender} look={props.look} />}
+      {body && display !== "none" && <MannequinModel key={live ? "live" : "still"} mesh={body} live={live} />}
       {live && cloth && rib && <LiveGarment link={live} cloth={cloth} rib={rib} pieceTextures={pieceTextures} looks={props.fabricLooks} isTightnessShown={props.fitMap !== null} />}
       {!live && garment && cloth && rib && (
         <GarmentModel garment={garment} cloth={cloth} rib={rib} pieceTextures={pieceTextures} looks={props.fabricLooks}

@@ -10,7 +10,7 @@ import type { PieceFabrics, UnderKind } from "@/types/drape";
 import type { OutfitGarment } from "@/types/outfit";
 import type { PieceContacts } from "@/types/layers";
 import { useDictionary } from "@/lib/i18n/useDictionary";
-import type { FitMap, FitReading, MannequinLook, MannequinSettings } from "@/types/garment3d";
+import type { FitMap, FitReading, MannequinSettings } from "@/types/garment3d";
 import type { GarmentSpec } from "@/types/pattern";
 import { useCameraView } from "../_features/useCameraView";
 import { useStudioDrape } from "../_features/useStudioDrape";
@@ -36,7 +36,6 @@ type GarmentPanelProps = {
   pieceColours?: Partial<Record<FabricId, string>>;
   /** Each fabric's look set by hand (render only). */ fabricLooks?: FabricLooks;
   mannequin: MannequinSettings;
-  look?: MannequinLook;
   construction?: "ruffle";
   selection: { selectedPiece: ClothPieceId | null; selectedPieces: ClothPieceId[]; clickGarmentPiece: (piece: ClothPieceId, isAdding: boolean) => void };
   /** Garments worn under this one (D12), innermost first; while there are any, the old "Underneath" pick is off. */ outfit?: OutfitGarment[]; pieceFlags?: import("@/types/pieceFlags").PieceFlags;
@@ -44,7 +43,7 @@ type GarmentPanelProps = {
 
 /** Without other fabrics nothing has a colour of its own; without changes every fabric looks as its preset. */
 const NONE = {};
-export default function GarmentPanel({ spec, dye, material, mannequin, look = "sculpted", selection, construction, tuning, pieceFabrics, pieceContacts, pieceColours = NONE, fabricLooks = NONE, outfit, pieceFlags }: GarmentPanelProps) {
+export default function GarmentPanel({ spec, dye, material, mannequin, selection, construction, tuning, pieceFabrics, pieceContacts, pieceColours = NONE, fabricLooks = NONE, outfit, pieceFlags }: GarmentPanelProps) {
   const t = useDictionary();
   const camera = useCameraView();
   const [underKind, setUnderKind] = useState<UnderKind | null>(null);
@@ -78,7 +77,7 @@ export default function GarmentPanel({ spec, dye, material, mannequin, look = "s
           tape={tape}
           pieceFabrics={pieceFabrics} pieceColours={pieceColours}
           fabricLooks={fabricLooks}
-          look={look} material={material} dye={dye}
+          material={material} dye={dye}
           view={camera.view}
           viewRequest={camera.request}
           fitMap={fitMap}

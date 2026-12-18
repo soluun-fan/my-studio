@@ -21,11 +21,6 @@ export type MannequinKind = "form" | "body";
 export type MannequinGender = "female" | "male";
 /** The figure the garment is fitted on: it shapes the body the cloth drapes over. */
 export type Figure = { kind: MannequinKind; gender: MannequinGender };
-/**
- * What a whole body looks like: a showroom mannequin in gloss black or a shop mannequin, both with a plain egg for a head; a white
- * sculpture or polished metal with a person's own face; or a person with skin and hair. Cloth falls the same on all of them.
- */
-export type MannequinLook = "gloss" | "shop" | "sculpted" | "chrome" | "natural";
 /** The avatar's own girths (cm), apart from any garment's size. */
 export type AvatarGirths = { bust: number; waist: number; hip: number };
 /**
