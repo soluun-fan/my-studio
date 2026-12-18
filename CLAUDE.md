@@ -7,6 +7,23 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+## The goal (owner, 2026-12-18)
+
+**Uran produces a sewing pattern that can be cut and sewn.** Everything in the studio must serve that. Before adding or
+keeping any menu item, toolbar button, tab or panel section, classify it:
+
+| Class | What belongs | Rule |
+| --- | --- | --- |
+| **Core** | Makes, edits or exports the pattern: drafting, 2D tools, size, style, seam allowance, marker, SVG/DXF/PDF export, project files, photo/describe input, sewing steps, fabric needed | Keep and polish |
+| **Fit check** | Shows whether the pattern fits before cutting: simulate, sewing, avatar and its size, tape measure, ease table, fit map, basic fabrics and their physics (Property Editor) | Keep, lean |
+| **Cut** | Poses, rendered pictures/video, 3D file export (GLB/OBJ), colourways, fabric colour/print/look, graphics, 3D pen, demos, decorative extras, duplicate controls | Do not build; remove if found |
+
+Test for anything new: *does it change, check or export the pattern a person will cut?* If not, it is Cut. One control per
+job: a second control doing the same job is Cut, except a command offered in both its menu and its window toolbar (and
+Undo/Redo, standard in both Edit and the top bar). The cut on 2026-12-18 kept the engine code that only rendering or
+saved projects still read (arm poses in the drape, colourway and fabric-look state in the project file, `lib/flatten`,
+the `construction` request field), so old projects still open.
+
 Uran: a parametric sewing-pattern studio with a 2D pattern canvas and a shared 3D garment engine.
 
 Stack: Next.js 16 (App Router, Turbopack) · React 19 · TypeScript · Tailwind v4 · zod · three.js via
@@ -37,7 +54,7 @@ The engine has automated tests in `tests/drape`, `tests/garment` and `tests/clot
   Tee, dress, skirt and trousers share the same solver. External seams weld; internal dart stitches retain the folded intake.
 - **Stage 3:** `construction.ts` describes internal darts, signed folds and band stays; unequal seams match arc fractions.
   `/studio?construction=ruffle` demonstrates real front/back panels, four darts, flared sleeves, a stayed band and gathered strip.
-  Help › Construction study links to it. It is a construction study, not a fit-validated or exportable pattern.
+  Only the home page links to it (no studio menu). It is a construction study, not a fit-validated or exportable pattern.
   `solveBandContact` alternates stay and body constraints; never lock body-contact vertices for the grain stretch limit.
   That experiment diverged beside the ruffle band. `hashTriangles` now rejects nonfinite or excessively large triangles promptly.
 - **Mannequin:** `buildMannequin` and `clothFormOf` use the same fitted body surface for display and collision. A body's
@@ -45,7 +62,7 @@ The engine has automated tests in `tests/drape`, `tests/garment` and `tests/clot
   size and cm detail measurements (`MannequinSettings.girths`/`details`, `measureDetails`, Avatar tab, D-42), apart from the
   garment's Size tab.
 - **Server simulation:** `getDrapedGarment` → `DrapeWorkerPool` → `drapeWorker`; the browser receives finished and flat geometry.
-  The separate-pieces view interpolates those shapes; it is not live sewing playback.
+  The flat shapes are kept for the Tack tool (`tackPointOf`); there is no separate-pieces view.
 - **Live cloth (Simulate button):** the same solver in a browser worker, coarser: `useLiveCloth` → `LiveClothLink` → `liveClothWorker` →
   `LiveCloth`. Server and browser share `layOutGarment`, `sewingSteps` and `prepareFall`: change those, never one side only. `ClothHand`
   is the dragging hand. Stopping returns to the server's garment, which stays the one to judge.

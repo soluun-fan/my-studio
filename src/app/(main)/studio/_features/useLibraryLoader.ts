@@ -1,7 +1,6 @@
 "use client";
 
 import { STYLE_PRESETS } from "@/lib/constants";
-import type { FabricId } from "@/types/fabric";
 import type { MannequinSettings } from "@/types/garment3d";
 import type { Dictionary } from "@/types/i18n";
 import type { GarmentKind, GarmentSpec } from "@/types/pattern";
@@ -10,13 +9,13 @@ import type { ProjectFile } from "./projectFileSchema";
 
 type LibraryTargets = {
   setKind: (kind: GarmentKind) => void; applyPreset: (spec: GarmentSpec, prompt: string) => void; presets: Dictionary["studio"]["presets"];
-  changeMannequin: (change: Partial<MannequinSettings>) => void; setMaterial: (fabric: FabricId) => void;
+  changeMannequin: (change: Partial<MannequinSettings>) => void;
   recent: ProjectFile[]; openRecent: (project: ProjectFile) => void;
 };
 
 /**
  * Loads a Library item into the studio, as double-clicking or dropping it in CLO does: a garment or model replaces the design, an
- * avatar or pose changes the mannequin, a fabric becomes the garment's, a project opens. Each is one undoable step.
+ * avatar changes the mannequin, a project opens. Each is one undoable step.
  */
 export function useLibraryLoader(targets: LibraryTargets) {
   const load = (item: LibraryItem) => {
@@ -27,8 +26,6 @@ export function useLibraryLoader(targets: LibraryTargets) {
       return;
     }
     if (item.type === "avatar") return targets.changeMannequin({ kind: item.body, gender: item.gender });
-    if (item.type === "pose") return targets.changeMannequin({ pose: item.pose });
-    if (item.type === "fabric") return targets.setMaterial(item.fabric);
     const project = targets.recent.find((candidate) => candidate.name === item.name);
     if (project) targets.openRecent(project);
   };

@@ -27,7 +27,7 @@ export default function LivePartMesh({ link, part, fabric, textures, textureScal
       <mesh geometry={geometry} frustumCulled={false} castShadow receiveShadow onPointerDown={(event) => onGrab(event, part.first)} onPointerOver={point("grab")} onPointerOut={point("")}>
         {isTightnessShown ? <TightnessMaterial /> : <ClothMaterial fabric={fabric} textures={textures} textureScale={textureScale} isBand={part.finish === "band"} />}
       </mesh>
-      <ClothDisplayLines geometry={geometry} hex={textures.hex} />
+      <ClothDisplayLines geometry={geometry} />
     </>
   );
 }

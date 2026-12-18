@@ -20,7 +20,6 @@ import { markerText as mnMarker } from "./mn/markerText";
 import { menuText as enMenus } from "./en/menuText";
 import { menuText as mnMenus } from "./mn/menuText";
 import { photoText as enPhoto } from "./en/photoText";
-import { posingText as enPosing } from "./en/posingText";
 import { projectText as enProject } from "./en/projectText";
 import { projectText as mnProject } from "./mn/projectText";
 import { propertiesText as enProperties } from "./en/propertiesText";
@@ -34,20 +33,17 @@ import { segmentText as enSegments } from "./en/segmentText";
 import { segmentText as mnSegments } from "./mn/segmentText";
 import { drawingText as enDrawing } from "./en/drawingText";
 import { drawingText as mnDrawing } from "./mn/drawingText";
-import { penText as enPen } from "./en/penText";
 import { outfitText as enOutfit } from "./en/outfitText";
 import { browserText as enBrowser } from "./en/browserText";
 import { selectionText as enSelection } from "./en/selectionText";
 import { selectionText as mnSelection } from "./mn/selectionText";
 import { browserText as mnBrowser } from "./mn/browserText";
 import { outfitText as mnOutfit } from "./mn/outfitText";
-import { penText as mnPen } from "./mn/penText";
 import { wizardText as enWizard } from "./en/wizardText";
 import { workbenchText as enWorkbench } from "./en/workbenchText";
 import { dressText as mnDress } from "./mn/dressText";
 import { homeText as mnHome } from "./mn/homeText";
 import { photoText as mnPhoto } from "./mn/photoText";
-import { posingText as mnPosing } from "./mn/posingText";
 import { propertiesText as mnProperties } from "./mn/propertiesText";
 import { patternText as mnPattern } from "./mn/patternText";
 import { sewingText as mnSewing } from "./mn/sewingText";
@@ -57,6 +53,6 @@ import { wizardText as mnWizard } from "./mn/wizardText";
 import { workbenchText as mnWorkbench } from "./mn/workbenchText";
 
 export function getDictionary(locale: Locale): Dictionary {
-  if (locale === "en") return { home: enHome, studio: enStudio, studio3d: enStudio3d, avatar: enAvatar, sewing: enSewing, pattern: enPattern, wizard: enWizard, photo: enPhoto, dress: enDress, workbench: enWorkbench, properties: enProperties, toolbar: enToolbar, posing: enPosing, history: enHistory, project: enProject, menus: enMenus, library: enLibrary, fabricKit: enFabricKit, segments: enSegments, drawing: enDrawing, pen: enPen, outfit: enOutfit, browser: enBrowser, selection: enSelection, marker: enMarker, account: enAccount, trims: enTrims, buttons: enButtons };
-  return { home: mnHome, studio: mnStudio, studio3d: mnStudio3d, avatar: mnAvatar, sewing: mnSewing, pattern: mnPattern, wizard: mnWizard, photo: mnPhoto, dress: mnDress, workbench: mnWorkbench, properties: mnProperties, toolbar: mnToolbar, posing: mnPosing, history: mnHistory, project: mnProject, menus: mnMenus, library: mnLibrary, fabricKit: mnFabricKit, segments: mnSegments, drawing: mnDrawing, pen: mnPen, outfit: mnOutfit, browser: mnBrowser, selection: mnSelection, marker: mnMarker, account: mnAccount, trims: mnTrims, buttons: mnButtons };
+  if (locale === "en") return { home: enHome, studio: enStudio, studio3d: enStudio3d, avatar: enAvatar, sewing: enSewing, pattern: enPattern, wizard: enWizard, photo: enPhoto, dress: enDress, workbench: enWorkbench, properties: enProperties, toolbar: enToolbar, history: enHistory, project: enProject, menus: enMenus, library: enLibrary, fabricKit: enFabricKit, segments: enSegments, drawing: enDrawing, outfit: enOutfit, browser: enBrowser, selection: enSelection, marker: enMarker, account: enAccount, trims: enTrims, buttons: enButtons };
+  return { home: mnHome, studio: mnStudio, studio3d: mnStudio3d, avatar: mnAvatar, sewing: mnSewing, pattern: mnPattern, wizard: mnWizard, photo: mnPhoto, dress: mnDress, workbench: mnWorkbench, properties: mnProperties, toolbar: mnToolbar, history: mnHistory, project: mnProject, menus: mnMenus, library: mnLibrary, fabricKit: mnFabricKit, segments: mnSegments, drawing: mnDrawing, outfit: mnOutfit, browser: mnBrowser, selection: mnSelection, marker: mnMarker, account: mnAccount, trims: mnTrims, buttons: mnButtons };
 }

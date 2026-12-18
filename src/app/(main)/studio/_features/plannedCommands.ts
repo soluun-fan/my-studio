@@ -9,15 +9,13 @@ export const PLANNED_COMMANDS: ReadonlySet<StudioCommandId> = new Set<StudioComm
   "tool.internalLine", "tool.dart", "tool.notch", "pattern.seamAllowance", "pattern.symmetric", "pattern.slashSpread",
   "pattern.pleats", "pattern.cutSew", "pattern.grainLine", "pattern.grading", "pattern.measure", "pattern.importDxf",
   // 3D Garment
-  "sim.quality", "tool.foldArrange", "arrange.reset", "piece.strengthen", "piece.hide",
+  "sim.quality", "tool.foldArrange", "display.stitches", "display.internalLines", "arrange.reset", "piece.strengthen", "piece.hide",
   // Avatar
-  "avatar.legPose", "avatar.savePose", "avatar.tapes", "avatar.fittingSuit",
+  "avatar.tapes", "avatar.fittingSuit",
   // Materials
-  "fabric.custom", "fabric.upload", "fabric.graphic",
+  "fabric.custom",
   // Sewing
   "sew.multi", "sew.check", "sew.show",
-  // Render
-  "render.still", "export.techPack",
-  // Animation
-  "anim.timeline", "anim.record", "anim.play",
+  // Export
+  "export.techPack",
 ]);

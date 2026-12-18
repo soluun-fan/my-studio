@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { Moon, Printer, Sun } from "lucide-react";
+import { Moon, Sun } from "lucide-react";
 import BrandLogo from "@/components/layout/BrandLogo";
 import AccountButton from "@/components/auth/AccountButton";
 import LanguageSwitch from "@/components/i18n/LanguageSwitch";
@@ -95,12 +95,6 @@ export default function StudioHeader(props: StudioHeaderProps) {
           {props.isDark ? <Sun className="size-4" aria-hidden /> : <Moon className="size-4" aria-hidden />}
         </ToolButton>
       </span>
-      {onPrint && (
-        <button type="button" onClick={onPrint} aria-label={t.print} className="flex h-7 items-center max-md:hidden gap-1.5 rounded-md bg-accent px-3 text-[12px] font-semibold text-accent-ink hover:brightness-110">
-          <Printer className="size-3.5" aria-hidden />
-          <span className="hidden 2xl:inline">{t.print}</span>
-        </button>
-      )}
       <StudioMoreMenu viewMode={layout.viewMode} onViewMode={layout.setViewMode} isDark={props.isDark} onToggleTheme={props.onToggleTheme} onDownloadSvg={props.onDownloadSvg} onPrint={onPrint} />
       <LanguageSwitch locale={props.locale} />
       <AccountButton label={dictionary.account.signIn} className="flex h-7 items-center rounded-md px-2.5 text-[12px] font-medium text-ink-2 transition hover:bg-surface-2 hover:text-ink" />

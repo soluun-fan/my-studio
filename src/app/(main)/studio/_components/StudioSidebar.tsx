@@ -60,7 +60,7 @@ export default function StudioSidebar(props: StudioSidebarProps) {
     <aside className="flex flex-col border-line bg-surface lg:min-h-0 lg:border-r">
       <SidebarTabs active={tab} onSelect={setTab} />
       <div role="tabpanel" className="lg:flex-1 lg:overflow-y-auto">
-        {tab === "library" && <LibraryPanel spec={spec} material={props.material} mannequin={props.mannequin} dye={props.dye} library={props.library} />}
+        {tab === "library" && <LibraryPanel spec={spec} mannequin={props.mannequin} dye={props.dye} library={props.library} />}
         {tab === "library" && <div className="md:hidden">{props.fabricPanel}</div>}
         {tab === "describe" && (
           <PromptAnalyzer
@@ -72,7 +72,7 @@ export default function StudioSidebar(props: StudioSidebarProps) {
           />
         )}
         {tab === "customize" && (
-          <CustomizePanel kind={kind} onKind={props.onKind} material={props.material} onMaterial={props.onMaterial} style={spec.style} dye={props.dye} colourways={props.colourways} onChange={props.onStyle} onDye={props.onDye} />
+          <CustomizePanel kind={kind} onKind={props.onKind} style={spec.style} onChange={props.onStyle} />
         )}
         {tab === "measure" && <MeasurePanel kind={kind} measurements={spec.measurements} wearer={props.wearer} onChange={props.onMeasurement} onOpenDialog={props.onOpenMeasureDialog} onSizeToAvatar={fitsAvatar ? undefined : () => props.onSizeToAvatar(girths)} />}
         {tab === "avatar" && <AvatarPanel spec={spec} needsLegs={kind === "pants"} mannequin={props.mannequin} girths={girths} look={props.look} onChange={props.onMannequin} onLook={props.onLook} onReset={props.onResetAvatar} />}

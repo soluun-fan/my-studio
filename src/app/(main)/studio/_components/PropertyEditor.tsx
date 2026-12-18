@@ -4,8 +4,7 @@ import { FABRIC_PRESETS } from "@/lib/cloth/fabricPresets";
 import { FABRIC_TUNING_RANGES } from "@/lib/cloth/fabricTuningRanges";
 import { useDictionary } from "@/lib/i18n/useDictionary";
 import type { PieceFabrics } from "@/types/drape";
-import { fabricLookOfPreset } from "@/lib/cloth/fabricLookOfPreset";
-import type { FabricDye, FabricId, FabricLook, FabricLooks, FabricPhysics, FabricTuning } from "@/types/fabric";
+import type { FabricDye, FabricId, FabricPhysics, FabricTuning } from "@/types/fabric";
 import type { GarmentSpec, PieceId } from "@/types/pattern";
 import type { MannequinSettings } from "@/types/garment3d";
 import { usePieceEdgeNames } from "../_features/usePieceEdgeNames";
@@ -18,19 +17,16 @@ import ObjectBrowserTabs from "./ObjectBrowserTabs";
 import FabricPropertySlider from "./FabricPropertySlider";
 import FabricContactSection from "./FabricContactSection";
 import FabricLibrary from "./FabricLibrary";
-import FabricLookSection from "./FabricLookSection";
 import FabricSwatch from "./FabricSwatch";
 import PieceFabricSection from "./PieceFabricSection";
 
 type PropertyEditorProps = {
-  /** The Object Browser's other lists (A5): the garments worn (outfit), the pattern pieces, the colourways. */
-  browser?: { garments: ReactNode; pieces: ReactNode; colourways: ReactNode };
+  /** The Object Browser's other lists (A5): the garments worn (outfit), the pattern pieces. */
+  browser?: { garments: ReactNode; pieces: ReactNode };
   /** What is selected and its properties (A6), at the top of the Property Editor. */
   selection?: ReactNode;
   material: FabricId; dye: FabricDye; tuning?: FabricTuning;
   onMaterial: (material: FabricId) => void; onProperty: (key: keyof FabricTuning, value: number) => void; onReset: () => void;
-  /** Each fabric's look set by hand (render only), changed for the fabric shown. */
-  looks: { all: FabricLooks; onChange: (key: keyof FabricLook, value: number) => void; onReset: () => void };
   /** The selected piece (drafted or drawn, `drawn` names the latter), the pieces cut from other fabrics, and each piece's layer. */
   pieces: {
     selected: ClothPieceId | null; drawn?: FreePiece[]; fabrics?: PieceFabrics; onFabric: (piece: PieceId, fabric: FabricId | null) => void;
@@ -49,7 +45,7 @@ const PROPERTIES = Object.keys(FABRIC_TUNING_RANGES) as (keyof FabricPhysics)[];
  * The right-hand column, laid out as CLO's: the Object Browser lists what the garment is made of, the Property Editor below shows
  * the selected fabric, its preset and its physical properties, which the drape uses as soon as they change.
  */
-export default function PropertyEditor({ browser, selection, material, dye, tuning, onMaterial, onProperty, onReset, pieces, looks }: PropertyEditorProps) {
+export default function PropertyEditor({ browser, selection, material, dye, tuning, onMaterial, onProperty, onReset, pieces }: PropertyEditorProps) {
   const t = useDictionary(), p = t.properties;
   const others = Object.entries(pieces.fabrics ?? {}).reduce<Partial<Record<FabricId, PieceId[]>>>((used, [piece, id]) => ({ ...used, [id]: [...(used[id] ?? []), piece as PieceId] }), {});
   const preset = FABRIC_PRESETS[material];
@@ -75,11 +71,10 @@ export default function PropertyEditor({ browser, selection, material, dye, tuni
       </li>
     </ul>
   );
-  const b = t.browser, later = { content: null, disabledHint: b.notYet };
+  const b = t.browser;
   const tabs = [
     { id: "garments", label: b.tabs.garments, content: browser?.garments ?? null }, { id: "fabrics", label: b.tabs.fabrics, content: fabrics },
-    { id: "pieces", label: b.tabs.pieces, content: browser?.pieces ?? null }, { id: "colourways", label: b.tabs.colourways, content: browser?.colourways ?? null },
-    { id: "trims", label: b.tabs.trims, ...later }, { id: "sewing", label: b.tabs.sewing, ...later },
+    { id: "pieces", label: b.tabs.pieces, content: browser?.pieces ?? null },
   ];
   return (
     <aside aria-label={p.label} className="flex min-h-0 flex-col overflow-y-auto border-l border-line bg-surface">
@@ -107,7 +102,6 @@ export default function PropertyEditor({ browser, selection, material, dye, tuni
             <p className="text-[11px] leading-relaxed text-ink-3">{p.hint}</p>
           </div>
           <FabricContactSection preset={preset} tuning={tuning} onChange={onProperty} />
-          <FabricLookSection look={fabricLookOfPreset(preset, looks.all[material])} isEdited={Boolean(looks.all[material])} onChange={looks.onChange} onReset={looks.onReset} />
         </div>
       </PanelSection>
     </aside>

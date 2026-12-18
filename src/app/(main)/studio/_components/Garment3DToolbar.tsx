@@ -1,4 +1,4 @@
-import { Hand, Paperclip, PenTool, Sparkles, PersonStanding, Pin, PinOff, Play, RotateCcw, Ruler, Square } from "lucide-react";
+import { Hand, Paperclip, Sparkles, Pin, PinOff, Play, RotateCcw, Ruler, Square } from "lucide-react";
 import ToolButton from "@/components/workspace/ToolButton";
 import ToolDivider from "@/components/workspace/ToolDivider";
 import { useDictionary } from "@/lib/i18n/useDictionary";
@@ -19,17 +19,13 @@ type Garment3DToolbarProps = {
   onUnpin: () => void;
   /** Free mode (plan P4): the server drapes this garment finer, once asked. Left out when the server drapes anyway. */
   onFine?: () => void;
-  /** Posing the avatar's arms by their joints; `canPose` when it has arms. */
-  posing: { isOn: boolean; canPose: boolean; onToggle: () => void };
-  /** The 3D pen on the avatar; `canPen` once the body is there and the live cloth is off. */
-  pen: { isOn: boolean; canPen: boolean; onToggle: () => void };
   /** The tape measure (D10): girths and lengths on the finished garment. */
   tape: Pick<TapeMeasure, "isOn" | "isAvailable" | "toggle">;
 };
 
-/** The 3D window's tools, as CLO's: simulate, then what the hand does to the cloth (pull it, or pin it), then remove pins; posing the avatar; the 3D pen, the tape measure, and what the window shows (Display). */
+/** The 3D window's tools, as CLO's: simulate, then what the hand does to the cloth (pull it, or pin it), then remove pins; the tape measure, tack and what the window shows (Display). */
 export default function Garment3DToolbar(props: Garment3DToolbarProps) {
-  const { toolbar: t, pen: { tool: pen } } = useDictionary();
+  const { toolbar: t } = useDictionary();
   const isTacking = useTackCommand(props.tape.isAvailable);
   const hint = (label: string) => (props.isRunning ? label : `${label} · ${t.needsSimulate}`);
   return (
@@ -61,12 +57,6 @@ export default function Garment3DToolbar(props: Garment3DToolbarProps) {
         <PinOff className="size-4" aria-hidden />
       </ToolButton>
       <ToolDivider />
-      <ToolButton label={props.posing.canPose ? t.pose : t.needsArms} shortcut="E" isActive={props.posing.isOn} disabled={!props.posing.canPose} onClick={props.posing.onToggle}>
-        <PersonStanding className="size-4" aria-hidden />
-      </ToolButton>
-      <ToolButton label={pen} isActive={props.pen.isOn} disabled={!props.pen.canPen} onClick={props.pen.onToggle}>
-        <PenTool className="size-4" aria-hidden />
-      </ToolButton>
       <ToolButton label={props.tape.isAvailable ? t.tape : t.tapeNeedsGarment} isActive={props.tape.isOn} disabled={!props.tape.isAvailable} onClick={props.tape.toggle}>
         <Ruler className="size-4" aria-hidden />
       </ToolButton>

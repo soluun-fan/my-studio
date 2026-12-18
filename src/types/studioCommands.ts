@@ -1,5 +1,5 @@
 /** The studio's menu commands (CLO's menus): each has one id, a label in both languages and, where it has one, a shortcut. */
-export type StudioMenuKey = "view" | "pattern2d" | "garment3d" | "avatar" | "materials" | "sewing" | "render" | "animation" | "settings" | "help";
+export type StudioMenuKey = "view" | "pattern2d" | "garment3d" | "avatar" | "materials" | "sewing" | "settings" | "help";
 
 export type StudioCommandId =
   // 2D pattern
@@ -9,26 +9,22 @@ export type StudioCommandId =
   | "pattern.cutSew" | "pattern.grading" | "pattern.measure" | "pattern.grainLine" | "pattern.importDxf"
   | "pattern.marker" | "select.all" | "select.none" | "piece.copy" | "piece.paste" | "piece.pasteMirror" | "piece.duplicate" | "piece.delete"
   // 3D garment
-  | "tool.pen3d" | "pen.flatten"
-  | "sim.toggle" | "tool.move" | "tool.pin" | "pins.remove" | "view.detail" | "view.explode" | "view.front" | "view.side" | "view.back"
+  | "sim.toggle" | "tool.move" | "tool.pin" | "pins.remove" | "view.front" | "view.side" | "view.back"
   | "sim.quality" | "piece.freeze" | "piece.deactivate" | "piece.solidify" | "piece.strengthen" | "piece.hide" | "piece.layer"
   | "tool.foldArrange" | "tool.tack" | "garment.measure" | "garment.ease" | "arrange.reset"
-  | "display.outlines" | "display.seams" | "display.stitches" | "display.internalLines" | "display.mesh" | "display.avatar" | "display.xray"
+  | "display.outlines" | "display.seams" | "display.stitches" | "display.internalLines" | "display.avatar" | "display.xray"
   // avatar
-  | "tool.pose" | "pose.relaxed" | "pose.a_pose" | "pose.hands_on_hips" | "pose.crossed" | "pose.walking" | "avatar.reset"
-  | "avatar.form" | "avatar.body" | "avatar.legPose" | "avatar.savePose" | "avatar.fittingSuit" | "avatar.tapes"
+  | "avatar.reset" | "avatar.form" | "avatar.body" | "avatar.fittingSuit" | "avatar.tapes"
   // materials
-  | "fabric.resetPhysics" | "fabric.resetLook" | "colourway.add" | "fabric.upload" | "fabric.graphic" | "fabric.custom"
+  | "fabric.resetPhysics" | "fabric.custom"
   // sewing
   | "sew.segment" | "sew.free" | "sew.topstitch" | "sew.multi" | "sew.check" | "sew.show"
-  // render
-  | "render.picture" | "render.turntable" | "render.still" | "export.glb" | "export.obj" | "export.techPack"
-  // animation
-  | "anim.timeline" | "anim.record" | "anim.play"
+  // export
+  | "export.techPack"
   // settings
-  | "settings.dark" | "settings.lang.mn" | "settings.lang.en" | "settings.units" | "settings.grid" | "settings.snap" | "settings.free"
+  | "settings.units" | "settings.grid" | "settings.snap" | "settings.free"
   // help
-  | "help.shortcuts" | "help.construction";
+  | "help.shortcuts";
 
 /** What a command can do now: whether it is available and, for a toggle or a choice, whether it is on. */
 export type CommandState = { isEnabled: boolean; isChecked?: boolean };

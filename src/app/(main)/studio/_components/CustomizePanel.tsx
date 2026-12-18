@@ -1,14 +1,8 @@
-import type { FabricDye, FabricId } from "@/types/fabric";
-import type { Colourways } from "@/types/colourways";
 import { useDictionary } from "@/lib/i18n/useDictionary";
 import type { GarmentKind, StyleOptions } from "@/types/pattern";
-import FabricSelector from "./FabricSelector";
-import FabricSwatches from "./FabricSwatches";
 import GarmentPicker from "./GarmentPicker";
 import PanelSection from "./PanelSection";
 import PillGroup from "./PillGroup";
-import PrintPicker from "./PrintPicker";
-import ColourwayPicker from "./ColourwayPicker";
 import DressStyleSection from "./DressStyleSection";
 
 const TEE_NECKLINES = ["crew", "vneck"] as const;
@@ -18,17 +12,11 @@ type CustomizePanelProps = {
   kind: GarmentKind;
   onKind: (value: GarmentKind) => void;
   style: StyleOptions;
-  dye: FabricDye;
-  colourways: Colourways;
-  material: FabricId;
   onChange: <K extends keyof StyleOptions>(key: K, value: StyleOptions[K]) => void;
-  onDye: (change: Partial<FabricDye>) => void;
-  onMaterial: (value: FabricId) => void;
 };
 
-export default function CustomizePanel({ kind, onKind, style, dye, colourways, material, onMaterial, onChange, onDye }: CustomizePanelProps) {
+export default function CustomizePanel({ kind, onKind, style, onChange }: CustomizePanelProps) {
   const { customize: t, fitNames, necklineNames, measure } = useDictionary().studio;
-  const { material: materialText } = useDictionary().studio;
 
   return (
     <>
@@ -61,25 +49,6 @@ export default function CustomizePanel({ kind, onKind, style, dye, colourways, m
             { value: 1.5, label: `1.5 ${measure.unit}` },
           ]}
         />
-      </PanelSection>
-      <PanelSection title={materialText.label}>
-        <FabricSelector value={material} onChange={onMaterial} />
-      </PanelSection>
-      <PanelSection title={t.colourways}>
-        <ColourwayPicker colourways={colourways} />
-      </PanelSection>
-      <PanelSection title={t.fabric}>
-        <FabricSwatches value={dye.hex} onChange={(hex) => onDye({ hex })} names={t.fabricColors} ownColor={t.ownColor} />
-      </PanelSection>
-      <PanelSection title={t.print}>
-        <PrintPicker dye={dye} onPick={(print) => onDye({ print })} />
-        {dye.print !== "plain" && (
-          <div className="mt-3">
-            <p className="mb-2 text-[12px] text-ink-3">{t.printColor}</p>
-            <FabricSwatches value={dye.printHex} onChange={(printHex) => onDye({ printHex })} names={t.fabricColors} ownColor={t.ownColor} />
-          </div>
-        )}
-        <p className="mt-2 text-[13px] text-ink-3">{t.fabricHint}</p>
       </PanelSection>
     </>
   );

@@ -9,8 +9,6 @@ import { useRegisterCommands } from "./useRegisterCommands";
 const STORAGE_KEY = "uran.studio.display.v1";
 
 const on = (display: GarmentDisplay, toggle: (key: keyof GarmentDisplay) => void, key: keyof GarmentDisplay) => ({ run: () => toggle(key), isEnabled: true, isChecked: display[key] });
-/** Lines the studio does not draw yet: offered greyed out. */
-const LATER = { run: () => {}, isEnabled: false, isChecked: false };
 
 /**
  * What the 3D window shows (3D Garment › Display): a view setting kept in this browser, not in the undo history or the project.
@@ -34,9 +32,8 @@ export function useGarmentDisplay(): GarmentDisplay {
   }, [display, isLoaded]);
   const toggle = (key: keyof GarmentDisplay) => setDisplay((current) => ({ ...current, [key]: !current[key] }));
   useRegisterCommands({
-    "display.outlines": on(display, toggle, "outlines"), "display.seams": on(display, toggle, "seams"), "display.mesh": on(display, toggle, "mesh"),
+    "display.outlines": on(display, toggle, "outlines"), "display.seams": on(display, toggle, "seams"),
     "display.avatar": on(display, toggle, "avatar"), "display.xray": on(display, toggle, "xray"),
-    "display.stitches": LATER, "display.internalLines": LATER,
   });
   return display;
 }

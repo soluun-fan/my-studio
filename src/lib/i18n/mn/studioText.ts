@@ -6,7 +6,7 @@ import { fabricNames } from "./fabricNames";
 
 export const studioText: Dictionary["studio"] = {
   construction: constructionText,
-  header: { back: "Нүүр", light: "Цайвар", dark: "Бараан", svg: "SVG татах (1:1)", print: "Хэвлэх", view3d: "3D", viewPattern: "Эсгүүр", viewSplit: "Хоёулаа", showLibrary: "Сангийн самбар (зүүн)", showProperties: "Объект хөтөч ба шинж чанар (баруун)", fullScreen3d: "3D бүтэн дэлгэцээр", resetLayout: "Байрлалыг анхны болгох", split: "3D ба 2D цонхны хооронд хуваагч" },
+  header: { back: "Нүүр", light: "Цайвар", dark: "Бараан", svg: "SVG татах (1:1)", view3d: "3D", viewPattern: "Эсгүүр", viewSplit: "Хоёулаа", showLibrary: "Сангийн самбар (зүүн)", showProperties: "Объект хөтөч ба шинж чанар (баруун)", fullScreen3d: "3D бүтэн дэлгэцээр", resetLayout: "Байрлалыг анхны болгох", split: "3D ба 2D цонхны хооронд хуваагч" },
   a11y: { patternPieces: "Оёдлын эсгүүрийн хэсгүүд: урд, ар, ханцуй, зах", tabs: "Студийн самбарууд", loading: "Ачаалж байна", viewMode: "Харагдац", menu: "Цэс", dragHem: "Захыг дээш доош чирж өөрчилнө: {name}" },
   menus: {
     view: "Харах",
@@ -89,10 +89,8 @@ export const studioText: Dictionary["studio"] = {
   },
   viewer: {
     stageLabel: "3D харагдац",
-    detail: "Даавууг ойроос", fullGarment: "Бүтэн хувцас", detailHint: "Чирж харах · Гүйлгэж томруулах",
-    hint: "Хувцас дээр дарж хэсгүүдийг салгана. Чирж эргүүлнэ.",
+    hint: "Хэсэг дээр дарж сонгоно. Чирж эргүүлнэ.",
     selected: "Сонгосон:",
-    explode: "Хэсгүүдийг салгах", assemble: "Нийлүүлэх",
     wornUnder: "Доор нь", wornNothing: "Юу ч үгүй",
     liveRefining: "Шууд урьдчилан харах. Нарийн хувилбар бэлэн болмогц солигдоно.", liveFree: "Үнэгүй горим: энэ хөтөч дээр унжуулсан. «Нарийн унжуулалт» серверээс илүү нарийныг гаргана.", liveStarting: "Хэсгүүдийг байрлуулж байна…", liveSewing: "Утаснууд хэсгүүдийг татаж нийлүүлж байна", liveHint: "Даавууг чирж татна. Хажууд нь чирж эргүүлнэ.",
     liveFailed: "Даавууг хөдөлгөж чадсангүй. Дахин оролдоно уу.",

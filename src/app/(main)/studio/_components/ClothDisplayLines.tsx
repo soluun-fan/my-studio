@@ -1,15 +1,12 @@
 import { useEffect, useMemo } from "react";
 import { BufferGeometry, Uint32BufferAttribute } from "three";
 import { clothEdgePairs } from "../_features/clothEdgePairs";
-import { contrastingHex } from "../_features/contrastingHex";
 import { liftTowardCamera } from "../_features/liftTowardCamera";
 import { useShownDisplay } from "../_features/useShownDisplay";
 
 type ClothDisplayLinesProps = {
   /** The piece's cloth mesh (`clothGeometry`): its own points first, then copies for the lip along free edges. */
   geometry: BufferGeometry;
-  /** The cloth's colour (#rrggbb), for a mesh that shows on it. */
-  hex: string;
 };
 
 /** Outline and seam colours, apart from the logo pink of a selected piece. */
@@ -44,10 +41,9 @@ function useLines(geometry: BufferGeometry, pairs: number[]) {
 }
 
 /**
- * What 3D Garment › Display adds over a piece of cloth (render only): its outline, its seams and the mesh of its triangles. Outline
- * and seams show on the sewn garment (`showWhen: "sewn"`); the mesh follows the piece as it is laid flat too.
+ * What 3D Garment › Display adds over a piece of cloth (render only): its outline and its seams, on the sewn garment.
  */
-export default function ClothDisplayLines({ geometry, hex }: ClothDisplayLinesProps) {
+export default function ClothDisplayLines({ geometry }: ClothDisplayLinesProps) {
   const display = useShownDisplay();
   const edges = useMemo(() => pieceEdges(geometry), [geometry]);
   const outline = useLines(geometry, edges.outline);
@@ -66,11 +62,6 @@ export default function ClothDisplayLines({ geometry, hex }: ClothDisplayLinesPr
           </lineSegments>
         )}
       </group>
-      {display.mesh && (
-        <mesh geometry={geometry} onUpdate={(mesh) => mesh.updateMorphTargets()} frustumCulled={false} raycast={() => null} renderOrder={1}>
-          <meshBasicMaterial color={contrastingHex(hex)} wireframe transparent opacity={0.3} depthWrite={false} onBeforeCompile={(shader) => liftTowardCamera(shader, LIFT)} />
-        </mesh>
-      )}
     </>
   );
 }

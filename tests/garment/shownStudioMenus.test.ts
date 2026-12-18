@@ -16,13 +16,13 @@ describe("the menus as shown", () => {
   });
 
   it("drop a menu left empty and never open a menu on a rule", () => {
-    expect(shown.map((menu) => menu.key)).not.toContain("animation");
+    expect(shown.every((menu) => menu.entries.length > 0)).toBe(true);
     for (const menu of shown) expect(menu.entries[0]?.separatorBefore).toBe(false);
   });
 
-  it("put the camera views and the apart view in View, first after Edit", () => {
+  it("put the camera views in View, first after Edit", () => {
     expect(shown[0]?.key).toBe("view");
-    expect(shown[0]?.entries.map((entry) => entry.id)).toEqual(["view.front", "view.side", "view.back", "view.detail", "view.explode"]);
+    expect(shown[0]?.entries.map((entry) => entry.id)).toEqual(["view.front", "view.side", "view.back"]);
     const garment = shown.find((menu) => menu.key === "garment3d")?.entries.map((entry) => entry.id) ?? [];
     expect(garment.some((id) => id.startsWith("view."))).toBe(false);
   });

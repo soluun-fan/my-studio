@@ -66,11 +66,11 @@ export type ArmRig = {
  * What the camera needs to frame a garment (world m): the height of its top, its bottom and the patch its fabric close-up
  * shows, how much of the mannequin above it belongs in the picture, and how wide it is.
  */
-export type ViewerFrame = { topY: number; bottomY: number; detailY: number; headroom: number; width: number };
+export type ViewerFrame = { topY: number; bottomY: number; headroom: number; width: number };
 
 export type ViewMode = "3d" | "pattern" | "split";
 
-export type CameraView = "front" | "side" | "back" | "detail";
+export type CameraView = "front" | "side" | "back";
 
 /** Pattern outline drawn on a flat (exploded) piece: dashed seam line or solid cut line. */
 export type PatternLine = { points: Vector3[]; isCut: boolean };
@@ -95,4 +95,4 @@ export type GarmentPart = {
 
 /** What the 3D window shows (CLO's 3D Garment › Display; render only, never the simulation): the pieces' outlines on the cloth, the
  * seams where they are sewn, the cloth's triangles, the avatar, and the garment see-through (X-ray). */
-export type GarmentDisplay = { outlines: boolean; seams: boolean; mesh: boolean; avatar: boolean; xray: boolean };
+export type GarmentDisplay = { outlines: boolean; seams: boolean; avatar: boolean; xray: boolean };

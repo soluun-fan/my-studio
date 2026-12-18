@@ -5,7 +5,7 @@ import { fabricNames } from "./fabricNames";
 
 export const studioText = {
   construction: constructionText,
-  header: { back: "Home", light: "Light", dark: "Dark", svg: "Download SVG (1:1)", print: "Print", view3d: "3D", viewPattern: "Pattern", viewSplit: "Both", showLibrary: "Library panel (left)", showProperties: "Object Browser and Property Editor (right)", fullScreen3d: "Full-screen 3D", resetLayout: "Reset layout", split: "Divider between the 3D and 2D windows" },
+  header: { back: "Home", light: "Light", dark: "Dark", svg: "Download SVG (1:1)", view3d: "3D", viewPattern: "Pattern", viewSplit: "Both", showLibrary: "Library panel (left)", showProperties: "Object Browser and Property Editor (right)", fullScreen3d: "Full-screen 3D", resetLayout: "Reset layout", split: "Divider between the 3D and 2D windows" },
   a11y: { patternPieces: "Sewing pattern pieces: front, back, sleeve and neckband", tabs: "Studio panels", loading: "Loading", viewMode: "View", menu: "Menu", dragHem: "Drag the hem up or down to change: {name}" },
   menus: {
     view: "View",
@@ -88,11 +88,8 @@ export const studioText = {
   },
   viewer: {
     stageLabel: "3D preview",
-    detail: "Fabric detail", fullGarment: "Full garment", detailHint: "Drag to inspect · Scroll to zoom",
-    hint: "Click the garment to separate its pieces. Drag to rotate.",
+    hint: "Click a piece to select it. Drag to rotate.",
     selected: "Selected:",
-    explode: "Separate pieces",
-    assemble: "Put together",
     wornUnder: "Underneath", wornNothing: "Nothing",
     liveRefining: "Live preview. The finer drape replaces it when ready.", liveFree: "Free mode: draped in this browser. Fine drape asks the server for a finer one.", liveStarting: "Laying out the pieces…", liveSewing: "The threads are pulling the pieces together", liveHint: "Drag the cloth to pull it. Drag beside it to rotate.",
     liveFailed: "Could not simulate the cloth. Try again.",

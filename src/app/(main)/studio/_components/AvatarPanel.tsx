@@ -5,7 +5,6 @@ import { useDictionary } from "@/lib/i18n/useDictionary";
 import type { AvatarDetail, AvatarGirths, MannequinLook, MannequinSettings } from "@/types/garment3d";
 import type { GarmentSpec } from "@/types/pattern";
 import { useAvatarMeasures } from "../_features/useAvatarMeasures";
-import ArmPoseControls from "./ArmPoseControls";
 import AvatarBodyControls from "./AvatarBodyControls";
 import AvatarDetailSlider from "./AvatarDetailSlider";
 import MannequinDisplayControls from "./MannequinDisplayControls";
@@ -30,7 +29,7 @@ type AvatarPanelProps = {
  */
 export default function AvatarPanel({ spec, needsLegs, mannequin, girths, look, onChange, onLook, onReset }: AvatarPanelProps) {
   const id = useId();
-  const { avatar: t, posing } = useDictionary();
+  const { avatar: t } = useDictionary();
   const reading = useAvatarMeasures(spec, mannequin);
   const isBody = needsLegs || mannequin.kind === "body";
   const details = (Object.keys(AVATAR_DETAIL_RANGES) as AvatarDetail[]).filter((key) => isBody || !AVATAR_DETAIL_RANGES[key].isBodyOnly);
@@ -42,9 +41,6 @@ export default function AvatarPanel({ spec, needsLegs, mannequin, girths, look, 
         <div className="mt-4"><PropertyRangeField label={t.friction} value={mannequin.friction ?? 1} min={0.25} max={3} step={0.05} unit="×" isEdited={mannequin.friction !== undefined}
           onChange={(friction) => onChange({ friction: friction === 1 ? undefined : friction })} />
           <p className="mt-1 text-[11px] leading-relaxed text-ink-3">{t.frictionHint}</p></div>
-      </PanelSection>
-      <PanelSection title={posing.title} hint={posing.hint}>
-        <ArmPoseControls mannequin={mannequin} onChange={onChange} />
       </PanelSection>
       <PanelSection title={t.body} hint={t.bodyHint}>
         <AvatarBodyControls mannequin={mannequin} girths={girths} isBody={isBody} reading={reading} onChange={onChange} />
