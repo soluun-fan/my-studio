@@ -24,7 +24,6 @@ export const studioText = {
     apply: "Apply",
     reading: "Reading…",
     found: "Found",
-    presets: "Or start from a model",
   },
   customize: customizeText,
   material: {

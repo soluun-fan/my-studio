@@ -1,6 +1,5 @@
 import type { FabricDye, FabricId } from "@/types/fabric";
 import type { Colourways } from "@/types/colourways";
-import Link from "next/link";
 import { useDictionary } from "@/lib/i18n/useDictionary";
 import type { GarmentKind, StyleOptions } from "@/types/pattern";
 import FabricSelector from "./FabricSelector";
@@ -30,13 +29,11 @@ type CustomizePanelProps = {
 export default function CustomizePanel({ kind, onKind, style, dye, colourways, material, onMaterial, onChange, onDye }: CustomizePanelProps) {
   const { customize: t, fitNames, necklineNames, measure } = useDictionary().studio;
   const { material: materialText } = useDictionary().studio;
-  const construction = useDictionary().studio.construction;
 
   return (
     <>
       <PanelSection title={t.garment}>
         <GarmentPicker value={kind} onChange={onKind} />
-        <Link href="/studio?construction=ruffle" className="mt-3 block text-sm text-ink-2 underline">{construction.open}</Link>
       </PanelSection>
       <PanelSection title={t.fit}>
         <PillGroup

@@ -58,7 +58,7 @@ export default function StudioHeader(props: StudioHeaderProps) {
   const store = useCommandStore();
   const states = useCommandStates();
   const photo = usePhotoImport();
-  useRegisterCommands({ "help.shortcuts": { run: () => setIsSheetOpen(true), isEnabled: true }, "export.dxf": { run: props.onDownloadDxf, isEnabled: true } });
+  useRegisterCommands({ "help.shortcuts": { run: () => setIsSheetOpen(true), isEnabled: true } });
   const exports = [{ label: m.exportSvg, onSelect: props.onDownloadSvg }, { label: m.exportDxf, onSelect: props.onDownloadDxf }, ...(onPrint ? [{ label: m.printPdf, onSelect: onPrint }] : [])];
   const links = [{ label: m.home, onSelect: () => router.push("/") }, { label: m.dressStudio, onSelect: () => router.push("/dress") }];
   const menus: MenuSpec[] = [

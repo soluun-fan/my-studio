@@ -33,7 +33,7 @@ export const menuText: Dictionary["menus"] = {
     "sew.segment": "Хэсгээр оёх", "sew.free": "Чөлөөтэй оёх", "sew.topstitch": "Дээд оёдол", "sew.multi": "M:N оёдол", "sew.check": "Оёдлын урт шалгах", "sew.show": "Оёдлын шугам харуулах",
     "render.picture": "Зураг хадгалах (PNG)", "render.turntable": "Эргэх видео", "render.still": "Өндөр чанартай дүрслэл…",
     "export.glb": "3D хувцас гаргах (GLB)", "export.obj": "3D хувцас гаргах (OBJ)",
-    "export.dxf": "DXF гаргах…", "export.techPack": "Техникийн баримт (PDF)…",
+    "export.techPack": "Техникийн баримт (PDF)…",
     "anim.timeline": "Цагийн шугам", "anim.record": "Хөдөлгөөн бичих", "anim.play": "Тоглуулах",
     "settings.dark": "Бараан өнгө", "settings.lang.mn": "Монгол хэл", "settings.lang.en": "English",
     "settings.units": "Нэгж (см / инч)", "settings.grid": "Тор", "settings.snap": "Наалдах", "settings.free": "Үнэгүй горим (энэ хөтөч дээр унжуулна)",

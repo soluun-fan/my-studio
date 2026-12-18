@@ -46,7 +46,7 @@ export const STUDIO_MENUS: { key: StudioMenuKey; entries: StudioMenuEntry[] }[] 
   ] },
   { key: "render", entries: [
     { id: "render.picture" }, { id: "render.turntable" }, { id: "render.still" },
-    { id: "export.glb", separatorBefore: true }, { id: "export.obj" }, { id: "export.dxf" }, { id: "export.techPack" },
+    { id: "export.glb", separatorBefore: true }, { id: "export.obj" }, { id: "export.techPack" },
   ] },
   { key: "animation", entries: [{ id: "anim.timeline" }, { id: "anim.record" }, { id: "anim.play" }] },
   { key: "settings", entries: [

@@ -69,7 +69,6 @@ export default function StudioSidebar(props: StudioSidebarProps) {
             isAnalyzing={analyzer.isAnalyzing}
             onPromptChange={analyzer.setPrompt}
             onAnalyze={analyzer.analyze}
-            onPreset={analyzer.applyPreset}
           />
         )}
         {tab === "customize" && (

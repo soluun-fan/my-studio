@@ -25,7 +25,6 @@ export const studioText: Dictionary["studio"] = {
     apply: "Хэрэглэх",
     reading: "Уншиж байна…",
     found: "Танисан",
-    presets: "Эсвэл бэлэн загвараас эхлэх",
   },
   customize: customizeText,
   material: {

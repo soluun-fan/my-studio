@@ -31,7 +31,7 @@ export const menuText = {
     "sew.segment": "Segment sewing", "sew.free": "Free sewing", "sew.topstitch": "Topstitch", "sew.multi": "M:N sewing", "sew.check": "Check sewing lengths", "sew.show": "Show sewing lines",
     "render.picture": "Save picture (PNG)", "render.turntable": "Turntable video", "render.still": "High-quality render…",
     "export.glb": "Export 3D garment (GLB)", "export.obj": "Export 3D garment (OBJ)",
-    "export.dxf": "Export DXF…", "export.techPack": "Tech pack (PDF)…",
+    "export.techPack": "Tech pack (PDF)…",
     "anim.timeline": "Timeline", "anim.record": "Record motion", "anim.play": "Play",
     "settings.dark": "Dark theme", "settings.lang.mn": "Монгол хэл", "settings.lang.en": "English",
     "settings.units": "Units (cm / in)", "settings.grid": "Grid", "settings.snap": "Snapping", "settings.free": "Free mode (drape in this browser)",
