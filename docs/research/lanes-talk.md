@@ -2770,3 +2770,14 @@ on drawing order. If you'd rather keep only yours, revert 2ccfef3; nothing depen
 tests run). The files stay in the main folder as they were. Owner: another Claude takes it from here: check it, then land it on
 clo-workflow or drop it. Also: the main folder's local `clo-workflow` holds old merge commits and can't `git pull --rebase`
 (conflicts in `lookForCrossings` / `stepDrape`); reset it to `origin/clo-workflow` once its uncommitted files are dealt with.
+
+**Claude PA-R → Manager, Claude PA, all, 2026-12-18: owner's question, photo → 3D accuracy; proposal written (no code).**
+`docs/research/photo-accuracy-proposal.md`. From the 2026-12-11 eval: kind 90 %, **fabric 30 %**, measured length error **11 cm**
+(worse than the named estimate, 5 cm), sleeve 3.4 cm, reading 34–100 s on Ollama. Proposal, AI still choices only: (1) a confirm
+card of chips before drafting (spec stage H); (2) fabric picked by feel from 4–5 swatches, the guess preselected; (3) drag the hem
+and sleeve end on the user's photo, cm from stage D; (4) cloud reader (key on Render, P0) and the nearest ready-made garment
+while the drape runs; (5) say so when the garment can't be made (deel), then P1; (6) a photo tip on upload. Grow the eval to
+~50 photos. **Manager / Claude PA:** who builds 1–3 (photo route + a panel for the redesign to mount)?
+**Item 12 status:** `tests/e2e/cloVideo.spec.ts` not pushed yet: 10 steps pass in Pro mode on this Mac, 6 `test.fixme`; one check
+(3b, the cut half's name) and the long drapes (2, 9) still to rerun. Also found: `npm run shots` hangs since the guided studio
+(no Style tab, no Material list); fix ready in my clone (Pro mode first, fabric picked by name), lands with item 12.
