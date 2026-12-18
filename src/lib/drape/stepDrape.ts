@@ -3,13 +3,11 @@ import type { ClothForm } from "@/types/cloth";
 import type { DrapeState } from "@/types/drape";
 import { DRAPE_SEWING_SECONDS } from "@/lib/constants";
 import { calmChatter } from "./calmChatter";
-import { hashTriangles } from "./hashTriangles";
 import { solveGrain } from "./solveGrain";
 import { pullThreads } from "./pullThreads";
 import { settleContact } from "./settleContact";
 import { solveHinge } from "./solveHinge";
-import { startFirmContact } from "./startFirmContact";
-import { untangle } from "./untangle";
+import { lookForCrossings } from "./lookForCrossings";
 import { solveBandSeams } from "./solveBandSeams";
 import { solveConstructionStitches } from "./solveConstructionStitches";
 import { solveBandContact } from "./solveBandContact";
@@ -120,11 +118,8 @@ export function stepDrape(state: DrapeState, form: ClothForm, dt: number) {
   solveTacks(state);
   const substep = Math.round(state.elapsed / dt);
   solveBandSeams(state, dt);
-  if (substep % (state.contact.isTangled ? UNTANGLE_EVERY : LOOK_EVERY) === 0) {
-    hashTriangles(p, state.contact.triangles, state.contact);
-    untangle(state);
-    if (!state.threads && !state.contact.isTangled && !state.contact.isFirm) startFirmContact(state.contact);
-  }
+  const looks = substep % (state.contact.isTangled ? UNTANGLE_EVERY : LOOK_EVERY) === 0, atEnd = state.contact.isFirm && state.crossingsAtEnd;
+  if (looks && !atEnd) lookForCrossings(state);
   // Solid pieces (D2) take back their own shape, then the body pushes them out like any cloth.
   if (state.solids) solveSolids(p, w, state.solids);
   for (let v = 0; v < count; v++) {
@@ -146,5 +141,6 @@ export function stepDrape(state: DrapeState, form: ClothForm, dt: number) {
   solveConstructionStitches(state, form, dt);
   solveBandContact(state, form);
   calmChatter(state);
+  if (looks && atEnd) lookForCrossings(state);
   state.elapsed += dt;
 }

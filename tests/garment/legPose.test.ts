@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { mannequinSettingsSchema } from "@/app/(main)/studio/_features/mannequinSettingsSchema";
 import { DEFAULT_SPEC } from "@/lib/constants";
 import { buildMannequin } from "@/lib/mannequin/buildMannequin";
+import { LEG_POSE_RANGES } from "@/lib/mannequin/legPoseRanges";
 import type { LegAngles, MannequinSettings } from "@/types/garment3d";
 
 const STANDING: LegAngles = { hip: 0, spread: 0, knee: 0 };
@@ -45,11 +46,12 @@ describe("E1 leg posing (2026-12-17)", () => {
   }, 60000);
 
   it("angles past the controls' range are held to it, and the project file refuses them", () => {
-    const most = leftOf({ left: { hip: 15, spread: 0, knee: 0 }, right: STANDING });
+    const { hip, knee } = LEG_POSE_RANGES;
+    const most = leftOf({ left: { hip: hip.max, spread: 0, knee: 0 }, right: STANDING });
     const past = leftOf({ left: { hip: 200, spread: 0, knee: 0 }, right: STANDING });
     expect(past).toEqual(most);
     const settings = { kind: "body", gender: "female", display: "full", pose: "relaxed" } as const;
-    expect(mannequinSettingsSchema.safeParse({ ...settings, legPose: { left: { hip: 10, spread: 10, knee: 20 }, right: STANDING } }).success).toBe(true);
-    expect(mannequinSettingsSchema.safeParse({ ...settings, legPose: { left: { hip: 10, spread: 10, knee: 30 }, right: STANDING } }).success).toBe(false);
+    expect(mannequinSettingsSchema.safeParse({ ...settings, legPose: { left: { hip: 10, spread: 10, knee: knee.max }, right: STANDING } }).success).toBe(true);
+    expect(mannequinSettingsSchema.safeParse({ ...settings, legPose: { left: { hip: 10, spread: 10, knee: knee.max + 10 }, right: STANDING } }).success).toBe(false);
   }, 60000);
 });
