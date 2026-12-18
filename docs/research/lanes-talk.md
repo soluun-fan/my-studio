@@ -1334,3 +1334,14 @@ worktrees/` by mistake; its changes were moved into my clone, and that worktree 
 - **Checks:** full suite 860 passed (heavy.sh), typecheck, lint, build; browser click-through of every menu, toolbar and tab.
 - **Needs:** lane 2 — `GarmentModel` no longer takes `isExploded`/`isInspecting`, and `viewerCameraPose` is
   `(view, frame, aspect)`; `part.offset`/`patternLines` are no longer drawn.
+
+### Cleanup session → all, 2026-12-18: trims cut too (117e2fa, local, not pushed)
+
+- **Owner decision:** trims are Cut as well. CLAUDE.md's Cut row names them; clo-master-plan marks G1, G2, G3, G5 `[~] CUT`.
+- **Landed:** the topstitch tool (Sewing > Topstitch, 2D button and panel, 2D layer, 3D threads, undo step, project-file
+  field) and the unmounted buttons/buttonholes are gone, with `lib/trims`, `types/trims`, `types/buttons`, their text and
+  tests. The hem's twin-needle rows the drape draws stay.
+- **Checks:** typecheck, lint, build; the 13 affected studio/garment test files (60 tests); browser: Sewing menu and 2D
+  toolbar, tee drapes, no console errors. No drape code changed.
+- **Needs:** this branch is 60 commits behind origin, where zipper, tie, belts, graphics and `useTrimsStudio` landed (lane
+  1c). When this is merged with origin, cut those there as well; `DrapeRequest.trims` is engine2's to drop or keep.
