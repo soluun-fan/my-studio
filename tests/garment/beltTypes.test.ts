@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 import { DEFAULT_SPEC } from "@/lib/constants";
 import { drapedParts } from "@/lib/garment/drapedParts";
 import { buildMannequin } from "@/lib/mannequin/buildMannequin";
+import { pieceContactsSchema } from "@/lib/drape/pieceContactsSchema";
+import { BELT_TYPES } from "@/lib/trims/beltTypes";
 import { withBelt } from "@/lib/trims/withBelt";
 import type { BeltType } from "@/types/belt";
 import type { DrapeRequest } from "@/types/drape";
@@ -9,7 +11,7 @@ import { garmentCrossings } from "./garmentCrossings";
 import { settleDressedOver } from "./settleDressedOver";
 
 // Belt types (owner, 2026-12-17): the same tee with a leather, a suede, a webbing and an elastic belt, each a ring closed round the waist.
-// Each sits at the waist outside the tee. The elastic is cut snug (no ease, 75 % across its grain): at 90 % with 2 cm ease it slid
+// Each sits at the waist outside the tee. The elastic is cut snug (no ease, 80 % across its grain): at 90 % with 2 cm ease it slid
 // 12 cm to the hips. A soft sash slides 18 cm, and snug it crosses the tee unless cut thick from jersey: parked until it can be tied. A belt is dressed
 // last (`FreePiece.dressedLast`): sewn together with the tee, the ring closed across the back through it (leather, 143 crossings).
 const MANNEQUIN = { kind: "form", gender: "female", display: "torso", pose: "relaxed" } as const;
@@ -41,7 +43,14 @@ describe("withBelt", () => {
     expect([ring.a[0].from.segment, ring.b[0].from.segment]).toEqual([1, 3]);
     expect(leather.fabric).toBe("fauxLeather");
     expect(withBelt(DEFAULT_SPEC, "sash", AT, "Sash")!.fabric).toBeNull();
-    expect(withBelt(DEFAULT_SPEC, "elastic", AT, "Belt")!.contact.weftPct).toBe(75);
+    expect(withBelt(DEFAULT_SPEC, "elastic", AT, "Belt")!.contact.weftPct).toBe(80);
+  });
+
+  it("every belt's contact passes the server's check (a 75 % elastic was refused there)", () => {
+    for (const type of Object.keys(BELT_TYPES) as BeltType[]) {
+      const added = withBelt(DEFAULT_SPEC, type, AT, "Belt")!;
+      expect(pieceContactsSchema.safeParse({ [added.piece]: added.contact }).success, type).toBe(true);
+    }
   });
 });
 
