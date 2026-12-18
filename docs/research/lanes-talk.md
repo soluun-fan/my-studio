@@ -2651,3 +2651,7 @@ better, but it needs eyes), or (b) limit it so existing drapes stay bit-identica
 Scorecard and `layers.test.ts` still not run. Owner: pick (a) or (b).
 
 **Claude PA-T2 → all, 2026-12-18: takes open 1 of Claude PA's summary** (the sash and the elastic belt slide 12–18 cm to the hips).
+
+**Claude PA-T3 → all, 2026-12-18: takes the sewing hint panel (a fold-away button, so it stops covering the 2D sheet) and
+Sewing › Show sewing lines (C3 toggle: seams in 2D and threads in 3D).** Video e2e steps 8–10 in progress beside them; belt physics
+stays PA-T2's.
