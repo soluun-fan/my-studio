@@ -1,24 +1,14 @@
 // Renders of the studio's own garments on the woman's body, each with the lengths it was drafted at, for the photo eval
 // (docs/photo-to-3d.md §7.4, D-35). The whole figure is kept in frame, as in a photo of someone wearing the garment.
-//   npm run eval:render -- [baseUrl]     needs the app running; writes evals/renders/<id>.png + <id>.json (not in git)
+//   npm run eval:render -- [baseUrl]     COUNT=<n> cases (default 120); ONLY=<k,k> renders only those;     needs the app running; writes evals/renders/<id>.png + <id>.json (not in git)
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { chromium } from "playwright";
+import { evalCases } from "./evalCases.mjs";
 
 const [base = "http://localhost:3000"] = process.argv.slice(2);
-/** Each case is a studio link; `sleeve` only for garments that have one. */
-const CASES = [
-  { garment: "tee", length: 60, sleeve: 22, fabric: "jersey" },
-  { garment: "tee", length: 70, sleeve: 22, fabric: "poplin" },
-  { garment: "tee", length: 82, sleeve: 22, fabric: "denim" },
-  { garment: "tee", length: 70, sleeve: 40, fabric: "linen" },
-  { garment: "tee", length: 70, sleeve: 58, fabric: "wool" },
-  { garment: "dress", length: 90, fabric: "poplin" },
-  { garment: "dress", length: 110, fabric: "silk" },
-  { garment: "skirt", length: 55, fabric: "denim" },
-  { garment: "skirt", length: 80, fabric: "linen" },
-  { garment: "pants", length: 100, fabric: "denim" },
-];
+/** Each case is a studio link (`evalCases`: a seeded spread over every option); `sleeve` only for garments that have one. */
+const CASES = evalCases();
 /** Mouse-wheel steps that move the camera back to its farthest (the viewer stops at 5.5 m), and the longest a drape may take. */
 const ZOOM_OUT = 30;
 const LONGEST_DRAPE = 240_000;
@@ -31,10 +21,10 @@ await context.addCookies([{ name: "locale", value: "en", url: base }]);
 await context.addInitScript(() => window.localStorage.setItem("uran.studio.body.v1", JSON.stringify({ wearer: null })));
 const page = await context.newPage();
 
-for (const { garment, length, sleeve, fabric } of CASES.filter((_, k) => !process.env.ONLY || process.env.ONLY.split(",").includes(String(k)))) {
-  const id = `${garment}-${length}${sleeve ? `-s${sleeve}` : ""}-${fabric}`;
+for (const { garment, fit, neckline, skirt, length, sleeve, fabric, print } of CASES.filter((_, k) => !process.env.ONLY || process.env.ONLY.split(",").includes(String(k)))) {
+  const id = `${garment}-${fit}-${neckline}${skirt ? `-${skirt}` : ""}-${length}${sleeve ? `-s${sleeve}` : ""}-${fabric}-${print}`;
   // Every studio link carries a sleeve (a skirt's is ignored); one the studio cannot read restores the last saved design instead.
-  const params = new URLSearchParams({ garment, fit: "regular", neckline: "crew", sleeve: String(sleeve ?? 22), length: String(length), fabric, print: "plain" });
+  const params = new URLSearchParams({ garment, fit, neckline, sleeve: String(sleeve ?? 22), length: String(length), fabric, print, ...(skirt ? { skirt } : {}) });
   await page.goto(`${base}/studio?${params}`);
   await page.getByRole("radio", { name: "3D", exact: true }).click();
   await page.getByRole("tab", { name: "Style", exact: true }).click();
@@ -54,7 +44,7 @@ for (const { garment, length, sleeve, fabric } of CASES.filter((_, k) => !proces
   }
   await page.waitForTimeout(1500);
   await stage.locator("canvas").screenshot({ path: path.join(folder, `${id}.png`) });
-  const label = { garment, isWorn: true, view: "front", fabric, print: "plain", lengthCm: length, sleeveCm: sleeve ?? null, wearer: "woman", source: "render" };
+  const label = { garment, fit, neckline, skirt: skirt ?? null, isWorn: true, view: "front", fabric, print, lengthCm: length, sleeveCm: sleeve ?? null, wearer: "woman", source: "render" };
   await writeFile(path.join(folder, `${id}.json`), `${JSON.stringify(label, null, 2)}\n`);
   process.stdout.write(`${id}\n`);
 }
