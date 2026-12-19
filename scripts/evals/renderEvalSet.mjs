@@ -18,7 +18,11 @@ await mkdir(folder, { recursive: true });
 const browser = await chromium.launch({ channel: "chromium", args: ["--use-angle=metal", "--enable-gpu", "--ignore-gpu-blocklist"] });
 const context = await browser.newContext({ viewport: { width: 1180, height: 960 } });
 await context.addCookies([{ name: "locale", value: "en", url: base }]);
-await context.addInitScript(() => window.localStorage.setItem("uran.studio.body.v1", JSON.stringify({ wearer: null })));
+// Pro mode (the full workspace, where the avatar choices are), with no wearer saved so no first-visit dialog.
+await context.addInitScript(() => {
+  window.localStorage.setItem("uran.studio.body.v1", JSON.stringify({ wearer: null }));
+  window.localStorage.setItem("uran.studio.step.v1", JSON.stringify({ step: "style", isGuided: false }));
+});
 const page = await context.newPage();
 
 for (const { garment, fit, neckline, skirt, length, sleeve, fabric, print } of CASES.filter((_, k) => !process.env.ONLY || process.env.ONLY.split(",").includes(String(k)))) {
@@ -35,6 +39,14 @@ for (const { garment, fit, neckline, skirt, length, sleeve, fabric, print } of C
   const stage = page.locator('section[aria-label="3D preview"]');
   await page.waitForTimeout(150);
   await page.locator('section[aria-label="3D preview"][aria-busy="false"]').waitFor({ timeout: LONGEST_DRAPE });
+  // A drape that failed (cold server, busy pool) shows a bare body: try once more, and never save it as a labelled picture.
+  const failed = page.getByText("Could not fit the garment");
+  if (await failed.isVisible()) {
+    await page.getByRole("button", { name: "Try again" }).click().catch(() => undefined);
+    await page.waitForTimeout(150);
+    await page.locator('section[aria-label="3D preview"][aria-busy="false"]').waitFor({ timeout: LONGEST_DRAPE });
+    if (await failed.isVisible()) { process.stdout.write(`${id} FAILED, skipped\n`); continue; }
+  }
   await stage.getByRole("button", { name: "Front", exact: true }).click();
   await page.waitForTimeout(1500);
   await stage.locator("canvas").hover();
