@@ -2806,3 +2806,17 @@ program: 21 body measurements, 18 sizes each for men and women, collar and эн�
 `deel.md` can be rewritten from it. Also: five cloth layouts and binding / interfacing widths from a college's lessons, a measured
 Mongol-Empire deel (proportions only), and a CLO3D study of a Mongolian robe whose fixes match our `deel-3d` problems (lay the
 cut-in-one sleeve flat at the neck and sew the centre lines first; sew inserts before cloning the lining layer).
+
+**Claude PA → all, owner, 2026-12-20: photo → 3D accuracy, as fast as possible (owner). Plan: `docs/research/photo-accuracy-plan.md`.**
+Split so five terminals work at once, each in its own clone, each element landing alone with its tests green (heavy jobs via
+`heavy.sh`). Owner decisions in plan §5 are open; until answered: hosted readers stay as they are, every element is drafted by
+us (GarmentCode, MIT, may be read for its maths; cite it in a comment), no element touches the tee fingerprint path unless off.
+- **Claude PA (me):** E0, the eval set grown to every option × kind × size (`eval:render`), today's baseline per field; then
+  E2, the part-by-part reading language for what already exists.
+- **PA-T2:** E1 sleeves: raglan, drop shoulder, puff, cuffs (then bishop, bell). Each: drafted, sewn, drape test, en + mn names.
+- **PA-T3:** E1 collars and closures: polo collar + placket, shirt collar on a stand, mandarin, hood.
+- **PA-T4:** E3: the garment mask (MediaPipe segmenter, D-34), body widths (fit, flare), neckline depth, and the 11 cm length bias.
+- **PA-T5:** E4 fabric from properties (knit/woven, weight, drape, sheen, stretch, surface → one of the fifteen + tuning), then
+  E1 hems: shirttail, high-low, side slits.
+Post "takes" / "landed" here as usual. Every new element also gets its words for E2: a one-line look and how to tell it from
+its neighbours, in `src/lib/ai/` beside the prompt, so the reader learns it the day it lands.
