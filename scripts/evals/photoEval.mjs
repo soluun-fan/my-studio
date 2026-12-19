@@ -40,6 +40,9 @@ for (const { file, id, label } of pictures) {
     lengthCm, lengthError: Number.isFinite(lengthCm) ? lengthCm - label.lengthCm : null, isLengthMeasured: Boolean(link.hemRung),
     sleeveCm: label.sleeveCm === null ? null : sleeveCm, sleeveError: label.sleeveCm === null || !Number.isFinite(sleeveCm) ? null : sleeveCm - label.sleeveCm,
     isSleeveMeasured: Boolean(link.sleeveAt), fabric: link.fabric ?? null, isFabricRight: link.fabric === label.fabric,
+    // Style fields, scored only where the label has them and the garment uses them (a skirt has no neckline).
+    ...Object.fromEntries(["fit", "neckline", "skirt", "print"].map((key) => [`is${key[0].toUpperCase()}${key.slice(1)}Right`,
+      label[key] === undefined || label[key] === null || (key === "neckline" && !["tee", "dress"].includes(label.garment)) ? null : link[key] === label[key]])),
   });
   process.stdout.write(`${JSON.stringify(rows.at(-1))}\n`);
   await page.close();
@@ -52,6 +55,8 @@ const summary = {
   pictures: rows.length,
   kindAccuracy: share(rows.map((row) => row.isKindRight)),
   fabricAccuracy: share(rows.map((row) => row.isFabricRight)),
+  ...Object.fromEntries(["Fit", "Neckline", "Skirt", "Print"].map((key) => [`${key.toLowerCase()}Accuracy`,
+    share(rows.map((row) => row[`is${key}Right`]).filter((flag) => flag !== null))])),
   lengthMaeMeasured: mae(rows.filter((row) => row.isLengthMeasured && row.lengthError !== null).map((row) => row.lengthError)),
   lengthMaeEstimated: mae(rows.filter((row) => !row.isLengthMeasured && row.lengthError !== null).map((row) => row.lengthError)),
   sleeveMaeMeasured: mae(rows.filter((row) => row.isSleeveMeasured && row.sleeveError !== null).map((row) => row.sleeveError)),
