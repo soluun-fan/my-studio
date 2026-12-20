@@ -28,10 +28,12 @@ export function draftTeePattern(spec: GarmentSpec): DraftedPattern {
   const { collar, closure, hasPocket } = spec.style;
   const neckline = collar ? "crew" : spec.style.neckline;
   const front = draftBodice(block, "front", neckline, false, spec.style);
-  const back = draftBodice(block, "back", neckline, false, spec.style);
+  const drafted = draftBodice(block, "back", neckline, false, spec.style);
+  // P2.2: a woven neck smaller than the head opens down a zip at centre back, cut as the quarter zip's opening (D-53).
+  const back = spec.style.backZip && !collar ? withPlacketOpening(drafted, "zip") : drafted;
   const sleeve = draftSleeve(block, spec);
   // Half pieces cut on the fold: the full neckline is twice front + back.
-  const necklineLength = 2 * (necklineSeamLength(front) + necklineSeamLength(back));
+  const necklineLength = 2 * (necklineSeamLength(front) + necklineSeamLength(drafted));
   const [neckband, ...extras] = (collar ? [...draftCollar(collar, necklineLength), ...(closure === "zip" ? [] : [draftPlacket()])] : [draftNeckband(necklineLength)])
     .concat(hasPocket ? [draftPocket(front)] : [])
     .map((draft) => finishPiece(draft, allowance));
@@ -69,6 +71,6 @@ export function draftTeePattern(spec: GarmentSpec): DraftedPattern {
     ...(sleeveStyleOf(spec) === "puff" && { capGather: PUFF_SLEEVE.gather }),
     necklineLength,
     neckbandLength: neckband.dimensions.find((dimension) => dimension.kind === "bandLength")?.value ?? 0,
-    seamMismatch: seamMismatch(front, back),
+    seamMismatch: seamMismatch(front, drafted),
   };
 }

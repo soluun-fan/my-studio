@@ -60,12 +60,12 @@ type StudioWorkspaceProps = { initialSpec: GarmentSpec; initialPrompt: string; i
 
 export default function StudioWorkspace({ initialSpec, initialPrompt, initialLook, showPhoto, photoDetails, restoreSaved, locale }: StudioWorkspaceProps) {
   const t = useDictionary();
-  const studio = useStudioState(initialSpec, t.sewing);
+  const fabric = useFabricChoice(initialLook);
+  const studio = useStudioState(initialSpec, t.sewing, fabric.material);
   const analyzer = usePromptAnalyzer(studio.spec, studio.setSpec, initialPrompt);
   const exporter = usePatternExport(studio.pattern, garmentKind(studio.spec), t.studio.customize.kinds[garmentKind(studio.spec)], t.pattern.print);
   const theme = useTheme(), layout = useWorkspaceLayout(), guide = useStudioStep(layout.setViewMode), settings = useSettingsState();
   const viewMode = guide.isGuided && layout.viewMode === "split" ? "3d" : layout.viewMode, showProperties = layout.showProperties && !guide.isGuided;
-  const fabric = useFabricChoice(initialLook);
   const photo = useStudioPhoto(showPhoto), { material, setMaterial } = fabric;
   const physics = useFabricTuning(material, initialLook);
   const { pieceFabrics, setPieceFabric, colours, setFabricColour, restore: restorePieces } = usePieceFabrics(), contacts = usePieceContacts();

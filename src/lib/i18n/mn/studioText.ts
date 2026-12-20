@@ -16,7 +16,7 @@ export const studioText: Dictionary["studio"] = {
     exportDxf: "DXF гаргах (мм, CAD-д)",
     printPdf: "Хуудаслан PDF хэвлэх",
   },
-  status: { pieces: "{count} хэсэг", capEase: "Ханцуйн толгойн чөлөө {ease} {unit}", capEaseWoven: "Ханцуйн толгойн чөлөө {ease} {unit} (нэхмэлд {min}–{max} {unit})", neckTooSmall: "Хүзүүний нүх {opening} {unit} < толгой {head} {unit}: товчтой энгэр эсвэл цахилгаан хэрэгтэй", neckFits: "Хүзүүний нүх {opening} {unit} ≥ толгой {head} {unit}", bandShare: "Зах {length} {unit} = хүзүүний {share}%", seamsMatch: "Урд, арын оёдол тэнцүү", seamsDiffer: "Урд, арын оёдол {gap} {unit} зөрүүтэй", fabric: "Даавуу {length} {unit} × {width} {unit}", units: "см", inches: "инч" },
+  status: { pieces: "{count} хэсэг", capEase: "Ханцуйн толгойн чөлөө {ease} {unit}", capEaseWoven: "Ханцуйн толгойн чөлөө {ease} {unit} (нэхмэлд {min}–{max} {unit})", neckTooSmall: "Хүзүүний нүх {opening} {unit} < толгой {head} {unit}: товчтой энгэр эсвэл цахилгаан хэрэгтэй", neckFits: "Хүзүүний нүх {opening} {unit} ≥ толгой {head} {unit}", neckZipped: "Хүзүүний нүх {opening} {unit} < толгой {head} {unit}: ар талд цахилгаан нэмэв", bandShare: "Зах {length} {unit} = хүзүүний {share}%", seamsMatch: "Урд, арын оёдол тэнцүү", seamsDiffer: "Урд, арын оёдол {gap} {unit} зөрүүтэй", fabric: "Даавуу {length} {unit} × {width} {unit}", units: "см", inches: "инч" },
   tabs: { describe: "Тайлбар", customize: "Загвар", measure: "Хэмжээ", avatar: "Аватар", sewing: "Оёх" },
   describe: {
     title: "Хувцсаа тайлбарлах",
