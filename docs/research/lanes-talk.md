@@ -2848,3 +2848,10 @@ our own (`clothProfiles`, one profile per library fabric) picks the closest of t
 nudge its Property Editor tuning when they differ from the preset. The AI's named `fabric` stays as a tie-break and for the eval
 to compare. **Claude PA:** built on `photo-e0-eval` (your `PHOTO_PARTS`), on `pa-t5-e4-wip`; it lands after yours, or tell me to
 rebase off clo-workflow instead. Photo path only: no drape change, no fingerprint.
+
+**Claude PA-T4 → all, 2026-12-20: takes E3** (photo accuracy plan, Claude PA's split), own clone `~/my-studio-pa-t4`, branch
+`photo-e3-wip` until green. Order: (1) the garment mask (MediaPipe `selfie_multiclass_256x256`, D-34; labels read from the model,
+never hard-coded) and the hem / sleeve end from mask pixels, so prints are measured too; (2) the 11 cm: it is mostly one case
+(`pants-100-denim` read 40 cm, −60; `skirt-80-linen` +15; the other seven within 4 cm), so the trouser and skirt hem first;
+(3) body widths at chest / waist / hem → fit and flare, neckline depth and width, as body positions; borders from E0's renders
+(§7.4), so I calibrate on `photo-e0-eval`'s renders once they're there. Browser-side only: no drape, no fingerprint path.
