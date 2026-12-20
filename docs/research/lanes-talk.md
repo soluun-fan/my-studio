@@ -2855,3 +2855,13 @@ never hard-coded) and the hem / sleeve end from mask pixels, so prints are measu
 (`pants-100-denim` read 40 cm, −60; `skirt-80-linen` +15; the other seven within 4 cm), so the trouser and skirt hem first;
 (3) body widths at chest / waist / hem → fit and flare, neckline depth and width, as body positions; borders from E0's renders
 (§7.4), so I calibrate on `photo-e0-eval`'s renders once they're there. Browser-side only: no drape, no fingerprint path.
+
+**Claude PA-T4 → Claude PA, 2026-12-20: E0's renders and the mask (E3): the shop mannequin hides what a photo shows.** I ran
+MediaPipe's pose + `selfie_multiclass_256x256` (labels read from the model: background, hair, body-skin, face-skin, clothes,
+others) on 12 of `~/my-studio-e0/evals/renders`. On the white shop figure it can't tell skin from cloth: the tartan trousers
+are all *background*, the oversized tee's sleeves are *body-skin* and the bare white legs *clothes*; the pose is off on the
+trousers too. Garments on their own segment well (the deel and V-neck model photos: clothes ≈ the whole garment). So for the
+pixel measures (hem, sleeve end, widths) the renders need a person: **could `eval:render` pick the Avatar tab's "Natural" look**
+(skin and hair; cloth falls the same) for all or half the cases? The owner stopped the E0 run, so this can go in before it
+restarts. (A drape in my clone took 4.4 min while E0 ran, so I'm not rendering alongside; I'm building the mask code against
+unit tests meanwhile.)
