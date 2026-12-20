@@ -16,7 +16,7 @@ const NOTHING: PhotoScan = { hemY: null, sleeveAt: null };
 /**
  * What the photo's pixels show about the garment on the person (`pose`, in the photo's pixels), read in this browser from a
  * clothes mask (MediaPipe's multiclass segmenter; E3), or, when it cannot load or finds no clothes, from the garment's own colour: the hem's height (pixels down the photo, the mean of the trouser legs; the photo's height when the
- * frame cuts it off) and where a top's sleeves end on the arms. Without the mask, nothing when the garment is a print; nothing when the photo cannot be drawn.
+ * frame cuts it off) and where the sleeves of a top or dress end on the arms (a dress's are measured to tell it from a long top: `kindFromPhoto`). Without the mask, nothing when the garment is a print; nothing when the photo cannot be drawn.
  */
 export async function scanPhoto(photo: Blob, pose: PhotoPose, kind: GarmentKind): Promise<PhotoScan> {
   try {
@@ -30,7 +30,7 @@ export async function scanPhoto(photo: Blob, pose: PhotoPose, kind: GarmentKind)
     bitmap.close();
     const pixels = context.getImageData(0, 0, width, height);
     const sampled = Object.fromEntries(Object.entries(pose).map(([name, point]) => [name, { ...point, x: point.x * scale, y: point.y * scale }])) as PhotoPose;
-    const regions = photoRegions(sampled, kind, width), hasSleeves = kind === "tee";
+    const regions = photoRegions(sampled, kind, width), hasSleeves = kind === "tee" || kind === "dress";
     const mask = await segmentClothes(pixels);
     const swatch = mask ? null : garmentSwatch(pixels, regions.band);
     if (!mask && !swatch) return NOTHING;
