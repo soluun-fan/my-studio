@@ -54,7 +54,16 @@ export default function CustomizePanel({ kind, onKind, style, dye, onChange, onD
           options={(["slim", "regular", "oversized"] as const).map((fit) => ({ value: fit, label: fitNames[fit] }))}
         />
       </PanelSection>
-      {(kind === "tee" || kind === "dress") && (
+      {kind === "tee" && (
+        <PanelSection title={t.collar} hint={t.collarHint}>
+          <PillGroup
+            value={style.collar ?? "none"}
+            onChange={(value) => onChange("collar", value === "none" ? undefined : value)}
+            options={(["none", "polo"] as const).map((collar) => ({ value: collar, label: t.collars[collar] }))}
+          />
+        </PanelSection>
+      )}
+      {(kind === "dress" || (kind === "tee" && !style.collar)) && (
         <PanelSection title={t.neckline}>
           <PillGroup
             value={style.neckline}

@@ -11,6 +11,10 @@ export const sewingText = {
       title: "Prepare and cut",
       detail: "Wash the fabric first. {fold}. Put FRONT and BACK on the fold, cut the SLEEVE twice and the NECKBAND once. Snip the notches, no deeper than {sa}.",
     },
+    preparePolo: {
+      title: "Prepare and cut",
+      detail: "Wash the fabric first. {fold}. Put FRONT and BACK on the fold, cut the SLEEVE twice, the PLACKET twice and the COLLAR once (rib or self-knit). Interface the placket strips. Snip the notches, no deeper than {sa}.",
+    },
     shoulders: {
       title: "Sew the shoulders",
       detail: "Right sides together, sew front to back at the shoulders with {sa}. Add clear elastic so the seam does not stretch.",
@@ -22,6 +26,14 @@ export const sewingText = {
     vneck: {
       title: "Bind the V-neck",
       detail: "Cut a band about 85% of the neckline length. Start at the V point, then fold a mitre at the front and topstitch.",
+    },
+    placket: {
+      title: "Set in the placket",
+      detail: "Cut the 3 × 10 cm opening at centre front. Fold each PLACKET strip lengthways, sew the over strip to the wearer's right side of the opening and the under strip to the left with {sa}, then stitch both feet across the bottom of the opening.",
+    },
+    poloCollar: {
+      title: "Attach the polo collar",
+      detail: "Fold the COLLAR lengthways, match its ends to the middle of each placket strip and sew it round the neckline with {sa}. Turn it down at the middle of its depth and sew the buttons and buttonholes on the placket.",
     },
     sleeves: {
       title: "Set in the sleeves",

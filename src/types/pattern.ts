@@ -16,8 +16,8 @@ export type StyleOptions = {
   seamAllowance: SeamAllowance;
   /** Dresses only; a straight skirt when missing. */
   skirt?: DressSkirt;
-  /** Dresses only: a tie sash over a waist seam (D-38). */
-  hasSash?: boolean;
+  /** Dresses only: a tie sash over a waist seam (D-38). */ hasSash?: boolean;
+  /** Tees only: a collar in place of the rib neckband; absent = the neckband. */ collar?: import("./collar").Collar;
 };
 
 export type GarmentSpec = {
@@ -61,7 +61,7 @@ export type Dimension = { from: Point; to: Point; kind: DimensionKind; value: nu
 
 /** Pattern pieces, shared by the 2D pattern and the 3D garment (both sleeves map to "sleeve"). */
 export type PieceId =
-  | "front" | "back" | "sleeve" | "neckband" | "skirtFront" | "skirtBack" | "pantsFront" | "pantsBack" | "waistband" | "sash" | "topBand" | "armholeBand";
+  | "front" | "back" | "sleeve" | "neckband" | "skirtFront" | "skirtBack" | "pantsFront" | "pantsBack" | "waistband" | "sash" | "topBand" | "armholeBand" | "collar" | "placket";
 
 export type PieceDraft = {
   id: ClothPieceId;
