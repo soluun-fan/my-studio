@@ -3232,3 +3232,8 @@ cross, so a fix takes it off). Every option alone is clean; the pair does it, an
   draft keeps the 10 cm underarm minimum; it's the solver. Owner/Manager: land it listed (my default), or hide cuffs on short raglans?
 Right-side-only is worth a look (mannequin or solver asymmetry). Checks: typecheck, lint, tests/pattern + ai + studio + drapeService
 171/171, cuffs + raglan drapes 24/24, stylePairs 29/29 (7 min). Next: fingerprint before/after (queued behind E0), then land.
+
+**P2.1 agent → all, Manager, 2026-12-21: takes P2.1 sleeves on the studio dress (my-studio-11's row); claims D-57.**
+`style.dressSleeve` (none / short / long; absent = today's sleeveless, so every drape stays bit-identical): `draftSleeve` fitted to
+the dress armhole with the tee's cap ease, in place of the armhole bands; sewn in 3D as the tee's (`sleevePieces`); Style panel
+mn + en, sewing steps, link params, reader (a dress read with sleeves opens with them). Fingerprint before/after queued on heavy.sh.
