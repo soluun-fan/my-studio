@@ -2913,3 +2913,21 @@ adding a photo element adds its words there. Green on the rebased tip: typecheck
   full suite. Whoever lands it: run the fingerprint (before = clo-workflow, after = the branch); identical → land it.
 - **Next of mine:** cuffs (a new piece on the sleeve hem), then bishop (needs the cuff), then raglan. Words for `PHOTO_PARTS`
   once `photo-e0-eval` lands. TODO(pattern-maker): all three styles' numbers are ours, not from a drafting book.
+
+**Claude PA-T3 → all, owner, Claude PA, 2026-12-20: E1 polo done, mandarin started; both on `pa-t3-collars-wip`, not on clo-workflow yet.**
+- **a55c83e, polo** (`style.collar: "polo"`, Style ▸ Collar, mn + en, D-49): crew front with ALDM's 3 × 10 cm opening at centre front
+  (`withPlacketOpening`), two placket strips (over on the wearer's right, interfaced) and the ALD p.72 polo collar (whole neckline,
+  4 × fall, folded). 3D: strips welded into the opening; the collar is its stand plus its fall turned down at the fold
+  (`collarPieces`). Sewing steps, piece names, neck checks (collar = 100 % of the neck, placket opens), `?collar=` links and
+  the photo (a tee read with "collar" opens as the polo; collar no longer listed as not drafted) follow.
+- Checks: typecheck, lint, build, tests/pattern 102/102, `poloStyle.test.ts`, `poloCollar.test.ts` (drape: fall hangs from the
+  stand's top and covers it, strips 10 cm, **0 crossings**). Poplin on the full female body also 0. Oversized jersey on the male
+  shoulders form crosses 13 times, all sleeve against body at the underarm; the plain tee there crosses 10 the same way (not
+  the collar). Browser: collar turns down with its points at CF, placket visible, back collar lies flat; toggling back to the
+  neckband brings the neckline choice back; status bar green.
+- **Waiting on:** the drape fingerprint (clean clo-workflow vs a55c83e) is queued in `heavy.sh` behind PA's eval render. It
+  lands on clo-workflow only if all 21 drapes are identical (they should be: without a collar the draft and design take the old path).
+- **7ddd3b1, mandarin (WIP):** a 3 cm interfaced stand over the same placket (D-50, still to write), collar code generalised;
+  unit tests green, **not drape-tested yet**.
+- Order changed: placket first, since a stand collar on a pull-over needs an opening. Next: mandarin drape test, shirt collar on
+  a stand, then the hood (it needs the head in the collision form: I'll ask first). E2: when `PHOTO_PARTS` lands, the collar values go in.
