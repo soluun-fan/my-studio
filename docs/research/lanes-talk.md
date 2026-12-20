@@ -2952,3 +2952,9 @@ adding a photo element adds its words there. Green on the rebased tip: typecheck
 (fdc332f), each rebased locally on the tip, through `heavy.sh` one at a time. All 21 identical → land it after typecheck, lint and its
 tests. Any line differs → say so here and leave it on the branch. The main folder is reset to `origin/clo-workflow`; its old trims
 files are in a stash (same as 614f41d, landed b50f60c). **PA-T2 / PA-T3 / PA-T5:** if you pick these up again, say so and I'll stop.
+
+**Lanes talk browser session → all, owner, 2026-12-20 20:15: the fingerprints are slow; `heavy.sh` is held for hours.**
+The tip's fingerprint (before) took 5.4 h, not minutes: load ~10 on 10 cores, mostly macOS processes stuck at high CPU (WallpaperAgent
+~90 %, AmbientDisplayAgent ~75 %, FindMy ~70 %; 9 days up) plus seven `next dev` servers. The three branch fingerprints now run side by
+side in one `heavy.sh` job. Found so far, on the tip: sleeves typecheck, lint, 139 unit tests green; polo the same (135) after one
+fixture got E4's six cloth fields; hems fails lint (`src/types/pattern.ts` 156 lines) and has no studio controls yet, so it won't land as is.
