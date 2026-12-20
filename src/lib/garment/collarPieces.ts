@@ -4,15 +4,15 @@ import type { GarmentPiece, GarmentSeam, PieceEdge } from "@/types/garment";
 /** An edge the collar's neck edge is sewn to, in order from centre front over the body's left; `isAgainst`: it runs the other way. */
 export type CollaredEdge = { piece: string; edge: string; isAgainst: boolean };
 
-/** Bends this many times stiffer than the fabric: a folded rib collar holds its roll. TODO(pattern-maker). */
-const COLLAR_BODY = 2;
+/** A collar's sizes (m) and how many times stiffer than its fabric it bends (folded or interfaced). `fall`: none on a mandarin. */
+type CollarShape = { length: number; stand: number; fall?: number; strengthen: number };
 
 /**
- * A polo collar (ALD p.72 ref. 7) as two parts of one folded strip, `length` long (m): the stand sewn round the neckline from centre
- * front to centre front, `stand` high, and the fall turned down over it from the stand's top (a fold, not a seam), `fall` deep, one
- * layer out. Both lie round the neck at its own height, x running from centre front over the body's left, as the front does.
+ * A collar, `length` long, as the parts of one folded strip: the stand sewn round the neckline from centre front to centre front,
+ * `stand` high, and on a polo (ALD p.72 ref. 7) the fall turned down over it from the stand's top (a fold, not a seam), `fall`
+ * deep, one layer out. Both lie round the neck at its own height, x running from centre front over the body's left, as the front does.
  */
-export function poloCollarPieces(pieces: GarmentPiece[], order: CollaredEdge[], length: number, stand: number, fall: number, neckY: number) {
+export function collarPieces(pieces: GarmentPiece[], order: CollaredEdge[], { length, stand, fall, strengthen }: CollarShape, neckY: number) {
   const lengths = order.map(({ piece, edge }) => {
     const points = pieces.find(({ key }) => key === piece)?.edges.find(({ name }) => name === edge)?.points;
     if (!points) throw new Error(`No edge ${piece}/${edge} for the collar`);
@@ -27,7 +27,7 @@ export function poloCollarPieces(pieces: GarmentPiece[], order: CollaredEdge[], 
   });
   const ring = { round: "ring" as const, turn: 0, at: { x: 0, y: 0 }, across: 1 as const };
   const standPiece: GarmentPiece = {
-    key: "collarStand", pieceId: "collar", finish: "band", hems: [], strengthen: COLLAR_BODY,
+    key: "collarStand", pieceId: "collar", finish: "band", hems: [], strengthen,
     edges: [
       { name: "top", points: [{ x: 0, y: -stand }, { x: length, y: -stand }] },
       { name: "end", points: [{ x: length, y: -stand }, { x: length, y: 0 }] },
@@ -37,9 +37,11 @@ export function poloCollarPieces(pieces: GarmentPiece[], order: CollaredEdge[], 
     placement: { ...ring, y: neckY },
     lines: [{ points: [{ x: 0, y: 0 }, { x: length, y: 0 }, { x: length, y: -stand }, { x: 0, y: -stand }, { x: 0, y: 0 }], isCut: false }],
   };
+  const seams: GarmentSeam[] = order.map(({ piece, edge }, k): GarmentSeam => ({ a: ["collarStand", `part${k}`], b: [piece, edge] }));
+  if (!fall) return { pieces: [standPiece], seams };
   const corners = [{ x: 0, y: 0 }, { x: length, y: 0 }, { x: length, y: fall }, { x: 0, y: fall }];
   const fallPiece: GarmentPiece = {
-    key: "collarFall", pieceId: "collar", finish: "band", hems: [], strengthen: COLLAR_BODY,
+    key: "collarFall", pieceId: "collar", finish: "band", hems: [], strengthen,
     edges: [
       { name: "top", points: [corners[0], corners[1]] },
       { name: "end", points: [corners[1], corners[2]] },
@@ -49,9 +51,5 @@ export function poloCollarPieces(pieces: GarmentPiece[], order: CollaredEdge[], 
     placement: { ...ring, y: neckY + stand, layer: 1 },
     lines: [{ points: [...corners, corners[0]], isCut: false }],
   };
-  const seams: GarmentSeam[] = [
-    ...order.map(({ piece, edge }, k): GarmentSeam => ({ a: ["collarStand", `part${k}`], b: [piece, edge] })),
-    { a: ["collarStand", "top"], b: ["collarFall", "top"], isFold: true },
-  ];
-  return { pieces: [standPiece, fallPiece], seams };
+  return { pieces: [standPiece, fallPiece], seams: [...seams, { a: ["collarStand", "top"], b: ["collarFall", "top"], isFold: true } satisfies GarmentSeam] };
 }
