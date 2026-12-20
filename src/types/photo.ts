@@ -44,3 +44,6 @@ export type PhotoReview = { items: PhotoReviewItem[]; quality: QualityReason | n
 export type ScanColumn = { x0: number; x1: number; top: number };
 /** Where in a photo the garment is sampled (`band`, a box in pixels) and the columns its hem is followed down. */
 export type ScanRegions = { band: { x0: number; x1: number; y0: number; y1: number }; columns: ScanColumn[] };
+
+/** What the clothes segmenter says each pixel of the sampled picture is, row by row: `GARMENT_MASK` values (`garmentMaskValues`) (0 other, 1 garment, 2 bare skin). */
+export type GarmentMask = { width: number; height: number; pixels: Uint8Array };
