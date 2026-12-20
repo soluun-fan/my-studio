@@ -20,6 +20,13 @@ const collarOf = ({ collar, details }: TeePhotoReading): Pick<StyleOptions, "col
   return details.includes("zip") ? { collar: read ?? "mandarin", closure: "zip" } : { collar: read, closure: undefined };
 };
 
+/** Trousers in the leg shape read (D-56); a straight leg, as drafted, leaves no field. */
+function legStyle(style: StyleOptions, { legShape }: TeePhotoReading): StyleOptions {
+  const drafted: StyleOptions = { ...style };
+  delete drafted.legShape;
+  return legShape.value === "straight" ? drafted : { ...drafted, legShape: legShape.value };
+}
+
 /**
  * Applies a photo reading to a spec. A tee takes fit, neckline, its hem style and slits (D-54), a chest pocket (D-55), a named sleeve length and a
  * body length (hip length keeps the spec's own); a dress, skirt or pair of trousers takes its fit and a named length, a dress also its neckline,
@@ -35,7 +42,7 @@ export function readingToSpec(reading: TeePhotoReading, spec: GarmentSpec): Garm
     const length = KIND_PHOTO_LENGTHS_CM[kind][reading.lengthClass.value];
     return {
       kind,
-      style: kind === "dress" ? { ...style, ...dressStyle(reading) } : style,
+      style: kind === "dress" ? { ...style, ...dressStyle(reading) } : kind === "pants" ? legStyle(style, reading) : style,
       measurements: { ...spec.measurements, length },
     };
   }

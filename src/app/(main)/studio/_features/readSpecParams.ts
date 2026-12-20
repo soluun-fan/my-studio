@@ -16,19 +16,20 @@ const specParamsSchema = z.object({
   hem: styleSchema.shape.hem,
   slits: z.literal("1").optional(),
   pocket: z.literal("1").optional(),
+  leg: styleSchema.shape.legShape,
   sleeve: z.coerce.number(),
   length: z.coerce.number(),
 });
 
 /**
- * The garment from a `?garment=&fit=&neckline=&sleeve=&length=` link (a dress also `&skirt=&sash=1`, a tee `&sleeveStyle=&collar=&closure=&hem=&slits=1&pocket=1`) (made by `studioSpecHref`, e.g. after a photo
+ * The garment from a `?garment=&fit=&neckline=&sleeve=&length=` link (a dress also `&skirt=&sash=1`, a tee `&sleeveStyle=&collar=&closure=&hem=&slits=1&pocket=1`, trousers `&leg=`) (made by `studioSpecHref`, e.g. after a photo
  * reading), on top of the default measurements. A link without `garment` is a tee. Undefined when any value is
  * missing or outside the range its garment allows.
  */
 export function readSpecParams(params: Record<string, string | string[] | undefined>): GarmentSpec | undefined {
   const parsed = specParamsSchema.safeParse(params);
   if (!parsed.success) return undefined;
-  const { garment, fit, neckline, skirt, sash, sleeveStyle, collar, closure, hem, slits, pocket, sleeve, length } = parsed.data;
+  const { garment, fit, neckline, skirt, sash, sleeveStyle, collar, closure, hem, slits, pocket, leg, sleeve, length } = parsed.data;
   const isInRange = (key: MeasurementKey, value: number) => {
     const field = KIND_MEASUREMENT_FIELDS[garment].find((candidate) => candidate.key === key);
     return !field || (value >= field.min && value <= field.max);
@@ -45,6 +46,7 @@ export function readSpecParams(params: Record<string, string | string[] | undefi
       ...(garment === "tee" && hem && hem !== "straight" && { hem }),
       ...(garment === "tee" && slits && { hasSideSlits: true }),
       ...(garment === "tee" && pocket && { hasPocket: true }),
+      ...(garment === "pants" && leg && leg !== "straight" && { legShape: leg }),
     },
     measurements: { ...DEFAULT_SPEC.measurements, sleeve: garment === "tee" ? sleeve : DEFAULT_SPEC.measurements.sleeve, length },
   };

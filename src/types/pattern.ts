@@ -106,9 +106,7 @@ export type DraftedPattern = {
   /** Rib neckband length before it is stretched into the neckline (cm). */ neckbandLength: number;
   /** Largest length difference (cm) between front and back seams sewn together (shoulders, sides). */ seamMismatch: number;
 };
-
 export type SewingStep = { title: string; detail: string };
-
 export type PromptTag = { field: "fit" | "neckline" | "sleeve" | "length" | "knit" | MeasurementKey; value?: string | number };
 
 export type YardageEstimate = {

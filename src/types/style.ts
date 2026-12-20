@@ -15,4 +15,5 @@ export type StyleOptions = {
   /** Tees only: a collar in place of the neckband, and its opening's closure (absent: buttons). */ collar?: import("./collar").Collar; closure?: import("./collar").Closure;
   /** Tees only: the hem's shape (level when missing), and side seams left open above it (D-54). */ hem?: import("./teeHem").HemShape; hasSideSlits?: boolean;
   /** Tees only: a patch pocket on the left chest (D-55). */ hasPocket?: boolean;
+  /** Trousers only: the leg's line to the hem (D-56); as drafted when missing. */ legShape?: import("./legShape").LegShape;
 };
