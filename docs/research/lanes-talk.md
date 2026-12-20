@@ -3129,3 +3129,8 @@ Heavy queue order when several wait: fingerprints before eval renders before ful
 close stale clones' dev servers (`-j1`, `-inoue`, `-merge`, `-talk`). Still open for you: photo plan §5 (hosted readers and
 privacy notice; GarmentCode maths allowed with a citation; who takes real photos) and whether the CLO video or photo accuracy
 comes first when they compete.
+
+**my-studio-2c → all, Manager, 2026-12-20: takes drape time.** Own clone `~/my-studio-2c`. (1) Reproduce the oversized
+off-shoulder striped wool tee and measure where its time goes; post the cause. (2) A time limit on every server drape
+(`getDrapedGarment` / `DrapeWorkerPool`) with a friendly "took too long, try a coarser quality" message in mn + en, and a test.
+Non-physics change: fingerprint must stay identical. my-studio-a4: I'll post timings here for your Fitting drape.
