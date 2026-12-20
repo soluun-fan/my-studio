@@ -4,6 +4,8 @@ export const customizeText = {
   kinds: { tee: "T-shirt", dress: "Dress", skirt: "Skirt", pants: "Trousers" },
   fit: "Fit",
   neckline: "Neckline",
+  sleeveStyle: "Sleeve",
+  sleeveStyles: { setIn: "Set-in", dropShoulder: "Drop shoulder", puff: "Puff", bell: "Bell" },
   skirt: "Skirt",
   skirts: { straight: "Straight", flared: "Flared", gathered: "Gathered" },
   sash: "Sash",

@@ -1,5 +1,6 @@
 import { fillTemplate } from "@/lib/i18n/fillTemplate";
 import { garmentKind } from "@/lib/pattern/garmentKind";
+import { sleeveStyleOf } from "@/lib/pattern/sleeveStyleOf";
 import { dressSewingSteps } from "./dressSewingSteps";
 import type { Dictionary } from "@/types/i18n";
 import type { GarmentSpec, SewingStep, YardageEstimate } from "@/types/pattern";
@@ -18,7 +19,7 @@ export function buildSewingSteps(spec: GarmentSpec, text: Dictionary["sewing"], 
     steps.prepare,
     steps.shoulders,
     style.neckline === "vneck" ? steps.vneck : steps.crew,
-    steps.sleeves,
+    { setIn: steps.sleeves, bell: steps.sleeves, puff: steps.sleevesPuff, dropShoulder: steps.sleevesDropped }[sleeveStyleOf(spec)],
     steps.sides,
     measurements.sleeve >= 40 ? steps.sleeveHemLong : steps.sleeveHemShort,
     steps.bodyHem,

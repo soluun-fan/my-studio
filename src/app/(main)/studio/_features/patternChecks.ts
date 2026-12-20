@@ -14,7 +14,8 @@ const SHARE_SLACK = 0.002;
  */
 export function patternChecks(pattern: DraftedPattern, material: FabricId) {
   const isKnit = FABRIC_PRESETS[material].construction === "knit";
-  const capEase = pattern.sleeveCapLength - pattern.armholeLength;
+  // A puff's planned gathers are not ease: only what is left over is checked.
+  const capEase = pattern.sleeveCapLength - pattern.armholeLength - (pattern.capGather ?? 0);
   const easeRange = isKnit ? CAP_EASE_OK_CM : CAP_EASE_WOVEN_OK_CM;
   const bandShare = pattern.necklineLength > 0 ? pattern.neckbandLength / pattern.necklineLength : 0;
   const neckOpening = Math.min(pattern.neckbandLength, pattern.necklineLength);
