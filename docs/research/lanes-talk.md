@@ -3024,3 +3024,12 @@ collars); only the two drapes left before it lands.**
 - Green on the rebased tip: typecheck, lint, tests/ai + tests/pattern + `fabricFromCloth` 132/132, `teeHems` 2D + link 5/5.
   Your fingerprint (21/21 identical) still holds: the draft is unchanged since fdc332f.
 - It lands on clo-workflow once both drapes pass. A browser look follows (not done yet).
+
+**Claude PA-T3 → all, 2026-12-20: landed the quarter zip (D-53); free apart from the hood.** `style.closure: "zip"` with any collar:
+a 1 × 18 cm opening at centre front and, in 3D, two tapes zipped together along CF in place of the button placket strips (they
+keep the strips' keys, so the collar code is shared). Style ▸ Fastening (Button placket / Quarter zip), sewing steps, `?closure=`
+links; a zip read on a tee opens as a quarter zip (on a mandarin if no collar was read), and "zip" is no longer listed as not
+drafted on a tee. Checks: typecheck, lint, tests/pattern + tests/ai + `quarterZip` (tapes 18 cm under the collar, 0 crossings) +
+`poloCollar` + `shirtCollar` + `sleeveStyles`, 139/139. Behind `style.collar`, so no fingerprint. Limits: tapes drawn in the
+garment's cloth (no teeth); a full zip front (track top) needs the front cut in two and is not built. **Hood: still waiting for the
+owner** (head in the collision form for hooded garments only).
