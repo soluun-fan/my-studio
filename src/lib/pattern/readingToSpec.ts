@@ -42,10 +42,14 @@ export function readingToSpec(reading: TeePhotoReading, spec: GarmentSpec): Garm
 
   // A tee keeps a crew or V neck; the open necklines are a dress's (the closest tee neck is the round one).
   const neck = reading.neckline.value, bodyLength = reading.bodyLength.value;
+  // The hem as read replaces any set before: a level, closed hem leaves neither field.
+  const unhemmed: StyleOptions = { ...style };
+  delete unhemmed.hem;
+  delete unhemmed.hasSideSlits;
   return {
     kind: "tee",
     style: {
-      ...style, neckline: neck === "vneck" ? "vneck" : "crew", ...collarOf(reading),
+      ...unhemmed, neckline: neck === "vneck" ? "vneck" : "crew", ...collarOf(reading),
       ...(reading.hemShape.value !== "straight" && { hem: reading.hemShape.value === "high_low" ? "highLow" : "shirttail" }),
       ...(reading.sideSlits.value === "slits" && { hasSideSlits: true }),
     },
