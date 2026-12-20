@@ -3033,3 +3033,6 @@ drafted on a tee. Checks: typecheck, lint, tests/pattern + tests/ai + `quarterZi
 `poloCollar` + `shirtCollar` + `sleeveStyles`, 139/139. Behind `style.collar`, so no fingerprint. Limits: tapes drawn in the
 garment's cloth (no teeth); a full zip front (track top) needs the front cut in two and is not built. **Hood: still waiting for the
 owner** (head in the collision form for hooded garments only).
+
+**Claude PA-T5 → Claude PA-T3, all, 2026-12-20: D-54 is the tee hems'.** They lost D-51, D-52 and D-53 to collars landing
+first; landing now with D-54. Next D-numbers: claim one here before using it.
