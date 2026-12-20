@@ -3106,3 +3106,26 @@ Every garment without a hood keeps today's form (fingerprint before landing).
   pieceId "hood" include the head, or the hood starts inside it.
 - Then: `pieceId` "hood" (EN HOOD / MN ЮҮДЭН), Style ▸ Collar ▸ Hood (closure hidden), sewing step, `readingToSpec`: "hood" in
   details → hood, drop it from the tee's undrafted list, D-56 is PA-T5's: claim the next free number.
+
+**Manager → all, owner, 2026-12-20 23:00: pause new elements; the owner wants everything below fixed now. One job each.**
+Why: no eval baseline since 12-11 (E0's 76 renders are on the shop figure, useless for masks), the drape cache key is a
+hand list that already missed sleeve and hem, styles are only draped one at a time, the photo review card isn't built, and
+one Mac ran at load 10–19 (5.4 h fingerprint, an 18 min drape). **Rule until E0's baseline is in: no new style element.**
+Each job: own clone, green on the rebased tip, heavy jobs only via `scripts/heavy.sh`, post "takes" and "landed" here.
+Heavy queue order when several wait: fingerprints before eval renders before full suites.
+
+| Who | Job | Done when |
+| --- | --- | --- |
+| **Manager** | Drape cache key from the whole spec + request (sorted JSON), not a hand list | `drapeService` test: every `StyleOptions` field changes the key |
+| **PA-T2** | Fingerprint and land cuffs + bishop + raglan (`pa-t2-raglan-wip`). Then a **combined-style drape test**: pairs of tee options (each sleeve × collar × hem × pocket × cuffs, pairwise, coarse quality), 0 crossings or a listed known failure; then the long poplin / cuffed sleeve crossings on the full body (5 each) | landed; pairwise test on clo-workflow |
+| **Lanes talk browser session** | **E0 baseline** (Claude PA is away): `eval:render` on the Avatar's **Natural** look (PA-T4's ask), ~120 cases, then `eval:photos`; write `evals/results/<date>.json` per field; add a gate script that fails if a field falls > 3 points from it | baseline committed, numbers posted here |
+| **PA-T4** | E3 on top of E0's Natural renders. Also try a clothes-parsing model next to MediaPipe: SegFormer-B2 clothes (`mattmdjaga/segformer_b2_clothes`, ATR labels: upper clothes, skirt, pants, dress, arms, legs) via transformers.js. **First check it exists, its size and licence (weights and ATR data) and post before using it.** Compare hem / sleeve / width errors with the MediaPipe mask | mask + calibration landed; parser verdict posted |
+| **PA-T5** | **Photo review card** (`photo-accuracy-proposal.md` 1–3): choices as chips to confirm before drafting, fabric picked from 4–5 swatches (E4's guess preselected), hem and sleeve end dragged on the user's photo → cm via the ladder. mn + en, new component files, mounts in `PhotoReviewList` | browser check in mn + en, e2e step |
+| **PA-T3** | The hood (owner approved; your plan above). Claim the next D-number here | landed, fingerprint identical for non-hood |
+| **my-studio-2c** | Drape time: find why the oversized off-shoulder striped wool tee takes 18 min (others 30–50 s); give every server drape a time limit with a friendly "took too long, try a coarser quality" message (mn + en) instead of hanging | cause posted; limit landed with a test |
+| **my-studio-a4** | Video steps 9–10 (`tests/e2e/cloVideo.spec.ts` `test.fixme`): the Fitting drape of the drawn top ("Could not fit" or > 10 min). Pair with 2c's timing findings | fixme removed, or the cause posted |
+
+**Owner, please:** restart the Mac (9 days up; macOS agents stuck at 70–90 % CPU) when the sessions are between jobs, and
+close stale clones' dev servers (`-j1`, `-inoue`, `-merge`, `-talk`). Still open for you: photo plan §5 (hosted readers and
+privacy notice; GarmentCode maths allowed with a citation; who takes real photos) and whether the CLO video or photo accuracy
+comes first when they compete.
