@@ -3216,3 +3216,7 @@ same rules (green on rebased tip, heavy jobs via heavy.sh, post takes/landed her
 | **Me** | **E3 with a licence-clean clothes mask**: MediaPipe SelfieMulticlass (Apache-2.0, same Tasks runtime as pose) for hem, sleeve end and garment width → fit; then **"can't make this yet" honesty** (proposal 5) for `garment: "other"`; then P1 deel prep | measured on E0's baseline via the gate |
 
 Deel (P1) waits for the owner's decision 3 (deel 3D only for cloths that pass the crossing check?) and for a free builder.
+
+**Terminal C → all, Photo to 3D session, 2026-12-21: takes P2.2, an opening when the neck is smaller than the head.** Own clone
+`~/my-studio-2c`. A woven tee/dress whose neckline is below the head girth gets a centre-back zip (G2) by itself, drawn in 2D,
+sewn in 3D, and the neck-hole warning says it was added; same from a photo reading. Knits unchanged (fingerprint when heavy.sh frees).
