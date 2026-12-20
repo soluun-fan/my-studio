@@ -15,6 +15,8 @@ import { sleevePieces } from "./sleevePieces";
 import { splitWaistEdge } from "./splitWaistEdge";
 import { taggedEdgeNames } from "./taggedEdgeNames";
 
+/** Edges turned back and stitched: the hem, and side slits left open above it (photo plan E1). */
+const HEMMED = new Set(["hem", "slitLeft", "slitRight"]);
 /** Finished height (cm) of the off-the-shoulder top band (D-37). */
 const TOP_BAND_CM = 2.5;
 /**
@@ -35,7 +37,7 @@ export function topDesign(spec: GarmentSpec, pattern: DraftedPattern, mannequin:
     const isFront = id === "front";
     const edges = splitWaistEdge(pieceEdges(piece, taggedEdgeNames(piece)));
     return {
-      key: id, pieceId: id, edges, finish: "fabric", hems: edges.some(({ name }) => name === "hem") ? ["hem"] : [], lines: flatLines(piece),
+      key: id, pieceId: id, edges, finish: "fabric", hems: edges.filter(({ name }) => HEMMED.has(name)).map(({ name }) => name), lines: flatLines(piece),
       placement: { round: "trunk", turn: isFront ? 0 : Math.PI, at: { x: 0, y: 0 }, y: VIEWER.neckY, across: isFront ? 1 : -1 },
     };
   });
