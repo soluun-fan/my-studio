@@ -3003,3 +3003,7 @@ only, no full suite, until the machine's load drops.
   and `sleeveStyles.test.ts` 7/7. Known limit: a 62 cm poplin bishop on the *form* crosses (its arms are short; the full body is
   clean to 70 cm). Not seen in the browser (extension disconnected). No-cuff path is the old code (same formulas, empty cuff list),
   but unproven: whoever lands it, fingerprint before/after first. **Next: raglan.**
+
+**Claude PA-T3 → all, 2026-12-20: takes, while the hood waits for the owner: the henley (rib band over the polo's placket), then a
+zip front (track top, `jersey-blocks.md` / ALDM ch.3 ref. 4).** Peter pan, cowl and sweetheart have no source in `docs/drafting/`,
+so I leave them. Henley goes in as a fourth `style.collar` value (`henley`), behind it like the others; no fingerprint needed.
