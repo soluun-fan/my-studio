@@ -46,7 +46,8 @@ export const PHOTO_PARTS: PhotoPart[] = [
     { value: "long", look: "" },
   ] },
   { field: "collar", about: "Tees only: what is sewn round the neckline.", otherwise: "none", choices: [
-    { value: "none", look: "no collar: a plain rib band or bound edge round the neck" },
+    { value: "none", look: "no collar: a plain rib band or bound edge all round the neck, no opening at the front" },
+    { value: "henley", look: "no collar: a rib band round the neck that opens at the front on a short button placket" },
     { value: "polo", look: "a soft knit collar folded down over itself, on a short button placket: a polo shirt" },
     { value: "mandarin", look: "a narrow band standing up round the neck, nothing folded down: band or Nehru collar" },
     { value: "shirt", look: "a crisp collar folded down over a separate band (the stand), points at the front: a shirt collar" },

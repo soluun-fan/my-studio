@@ -64,3 +64,26 @@ describe("a mandarin collar (D-50)", () => {
     expect(garmentCrossings(p, mesh.triangles), said).toBe(0);
   });
 }, 600000);
+
+describe("a henley (D-52)", () => {
+  const HENLEY: GarmentSpec = { ...DEFAULT_SPEC, style: { ...DEFAULT_SPEC.style, collar: "henley" } };
+
+  it("drafts the rib neckband the whole neckline long, with the placket", () => {
+    const pattern = draftPattern(HENLEY);
+    expect(pattern.pieces.map(({ id }) => id)).toEqual(["front", "back", "sleeve", "neckband", "placket"]);
+    expect(pattern.neckbandLength).toBeCloseTo(pattern.necklineLength, 6);
+  });
+
+  it("drapes its rib band round the neck over the placket, nothing through anything", () => {
+    const { design, cut, mesh, positions: p } = settleGarment({ spec: HENLEY, fabric: "jersey", mannequin: MANNEQUIN });
+    const band = design.pieces.find(({ key }) => key === "collarStand");
+    expect(band?.pieceId).toBe("neckband");
+    const parts = new Map(drapedParts(design, cut, p).map((part) => [part.key, part.position]));
+    expect(parts.has("collarFall")).toBe(false);
+    const top = (key: string) => Math.max(...Array.from(parts.get(key)!).filter((_, k) => k % 3 === 1));
+    // 2.5 cm finished: it stands above the bodice's neckline.
+    expect(top("collarStand") - top("front"), JSON.stringify({ band: top("collarStand"), front: top("front") })).toBeGreaterThan(0.01);
+    expect(Array.from(p).every(Number.isFinite)).toBe(true);
+    expect(garmentCrossings(p, mesh.triangles)).toBe(0);
+  });
+}, 600000);

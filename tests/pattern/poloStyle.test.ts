@@ -26,6 +26,7 @@ describe("the polo in the studio", () => {
     expect(readingToSpec(READING, DEFAULT_SPEC).style.collar).toBe("polo");
     expect(readingToSpec({ ...READING, collar: seen("shirt") }, DEFAULT_SPEC).style.collar).toBe("shirt");
     expect(readingToSpec({ ...READING, collar: seen("mandarin"), details: [] }, DEFAULT_SPEC).style.collar).toBe("mandarin");
+    expect(readingToSpec({ ...READING, collar: seen("henley"), details: [] }, DEFAULT_SPEC).style.collar).toBe("henley");
     expect(readingToSpec({ ...READING, details: [] }, POLO).style.collar).toBeUndefined();
     expect(undraftedDetailsOf("tee", ["collar", "hood"])).toEqual(["hood"]);
     expect(undraftedDetailsOf("dress", ["collar"])).toEqual(["collar"]);
