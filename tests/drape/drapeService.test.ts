@@ -41,6 +41,13 @@ describe("drape service", () => {
     expect(await Promise.all(answers)).toEqual(["90-jersey", "90-jersey", "90-jersey"]);
   });
 
+  it("drapes a tee of another sleeve style as another garment (2026-12-20: one sleeve style was served another's drape)", async () => {
+    const puff: DrapeRequest = { ...request(90), spec: { ...DEFAULT_SPEC, measurements: { ...DEFAULT_SPEC.measurements, chest: 90 }, style: { ...DEFAULT_SPEC.style, sleeveStyle: "puff" } } };
+    void getDrapedGarment(request(90), stay());
+    void getDrapedGarment(puff, stay());
+    expect(jobs.map(({ request: { spec } }) => spec.style.sleeveStyle ?? "setIn")).toEqual(["setIn", "puff"]);
+  });
+
   it("then drapes the other fabrics ahead, keeping a worker free, so choosing one is immediate", async () => {
     const first = getDrapedGarment(request(90), stay());
     jobs[0].finish();
