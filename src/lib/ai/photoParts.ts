@@ -1,0 +1,66 @@
+import type { PhotoPart } from "@/types/photoParts";
+
+/**
+ * What a garment photo is read for, part by part (E2). Each new element drafted by the studio adds its choice here with a
+ * look that tells it from its neighbours; `teePhotoReadingSchema` must list the same values (checked by tests/ai/photoParts).
+ */
+export const PHOTO_PARTS: PhotoPart[] = [
+  { field: "garment", choices: [
+    { value: "tee", look: "T-shirt, long-sleeve tee, similar knit top" },
+    { value: "dress", look: "one-piece dress, also a long one-piece robe" },
+    { value: "skirt", look: "skirt" },
+    { value: "pants", look: "trousers, jeans, shorts, leggings" },
+    { value: "other", look: "jackets, coats, woven shirts, hoodies, bags, shoes, or when no single garment is visible" },
+  ] },
+  { field: "fit", choices: [
+    { value: "slim", look: "close to the body" },
+    { value: "regular", look: "straight with a little room" },
+    { value: "oversized", look: "boxy, wide, baggy" },
+  ] },
+  { field: "neckline", about: "Only tees and dresses have one.", otherwise: "crew", choices: [
+    { value: "crew", look: "round, close to the neck" },
+    { value: "vneck", look: "a V" },
+    { value: "scoop", look: "a deep wide round neck" },
+    { value: "square", look: "square" },
+    { value: "boat", look: "wide and shallow, almost straight from shoulder to shoulder" },
+    { value: "off_shoulder", look: "the top edge runs across the chest or upper arms with the shoulders bare" },
+  ] },
+  { field: "skirtShape", about: "Dresses only.", otherwise: "straight", choices: [
+    { value: "straight", look: "one piece from shoulder to hem, no seam at the waist: shift, sheath, A-line" },
+    { value: "flared", look: "fitted top and a smooth skirt flaring out from a waist seam, no gathers" },
+    { value: "gathered", look: "fitted top and a full skirt gathered or tiered from a waist seam" },
+  ] },
+  { field: "sleeve", about: "Only tees have sleeves.", otherwise: "short", choices: [
+    { value: "short", look: "upper arm" },
+    { value: "three_quarter", look: "below the elbow" },
+    { value: "long", look: "to the wrist" },
+  ] },
+  { field: "bodyLength", about: "Tees only.", otherwise: "regular", choices: [
+    { value: "cropped", look: "ends at or above the waist" },
+    { value: "regular", look: "ends around the hip" },
+    { value: "longline", look: "ends well below the hip" },
+  ] },
+  { field: "lengthClass", about: "Dress, skirt and pants only; for a tee answer \"medium\" with source \"guessed\". Dress: short above the knee, medium to the knee or calf, long to the ankle or floor. Skirt: short mini, medium to the knee, long midi or maxi. Pants: short shorts above the knee, medium cropped or capri, long full length.", choices: [
+    { value: "short", look: "" },
+    { value: "medium", look: "" },
+    { value: "long", look: "" },
+  ] },
+  { field: "fabric", about: "The closest of the studio's cloths, judged by surface, sheen and how it hangs.", choices: [
+    { value: "jersey", look: "soft knit: tees, matt, clings and folds softly" },
+    { value: "poplin", look: "crisp, smooth, light woven: shirts, summer dresses" },
+    { value: "linen", look: "woven with slubs, dry look, crumpled creases" },
+    { value: "denim", look: "sturdy twill, diagonal weave, often indigo, stiff folds" },
+    { value: "wool", look: "thick, soft, matt, fuzzy: flannel trousers, winter skirts" },
+    { value: "silk", look: "thin, fluid, soft shine, falls in many small folds" },
+    { value: "satin", look: "smooth with a strong glossy sheen, heavier liquid drape" },
+  ] },
+  { field: "print", about: "A logo or graphic on the chest alone is \"plain\".", choices: [
+    { value: "plain", look: "one colour" },
+    { value: "stripes", look: "bold stripes" },
+    { value: "pinstripe", look: "fine stripes" },
+    { value: "gingham", look: "small even checks" },
+    { value: "tartan", look: "plaid" },
+    { value: "dots", look: "dots" },
+    { value: "meander", look: "any other all-over pattern, florals included" },
+  ] },
+];
