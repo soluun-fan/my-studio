@@ -28,6 +28,9 @@ export const photoText: Dictionary["photo"] = {
   },
   review: {
     title: "Зургаас уншсан нь",
+    tapToChange: "Сонголтыг дарж солино.",
+    /** The fabrics the card offers, named by how they feel. */
+    feels: { jersey: "Сунадаг футболк", poplin: "Хатуувтар цамц", denim: "Жинс", chiffon: "Зөөлөн, урсдаг", wool: "Зузаан ноос" },
     toCheck: "Шалгах {count}",
     confirm: "Зөв байна",
     noPerson: "Хүн өмсөөгүй тул уртыг тооцоолж гаргалаа",

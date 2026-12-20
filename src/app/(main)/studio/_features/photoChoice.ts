@@ -1,0 +1,22 @@
+import type { Dispatch, SetStateAction } from "react";
+import type { FabricDye, FabricId, FabricPrint } from "@/types/fabric";
+import type { GarmentSpec } from "@/types/pattern";
+import type { ReviewField } from "@/types/photo";
+import type { DressSkirt, Fit, Neckline } from "@/types/style";
+
+type PhotoChoiceTargets = {
+  setSpec: Dispatch<SetStateAction<GarmentSpec>>;
+  setMaterial: (material: FabricId) => void;
+  changeDye: (change: Partial<FabricDye>) => void;
+};
+
+/** Applies a choice picked on the photo review card to the studio, through the same setters as its own controls (so it undoes). */
+export function photoChoice({ setSpec, setMaterial, changeDye }: PhotoChoiceTargets) {
+  return (field: ReviewField, value: string) => {
+    if (field === "fabric") return setMaterial(value as FabricId);
+    if (field === "print") return changeDye({ print: value as FabricPrint });
+    const style = field === "fit" ? { fit: value as Fit } : field === "neckline" ? { neckline: value as Neckline } : field === "skirt" ? { skirt: value as DressSkirt } : null;
+    if (!style) return;
+    setSpec((spec) => ({ ...spec, style: { ...spec.style, ...style } }));
+  };
+}

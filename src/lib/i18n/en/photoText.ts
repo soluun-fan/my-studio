@@ -27,6 +27,9 @@ export const photoText = {
   },
   review: {
     title: "Photo reading",
+    tapToChange: "Tap a choice to change it.",
+    /** The fabrics the card offers, named by how they feel. */
+    feels: { jersey: "Stretchy T-shirt", poplin: "Crisp shirt", denim: "Denim", chiffon: "Soft and flowy", wool: "Thick wool" },
     toCheck: "{count} to check",
     confirm: "Looks right",
     noPerson: "Nobody is wearing it, so lengths are estimated",
