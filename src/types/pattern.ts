@@ -17,6 +17,7 @@ export type StyleOptions = {
   /** Dresses only: a tie sash over a waist seam (D-38). */ hasSash?: boolean;
   /** Tees only; set in when missing, so designs saved before it existed draft as they did. */ sleeveStyle?: SleeveStyle;
   /** Tees only: a collar in place of the neckband, and its opening's closure (absent: buttons). */ collar?: import("./collar").Collar; closure?: import("./collar").Closure;
+  /** Tees only: the hem's shape (level when missing), and side seams left open above it (D-54). */ hem?: import("./teeHem").HemShape; hasSideSlits?: boolean;
 };
 
 export type GarmentSpec = {
@@ -78,7 +79,6 @@ export type PieceDraft = {
   /** A piece drawn by hand carries the name the user gave it (drafted pieces are named by `id`). */
   name?: string;
 };
-
 export type Bounds = { minX: number; minY: number; maxX: number; maxY: number };
 
 export type PatternPiece = PieceDraft & {

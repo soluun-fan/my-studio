@@ -35,6 +35,15 @@ export const PHOTO_PARTS: PhotoPart[] = [
     { value: "three_quarter", look: "below the elbow" },
     { value: "long", look: "to the wrist" },
   ] },
+  { field: "hemShape", about: "Tees only: the line of the hem.", otherwise: "straight", choices: [
+    { value: "straight", look: "level all round, or dipping only a little at centre front" },
+    { value: "shirttail", look: "curves up at both sides and rounds down at the centre, front and back alike, like a shirt's tails" },
+    { value: "high_low", look: "level at the sides but clearly shorter in front than at the back" },
+  ] },
+  { field: "sideSlits", about: "Tees only: the side seams open for a few centimetres above the hem.", otherwise: "none", choices: [
+    { value: "none", look: "the side seams are closed down to the hem" },
+    { value: "slits", look: "a short split at each side of the hem" },
+  ] },
   { field: "bodyLength", about: "Tees only.", otherwise: "regular", choices: [
     { value: "cropped", look: "ends at or above the waist" },
     { value: "regular", look: "ends around the hip" },

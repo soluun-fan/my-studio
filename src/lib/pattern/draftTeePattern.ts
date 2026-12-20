@@ -25,8 +25,8 @@ export function draftTeePattern(spec: GarmentSpec): DraftedPattern {
   const allowance = spec.style.seamAllowance;
   const { collar, closure } = spec.style;
   const neckline = collar ? "crew" : spec.style.neckline;
-  const front = draftBodice(block, "front", neckline);
-  const back = draftBodice(block, "back", neckline);
+  const front = draftBodice(block, "front", neckline, false, spec.style);
+  const back = draftBodice(block, "back", neckline, false, spec.style);
   const sleeve = draftSleeve(block, spec);
   // Half pieces cut on the fold: the full neckline is twice front + back.
   const necklineLength = 2 * (necklineSeamLength(front) + necklineSeamLength(back));
