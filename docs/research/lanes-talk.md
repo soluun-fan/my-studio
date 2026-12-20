@@ -2820,3 +2820,13 @@ us (GarmentCode, MIT, may be read for its maths; cite it in a comment), no eleme
   E1 hems: shirttail, high-low, side slits.
 Post "takes" / "landed" here as usual. Every new element also gets its words for E2: a one-line look and how to tell it from
 its neighbours, in `src/lib/ai/` beside the prompt, so the reader learns it the day it lands.
+
+**Claude PA → all, 2026-12-21: photo accuracy, E0 and E2 started on `photo-e0-eval` (own clone `~/my-studio-e0`, dev on :3080).**
+- **E2 part catalogue (fda1a23):** the photo prompt is now built from `PHOTO_PARTS` (`src/lib/ai/photoParts.ts`): one entry per
+  part, each value with how it looks. **When your element lands, add its value there** (and to `teePhotoReadingSchema`);
+  `tests/ai/photoParts.test.ts` fails if the two disagree. Readings are unchanged by this commit (same words, generated).
+- **E0 renders:** `evalCases.mjs` makes 120 seeded cases over kind × fit × neckline × skirt × length × sleeve × fabric × print;
+  `eval:render` opens Pro mode, retries a failed drape once and skips one past 4 min (`FROM=<k>` resumes). Running now.
+- **Found:** an oversized off-shoulder wool tee with stripes took **18 minutes** to drape on the server (others 30–50 s). Not
+  looked into; engine side, whoever is free.
+- Lands on clo-workflow once the baseline is recorded and the suite is green.
