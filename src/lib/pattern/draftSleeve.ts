@@ -3,20 +3,33 @@ import type { BodiceBlock, GarmentSpec, PieceDraft, Point } from "@/types/patter
 import { armholeLength } from "./armholeLength";
 import { fitSleeveCap } from "./fitSleeveCap";
 import { pointAtLength } from "./pointAtLength";
+import { PUFF_SLEEVE } from "./puffSleeve";
 import { sampleCubic } from "./sampleCubic";
 import { sleeveCapHalf } from "./sleeveCapHalf";
+import { sleeveStyleOf } from "./sleeveStyleOf";
 
-/** Sleeve with the cap top at (0, 0). Cap halves are sized to the front and back armhole lengths. */
-export function draftSleeve(block: BodiceBlock, { measurements, style }: GarmentSpec): PieceDraft {
-  const capHeight = CAP_HEIGHT_RATIO[style.fit] * (block.armholeDepth - block.shoulderDrop);
-  const halfEase = CAP_EASE[style.fit] / 2;
+/** A dropped shoulder's cap is at most this share of the armhole's height: nearly flat, the shoulder seam lies on the arm. */
+const DROPPED_CAP_RATIO = 0.36;
+/** A bell sleeve's hem: each half this many times the bicep's, with no taper, so it flares from the underarm down. */
+const BELL_FLARE = 1.5;
+
+/**
+ * Sleeve with the cap top at (0, 0). Cap halves are sized to the front and back armhole lengths (a puff's to more, for
+ * gathers); the hem tapers from the bicep (a bell's flares). Always five edges in the same order, so 3D sews every style alike.
+ */
+export function draftSleeve(block: BodiceBlock, spec: GarmentSpec): PieceDraft {
+  const { measurements, style } = spec, sleeveStyle = sleeveStyleOf(spec);
+  const capRatio = sleeveStyle === "dropShoulder" ? Math.min(CAP_HEIGHT_RATIO[style.fit], DROPPED_CAP_RATIO) : CAP_HEIGHT_RATIO[style.fit];
+  const isPuff = sleeveStyle === "puff";
+  const capHeight = capRatio * (block.armholeDepth - block.shoulderDrop) + (isPuff ? PUFF_SLEEVE.lift : 0);
+  const halfEase = (CAP_EASE[style.fit] + (isPuff ? PUFF_SLEEVE.gather : 0)) / 2;
   const frontWidth = fitSleeveCap(armholeLength(block, "front") + halfEase, capHeight, "front");
   const backWidth = fitSleeveCap(armholeLength(block, "back") + halfEase, capHeight, "back");
   const front = sleeveCapHalf(frontWidth, capHeight, "front");
   const back = sleeveCapHalf(backWidth, capHeight, "back");
 
   const length = Math.max(capHeight + 5, measurements.sleeve - block.dropShoulder);
-  const taper = length <= 30 ? 0.88 : Math.max(0.5, 0.88 - (length - 30) * 0.012);
+  const taper = sleeveStyle === "bell" ? BELL_FLARE : length <= 30 ? 0.88 : Math.max(0.5, 0.88 - (length - 30) * 0.012);
   const frontHem: Point = { x: frontWidth * taper, y: length };
   const backHem: Point = { x: -backWidth * taper, y: length };
 

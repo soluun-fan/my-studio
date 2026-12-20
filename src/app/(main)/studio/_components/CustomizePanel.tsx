@@ -1,5 +1,6 @@
 import type { FabricDye } from "@/types/fabric";
 import { useDictionary } from "@/lib/i18n/useDictionary";
+import { SLEEVE_STYLES } from "@/lib/pattern/sleeveStyles";
 import type { GarmentKind, StyleOptions } from "@/types/pattern";
 import FabricSwatches from "./FabricSwatches";
 import GarmentPicker from "./GarmentPicker";
@@ -60,6 +61,15 @@ export default function CustomizePanel({ kind, onKind, style, dye, onChange, onD
             value={style.neckline}
             onChange={(value) => onChange("neckline", value)}
             options={(kind === "dress" ? DRESS_NECKLINES : TEE_NECKLINES).map((neck) => ({ value: neck, label: necklineNames[neck] }))}
+          />
+        </PanelSection>
+      )}
+      {kind === "tee" && (
+        <PanelSection title={t.sleeveStyle}>
+          <PillGroup
+            value={style.sleeveStyle ?? "setIn"}
+            onChange={(value) => onChange("sleeveStyle", value)}
+            options={SLEEVE_STYLES.map((sleeve) => ({ value: sleeve, label: t.sleeveStyles[sleeve] }))}
           />
         </PanelSection>
       )}

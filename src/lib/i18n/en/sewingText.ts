@@ -27,6 +27,14 @@ export const sewingText = {
       title: "Set in the sleeves",
       detail: "Match the top notch to the shoulder seam, 1 notch to the front and 2 notches to the back. Ease the cap in and sew with {sa}.",
     },
+    sleevesPuff: {
+      title: "Gather and set in the sleeves",
+      detail: "Run two gathering rows across the cap between the notches, match the top notch to the shoulder seam, draw the gathers up to fit the armhole and sew with {sa}.",
+    },
+    sleevesDropped: {
+      title: "Sew on the sleeves",
+      detail: "Flat, before closing the sides: match the top notch to the shoulder seam and sew the shallow cap to the armhole with {sa}.",
+    },
     sides: { title: "Close the sides", detail: "Sew from the sleeve hem through the underarm to the body hem in one go, matching the waist notch." },
     sleeveHemShort: { title: "Hem the sleeves", detail: "Turn up the 2.5 cm hem and sew with a twin needle or coverstitch." },
     sleeveHemLong: { title: "Hem the sleeves", detail: "Turn up 2.5 cm and twin-needle, or add a rib cuff about 80% of the sleeve opening." },

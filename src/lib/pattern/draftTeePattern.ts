@@ -9,7 +9,9 @@ import { finishPiece } from "./finishPiece";
 import { flattenOutline } from "./flattenOutline";
 import { necklineSeamLength } from "./necklineSeamLength";
 import { polylineLength } from "./polylineLength";
+import { PUFF_SLEEVE } from "./puffSleeve";
 import { seamMismatch } from "./seamMismatch";
+import { sleeveStyleOf } from "./sleeveStyleOf";
 
 /**
  * Drafts all pieces and lays them out on the canvas (cm): front, back and sleeve in a row,
@@ -51,6 +53,7 @@ export function draftTeePattern(spec: GarmentSpec): DraftedPattern {
     height: height + CANVAS_GAP_CM * 2,
     armholeLength: armholeLength(block, "front") + armholeLength(block, "back"),
     sleeveCapLength: polylineLength(flattenOutline(sleeve.start, sleeve.outline.slice(0, 2)).points),
+    ...(sleeveStyleOf(spec) === "puff" && { capGather: PUFF_SLEEVE.gather }),
     necklineLength,
     neckbandLength: neckband.dimensions.find((dimension) => dimension.kind === "bandLength")?.value ?? 0,
     seamMismatch: seamMismatch(front, back),
