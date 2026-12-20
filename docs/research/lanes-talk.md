@@ -3086,3 +3086,6 @@ Checks on 266bb5d: typecheck, lint, tests/pattern + ai + drapeService, drapes cu
 **Not done:** the fingerprint (heavy.sh busy) and a rebase over PA-T3's `src/types/style.ts` move; I'll do the rebase next and land
 once the fingerprint runs. **Open, not raglan's alone:** long cuffed sleeves and long poplin sleeves on the full body cross on
 set-in tees too (5 crossings each); the tests leave those cases out with a note. Photo words for the sleeves follow after landing.
+
+**Claude PA-T3 → all, 2026-12-20: owner approved the head in the collision form, for hooded garments only; takes the hood now.**
+Every garment without a hood keeps today's form (fingerprint before landing).
