@@ -3,6 +3,7 @@ import type { DraftedPattern, GarmentSpec } from "@/types/pattern";
 import { armholeLength } from "./armholeLength";
 import { calcBodiceBlock } from "./calcBodiceBlock";
 import { draftBodice } from "./draftBodice";
+import { draftCuff } from "./draftCuff";
 import { draftNeckband } from "./draftNeckband";
 import { draftPlacket } from "./draftPlacket";
 import { draftPocket } from "./draftPocket";
@@ -10,7 +11,9 @@ import { draftCollar } from "./draftCollar";
 import { draftSleeve } from "./draftSleeve";
 import { finishPiece } from "./finishPiece";
 import { flattenOutline } from "./flattenOutline";
+import { isCuffed } from "./isCuffed";
 import { necklineSeamLength } from "./necklineSeamLength";
+import { plainSleeveTaper } from "./plainSleeveTaper";
 import { polylineLength } from "./polylineLength";
 import { PUFF_SLEEVE } from "./puffSleeve";
 import { seamMismatch } from "./seamMismatch";
@@ -20,7 +23,7 @@ import { withPocketGuide } from "./withPocketGuide";
 
 /**
  * Drafts all pieces and lays them out on the canvas (cm): front, back and sleeve in a row, the neckband (or a collar and its
- * placket, and a chest pocket) under the sleeve. A collar sits on the crew neckline.
+ * placket, a chest pocket and any cuffs) under the sleeve. A collar sits on the crew neckline.
  */
 export function draftTeePattern(spec: GarmentSpec): DraftedPattern {
   const block = calcBodiceBlock(spec);
@@ -37,6 +40,12 @@ export function draftTeePattern(spec: GarmentSpec): DraftedPattern {
     .map((draft) => finishPiece(draft, allowance));
   const opened = collar ? withPlacketOpening(front, closure) : front;
 
+  // Cuffs (E1) as wide round as the sleeve's hem: from its front underarm end to its back one.
+  const hemWidth = sleeve.outline[2].to.x - sleeve.outline[3].to.x, sleeveLength = sleeve.outline[2].to.y;
+  // A bishop's full hem is gathered into the cuff a plain sleeve of its length would have.
+  const cuffOn = sleeveStyleOf(spec) === "bishop" ? hemWidth * plainSleeveTaper(sleeveLength) : hemWidth;
+  const cuff = isCuffed(spec) ? finishPiece(draftCuff(cuffOn, sleeveLength), allowance) : undefined;
+
   let cursorX = CANVAS_GAP_CM;
   let height = 0;
   const rowPieces = [hasPocket ? withPocketGuide(opened) : opened, back, sleeve].map((draft) => {
@@ -46,7 +55,7 @@ export function draftTeePattern(spec: GarmentSpec): DraftedPattern {
     piece.origin = { x: cursorX, y: CANVAS_GAP_CM };
     if (piece.id === "sleeve") {
       let stacked = pieceHeight, widest = pieceWidth;
-      for (const band of [neckband, ...extras]) {
+      for (const band of [neckband, ...extras, ...(cuff ? [cuff] : [])]) {
         band.origin = { x: cursorX, y: CANVAS_GAP_CM + stacked + CANVAS_GAP_CM };
         stacked = stacked + CANVAS_GAP_CM + (band.bounds.maxY - band.bounds.minY);
         widest = Math.max(widest, band.bounds.maxX - band.bounds.minX);
@@ -61,7 +70,7 @@ export function draftTeePattern(spec: GarmentSpec): DraftedPattern {
   });
 
   return {
-    pieces: [...rowPieces, neckband, ...extras],
+    pieces: [...rowPieces, neckband, ...extras, ...(cuff ? [cuff] : [])],
     width: cursorX,
     height: height + CANVAS_GAP_CM * 2,
     armholeLength: armholeLength(block, "front") + armholeLength(block, "back"),

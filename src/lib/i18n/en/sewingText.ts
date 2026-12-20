@@ -71,6 +71,14 @@ export const sewingText = {
       title: "Sew on the sleeves",
       detail: "Flat, before closing the sides: match the top notch to the shoulder seam and sew the shallow cap to the armhole with {sa}.",
     },
+    cuffs: {
+      title: "Sew on the cuffs",
+      detail: "Sew each cuff into a ring, fold it in half lengthways, quarter-mark it and stretch it evenly onto the sleeve hem, its join at the underarm seam, with {sa}.",
+    },
+    cuffsBishop: {
+      title: "Gather the sleeves into the cuffs",
+      detail: "Run two gathering rows round each sleeve hem, sew each cuff into a ring and fold it in half, draw the gathers up to fit it and sew it on with {sa}, its join at the underarm seam.",
+    },
     sides: { title: "Close the sides", detail: "Sew from the sleeve hem through the underarm to the body hem in one go, matching the waist notch." },
     sleeveHemShort: { title: "Hem the sleeves", detail: "Turn up the 2.5 cm hem and sew with a twin needle or coverstitch." },
     sleeveHemLong: { title: "Hem the sleeves", detail: "Turn up 2.5 cm and twin-needle, or add a rib cuff about 80% of the sleeve opening." },

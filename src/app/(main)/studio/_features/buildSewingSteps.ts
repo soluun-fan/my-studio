@@ -1,5 +1,6 @@
 import { fillTemplate } from "@/lib/i18n/fillTemplate";
 import { garmentKind } from "@/lib/pattern/garmentKind";
+import { isCuffed } from "@/lib/pattern/isCuffed";
 import { sleeveStyleOf } from "@/lib/pattern/sleeveStyleOf";
 import { dressSewingSteps } from "./dressSewingSteps";
 import type { Dictionary } from "@/types/i18n";
@@ -20,9 +21,9 @@ export function buildSewingSteps(spec: GarmentSpec, text: Dictionary["sewing"], 
     ...(style.hasPocket ? [steps.pocket] : []),
     steps.shoulders,
     ...(style.collar ? [style.closure === "zip" ? steps.zip : steps.placket, { polo: steps.poloCollar, mandarin: steps.mandarinCollar, shirt: steps.shirtCollar, henley: steps.henleyBand }[style.collar]] : [style.neckline === "vneck" ? steps.vneck : steps.crew]),
-    { setIn: steps.sleeves, bell: steps.sleeves, puff: steps.sleevesPuff, dropShoulder: steps.sleevesDropped }[sleeveStyleOf(spec)],
+    { setIn: steps.sleeves, bell: steps.sleeves, puff: steps.sleevesPuff, dropShoulder: steps.sleevesDropped, bishop: steps.sleeves }[sleeveStyleOf(spec)],
     style.hasSideSlits ? steps.sidesSlit : steps.sides,
-    measurements.sleeve >= 40 ? steps.sleeveHemLong : steps.sleeveHemShort,
+    sleeveStyleOf(spec) === "bishop" ? steps.cuffsBishop : isCuffed(spec) ? steps.cuffs : measurements.sleeve >= 40 ? steps.sleeveHemLong : steps.sleeveHemShort,
     (style.hem && style.hem !== "straight") || style.hasSideSlits ? steps.bodyHemCurved : steps.bodyHem,
   ].map(withSa);
 }

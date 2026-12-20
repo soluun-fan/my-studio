@@ -18,13 +18,15 @@ export function sleevePieces(pattern: DraftedPattern, { arms }: Mannequin, front
   if (!piece) return { pieces: [], seams: [] };
   const tipX = Math.max(...front.edges.find(({ name }) => name === "shoulderLeft")!.points.map(({ x }) => x));
   const pieces: GarmentPiece[] = [], seams: GarmentSeam[] = [];
+  // A cuffed sleeve's hem is a seam to its cuff, not a turned-up hem.
+  const hems = pattern.pieces.some(({ id }) => id === "cuff") ? [] : ["hem"];
   for (const { side, joint, elbow, radii } of arms) {
     const name = side === 1 ? "Left" : "Right", key = `sleeve${name}`;
     const down = elbow.clone().sub(joint).normalize();
     // The arm's outside lies a radius off its axis; where that passes the shoulder tip, the cap begins.
     const outsideX = Math.abs(joint.x) + radii.deltoid * Math.hypot(down.y, down.z);
     pieces.push({
-      key, pieceId: "sleeve", edges: pieceEdges(piece, SLEEVE), finish: "fabric", hems: ["hem"], lines: flatLines(piece),
+      key, pieceId: "sleeve", edges: pieceEdges(piece, SLEEVE), finish: "fabric", hems, lines: flatLines(piece),
       placement: { round: side === 1 ? "armLeft" : "armRight", turn: 0, at: { x: 0, y: 0 }, y: (tipX + OUTSIDE_TIP - outsideX) / Math.abs(down.x), across: 1 },
     });
     for (const part of ["Top", "Low"]) {
