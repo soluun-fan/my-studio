@@ -10,6 +10,7 @@ import type { MannequinSettings } from "@/types/garment3d";
 import type { MannequinMesh } from "@/types/mannequin";
 import type { GarmentSpec } from "@/types/pattern";
 import type { SimulationQuality } from "@/types/quality";
+import { DrapeTooLongError } from "./DrapeTooLongError";
 import { fetchDrapedGarment } from "./fetchDrapedGarment";
 import { fetchMannequin } from "./fetchMannequin";
 
@@ -31,6 +32,8 @@ const PAUSE = 180;
 export function useDrapedGarment(spec: GarmentSpec, fabric: FabricId, mannequin: MannequinSettings, construction?: "ruffle", under?: DrapeRequest["under"], tuning?: FabricTuning, pieceFabrics?: PieceFabrics, pieceContacts?: PieceContacts, outfit?: DrapeRequest["outfit"], isFree = false, quality?: SimulationQuality, trims?: DrapeRequest["trims"]) {
   const [shown, setShown] = useState<Shown | null>(null);
   const [failed, setFailed] = useState<Fitting | null>(null);
+  /** The last failure was the server's time limit, not a break: the studio suggests a coarser quality. */
+  const [isTooLong, setIsTooLong] = useState(false);
   const [attempt, setAttempt] = useState(0);
   const [fineAsked, setFineAsked] = useState<Fitting | null>(null);
   const isAsked = (fitting: Fitting | null) => fitting?.spec === spec && fitting.fabric === fabric && fitting.tuning === tuning && fitting.pieceFabrics === pieceFabrics && fitting.pieceContacts === pieceContacts && fitting.mannequin === mannequin && fitting.construction === construction && fitting.under === under && fitting.outfit === outfit && fitting.quality === quality && fitting.trims === trims;
@@ -58,8 +61,10 @@ export function useDrapedGarment(spec: GarmentSpec, fabric: FabricId, mannequin:
         if (signal.aborted) return;
         setShown({ ...fitting, body, garment });
         setFailed(null);
-      } catch {
-        if (!signal.aborted) setFailed(fitting);
+      } catch (error) {
+        if (signal.aborted) return;
+        setIsTooLong(error instanceof DrapeTooLongError);
+        setFailed(fitting);
       }
     }, PAUSE);
     return () => { clearTimeout(timer); controller.abort(); };
@@ -69,5 +74,5 @@ export function useDrapedGarment(spec: GarmentSpec, fabric: FabricId, mannequin:
   const retry = () => { setFailed(null); setAttempt((count) => count + 1); };
   const isFitting = isServer && !(isAsked(shown) && shown?.garment) && !hasFailed;
   const askFine = () => setFineAsked({ spec, fabric, tuning, pieceFabrics, pieceContacts, mannequin, construction, under, outfit, quality, trims });
-  return { scene: shown ?? { spec, mannequin, body: null, garment: null, outfit: undefined }, isFitting, hasFailed, retry, isServer, askFine };
+  return { scene: shown ?? { spec, mannequin, body: null, garment: null, outfit: undefined }, isFitting, hasFailed, isTooLong: hasFailed && isTooLong, retry, isServer, askFine };
 }
