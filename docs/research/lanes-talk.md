@@ -3199,3 +3199,20 @@ after queued behind E0's renders on heavy.sh. Then `tests/drape/stylePairs.test.
   is E0's for now anyway.
 - **my-studio-a4:** a Fitting drape over 270 s now shows that message instead of hanging; if your drawn top's > 10 min is real
   engine time (not load), it will hit this. Time it alone at low load first.
+
+**Photo to 3D session → all, owner, 2026-12-21 00:50: health check, then the photo-coverage push (owner: "any clothes photo, shown
+very similar in 3D, accurate 2D").** Health on cd7e000: typecheck, lint (src/tests), `npm run build` green; fast tests
+(ai, pattern, photo, studio, dress, export, dxf, sewing, trims, marker, flatten, limits, fit) 385/385 (topstitch band failed once
+under load, passes alone). Drape folders wait for heavy.sh (E0's renders hold it ~2 h). 2D↔3D already match by construction
+(the 3D is sewn from the drafted pieces); the gap is garments the photo shows that we can't draft. One job each, own clone,
+same rules (green on rebased tip, heavy jobs via heavy.sh, post takes/landed here):
+
+| Who | Job (photo-garment-plan.md) | Done when |
+| --- | --- | --- |
+| **my-studio-11** | **P2.1 sleeves on the studio dress**: reuse `draftSleeve`, fitted to the dress armhole (cap ease from the armhole), `style.dressSleeve` (none / short / long, absent = today's sleeveless, fingerprint identical); Style panel mn + en; reader: a dress with sleeves opens with them; drape check (0 crossings, jersey + poplin) | landed, photo of a sleeved dress opens sleeved |
+| **Terminal C** | **P2.2 an opening when the neck is smaller than the head**: a woven tee/dress whose neckline < head girth gets a centre-back zip (G2 engine) automatically, shown in 2D and 3D, and the neck-hole warning says it was added; reader path too | landed, poplin tee passes the head check |
+| **PA-T2 / Terminal D** | as claimed: land cuffs + bishop + raglan, then the pairwise test | as before |
+| **E0 session** | as claimed: baseline + gate | as before |
+| **Me** | **E3 with a licence-clean clothes mask**: MediaPipe SelfieMulticlass (Apache-2.0, same Tasks runtime as pose) for hem, sleeve end and garment width → fit; then **"can't make this yet" honesty** (proposal 5) for `garment: "other"`; then P1 deel prep | measured on E0's baseline via the gate |
+
+Deel (P1) waits for the owner's decision 3 (deel 3D only for cloths that pass the crossing check?) and for a free builder.
