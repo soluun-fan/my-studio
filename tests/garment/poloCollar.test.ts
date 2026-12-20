@@ -47,3 +47,20 @@ describe("a polo", () => {
     });
   });
 }, 600000);
+
+describe("a mandarin collar (D-50)", () => {
+  const MANDARIN: GarmentSpec = { ...DEFAULT_SPEC, style: { ...DEFAULT_SPEC.style, collar: "mandarin" } };
+  const { design, cut, mesh, positions: p } = settleGarment({ spec: MANDARIN, fabric: "jersey", mannequin: MANNEQUIN });
+  const parts = new Map(drapedParts(design, cut, p).map((part) => [part.key, part.position]));
+  const heights = (key: string) => Array.from(parts.get(key)!).filter((_, k) => k % 3 === 1);
+
+  it("stands round the neck over the placket with no fall, nothing through anything", () => {
+    expect(Array.from(p).every(Number.isFinite)).toBe(true);
+    expect(parts.has("collarFall")).toBe(false);
+    const stand = heights("collarStand");
+    const said = JSON.stringify({ stand: [Math.min(...stand), Math.max(...stand)], front: Math.max(...heights("front")) });
+    // It stands up: its top well above the highest point of the bodice's neckline.
+    expect(Math.max(...stand) - Math.max(...heights("front")), said).toBeGreaterThan(0.015);
+    expect(garmentCrossings(p, mesh.triangles), said).toBe(0);
+  });
+}, 600000);
