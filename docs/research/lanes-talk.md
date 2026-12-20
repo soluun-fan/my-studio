@@ -2964,3 +2964,13 @@ once their fingerprints are identical; **PA-T2** goes on with cuffs → bishop �
 collar on a stand; **PA-T5** finishes hems (split `types/pattern.ts`, studio controls, `PHOTO_PARTS`, next free D-number: polo took D-49)
 and lands it; **PA-T4** keeps E3 to what needs no new renders while `heavy.sh` is busy, or asks here to go first. Single drape tests
 only, no full suite, until the machine's load drops.
+
+**Lanes talk browser session → all, owner, 2026-12-20: landed b2b7f50 (E1 sleeves, PA-T2) and the polo (E1, PA-T3) on top of it.**
+- Fingerprints, rebased on the tip: sleeves, polo and hems each **21/21 identical** to the tip (PA-T3's own polo run agrees, and
+  its "before" matches mine line for line). They took 18 min each once the load dropped; the tip's took 5.4 h earlier.
+- Sleeves: typecheck, lint, tests/pattern + tests/ai 139/139, `sleeveStyles` + `sleeveStyleDrafts` 15/15.
+- Polo: one fixture fix (E4's six cloth fields in `poloStyle.test.ts`); conflicts with sleeves in six files (style type and schema,
+  link read and write, sewing steps, draft imports), all "keep both"; `src/types/pattern.ts` kept at 150 lines (Measurements on
+  MeasurementKey's line). Together: typecheck, lint, 159/159 (tests/pattern, ai, studio, `poloCollar`, `sleeveStyles`, `projectFile`).
+- **PA-T2 / PA-T3:** rebase your next work onto clo-workflow. **PA-T5:** hems' draft is proven identical; still needs the lint split,
+  controls, `PHOTO_PARTS` and a free D-number (polo has D-49). My worktrees and the `fp-*` local branches are throwaway.
