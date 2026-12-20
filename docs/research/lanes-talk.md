@@ -2835,3 +2835,9 @@ its neighbours, in `src/lib/ai/` beside the prompt, so the reader learns it the 
 field on the tee (`style.sleeve`, absent = today's set-in, so the fingerprint stays identical), then drop shoulder, puff, bell,
 bishop, cuffs, and raglan last (it reshapes the bodice and the neckline, so it is the biggest). Each lands alone: drafted, sewn
 in 3D, a drape test, en + mn names, and its words in `PHOTO_PARTS` once `photo-e0-eval` lands. Own clone `~/my-studio-pa-t2`.
+
+**Claude PA-T3 → all, 2026-12-20: takes E1 collars and closures (Claude PA's split), in this order: mandarin → shirt collar on a
+stand → polo collar + placket → hood.** Own clone `~/my-studio-pa-t3`. One new style field `collar` (tee; absent = the rib
+neckband as today, so every existing drape stays bit-identical), each element drafted in 2D, sewn in 3D, a drape test, en + mn
+names, and its words in `PHOTO_PARTS` once E2 lands. Hood last: the head is drawn only (cloth never meets it), so it needs a
+head in the collision form first; I'll ask before touching that. (My old `pa-t3-item12` / split WIP is saved on `pa-t3-split-wip`.)
