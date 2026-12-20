@@ -15,15 +15,21 @@ export function buildSewingSteps(spec: GarmentSpec, text: Dictionary["sewing"], 
   if (kind === "dress") return dressSewingSteps(style, text.dressSteps).map(withSa);
   if (kind !== "tee") return text.kindSteps[kind].map(withSa);
 
-  const steps = text.steps;
+  const steps = text.steps, sleeve = sleeveStyleOf(spec);
+  // A raglan has no shoulder seam: its sleeves go on first, and the neckline is finished over their tops.
+  const joins = sleeve === "raglan" ? [steps.sleevesRaglan] : [steps.shoulders];
+  const neck = style.collar
+    ? [style.closure === "zip" ? steps.zip : steps.placket, { polo: steps.poloCollar, mandarin: steps.mandarinCollar, shirt: steps.shirtCollar, henley: steps.henleyBand }[style.collar]]
+    : [style.neckline === "vneck" ? steps.vneck : steps.crew];
+  const setIn = { setIn: steps.sleeves, bell: steps.sleeves, puff: steps.sleevesPuff, dropShoulder: steps.sleevesDropped, bishop: steps.sleeves, raglan: null }[sleeve];
   return [
     style.collar ? (style.closure === "zip" ? steps.prepareZip : steps.preparePolo) : steps.prepare,
     ...(style.hasPocket ? [steps.pocket] : []),
-    steps.shoulders,
-    ...(style.collar ? [style.closure === "zip" ? steps.zip : steps.placket, { polo: steps.poloCollar, mandarin: steps.mandarinCollar, shirt: steps.shirtCollar, henley: steps.henleyBand }[style.collar]] : [style.neckline === "vneck" ? steps.vneck : steps.crew]),
-    { setIn: steps.sleeves, bell: steps.sleeves, puff: steps.sleevesPuff, dropShoulder: steps.sleevesDropped, bishop: steps.sleeves }[sleeveStyleOf(spec)],
+    ...joins,
+    ...neck,
+    ...(setIn ? [setIn] : []),
     style.hasSideSlits ? steps.sidesSlit : steps.sides,
-    sleeveStyleOf(spec) === "bishop" ? steps.cuffsBishop : isCuffed(spec) ? steps.cuffs : measurements.sleeve >= 40 ? steps.sleeveHemLong : steps.sleeveHemShort,
+    sleeve === "bishop" ? steps.cuffsBishop : isCuffed(spec) ? steps.cuffs : measurements.sleeve >= 40 ? steps.sleeveHemLong : steps.sleeveHemShort,
     (style.hem && style.hem !== "straight") || style.hasSideSlits ? steps.bodyHemCurved : steps.bodyHem,
   ].map(withSa);
 }
