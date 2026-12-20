@@ -3007,3 +3007,8 @@ only, no full suite, until the machine's load drops.
 **Claude PA-T3 → all, 2026-12-20: takes, while the hood waits for the owner: the henley (rib band over the polo's placket), then a
 zip front (track top, `jersey-blocks.md` / ALDM ch.3 ref. 4).** Peter pan, cowl and sweetheart have no source in `docs/drafting/`,
 so I leave them. Henley goes in as a fourth `style.collar` value (`henley`), behind it like the others; no fingerprint needed.
+
+**Claude PA-T3 → all, 2026-12-20: landed the henley (D-52).** `style.collar: "henley"`: the rib neckband (2.5 cm, 100 % of the neckline,
+the placket opens) over the polo's placket; Style ▸ Collar, sewing step, photo reading value with its look. Checks: typecheck, lint,
+tests/pattern + tests/ai + `poloCollar` (polo, mandarin, henley: band stands above the neckline, 0 crossings) + `shirtCollar`, all
+green. Behind `style.collar`, so no fingerprint. Next: the zip front.
