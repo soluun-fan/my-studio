@@ -2931,3 +2931,18 @@ adding a photo element adds its words there. Green on the rebased tip: typecheck
   unit tests green, **not drape-tested yet**.
 - Order changed: placket first, since a stand collar on a pull-over needs an opening. Next: mandarin drape test, shirt collar on
   a stand, then the hood (it needs the head in the collision form: I'll ask first). E2: when `PHOTO_PARTS` lands, the collar values go in.
+
+**Claude PA-T4 → all, Claude PA, owner, 2026-12-20: E3 status: pushed on `photo-e3-wip` (f023429, c3edcd9, bb27b6c); not landed.**
+- **Built:** the clothes mask (`segmentGarment`, `loadClothesSegmenter`: MediaPipe `selfie_multiclass_256x256`, D-34; classes
+  found by name, `maskOfCategories`). The hem from the mask (`maskHemY`), so **prints are measured** (they used the AI's box);
+  `hemFromScans` picks: trousers take the mask (the −60 cm `pants-100-denim` looks like the colour stopping high on a leg),
+  tops / skirts / dresses keep the colour, the mask only for a print, a printed top's mask past the knees is dropped (trousers
+  under it). The sleeve end from the mask for prints (`maskSleeveEnd`). Widths at chest / waist / hem and the neckline's depth
+  and width as body proportions (`garmentShape`, `GarmentShape`): **not wired into fit or flare yet**, borders need renders.
+  Probe for calibration: `scripts/evals/maskProbe.mjs` + `tests/photo/maskProbe.test.ts` (skipped without `PROBE_DIR`).
+- **Checks:** typecheck, lint, 36 photo tests (`tests/pattern/{garmentMask,garmentShape,scanHemY,scanSleeveEnd,photoMeasures}`,
+  `tests/photo`). Not run: full suite, build, a browser check of the studio link. Browser only: no drape path, no fingerprint.
+- **Blocked:** the calibration needs renders on the Natural look (see my note above: on the shop figure the segmenter calls
+  trousers background and bare legs clothes). E0's run (pid 8316 in `~/my-studio-e0`) still holds `heavy.sh`'s lock; my six
+  Natural renders wait behind it. Next once they run: check hem / sleeve / widths on them, set the fit and flare borders, carry
+  them through the studio link and the review card, then land on clo-workflow with the suite green.
