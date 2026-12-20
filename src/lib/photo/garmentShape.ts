@@ -1,8 +1,12 @@
 import type { GarmentMask, GarmentShape, PhotoPose } from "@/types/photo";
 import { GARMENT_MASK } from "./garmentMaskValues";
 
-/** Rows the widths are taken at, as shares of the way from the shoulder line to the hip joints (chest, natural waist). */
-const CHEST_AT = 0.3, WAIST_AT = 0.62;
+/**
+ * Rows the widths are taken at, as shares of the way from the shoulder line to the hip joints: the chest is the narrowest row in
+ * `CHEST_SPAN` (below the underarm, where a sleeve no longer touches the body: at 0.3 a short sleeve doubled it, Natural-look
+ * renders 2026-12-20), the natural waist at `WAIST_AT`.
+ */
+const CHEST_SPAN = [0.35, 0.55] as const, WAIST_AT = 0.62;
 /** The hem's width is taken this share of the torso above the hem, clear of a curved or flared edge. */
 const ABOVE_HEM = 0.06;
 /** Rows (share of the torso) the neckline is looked for below the shoulder line, and above it for the edge of the neck. */
@@ -43,6 +47,14 @@ export function garmentShape(mask: GarmentMask, pose: PhotoPose, hemY: number | 
     const run = runWidth(mask, centreAt(y), y);
     return run === null ? null : run / shoulderWidth;
   };
+  const narrowest = ([from, to]: number[]) => {
+    const widths: number[] = [];
+    for (let y = Math.round(from); y <= Math.round(to); y++) {
+      const width = widthAt(y);
+      if (width !== null) widths.push(width);
+    }
+    return widths.length ? Math.min(...widths) : null;
+  };
   const neckTop = shoulder.y - torso * NECK_ABOVE, neckBottom = shoulder.y + torso * NECK_BELOW;
   const half = Math.max(1, Math.round(shoulderWidth * NECK_HALF));
   const tops = [-half, 0, half].map((dx) => firstGarmentRow(mask, shoulder.x + dx, neckTop, neckBottom));
@@ -58,7 +70,7 @@ export function garmentShape(mask: GarmentMask, pose: PhotoPose, hemY: number | 
     gap = left > 0 && right < mask.width - 1 ? (right - left + 1) / shoulderWidth : null;
   }
   return {
-    chest: widthAt(shoulder.y + torso * CHEST_AT),
+    chest: narrowest(CHEST_SPAN.map((share) => shoulder.y + torso * share)),
     waist: widthAt(shoulder.y + torso * WAIST_AT),
     hem: hemY === null ? null : widthAt(hemY - torso * ABOVE_HEM),
     neckDepth: neckRow === null ? null : (neckRow - shoulder.y) / torso,

@@ -34,6 +34,12 @@ describe("the garment's shape from the mask, as body proportions", () => {
     expect(flared.hem! / flared.waist!).toBeGreaterThan(1.5);
   });
 
+  it("the chest is taken below the underarm, where a short sleeve touching the body no longer counts", () => {
+    // Sleeves 30 px out each side down to row 120 (a third of the torso below the shoulders), the body 40 px each side.
+    const sleeved = garmentShape(garment((y) => (y < 120 ? 70 : 40), 300), POSE, 300);
+    expect(sleeved.chest).toBeCloseTo(81 / 70, 2);
+  });
+
   it("the neckline's depth below the shoulder line and its width", () => {
     const scoop = garmentShape(garment(() => 40, 300, 39, 21), POSE, 300);
     expect(scoop.neckDepth).toBeCloseTo((99 - 70) / 130, 2);
