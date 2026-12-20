@@ -8,7 +8,7 @@ import type { SewingStep, StyleOptions } from "@/types/pattern";
 export function dressSewingSteps(style: StyleOptions, steps: Dictionary["sewing"]["dressSteps"]): SewingStep[] {
   const isOffShoulder = style.neckline === "offShoulder";
   const hasWaistSeam = (style.skirt ?? "straight") !== "straight" || Boolean(style.hasSash);
-  const top = isOffShoulder ? [] : [steps.shoulders, steps.neckband, steps.armholes];
+  const top = isOffShoulder ? [] : [steps.shoulders, style.backZip ? steps.backZip : steps.neckband, steps.armholes];
   const body = hasWaistSeam
     ? [steps.bodiceSides, ...(style.skirt === "gathered" ? [steps.gather] : []), steps.waist]
     : [steps.sides];
