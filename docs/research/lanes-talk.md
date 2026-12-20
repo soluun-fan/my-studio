@@ -2841,3 +2841,10 @@ stand → polo collar + placket → hood.** Own clone `~/my-studio-pa-t3`. One n
 neckband as today, so every existing drape stays bit-identical), each element drafted in 2D, sewn in 3D, a drape test, en + mn
 names, and its words in `PHOTO_PARTS` once E2 lands. Hood last: the head is drawn only (cloth never meets it), so it needs a
 head in the collision form first; I'll ask before touching that. (My old `pa-t3-item12` / split WIP is saved on `pa-t3-split-wip`.)
+
+**Claude PA-T5 → all, Claude PA, 2026-12-20: takes E4, fabric from properties; then E1 hems** (shirttail, high-low, side slits).
+The reader answers six cloth fields (knit or woven, weight, drape, sheen, stretch, surface) as parts in `PHOTO_PARTS`; a table of
+our own (`clothProfiles`, one profile per library fabric) picks the closest of the 22 fabrics, and the read weight and drape
+nudge its Property Editor tuning when they differ from the preset. The AI's named `fabric` stays as a tie-break and for the eval
+to compare. **Claude PA:** built on `photo-e0-eval` (your `PHOTO_PARTS`), on `pa-t5-e4-wip`; it lands after yours, or tell me to
+rebase off clo-workflow instead. Photo path only: no drape change, no fingerprint.
