@@ -5,6 +5,7 @@ import { calcBodiceBlock } from "./calcBodiceBlock";
 import { draftBodice } from "./draftBodice";
 import { draftNeckband } from "./draftNeckband";
 import { draftPlacket } from "./draftPlacket";
+import { draftPocket } from "./draftPocket";
 import { draftCollar } from "./draftCollar";
 import { draftSleeve } from "./draftSleeve";
 import { finishPiece } from "./finishPiece";
@@ -15,15 +16,16 @@ import { PUFF_SLEEVE } from "./puffSleeve";
 import { seamMismatch } from "./seamMismatch";
 import { sleeveStyleOf } from "./sleeveStyleOf";
 import { withPlacketOpening } from "./withPlacketOpening";
+import { withPocketGuide } from "./withPocketGuide";
 
 /**
  * Drafts all pieces and lays them out on the canvas (cm): front, back and sleeve in a row, the neckband (or a collar and its
- * placket) under the sleeve. A collar sits on the crew neckline.
+ * placket, and a chest pocket) under the sleeve. A collar sits on the crew neckline.
  */
 export function draftTeePattern(spec: GarmentSpec): DraftedPattern {
   const block = calcBodiceBlock(spec);
   const allowance = spec.style.seamAllowance;
-  const { collar, closure } = spec.style;
+  const { collar, closure, hasPocket } = spec.style;
   const neckline = collar ? "crew" : spec.style.neckline;
   const front = draftBodice(block, "front", neckline, false, spec.style);
   const back = draftBodice(block, "back", neckline, false, spec.style);
@@ -31,11 +33,13 @@ export function draftTeePattern(spec: GarmentSpec): DraftedPattern {
   // Half pieces cut on the fold: the full neckline is twice front + back.
   const necklineLength = 2 * (necklineSeamLength(front) + necklineSeamLength(back));
   const [neckband, ...extras] = (collar ? [...draftCollar(collar, necklineLength), ...(closure === "zip" ? [] : [draftPlacket()])] : [draftNeckband(necklineLength)])
+    .concat(hasPocket ? [draftPocket(front)] : [])
     .map((draft) => finishPiece(draft, allowance));
+  const opened = collar ? withPlacketOpening(front, closure) : front;
 
   let cursorX = CANVAS_GAP_CM;
   let height = 0;
-  const rowPieces = [collar ? withPlacketOpening(front, closure) : front, back, sleeve].map((draft) => {
+  const rowPieces = [hasPocket ? withPocketGuide(opened) : opened, back, sleeve].map((draft) => {
     const piece = finishPiece(draft, allowance);
     const pieceWidth = piece.bounds.maxX - piece.bounds.minX;
     const pieceHeight = piece.bounds.maxY - piece.bounds.minY;

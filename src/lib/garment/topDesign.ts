@@ -9,6 +9,7 @@ import { dressSkirtPieces } from "./dressSkirtPieces";
 import { flatLines } from "./flatLines";
 import { patternPieceOf } from "./patternPieceOf";
 import { pieceEdges } from "./pieceEdges";
+import { chestPocket } from "./chestPocket";
 import { collarNeck } from "./collarNeck";
 import { sashRing } from "./sashRing";
 import { sleevePieces } from "./sleevePieces";
@@ -28,7 +29,7 @@ const TOP_BAND_GRIP = 0.85;
 /**
  * A tee or a sleeveless dress: front and back joined at the shoulders and sides, a rib neckband and, on a tee, two sleeves.
  * An off-the-shoulder dress has no shoulders, and a band round its top edge instead; a dress with a waist seam has its skirt
- * sewn on there (D-39) and may wear a sash over it (D-38). A collared tee has its collar and placket in place of the neckband (D-49).
+ * sewn on there (D-39) and may wear a sash over it (D-38). A collared tee has its collar and placket in place of the neckband (D-49); a pocket is sewn onto the front (D-55).
  * Each edge is named by the tag its drafted segment carries.
  */
 export function topDesign(spec: GarmentSpec, pattern: DraftedPattern, mannequin: Mannequin): GarmentDesign {
@@ -41,6 +42,8 @@ export function topDesign(spec: GarmentSpec, pattern: DraftedPattern, mannequin:
       placement: { round: "trunk", turn: isFront ? 0 : Math.PI, at: { x: 0, y: 0 }, y: VIEWER.neckY, across: isFront ? 1 : -1 },
     };
   });
+  const pocket = spec.style.hasPocket ? chestPocket(pieces[0], patternPieceOf(pattern, "front")) : null;
+  if (pocket) pieces[0] = pocket.front;
   const isOffShoulder = pieces[0].edges.some(({ name }) => name === "topLeft");
   const joined = isOffShoulder ? ["sideLeft", "sideRight"] : ["shoulderLeft", "shoulderRight", "sideLeft", "sideRight"];
   const seams = joined.map((edge): GarmentSeam => ({ a: ["front", edge], b: ["back", edge] }));
@@ -60,8 +63,8 @@ export function topDesign(spec: GarmentSpec, pattern: DraftedPattern, mannequin:
   // The chest is measured across at the underarm.
   const underarm = patternPieceOf(pattern, "front").dimensions.find(({ kind }) => kind === "quarterChest")!.from.y / 100;
   return {
-    pieces: [...pieces, ...sleeves.pieces, ..."pieces" in band ? band.pieces : [band.piece], ...bindings.pieces, ...skirt.pieces, ...sash.pieces],
-    seams: [...seams, ...sleeves.seams, ...band.seams, ...bindings.seams, ...skirt.seams, ...sash.seams],
+    pieces: [...pieces, ...sleeves.pieces, ..."pieces" in band ? band.pieces : [band.piece], ...bindings.pieces, ...skirt.pieces, ...sash.pieces, ...(pocket ? [pocket.pocket] : [])],
+    seams: [...seams, ...sleeves.seams, ...band.seams, ...bindings.seams, ...skirt.seams, ...sash.seams, ...(pocket ? [pocket.seam] : [])],
     underarmY: VIEWER.neckY - underarm,
   };
 }

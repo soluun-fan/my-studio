@@ -21,6 +21,8 @@ export const customizeText: Dictionary["studio"]["customize"] = {
   hem: "Хормой",
   hems: { straight: "Шулуун", shirttail: "Муруй", highLow: "Ар нь урт" },
   slits: "Хажуугийн задгай",
+  pocket: "Халаас",
+  pockets: { none: "Үгүй", chest: "Цээжний халаас" },
   slitChoices: { closed: "Үгүй", open: "Задгай" },
   hemHint: "Муруй хормой, ар нь урт хормой, хажуугийн задгай нь Uran-ы өөрийн зураглал бөгөөд оёдлын мэргэжилтэн хараахан шалгаагүй.",
   seamAllowance: "Оёдлын нэмэгдэл",

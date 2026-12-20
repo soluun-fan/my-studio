@@ -19,6 +19,8 @@ export const customizeText = {
   hem: "Hem",
   hems: { straight: "Straight", shirttail: "Shirttail", highLow: "High-low" },
   slits: "Side slits",
+  pocket: "Pocket",
+  pockets: { none: "None", chest: "Chest pocket" },
   slitChoices: { closed: "None", open: "Slits" },
   hemHint: "Shirttail, high-low and slits are Uran's own drafting, not yet checked by a pattern maker.",
   seamAllowance: "Seam allowance",

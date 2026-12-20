@@ -21,7 +21,7 @@ const collarOf = ({ collar, details }: TeePhotoReading): Pick<StyleOptions, "col
 };
 
 /**
- * Applies a photo reading to a spec. A tee takes fit, neckline, its hem style and slits (D-54), a named sleeve length and a
+ * Applies a photo reading to a spec. A tee takes fit, neckline, its hem style and slits (D-54), a chest pocket (D-55), a named sleeve length and a
  * body length (hip length keeps the spec's own); a dress, skirt or pair of trousers takes its fit and a named length, a dress also its neckline,
  * skirt and sash. Chest, waist and hip are
  * never touched. A garment the studio cannot draft
@@ -52,6 +52,8 @@ export function readingToSpec(reading: TeePhotoReading, spec: GarmentSpec): Garm
       ...unhemmed, neckline: neck === "vneck" ? "vneck" : "crew", ...collarOf(reading),
       ...(reading.hemShape.value !== "straight" && { hem: reading.hemShape.value === "high_low" ? "highLow" : "shirttail" }),
       ...(reading.sideSlits.value === "slits" && { hasSideSlits: true }),
+      // Pockets seen on a tee open as the chest pocket, the one a tee is drafted with (D-55).
+      hasPocket: reading.details.includes("pockets") || undefined,
     },
     measurements: {
       ...spec.measurements,

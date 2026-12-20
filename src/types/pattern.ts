@@ -1,24 +1,10 @@
 import type { ClothPieceId } from "./freePiece";
+import type { StyleOptions } from "./style";
 
 /** What the studio drafts. A spec without `kind` is a tee. */
 export type GarmentKind = "tee" | "dress" | "skirt" | "pants";
-export type Fit = "slim" | "regular" | "oversized";
-/** Crew and V on tees and dresses; the open necklines (scoop, square, boat: ALD adaptations §3) and off-the-shoulder (D-37) on dresses. */
-export type Neckline = "crew" | "vneck" | "scoop" | "square" | "boat" | "offShoulder";
-/** A dress's skirt: one piece with the bodice (straight), or sewn on at a waist seam as a half circle (flared) or gathered (D-39). */ export type DressSkirt = "straight" | "flared" | "gathered";
-/** A tee's sleeve (E1): set in at the shoulder, dropped past it, puffed (gathered cap) or belled (flared hem). */ export type SleeveStyle = "setIn" | "dropShoulder" | "puff" | "bell";
-export type SeamAllowance = 1 | 1.5;
+export type { DressSkirt, Fit, Neckline, SeamAllowance, SleeveStyle, StyleOptions } from "./style";
 export type MeasurementKey = "chest" | "waist" | "hip" | "length" | "sleeve"; export type Measurements = Record<MeasurementKey, number>;
-export type StyleOptions = {
-  fit: Fit;
-  neckline: Neckline;
-  seamAllowance: SeamAllowance;
-  /** Dresses only; a straight skirt when missing. */ skirt?: DressSkirt;
-  /** Dresses only: a tie sash over a waist seam (D-38). */ hasSash?: boolean;
-  /** Tees only; set in when missing, so designs saved before it existed draft as they did. */ sleeveStyle?: SleeveStyle;
-  /** Tees only: a collar in place of the neckband, and its opening's closure (absent: buttons). */ collar?: import("./collar").Collar; closure?: import("./collar").Closure;
-  /** Tees only: the hem's shape (level when missing), and side seams left open above it (D-54). */ hem?: import("./teeHem").HemShape; hasSideSlits?: boolean;
-};
 
 export type GarmentSpec = {
   kind?: GarmentKind;
@@ -61,7 +47,7 @@ export type Dimension = { from: Point; to: Point; kind: DimensionKind; value: nu
 
 /** Pattern pieces, shared by the 2D pattern and the 3D garment (both sleeves map to "sleeve"). */
 export type PieceId =
-  | "front" | "back" | "sleeve" | "neckband" | "skirtFront" | "skirtBack" | "pantsFront" | "pantsBack" | "waistband" | "sash" | "topBand" | "armholeBand" | "collar" | "collarStand" | "placket";
+  | "front" | "back" | "sleeve" | "neckband" | "skirtFront" | "skirtBack" | "pantsFront" | "pantsBack" | "waistband" | "sash" | "topBand" | "armholeBand" | "collar" | "collarStand" | "placket" | "pocket";
 
 export type PieceDraft = {
   id: ClothPieceId;
