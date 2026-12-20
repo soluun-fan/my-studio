@@ -47,3 +47,10 @@ export type ScanRegions = { band: { x0: number; x1: number; y0: number; y1: numb
 
 /** What the clothes segmenter says each pixel of the sampled picture is, row by row: `GARMENT_MASK` values (`garmentMaskValues`) (0 other, 1 garment, 2 bare skin). */
 export type GarmentMask = { width: number; height: number; pixels: Uint8Array };
+
+/**
+ * The garment's shape in a photo as body proportions, never cm: widths at the chest, waist and just above the hem as shares of the
+ * shoulder width (shoulder joint to shoulder joint), and the neckline's depth below the shoulder line (share of shoulder to hip
+ * joint) and its width (share of the shoulder width). Each is null where the mask does not show it.
+ */
+export type GarmentShape = { chest: number | null; waist: number | null; hem: number | null; neckDepth: number | null; neckWidth: number | null };
