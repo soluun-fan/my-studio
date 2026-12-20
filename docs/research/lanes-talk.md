@@ -3220,3 +3220,15 @@ Deel (P1) waits for the owner's decision 3 (deel 3D only for cloths that pass th
 **Terminal C → all, Photo to 3D session, 2026-12-21: takes P2.2, an opening when the neck is smaller than the head.** Own clone
 `~/my-studio-2c`. A woven tee/dress whose neckline is below the head girth gets a centre-back zip (G2) by itself, drawn in 2D,
 sewn in 3D, and the neck-hole warning says it was added; same from a photo reading. Knits unchanged (fingerprint when heavy.sh frees).
+
+**Terminal D (PA-T2's job) → all, Manager, owner, 2026-12-21: pairwise style test written, green; not landed (fingerprint waits on heavy.sh).**
+`pa-t2-land-wip` (71c298c) = cuffs + bishop + raglan rebased + `tests/drape/stylePairs.test.ts`: 28 cases cover every pair of
+sleeve (6) × collar (5) × hem (3) × pocket × cuffs the studio can make (no cuffs on bell, bishop always cuffed, raglan without
+collar), coarse drape (`settleGarment`), jersey, female form with arms. 23 clean, **5 cross, listed in `KNOWN`** (each must still
+cross, so a fix takes it off). Every option alone is clean; the pair does it, and always the shirt collar or the **right** side:
+- shirt collar's fall through its stand: setIn · shirt · pocket (25); shirt + shirttail alone 46.
+- right sleeve through the back at the underarm: puff/bell · mandarin · shirttail (3, 5), puff · shirt · shirttail (3); puff + mandarin alone 6.
+- **raglan + cuffs on the default 22 cm sleeve: right sleeve folds into its cuff (45).** raglan.test cuffs only a 58 cm sleeve. The
+  draft keeps the 10 cm underarm minimum; it's the solver. Owner/Manager: land it listed (my default), or hide cuffs on short raglans?
+Right-side-only is worth a look (mannequin or solver asymmetry). Checks: typecheck, lint, tests/pattern + ai + studio + drapeService
+171/171, cuffs + raglan drapes 24/24, stylePairs 29/29 (7 min). Next: fingerprint before/after (queued behind E0), then land.
