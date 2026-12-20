@@ -15,7 +15,7 @@ export const studioText = {
     exportDxf: "Export DXF (mm, for CAD)",
     printPdf: "Print tiled PDF",
   },
-  status: { pieces: "{count} pieces", capEase: "Sleeve cap ease {ease} {unit}", capEaseWoven: "Sleeve cap ease {ease} {unit} (woven needs {min}–{max} {unit})", neckTooSmall: "Neck opening {opening} {unit} < head {head} {unit}: needs a placket or zip", neckFits: "Neck opening {opening} {unit} ≥ head {head} {unit}", bandShare: "Neckband {length} {unit} = {share}% of neckline", seamsMatch: "Front and back seams match", seamsDiffer: "Front and back seams differ by {gap} {unit}", fabric: "Fabric {length} {unit} × {width} {unit}", units: "cm", inches: "in" },
+  status: { pieces: "{count} pieces", capEase: "Sleeve cap ease {ease} {unit}", capEaseWoven: "Sleeve cap ease {ease} {unit} (woven needs {min}–{max} {unit})", neckTooSmall: "Neck opening {opening} {unit} < head {head} {unit}: needs a placket or zip", neckFits: "Neck opening {opening} {unit} ≥ head {head} {unit}", neckZipped: "Neck opening {opening} {unit} < head {head} {unit}: a back zip was added", bandShare: "Neckband {length} {unit} = {share}% of neckline", seamsMatch: "Front and back seams match", seamsDiffer: "Front and back seams differ by {gap} {unit}", fabric: "Fabric {length} {unit} × {width} {unit}", units: "cm", inches: "in" },
   tabs: { describe: "Describe", customize: "Style", measure: "Size", avatar: "Avatar", sewing: "Sewing" },
   describe: {
     title: "Describe your garment",

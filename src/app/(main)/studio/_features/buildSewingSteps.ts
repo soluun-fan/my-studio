@@ -20,7 +20,7 @@ export function buildSewingSteps(spec: GarmentSpec, text: Dictionary["sewing"], 
   const joins = sleeve === "raglan" ? [steps.sleevesRaglan] : [steps.shoulders];
   const neck = style.collar
     ? [style.closure === "zip" ? steps.zip : steps.placket, { polo: steps.poloCollar, mandarin: steps.mandarinCollar, shirt: steps.shirtCollar, henley: steps.henleyBand }[style.collar]]
-    : [style.neckline === "vneck" ? steps.vneck : steps.crew];
+    : [style.backZip ? steps.backZip : style.neckline === "vneck" ? steps.vneck : steps.crew];
   const setIn = { setIn: steps.sleeves, bell: steps.sleeves, puff: steps.sleevesPuff, dropShoulder: steps.sleevesDropped, bishop: steps.sleeves, raglan: null }[sleeve];
   return [
     style.collar ? (style.closure === "zip" ? steps.prepareZip : steps.preparePolo) : steps.prepare,
