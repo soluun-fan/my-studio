@@ -1,7 +1,7 @@
 import { z } from "zod";
 import type { PieceId } from "@/types/pattern";
 
-const PIECE_IDS: [PieceId, ...PieceId[]] = ["front", "back", "sleeve", "neckband", "skirtFront", "skirtBack", "pantsFront", "pantsBack", "waistband", "sash", "topBand", "armholeBand", "collar", "placket"];
+const PIECE_IDS: [PieceId, ...PieceId[]] = ["front", "back", "sleeve", "neckband", "skirtFront", "skirtBack", "pantsFront", "pantsBack", "waistband", "sash", "topBand", "armholeBand", "collar", "collarStand", "placket"];
 
 /** A pattern piece the studio drafts. */
 export const pieceIdSchema = z.enum(PIECE_IDS);

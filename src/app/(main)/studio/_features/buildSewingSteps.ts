@@ -18,7 +18,7 @@ export function buildSewingSteps(spec: GarmentSpec, text: Dictionary["sewing"], 
   return [
     style.collar ? steps.preparePolo : steps.prepare,
     steps.shoulders,
-    ...(style.collar ? [steps.placket, style.collar === "polo" ? steps.poloCollar : steps.mandarinCollar] : [style.neckline === "vneck" ? steps.vneck : steps.crew]),
+    ...(style.collar ? [steps.placket, { polo: steps.poloCollar, mandarin: steps.mandarinCollar, shirt: steps.shirtCollar }[style.collar]] : [style.neckline === "vneck" ? steps.vneck : steps.crew]),
     { setIn: steps.sleeves, bell: steps.sleeves, puff: steps.sleevesPuff, dropShoulder: steps.sleevesDropped }[sleeveStyleOf(spec)],
     steps.sides,
     measurements.sleeve >= 40 ? steps.sleeveHemLong : steps.sleeveHemShort,

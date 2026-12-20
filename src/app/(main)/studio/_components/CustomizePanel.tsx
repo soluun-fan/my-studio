@@ -60,7 +60,7 @@ export default function CustomizePanel({ kind, onKind, style, dye, onChange, onD
           <PillGroup
             value={style.collar ?? "none"}
             onChange={(value) => onChange("collar", value === "none" ? undefined : value)}
-            options={(["none", "polo", "mandarin"] as const).map((collar) => ({ value: collar, label: t.collars[collar] }))}
+            options={(["none", "polo", "mandarin", "shirt"] as const).map((collar) => ({ value: collar, label: t.collars[collar] }))}
           />
         </PanelSection>
       )}

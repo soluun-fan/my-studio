@@ -13,7 +13,7 @@ export const sewingText = {
     },
     preparePolo: {
       title: "Prepare and cut",
-      detail: "Wash the fabric first. {fold}. Put FRONT and BACK on the fold, cut the SLEEVE twice, the PLACKET twice and the COLLAR once. Interface the placket strips (and a mandarin collar). Snip the notches, no deeper than {sa}.",
+      detail: "Wash the fabric first. {fold}. Put FRONT and BACK on the fold, cut the SLEEVE twice, the PLACKET twice and the COLLAR (and a shirt's COLLAR STAND) once. Interface the placket strips and a woven collar. Snip the notches, no deeper than {sa}.",
     },
     shoulders: {
       title: "Sew the shoulders",
@@ -38,6 +38,10 @@ export const sewingText = {
     mandarinCollar: {
       title: "Attach the mandarin collar",
       detail: "Fold the COLLAR lengthways, match its ends to the middle of each placket strip and sew it round the neckline with {sa} so it stands up. Topstitch close to the seam and sew the buttons and buttonholes on the placket.",
+    },
+    shirtCollar: {
+      title: "Attach the shirt collar",
+      detail: "Fold the COLLAR lengthways and sew it to the top edge of the COLLAR STAND. Match the stand's ends to the middle of each placket strip and sew it round the neckline with {sa}; turn the collar down over the stand and sew the buttons and buttonholes on the placket.",
     },
     sleeves: {
       title: "Set in the sleeves",

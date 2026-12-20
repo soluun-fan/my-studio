@@ -30,7 +30,7 @@ export function draftTeePattern(spec: GarmentSpec): DraftedPattern {
   const sleeve = draftSleeve(block, spec);
   // Half pieces cut on the fold: the full neckline is twice front + back.
   const necklineLength = 2 * (necklineSeamLength(front) + necklineSeamLength(back));
-  const [neckband, ...extras] = (collar ? [draftCollar(collar, necklineLength), draftPlacket()] : [draftNeckband(necklineLength)])
+  const [neckband, ...extras] = (collar ? [...draftCollar(collar, necklineLength), draftPlacket()] : [draftNeckband(necklineLength)])
     .map((draft) => finishPiece(draft, allowance));
 
   let cursorX = CANVAS_GAP_CM;
