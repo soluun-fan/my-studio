@@ -51,7 +51,7 @@ describe("drape service", () => {
 
   it("drapes a garment differing in any one style choice as another garment (the key is the whole request)", async () => {
     // Typed over every field: a new style choice fails the typecheck here until it has a value to try.
-    const other: { [K in keyof Required<StyleOptions>]: StyleOptions[K] } = { fit: "oversized", neckline: "vneck", seamAllowance: 1.5, skirt: "flared", hasSash: true, sleeveStyle: "puff", collar: "polo", closure: "zip", hem: "shirttail", hasSideSlits: true, hasPocket: true };
+    const other: { [K in keyof Required<StyleOptions>]: StyleOptions[K] } = { fit: "oversized", neckline: "vneck", seamAllowance: 1.5, skirt: "flared", hasSash: true, dressSleeve: "long", sleeveStyle: "puff", collar: "polo", closure: "zip", hem: "shirttail", hasSideSlits: true, hasPocket: true };
     for (const [field, value] of Object.entries(other)) {
       jobs.length = 0;
       vi.resetModules();

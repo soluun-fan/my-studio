@@ -7,10 +7,14 @@ import { draftBodice } from "./draftBodice";
 import { draftDressSkirt } from "./draftDressSkirt";
 import { draftNeckband } from "./draftNeckband";
 import { draftOffShoulderBodice } from "./draftOffShoulderBodice";
+import { draftSleeve } from "./draftSleeve";
 import { draftStrip } from "./draftStrip";
+import { DRESS_SLEEVE_LENGTHS_CM } from "./dressSleeveLengths";
+import { flattenOutline } from "./flattenOutline";
 import { finishPiece } from "./finishPiece";
 import { layoutPieces } from "./layoutPieces";
 import { necklineSeamLength } from "./necklineSeamLength";
+import { polylineLength } from "./polylineLength";
 import { seamMismatch } from "./seamMismatch";
 
 /** Extra width at the hem (cm, per quarter) over the hip: slim is a straight shift, the others swing out as an A-line. */
@@ -25,7 +29,8 @@ const SASH_TAIL_CM = 45;
 /**
  * A sleeveless knit dress: the tee bodice carried down to the hem and widened (straight skirt), or stopped at a waist seam
  * with a flared or gathered skirt sewn on (D-39). The neck is finished with the rib neckband; an off-the-shoulder bodice
- * (D-37) with an elastic top band instead. A sash (D-38) puts a waist seam in for it to cover.
+ * (D-37) with an elastic top band instead. A sash (D-38) puts a waist seam in for it to cover. Short or long sleeves (D-57) are
+ * the tee's set-in sleeve, its cap fitted to this armhole with the tee's cap ease, in place of the armhole bands.
  */
 export function draftDressPattern(spec: GarmentSpec): DraftedPattern {
   const tee = calcBodiceBlock(spec);
@@ -41,16 +46,18 @@ export function draftDressPattern(spec: GarmentSpec): DraftedPattern {
   const necklineLength = 2 * (necklineSeamLength(front) + necklineSeamLength(back));
   const band = isOffShoulder ? draftStrip("topBand", necklineLength * TOP_BAND_RATIO, TOP_BAND_CM, true) : draftNeckband(necklineLength);
   const sash = hasSash ? [draftStrip("sash", spec.measurements.waist + 2 * SASH_TAIL_CM, SASH_WIDTH_CM, false)] : [];
-  // Each armhole bound with a knit band (D-45); an off-the-shoulder top has no armholes.
-  const armholeBands = isOffShoulder ? [] : [draftArmholeBand(armholeLength(block, "back"), armholeLength(block, "front"))];
-  const pieces = [front, back, ...skirts, band, ...armholeBands, ...sash].map((draft) => finishPiece(draft, allowance));
+  // Sleeves set in (D-57), else each armhole bound with a knit band (D-45); an off-the-shoulder top has no armholes.
+  const dressSleeve = isOffShoulder ? "none" : (spec.style.dressSleeve ?? "none");
+  const sleeve = dressSleeve === "none" ? null : draftSleeve(block, { ...spec, measurements: { ...spec.measurements, sleeve: DRESS_SLEEVE_LENGTHS_CM[dressSleeve] } });
+  const armholeBands = isOffShoulder || sleeve ? [] : [draftArmholeBand(armholeLength(block, "back"), armholeLength(block, "front"))];
+  const pieces = [front, back, ...(sleeve ? [sleeve] : []), ...skirts, band, ...armholeBands, ...sash].map((draft) => finishPiece(draft, allowance));
   const size = layoutPieces(pieces);
 
   return {
     pieces,
     ...size,
     armholeLength: isOffShoulder ? 0 : armholeLength(block, "front") + armholeLength(block, "back"),
-    sleeveCapLength: 0,
+    sleeveCapLength: sleeve ? polylineLength(flattenOutline(sleeve.start, sleeve.outline.slice(0, 2)).points) : 0,
     necklineLength,
     neckbandLength: band.dimensions.find((dimension) => dimension.kind === "bandLength")?.value ?? 0,
     seamMismatch: seamMismatch(front, back),

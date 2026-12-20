@@ -8,6 +8,8 @@ export const customizeText = {
   sleeveStyles: { setIn: "Set-in", dropShoulder: "Drop shoulder", puff: "Puff", bell: "Bell" },
   skirt: "Skirt",
   skirts: { straight: "Straight", flared: "Flared", gathered: "Gathered" },
+  dressSleeve: "Sleeves",
+  dressSleeves: { none: "None", short: "Short", long: "Long" },
   sash: "Sash",
   sashes: { none: "None", tie: "Tie sash" },
   collar: "Collar",
