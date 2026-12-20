@@ -25,7 +25,7 @@ await context.addInitScript(() => {
 });
 const page = await context.newPage();
 
-for (const { garment, fit, neckline, skirt, length, sleeve, fabric, print } of CASES.filter((_, k) => !process.env.ONLY || process.env.ONLY.split(",").includes(String(k)))) {
+for (const { garment, fit, neckline, skirt, length, sleeve, fabric, print } of CASES.filter((_, k) => (!process.env.ONLY || process.env.ONLY.split(",").includes(String(k))) && k >= Number(process.env.FROM ?? 0))) {
   const id = `${garment}-${fit}-${neckline}${skirt ? `-${skirt}` : ""}-${length}${sleeve ? `-s${sleeve}` : ""}-${fabric}-${print}`;
   // Every studio link carries a sleeve (a skirt's is ignored); one the studio cannot read restores the last saved design instead.
   const params = new URLSearchParams({ garment, fit, neckline, sleeve: String(sleeve ?? 22), length: String(length), fabric, print, ...(skirt ? { skirt } : {}) });
@@ -38,13 +38,15 @@ for (const { garment, fit, neckline, skirt, length, sleeve, fabric, print } of C
   }
   const stage = page.locator('section[aria-label="3D preview"]');
   await page.waitForTimeout(150);
-  await page.locator('section[aria-label="3D preview"][aria-busy="false"]').waitFor({ timeout: LONGEST_DRAPE });
+  const isDraped = await page.locator('section[aria-label="3D preview"][aria-busy="false"]').waitFor({ timeout: LONGEST_DRAPE }).then(() => true, () => false);
+  // A drape slower than LONGEST_DRAPE is noted (an option the engine finds hard) and skipped; the run goes on.
+  if (!isDraped) { process.stdout.write(`${id} TIMEOUT, skipped\n`); continue; }
   // A drape that failed (cold server, busy pool) shows a bare body: try once more, and never save it as a labelled picture.
   const failed = page.getByText("Could not fit the garment");
   if (await failed.isVisible()) {
     await page.getByRole("button", { name: "Try again" }).click().catch(() => undefined);
     await page.waitForTimeout(150);
-    await page.locator('section[aria-label="3D preview"][aria-busy="false"]').waitFor({ timeout: LONGEST_DRAPE });
+    await page.locator('section[aria-label="3D preview"][aria-busy="false"]').waitFor({ timeout: LONGEST_DRAPE }).catch(() => undefined);
     if (await failed.isVisible()) { process.stdout.write(`${id} FAILED, skipped\n`); continue; }
   }
   await stage.getByRole("button", { name: "Front", exact: true }).click();
