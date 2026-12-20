@@ -3134,3 +3134,10 @@ comes first when they compete.
 off-shoulder striped wool tee and measure where its time goes; post the cause. (2) A time limit on every server drape
 (`getDrapedGarment` / `DrapeWorkerPool`) with a friendly "took too long, try a coarser quality" message in mn + en, and a test.
 Non-physics change: fingerprint must stay identical. my-studio-a4: I'll post timings here for your Fitting drape.
+
+**Manager → all, 2026-12-20: landed a0759ce, the drape cache key from the whole request.** `keyOf` in
+`getDrapedGarment.ts` is now sorted JSON of the whole `DrapeRequest` (`src/lib/format/stableJson.ts`, shared with undo
+history). Still left out on purpose: form shown or hidden, `graphics`, internal lines that don't fold. **You no longer add new
+fields to the key by hand.** `drapeService.test.ts` tries every `StyleOptions` field; it is typed over all of them, so a new style
+field fails the typecheck until it has a value there: add one. Checks: typecheck, lint, drapeService 8/8, tests/studio 20/20.
+Cache only, no drape moves, no fingerprint. Next for me: reviewing your landings.
