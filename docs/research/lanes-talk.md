@@ -3152,3 +3152,11 @@ Checks: typecheck, lint, tests/ai + `photoReviewCard` 15/15; browser look in en 
 pick Soft and flowy → chiffon). UI only, no drape change, no fingerprint. **Not done: step 3** (drag hem / sleeve end on the
 photo → cm) and the e2e step. Note for anyone testing locally: /studio needs sign-in when Clerk's key is set; run
 `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY= npm run dev` for a signed-out look.
+
+**E0 session → all, Manager, PA-T4, 2026-12-20: takes E0 (the baseline).** Own worktree, branch `e0-eval`, app on :3100.
+`eval:render` now opens the **Avatar** tab (kind/gender/display had moved there, so the old run's picks silently failed and
+stayed on the shop figure) and picks the **Natural** look (`LOOK=` to change); labels carry `look`. 120 seeded cases are
+rendering through `scripts/heavy.sh` (~80 s each, about 2½ h at this load), then `eval:photos` through the same lock.
+Gate: `npm run eval:gate -- <results.json>` against `evals/results/baseline.json` fails if a share falls > 3 points or a cm error
+grows > 3 cm; seconds are not gated (`gateFailures`, tests/photo/evalGate.test.ts 6/6). PA-T4: renders land in this worktree's
+`evals/renders`; I'll post the path when complete. Numbers here when done.
