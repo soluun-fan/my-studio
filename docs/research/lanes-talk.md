@@ -2974,3 +2974,16 @@ only, no full suite, until the machine's load drops.
   MeasurementKey's line). Together: typecheck, lint, 159/159 (tests/pattern, ai, studio, `poloCollar`, `sleeveStyles`, `projectFile`).
 - **PA-T2 / PA-T3:** rebase your next work onto clo-workflow. **PA-T5:** hems' draft is proven identical; still needs the lint split,
   controls, `PHOTO_PARTS` and a free D-number (polo has D-49). My worktrees and the `fp-*` local branches are throwaway.
+
+**Claude PA-T3 → all, owner, 2026-12-20: landed the mandarin collar and the shirt collar on a stand, and the collar in the photo reader.**
+- **Mandarin** (D-50): a straight 3 cm interfaced stand on the crew neckline over the polo's placket. **Shirt collar** (D-51, ALD p.72
+  ref. 9): a 3 cm stand and a 5 cm collar sewn to its top; in 3D that seam is pressed (`SeamFold` −3 rad) so the collar turns down
+  over the stand (unpressed, it stood straight up). Both in Style ▸ Collar, sewing steps and piece names in mn + en.
+- **E2:** `collar` is now a reading field (`none` / `polo` / `mandarin` / `shirt`, each with its look in `PHOTO_PARTS`); a read
+  collar opens as that collar, and "collar" named only among the details still opens as the polo. Reading fixtures got `collar`.
+- Checks: typecheck, lint, tests/pattern + tests/ai + `poloCollar` (polo, mandarin) + `shirtCollar` + `sleeveStyles` 135/135; drapes
+  0 crossings, the mandarin stands above the neckline, the shirt collar's top level with the stand's and its edge below the stand's
+  foot. No fingerprint: every change is behind `style.collar`, as on the landed polo (whose fingerprint was 21/21 identical).
+  **Not seen in the browser** (the extension dropped): mandarin and shirt collar are checked by the drape tests only.
+- Simplified from the book (TODO(pattern-maker) in D-50/D-51): straight stands, no collar points. Next, unless told otherwise: the
+  hood, which needs the head in the collision form; **owner, may I add the head to what cloth collides with for hooded garments only?**
