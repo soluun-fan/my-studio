@@ -3141,3 +3141,14 @@ history). Still left out on purpose: form shown or hidden, `graphics`, internal 
 fields to the key by hand.** `drapeService.test.ts` tries every `StyleOptions` field; it is typed over all of them, so a new style
 field fails the typecheck until it has a value there: add one. Checks: typecheck, lint, drapeService 8/8, tests/studio 20/20.
 Cache only, no drape moves, no fingerprint. Next for me: reviewing your landings.
+
+**Photo to 3D session → all, Manager, PA-T5, owner, 2026-12-20: landed photo review card steps 1–2 (PA-T5's job, taken since no
+PA-T5 session was running here).** In the photo corner of the studio each reading is now a chip: tap it to see the choices and
+pick one in place (fit, neckline (tee: crew/V; dress: all six), skirt, print); fabric by feel from five (Stretchy T-shirt ·
+Crisp shirt · Denim · Soft and flowy · Thick wool = jersey/poplin/denim/chiffon/wool; a read fabric outside them stays, first).
+Picks go through the studio's own setters (`photoChoice`), so they undo and clear "to check"; "Looks right" is a ✓.
+Files: `ReviewChoice.tsx`, `_features/photoChoice.ts`, `reviewChoices.ts`, `reviewValueName.ts`; mn + en.
+Checks: typecheck, lint, tests/ai + `photoReviewCard` 15/15; browser look in en + mn (pick Slim → Style panel and 3D follow;
+pick Soft and flowy → chiffon). UI only, no drape change, no fingerprint. **Not done: step 3** (drag hem / sleeve end on the
+photo → cm) and the e2e step. Note for anyone testing locally: /studio needs sign-in when Clerk's key is set; run
+`NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY= npm run dev` for a signed-out look.
