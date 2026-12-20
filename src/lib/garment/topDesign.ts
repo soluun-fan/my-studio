@@ -12,6 +12,7 @@ import { patternPieceOf } from "./patternPieceOf";
 import { pieceEdges } from "./pieceEdges";
 import { chestPocket } from "./chestPocket";
 import { collarNeck } from "./collarNeck";
+import { raglanNeckEdges } from "./raglanNeckEdges";
 import { sashRing } from "./sashRing";
 import { sleevePieces } from "./sleevePieces";
 import { splitWaistEdge } from "./splitWaistEdge";
@@ -47,7 +48,10 @@ export function topDesign(spec: GarmentSpec, pattern: DraftedPattern, mannequin:
   if (pocket) pieces[0] = pocket.front;
   const isOffShoulder = pieces[0].edges.some(({ name }) => name === "topLeft");
   const joined = isOffShoulder ? ["sideLeft", "sideRight"] : ["shoulderLeft", "shoulderRight", "sideLeft", "sideRight"];
-  const seams = joined.map((edge): GarmentSeam => ({ a: ["front", edge], b: ["back", edge] }));
+  // A raglan bodice has no shoulders: its sleeves reach the neck instead.
+  const seams = joined.filter((edge) => pieces[0].edges.some(({ name }) => name === edge)).map((edge): GarmentSeam => ({ a: ["front", edge], b: ["back", edge] }));
+  const sleeves = sleevePieces(pattern, mannequin, pieces[0]);
+  const isRaglan = sleeves.pieces.some(({ edges }) => edges.some(({ name }) => name === "neck"));
   const open = isOffShoulder ? "top" : "neck";
   const topEdgeY = isOffShoulder ? pieces[1].edges.find(({ name }) => name === "topLeft")!.points[0].y : 0;
   const length = pattern.neckbandLength / 100;
@@ -55,9 +59,8 @@ export function topDesign(spec: GarmentSpec, pattern: DraftedPattern, mannequin:
     isOffShoulder
       ? { id: "topBand", length, height: TOP_BAND_CM / 100, y: VIEWER.neckY - topEdgeY, elasticLength: Math.min(length, (spec.measurements.chest / 100) * TOP_BAND_GRIP) }
       : { id: "neckband", length, height: NECKBAND_FINISHED_CM / 100, y: VIEWER.neckY },
-    bandedEdges(pieces, [["back", `${open}Left`], ["front", `${open}Left`], ["front", `${open}Right`], ["back", `${open}Right`]]),
+    isRaglan ? raglanNeckEdges(pieces, sleeves.pieces) : bandedEdges(pieces, [["back", `${open}Left`], ["front", `${open}Left`], ["front", `${open}Right`], ["back", `${open}Right`]]),
   );
-  const sleeves = sleevePieces(pattern, mannequin, pieces[0]);
   const cuffs = cuffPieces(pattern, sleeves.pieces);
   const bindings = armholeBandPieces(pattern, mannequin, pieces);
   const skirt = dressSkirtPieces(pattern, pieces);

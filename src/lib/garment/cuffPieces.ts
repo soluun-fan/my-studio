@@ -16,7 +16,7 @@ export function cuffPieces(pattern: DraftedPattern, sleeves: GarmentPiece[]): Pi
   const pieces: GarmentPiece[] = [], seams: GarmentDesign["seams"] = [];
   for (const sleeve of sleeves) {
     const hem = sleeve.edges.find(({ name }) => name === "hem")!;
-    const name = sleeve.key.replace("sleeve", ""), y = sleeve.placement.y + hem.points[0].y;
+    const name = sleeve.key.replace("sleeve", ""), y = sleeve.placement.y + hem.points[0].y - sleeve.placement.at.y;
     const band = bandPiece({
       id: "cuff", key: `cuff${name}`, length, height, y,
       placement: { ...sleeve.placement, turn: Math.PI, y, across: -1 },

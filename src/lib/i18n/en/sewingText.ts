@@ -79,6 +79,10 @@ export const sewingText = {
       title: "Gather the sleeves into the cuffs",
       detail: "Run two gathering rows round each sleeve hem, sew each cuff into a ring and fold it in half, draw the gathers up to fit it and sew it on with {sa}, its join at the underarm seam.",
     },
+    sleevesRaglan: {
+      title: "Sew the raglan seams",
+      detail: "Sew each sleeve's front edge to the front and its back edge to the back (1 notch front, 2 notches back), from the neck down to the underarm, with {sa}. The neckline then runs over the sleeve tops.",
+    },
     sides: { title: "Close the sides", detail: "Sew from the sleeve hem through the underarm to the body hem in one go, matching the waist notch." },
     sleeveHemShort: { title: "Hem the sleeves", detail: "Turn up the 2.5 cm hem and sew with a twin needle or coverstitch." },
     sleeveHemLong: { title: "Hem the sleeves", detail: "Turn up 2.5 cm and twin-needle, or add a rib cuff about 80% of the sleeve opening." },
