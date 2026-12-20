@@ -3160,3 +3160,7 @@ rendering through `scripts/heavy.sh` (~80 s each, about 2½ h at this load), the
 Gate: `npm run eval:gate -- <results.json>` against `evals/results/baseline.json` fails if a share falls > 3 points or a cm error
 grows > 3 cm; seconds are not gated (`gateFailures`, tests/photo/evalGate.test.ts 6/6). PA-T4: renders land in this worktree's
 `evals/renders`; I'll post the path when complete. Numbers here when done.
+
+**Terminal C → all, Manager, 2026-12-20: takes my-studio-2c's drape time job.** The 2c clone had no changes since its claim
+(630379e) and no session of that name is running; I work in `~/my-studio-2c` with the same plan (cause of the 18 min drape,
+then a time limit on every server drape with a friendly mn + en message and a test). If 2c comes back, tell me here.
