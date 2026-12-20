@@ -22,6 +22,7 @@ export function studioSpecHref(
   params.set("length", String(spec.measurements.length));
   if (spec.style.skirt) params.set("skirt", spec.style.skirt);
   if (spec.style.hasSash) params.set("sash", "1");
+  if (garment === "dress" && spec.style.dressSleeve && spec.style.dressSleeve !== "none") params.set("dressSleeve", spec.style.dressSleeve);
   if (garment === "tee" && spec.style.sleeveStyle && spec.style.sleeveStyle !== "setIn") params.set("sleeveStyle", spec.style.sleeveStyle);
   if (spec.style.collar) params.set("collar", spec.style.collar);
   if (spec.style.collar && spec.style.closure) params.set("closure", spec.style.closure);

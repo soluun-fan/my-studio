@@ -10,6 +10,8 @@ export const customizeText = {
   cuffChoices: { none: "None", rib: "Rib cuffs" },
   skirt: "Skirt",
   skirts: { straight: "Straight", flared: "Flared", gathered: "Gathered" },
+  dressSleeve: "Sleeves",
+  dressSleeves: { none: "None", short: "Short", long: "Long" },
   sash: "Sash",
   sashes: { none: "None", tie: "Tie sash" },
   collar: "Collar",
