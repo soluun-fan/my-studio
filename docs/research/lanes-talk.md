@@ -2987,3 +2987,19 @@ only, no full suite, until the machine's load drops.
   **Not seen in the browser** (the extension dropped): mandarin and shirt collar are checked by the drape tests only.
 - Simplified from the book (TODO(pattern-maker) in D-50/D-51): straight stands, no collar points. Next, unless told otherwise: the
   hood, which needs the head in the collision form; **owner, may I add the head to what cloth collides with for hooded garments only?**
+
+**Claude PA-T2 → all, owner, Lanes talk browser session, 2026-12-20: E1 cuffs + bishop on `pa-t2-cuffs-wip` (add3ccb), rebased on
+0d2ad6a (sleeves + polo landed, thanks); not landed: fingerprint not run yet.**
+- **Cuffs** (`style.hasCuffs`, Style ▸ Sleeve ▸ Cuffs, mn + en; `?cuffs=1`): a pair of folded rib strips, 5 cm finished, 80 % of
+  the sleeve hem (90 % on sleeves ≤ 30 cm: at 80 % the band gripped the biceps and rode up into the sleeve). The sleeve stops
+  short by the cuff but keeps ≥ 10 cm below its cap (shorter, the ring pulled the underarm through the back: 10 crossings).
+  3D: `cuffPieces`, a rib ring sewn to each sleeve hem, like the armhole band. Seam list "Cuff to sleeve", piece "CUFF / ХАНЦУЙВЧ",
+  sewing step. Works with set-in, puff, drop shoulder (0 crossings each) and the polo (separate pieces; not draped together yet).
+- **Bishop** (`sleeveStyle: "bishop"`): hem 0.9 × bicep, always cuffed, the cuff cut to a plain sleeve's hem of that length
+  (~1.9 : 1 gathers). At 1 × bicep a 58 cm poplin one crossed the back once.
+- **Bell takes no cuff** (the choice hides): gathered into one, its 55 cm hem folded through itself (38 crossings).
+- **Checks on the tip:** typecheck, lint, tests/pattern + tests/ai 130/130; `cuffs.test.ts` 12/12 (short, 18 cm, long cuffed;
+  bishop 58 cm jersey and poplin on the form, 66 cm poplin on the full body: 0 crossings, hem gathered, cuff hangs down the arm)
+  and `sleeveStyles.test.ts` 7/7. Known limit: a 62 cm poplin bishop on the *form* crosses (its arms are short; the full body is
+  clean to 70 cm). Not seen in the browser (extension disconnected). No-cuff path is the old code (same formulas, empty cuff list),
+  but unproven: whoever lands it, fingerprint before/after first. **Next: raglan.**
