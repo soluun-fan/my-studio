@@ -1,8 +1,8 @@
 import type { UndraftedDetail } from "@/types/ai";
 import type { GarmentKind } from "@/types/pattern";
 
-/** A dress is drafted sleeveless and can wear a sash, a tee a (polo) collar, so none of these is left out of one. */
-const DRAFTED_ON: Partial<Record<GarmentKind, readonly UndraftedDetail[]>> = { dress: ["sleeveless", "belt"], tee: ["collar"] };
+/** A dress is drafted sleeveless and can wear a sash, a tee a collar and a quarter zip, so none of these is left out of one. */
+const DRAFTED_ON: Partial<Record<GarmentKind, readonly UndraftedDetail[]>> = { dress: ["sleeveless", "belt"], tee: ["collar", "zip"] };
 
 /** The details a photo showed that the garment it opens as still leaves out. */
 export function undraftedDetailsOf(kind: GarmentKind, details: readonly UndraftedDetail[]): UndraftedDetail[] {

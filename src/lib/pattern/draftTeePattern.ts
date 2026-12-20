@@ -23,19 +23,19 @@ import { withPlacketOpening } from "./withPlacketOpening";
 export function draftTeePattern(spec: GarmentSpec): DraftedPattern {
   const block = calcBodiceBlock(spec);
   const allowance = spec.style.seamAllowance;
-  const { collar } = spec.style;
+  const { collar, closure } = spec.style;
   const neckline = collar ? "crew" : spec.style.neckline;
   const front = draftBodice(block, "front", neckline);
   const back = draftBodice(block, "back", neckline);
   const sleeve = draftSleeve(block, spec);
   // Half pieces cut on the fold: the full neckline is twice front + back.
   const necklineLength = 2 * (necklineSeamLength(front) + necklineSeamLength(back));
-  const [neckband, ...extras] = (collar ? [...draftCollar(collar, necklineLength), draftPlacket()] : [draftNeckband(necklineLength)])
+  const [neckband, ...extras] = (collar ? [...draftCollar(collar, necklineLength), ...(closure === "zip" ? [] : [draftPlacket()])] : [draftNeckband(necklineLength)])
     .map((draft) => finishPiece(draft, allowance));
 
   let cursorX = CANVAS_GAP_CM;
   let height = 0;
-  const rowPieces = [collar ? withPlacketOpening(front) : front, back, sleeve].map((draft) => {
+  const rowPieces = [collar ? withPlacketOpening(front, closure) : front, back, sleeve].map((draft) => {
     const piece = finishPiece(draft, allowance);
     const pieceWidth = piece.bounds.maxX - piece.bounds.minX;
     const pieceHeight = piece.bounds.maxY - piece.bounds.minY;

@@ -45,7 +45,7 @@ export function topDesign(spec: GarmentSpec, pattern: DraftedPattern, mannequin:
   const open = isOffShoulder ? "top" : "neck";
   const topEdgeY = isOffShoulder ? pieces[1].edges.find(({ name }) => name === "topLeft")!.points[0].y : 0;
   const length = pattern.neckbandLength / 100;
-  const band = spec.style.collar ? collarNeck(pieces, length, spec.style.collar) : bandPiece(
+  const band = spec.style.collar ? collarNeck(pieces, length, spec.style.collar, spec.style.closure) : bandPiece(
     isOffShoulder
       ? { id: "topBand", length, height: TOP_BAND_CM / 100, y: VIEWER.neckY - topEdgeY, elasticLength: Math.min(length, (spec.measurements.chest / 100) * TOP_BAND_GRIP) }
       : { id: "neckband", length, height: NECKBAND_FINISHED_CM / 100, y: VIEWER.neckY },

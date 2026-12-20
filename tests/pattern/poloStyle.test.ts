@@ -27,6 +27,9 @@ describe("the polo in the studio", () => {
     expect(readingToSpec({ ...READING, collar: seen("shirt") }, DEFAULT_SPEC).style.collar).toBe("shirt");
     expect(readingToSpec({ ...READING, collar: seen("mandarin"), details: [] }, DEFAULT_SPEC).style.collar).toBe("mandarin");
     expect(readingToSpec({ ...READING, collar: seen("henley"), details: [] }, DEFAULT_SPEC).style.collar).toBe("henley");
+    expect(readingToSpec({ ...READING, details: ["zip"] }, DEFAULT_SPEC).style).toMatchObject({ collar: "mandarin", closure: "zip" });
+    expect(readingToSpec({ ...READING, collar: seen("polo"), details: ["zip"] }, DEFAULT_SPEC).style).toMatchObject({ collar: "polo", closure: "zip" });
+    expect(readingToSpec(READING, { ...POLO, style: { ...POLO.style, closure: "zip" } }).style.closure).toBeUndefined();
     expect(readingToSpec({ ...READING, details: [] }, POLO).style.collar).toBeUndefined();
     expect(undraftedDetailsOf("tee", ["collar", "hood"])).toEqual(["hood"]);
     expect(undraftedDetailsOf("dress", ["collar"])).toEqual(["collar"]);
@@ -36,6 +39,8 @@ describe("the polo in the studio", () => {
     const params = (spec: GarmentSpec) => Object.fromEntries(new URLSearchParams(studioSpecHref(spec).split("?")[1]));
     expect(readSpecParams(params(POLO))?.style.collar).toBe("polo");
     expect(readSpecParams(params(DEFAULT_SPEC))?.style.collar).toBeUndefined();
+    const zipped = { ...POLO, style: { ...POLO.style, closure: "zip" as const } };
+    expect(readSpecParams(params(zipped))?.style).toMatchObject({ collar: "polo", closure: "zip" });
     expect(readSpecParams({ ...params(POLO), garment: "dress" })?.style.collar).toBeUndefined();
     expect(readSpecParams({ ...params(POLO), collar: "cape" })).toBeUndefined();
   });

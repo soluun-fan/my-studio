@@ -11,9 +11,14 @@ const dressStyle = ({ neckline, skirtShape, details }: TeePhotoReading): Partial
   ...(details.includes("belt") && { hasSash: true }),
 });
 
-/** The collar read (plan E1); a collar named only among the details opens as the polo, the closest of the three (D-49). */
-const collarOf = ({ collar, details }: TeePhotoReading): Collar | undefined =>
-  collar.value !== "none" ? collar.value : details.includes("collar") ? "polo" : undefined;
+/**
+ * The collar read (plan E1); a collar named only among the details opens as the polo (D-49). A zip seen on a tee is a quarter zip
+ * (D-53), on a mandarin collar when no collar was read.
+ */
+const collarOf = ({ collar, details }: TeePhotoReading): Pick<StyleOptions, "collar" | "closure"> => {
+  const read: Collar | undefined = collar.value !== "none" ? collar.value : details.includes("collar") ? "polo" : undefined;
+  return details.includes("zip") ? { collar: read ?? "mandarin", closure: "zip" } : { collar: read, closure: undefined };
+};
 
 /**
  * Applies a photo reading to a spec. A tee takes fit, neckline, a named sleeve length and a body length (hip length
@@ -39,7 +44,7 @@ export function readingToSpec(reading: TeePhotoReading, spec: GarmentSpec): Garm
   const neck = reading.neckline.value, bodyLength = reading.bodyLength.value;
   return {
     kind: "tee",
-    style: { ...style, neckline: neck === "vneck" ? "vneck" : "crew", collar: collarOf(reading) },
+    style: { ...style, neckline: neck === "vneck" ? "vneck" : "crew", ...collarOf(reading) },
     measurements: {
       ...spec.measurements,
       sleeve: TEE_PHOTO_LENGTHS_CM.sleeve[reading.sleeve.value],

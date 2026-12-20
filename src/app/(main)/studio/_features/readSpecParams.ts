@@ -12,19 +12,20 @@ const specParamsSchema = z.object({
   sash: z.literal("1").optional(),
   sleeveStyle: styleSchema.shape.sleeveStyle,
   collar: styleSchema.shape.collar,
+  closure: styleSchema.shape.closure,
   sleeve: z.coerce.number(),
   length: z.coerce.number(),
 });
 
 /**
- * The garment from a `?garment=&fit=&neckline=&sleeve=&length=` link (a dress also `&skirt=&sash=1`, a tee `&sleeveStyle=&collar=`) (made by `studioSpecHref`, e.g. after a photo
+ * The garment from a `?garment=&fit=&neckline=&sleeve=&length=` link (a dress also `&skirt=&sash=1`, a tee `&sleeveStyle=&collar=&closure=`) (made by `studioSpecHref`, e.g. after a photo
  * reading), on top of the default measurements. A link without `garment` is a tee. Undefined when any value is
  * missing or outside the range its garment allows.
  */
 export function readSpecParams(params: Record<string, string | string[] | undefined>): GarmentSpec | undefined {
   const parsed = specParamsSchema.safeParse(params);
   if (!parsed.success) return undefined;
-  const { garment, fit, neckline, skirt, sash, sleeveStyle, collar, sleeve, length } = parsed.data;
+  const { garment, fit, neckline, skirt, sash, sleeveStyle, collar, closure, sleeve, length } = parsed.data;
   const isInRange = (key: MeasurementKey, value: number) => {
     const field = KIND_MEASUREMENT_FIELDS[garment].find((candidate) => candidate.key === key);
     return !field || (value >= field.min && value <= field.max);
@@ -37,7 +38,7 @@ export function readSpecParams(params: Record<string, string | string[] | undefi
       ...(garment === "dress" && skirt && { skirt }),
       ...(garment === "dress" && sash && { hasSash: true }),
       ...(garment === "tee" && sleeveStyle && { sleeveStyle }),
-      ...(garment === "tee" && collar && { collar }),
+      ...(garment === "tee" && collar && { collar, ...(closure && { closure }) }),
     },
     measurements: { ...DEFAULT_SPEC.measurements, sleeve: garment === "tee" ? sleeve : DEFAULT_SPEC.measurements.sleeve, length },
   };

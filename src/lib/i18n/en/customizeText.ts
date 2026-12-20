@@ -12,6 +12,8 @@ export const customizeText = {
   sashes: { none: "None", tie: "Tie sash" },
   collar: "Collar",
   collars: { none: "Rib neckband", polo: "Polo collar", mandarin: "Mandarin collar", shirt: "Shirt collar", henley: "Henley" },
+  closure: "Fastening",
+  closures: { buttons: "Button placket", zip: "Quarter zip" },
   collarHint: "Henley: the rib band over a short placket; polo: a folded rib collar; mandarin: a stand-up band; shirt: a collar sewn on a stand. Each over a two-strip button placket. Uran's own reading of the books, not yet checked by a pattern maker.",
   dressHint: "Off-shoulder, the waist seam, flare and sash are Uran's own drafting, not yet checked by a pattern maker.",
   seamAllowance: "Seam allowance",

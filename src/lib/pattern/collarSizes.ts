@@ -5,4 +5,8 @@
  * lengthways. The mandarin is a stand alone (D-50). The shirt collar (ALD p.72 ref. 9, `shirt-block.md`) is about 8 deep with its stand, the
  * separate stand (8 / 2 − 1) = 3, so the collar 5 (D-51). TODO(pattern-maker): the polo's fall and the mandarin's height are ours.
  */
-export const COLLAR_CM = { placketWidth: 3, placketDepth: 10, poloFall: 3.5, mandarinStand: 3, shirtStand: 3, shirtCollar: 5 } as const;
+export const COLLAR_CM = {
+  placketWidth: 3, placketDepth: 10, poloFall: 3.5, mandarinStand: 3, shirtStand: 3, shirtCollar: 5,
+  /** A quarter zip's opening (D-53): as wide as its teeth, as deep as an 18 cm zip. TODO(pattern-maker). */
+  zipWidth: 1, zipDepth: 18,
+} as const;

@@ -64,6 +64,15 @@ export default function CustomizePanel({ kind, onKind, style, dye, onChange, onD
           />
         </PanelSection>
       )}
+      {kind === "tee" && style.collar && (
+        <PanelSection title={t.closure}>
+          <PillGroup
+            value={style.closure ?? "buttons"}
+            onChange={(value) => onChange("closure", value === "buttons" ? undefined : value)}
+            options={(["buttons", "zip"] as const).map((closure) => ({ value: closure, label: t.closures[closure] }))}
+          />
+        </PanelSection>
+      )}
       {(kind === "dress" || (kind === "tee" && !style.collar)) && (
         <PanelSection title={t.neckline}>
           <PillGroup

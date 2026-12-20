@@ -16,7 +16,7 @@ export type StyleOptions = {
   /** Dresses only; a straight skirt when missing. */ skirt?: DressSkirt;
   /** Dresses only: a tie sash over a waist seam (D-38). */ hasSash?: boolean;
   /** Tees only; set in when missing, so designs saved before it existed draft as they did. */ sleeveStyle?: SleeveStyle;
-  /** Tees only: a collar in place of the rib neckband; absent = the neckband. */ collar?: import("./collar").Collar;
+  /** Tees only: a collar in place of the neckband, and its opening's closure (absent: buttons). */ collar?: import("./collar").Collar; closure?: import("./collar").Closure;
 };
 
 export type GarmentSpec = {

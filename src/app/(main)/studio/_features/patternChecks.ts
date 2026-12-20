@@ -11,7 +11,7 @@ const SHARE_SLACK = 0.002;
  * 1.5–3 cm), the neck, and whether the front and back shoulder and side seams are the same length. For a knit the neck
  * check is the rib band as a share of the neckline (85–90%); a woven band cannot stretch, so its finished opening (the
  * band's length) must pass over the head. A tee without a placket or zip cannot open, so a woven neck that is too small is an
- * error. A polo's collar is cut to the whole neckline (D-49) and its placket opens over the head, so both pass when it is.
+ * error. A polo's collar is cut to the whole neckline (D-49) and its placket opens over the head, so both pass when it is (a quarter zip's too, D-53).
  */
 export function patternChecks(pattern: DraftedPattern, material: FabricId) {
   const isKnit = FABRIC_PRESETS[material].construction === "knit";
@@ -20,7 +20,8 @@ export function patternChecks(pattern: DraftedPattern, material: FabricId) {
   const easeRange = isKnit ? CAP_EASE_OK_CM : CAP_EASE_WOVEN_OK_CM;
   const bandShare = pattern.necklineLength > 0 ? pattern.neckbandLength / pattern.necklineLength : 0;
   const neckOpening = Math.min(pattern.neckbandLength, pattern.necklineLength);
-  const hasPlacket = pattern.pieces.some(({ id }) => id === "placket");
+  // A collar's opening (buttons or a zip, D-49 / D-53) is cut into the front's outline.
+  const hasPlacket = pattern.pieces.some(({ outline }) => outline.some(({ edge }) => edge === "placket"));
   return {
     isKnit,
     capEase,

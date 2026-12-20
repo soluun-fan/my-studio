@@ -1,3 +1,4 @@
+import type { Closure } from "@/types/collar";
 import type { OutlineSegment, PieceDraft, Point } from "@/types/pattern";
 import { COLLAR_CM } from "./collarSizes";
 import { splitSegmentAt } from "./splitSegmentAt";
@@ -17,12 +18,12 @@ function tAtX(from: Point, segment: OutlineSegment, x: number): number {
 /**
  * A half front (on the fold, centre front at x = 0) with the polo's opening cut at centre front (ALDM ch.3 ref. 2): half its
  * width across and its depth down from the neck. The outline now starts at the opening's foot on the fold: `placketBase` across,
- * `placket` up its side to the neckline, then the rest of the neckline as before.
+ * `placket` up its side to the neckline, then the rest of the neckline as before. A quarter zip's opening is narrower and deeper (D-53).
  */
-export function withPlacketOpening(front: PieceDraft): PieceDraft {
+export function withPlacketOpening(front: PieceDraft, closure?: Closure): PieceDraft {
   const [neck, ...rest] = front.outline;
-  const half = COLLAR_CM.placketWidth / 2;
-  const foot: Point = { x: 0, y: front.start.y + COLLAR_CM.placketDepth };
+  const half = (closure === "zip" ? COLLAR_CM.zipWidth : COLLAR_CM.placketWidth) / 2;
+  const foot: Point = { x: 0, y: front.start.y + (closure === "zip" ? COLLAR_CM.zipDepth : COLLAR_CM.placketDepth) };
   const handles = neck.kind === "cubic" ? ([neck.c1, neck.c2] as [Point, Point]) : null;
   const [, after] = splitSegmentAt(front.start, neck.to, handles, [tAtX(front.start, neck, half)]);
   const neckRest: OutlineSegment = after.handles

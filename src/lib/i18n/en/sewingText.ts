@@ -39,6 +39,14 @@ export const sewingText = {
       title: "Attach the mandarin collar",
       detail: "Fold the COLLAR lengthways, match its ends to the middle of each placket strip and sew it round the neckline with {sa} so it stands up. Topstitch close to the seam and sew the buttons and buttonholes on the placket.",
     },
+    prepareZip: {
+      title: "Prepare and cut",
+      detail: "Wash the fabric first. {fold}. Put FRONT and BACK on the fold, cut the SLEEVE twice and the COLLAR (and a shirt's COLLAR STAND; a henley's rib NECKBAND) once. Buy an 18 cm closed-end zip. Snip the notches, no deeper than {sa}.",
+    },
+    zip: {
+      title: "Set in the quarter zip",
+      detail: "Cut the 1 × 18 cm opening at centre front and stay its corners. Sew each zip tape to its side of the opening with {sa}, the teeth meeting at centre front, and stitch the zip's foot across the bottom of the opening.",
+    },
     henleyBand: {
       title: "Attach the henley band",
       detail: "Fold the rib NECKBAND lengthways, match its ends to the middle of each placket strip and sew it round the neckline with {sa}, easing it in without stretching. Sew the buttons and buttonholes on the placket.",
