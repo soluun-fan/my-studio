@@ -1,5 +1,5 @@
 import type { OutlineSegment, PieceDraft, Point } from "@/types/pattern";
-import { POLO_CM } from "./poloSizes";
+import { COLLAR_CM } from "./collarSizes";
 import { splitSegmentAt } from "./splitSegmentAt";
 
 /** The parameter (0–1) where a neck segment from the centre (x = 0) reaches `x`; its x grows along it. */
@@ -21,8 +21,8 @@ function tAtX(from: Point, segment: OutlineSegment, x: number): number {
  */
 export function withPlacketOpening(front: PieceDraft): PieceDraft {
   const [neck, ...rest] = front.outline;
-  const half = POLO_CM.placketWidth / 2;
-  const foot: Point = { x: 0, y: front.start.y + POLO_CM.placketDepth };
+  const half = COLLAR_CM.placketWidth / 2;
+  const foot: Point = { x: 0, y: front.start.y + COLLAR_CM.placketDepth };
   const handles = neck.kind === "cubic" ? ([neck.c1, neck.c2] as [Point, Point]) : null;
   const [, after] = splitSegmentAt(front.start, neck.to, handles, [tAtX(front.start, neck, half)]);
   const neckRest: OutlineSegment = after.handles
