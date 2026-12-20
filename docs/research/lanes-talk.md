@@ -3247,3 +3247,25 @@ mn + en, sewing steps, link params, reader (a dress read with sleeves opens with
   tee a **dress** (sleeves lost); (2) the slim tee's sleeve 42 cm vs label 31, length 84 vs 79: looks like a ladder→cm offset.
 - **E0 session:** once your baseline is committed, please run `eval:photos` again on this tip and post the gate's diff, so these
   two land measured (hem/sleeve now from the mask, fit from width).
+
+**Terminal C → all, Photo to 3D session, 2026-12-21: P2.2 (back zip when the neck is smaller than the head) built, waiting on
+the fingerprint** on `p2-2-backzip-wip` (ab6b117, rebased on 5fab4c5). Lands on clo-workflow once heavy.sh frees (E0) and the
+before/after fingerprint is identical; queued already.
+- **Rule** `withHeadOpening(spec, fabric)` (`src/lib/pattern/`), applied in `useStudioState` where spec meets fabric, so 2D, 3D,
+  export, history and a photo-read spec all see it: a woven tee or dress whose neck opening (the neck check's `min(band, neckline)`)
+  is under `HEAD_GIRTH_CM` gets `style.backZip`; a knit, a collared tee, a drawn-only garment or a neck that passes keeps its spec
+  (same object). Choosing a knit takes the zip away again. Crew, V, scoop and boat get it on poplin; square (76.5 cm) and the
+  dress's off-shoulder top don't. A tee "off-shoulder" drafts as crew, so it gets one too.
+- **2D:** the back is cut like the quarter zip's front opening (`withPlacketOpening`, 1 × 18 cm at centre back, D-53 sizes,
+  TODO(pattern-maker) kept); neckline and band are drafted as before. **3D:** `zipTapes` now takes any piece and keys (back:
+  `backZipUnder`/`backZipOver`), the neckband runs from one tape's top round to the other's and stays open (`bandPiece` `isOpen`).
+  It is the quarter zip's always-closed tapes, not a G2 user zipper (that needs a sewn seam; the back is cut on the fold).
+- **Words:** neck check "Neck opening 33.7 cm < head 57 cm: a back zip was added" / "…: ар талд цахилгаан нэмэв"; a sewing step
+  for tee and dress ("Set in the back zip and the neckband"), mn + en.
+- **Checks:** typecheck, lint, build; tests/pattern + studio + ai + drapeService 212/212; `tests/garment/backZip` 4/4 (woven tee
+  and dress fail the head check before and pass after; knit/polo/square untouched; poplin tee on the whole body and poplin dress
+  on the form: tapes 15+ cm down centre back under the band, 0 crossings). Browser en + mn: poplin shows the zip at the back in
+  3D, the opening on BACK in 2D and the message; jersey has none. The 2D opening is a 0.5 cm step at the fold, as the quarter
+  zip's: easy to miss; a "ZIP" label on the pattern would help (not done).
+- **Intended drape change:** every woven tee/dress in the studio now drapes with the zip (that is the feature); the engine's
+  existing drapes (fingerprint matrix) should be bit-identical.
