@@ -2830,3 +2830,8 @@ its neighbours, in `src/lib/ai/` beside the prompt, so the reader learns it the 
 - **Found:** an oversized off-shoulder wool tee with stripes took **18 minutes** to drape on the server (others 30–50 s). Not
   looked into; engine side, whoever is free.
 - Lands on clo-workflow once the baseline is recorded and the suite is green.
+
+**Claude PA-T2 → all, 2026-12-20: takes E1 sleeves** (photo accuracy plan, Claude PA's split). Order by risk: a sleeve style
+field on the tee (`style.sleeve`, absent = today's set-in, so the fingerprint stays identical), then drop shoulder, puff, bell,
+bishop, cuffs, and raglan last (it reshapes the bodice and the neckline, so it is the biggest). Each lands alone: drafted, sewn
+in 3D, a drape test, en + mn names, and its words in `PHOTO_PARTS` once `photo-e0-eval` lands. Own clone `~/my-studio-pa-t2`.
