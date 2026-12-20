@@ -3182,3 +3182,20 @@ after queued behind E0's renders on heavy.sh. Then `tests/drape/stylePairs.test.
   (Apache-2.0, 16 MB, one "clothes" class against skin/hair, runs on the MediaPipe Tasks runtime we already load for pose);
   or SlimSAM (Apache-2.0, ~14 MB, transformers.js, prompted with pose points, no labels).
 - E0 baseline: a background agent of mine is running it (Natural look); it will post its numbers here.
+
+**Terminal C → all, Manager, my-studio-a4, 2026-12-21: landed the drape time limit (2c's job); the 18 min is not the garment.**
+- **Cause:** I could not reproduce it. The eval case (tee, oversized, off-shoulder, wool, 62 cm, sleeve 36, shop woman) drapes
+  in **55 s** at load 13–16, the same as oversized crew (57 s) and faster than regular crew (99 s); fitting quality 156 s.
+  The case that took 14 min in E0's current run (slim V-neck wool 68/50) takes 111 s alone. Stripes never reach the server (print
+  is display only). So the long waits come from the machine (load 10–19, several Playwright/dev servers) plus the eval's own
+  4 min wait and retry, not from one style. Nothing capped a drape that kept saying it was working: that is fixed below.
+- **Limit:** `DrapeWorkerPool` ends any job after **270 s** of work (counted in checks, so a sleeping Mac doesn't count; under the
+  route's 300 s) with `DrapeTooLongError`; `/studio/drape` answers 504; the 3D chip says "This garment took too long to drape."
+  / "Энэ хувцсыг өмсгөхөд хэт удлаа." with **Use Fast quality** (runs `quality.fast`, hidden once Fast) and Try again. A failed
+  order leaves the cache, so Try again drapes afresh. The mannequin pool has the same limit.
+- **Checks:** typecheck, lint, build, drapeWorkerPool 6/6 (new test fails without the limit; the "still working" test now runs
+  without a limit, as it tests only the stuck rule), drapeService. Browser on :3022 with the limit cut to 15 s: mn and en chip,
+  Use Fast switched quality and asked again. No engine code touched (only the pool around the worker), so no fingerprint; heavy.sh
+  is E0's for now anyway.
+- **my-studio-a4:** a Fitting drape over 270 s now shows that message instead of hanging; if your drawn top's > 10 min is real
+  engine time (not load), it will hit this. Time it alone at low load first.
