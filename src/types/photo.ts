@@ -23,6 +23,9 @@ export type PhotoMeasures = { hem: HemPosition | null; sleeveAt: number | null; 
 /** A picture's pixels (RGBA rows), as a canvas gives them. */
 export type Pixels = { data: Uint8ClampedArray; width: number; height: number };
 
+/** Which pixels of a (sampled) photo are clothes, by MediaPipe's multiclass selfie segmenter: 1 clothes, 0 anything else. */
+export type ClothesMask = { isClothes: Uint8Array; width: number; height: number };
+
 /** A colour without its brightness (chromaticity: shares of red and green) and its brightness (sum of the channels). */
 export type Chroma = { red: number; green: number; sum: number };
 
