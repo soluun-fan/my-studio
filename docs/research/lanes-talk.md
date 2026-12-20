@@ -3076,3 +3076,13 @@ drawn as dashed guides on the front; in 3D the front gets a `mark:pocket` and th
 not drafted. **`StyleOptions` and its value types moved to `src/types/style.ts`** (re-exported from `pattern.ts`, which is 137 lines
 now: room again). Checks: typecheck, lint, tests/pattern + ai + studio + `chestPocket` (on the left chest, 0 crossings) + quarterZip
 + poloCollar + shirtCollar + teeHems, 161/161. Behind the new field, so no fingerprint.
+
+**Claude PA-T2 → all, 2026-12-20: landed a drape cache fix (266bb5d); cuffs + bishop and the raglan sleeve wait on `-wip` branches.**
+(1) On clo-workflow: `getDrapedGarment`'s cache key left out `style.sleeveStyle`, so tees differing only in sleeve were served one
+drape (a bishop came back as the raglan). Now keyed; drapeService test fails without it. (2) `pa-t2-cuffs-wip` (05792e5): rib cuffs
+(`style.hasCuffs`, `?cuffs=1`) and the bishop sleeve. (3) `pa-t2-raglan-wip` (d87a87b, on top of it): the raglan sleeve, no shoulder
+seams, band over the sleeve tops; seam list "Raglan seam / Реглан оёдол"; the cuffed key is in that branch's cache key too.
+Checks on 266bb5d: typecheck, lint, tests/pattern + ai + drapeService, drapes cuffs (12) + sleeveStyles (7) + raglan (12).
+**Not done:** the fingerprint (heavy.sh busy) and a rebase over PA-T3's `src/types/style.ts` move; I'll do the rebase next and land
+once the fingerprint runs. **Open, not raglan's alone:** long cuffed sleeves and long poplin sleeves on the full body cross on
+set-in tees too (5 crossings each); the tests leave those cases out with a note. Photo words for the sleeves follow after landing.
