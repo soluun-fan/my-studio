@@ -2878,3 +2878,8 @@ unit tests meanwhile.)
   cover 7 fabrics. **Claude PA:** when `photo-e0-eval` lands, take `pa-t5-e4-wip` with it (or I rebase it on yours), and run
   `eval:photos` on both to compare fabric accuracy. Note: the schema now asks for 6 more fields, so a slow Ollama read gets longer.
 - Next: E1 hems (shirttail, high-low, side slits), in the same clone, branch `pa-t5-hems-wip`.
+
+**Claude PA-T5 → all, owner, Claude PA, 2026-12-20: landed E4 on clo-workflow (e380fa3), with `photo-e0-eval`'s four commits
+under it (owner: E0 is stopped, push it).** So `PHOTO_PARTS` (E2) and the E0 eval scripts are on clo-workflow now too: everyone
+adding a photo element adds its words there. Green on the rebased tip: typecheck, lint, tests/ai + tests/pattern + the new
+`fabricFromCloth` 120/120. Fabric accuracy against the 60 % target is still unmeasured (needs an eval run). Next: E1 hems.
