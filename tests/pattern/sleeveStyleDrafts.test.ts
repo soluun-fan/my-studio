@@ -20,7 +20,7 @@ describe("sleeve styles drafted on the tee (photo plan E1)", () => {
   it("set in is today's tee to the bit, and a design saved without the field still loads", () => {
     expect(draftPattern(withSleeve("setIn"))).toEqual(draftPattern(DEFAULT_SPEC));
     expect(styleSchema.safeParse(DEFAULT_SPEC.style).success).toBe(true);
-    expect(styleSchema.safeParse({ ...DEFAULT_SPEC.style, sleeveStyle: "raglan" }).success).toBe(false);
+    expect(styleSchema.safeParse({ ...DEFAULT_SPEC.style, sleeveStyle: "kimono" }).success).toBe(false);
   });
 
   it("every style keeps the sleeve's five edges, so 3D sews them alike", () => {

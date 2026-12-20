@@ -5,7 +5,7 @@ export const customizeText = {
   fit: "Fit",
   neckline: "Neckline",
   sleeveStyle: "Sleeve",
-  sleeveStyles: { setIn: "Set-in", dropShoulder: "Drop shoulder", puff: "Puff", bell: "Bell", bishop: "Bishop" },
+  sleeveStyles: { setIn: "Set-in", dropShoulder: "Drop shoulder", puff: "Puff", bell: "Bell", bishop: "Bishop", raglan: "Raglan" },
   cuffs: "Cuffs",
   cuffChoices: { none: "None", rib: "Rib cuffs" },
   skirt: "Skirt",

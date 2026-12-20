@@ -7,7 +7,7 @@ export const customizeText: Dictionary["studio"]["customize"] = {
   fit: "Тохирц",
   neckline: "Зах",
   sleeveStyle: "Ханцуй",
-  sleeveStyles: { setIn: "Оёмол", dropShoulder: "Унжсан мөр", puff: "Хөвсгөр", bell: "Хонх", bishop: "Хуниастай" },
+  sleeveStyles: { setIn: "Оёмол", dropShoulder: "Унжсан мөр", puff: "Хөвсгөр", bell: "Хонх", bishop: "Хуниастай", raglan: "Реглан" },
   cuffs: "Ханцуйвч",
   cuffChoices: { none: "Үгүй", rib: "Сүлжмэл ханцуйвч" },
   skirt: "Юбка",
