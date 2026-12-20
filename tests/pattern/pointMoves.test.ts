@@ -82,7 +82,7 @@ describe("moved points come in checked", () => {
   it("the drape service takes them, within reach of the draft", () => {
     expect(specSchema.safeParse(moved(DEFAULT_SPEC, { front: { "side>side": { x: -2, y: 1 } } })).success).toBe(true);
     expect(specSchema.safeParse(moved(DEFAULT_SPEC, { front: { "side>side": { x: -200, y: 1 } } })).success).toBe(false);
-    expect(specSchema.safeParse(moved(DEFAULT_SPEC, { collar: { "side>side": { x: 1, y: 1 } } } as PointMoves)).success).toBe(false);
+    expect(specSchema.safeParse(moved(DEFAULT_SPEC, { cape: { "side>side": { x: 1, y: 1 } } } as PointMoves)).success).toBe(false);
   });
 
   it("another kind of garment leaves them behind", () => {

@@ -23,6 +23,7 @@ export function studioSpecHref(
   if (spec.style.skirt) params.set("skirt", spec.style.skirt);
   if (spec.style.hasSash) params.set("sash", "1");
   if (garment === "tee" && spec.style.sleeveStyle && spec.style.sleeveStyle !== "setIn") params.set("sleeveStyle", spec.style.sleeveStyle);
+  if (spec.style.collar) params.set("collar", spec.style.collar);
   if (look) {
     params.set("fabric", look.fabric);
     params.set("print", look.print);

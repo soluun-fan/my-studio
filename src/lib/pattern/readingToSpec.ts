@@ -34,7 +34,8 @@ export function readingToSpec(reading: TeePhotoReading, spec: GarmentSpec): Garm
   const neck = reading.neckline.value, bodyLength = reading.bodyLength.value;
   return {
     kind: "tee",
-    style: { ...style, neckline: neck === "vneck" ? "vneck" : "crew" },
+    // A collar seen on a tee opens as the polo, the collar the studio drafts (D-49).
+    style: { ...style, neckline: neck === "vneck" ? "vneck" : "crew", ...(reading.details.includes("collar") ? { collar: "polo" as const } : { collar: undefined }) },
     measurements: {
       ...spec.measurements,
       sleeve: TEE_PHOTO_LENGTHS_CM.sleeve[reading.sleeve.value],

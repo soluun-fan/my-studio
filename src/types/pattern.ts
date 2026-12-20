@@ -8,8 +8,7 @@ export type Neckline = "crew" | "vneck" | "scoop" | "square" | "boat" | "offShou
 /** A dress's skirt: one piece with the bodice (straight), or sewn on at a waist seam as a half circle (flared) or gathered (D-39). */ export type DressSkirt = "straight" | "flared" | "gathered";
 /** A tee's sleeve (E1): set in at the shoulder, dropped past it, puffed (gathered cap) or belled (flared hem). */ export type SleeveStyle = "setIn" | "dropShoulder" | "puff" | "bell";
 export type SeamAllowance = 1 | 1.5;
-export type MeasurementKey = "chest" | "waist" | "hip" | "length" | "sleeve";
-export type Measurements = Record<MeasurementKey, number>;
+export type MeasurementKey = "chest" | "waist" | "hip" | "length" | "sleeve"; export type Measurements = Record<MeasurementKey, number>;
 export type StyleOptions = {
   fit: Fit;
   neckline: Neckline;
@@ -17,6 +16,7 @@ export type StyleOptions = {
   /** Dresses only; a straight skirt when missing. */ skirt?: DressSkirt;
   /** Dresses only: a tie sash over a waist seam (D-38). */ hasSash?: boolean;
   /** Tees only; set in when missing, so designs saved before it existed draft as they did. */ sleeveStyle?: SleeveStyle;
+  /** Tees only: a collar in place of the rib neckband; absent = the neckband. */ collar?: import("./collar").Collar;
 };
 
 export type GarmentSpec = {
@@ -60,7 +60,7 @@ export type Dimension = { from: Point; to: Point; kind: DimensionKind; value: nu
 
 /** Pattern pieces, shared by the 2D pattern and the 3D garment (both sleeves map to "sleeve"). */
 export type PieceId =
-  | "front" | "back" | "sleeve" | "neckband" | "skirtFront" | "skirtBack" | "pantsFront" | "pantsBack" | "waistband" | "sash" | "topBand" | "armholeBand";
+  | "front" | "back" | "sleeve" | "neckband" | "skirtFront" | "skirtBack" | "pantsFront" | "pantsBack" | "waistband" | "sash" | "topBand" | "armholeBand" | "collar" | "placket";
 
 export type PieceDraft = {
   id: ClothPieceId;

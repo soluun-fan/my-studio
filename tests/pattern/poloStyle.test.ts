@@ -1,0 +1,55 @@
+import { describe, expect, it } from "vitest";
+import { buildSewingSteps } from "@/app/(main)/studio/_features/buildSewingSteps";
+import { patternChecks } from "@/app/(main)/studio/_features/patternChecks";
+import { readSpecParams } from "@/app/(main)/studio/_features/readSpecParams";
+import { DEFAULT_SPEC } from "@/lib/constants";
+import { sewingText as en } from "@/lib/i18n/en/sewingText";
+import { sewingText as mn } from "@/lib/i18n/mn/sewingText";
+import { draftPattern } from "@/lib/pattern/draftPattern";
+import { readingToSpec } from "@/lib/pattern/readingToSpec";
+import { studioSpecHref } from "@/lib/pattern/studioSpecHref";
+import { undraftedDetailsOf } from "@/lib/pattern/undraftedDetailsOf";
+import type { TeePhotoReading } from "@/types/ai";
+import type { GarmentSpec } from "@/types/pattern";
+
+// Photo plan E1: the polo (D-49) as the studio offers it, links it, reads it from a photo and tells how to sew it.
+const seen = <Value>(value: Value) => ({ value, confidence: "high" as const, source: "detected" as const });
+const READING: TeePhotoReading = {
+  garment: "tee", fit: seen("regular"), neckline: seen("crew"), skirtShape: seen("straight"), sleeve: seen("short"), bodyLength: seen("regular"),
+  lengthClass: seen("medium"), fabric: seen("jersey"), clothKind: seen("knit"), clothWeight: seen("medium"), clothDrape: seen("soft"), clothSheen: seen("matt"), clothStretch: seen("some"), clothSurface: seen("smooth"),
+  print: seen("plain"), garmentBox: { left: 200, top: 150, right: 800, bottom: 950 }, details: ["collar"],
+};
+const POLO: GarmentSpec = { ...DEFAULT_SPEC, style: { ...DEFAULT_SPEC.style, collar: "polo" } };
+
+describe("the polo in the studio", () => {
+  it("opens from a tee photo that shows a collar, and no longer lists the collar as not drafted", () => {
+    expect(readingToSpec(READING, DEFAULT_SPEC).style.collar).toBe("polo");
+    expect(readingToSpec({ ...READING, details: [] }, POLO).style.collar).toBeUndefined();
+    expect(undraftedDetailsOf("tee", ["collar", "hood"])).toEqual(["hood"]);
+    expect(undraftedDetailsOf("dress", ["collar"])).toEqual(["collar"]);
+  });
+
+  it("keeps its collar through a studio link, on a tee only", () => {
+    const params = (spec: GarmentSpec) => Object.fromEntries(new URLSearchParams(studioSpecHref(spec).split("?")[1]));
+    expect(readSpecParams(params(POLO))?.style.collar).toBe("polo");
+    expect(readSpecParams(params(DEFAULT_SPEC))?.style.collar).toBeUndefined();
+    expect(readSpecParams({ ...params(POLO), garment: "dress" })?.style.collar).toBeUndefined();
+    expect(readSpecParams({ ...params(POLO), collar: "cape" })).toBeUndefined();
+  });
+
+  it("passes the neck checks: the collar is the whole neckline and the placket opens over the head", () => {
+    const checks = patternChecks(draftPattern(POLO), "poplin");
+    expect(checks.isNeckOpeningOk).toBe(true);
+    expect(patternChecks(draftPattern(POLO), "jersey").isBandOk).toBe(true);
+  });
+
+  it("is sewn with a placket and a collar in place of the neckband, in both languages", () => {
+    for (const text of [en, mn]) {
+      const titles = buildSewingSteps(POLO, text, "halfFold").map(({ title }) => title);
+      expect(titles).toContain(text.steps.placket.title);
+      expect(titles).toContain(text.steps.poloCollar.title);
+      expect(titles).not.toContain(text.steps.crew.title);
+      expect(buildSewingSteps(POLO, text, "halfFold")[0].detail).toContain(text === en ? "PLACKET" : "ТОВЧНЫ ТУУЗ");
+    }
+  });
+});

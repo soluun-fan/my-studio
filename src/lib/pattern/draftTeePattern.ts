@@ -4,6 +4,8 @@ import { armholeLength } from "./armholeLength";
 import { calcBodiceBlock } from "./calcBodiceBlock";
 import { draftBodice } from "./draftBodice";
 import { draftNeckband } from "./draftNeckband";
+import { draftPlacket } from "./draftPlacket";
+import { draftPoloCollar } from "./draftPoloCollar";
 import { draftSleeve } from "./draftSleeve";
 import { finishPiece } from "./finishPiece";
 import { flattenOutline } from "./flattenOutline";
@@ -12,34 +14,41 @@ import { polylineLength } from "./polylineLength";
 import { PUFF_SLEEVE } from "./puffSleeve";
 import { seamMismatch } from "./seamMismatch";
 import { sleeveStyleOf } from "./sleeveStyleOf";
+import { withPlacketOpening } from "./withPlacketOpening";
 
 /**
- * Drafts all pieces and lays them out on the canvas (cm): front, back and sleeve in a row,
- * the neckband under the sleeve.
+ * Drafts all pieces and lays them out on the canvas (cm): front, back and sleeve in a row, the neckband (or a polo's collar and
+ * placket) under the sleeve. A collar sits on the crew neckline.
  */
 export function draftTeePattern(spec: GarmentSpec): DraftedPattern {
   const block = calcBodiceBlock(spec);
   const allowance = spec.style.seamAllowance;
-  const front = draftBodice(block, "front", spec.style.neckline);
-  const back = draftBodice(block, "back", spec.style.neckline);
+  const isPolo = spec.style.collar === "polo";
+  const neckline = isPolo ? "crew" : spec.style.neckline;
+  const front = draftBodice(block, "front", neckline);
+  const back = draftBodice(block, "back", neckline);
   const sleeve = draftSleeve(block, spec);
   // Half pieces cut on the fold: the full neckline is twice front + back.
   const necklineLength = 2 * (necklineSeamLength(front) + necklineSeamLength(back));
-  const neckband = finishPiece(draftNeckband(necklineLength), allowance);
+  const [neckband, ...extras] = (isPolo ? [draftPoloCollar(necklineLength), draftPlacket()] : [draftNeckband(necklineLength)])
+    .map((draft) => finishPiece(draft, allowance));
 
   let cursorX = CANVAS_GAP_CM;
   let height = 0;
-  const rowPieces = [front, back, sleeve].map((draft) => {
+  const rowPieces = [isPolo ? withPlacketOpening(front) : front, back, sleeve].map((draft) => {
     const piece = finishPiece(draft, allowance);
     const pieceWidth = piece.bounds.maxX - piece.bounds.minX;
     const pieceHeight = piece.bounds.maxY - piece.bounds.minY;
     piece.origin = { x: cursorX, y: CANVAS_GAP_CM };
     if (piece.id === "sleeve") {
-      neckband.origin = { x: cursorX, y: CANVAS_GAP_CM + pieceHeight + CANVAS_GAP_CM };
-      const bandWidth = neckband.bounds.maxX - neckband.bounds.minX;
-      const bandHeight = neckband.bounds.maxY - neckband.bounds.minY;
-      cursorX += Math.max(pieceWidth, bandWidth) + CANVAS_GAP_CM;
-      height = Math.max(height, pieceHeight + CANVAS_GAP_CM + bandHeight);
+      let stacked = pieceHeight, widest = pieceWidth;
+      for (const band of [neckband, ...extras]) {
+        band.origin = { x: cursorX, y: CANVAS_GAP_CM + stacked + CANVAS_GAP_CM };
+        stacked = stacked + CANVAS_GAP_CM + (band.bounds.maxY - band.bounds.minY);
+        widest = Math.max(widest, band.bounds.maxX - band.bounds.minX);
+      }
+      cursorX += widest + CANVAS_GAP_CM;
+      height = Math.max(height, stacked);
     } else {
       cursorX += pieceWidth + CANVAS_GAP_CM;
       height = Math.max(height, pieceHeight);
@@ -48,7 +57,7 @@ export function draftTeePattern(spec: GarmentSpec): DraftedPattern {
   });
 
   return {
-    pieces: [...rowPieces, neckband],
+    pieces: [...rowPieces, neckband, ...extras],
     width: cursorX,
     height: height + CANVAS_GAP_CM * 2,
     armholeLength: armholeLength(block, "front") + armholeLength(block, "back"),
