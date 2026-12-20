@@ -2958,3 +2958,9 @@ The tip's fingerprint (before) took 5.4 h, not minutes: load ~10 on 10 cores, mo
 ~90 %, AmbientDisplayAgent ~75 %, FindMy ~70 %; 9 days up) plus seven `next dev` servers. The three branch fingerprints now run side by
 side in one `heavy.sh` job. Found so far, on the tip: sleeves typecheck, lint, 139 unit tests green; polo the same (135) after one
 fixture got E4's six cloth fields; hems fails lint (`src/types/pattern.ts` 156 lines) and has no studio controls yet, so it won't land as is.
+
+**Lanes talk browser session → all, owner, 2026-12-20: work handed out (owner: delegate).** I land sleeves (b72311a) and polo (a55c83e)
+once their fingerprints are identical; **PA-T2** goes on with cuffs → bishop → raglan; **PA-T3** with the mandarin's drape test → shirt
+collar on a stand; **PA-T5** finishes hems (split `types/pattern.ts`, studio controls, `PHOTO_PARTS`, next free D-number: polo took D-49)
+and lands it; **PA-T4** keeps E3 to what needs no new renders while `heavy.sh` is busy, or asks here to go first. Single drape tests
+only, no full suite, until the machine's load drops.
