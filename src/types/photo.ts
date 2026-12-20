@@ -18,7 +18,7 @@ export type HemPosition = { rung: LadderRung; share: number; isFloor?: true };
 export type QualityReason = "not_worn" | "not_front" | "unseen_body" | "leaning" | "turned" | "hem_cut_off" | "hem_unseen";
 
 /** What the photo says about lengths, before the wearer's body turns it into centimetres. */
-export type PhotoMeasures = { hem: HemPosition | null; sleeveAt: number | null; quality: QualityReason | null };
+export type PhotoMeasures = { hem: HemPosition | null; sleeveAt: number | null; quality: QualityReason | null; fit?: import("./style").Fit | null };
 
 /** A picture's pixels (RGBA rows), as a canvas gives them. */
 export type Pixels = { data: Uint8ClampedArray; width: number; height: number };
@@ -32,8 +32,11 @@ export type Chroma = { red: number; green: number; sum: number };
 /** The garment's own colour sampled on the torso, and how far a pixel's hue may be from it and still be the garment. */
 export type Swatch = { reference: Chroma; tolerance: number };
 
-/** What a photo's pixels show, in its pixels: the hem's height and where the sleeve ends on the arm (0 shoulder, 1 elbow, 2 wrist). */
-export type PhotoScan = { hemY: number | null; sleeveAt: number | null };
+/**
+ * What a photo's pixels show, in its pixels: the hem's height and where the sleeve ends on the arm (0 shoulder, 1 elbow, 2 wrist);
+ * with the clothes mask also `fitWidth`, the garment's width across the waist over the shoulders' (`maskFitWidth`).
+ */
+export type PhotoScan = { hemY: number | null; sleeveAt: number | null; fitWidth?: number | null };
 
 /** A point on a photo as shares (0–1) of its width and height, so it holds at any size the photo is shown. */
 export type PhotoShare = { x: number; y: number };

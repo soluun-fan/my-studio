@@ -19,8 +19,9 @@ export function photoReview(reading: TeePhotoReading, kind: GarmentKind, measure
   const sleeve: PhotoReviewItem[] = !hasSleeve ? [] : typeof measures?.sleeveAt === "number" ? [{ field: "sleeve", ...MEASURED }] : [seen("sleeve", reading.sleeve)];
   const skirt = kind === "dress" ? [seen("skirt", reading.skirtShape)] : [];
   const length: PhotoReviewItem = measures?.hem ? { field: "length", ...MEASURED } : seen("length", reading.lengthClass, "estimated");
+  const fit: PhotoReviewItem = measures?.fit ? { field: "fit", ...MEASURED } : seen("fit", reading.fit);
   return {
-    items: [seen("fit", reading.fit), seen("neckline", reading.neckline), ...skirt, ...sleeve, length, seen("fabric", reading.fabric), seen("print", reading.print)],
+    items: [fit, seen("neckline", reading.neckline), ...skirt, ...sleeve, length, seen("fabric", reading.fabric), seen("print", reading.print)],
     quality: measures?.quality ?? null,
     isPersonFound: measures !== null,
     ...(guides ? { guides: hasSleeve ? guides : { ...guides, sleeveAt: null } } : {}),

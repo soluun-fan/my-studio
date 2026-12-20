@@ -38,3 +38,23 @@ describe("E3 clothes mask: hem and sleeve end from MediaPipe's clothes class", (
     expect(maskSleeveEnd(maskOf((x, y) => x > 70 && x < 130 && y >= 70), pose)).toBeLessThan(0.2);
   });
 });
+
+describe("E3 fit from the garment's width (calibrated on the Natural renders)", async () => {
+  const { maskFitWidth } = await import("@/lib/photo/maskFitWidth");
+  const { fitFromWidth } = await import("@/lib/photo/fitFromWidth");
+  /** A garment as wide as `half` either side of the centre (x 100); shoulders 80 px apart. */
+  const wide = (half: number) => maskOf((x, y) => y >= 70 && y < 300 && Math.abs(x - 100) <= half);
+
+  it("measures the waist width over the shoulders' and reads slim, regular and oversized", () => {
+    const ratio = (half: number) => maskFitWidth(wide(half), pose)!;
+    expect(ratio(40)).toBeCloseTo(1, 1);
+    expect(fitFromWidth("tee", ratio(34))).toBe("slim");
+    expect(fitFromWidth("tee", ratio(40))).toBe("regular");
+    expect(fitFromWidth("tee", ratio(60))).toBe("oversized");
+  });
+
+  it("leaves skirts, trousers and a bare torso to the AI", () => {
+    expect(fitFromWidth("skirt", 1.5)).toBeNull();
+    expect(maskFitWidth(maskOf((_, y) => y > 250), pose)).toBeNull();
+  });
+});

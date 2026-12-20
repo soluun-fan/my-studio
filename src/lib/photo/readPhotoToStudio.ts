@@ -6,6 +6,7 @@ import { studioSpecHref } from "@/lib/pattern/studioSpecHref";
 import { undraftedDetailsOf } from "@/lib/pattern/undraftedDetailsOf";
 import type { AiErrorCode, TeePhotoReading } from "@/types/ai";
 import { detectPose } from "./detectPose";
+import { fitFromWidth } from "./fitFromWidth";
 import { keepStudioPhoto } from "./keepStudioPhoto";
 import { keepStudioReview } from "./keepStudioReview";
 import { photoColours } from "./photoColours";
@@ -32,11 +33,15 @@ export async function readPhotoToStudio(picture: Blob, signal: AbortSignal): Pro
   if (!result.ok) return result;
   const { reading } = result.data;
   const [colours, isKept, found] = await Promise.all([photoColours(picture, reading.garmentBox), keepStudioPhoto(picture), posing]);
-  const spec = readingToSpec(reading, DEFAULT_SPEC), kind = garmentKind(spec);
+  const read = readingToSpec(reading, DEFAULT_SPEC), kind = garmentKind(read);
   // The hem is followed from the garment's colour; the AI's box, whose edges a small model places loosely, is the fallback.
   const scan = found && (await scanPhoto(picture, found.pose, kind));
   const hemY = found && scan ? (scan.hemY ?? (reading.garmentBox.bottom / 1000) * found.height) : null;
-  const measures = found && scan && photoMeasures(found.pose, hemY, scan.sleeveAt, found.height);
+  const measured = found && scan && photoMeasures(found.pose, hemY, scan.sleeveAt, found.height);
+  // The garment's width on the body (clothes mask) settles the fit when the person faces the camera; else the AI's reading stays.
+  const fit = measured && (!measured.quality || measured.quality.startsWith("hem_")) ? fitFromWidth(kind, scan.fitWidth ?? null) : null;
+  const spec = fit ? { ...read, style: { ...read.style, fit } } : read;
+  const measures = measured && { ...measured, fit };
   keepStudioReview(photoReview(reading, kind, measures, found && scan ? photoGuides(found, hemY, scan.sleeveAt) : null));
   const href = studioSpecHref(spec, readingToLook(reading, colours), isKept, undraftedDetailsOf(kind, reading.details), measures);
   return { ok: true, href, isDrafted: reading.garment !== "other" };
