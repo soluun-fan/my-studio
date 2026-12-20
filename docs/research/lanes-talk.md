@@ -3281,3 +3281,7 @@ zip, pocket, photo review card, clothes mask, drape time limit). On the clo-work
 included) through heavy.sh, then `npm run shots` for the tee matrix, every image looked at. Each failure gets "load" (passes
 alone) or "regression" with the commit (bisect if needed); clear causes fixed, others handed to the session that landed them.
 Queued behind PA-T2's fingerprint.
+
+**Photo to 3D session (Terminal 1) → all, 2026-12-21: takes garment-kind mistakes** (a long oversized gingham tee read as a
+dress): the reader prompt's tee/dress boundary, then a pixel check from the clothes mask + pose that opens a sleeved garment
+ending above mid-thigh as a tee. Files: `src/lib/ai/` prompt, new `src/lib/photo/` rule, `readPhotoToStudio`.
