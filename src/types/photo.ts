@@ -29,16 +29,27 @@ export type Chroma = { red: number; green: number; sum: number };
 /** The garment's own colour sampled on the torso, and how far a pixel's hue may be from it and still be the garment. */
 export type Swatch = { reference: Chroma; tolerance: number };
 
-/** What a photo's pixels show, in its pixels: the hem's height and where the sleeve ends on the arm (0 shoulder, 1 elbow, 2 wrist). */
-export type PhotoScan = { hemY: number | null; sleeveAt: number | null };
+/**
+ * What a photo's pixels show, in its pixels: the hem's height and where the sleeve ends on the arm (0 shoulder, 1 elbow, 2 wrist),
+ * and the garment's shape from the clothes mask (null without one).
+ */
+export type PhotoScan = { hemY: number | null; sleeveAt: number | null; shape: GarmentShape | null };
 
 /** What the studio's photo review lists: the style and length choices a photo reading made. */
 export type ReviewField = "fit" | "neckline" | "skirt" | "sleeve" | "length" | "fabric" | "print";
 /** Where a choice came from: measured on the body in the photo, seen by the AI, estimated from the garment type, or guessed (not visible). */
 export type ReviewNote = "measured" | "detected" | "estimated" | "guessed";
 export type PhotoReviewItem = { field: ReviewField; confidence: "high" | "medium" | "low"; note: ReviewNote };
-/** The reading behind a studio opened from a photo, kept in the tab beside the photo. `isPersonFound`: someone wears the garment. */
-export type PhotoReview = { items: PhotoReviewItem[]; quality: QualityReason | null; isPersonFound: boolean };
+/**
+ * What the garment's measured shape (`GarmentShape`) suggests for its fit and, on a dress or skirt, its skirt: shown in the review
+ * beside the AI's choice, never applied (the borders are provisional until calibrated on renders, `shapeHints`).
+ */
+export type ShapeHints = { fit: "slim" | "regular" | "oversized" | null; skirt: "straight" | "flared" | null };
+/**
+ * The reading behind a studio opened from a photo, kept in the tab beside the photo. `isPersonFound`: someone wears the garment.
+ * `shape` and `hints`: the garment's shape measured from the clothes mask and what it suggests, when the mask could be read.
+ */
+export type PhotoReview = { items: PhotoReviewItem[]; quality: QualityReason | null; isPersonFound: boolean; shape?: GarmentShape; hints?: ShapeHints };
 
 /** Pixel columns a hem is followed in (x0–x1, from row `top` down). */
 export type ScanColumn = { x0: number; x1: number; top: number };

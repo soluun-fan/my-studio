@@ -34,6 +34,9 @@ export const photoText = {
     confidence: { high: "Sure", medium: "Fairly sure", low: "Not sure" },
     fields: { fit: "Fit", neckline: "Neckline", skirt: "Skirt", sleeve: "Sleeve", length: "Length", fabric: "Fabric", print: "Print" },
     notes: { measured: "measured from the photo", detected: "seen in the photo", estimated: "estimated from the garment type", guessed: "not visible, guessed" },
+    shape: "Widths in the photo look {hints} (a rough guide, not applied)",
+    hintFit: { slim: "close-fitting", regular: "regular", oversized: "loose" },
+    hintSkirt: { straight: "straight skirt", flared: "flared skirt" },
   },
   /** The studio's own photo opening (plan P3): File › Open photo…, or a photo dropped on the studio. */
   studioImport: {

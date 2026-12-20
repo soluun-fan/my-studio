@@ -13,6 +13,7 @@ const POOR_POSE = new Set(["unseen_body", "leaning", "turned"]);
 export default function PhotoReviewList({ review, current }: PhotoReviewListProps) {
   const t = useDictionary().photo.review;
   const { rows, toCheck, confirm } = usePhotoReview(review, current);
+  const hints = review.hints && [review.hints.fit && t.hintFit[review.hints.fit], review.hints.skirt && t.hintSkirt[review.hints.skirt]].filter(Boolean).join(" · ");
   const poseNote = !review.isPersonFound ? t.noPerson : review.quality && POOR_POSE.has(review.quality) ? t.poorPose : null;
 
   return (
@@ -35,6 +36,7 @@ export default function PhotoReviewList({ review, current }: PhotoReviewListProp
           </li>
         ))}
       </ul>
+      {hints && <p role="note" className="mt-1 text-ink-2">{t.shape.replace("{hints}", hints)}</p>}
       {poseNote && <p role="note" className="mt-1 text-ink-2">{poseNote}</p>}
     </section>
   );

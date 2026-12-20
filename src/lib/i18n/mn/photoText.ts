@@ -35,6 +35,9 @@ export const photoText: Dictionary["photo"] = {
     confidence: { high: "Итгэлтэй", medium: "Дунд зэрэг итгэлтэй", low: "Итгэл багатай" },
     fields: { fit: "Тохирц", neckline: "Зах", skirt: "Юбка", sleeve: "Ханцуй", length: "Урт", fabric: "Даавуу", print: "Хээ" },
     notes: { measured: "зургаас хэмжсэн", detected: "зурган дээр харагдсан", estimated: "хувцасны төрлөөр тооцоолсон", guessed: "харагдахгүй, таамагласан" },
+    shape: "Зурган дээрх өргөнөөр {hints} харагдаж байна (ойролцоо, хэрэглээгүй)",
+    hintFit: { slim: "биедээ таарсан", regular: "энгийн", oversized: "сул" },
+    hintSkirt: { straight: "шулуун юбка", flared: "дэлгэр юбка" },
   },
   /** The studio's own photo opening (plan P3): File › Open photo…, or a photo dropped on the studio. */
   studioImport: {
