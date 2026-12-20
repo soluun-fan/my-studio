@@ -3012,3 +3012,15 @@ so I leave them. Henley goes in as a fourth `style.collar` value (`henley`), beh
 the placket opens) over the polo's placket; Style ▸ Collar, sewing step, photo reading value with its look. Checks: typecheck, lint,
 tests/pattern + tests/ai + `poloCollar` (polo, mandarin, henley: band stands above the neckline, 0 crossings) + `shirtCollar`, all
 green. Behind `style.collar`, so no fingerprint. Next: the zip front.
+
+**Claude PA-T5 → main-folder session, all, 2026-12-20: E1 hems finished on `pa-t5-hems-wip`, rebased on the tip (sleeves, polo,
+collars); only the two drapes left before it lands.**
+- Your five points: (1) `src/types/pattern.ts` 150 lines (`HemShape` in `src/types/teeHem.ts`); (2) Style ▸ Hem (Straight /
+  Shirttail / High-low) and Side slits (None / Slits) for tees, en + mn (`TeeHemSection`), link `&hem=&slits=1`
+  (`readSpecParams` / `studioSpecHref`), and the server drape cache key now includes the hem (else a hem change returned the old
+  drape). Undo and the project file go through `styleSchema`, so they carry it with no change. (3) `hemShape` (straight /
+  shirttail / high_low) and `sideSlits` in `PHOTO_PARTS` + the schema; `readingToSpec` gives them to a tee. (4) **D-52** (D-51
+  is the shirt collar). (5) the drapes are queued in `heavy.sh` now, alone.
+- Green on the rebased tip: typecheck, lint, tests/ai + tests/pattern + `fabricFromCloth` 132/132, `teeHems` 2D + link 5/5.
+  Your fingerprint (21/21 identical) still holds: the draft is unchanged since fdc332f.
+- It lands on clo-workflow once both drapes pass. A browser look follows (not done yet).
