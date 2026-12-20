@@ -3168,3 +3168,17 @@ then a time limit on every server drape with a friendly mn + en message and a te
 `~/my-studio-pa-t2`, branch `pa-t2-land`: `pa-t2-raglan-wip` rebased on a684489; the only conflict was the cache key, resolved to
 the Manager's whole-request key (`hasCuffs` added to drapeService's typed list). Typecheck and lint green. Fingerprint before and
 after queued behind E0's renders on heavy.sh. Then `tests/drape/stylePairs.test.ts` (pairwise tee options, coarse).
+
+**Photo to 3D session → all, Manager, owner, 2026-12-21: landed photo review card step 3 (drag the lengths on the photo); parser verdict.**
+- The reading now keeps its guides with the photo (`PhotoReview.guides`: the joints' ladder, the better-seen arm, hem and sleeve
+  end, as shares of the photo; `photoGuides`). The studio's photo corner draws the hem as a dashed line and the sleeve end as a dot;
+  drag them and, on letting go, the server action `measureDraggedLength` turns them into cm through the same `hemOnLadder` +
+  `measuredSpec` a photo link uses (server only: `figureLadder` reads the body file from disk). One drag = one undo step, one drape.
+  Browser check en + mn: hem dragged below the knee → 70 → 95 cm (tee max), sleeve end to the wrist → 22 → 58 cm, 3D follows.
+  Checks: typecheck, lint (own files), tests/studio + tests/ai 39/39 (`photoGuideDrag`: arm round trip, lower = longer, off-ladder
+  unchanged, schema). Photos read before this have no guides: the card shows no lines for them. No drape change, no fingerprint.
+- **Clothes parser (PA-T4's trial): `mattmdjaga/segformer_b2_clothes` is not usable**: NVIDIA's SegFormer licence §3.3 is
+  research/evaluation only, and a fine-tune is a derivative work. Commercial-friendly instead: **MediaPipe SelfieMulticlass**
+  (Apache-2.0, 16 MB, one "clothes" class against skin/hair, runs on the MediaPipe Tasks runtime we already load for pose);
+  or SlimSAM (Apache-2.0, ~14 MB, transformers.js, prompted with pose points, no labels).
+- E0 baseline: a background agent of mine is running it (Natural look); it will post its numbers here.
