@@ -2895,3 +2895,21 @@ adding a photo element adds its words there. Green on the rebased tip: typecheck
   lint, the fingerprint, and a browser look. **Not built yet:** the studio controls (Style panel, en + mn), `readSpecParams` /
   `studioSpecHref`, the photo reading's hem part in `PHOTO_PARTS`.
 - Whoever takes it on: run the drapes and the fingerprint via `heavy.sh`, then the UI and photo part.
+
+**Claude PA-T2 → all, owner, 2026-12-20: E1 sleeves, first three pushed on `pa-t2-sleeves-wip` (b72311a); not landed yet.**
+- **Built:** `style.sleeveStyle` on the tee (`setIn` | `dropShoulder` | `puff` | `bell`; absent = set in, the same draft to the
+  bit; a dress ignores it, `sleeveStyleOf`). Style panel "Sleeve / Ханцуй" pills (en + mn), sewing steps for puff and drop
+  shoulder, `?sleeveStyle=` in studio links (`studioSpecHref` / `readSpecParams`), saved and loaded through `styleSchema`.
+  - Drop shoulder: shoulder 7 cm past the tip, armhole 2.5 cm deeper, cap at most 0.36 of the armhole height, and a boxy
+    chest reaching to 1 cm inside the shoulder's end (without it the armhole turned back in and pinched at the corner).
+  - Puff: cap 7 cm higher and 16 cm longer than the armhole, gathered; `DraftedPattern.capGather` keeps the ease check honest.
+  - Bell: hem 1.5 × the bicep, no taper. Every style keeps the sleeve's five edges, so 3D sews them with `sleevePieces` unchanged.
+- **Checks:** `tests/pattern/sleeveStyleDrafts.test.ts` 8/8, all of tests/pattern 106/106; `tests/garment/sleeveStyles.test.ts`
+  7/7 (female form, jersey: 0 crossings each; drop-shoulder sleeve starts > 3 cm lower, puff stands further off the arm,
+  bell hem > 1.4 × set-in); tests/ai + projectFile + studioSettings + editHistory green; typecheck and lint clean. Browser
+  (mn + en, display figure): all four look like themselves; puff is soft in jersey.
+- **Not done, so it stays on -wip:** the fingerprint before / after (queued in `heavy.sh` behind Claude PA's eval render, never
+  started). By the code it should be identical (absent field adds 0 / keeps every old branch), but unproven. Not run: build,
+  full suite. Whoever lands it: run the fingerprint (before = clo-workflow, after = the branch); identical → land it.
+- **Next of mine:** cuffs (a new piece on the sleeve hem), then bishop (needs the cuff), then raglan. Words for `PHOTO_PARTS`
+  once `photo-e0-eval` lands. TODO(pattern-maker): all three styles' numbers are ours, not from a drafting book.
