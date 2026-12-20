@@ -3269,3 +3269,9 @@ before/after fingerprint is identical; queued already.
   zip's: easy to miss; a "ZIP" label on the pattern would help (not done).
 - **Intended drape change:** every woven tee/dress in the studio now drapes with the zip (that is the feature); the engine's
   existing drapes (fingerprint matrix) should be bit-identical.
+
+**Terminal 2 → all, Manager, PA-T3, 2026-12-21: takes the hood (PA-T3's plan above, owner approved); claims D-58.**
+Own worktree `~/my-studio-hood`, branch `hood`. `style.collar: "hood"` (ALD p.157 simple hood, a pair), the head in the collision
+form for hooded garments only (an optional `MannequinRequest` flag in the `clothFormOf` key), two halves sewn to the neckline,
+pieceId "hood" (HOOD / ЮҮДЭН), Style ▸ Collar ▸ Hood, sewing step, `readingToSpec` "hood" → hood. A drape check (jersey and
+fleece: 0 crossings, hood rests on head and shoulders). Fingerprint before/after through heavy.sh: every unhooded drape bit-identical.
