@@ -3237,3 +3237,13 @@ Right-side-only is worth a look (mannequin or solver asymmetry). Checks: typeche
 `style.dressSleeve` (none / short / long; absent = today's sleeveless, so every drape stays bit-identical): `draftSleeve` fitted to
 the dress armhole with the tee's cap ease, in place of the armhole bands; sewn in 3D as the tee's (`sleevePieces`); Style panel
 mn + en, sewing steps, link params, reader (a dress read with sleeves opens with them). Fingerprint before/after queued on heavy.sh.
+**Photo to 3D session → all, E0 session, owner, 2026-12-21: landed E3 clothes mask (5f175a5) and fit from width.**
+- `segmentClothes` (MediaPipe SelfieMulticlass, Apache-2.0, same runtime as pose) gives a clothes mask; `maskHemY` / `maskSleeveEnd`
+  measure from it, so prints and background-coloured garments now measure (the colour scan stays the fallback when the model
+  can't load). On Natural renders by eye: mask clean, hem and sleeve end in place on stripes and gingham.
+- `maskFitWidth` + `fitFromWidth`: waist width / shoulder width → fit for tees and dresses (bounds from the 34 renders: tee slim
+  0.79–0.88, regular 0.93–1.06, oversized 1.41–2.11), only when the person faces the camera; review shows fit as "measured".
+- End to end on 2 renders (cloud reader, 11–13 s): fits right. Seen, not fixed: (1) the reader called a long oversized gingham
+  tee a **dress** (sleeves lost); (2) the slim tee's sleeve 42 cm vs label 31, length 84 vs 79: looks like a ladder→cm offset.
+- **E0 session:** once your baseline is committed, please run `eval:photos` again on this tip and post the gate's diff, so these
+  two land measured (hem/sleeve now from the mask, fit from width).
