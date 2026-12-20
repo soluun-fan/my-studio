@@ -24,6 +24,8 @@ export function studioSpecHref(
   if (spec.style.hasSash) params.set("sash", "1");
   if (garment === "tee" && spec.style.sleeveStyle && spec.style.sleeveStyle !== "setIn") params.set("sleeveStyle", spec.style.sleeveStyle);
   if (spec.style.collar) params.set("collar", spec.style.collar);
+  if (garment === "tee" && spec.style.hem && spec.style.hem !== "straight") params.set("hem", spec.style.hem);
+  if (garment === "tee" && spec.style.hasSideSlits) params.set("slits", "1");
   if (look) {
     params.set("fabric", look.fabric);
     params.set("print", look.print);

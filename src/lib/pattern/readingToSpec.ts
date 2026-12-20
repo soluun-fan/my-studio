@@ -17,7 +17,7 @@ const collarOf = ({ collar, details }: TeePhotoReading): Collar | undefined =>
 
 /**
  * Applies a photo reading to a spec. A tee takes fit, neckline, a named sleeve length and a body length (hip length
- * keeps the spec's own); a dress, skirt or pair of trousers takes its fit and a named length, a dress also its neckline,
+ * keeps the spec's own), its collar, hem line and side slits; a dress, skirt or pair of trousers takes its fit and a named length, a dress also its neckline,
  * skirt and sash. Chest, waist and hip are
  * never touched. A garment the studio cannot draft
  * ("other") opens as the closest tee.
@@ -39,7 +39,12 @@ export function readingToSpec(reading: TeePhotoReading, spec: GarmentSpec): Garm
   const neck = reading.neckline.value, bodyLength = reading.bodyLength.value;
   return {
     kind: "tee",
-    style: { ...style, neckline: neck === "vneck" ? "vneck" : "crew", collar: collarOf(reading) },
+    style: {
+      ...style, neckline: neck === "vneck" ? "vneck" : "crew", collar: collarOf(reading),
+      // The hem line and slits read (D-52); a level, closed hem leaves both out, as a tee drafted before them.
+      hem: { straight: undefined, shirttail: "shirttail" as const, high_low: "highLow" as const }[reading.hem.value],
+      hasSideSlits: reading.sideSlits.value === "slits" || undefined,
+    },
     measurements: {
       ...spec.measurements,
       sleeve: TEE_PHOTO_LENGTHS_CM.sleeve[reading.sleeve.value],

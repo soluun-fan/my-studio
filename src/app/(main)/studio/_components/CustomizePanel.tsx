@@ -8,6 +8,7 @@ import PanelSection from "./PanelSection";
 import PillGroup from "./PillGroup";
 import PrintPicker from "./PrintPicker";
 import DressStyleSection from "./DressStyleSection";
+import TeeHemSection from "./TeeHemSection";
 
 const TEE_NECKLINES = ["crew", "vneck"] as const;
 const DRESS_NECKLINES = ["crew", "vneck", "scoop", "square", "boat", "offShoulder"] as const;
@@ -82,6 +83,7 @@ export default function CustomizePanel({ kind, onKind, style, dye, onChange, onD
           />
         </PanelSection>
       )}
+      {kind === "tee" && <TeeHemSection style={style} onChange={onChange} />}
       {kind === "dress" && <DressStyleSection style={style} onChange={onChange} />}
       <PanelSection title={t.seamAllowance}>
         <PillGroup

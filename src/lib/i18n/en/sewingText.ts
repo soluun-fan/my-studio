@@ -56,9 +56,11 @@ export const sewingText = {
       detail: "Flat, before closing the sides: match the top notch to the shoulder seam and sew the shallow cap to the armhole with {sa}.",
     },
     sides: { title: "Close the sides", detail: "Sew from the sleeve hem through the underarm to the body hem in one go, matching the waist notch." },
+    sidesSlit: { title: "Close the sides to the slits", detail: "Sew from the sleeve hem through the underarm, matching the waist notch, and stop at the slit mark 8 cm above the hem; backstitch there. Press the slit allowances back." },
     sleeveHemShort: { title: "Hem the sleeves", detail: "Turn up the 2.5 cm hem and sew with a twin needle or coverstitch." },
     sleeveHemLong: { title: "Hem the sleeves", detail: "Turn up 2.5 cm and twin-needle, or add a rib cuff about 80% of the sleeve opening." },
     bodyHem: { title: "Hem the body", detail: "Press up the 2.5 cm hem and twin-needle. Steam lightly so it does not ripple." },
+    bodyHemCurved: { title: "Hem the body", detail: "Press up the 2.5 cm hem, easing it round the curves with steam so it lies flat, then twin-needle. With slits, turn the hem and the slit edges together and stitch round the corner." },
   },
   yardageWaistband: "{width} cm wide knit, {fold}. About {length} cm incl. 10% for shrinkage. Add ~0.1 m rib and a 2.5 cm elastic for the waistband.",
   dressSteps: {

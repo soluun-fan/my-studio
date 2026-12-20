@@ -51,6 +51,15 @@ export const PHOTO_PARTS: PhotoPart[] = [
     { value: "mandarin", look: "a narrow band standing up round the neck, nothing folded down: band or Nehru collar" },
     { value: "shirt", look: "a crisp collar folded down over a separate band (the stand), points at the front: a shirt collar" },
   ] },
+  { field: "hem", about: "Tees only: the line of the bottom edge, seen from the front.", otherwise: "straight", choices: [
+    { value: "straight", look: "level all round, square to the sides" },
+    { value: "shirttail", look: "curves up at the sides and down to a rounded centre front and back, like a shirt's tails" },
+    { value: "high_low", look: "the sides level but the front clearly shorter than the back, which shows below it" },
+  ] },
+  { field: "sideSlits", about: "Tees only: the side seams left open at the bottom.", otherwise: "none", choices: [
+    { value: "none", look: "the side seams are sewn right down to the hem" },
+    { value: "slits", look: "a short open vent at the bottom of each side seam, a few cm up from the hem" },
+  ] },
   { field: "fabric", about: "The closest of the studio's cloths, judged by surface, sheen and how it hangs.", choices: [
     { value: "jersey", look: "soft knit: tees, matt, clings and folds softly" },
     { value: "poplin", look: "crisp, smooth, light woven: shirts, summer dresses" },

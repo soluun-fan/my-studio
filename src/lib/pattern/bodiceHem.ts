@@ -1,10 +1,10 @@
 import type { BodiceBlock, HemShape, OutlineSegment, Point } from "@/types/pattern";
 
-/** How far a shirttail's sides rise above the centre of the hem (cm). TODO(pattern-maker): our choice (D-49). */
+/** How far a shirttail's sides rise above the centre of the hem (cm). TODO(pattern-maker): our choice (D-52). */
 const SHIRTTAIL_RISE_CM = 6;
-/** A high-low hem: the front this much shorter at the centre, the back this much longer, the sides level (cm). D-49. */
+/** A high-low hem: the front this much shorter at the centre, the back this much longer, the sides level (cm). D-52. */
 const HIGH_LOW_CM = { front: -5, back: 6 };
-/** Side slits: how far up the side seam stays open from the hem (cm). TODO(pattern-maker): our choice (D-49). */
+/** Side slits: how far up the side seam stays open from the hem (cm). TODO(pattern-maker): our choice (D-52). */
 const SLIT_CM = 8;
 /** Room kept between the waist notch and anything the hem style moves up the side seam (cm). */
 const WAIST_ROOM_CM = 3;

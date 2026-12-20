@@ -8,7 +8,7 @@ import { edgeLength } from "@/lib/pattern/edgeLength";
 import type { GarmentSpec, StyleOptions } from "@/types/pattern";
 import { garmentCrossings } from "./garmentCrossings";
 
-// Photo plan E1, hems: shirttail, high-low and side slits on the tee (D-49).
+// Photo plan E1, hems: shirttail, high-low and side slits on the tee (D-52).
 const MANNEQUIN = { kind: "form", gender: "female", display: "torso", pose: "relaxed" } as const;
 const styled = (style: Partial<StyleOptions>): GarmentSpec => ({ ...DEFAULT_SPEC, style: { ...DEFAULT_SPEC.style, ...style } });
 const pieceOf = (spec: GarmentSpec, id: "front" | "back") => draftPattern(spec).pieces.find((piece) => piece.id === id)!;
@@ -52,15 +52,21 @@ describe("tee hem styles draped", () => {
     return { design, mesh, positions, points };
   };
 
-  it("shirttail with slits: lower at the centre than at the sides, slits not sewn, nothing through anything", () => {
+  it("shirttail with slits: the hem's sides ride well above its centre, slits not sewn, nothing through anything", () => {
     const { design, mesh, positions, points } = drape(styled({ hem: "shirttail", hasSideSlits: true }));
     expect(Array.from(positions).every(Number.isFinite)).toBe(true);
     expect(design.seams.some(({ a, b }) => [a[1], b[1]].some((edge) => edge.startsWith("slit")))).toBe(false);
     expect(design.pieces.find(({ key }) => key === "front")!.hems).toEqual(["slitLeft", "hem", "slitRight"]);
-    const front = points("front"), width = Math.max(...front.map(({ x }) => Math.abs(x)));
-    const lowest = (near: (x: number) => boolean) => Math.min(...front.filter(({ x }) => near(Math.abs(x))).map(({ y }) => y));
-    const said = JSON.stringify({ centre: lowest((x) => x < 0.04), side: lowest((x) => x > width - 0.03) });
-    expect(lowest((x) => x > width - 0.03) - lowest((x) => x < 0.04), said).toBeGreaterThan(0.03);
+    // Side against centre, at the hem's own side (the front's widest point is at the underarm), beside a plain tee's level hem.
+    // The drafted curve leaves the side seam going down: 1 cm in, the flat piece rises 4.5 cm; jersey drapes about 3.2 of it.
+    const sideRise = (front: { x: number; y: number }[]) => {
+      const bottom = Math.min(...front.map(({ y }) => y));
+      const width = Math.max(...front.filter(({ y }) => y < bottom + 0.12).map(({ x }) => Math.abs(x)));
+      const lowest = (near: (x: number) => boolean) => Math.min(...front.filter(({ x }) => near(Math.abs(x))).map(({ y }) => y));
+      return lowest((x) => x > width - 0.01) - lowest((x) => x < 0.04);
+    };
+    const rise = sideRise(points("front")), plain = sideRise(drape(DEFAULT_SPEC).points("front"));
+    expect(rise - plain, JSON.stringify({ rise, plain })).toBeGreaterThan(0.025);
     expect(garmentCrossings(positions, mesh.triangles)).toBe(0);
   });
 

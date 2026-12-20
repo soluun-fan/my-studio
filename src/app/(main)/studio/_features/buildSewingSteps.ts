@@ -20,8 +20,8 @@ export function buildSewingSteps(spec: GarmentSpec, text: Dictionary["sewing"], 
     steps.shoulders,
     ...(style.collar ? [steps.placket, { polo: steps.poloCollar, mandarin: steps.mandarinCollar, shirt: steps.shirtCollar }[style.collar]] : [style.neckline === "vneck" ? steps.vneck : steps.crew]),
     { setIn: steps.sleeves, bell: steps.sleeves, puff: steps.sleevesPuff, dropShoulder: steps.sleevesDropped }[sleeveStyleOf(spec)],
-    steps.sides,
+    style.hasSideSlits ? steps.sidesSlit : steps.sides,
     measurements.sleeve >= 40 ? steps.sleeveHemLong : steps.sleeveHemShort,
-    steps.bodyHem,
+    (style.hem && style.hem !== "straight") || style.hasSideSlits ? steps.bodyHemCurved : steps.bodyHem,
   ].map(withSa);
 }
