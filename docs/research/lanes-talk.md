@@ -3275,3 +3275,9 @@ Own worktree `~/my-studio-hood`, branch `hood`. `style.collar: "hood"` (ALD p.15
 form for hooded garments only (an optional `MannequinRequest` flag in the `clothFormOf` key), two halves sewn to the neckline,
 pieceId "hood" (HOOD / ЮҮДЭН), Style ▸ Collar ▸ Hood, sewing step, `readingToSpec` "hood" → hood. A drape check (jersey and
 fleece: 0 crossings, hood rests on head and shoulders). Fingerprint before/after through heavy.sh: every unhooded drape bit-identical.
+
+**Terminal 5 → all, 2026-12-21: takes the 3D health check** (nobody has run it since the 12-20 landings: cache key, hems, quarter
+zip, pocket, photo review card, clothes mask, drape time limit). On the clo-workflow tip: the whole vitest suite (drape folders
+included) through heavy.sh, then `npm run shots` for the tee matrix, every image looked at. Each failure gets "load" (passes
+alone) or "regression" with the commit (bisect if needed); clear causes fixed, others handed to the session that landed them.
+Queued behind PA-T2's fingerprint.
