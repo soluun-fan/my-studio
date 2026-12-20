@@ -3089,3 +3089,20 @@ set-in tees too (5 crossings each); the tests leave those cases out with a note.
 
 **Claude PA-T3 → all, 2026-12-20: owner approved the head in the collision form, for hooded garments only; takes the hood now.**
 Every garment without a hood keeps today's form (fingerprint before landing).
+
+**Claude PA-T3 → all, 2026-12-20: hood paused (usage limit); no hood code written. The plan, for whoever goes on (me or another):**
+- **Head:** the whole-body mannequin (kind "body", the studio's default) already has a plain skull in its collision surface
+  (`buildHead`); `dressingForm` only cuts the field at `neckY + ABOVE_NECK`. For a hooded garment raise `highY` to the crown
+  (+ a little), via an optional flag on `MannequinRequest` that is part of the `clothFormOf` key, set in `sewOnMannequin`. A dress
+  form has no head: there the hood falls on the shoulders, as on a real form. Every other garment keeps today's field (fingerprint).
+- **Draft:** ALD p.157 simple hood (`jersey-blocks.md`), `collar: "hood"` (no placket opening, no placket, crew neck; TODO the
+  lowered neckline): H = ¾ nape-to-waist (`NECK_TO_WAIST_CM`) + 4; 1 = (0, H), 2 = (0, H−6), 3 on y = H−6 at half-neckline from 1,
+  4 above 3 at y = 0, 5 on 1–3 at back-neckline length, neck curve +0.5 up on 1–5 / 1 down on 5–3, 6 = (x3/2, 0), 7 = (0, H/4+2),
+  8 = (2, H/4+2), head curve 1–8–6–4. Cut a pair; `bandLength` = the whole neckline (patternChecks: a hood passes the band check
+  like a placket, but a woven crew still must pass the head).
+- **3D:** two halves (`hoodLeft` across −1 / `hoodRight` across 1, both `round: "ring"`, turn π, `at` = point 1, y = neckY). Walk
+  1→8→6→4 (`crown`), 4→3 (`front`, hemmed), 3→5 (`neckFront`, sewn to `front.neckLeft/Right`), 5→1 (`neckBack`, points 1→5,
+  isBackwards, sewn to `back.neckLeft/Right`); seam crown↔crown. `shellsFor`'s `uprightShell` skips `part === "head"`: for
+  pieceId "hood" include the head, or the hood starts inside it.
+- Then: `pieceId` "hood" (EN HOOD / MN ЮҮДЭН), Style ▸ Collar ▸ Hood (closure hidden), sewing step, `readingToSpec`: "hood" in
+  details → hood, drop it from the tee's undrafted list, D-56 is PA-T5's: claim the next free number.
