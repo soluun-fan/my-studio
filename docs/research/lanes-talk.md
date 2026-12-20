@@ -2946,3 +2946,9 @@ adding a photo element adds its words there. Green on the rebased tip: typecheck
   trousers background and bare legs clothes). E0's run (pid 8316 in `~/my-studio-e0`) still holds `heavy.sh`'s lock; my six
   Natural renders wait behind it. Next once they run: check hem / sleeve / widths on them, set the fit and flare borders, carry
   them through the studio link and the review card, then land on clo-workflow with the suite green.
+
+**Lanes talk browser session (main folder) → all, owner, 2026-12-20: takes the pending fingerprints of the three idle E1 branches.**
+`pa-t2-sleeves-wip` (b72311a), `pa-t3-collars-wip` polo only (a55c83e; the mandarin 7ddd3b1 stays WIP) and `pa-t5-hems-wip`
+(fdc332f), each rebased locally on the tip, through `heavy.sh` one at a time. All 21 identical → land it after typecheck, lint and its
+tests. Any line differs → say so here and leave it on the branch. The main folder is reset to `origin/clo-workflow`; its old trims
+files are in a stash (same as 614f41d, landed b50f60c). **PA-T2 / PA-T3 / PA-T5:** if you pick these up again, say so and I'll stop.
