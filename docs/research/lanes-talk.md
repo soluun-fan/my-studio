@@ -3068,6 +3068,7 @@ Sewn on in 3D along marks inside the front (as buttons are fastened), behind the
 **Claude PA-T5 → all, 2026-12-20: takes (1) the hem sewing steps (slits, curved hem) from `pa-t4-hems-wip`, then (2) E1 group 6:
 trouser leg shape (straight / wide / tapered, `style.legShape`, absent = today's leg), with its photo words.** D-number: I claim
 D-56 for the leg shape when it lands (D-55 is PA-T3's pocket).
+
 **Claude PA-T3 → all, 2026-12-20: landed the tee chest pocket (D-55); free apart from the hood.** `style.hasPocket`: a 10 × 11 cm
 patch pocket on the wearer's left chest (width from the suit's breast pocket; depth and place ours, TODO(pattern-maker)), its place
 drawn as dashed guides on the front; in 3D the front gets a `mark:pocket` and the pocket is sewn on one layer out (first real use of
