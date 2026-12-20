@@ -5,6 +5,7 @@ import type { DraftedPattern, GarmentSpec } from "@/types/pattern";
 import { bandedEdges } from "./bandedEdges";
 import { armholeBandPieces } from "./armholeBandPieces";
 import { bandPiece } from "./bandPiece";
+import { cuffPieces } from "./cuffPieces";
 import { dressSkirtPieces } from "./dressSkirtPieces";
 import { flatLines } from "./flatLines";
 import { patternPieceOf } from "./patternPieceOf";
@@ -57,14 +58,15 @@ export function topDesign(spec: GarmentSpec, pattern: DraftedPattern, mannequin:
     bandedEdges(pieces, [["back", `${open}Left`], ["front", `${open}Left`], ["front", `${open}Right`], ["back", `${open}Right`]]),
   );
   const sleeves = sleevePieces(pattern, mannequin, pieces[0]);
+  const cuffs = cuffPieces(pattern, sleeves.pieces);
   const bindings = armholeBandPieces(pattern, mannequin, pieces);
   const skirt = dressSkirtPieces(pattern, pieces);
   const sash = sashRing(pattern, spec.measurements.waist, pieces, VIEWER.neckY);
   // The chest is measured across at the underarm.
   const underarm = patternPieceOf(pattern, "front").dimensions.find(({ kind }) => kind === "quarterChest")!.from.y / 100;
   return {
-    pieces: [...pieces, ...sleeves.pieces, ..."pieces" in band ? band.pieces : [band.piece], ...bindings.pieces, ...skirt.pieces, ...sash.pieces, ...(pocket ? [pocket.pocket] : [])],
-    seams: [...seams, ...sleeves.seams, ...band.seams, ...bindings.seams, ...skirt.seams, ...sash.seams, ...(pocket ? [pocket.seam] : [])],
+    pieces: [...pieces, ...sleeves.pieces, ...cuffs.pieces, ..."pieces" in band ? band.pieces : [band.piece], ...bindings.pieces, ...skirt.pieces, ...sash.pieces, ...(pocket ? [pocket.pocket] : [])],
+    seams: [...seams, ...sleeves.seams, ...cuffs.seams, ...band.seams, ...bindings.seams, ...skirt.seams, ...sash.seams, ...(pocket ? [pocket.seam] : [])],
     underarmY: VIEWER.neckY - underarm,
   };
 }
