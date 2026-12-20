@@ -7,8 +7,10 @@ import type { UndraftedDetail } from "@/types/ai";
 import type { GarmentSpec } from "@/types/pattern";
 import { garmentKind } from "@/lib/pattern/garmentKind";
 import type { FabricId, FabricPrint } from "@/types/fabric";
+import { applyDraggedLength } from "../_features/applyDraggedLength";
 import { photoChoice } from "../_features/photoChoice";
 import { useStudioReview } from "../_features/useStudioReview";
+import PhotoGuideLines from "./PhotoGuideLines";
 import PhotoReviewList from "./PhotoReviewList";
 
 /** `look`: the studio's current choices, so the review can tell which ones the user has changed since. */
@@ -25,9 +27,9 @@ type PhotoReferenceProps = {
  * what the reading chose from it and how sure it was, and what it showed that Uran does not draft yet.
  */
 export default function PhotoReference({ photo, details, look: { spec, fabric, print }, studio }: PhotoReferenceProps) {
-  const t = useDictionary().photo.reference;
+  const dictionary = useDictionary(), t = dictionary.photo.reference;
   const [isOpen, setIsOpen] = useState(true);
-  const review = useStudioReview(true);
+  const review = useStudioReview(true), guides = review?.guides, dragHint = dictionary.photo.review.dragHint;
   const current = { fit: spec.style.fit, neckline: spec.style.neckline, skirt: spec.style.skirt ?? "straight", sleeve: spec.measurements.sleeve, length: spec.measurements.length, fabric, print };
 
   if (!isOpen) {
@@ -52,8 +54,14 @@ export default function PhotoReference({ photo, details, look: { spec, fabric, p
         </button>
       </figcaption>
       {/* A data URL from this tab's storage: next/image cannot optimise it. */}
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={photo} alt={t.alt} className="block max-h-56 w-full bg-surface-2 object-contain" />
+      <div className="flex justify-center bg-surface-2">
+        <div className="relative">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={photo} alt={t.alt} className="block max-h-56 max-w-full" />
+          {guides && <PhotoGuideLines guides={guides} onDrop={(drop) => applyDraggedLength(spec, guides, drop, studio.setSpec)} />}
+        </div>
+      </div>
+      {guides && <p className="px-2.5 pt-1 text-[10px] leading-snug text-ink-2">{dragHint}</p>}
       {review && <PhotoReviewList review={review} current={current} kind={garmentKind(spec)} onChoose={photoChoice(studio)} />}
       {details.length > 0 && (
         <p role="note" className="border-t border-line px-2.5 py-1.5 text-[11px] leading-snug text-ink-2">

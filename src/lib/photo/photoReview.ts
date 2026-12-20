@@ -1,6 +1,6 @@
 import type { TeePhotoReading } from "@/types/ai";
 import type { GarmentKind } from "@/types/pattern";
-import type { PhotoMeasures, PhotoReview, PhotoReviewItem, ReviewField } from "@/types/photo";
+import type { PhotoGuides, PhotoMeasures, PhotoReview, PhotoReviewItem, ReviewField } from "@/types/photo";
 
 type Field = TeePhotoReading["fit"];
 
@@ -12,9 +12,9 @@ const MEASURED = { confidence: "high", note: "measured" } as const;
 /**
  * What the studio's review lists for a garment read from a photo: each style choice with how sure the AI was, and the length
  * and sleeve as measured on the body when the photo allowed it (`measures`), otherwise estimated from the AI's named lengths.
- * Skirts and trousers have no sleeve; only a dress has a skirt sewn on.
+ * Skirts and trousers have no sleeve; only a dress has a skirt sewn on. `guides`: the lines the user may drag on the photo.
  */
-export function photoReview(reading: TeePhotoReading, kind: GarmentKind, measures: PhotoMeasures | null): PhotoReview {
+export function photoReview(reading: TeePhotoReading, kind: GarmentKind, measures: PhotoMeasures | null, guides: PhotoGuides | null = null): PhotoReview {
   const hasSleeve = kind !== "skirt" && kind !== "pants";
   const sleeve: PhotoReviewItem[] = !hasSleeve ? [] : typeof measures?.sleeveAt === "number" ? [{ field: "sleeve", ...MEASURED }] : [seen("sleeve", reading.sleeve)];
   const skirt = kind === "dress" ? [seen("skirt", reading.skirtShape)] : [];
@@ -23,5 +23,6 @@ export function photoReview(reading: TeePhotoReading, kind: GarmentKind, measure
     items: [seen("fit", reading.fit), seen("neckline", reading.neckline), ...skirt, ...sleeve, length, seen("fabric", reading.fabric), seen("print", reading.print)],
     quality: measures?.quality ?? null,
     isPersonFound: measures !== null,
+    ...(guides ? { guides: hasSleeve ? guides : { ...guides, sleeveAt: null } } : {}),
   };
 }

@@ -32,13 +32,21 @@ export type Swatch = { reference: Chroma; tolerance: number };
 /** What a photo's pixels show, in its pixels: the hem's height and where the sleeve ends on the arm (0 shoulder, 1 elbow, 2 wrist). */
 export type PhotoScan = { hemY: number | null; sleeveAt: number | null };
 
+/** A point on a photo as shares (0–1) of its width and height, so it holds at any size the photo is shown. */
+export type PhotoShare = { x: number; y: number };
+/**
+ * What the review draws on the photo for the user to drag (photo plan, review card 3), in shares of the photo: the body's ladder,
+ * one arm (shoulder, elbow, wrist), the hem found and where the sleeve ends on that arm (0 shoulder, 1 elbow, 2 wrist).
+ */
+export type PhotoGuides = { ladder: Ladder; arm: PhotoShare[]; hemY: number | null; sleeveAt: number | null };
+
 /** What the studio's photo review lists: the style and length choices a photo reading made. */
 export type ReviewField = "fit" | "neckline" | "skirt" | "sleeve" | "length" | "fabric" | "print";
 /** Where a choice came from: measured on the body in the photo, seen by the AI, estimated from the garment type, or guessed (not visible). */
 export type ReviewNote = "measured" | "detected" | "estimated" | "guessed";
 export type PhotoReviewItem = { field: ReviewField; confidence: "high" | "medium" | "low"; note: ReviewNote };
 /** The reading behind a studio opened from a photo, kept in the tab beside the photo. `isPersonFound`: someone wears the garment. */
-export type PhotoReview = { items: PhotoReviewItem[]; quality: QualityReason | null; isPersonFound: boolean };
+export type PhotoReview = { items: PhotoReviewItem[]; quality: QualityReason | null; isPersonFound: boolean; guides?: PhotoGuides };
 
 /** Pixel columns a hem is followed in (x0–x1, from row `top` down). */
 export type ScanColumn = { x0: number; x1: number; top: number };

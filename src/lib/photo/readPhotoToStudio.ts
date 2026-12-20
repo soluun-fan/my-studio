@@ -9,6 +9,7 @@ import { detectPose } from "./detectPose";
 import { keepStudioPhoto } from "./keepStudioPhoto";
 import { keepStudioReview } from "./keepStudioReview";
 import { photoColours } from "./photoColours";
+import { photoGuides } from "./photoGuides";
 import { photoMeasures } from "./photoMeasures";
 import { photoReview } from "./photoReview";
 import { postAiRequest } from "./postAiRequest";
@@ -34,8 +35,9 @@ export async function readPhotoToStudio(picture: Blob, signal: AbortSignal): Pro
   const spec = readingToSpec(reading, DEFAULT_SPEC), kind = garmentKind(spec);
   // The hem is followed from the garment's colour; the AI's box, whose edges a small model places loosely, is the fallback.
   const scan = found && (await scanPhoto(picture, found.pose, kind));
-  const measures = found && scan && photoMeasures(found.pose, scan.hemY ?? (reading.garmentBox.bottom / 1000) * found.height, scan.sleeveAt, found.height);
-  keepStudioReview(photoReview(reading, kind, measures));
+  const hemY = found && scan ? (scan.hemY ?? (reading.garmentBox.bottom / 1000) * found.height) : null;
+  const measures = found && scan && photoMeasures(found.pose, hemY, scan.sleeveAt, found.height);
+  keepStudioReview(photoReview(reading, kind, measures, found && scan ? photoGuides(found, hemY, scan.sleeveAt) : null));
   const href = studioSpecHref(spec, readingToLook(reading, colours), isKept, undraftedDetailsOf(kind, reading.details), measures);
   return { ok: true, href, isDrafted: reading.garment !== "other" };
 }
