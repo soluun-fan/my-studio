@@ -1,6 +1,6 @@
 import type { SeamName, SeamPlace } from "@/types/seamList";
 
-const BANDS = ["neckband", "armholeBand", "waistband"] as const;
+const BANDS = ["neckband", "armholeBand", "waistband", "cuff"] as const;
 const bandOf = (key: string) => BANDS.find((band) => key.startsWith(band)) ?? null;
 
 /**

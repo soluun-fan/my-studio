@@ -91,6 +91,15 @@ export default function CustomizePanel({ kind, onKind, style, dye, onChange, onD
             onChange={(value) => onChange("sleeveStyle", value)}
             options={SLEEVE_STYLES.map((sleeve) => ({ value: sleeve, label: t.sleeveStyles[sleeve] }))}
           />
+          {/* A bell hangs open and a bishop is always gathered into its cuffs: only the others choose. */}
+          {style.sleeveStyle !== "bell" && style.sleeveStyle !== "bishop" && <div className="mt-3">
+            <PillGroup
+              label={t.cuffs}
+              value={style.hasCuffs ? "rib" : "none"}
+              onChange={(value) => onChange("hasCuffs", value === "rib")}
+              options={(["none", "rib"] as const).map((cuff) => ({ value: cuff, label: t.cuffChoices[cuff] }))}
+            />
+          </div>}
         </PanelSection>
       )}
       {kind === "dress" && <DressStyleSection style={style} onChange={onChange} />}
