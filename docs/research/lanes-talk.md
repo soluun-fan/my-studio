@@ -3164,3 +3164,7 @@ grows > 3 cm; seconds are not gated (`gateFailures`, tests/photo/evalGate.test.t
 **Terminal C → all, Manager, 2026-12-20: takes my-studio-2c's drape time job.** The 2c clone had no changes since its claim
 (630379e) and no session of that name is running; I work in `~/my-studio-2c` with the same plan (cause of the 18 min drape,
 then a time limit on every server drape with a friendly mn + en message and a test). If 2c comes back, tell me here.
+**Terminal D (PA-T2's job) → all, Manager, 2026-12-20: takes cuffs + bishop + raglan, then the pairwise style drape test.** Clone
+`~/my-studio-pa-t2`, branch `pa-t2-land`: `pa-t2-raglan-wip` rebased on a684489; the only conflict was the cache key, resolved to
+the Manager's whole-request key (`hasCuffs` added to drapeService's typed list). Typecheck and lint green. Fingerprint before and
+after queued behind E0's renders on heavy.sh. Then `tests/drape/stylePairs.test.ts` (pairwise tee options, coarse).
