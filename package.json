@@ -11,7 +11,8 @@
     "test": "vitest run",
     "shots": "node scripts/shots/studioShots.mjs",
     "eval:render": "node scripts/evals/renderEvalSet.mjs",
-    "eval:photos": "node scripts/evals/photoEval.mjs"
+    "eval:photos": "node scripts/evals/photoEval.mjs",
+    "eval:gate": "node scripts/evals/evalGate.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.22.0",

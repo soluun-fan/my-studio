@@ -1,6 +1,7 @@
 // Renders of the studio's own garments on the woman's body, each with the lengths it was drafted at, for the photo eval
 // (docs/photo-to-3d.md §7.4, D-35). The whole figure is kept in frame, as in a photo of someone wearing the garment.
-//   npm run eval:render -- [baseUrl]     COUNT=<n> cases (default 120); ONLY=<k,k> renders only those;     needs the app running; writes evals/renders/<id>.png + <id>.json (not in git)
+// The body wears the Avatar tab's "Natural" look (skin and hair): on the white shop figure a segmenter cannot tell skin from cloth.
+//   npm run eval:render -- [baseUrl]     COUNT=<n> cases (default 120); ONLY=<k,k> renders only those; LOOK=<shop|natural|…>;     needs the app running; writes evals/renders/<id>.png + <id>.json (not in git)
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { chromium } from "playwright";
@@ -12,6 +13,9 @@ const CASES = evalCases();
 /** Mouse-wheel steps that move the camera back to its farthest (the viewer stops at 5.5 m), and the longest a drape may take. */
 const ZOOM_OUT = 30;
 const LONGEST_DRAPE = 240_000;
+/** The body's look, by its English label in the Style tab (the look is not saved, so it is picked on every page). */
+const LOOK = process.env.LOOK ?? "natural";
+const LOOK_LABELS = { gloss: "Gloss black", sculpted: "Sculpted white", shop: "Shop mannequin", chrome: "Chrome", natural: "Natural" };
 
 const folder = path.resolve("evals", "renders");
 await mkdir(folder, { recursive: true });
@@ -31,11 +35,13 @@ for (const { garment, fit, neckline, skirt, length, sleeve, fabric, print } of C
   const params = new URLSearchParams({ garment, fit, neckline, sleeve: String(sleeve ?? 22), length: String(length), fabric, print, ...(skirt ? { skirt } : {}) });
   await page.goto(`${base}/studio?${params}`);
   await page.getByRole("radio", { name: "3D", exact: true }).click();
-  await page.getByRole("tab", { name: "Style", exact: true }).click();
+  // The body's type, figure and look are in the Avatar tab.
+  await page.getByRole("tab", { name: "Avatar", exact: true }).click();
   // A choice the studio locks for this garment keeps the one made for an earlier case on this page.
   for (const [select, value] of [["kind", "body"], ["gender", "female"], ["display", "full"]]) {
     await page.locator(`select[id$="-${select}"]`).selectOption(value, { timeout: 5000 }).catch(() => undefined);
   }
+  await page.getByRole("radio", { name: LOOK_LABELS[LOOK], exact: true }).click({ timeout: 5000 });
   const stage = page.locator('section[aria-label="3D preview"]');
   await page.waitForTimeout(150);
   const isDraped = await page.locator('section[aria-label="3D preview"][aria-busy="false"]').waitFor({ timeout: LONGEST_DRAPE }).then(() => true, () => false);
@@ -58,7 +64,7 @@ for (const { garment, fit, neckline, skirt, length, sleeve, fabric, print } of C
   }
   await page.waitForTimeout(1500);
   await stage.locator("canvas").screenshot({ path: path.join(folder, `${id}.png`) });
-  const label = { garment, fit, neckline, skirt: skirt ?? null, isWorn: true, view: "front", fabric, print, lengthCm: length, sleeveCm: sleeve ?? null, wearer: "woman", source: "render" };
+  const label = { garment, fit, neckline, skirt: skirt ?? null, isWorn: true, view: "front", fabric, print, lengthCm: length, sleeveCm: sleeve ?? null, wearer: "woman", look: LOOK, source: "render" };
   await writeFile(path.join(folder, `${id}.json`), `${JSON.stringify(label, null, 2)}\n`);
   process.stdout.write(`${id}\n`);
 }

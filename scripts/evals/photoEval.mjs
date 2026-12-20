@@ -33,6 +33,11 @@ for (const { file, id, label } of pictures) {
   await page.getByRole("button", { name: "Make my pattern" }).click();
   const opened = await page.waitForURL(/\/studio\?/, { timeout: 240_000 }).then(() => true, () => false);
   const link = opened ? Object.fromEntries(new URL(page.url()).searchParams) : {};
+  // The studio opens guided on Style; the length and sleeve (cm on the wearer's figure, from the photo's body positions) are in Size.
+  if (opened) {
+    await page.waitForTimeout(3000);
+    await page.getByRole("button", { name: /Size/ }).first().click({ timeout: 5000 }).catch(() => undefined);
+  }
   const slider = async (key) => Number(await page.locator(`input[type="range"][id$="${key}"]`).first().inputValue({ timeout: 5000 }).catch(() => NaN));
   const [lengthCm, sleeveCm] = opened ? [await slider("length"), await slider("sleeve")] : [NaN, NaN];
   rows.push({
@@ -60,7 +65,10 @@ const summary = {
   lengthMaeMeasured: mae(rows.filter((row) => row.isLengthMeasured && row.lengthError !== null).map((row) => row.lengthError)),
   lengthMaeEstimated: mae(rows.filter((row) => !row.isLengthMeasured && row.lengthError !== null).map((row) => row.lengthError)),
   sleeveMaeMeasured: mae(rows.filter((row) => row.isSleeveMeasured && row.sleeveError !== null).map((row) => row.sleeveError)),
+  sleeveMaeEstimated: mae(rows.filter((row) => !row.isSleeveMeasured && row.sleeveError !== null).map((row) => row.sleeveError)),
   lengthMeasuredShare: share(rows.map((row) => row.isLengthMeasured)),
+  openedShare: share(rows.map((row) => row.opened)),
+  secondsMedian: rows.length ? rows.map((row) => row.seconds).sort((a, b) => a - b)[Math.floor(rows.length / 2)] : null,
 };
 const gates = {
   kind: summary.kindAccuracy !== null && summary.kindAccuracy >= GATES.kindAccuracy,
