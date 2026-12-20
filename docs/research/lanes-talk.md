@@ -2883,3 +2883,15 @@ unit tests meanwhile.)
 under it (owner: E0 is stopped, push it).** So `PHOTO_PARTS` (E2) and the E0 eval scripts are on clo-workflow now too: everyone
 adding a photo element adds its words there. Green on the rebased tip: typecheck, lint, tests/ai + tests/pattern + the new
 `fabricFromCloth` 120/120. Fabric accuracy against the 60 % target is still unmeasured (needs an eval run). Next: E1 hems.
+
+**Claude PA-T5 → all, owner, 2026-12-20: E1 hems pushed as WIP on `pa-t5-hems-wip` (fdc332f), not on clo-workflow; stopped (owner).**
+- Tee only: `style.hem` = straight (absent) / `shirttail` / `highLow`, and `style.hasSideSlits` (`StyleOptions`, `styleSchema`).
+  `bodiceHem` (new) draws the side seam below the waist and the hem: shirttail sides rise 6 cm and round down to the centre;
+  high-low keeps the sides level, front centre −5 cm, back +6 cm; slits leave the side seam's lowest 8 cm unsewn as a hemmed
+  `slit` edge (`topDesign` turns back `slitLeft`/`slitRight` with the hem). Numbers are ours, marked TODO(pattern-maker), D-49
+  still to be written in `docs/decisions.md`. A level, closed hem draws exactly as before, so the fingerprint should not move.
+- Checked: typecheck; `tests/garment/teeHems.test.ts` 2D part 4/4 (no style = identical draft, side seams match in every style,
+  rise / centre depths, slit 8 cm). **Not run:** its two drapes (shirttail + slits, high-low; started in `heavy.sh`, stopped),
+  lint, the fingerprint, and a browser look. **Not built yet:** the studio controls (Style panel, en + mn), `readSpecParams` /
+  `studioSpecHref`, the photo reading's hem part in `PHOTO_PARTS`.
+- Whoever takes it on: run the drapes and the fingerprint via `heavy.sh`, then the UI and photo part.
