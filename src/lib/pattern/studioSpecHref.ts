@@ -6,7 +6,7 @@ import { garmentKind } from "./garmentKind";
 
 /**
  * Studio link that opens with this garment's kind, style and length (read back by the studio's `readSpecParams`), and with a
- * photo's fabric and colours when given (`readLookParams`).
+ * photo's fabric, its weight and hang if the photo nudged them, and colours when given (`readLookParams`).
  * `hasPhoto`: the photo waits in this tab's storage, to be shown beside it. `details`: what the photo showed that Uran does not draft.
  * `measures`: where the photo showed the hem and the sleeve ends on the body, which the studio turns into the length and
  * sleeve on the wearer's figure.
@@ -31,6 +31,8 @@ export function studioSpecHref(
       params.set("accent", look.accent.hex);
       params.set("accentAt", look.accent.at);
     }
+    if (look.tuning?.gsm) params.set("gsm", String(look.tuning.gsm));
+    if (look.tuning?.bendingLengthCm) params.set("bend", String(look.tuning.bendingLengthCm));
   }
   if (hasPhoto) params.set("photo", "1");
   if (details.length) params.set("details", details.join(","));

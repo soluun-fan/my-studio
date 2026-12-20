@@ -72,7 +72,11 @@ export type FabricTextures = Record<"color" | "height" | "roughness", Texture> &
  * How a garment read from a photo is made up: its fabric, and its colours where they could be seen (null: the fabric's own), and a
  * second colour seen on part of it (`accent`, for the pieces `accentPieces` names).
  */
-export type PhotoLook = { fabric: FabricId; fabricHex: string | null; print: FabricPrint; printHex: string | null; accent?: PhotoAccent };
+/** A garment's look read from a photo; `tuning` nudges the fabric's weight and hang where the photo showed them clearly (plan E4). */
+export type PhotoLook = { fabric: FabricId; fabricHex: string | null; print: FabricPrint; printHex: string | null; accent?: PhotoAccent; tuning?: PhotoTuning };
+
+/** The physical properties a photo may set: weight and bending length only. */
+export type PhotoTuning = Pick<FabricTuning, "gsm" | "bendingLengthCm">;
 
 /** Where a second colour sits on a garment in a photo: round the neck, on the sleeves, round the waist, or a panel of the body. */
 export type AccentPlace = "neck" | "sleeves" | "waist" | "body";
@@ -106,3 +110,9 @@ export type FabricUpload = { image: string; widthMm: number; hasRelief: boolean 
 
 /** Each fabric's look where it differs from its preset, with a picture uploaded for it. */
 export type FabricLooks = Partial<Record<FabricId, Partial<FabricLook> & { upload?: FabricUpload }>>;
+
+/** A cloth property a photo is read for (plan E4), with the values it may take (`CLOTH_VALUES`). */
+export type ClothField = "clothKind" | "clothWeight" | "clothDrape" | "clothSheen" | "clothStretch" | "clothSurface";
+
+/** How a fabric looks and handles, field by field: every value a photo of it may fairly be read as (`CLOTH_PROFILES`). */
+export type ClothProfile = Record<ClothField, readonly string[]>;

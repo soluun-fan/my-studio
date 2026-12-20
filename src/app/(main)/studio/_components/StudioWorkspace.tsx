@@ -67,7 +67,7 @@ export default function StudioWorkspace({ initialSpec, initialPrompt, initialLoo
   const viewMode = guide.isGuided && layout.viewMode === "split" ? "3d" : layout.viewMode, showProperties = layout.showProperties && !guide.isGuided;
   const fabric = useFabricChoice(initialLook);
   const photo = useStudioPhoto(showPhoto), { material, setMaterial } = fabric;
-  const physics = useFabricTuning(material);
+  const physics = useFabricTuning(material, initialLook);
   const { pieceFabrics, setPieceFabric, colours, setFabricColour, restore: restorePieces } = usePieceFabrics(), contacts = usePieceContacts();
   const { mannequin, changeMannequin, resetAvatar, look, setLook, restoreMannequin } = useMannequinSettings();
   const fabricLooks = useFabricLooks(), canvasView = useCanvasView();
