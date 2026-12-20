@@ -16,7 +16,7 @@ import type { GarmentSpec } from "@/types/pattern";
 const seen = <Value>(value: Value) => ({ value, confidence: "high" as const, source: "detected" as const });
 const READING: TeePhotoReading = {
   garment: "tee", fit: seen("regular"), neckline: seen("crew"), skirtShape: seen("straight"), sleeve: seen("short"), bodyLength: seen("regular"),
-  lengthClass: seen("medium"), fabric: seen("jersey"), clothKind: seen("knit"), clothWeight: seen("medium"), clothDrape: seen("soft"), clothSheen: seen("matt"), clothStretch: seen("some"), clothSurface: seen("smooth"),
+  collar: seen("none"), lengthClass: seen("medium"), fabric: seen("jersey"), clothKind: seen("knit"), clothWeight: seen("medium"), clothDrape: seen("soft"), clothSheen: seen("matt"), clothStretch: seen("some"), clothSurface: seen("smooth"),
   print: seen("plain"), garmentBox: { left: 200, top: 150, right: 800, bottom: 950 }, details: ["collar"],
 };
 const POLO: GarmentSpec = { ...DEFAULT_SPEC, style: { ...DEFAULT_SPEC.style, collar: "polo" } };
@@ -24,6 +24,8 @@ const POLO: GarmentSpec = { ...DEFAULT_SPEC, style: { ...DEFAULT_SPEC.style, col
 describe("the polo in the studio", () => {
   it("opens from a tee photo that shows a collar, and no longer lists the collar as not drafted", () => {
     expect(readingToSpec(READING, DEFAULT_SPEC).style.collar).toBe("polo");
+    expect(readingToSpec({ ...READING, collar: seen("shirt") }, DEFAULT_SPEC).style.collar).toBe("shirt");
+    expect(readingToSpec({ ...READING, collar: seen("mandarin"), details: [] }, DEFAULT_SPEC).style.collar).toBe("mandarin");
     expect(readingToSpec({ ...READING, details: [] }, POLO).style.collar).toBeUndefined();
     expect(undraftedDetailsOf("tee", ["collar", "hood"])).toEqual(["hood"]);
     expect(undraftedDetailsOf("dress", ["collar"])).toEqual(["collar"]);

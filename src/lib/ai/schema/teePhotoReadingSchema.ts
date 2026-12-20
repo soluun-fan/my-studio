@@ -21,6 +21,8 @@ export const teePhotoReadingSchema = z.object({
   sleeve: readingField(z.enum(["short", "three_quarter", "long"])),
   bodyLength: readingField(z.enum(["cropped", "regular", "longline"])),
   lengthClass: readingField(z.enum(["short", "medium", "long"])),
+  /** A tee's collar (plan E1, D-49–D-51); "none" for a rib neckband or no collar at all. */
+  collar: readingField(z.enum(["none", "polo", "mandarin", "shirt"])),
   /** The cloth as the reader names it outright; the studio picks the fabric from the properties below (`fabricFromCloth`, plan E4). */
   fabric: readingField(z.enum(EVERYDAY_FABRICS)),
   clothKind: readingField(z.enum(CLOTH_VALUES.clothKind)),
