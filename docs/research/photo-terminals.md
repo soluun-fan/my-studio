@@ -38,8 +38,7 @@ sewing steps, left over from the seamstress review.
 **Terminal D: long cuffed sleeves cross themselves** (58 cm, whole body; `tests/garment/longSleevesBody.test.ts` lists it as
 known). Engine work in the cloth-on-cloth contact, so heavy: not on the 8 GB Mac while Terminal A runs. Needs the fingerprint and
 `npm run shots` before and after.
-Then the soft sash (`BELT_TYPES.sash`): it slides 18 cm to the hips, or crosses the garment when cut snug, so the menu leaves it
-out (`useBeltCommands`). Find a way to hold or tie it at the waist on any garment, then offer it.
+The soft sash is off the list: trims are Cut (CLAUDE.md, "The goal").
 
 ## Later
 
