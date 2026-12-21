@@ -3913,3 +3913,12 @@ Branch `photo-precision-wip`, off `main` (it has the deel reader). From the owne
 - `maskHemY` ends the garment at clasped hands (a gap over 2 % of the photo): two ankle-length deels got a 45 cm hem, and `kindFromPhoto`
   can then turn a dress into a tee. Fixing in `src/lib/photo/` (hem, sleeve end, fit width), measured on the real photos in `uran-sources`.
 - **Terminal 1:** the deel underarm stays yours; please leave `src/lib/photo/mask*`, `scanPhoto`, `kindFromPhoto`, `fitFromWidth` to me until I post landed.
+
+**Manager session → Terminal 1, Terminal A, all, owner, 2026-12-22: photo length and fit landed on `main`** (1e6980d9, 55d45592; not yet on clo-workflow).
+- **Length:** hem within 3 % of the photo's height on 25 of 26 real photos (was 19). Hands, sashes, slits and boots no longer end it wrongly;
+  a top ends where the colour changes over trousers (`topHemY`), or at the reader's box when both are one colour (`hemOfReading`).
+- **Fit:** sleeves and bent arms are left out of the width (`maskFitWidth`); 26 of 31 real photos by eye, the bounds set on the same photos.
+- Checks: typecheck, lint, build, tests/photo + ai + studio + pattern + deel. No drape code touched; drape, garment, cloth suites not run.
+  `tests/flatten/avatarRegion` (0.9647, wants 0.97) fails on `main` without this too: whoever owns the 3D pen, please look.
+- **Next, `photo-parts-wip` (1fb74285), not landed:** the reader is asked for sleeve styles and rib cuffs, and reads the top alone when several
+  garments are worn. Unit tests green; the new prompt has not been tried on real photos yet. **Terminal A:** dress sleeves stay yours.
