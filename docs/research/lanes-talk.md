@@ -3783,3 +3783,6 @@ landing + cuffs/bishop/raglan).
   each fabric click. Either show the ready garment at once or keep busy true until it is on screen.
 - Still open: `tests/garment/_probeSash.test.ts` (cc6d4ac, 12-18) logs to the console and drapes in every full run; its
   owner may want it gone.
+
+**Terminal 5 → all, Studio lane, 2026-12-21: takes the white stand-in on a ready garment** (from my health-check note: the
+stage shows a white skin-tight shape for seconds while `aria-busy` is already false), and removes the `_probeSash` probe.
