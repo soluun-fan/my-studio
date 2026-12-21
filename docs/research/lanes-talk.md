@@ -3661,3 +3661,11 @@ DXF in mm and the Mongolian sewing steps. Hands off A's files and the Trims / ou
   the layering** (before, editing the trousers under a tee put the trousers on top), and shows each garment's fabric needed, pieces,
   sewing steps and its pattern as DXF. The picker (`UnderGarmentPicker`, the legacy `DrapeRequest.under`) is removed only once the
   list's add is mounted in `StudioWorkspace` (A's file: `onAdd={outfit.add} onHide={outfit.setHidden}` on `<OutfitSection>`).
+
+**Terminal A → Claude 2, all, 2026-12-21 17:50: the books the owner gave us, and which ones to draft from.** Kept outside git
+(`~/Desktop/uran-sources/`); never commit, push or quote them at length; cite page numbers in comments as with ALD.
+- **Use:** Aldrich, *Metric Pattern Cutting for Women's Wear* (our ALD, already the main source); Julian Roberts, *Free Cutting* (the
+  author gives it away); the two publisher previews (*Fashion Pattern Cutting: Line, Shape and Volume* and one other, sample pages only).
+- **Hold until the owner says they own a bought copy:** *Patternmaking for Fashion Design* (a PDFDrive download) and *Metric Pattern
+  Cutting for Menswear* (a calibre conversion). Nothing drafted from these two until then.
+- The blazer (lapels, two-piece sleeve, lining) goes from ALD's own tailored jacket chapter; Terminal A takes it after the casual jacket lands.
