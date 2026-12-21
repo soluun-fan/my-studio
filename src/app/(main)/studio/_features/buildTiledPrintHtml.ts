@@ -1,18 +1,16 @@
 import { A4_MM } from "@/lib/constants";
 import { fillTemplate } from "@/lib/i18n/fillTemplate";
 import type { Dictionary } from "@/types/i18n";
+import { boxesTouch } from "./boxesTouch";
 
 const CM = (mm: number) => mm / 10;
 
 /** A box on the pattern sheet (cm). */
 export type SheetBox = { minX: number; minY: number; width: number; height: number };
 
-const touches = (a: SheetBox, b: SheetBox) => a.minX < b.minX + b.width && b.minX < a.minX + a.width && a.minY < b.minY + b.height && b.minY < a.minY + a.height;
-
 /**
  * Builds a print document: a cover page with the tile map and a 5 cm test square, then one A4 page per tile at 100% scale with
- * 1 cm overlap and row/column labels. The tiles cover the whole sheet the 2D window shows (`sheet`, pieces moved by hand
- * included); a tile no piece touches (`pieces`, their boxes on the sheet) is left out, its cell blank on the map.
+ * 1 cm overlap and row/column labels. The tiles cover the whole print sheet (`sheet`, the pieces packed by `packedPrintSheet`); a tile no piece touches (`pieces`, their boxes on the sheet) is left out, its cell blank on the map.
  */
 export function buildTiledPrintHtml(svgInner: string, sheet: SheetBox, pieces: SheetBox[], text: Dictionary["pattern"]["print"]): string {
   const viewWidth = CM(A4_MM.width - A4_MM.margin * 2);
@@ -24,7 +22,7 @@ export function buildTiledPrintHtml(svgInner: string, sheet: SheetBox, pieces: S
 
   const tileName = (row: number, column: number) => `${String.fromCharCode(65 + column)}${row + 1}`;
   const tileAt = (row: number, column: number): SheetBox => ({ minX: sheet.minX + column * stepX, minY: sheet.minY + row * stepY, width: viewWidth, height: viewHeight });
-  const isPrinted = (row: number, column: number) => pieces.some((piece) => touches(piece, tileAt(row, column)));
+  const isPrinted = (row: number, column: number) => pieces.some((piece) => boxesTouch(piece, tileAt(row, column)));
   const pages: string[] = [];
   for (let row = 0; row < rows; row++) {
     for (let column = 0; column < columns; column++) {
