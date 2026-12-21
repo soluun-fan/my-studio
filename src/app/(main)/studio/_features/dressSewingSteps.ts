@@ -4,22 +4,25 @@ import type { GarmentSpec, SewingStep } from "@/types/pattern";
 
 /**
  * The order a knit dress is sewn in for its style: an off-shoulder top has no shoulders, neckband or armholes but a top band;
- * a waist seam (a skirt cut on its own, a sash or a peplum) closes bodice and skirt apart and joins them, gathering a gathered skirt first.
+ * sleeves (D-57) are set in flat as on a tee, in place of the armhole bands, and closed with the sides; a waist seam (a skirt cut
+ * on its own, a sash or a peplum) closes bodice and skirt apart and joins them, gathering a gathered skirt first.
  */
-export function dressSewingSteps(spec: Pick<GarmentSpec, "style" | "addedParts">, steps: Dictionary["sewing"]["dressSteps"]): SewingStep[] {
+export function dressSewingSteps(spec: Pick<GarmentSpec, "style" | "addedParts">, steps: Dictionary["sewing"]["dressSteps"], teeSteps: Dictionary["sewing"]["steps"]): SewingStep[] {
   const { style } = spec;
   const isOffShoulder = style.neckline === "offShoulder";
+  const sleeve = isOffShoulder ? "none" : (style.dressSleeve ?? "none"), isSleeved = sleeve !== "none";
   const hasWaistSeam = hasDressWaistSeam(spec);
-  const top = isOffShoulder ? [] : [steps.shoulders, style.backZip ? steps.backZip : steps.neckband, steps.armholes];
+  const top = isOffShoulder ? [] : [steps.shoulders, style.backZip ? steps.backZip : steps.neckband, isSleeved ? teeSteps.sleeves : steps.armholes];
   const body = hasWaistSeam
-    ? [steps.bodiceSides, ...(style.skirt === "gathered" ? [steps.gather] : []), steps.waist]
-    : [steps.sides];
+    ? [isSleeved ? steps.sleevedBodiceSides : steps.bodiceSides, ...(style.skirt === "gathered" ? [steps.gather] : []), steps.waist]
+    : [isSleeved ? steps.sleevedSides : steps.sides];
   return [
-    steps.prepare,
+    isSleeved ? steps.prepareSleeved : steps.prepare,
     ...top,
     ...body,
     ...(isOffShoulder ? [steps.topBand] : []),
     ...(style.hasSash ? [steps.sash] : []),
+    ...(isSleeved ? [sleeve === "long" ? teeSteps.sleeveHemLong : teeSteps.sleeveHemShort] : []),
     steps.hem,
   ];
 }

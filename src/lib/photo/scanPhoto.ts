@@ -31,7 +31,7 @@ export async function scanPhoto(photo: Blob, pose: PhotoPose, kind: GarmentKind)
     bitmap.close();
     const pixels = context.getImageData(0, 0, width, height);
     const sampled = Object.fromEntries(Object.entries(pose).map(([name, point]) => [name, { ...point, x: point.x * scale, y: point.y * scale }])) as PhotoPose;
-    const regions = photoRegions(sampled, kind, width), hasSleeves = kind === "tee" || kind === "dress";
+    const regions = photoRegions(sampled, kind, width), hasSleeves = kind === "tee" || kind === "dress" || kind === "jacket";
     const mask = await segmentClothes(pixels);
     const swatch = mask ? null : garmentSwatch(pixels, regions.band);
     if (!mask && !swatch) return NOTHING;

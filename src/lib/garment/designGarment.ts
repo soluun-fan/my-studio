@@ -9,6 +9,7 @@ import { linkedSeams } from "@/lib/sewing/linkedSeams";
 import { linkedFreePieces } from "@/lib/pattern/linkedFreePieces";
 import { freeGarmentPieces } from "./freeGarmentPieces";
 import { withLineFolds } from "./withLineFolds";
+import { jacketDesign } from "./jacketDesign";
 import { pantsDesign } from "./pantsDesign";
 import { skirtDesign } from "./skirtDesign";
 import { topDesign } from "./topDesign";
@@ -17,6 +18,7 @@ import { arrangedPlacement } from "./arrangedPlacement";
 import { arrangedPointOf } from "./arrangedPointOf";
 import { movedPlacement } from "./movedPlacement";
 import { sharedPointShifts } from "./sharedPointShifts";
+import { deelDesign } from "./deelDesign";
 
 /**
  * How the drafted pattern is cut, sewn and put on the mannequin, with the pieces drawn by hand added (`freeGarmentPieces`). A new
@@ -69,9 +71,11 @@ function draftedDesign(spec: GarmentSpec, pattern: DraftedPattern, mannequin: Ma
   if (construction === "ruffle") return ruffleTopDesign(spec, mannequin);
   // Drawn pieces only: nothing drafted, nothing sewn yet; the arms come free of the trunk where the body's armpits are.
   if (spec.isDrawnOnly) return { pieces: [], seams: [], underarmY: mannequin.landmarks.armpitY };
+  if (garmentKind(spec) === "deel") return deelDesign(spec, mannequin);
   switch (garmentKind(spec)) {
     case "skirt": return skirtDesign(spec, pattern, mannequin);
     case "pants": return pantsDesign(spec, pattern, mannequin);
+    case "jacket": return jacketDesign(spec, pattern, mannequin);
     default: return topDesign(spec, pattern, mannequin);
   }
 }

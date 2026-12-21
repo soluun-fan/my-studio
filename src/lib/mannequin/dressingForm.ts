@@ -5,6 +5,8 @@ import { distanceField } from "./distanceField";
 
 /** Cloth hangs from just above the neck point to at least this far below it (m), or to this far below its own hem. */
 const ABOVE_NECK = 0.065;
+/** A hood (D-58) meets the head as well: the field reaches this far (m) above the mannequin's top. */
+const ABOVE_HEAD = 0.05;
 const LOWEST = 0.75;
 const BELOW_HEM = 0.06;
 const BELOW_FORM = 0.02;
@@ -13,6 +15,9 @@ const STRIDE_STEPS = 6;
 /** A leg posed by hand may move further: a step for every `STEP_REACH` (m) its farthest point goes, up to `MOST_STEPS`. */
 const STEP_REACH = 0.03;
 const MOST_STEPS = 16;
+
+/** The height (m) of a surface's highest point. */
+const topOf = ({ positions }: Surface) => { let top = -Infinity; for (let i = 1; i < positions.length; i += 3) top = Math.max(top, positions[i]); return top; };
 
 /** How many steps legs take from `from` to `to`: the farthest any skin point goes, `STEP_REACH` at a time. */
 const stepsOf = (from: Float64Array, to: Float64Array) => {
@@ -26,12 +31,14 @@ const stepsOf = (from: Float64Array, to: Float64Array) => {
  * off there, since crossed ones lie in front of the chest. A walking or leg-posed body also gets its armless trunk at each step of its
  * stride (plan E1: cloth follows posed legs a little at a time, as it does a stride).
  */
-export function dressingForm({ measurements: { length }, mannequin: { kind, display, pose, legPose } }: MannequinRequest, mannequin: Mannequin, relaxed: Mannequin): DressingForm {
+export function dressingForm({ measurements: { length }, mannequin: { kind, display, pose, legPose }, hasHood }: MannequinRequest, mannequin: Mannequin, relaxed: Mannequin): DressingForm {
   // A garment longer than the form passes its bottom edge: it is felt all the way down, or it comes through the cloth.
   const bottomY = mannequin.bottomEnd && length >= LONGEST_FORM_CM ? mannequin.bottomEnd.y - BELOW_FORM : Infinity;
   // Skirts and trousers reach from a waist taken to be NECK_TO_WAIST below the neck: a body whose waist is lower (a tall one) has them lower.
   const lowerWaist = Math.max(0, VIEWER.neckY - mannequin.landmarks.waistY - NECK_TO_WAIST_CM / 100);
-  const lowY = Math.min(bottomY, VIEWER.neckY - Math.max(LOWEST, length / 100 + BELOW_HEM) - lowerWaist), highY = VIEWER.neckY + ABOVE_NECK;
+  const lowY = Math.min(bottomY, VIEWER.neckY - Math.max(LOWEST, length / 100 + BELOW_HEM) - lowerWaist);
+  // A whole body has a plain skull for a hood to rest on; a dress form has none, so there a hood falls on the shoulders.
+  const highY = hasHood ? Math.max(VIEWER.neckY + ABOVE_NECK, topOf(mannequin.surface) + ABOVE_HEAD) : VIEWER.neckY + ABOVE_NECK;
   const field = distanceField(mannequin.surface, lowY, highY);
   if (kind === "form" && display === "torso") return { mannequin, field, trunk: field };
   const armless = (surface: Surface) => relaxed.arms.reduce((cut, arm) => cutArm(cut, relaxed.landmarks.armpitY, arm, "armhole"), surface);

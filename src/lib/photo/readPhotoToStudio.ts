@@ -47,7 +47,7 @@ export async function readPhotoToStudio(picture: Blob, signal: AbortSignal): Pro
   // Where the hem and sleeves lie on the body overrule the reader's kind when they clearly disagree (a long tee read as a dress).
   const kind = seen ? kindFromPhoto(readKind, seen.hem, seen.sleeveAt) : readKind;
   const read = kind === readKind ? readingToSpec(reading, DEFAULT_SPEC) : readingToSpec({ ...reading, garment: kind }, DEFAULT_SPEC);
-  // Until the studio's dress has sleeves, a dress's measured sleeve is only used to tell it from a top.
+  // A dress's sleeve is short or long (D-57), never a measured length: its measure only tells it from a top.
   const measured = seen && (kind === "dress" ? { ...seen, sleeveAt: null } : seen);
   // The garment's width on the body (clothes mask) settles the fit when the person faces the camera; else the AI's reading stays.
   const fit = measured && (!measured.quality || measured.quality.startsWith("hem_")) ? fitFromWidth(kind, scan.fitWidth ?? null) : null;
@@ -55,6 +55,6 @@ export async function readPhotoToStudio(picture: Blob, signal: AbortSignal): Pro
   const measures = measured && { ...measured, fit };
   const guides = found && scan && measures ? photoGuides(found, hemY, measures.sleeveAt) : null;
   keepStudioReview({ ...photoReview({ ...reading, garment: kind }, kind, measures, guides), ...readPartsReview(reading.parts ?? [], spec.addedParts ?? []) });
-  const href = studioSpecHref(spec, readingToLook(reading, colours), isKept, undraftedDetailsOf(kind, reading.details, detailsOfParts(spec.addedParts)), measures);
+  const href = studioSpecHref(spec, readingToLook(reading, colours), isKept, undraftedDetailsOf(kind, kind === "deel" && reading.deelSleeveEnd.value === "hoof_cuff" ? [...reading.details, "cuffs"] : reading.details, detailsOfParts(spec.addedParts)), measures);
   return { ok: true, href, isDrafted: reading.garment !== "other" };
 }

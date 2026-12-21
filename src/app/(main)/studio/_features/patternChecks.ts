@@ -22,13 +22,15 @@ export function patternChecks(pattern: DraftedPattern, material: FabricId) {
   const neckOpening = Math.min(pattern.neckbandLength, pattern.necklineLength);
   // A collar's opening (buttons or a zip, D-49 / D-53) is cut into the front's outline.
   const hasPlacket = pattern.pieces.some(({ outline }) => outline.some(({ edge }) => edge === "placket"));
+  // A hood (D-58) is sewn to the whole neckline, as a collar is, but has no opening: a woven neck must still pass the head.
+  const isWholeNeckline = hasPlacket || pattern.pieces.some(({ id }) => id === "hood");
   return {
     isKnit,
     capEase,
     easeRange,
     isCapEaseOk: capEase >= easeRange.min && capEase <= easeRange.max,
     bandShare,
-    isBandOk: hasPlacket ? Math.abs(bandShare - 1) <= SHARE_SLACK : bandShare >= NECKBAND_SHARE_OK.min - SHARE_SLACK && bandShare <= NECKBAND_SHARE_OK.max + SHARE_SLACK,
+    isBandOk: isWholeNeckline ? Math.abs(bandShare - 1) <= SHARE_SLACK : bandShare >= NECKBAND_SHARE_OK.min - SHARE_SLACK && bandShare <= NECKBAND_SHARE_OK.max + SHARE_SLACK,
     neckOpening,
     isNeckOpeningOk: hasPlacket || neckOpening >= HEAD_GIRTH_CM,
     seamGap: pattern.seamMismatch,

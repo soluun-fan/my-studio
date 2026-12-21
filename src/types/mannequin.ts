@@ -4,8 +4,11 @@ import type { BodyLandmarks, BodyModel, BodyRegion } from "./body";
 import type { ArmRig, AvatarMeasures, MannequinSettings } from "./garment3d";
 import type { Measurements } from "./pattern";
 
-/** Everything a mannequin's shape depends on: the body's measurements (and the garment's length, for a form's bottom). */
-export type MannequinRequest = { measurements: Measurements; mannequin: MannequinSettings };
+/**
+ * Everything a mannequin's shape depends on: the body's measurements (and the garment's length, for a form's bottom). `hasHood`
+ * (D-58): cloth meets the head too, so a hood rests on it; every other garment meets the body only up to just above the neck.
+ */
+export type MannequinRequest = { measurements: Measurements; mannequin: MannequinSettings; hasHood?: true };
 
 /** A closed triangle surface (metres, y up, facing +z) and the body part each point belongs to. */
 export type Surface = { positions: Float64Array; triangles: Uint32Array; parts: BodyRegion[] };

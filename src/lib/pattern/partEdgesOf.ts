@@ -9,7 +9,8 @@ import { draftKindPattern } from "./draftKindPattern";
  * a collar or a back zip opens it; side slits do the same to a hem. A dress gets a waist seam for a part sewn there; a tee has none, so its peplum hangs from the hem.
  */
 export function partEdgesOf(spec: GarmentSpec): PartEdge[] {
-  if (spec.isDrawnOnly) return [];
+  // A deel's and a jacket's open fronts leave no closed edge at neck and hem, and their sleeves with a part are not drape-tested yet.
+  if (spec.isDrawnOnly || spec.kind === "deel" || spec.kind === "jacket") return [];
   const ids = new Set<ClothPieceId>(draftKindPattern(spec).pieces.map(({ id }) => id));
   const { style } = spec, { collar, backZip } = style;
   const edges: PartEdge[] = [];

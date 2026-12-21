@@ -23,7 +23,7 @@ export const photoText: Dictionary["photo"] = {
     undrafted: "Зурган дээр харагдсан ч энэ хувцсанд хийж чадахгүй нь: {list}. Эсгүүрт ороогүй.",
     details: {
       hood: "малгай (капюшон)", collar: "эргэдэг зах", buttons: "товч", zip: "цахилгаан товч", pockets: "халаас", cuffs: "ханцуйн манжет",
-      pleats: "хуниас", ruffles: "сэрвэн хуниас", wrap: "ороодог энгэр", sleeveless: "ханцуйгүй", asymmetric: "тэгш бус эсгүүр", belt: "бүс",
+      pleats: "хуниас", ruffles: "сэрвэн хуниас", wrap: "ороодог энгэр", sleeveless: "ханцуйгүй", asymmetric: "тэгш бус эсгүүр", belt: "бүс", lapels: "энгэрийн эргэлт (хялбаршуулсан хүрэм болгон нээв)", coat_length: "пальтоны урт (хялбаршуулсан хүрэм болгон нээв)",
     },
   },
   review: {

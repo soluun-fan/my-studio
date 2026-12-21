@@ -39,7 +39,7 @@ export function clothOf(design: GarmentDesign, cut: CutGarment, loose: Float64Ar
       shared[v]++;
       if (piece.finish === "band" || hems.some((hem) => distanceTo(hem, point) < HEM_TURN)) layers[v] = 2;
       if (piece.placement.round === "trunk") isBodice[v] = 1;
-      if (piece.pieceId === "neckband" || piece.pieceId === "armholeBand" || piece.pieceId === "cuff") isRib[v] = 1;
+      if (piece.pieceId === "neckband" || piece.pieceId === "armholeBand" || piece.pieceId === "cuff" || piece.pieceId === "hemBand") isRib[v] = 1;
       if (piece.elasticLength) isElastic[v] = 1;
       if (stiffen && piece.strengthen) stiffen[v] = Math.max(stiffen[v], piece.strengthen);
     });

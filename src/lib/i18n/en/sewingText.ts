@@ -1,4 +1,6 @@
+import { jacketStepsText } from "./jacketStepsText";
 import { partText } from "./partText";
+
 export const sewingText = {
   fabricTitle: "Fabric needed",
   guideTitle: "Sewing steps · {count}",
@@ -52,6 +54,14 @@ export const sewingText = {
       title: "Set in the quarter zip",
       detail: "Cut the 1 × 18 cm opening at centre front and stay its corners. Sew each zip tape to its side of the opening with {sa}, the teeth meeting at centre front, and stitch the zip's foot across the bottom of the opening.",
     },
+    prepareHood: {
+      title: "Prepare and cut",
+      detail: "Wash the fabric first. {fold}. Put FRONT and BACK on the fold, cut the SLEEVE twice and the HOOD twice, the second a mirror image of the first. Snip the notches, no deeper than {sa}.",
+    },
+    hood: {
+      title: "Attach the hood",
+      detail: "Right sides together, sew the two HOOD pieces along the curved head seam with {sa}. Turn the front edge under twice and stitch it. Pin the hood's neck edge round the neckline, the head seam at centre back and its notches at the shoulder seams, the front edges meeting at centre front, and sew with {sa}. Neaten the seam with tape.",
+    },
     henleyBand: {
       title: "Attach the henley band",
       detail: "Fold the rib NECKBAND lengthways, match its ends to the middle of each placket strip and sew it round the neckline with {sa}, easing it in without stretching. Sew the buttons and buttonholes on the placket.",
@@ -101,12 +111,16 @@ export const sewingText = {
     topBand: { title: "Make the top band", detail: "Close the bodice sides first. Sew the TOP BAND into a ring, fold it lengthways, thread elastic and stretch it onto the top edge." },
     armholes: { title: "Bind the armholes", detail: "Fold each ARMHOLE BAND in half lengthways. Lay it on an armhole from the back underarm, notch to the shoulder seam, stretch it evenly to the front underarm and sew with {sa}. The side seam closes its ends." },
     sides: { title: "Close the sides", detail: "Sew from the armhole through the waist notch to the hem in one go, with {sa}." },
+    prepareSleeved: { title: "Prepare and cut", detail: "Wash the fabric first. {fold}. Put every piece marked ON FOLD on the fold; cut the SLEEVE twice and the neckband once. Snip the notches, no deeper than {sa}." },
+    sleevedSides: { title: "Close the sides", detail: "Sew from the sleeve hem through the underarm and the waist notch to the hem in one go, with {sa}." },
+    sleevedBodiceSides: { title: "Close the bodice and skirt sides", detail: "Sew from the sleeve hem through the underarm down the bodice side, then the skirt sides, each with {sa}." },
     bodiceSides: { title: "Close the bodice and skirt sides", detail: "Sew the bodice sides, then the skirt sides, each with {sa}." },
     gather: { title: "Gather the skirt", detail: "Run two rows of long stitches along the skirt top and pull them up until it matches the bodice waist." },
     waist: { title: "Join bodice and skirt", detail: "Match side seams and centres, sew the waist seam with {sa} and add clear elastic so it holds its size." },
     sash: { title: "Make the sash", detail: "Fold the SASH right sides together, sew the long edge and the ends with {sa}, leave a gap, turn it out and press." },
     hem: { title: "Hem the dress", detail: "Press up the 2.5 cm hem and twin-needle. Steam lightly so it does not ripple." },
   },
+  jacketSteps: jacketStepsText,
   kindSteps: {
     skirt: [
       { title: "Prepare and cut", detail: "Wash the fabric first. {fold}. Put SKIRT FRONT and SKIRT BACK on the fold and cut the WAISTBAND once. Snip the notches, no deeper than {sa}." },

@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo } from "react";
+import { DEEL_DRAPE_FABRICS } from "@/lib/deel/deelDrapeFabrics";
 import type { DrapeRequest, PieceFabrics } from "@/types/drape";
 import type { FabricId, FabricTuning } from "@/types/fabric";
 import type { MannequinSettings } from "@/types/garment3d";
@@ -25,8 +26,10 @@ type Drape = { spec: GarmentSpec; fabric: FabricId; mannequin: MannequinSettings
  */
 export function useStudioDrape({ spec, fabric, mannequin, construction, under, tuning, pieceFabrics, pieceContacts, outfit }: Drape) {
   // Started from nothing with no piece drawn yet: nothing to drape, so no live preview.
-  const isLiveAllowed = !under && !outfit?.length && !(spec.isDrawnOnly && !spec.freePieces?.length);
-  const { freeMode, quality } = useStudioSettings(), isFree = freeMode && isLiveAllowed;
+  // A deel in a cloth it does not yet drape in (P1, `DEEL_DRAPE_FABRICS`) is not draped at all: shown on the bare mannequin, and said.
+  const isDeelClothOut = spec.kind === "deel" && [fabric, ...Object.values(pieceFabrics ?? {})].some((each) => each && !DEEL_DRAPE_FABRICS.includes(each));
+  const isLiveAllowed = !under && !outfit?.length && !(spec.isDrawnOnly && !spec.freePieces?.length) && !isDeelClothOut;
+  const { freeMode, quality } = useStudioSettings(), isFree = (freeMode && isLiveAllowed) || isDeelClothOut;
   // Normal quality is left out of both requests, so every drape at normal is asked and kept exactly as before (D1).
   const asked = quality === "normal" ? undefined : quality;
   // Zippers zipped up (G2) hold the cloth; kept the same object until they change.
@@ -39,5 +42,5 @@ export function useStudioDrape({ spec, fabric, mannequin, construction, under, t
   const live = useLiveCloth(spec, fabric, mannequin, construction, { isFitting: drape.isFitting, isAllowed: isLiveAllowed, isFinal }, tuning, pieceFabrics, pieceContacts, worn, asked, trims);
   const liveSaved = useMemo(() => (isFinal && live.phase === "still" && live.link ? liveGarmentOf(live.link) : null), [isFinal, live.phase, live.link]);
   const garment = live.isOn ? liveSaved : scene.garment;
-  return { ...drape, worn, live, saved: garment, free: { isFinal, askFine: drape.askFine } };
+  return { ...drape, worn, live, saved: garment, free: { isFinal, askFine: drape.askFine }, isDeelClothOut };
 }

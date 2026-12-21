@@ -6,7 +6,7 @@ import type { TeePhotoReading } from "@/types/ai";
 const seen = <Value>(value: Value, confidence: "high" | "medium" | "low" = "high", source: "detected" | "guessed" = "detected") => ({ value, confidence, source });
 const READING: TeePhotoReading = {
   garment: "tee", fit: seen("regular"), neckline: seen("crew", "low"), skirtShape: seen("straight", "low", "guessed"), sleeve: seen("short", "medium", "guessed"), bodyLength: seen("regular"),
-  collar: seen("none"), lengthClass: seen("medium", "medium"), fabric: seen("jersey"), hemShape: seen("straight"), sideSlits: seen("none"), clothKind: seen("knit"), clothWeight: seen("medium"), clothDrape: seen("soft"), clothSheen: seen("matt"), clothStretch: seen("some"), clothSurface: seen("smooth"), print: seen("plain"), garmentBox: { left: 200, top: 150, right: 800, bottom: 950 }, details: [],
+  collar: seen("none"), deelCollar: seen("stand"), deelSleeveEnd: seen("plain"), deelOpening: seen("right"), lengthClass: seen("medium", "medium"), fabric: seen("jersey"), hemShape: seen("straight"), sideSlits: seen("none"), legShape: seen("straight"), clothKind: seen("knit"), clothWeight: seen("medium"), clothDrape: seen("soft"), clothSheen: seen("matt"), clothStretch: seen("some"), clothSurface: seen("smooth"), print: seen("plain"), garmentBox: { left: 200, top: 150, right: 800, bottom: 950 }, details: [],
 };
 
 describe("the studio's review of a photo reading", () => {

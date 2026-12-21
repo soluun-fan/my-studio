@@ -11,7 +11,7 @@ const ready = new Map<string, DressingForm>();
 export function clothFormOf(request: MannequinRequest): DressingForm {
   const { measurements: { chest, waist, hip, length }, mannequin: settings } = request;
   // Every mannequin setting shapes the body: all of them are in the key (height was once left out, and every height got one body).
-  const key = [chest, waist, hip, length, JSON.stringify(settings)].join("|");
+  const key = [chest, waist, hip, length, JSON.stringify(settings), ...(request.hasHood ? ["hood"] : [])].join("|");
   const { kind, display, pose, armPose, legPose } = settings;
   const known = ready.get(key);
   if (known) return known;
