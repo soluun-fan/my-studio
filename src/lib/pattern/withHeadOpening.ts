@@ -22,7 +22,8 @@ function withoutZip(spec: GarmentSpec): GarmentSpec {
 export function withHeadOpening(spec: GarmentSpec, fabric: FabricId): GarmentSpec {
   const plain = withoutZip(spec);
   const kind = garmentKind(plain);
-  const isOpen = plain.style.collar || plain.isDrawnOnly;
+  // A raglan's band is sewn over its sleeve tops (E1), which the zip's open band does not follow yet: it keeps the head warning only.
+  const isOpen = plain.style.collar || plain.isDrawnOnly || plain.style.sleeveStyle === "raglan";
   if (FABRIC_PRESETS[fabric].construction === "knit" || (kind !== "tee" && kind !== "dress") || isOpen) return plain;
   const { neckbandLength, necklineLength } = draftPattern(plain);
   if (necklineLength <= 0 || Math.min(neckbandLength, necklineLength) >= HEAD_GIRTH_CM) return plain;
