@@ -31,7 +31,7 @@ export const STUDIO_MENUS: { key: StudioMenuKey; entries: StudioMenuEntry[] }[] 
     { id: "avatar.body" }, { id: "avatar.form" }, { id: "avatar.reset" }, { id: "avatar.tapes" }, { id: "avatar.fittingSuit" },
   ] },
   { key: "sewing", entries: [
-    { id: "sew.segment", shortcut: "N" }, { id: "sew.free", shortcut: "M" }, { id: "sew.turned", shortcut: "'" }, { id: "sew.zipper" }, { id: "sew.zipperClosed" }, { id: "sew.tie" }, { id: "belt.leather", submenu: "belt" }, { id: "belt.suede", submenu: "belt" }, { id: "belt.webbing", submenu: "belt" }, { id: "belt.elastic", submenu: "belt" }, { id: "sew.multi" }, { id: "sew.check" }, { id: "sew.show" },
+    { id: "sew.segment", shortcut: "N" }, { id: "sew.free", shortcut: "M" }, { id: "sew.turned", shortcut: "'" }, { id: "sew.zipper" }, { id: "sew.zipperClosed" }, { id: "sew.tie" }, { id: "belt.leather", submenu: "belt" }, { id: "belt.suede", submenu: "belt" }, { id: "belt.webbing", submenu: "belt" }, { id: "belt.elastic", submenu: "belt" }, { id: "sew.sidePockets" }, { id: "sew.multi" }, { id: "sew.check" }, { id: "sew.show" },
   ] },
   { key: "settings", entries: [
     { id: "settings.units" }, { id: "settings.grid" }, { id: "settings.snap" }, { id: "settings.free", separatorBefore: true },

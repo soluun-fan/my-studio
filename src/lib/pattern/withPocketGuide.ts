@@ -5,6 +5,6 @@ import { chestPocketAt } from "./chestPocketAt";
 export function withPocketGuide(front: PieceDraft): PieceDraft {
   const { left, right, top, bottom } = chestPocketAt(front);
   const corners = [{ x: left, y: top }, { x: left, y: bottom }, { x: right, y: bottom }, { x: right, y: top }];
-  const sides = corners.map((from, k) => ({ from, to: corners[(k + 1) % corners.length] }));
+  const sides = corners.map((from, k) => ({ from, to: corners[(k + 1) % corners.length], kind: "place" as const }));
   return { ...front, guides: [...(front.guides ?? []), ...sides] };
 }

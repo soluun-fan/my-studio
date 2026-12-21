@@ -14,7 +14,7 @@ export function scaledDraft(draft: PieceDraft, scale: number): PieceDraft {
     notches: draft.notches.map((notch) => ({ ...notch, at: at(notch.at) })),
     grainline: { from: at(draft.grainline.from), to: at(draft.grainline.to) },
     labelAt: at(draft.labelAt),
-    guides: draft.guides?.map((guide) => ({ from: at(guide.from), to: at(guide.to) })),
+    guides: draft.guides?.map((guide) => ({ ...guide, from: at(guide.from), to: at(guide.to) })),
     dimensions: draft.dimensions.map((dimension) => ({ ...dimension, from: at(dimension.from), to: at(dimension.to), value: dimension.value * scale })),
   };
 }

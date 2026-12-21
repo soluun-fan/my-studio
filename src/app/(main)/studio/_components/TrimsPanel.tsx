@@ -6,6 +6,7 @@ import type { ViewMode } from "@/types/garment3d";
 import { useTrimActions } from "../_features/useTrimActions";
 import AddedTrimsList from "./AddedTrimsList";
 import BeltChoices from "./BeltChoices";
+import PocketChoices from "./PocketChoices";
 import TieControls from "./TieControls";
 import ZipperControls from "./ZipperControls";
 
@@ -29,6 +30,7 @@ export default function TrimsPanel({ onViewMode, spec, selection }: {
         <p className="text-ink-2">{t.undoHint}</p>
       </div>}
       <AddedTrimsList spec={spec} />
+      <PocketChoices />
       <BeltChoices states={actions.states} onAdd={actions.add} />
       <TieControls spec={spec} selection={selection} canAdd={Boolean(actions.states["sew.tie"]?.isEnabled)}
         onEdit={() => actions.pickTool("tool.edit")} onShowPattern={actions.showPattern} onAdd={() => actions.add("sew.tie")} />

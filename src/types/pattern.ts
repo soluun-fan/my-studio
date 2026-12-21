@@ -52,8 +52,11 @@ export type PieceId =
 export type PieceDraft = {
   id: ClothPieceId;
   cut: "fold" | "pair" | "single";
-  /** Extra dashed guide lines inside the piece, e.g. the neckband fold line. */
-  guides?: { from: Point; to: Point }[];
+  /**
+   * Extra dashed guide lines inside the piece: a fold line (the neckband's; the default), a stitching line (a side pocket's seam
+   * line, D-64), a pocket's placement (D-55) or its opening's marks.
+   */
+  guides?: { from: Point; to: Point; kind?: "fold" | "stitch" | "place" | "opening" }[];
   start: Point;
   outline: OutlineSegment[];
   notches: Notch[];

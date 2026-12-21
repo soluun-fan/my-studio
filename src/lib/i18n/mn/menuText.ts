@@ -23,7 +23,7 @@ export const menuText: Dictionary["menus"] = {
     "piece.strengthen": "Бэхжүүлэх", "piece.hide": "Хэсэг нуух", "tool.foldArrange": "Нугалж байрлуулах", "garment.measure": "Хэмжих тууз (3D)", "garment.ease": "Чөлөөний хүснэгт…", "tool.arrange": "Байрлуулах цэгүүдийг харуулах", "tool.movePiece": "Эсгүүр зөөх (3D)", "piece.resetPlace": "Эсгүүрийн байрлалыг буцаах", "arrange.reset": "3D байрлалыг буцаах", "avatar.reset": "Аватарыг ердийн хэмжээнд",
     "avatar.form": "Манекен", "avatar.body": "Бие",
     "avatar.fittingSuit": "Таарцын хувцас", "avatar.tapes": "Хэмжих тууз",
-    "sew.segment": "Хэсгээр оёх", "sew.free": "Чөлөөтэй оёх", "sew.turned": "Эргүүлсэн оёдол (сонгосон оёдол)", "sew.zipper": "Оёдлыг цахилгаан товч болгох", "sew.zipperClosed": "Цахилгаан товч хаалттай", "sew.tie": "Уяа", "belt.leather": "Арьсан бүс", "belt.suede": "Илгэн бүс", "belt.webbing": "Туузан бүс", "belt.elastic": "Резин бүс", "sew.multi": "M:N оёдол", "sew.check": "Оёдлын урт шалгах", "sew.show": "Оёдлын шугам харуулах",
+    "sew.segment": "Хэсгээр оёх", "sew.free": "Чөлөөтэй оёх", "sew.turned": "Эргүүлсэн оёдол (сонгосон оёдол)", "sew.zipper": "Оёдлыг цахилгаан товч болгох", "sew.zipperClosed": "Цахилгаан товч хаалттай", "sew.tie": "Уяа", "belt.leather": "Арьсан бүс", "belt.suede": "Илгэн бүс", "belt.webbing": "Туузан бүс", "belt.elastic": "Резин бүс", "sew.sidePockets": "Хажуу оёдлын халаас", "sew.multi": "M:N оёдол", "sew.check": "Оёдлын урт шалгах", "sew.show": "Оёдлын шугам харуулах",
     "export.techPack": "Техникийн баримт (PDF)…",
     "settings.units": "Нэгж (см / инч)", "settings.grid": "Тор", "settings.snap": "Наалдах", "settings.free": "Үнэгүй горим (энэ хөтөч дээр унжуулна)",
     "help.shortcuts": "Товчлуурууд",

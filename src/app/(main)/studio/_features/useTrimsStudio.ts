@@ -11,6 +11,7 @@ import type { DraftedPattern, GarmentSpec } from "@/types/pattern";
 import { useBeltCommands } from "./useBeltCommands";
 import { useTieCommand } from "./useTieCommand";
 import { trimRemoval, type TrimTarget } from "./trimRemoval";
+import { usePocketCommands } from "./usePocketCommands";
 import { useZipperCommands } from "./useZipperCommands";
 import { withoutFreePiece } from "./withoutFreePiece";
 
@@ -32,6 +33,7 @@ export function useTrimsStudio({ spec, setSpec, pattern, picked, pieces }: Trims
   useZipperCommands(spec, setSpec, picked.seam);
   useTieCommand(spec, pattern, setSpec, picked.edge, pieces.setContact, pieces.setFabric);
   useBeltCommands(spec, pattern, setSpec, pieces.setContact, pieces.setFabric, { all: pieces.colours, set: pieces.setColour });
+  usePocketCommands(spec, setSpec);
   const remove = (target: TrimTarget) => {
     if ("zipper" in target) return setSpec((prev) => seamOfZipper(prev, target.zipper));
     setSpec((prev) => withoutFreePiece(prev, target.piece));

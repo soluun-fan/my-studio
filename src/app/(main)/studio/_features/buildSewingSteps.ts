@@ -13,6 +13,8 @@ export function buildSewingSteps(spec: GarmentSpec, text: Dictionary["sewing"], 
   const withSa = (step: SewingStep): SewingStep => ({ title: step.title, detail: fillTemplate(step.detail, { sa, fold: text.folds[layout].step }) });
   const kind = garmentKind(spec);
   if (kind === "dress") return dressSewingSteps(style, text.dressSteps).map(withSa);
+  // A skirt with side pockets (D-64, HJA p.439) closes its sides round the bags, the entry left open.
+  if (kind === "skirt" && style.sidePockets) return text.kindSteps.skirt.map((step, k) => (k === 1 ? text.trims.sidePockets : step)).map(withSa);
   if (kind !== "tee") return text.kindSteps[kind].map(withSa);
 
   const steps = text.steps, sleeve = sleeveStyleOf(spec);

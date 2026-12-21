@@ -16,7 +16,7 @@ export type StudioCommandId =
   | "avatar.reset" | "avatar.form" | "avatar.body" | "avatar.fittingSuit" | "avatar.tapes"
   // materials
   // sewing
-  | "sew.segment" | "sew.free" | "sew.turned" | "sew.zipper" | "sew.zipperClosed" | "sew.tie" | "belt.leather" | "belt.suede" | "belt.webbing" | "belt.elastic" | "sew.multi" | "sew.check" | "sew.show"
+  | "sew.segment" | "sew.free" | "sew.turned" | "sew.zipper" | "sew.zipperClosed" | "sew.tie" | "belt.leather" | "belt.suede" | "belt.webbing" | "belt.elastic" | "sew.sidePockets" | "sew.multi" | "sew.check" | "sew.show"
   // export
   | "export.techPack"
   // settings

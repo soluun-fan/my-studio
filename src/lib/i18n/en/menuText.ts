@@ -21,7 +21,7 @@ export const menuText = {
     "piece.strengthen": "Strengthen", "piece.hide": "Hide piece", "tool.foldArrange": "Fold arrangement", "garment.measure": "Tape measure (3D)", "garment.ease": "Ease table…", "tool.arrange": "Show arrangement points", "tool.movePiece": "Move pieces (3D)", "piece.resetPlace": "Reset piece place", "arrange.reset": "Reset 3D arrangement", "avatar.reset": "Avatar back to the usual size",
     "avatar.form": "Dress form", "avatar.body": "Body",
     "avatar.fittingSuit": "Fitting suit", "avatar.tapes": "Measuring tapes",
-    "sew.segment": "Segment sewing", "sew.free": "Free sewing", "sew.turned": "Turned seam (picked seam)", "sew.zipper": "Zipper from seam", "sew.zipperClosed": "Zippers closed", "sew.tie": "Tie", "belt.leather": "Leather belt", "belt.suede": "Suede belt", "belt.webbing": "Webbing belt", "belt.elastic": "Elastic belt", "sew.multi": "M:N sewing", "sew.check": "Check sewing lengths", "sew.show": "Show sewing lines",
+    "sew.segment": "Segment sewing", "sew.free": "Free sewing", "sew.turned": "Turned seam (picked seam)", "sew.zipper": "Zipper from seam", "sew.zipperClosed": "Zippers closed", "sew.tie": "Tie", "belt.leather": "Leather belt", "belt.suede": "Suede belt", "belt.webbing": "Webbing belt", "belt.elastic": "Elastic belt", "sew.sidePockets": "Side-seam pockets", "sew.multi": "M:N sewing", "sew.check": "Check sewing lengths", "sew.show": "Show sewing lines",
     "export.techPack": "Tech pack (PDF)…",
     "settings.units": "Units (cm / in)", "settings.grid": "Grid", "settings.snap": "Snapping", "settings.free": "Free mode (drape in this browser)",
     "help.shortcuts": "Keyboard shortcuts",

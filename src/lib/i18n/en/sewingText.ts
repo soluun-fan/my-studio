@@ -100,6 +100,7 @@ export const sewingText = {
     tie: { title: "Make and attach the {name}", detail: "Cut a strip {width} × {length} cm{sa}. Press the long edges and the free end under, edgestitch them, then sew the top end into the edge it hangs from." },
     withSa: " plus {sa} cm all round",
     zipper: { title: "Sew in the zip", detail: "You need a {length} cm zip. Pin its tapes along both edges of the seam it closes, teeth on the seam line, and sew each side with a zipper foot." },
+    sidePockets: { title: "Close the sides with the pockets", detail: "Right sides together, sew each side seam and round its pocket bag in one line with {sa}, stopping at the two entry marks and backstitching there, so the entry between them stays open. Clip the back's allowance at the marks, press the bags towards the front and catch their tops in the waistband." },
     buyTitle: "Also needed",
     buy: { strap: "{name}: strap {width} cm wide, {length} cm", elastic: "{name}: elastic {width} cm wide, {length} cm + 2 cm", zipper: "Zip, {length} cm" },
   },

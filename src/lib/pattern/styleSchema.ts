@@ -17,6 +17,7 @@ export const styleSchema = z.object({
   collar: z.enum(["polo", "mandarin", "shirt", "henley"]).optional(),
   closure: z.enum(["zip"]).optional(),
   hasPocket: z.boolean().optional(),
+  sidePockets: z.boolean().optional(),
   hem: z.enum(["straight", "shirttail", "highLow"]).optional(),
   hasSideSlits: z.boolean().optional(),
   hasCuffs: z.boolean().optional(),

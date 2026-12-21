@@ -1,6 +1,6 @@
 /** Visible studio controls and the ready-made trims panel. */
 export const toolboxText = {
-  title: "Belts, ties & zippers",
+  title: "Accessories",
   intro: "Add finishing details to your garment. Every addition can be undone.",
   belts: "Waist belts",
   beltsHint: "Choose a material. A closed strap is sized to your waist and placed over the garment.",
@@ -31,6 +31,9 @@ export const toolboxText = {
   openZippers: "Open all zippers",
   closeZippers: "Close all zippers",
   added: "Added: {name}. The pattern and 3D garment are updating.",
+  pockets: "Pockets",
+  sidePocketsHint: "A pocket cut in one with each side seam, its opening between two marks 4 and 15 cm below the waist (bag 30 cm deep).",
+  pocketsSkirtOnly: "Side-seam pockets are for skirts, at least 33 cm long at the side. A tee's chest pocket is on the Style tab.",
   addedList: "Added to this garment",
   remove: "Remove {name}",
   zipperName: "Zip {n}",

@@ -2,6 +2,7 @@ import { WAISTBAND_FINISHED_CM } from "@/lib/constants";
 import type { GarmentDesign, GarmentPiece, GarmentSeam } from "@/types/garment";
 import type { Mannequin } from "@/types/mannequin";
 import type { DraftedPattern, GarmentSpec } from "@/types/pattern";
+import { draftPattern } from "@/lib/pattern/draftPattern";
 import { flatLines } from "./flatLines";
 import { patternPieceOf } from "./patternPieceOf";
 import { pieceEdges } from "./pieceEdges";
@@ -9,8 +10,12 @@ import { waistbandOf } from "./waistbandOf";
 
 const PANEL = [{ name: "top" }, { name: "side" }, { name: "side" }, { name: "hem" }];
 
-/** A skirt: front and back joined at the sides, hanging from an elastic waistband centred on the waist. */
-export function skirtDesign(spec: GarmentSpec, pattern: DraftedPattern, { landmarks }: Mannequin): GarmentDesign {
+/**
+ * A skirt: front and back joined at the sides, hanging from an elastic waistband centred on the waist. Pocket bags in the side
+ * seams (D-64) hang inside, out of sight, so the cloth is the skirt drafted without them: it drapes exactly as one without pockets.
+ */
+export function skirtDesign(spec: GarmentSpec, drafted: DraftedPattern, { landmarks }: Mannequin): GarmentDesign {
+  const pattern = spec.style.sidePockets ? draftPattern({ ...spec, style: { ...spec.style, sidePockets: undefined } }) : drafted;
   const seamY = landmarks.waistY - WAISTBAND_FINISHED_CM / 200;
   const pieces = (["skirtFront", "skirtBack"] as const).map((id): GarmentPiece => {
     const piece = patternPieceOf(pattern, id);

@@ -4,6 +4,7 @@ export const patternText = {
   allowance: "Seam {sa} cm included · Hem 2.5 cm",
   placeOnFold: "PLACE ON FOLD",
   foldLine: "fold line",
+  guideLabels: { stitch: "stitching line", place: "pocket placement", opening: "pocket opening" },
   grainline: "GRAINLINE",
   units: { cm: "cm", in: "in" },
   dims: {
