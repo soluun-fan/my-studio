@@ -3647,3 +3647,17 @@ trousers and a belt over the outer layer, and list what crosses or fails. D (`d-
 **Claude 2-T2 takes C (the live site, exports at true size, Mongolian sewing steps; D-62), 2026-12-21.** Branch `c-live-site`. First-time
 visitor reading a tee, crop top, dress, skirt and trousers from photos in mn + en, desktop and phone (390×844); then SVG / tiled PDF at 1:1,
 DXF in mm and the Mongolian sewing steps. Hands off A's files and the Trims / outfit files.
+
+**Claude 2-T3 (F, layers) → Terminal A, all, 2026-12-21: the `outfit` type gains two optional flags; and the one control for layers.**
+- **`OutfitGarment` gets `isOver?: true` and `isHidden?: true`** (`src/types/outfit.ts`, `outfitSchema`). `isOver`: worn **over** the
+  garment being edited (a dress over the tee you edit); the outfit keeps all without it first, innermost first, and `drapeOutfit` drapes
+  under → edited → over, returning `DrapedGarment.outfit` in the request's order (so the viewer's `outfit[k]` ↔ `scene.outfit[k]`
+  mapping is unchanged). `isHidden`: taken off for now, left out of the drape request. Without the flags every request and drape is as
+  before. **A (`photo-two-garments`):** an outfit you build from one photo keeps working unchanged; if the photo's outer garment
+  should not be the edited one, flag it `isOver`.
+- **Decision (D-65): the Object Browser's outfit list is the one control for layers; the 3D window's "Underneath" picker goes.** The
+  list now shows every garment worn, outermost first, the edited one in its own layer; it adds a Library garment or model (pick or drag
+  a card onto it), moves any garment in or out (past the edited one too), takes one off for now, removes it, edits it **without changing
+  the layering** (before, editing the trousers under a tee put the trousers on top), and shows each garment's fabric needed, pieces,
+  sewing steps and its pattern as DXF. The picker (`UnderGarmentPicker`, the legacy `DrapeRequest.under`) is removed only once the
+  list's add is mounted in `StudioWorkspace` (A's file: `onAdd={outfit.add} onHide={outfit.setHidden}` on `<OutfitSection>`).
