@@ -4,13 +4,22 @@ import { useEffect, useRef, useState } from "react";
 import { SAVED_DESIGN } from "@/lib/constants";
 import type { FabricId } from "@/types/fabric";
 import type { OutfitGarment } from "@/types/outfit";
+import type { GarmentSpec } from "@/types/pattern";
+import type { LibraryItem } from "./libraryItemSchema";
+import { outfitGarmentOf } from "./outfitGarmentOf";
 import { outfitSchema } from "./outfitSchema";
+import { withLayerAdded } from "./withLayerAdded";
+import { withLayerMoved } from "./withLayerMoved";
 
 const NONE: OutfitGarment[] = [];
 
+/** As many garments as are worn with the edited one at most (`outfitSchema`). */
+const MOST = 3;
+
 /**
- * The outfit (plan D12): garments worn under the one being edited, innermost first. Change a layer's
- * fabric, move it in or out a layer, take it off. Kept in this browser like the design (restored once, saved on change).
+ * The outfit (plan D12, D-65): garments worn with the one being edited, innermost first (those over it flagged `isOver`). Put one
+ * on from the Library, change a layer's fabric, move it in or out a layer (past the edited garment too), take it off for now
+ * (hide) or for good. Kept in this browser like the design (restored once, saved on change).
  */
 export function useOutfit(shouldRestore: boolean) {
   const [outfit, setOutfit] = useState<OutfitGarment[]>(NONE);
@@ -37,14 +46,19 @@ export function useOutfit(shouldRestore: boolean) {
     outfit,
     remove: (index: number) => change(index, null),
     setFabric: (index: number, fabric: FabricId) => change(index, { ...outfit[index], fabric, tuning: undefined, pieceFabrics: undefined }),
-    /** One layer in (−1, toward the body) or out (+1). */
-    move: (index: number, by: -1 | 1) => setOutfit((now) => {
-      const to = index + by;
-      if (to < 0 || to >= now.length) return now;
-      const moved = [...now];
-      [moved[index], moved[to]] = [moved[to], moved[index]];
-      return moved;
-    }),
+    setHidden: (index: number, isHidden: boolean) => {
+      const { isHidden: _was, ...shown } = outfit[index]; // eslint-disable-line @typescript-eslint/no-unused-vars -- left off when shown
+      change(index, isHidden ? { ...shown, isHidden: true } : shown);
+    },
+    /** One layer in (−1, toward the body) or out (+1), past the edited garment too; the edited one moves by moving its neighbour. */
+    move: (index: number, by: -1 | 1) => setOutfit((now) => withLayerMoved(now, index, by)),
+    /** Puts a Library garment or model on, in the layer it is usually worn in (`withLayerAdded`); false when it is no garment or the outfit is full. */
+    add: (item: LibraryItem, edited: GarmentSpec) => {
+      const garment = outfitGarmentOf(item, edited);
+      if (!garment || outfit.length >= MOST) return false;
+      setOutfit((now) => (now.length >= MOST ? now : withLayerAdded(now, edited, garment)));
+      return true;
+    },
     restore: (saved: OutfitGarment[] | undefined) => setOutfit(saved && saved.length > 0 ? saved : NONE),
   };
 }

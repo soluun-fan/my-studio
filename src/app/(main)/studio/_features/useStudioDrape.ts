@@ -34,7 +34,9 @@ export function useStudioDrape({ spec, fabric, mannequin, construction, under, t
   const trims = useMemo(() => JSON.parse(zipped) ?? undefined, [zipped]) as DrapeRequest["trims"];
   const drape = useDrapedGarment(spec, fabric, mannequin, construction, under, tuning, pieceFabrics, pieceContacts, outfit, isFree, asked, trims);
   const { scene } = drape;
-  const worn = useMemo(() => (outfit?.length && scene.outfit === outfit && scene.garment?.outfit ? { outfit, parts: scene.garment.outfit } : undefined), [outfit, scene]);
+  // Live cloth is sewn over the outfit only when every garment of it is underneath: one worn over would stand in its way (D-65).
+  const isUnder = !outfit?.some((garment) => garment.isOver);
+  const worn = useMemo(() => (isUnder && outfit?.length && scene.outfit === outfit && scene.garment?.outfit ? { outfit, parts: scene.garment.outfit } : undefined), [isUnder, outfit, scene]);
   const isFinal = isFree && !drape.isServer;
   const live = useLiveCloth(spec, fabric, mannequin, construction, { isFitting: drape.isFitting, isAllowed: isLiveAllowed, isFinal }, tuning, pieceFabrics, pieceContacts, worn, asked, trims);
   const liveSaved = useMemo(() => (isFinal && live.phase === "still" && live.link ? liveGarmentOf(live.link) : null), [isFinal, live.phase, live.link]);
