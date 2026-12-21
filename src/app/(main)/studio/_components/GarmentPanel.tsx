@@ -76,7 +76,7 @@ export default function GarmentPanel({ spec: design, dye, material, mannequin, s
   const stillText = tape.isOn ? t.toolbar.tapeHint : arrange.isOn ? t.arrangement.hint : t.studio.viewer.hint;
 
   return (
-    <section aria-label={t.studio.viewer.stageLabel} aria-busy={isFitting} className="studio-stage flex min-h-[60vh] min-w-0 flex-1 flex-col max-md:min-h-0 lg:min-h-0">
+    <section aria-label={t.studio.viewer.stageLabel} aria-busy={isFitting || (live.isOn && !live.isManual && !free.isFinal)} className="studio-stage flex min-h-[60vh] min-w-0 flex-1 flex-col max-md:min-h-0 lg:min-h-0">
       <Garment3DToolbar isLive={free.isFinal ? live.isManual : live.isOn} isRunning={live.isManual} onSimulate={simulate} onStop={live.stop} onFine={free.isFinal ? free.askFine : undefined} tape={tape} />
       <div className="relative min-h-0 flex-1">
       <div className="absolute inset-0">
