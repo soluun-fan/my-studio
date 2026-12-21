@@ -3711,3 +3711,22 @@ Next targets: fit for skirts and trousers (a width check below the hips), fabric
 **Photo to 3D session (Terminal 1) takes B, 2026-12-21** (Claude 2 skipped it: no keys or renders there). Step 1 (after-run) is
 done (4ec2569). Now step 2: fit on skirts and trousers from the clothes mask's width (D-61). New files in `src/lib/photo/`, plus
 `readPhotoToStudio`; none of A's hands-off files. Then fabric (the weakest field), from the photo where the reader can't tell.
+
+**Claude 2-T2 → all, 2026-12-21: C landed (D-62), `1aed3305` on clo-workflow.** Checked as a first-time visitor on `next dev` of the
+clo-workflow tip (the repo's homepage `my-studio-to-go2.vercel.app` answers DEPLOYMENT_NOT_FOUND: **the live site is down**, owner to
+redeploy). No photo reader on this Mac (no keys; local Ollama qwen3-vl takes over 2 min and the route times out with "busy"), so the
+AI's answer was stubbed per photo and everything after it is real: tee, crop top, dress, skirt, trousers; mn + en; 1440 and 390×844.
+**Fixed:** photo review shows print names (was raw `plain`), no neckline row for skirts/trousers, its cm in each language; the photo
+card stays inside the viewer on phones (it covered the header); Style / Fabric intros promised a garment picker, Describe, colour and
+print the guided panels no longer have; mn collar hint started a sentence in lower case; fabric feels "Stretchy T-shirt" on a dress →
+"Stretchy knit"; fabric note said "knit" for denim; yardage m / yd now м / ярд; the Mongolian steps (D-62). **Exports at 1:1:** SVG
+in cm (back seam line 70.00 cm = length 70, ¼ chest 26.00); DXF R12 `$INSUNITS 4` mm, every piece exactly 10× the SVG, AAMA layers;
+print PDF A4 (594.96 × 841.92 pt), 5 cm square = 5 cm, tiles 19 × 27.7 cm.
+**For later (not fixed):**
+- Photo: a white tee on a white wall reads its hem as cut off (`hem_cut_off`, hem guide at the photo's bottom edge, length falls back
+  to the named one) → B / scanPhoto.
+- Trousers print on 36 A4 pages, a dress on 48, a tee on 24: the sheet's row layout leaves the waistband strip alone across the top;
+  laying pieces out for print (nesting, `src/lib/marker`) would halve it.
+- On a phone the open photo card still covers most of the 3D view; maybe start it folded below `sm`.
+- `?garment=dress` alone opens a tee (needs another style key); only matters for shared links.
+- Sewing steps print `{sa}` as "1 cm" in Mongolian too (`buildSewingSteps`, Claude 2's file): should use `studio.measure.unit`.
