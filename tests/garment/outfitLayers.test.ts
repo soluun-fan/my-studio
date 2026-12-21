@@ -45,6 +45,13 @@ describe("layers in the studio (D-65)", () => {
     expect(outfitGarmentOf({ type: "preset", slug: "relaxed-crew-tee" }, tee)?.fabric).toBe("jersey");
   });
 
+  it("places a deel over a tee and a tee under an edited deel", () => {
+    const deel = outfitGarmentOf({ type: "garment", garment: "deel" }, tee)!;
+    expect(kinds(withLayerAdded([], tee, deel))).toEqual(["deel^"]);
+    const under = outfitGarmentOf({ type: "garment", garment: "tee" }, deel.spec)!;
+    expect(kinds(withLayerAdded([], deel.spec, under))).toEqual(["tee"]);
+  });
+
   it("moves a garment one layer in or out, past the edited one too", () => {
     expect(kinds(withLayerMoved([pants, dress], 1, -1))).toEqual(["pants", "dress"]);
     expect(kinds(withLayerMoved([pants, dress], 0, 1))).toEqual(["pants^", "dress^"]);

@@ -4,8 +4,8 @@ import type { GarmentKind, GarmentSpec } from "@/types/pattern";
 import { layerStack } from "./layerStack";
 import { outfitOfStack } from "./outfitOfStack";
 
-/** How far out a garment is usually worn: trousers and skirts next to the body, a tee over them, a dress over a tee. */
-const RANK: Record<GarmentKind, number> = { pants: 0, skirt: 0, tee: 1, dress: 2 };
+/** How far out a garment is usually worn: trousers and skirts next to the body, a tee over them, a dress or deel over a tee. */
+const RANK: Record<GarmentKind, number> = { pants: 0, skirt: 0, tee: 1, dress: 2, deel: 2 };
 
 /**
  * The outfit with `garment` put on (D-65), in the layer it is usually worn in: inside the first garment (the edited one
