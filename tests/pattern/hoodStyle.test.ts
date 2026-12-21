@@ -46,11 +46,18 @@ describe("the hood (D-58)", () => {
     // 0–1 = ¾ nape-to-waist + 4: the height from the top line to the centre back neck.
     expect(hood.start.y).toBeCloseTo(0.75 * NECK_TO_WAIST_CM + 4, 6);
     // Its neck edge is the whole half neckline, its back part the back neckline (the curves add a few mm to the straight lines).
-    const back = draftPattern(DEFAULT_SPEC).pieces.find(({ id }) => id === "back")!;
+    const back = pattern.pieces.find(({ id }) => id === "back")!;
     expect(edgeLength(hood, "neckBack") + edgeLength(hood, "neckFront")).toBeCloseTo(pattern.necklineLength / 2, 0);
     expect(edgeLength(hood, "neckBack")).toBeCloseTo(edgeLength(back, "neck"), 0);
     expect(new Set(hood.outline.map(({ edge }) => edge))).toEqual(new Set(["neckBack", "neckFront", "front", "crown"]));
     expect(hood.outline.filter(({ isHem }) => isHem).map(({ edge }) => edge)).toEqual(["front"]);
+  });
+
+  it("has the book's hoodie neckline: 1 cm wider along each shoulder, the front 1 cm lower (ALD p.154 ref. 3)", () => {
+    const plain = draftPattern(DEFAULT_SPEC), of = (from: typeof plain, id: string) => from.pieces.find((piece) => piece.id === id)!;
+    for (const id of ["front", "back"]) expect(edgeLength(of(plain, id), "shoulder") - edgeLength(of(pattern, id), "shoulder")).toBeCloseTo(1, 6);
+    expect(of(pattern, "front").start.y - of(plain, "front").start.y).toBeCloseTo(1, 6);
+    expect(of(pattern, "back").start.y).toBeCloseTo(of(plain, "back").start.y, 6);
   });
 
   it("passes the band check as the whole neckline; a woven neck still has to pass the head", () => {

@@ -20,7 +20,7 @@ import { withPocketGuide } from "./withPocketGuide";
 
 /**
  * Drafts all pieces and lays them out on the canvas (cm): front, back and sleeve in a row, the neckband (or a collar and its
- * placket, or a hood, a chest pocket and any cuffs) under the sleeve. A collar or hood sits on the crew neckline.
+ * placket, or a hood, a chest pocket and any cuffs) under the sleeve. A collar sits on the crew neckline, a hood on the wider one of a hoodie (`calcBodiceBlock`).
  */
 export function draftTeePattern(spec: GarmentSpec): DraftedPattern {
   const block = calcBodiceBlock(spec);
