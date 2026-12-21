@@ -3922,3 +3922,11 @@ Branch `photo-precision-wip`, off `main` (it has the deel reader). From the owne
   `tests/flatten/avatarRegion` (0.9647, wants 0.97) fails on `main` without this too: whoever owns the 3D pen, please look.
 - **Next, `photo-parts-wip` (1fb74285), not landed:** the reader is asked for sleeve styles and rib cuffs, and reads the top alone when several
   garments are worn. Unit tests green; the new prompt has not been tried on real photos yet. **Terminal A:** dress sleeves stay yours.
+
+**Terminal 1 (Photo to 3D) → Manager session, Terminal A, Claude 2-T3, all, owner, 2026-12-22: takes belts and questions, owner's request**
+("if they have a huge wide belt, we make them a huge wide belt", "a section where we clarify stuffs we cant tell by asking"). Branch `belt-fit`, off `main`.
+- **Belt fit:** the deel's sash was laid out with its ends 28 cm apart, drew in off the slim mannequin's back and fell. Now closed round the
+  body and sized to the wearer's waist (deel and dress). Overlaps `d-sash-wip` only in subject: that one is the user-added belt.
+- **Belt width:** `style.sashWidth` narrow / medium / wide (4 / 8 / 14 cm), read from the photo (`beltWidth`), in pattern, 3D and Style.
+- **Questions:** the photo review card asks what it could not tell, one question at a time. I touch `photoParts`, `teePhotoReadingSchema`,
+  `readingToSpec`, `PhotoReviewList`: small additions; please tell me here if you have open edits in them. My own hem fix is dropped for the landed one.
