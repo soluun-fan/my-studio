@@ -34,7 +34,7 @@ import { sceneWearer } from "../_features/sceneWearer";
 import { underLook } from "../_features/underLook";
 import PenLayer3D from "./PenLayer3D";
 import type { Pen3D } from "../_features/usePen3D";
-import StudioFloor from "./StudioFloor";
+import StudioFloor from "./StudioFloor"; import ShapeLayer3D from "./ShapeLayer3D"; import { useShape } from "../_features/useShape";
 import StudioLights from "./StudioLights";
 import TapeTool from "./TapeTool"; import ArrangementPoints from "./ArrangementPoints"; import type { ArrangeTool } from "@/types/arrangement";
 
@@ -58,7 +58,7 @@ type GarmentViewerProps = {
   /** The fit map shown, if any. Live cloth shows its stretch on any map. */
   fitMap: FitMap | null;
   onRead: (reading: FitReading) => void;
-  selectedPieces: ClothPieceId[];
+  selectedPieces: ClothPieceId[]; /** The grips and previews of shaping by hand are up (not while posing, measuring, or the pieces lie apart). */ isShaping?: boolean;
   onPick: (piece: ClothPieceId, isAdding: boolean) => void; /** The seam picked, drawn as threads in 3D (C3). */ seamPick?: { picked: string | null; onPick: (seam: string | null) => void };
   /** Asks for a picture each time it goes up; the picture goes to `onPicture`. */
   pictureAsk: number; /** A high-quality still (I1) being rendered, if any; it goes to `onTaken`. */ still?: { asked: StillSettings | null; onTaken: (still: Blob | null) => void };
@@ -94,7 +94,7 @@ export default function GarmentViewer(props: GarmentViewerProps) {
   const floorY = useMemo(() => ((pose === "walking" || height) && kind === "body" && body ? lowestY(body.position, !!height) : 0), [pose, height, kind, body]);
   const isDetail = view === "detail" && !props.isExploded;
   const [answered, setAnswered] = useState(0);
-  const shown = useGarmentDisplay();
+  const shown = useGarmentDisplay(), shape = useShape();
 
   return (
     <Canvas
@@ -102,7 +102,7 @@ export default function GarmentViewer(props: GarmentViewerProps) {
       dpr={[1, 2]}
       camera={{ position: cameraPosition("front", centerY), fov: VIEWER.fov, near: 0.008, far: 20 }}
       gl={{ antialias: true, preserveDrawingBuffer: false, toneMapping: NeutralToneMapping }}
-      events={handlesFirst}
+      events={handlesFirst} onPointerMissed={() => shape?.select(null)}
     >
       <GarmentDisplayContext value={shown}>
         <StudioLights />
@@ -114,11 +114,12 @@ export default function GarmentViewer(props: GarmentViewerProps) {
       {body && display !== "none" && shown.avatar && <MannequinModel key={live ? "live" : "still"} mesh={body} live={live} gender={gender} look={props.look} floorY={floorY} />}
       {props.pen && body && <PenLayer3D body={body} pen={props.pen} />}
       {props.posing && body && <JointHandles arms={body.arms} armPose={props.posing.armPose} onPose={props.posing.onPose} />}
-      {live && cloth && rib && <LiveGarment link={live} cloth={cloth} rib={rib} pieceTextures={pieceTextures} looks={props.fabricLooks} isTightnessShown={props.fitMap !== null} isPinning={props.isPinning} flags={props.pieceFlags} />}
+      {live && cloth && rib && <LiveGarment link={live} cloth={cloth} rib={rib} pieceTextures={pieceTextures} onTap={props.isShaping ? props.onPick : undefined} looks={props.fabricLooks} isTightnessShown={props.fitMap !== null} isPinning={props.isPinning} flags={props.pieceFlags} />}
       {!live && garment && cloth && rib && (
         <GarmentModel hasTopstitch garment={garment} cloth={cloth} rib={rib} pieceTextures={pieceTextures} looks={props.fabricLooks} isInspecting={isDetail}
           fitMap={props.fitMap} onRead={props.onRead} isExploded={props.isExploded} selectedPieces={props.selectedPieces} flags={props.pieceFlags} onPick={props.onPick} seamPick={props.seamPick} />
       )}
+      {props.isShaping && body && <ShapeLayer3D spec={scene.spec} garment={garment} live={live} waistY={body.landmarks.waistY} />}
       <TapeTool tape={props.tape} />
       {props.arrange.isOn && body && <ArrangementPoints arrange={props.arrange} body={body} />}
       {!live && garment?.under && scene.under && !props.isExploded && <UnderGarmentModel parts={garment.under} {...underLook(scene.under.spec)} isInspecting={isDetail} />}

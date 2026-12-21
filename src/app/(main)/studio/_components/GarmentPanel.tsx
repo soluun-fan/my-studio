@@ -33,7 +33,7 @@ import ViewerToolStrip from "./ViewerToolStrip"; import StillDialog from "./Stil
 import UnderGarmentPicker from "./UnderGarmentPicker";
 import PenPanel from "./PenPanel";
 import ViewerNotices from "./ViewerNotices";
-import { PieceGraphicsContext } from "../_features/PieceGraphicsContext"; import { useClothSpec } from "../_features/useClothSpec";
+import ShapeBar from "./ShapeBar"; import { usePickToShape } from "../_features/usePickToShape"; import { PieceGraphicsContext } from "../_features/PieceGraphicsContext"; import { useClothSpec } from "../_features/useClothSpec";
 
 // three.js is large and browser-only: load it on the client, after the page is interactive.
 const GarmentViewer = dynamic(() => import("./GarmentViewer"), { ssr: false, loading: ViewerLoading });
@@ -65,6 +65,7 @@ export default function GarmentPanel({ spec: design, dye, material, mannequin, l
   const isTop = garmentKind(spec) === "tee" && !construction && !outfit?.length;
   const under = useMemo(() => (isTop && underKind ? { spec: applyGarmentKind(spec, underKind), fabric: UNDER_GARMENTS[underKind].fabric } : undefined), [isTop, underKind, spec]);
   const { scene, isFitting, hasFailed, isTooLong, retry, worn, live, saved, free } = useStudioDrape({ spec, fabric: material, mannequin, construction, under, tuning, pieceFabrics, pieceContacts, outfit });
+  const picking = usePickToShape(selection.selectedPieces, selection.isExploded, selection.clickGarmentPiece);
   const [fitMap, setFitMap] = useState<FitMap | null>(null);
   const pen = usePen3D(live.isOn ? null : scene.body, penTarget, (n) => fillTemplate(t.pen.pieceName, { n: String(n) }));
   const [wantsPins, setIsPinning] = useState(false);
@@ -102,7 +103,7 @@ export default function GarmentPanel({ spec: design, dye, material, mannequin, l
     <section aria-label={t.studio.viewer.stageLabel} aria-busy={isFitting} className="studio-stage flex min-h-[60vh] min-w-0 flex-1 flex-col max-md:min-h-0 lg:min-h-0">
       <Garment3DToolbar isLive={free.isFinal ? live.isManual : live.isOn} isRunning={live.isManual} isPinning={isPinning} onSimulate={simulate} onStop={live.stop} onPinning={setIsPinning} onUnpin={() => live.link?.unpin()} onFine={free.isFinal ? free.askFine : undefined}
         posing={{ isOn: isPosing, canPose, onToggle: () => setWantsPose(!wantsPose) }} pen={{ isOn: pen.isOn, canPen: Boolean(pen.surface), onToggle: pen.toggle }} tape={tape} />
-      <div className="relative min-h-0 flex-1">
+      <div className="@container relative min-h-0 flex-1">
       <div className="absolute inset-0"><PieceGraphicsContext value={design.graphics ?? NO_GRAPHICS}>
         <GarmentViewer pen={pen.isOn ? pen : null} pieceFlags={pieceFlags}
           scene={scene}
@@ -118,8 +119,8 @@ export default function GarmentPanel({ spec: design, dye, material, mannequin, l
           isExploded={selection.isExploded}
           fitMap={fitMap}
           onRead={(taken) => setRead({ on: scene.garment, reading: taken })}
-          selectedPieces={selection.selectedPieces} seamPick={selection.pickSeam && selection.showSeams !== false ? { picked: selection.pickedSeam ?? null, onPick: selection.pickSeam } : undefined}
-          onPick={tape.isOn ? () => undefined : selection.clickGarmentPiece}
+          selectedPieces={picking.shown} isShaping={picking.canShape && !isPosing && !live.isManual && !isDetail && !tape.isOn && !arrange.isOn} seamPick={selection.pickSeam && selection.showSeams !== false ? { picked: selection.pickedSeam ?? null, onPick: selection.pickSeam } : undefined}
+          onPick={tape.isOn ? () => undefined : picking.pick}
           pictureAsk={capture.count} still={{ asked: still.asked, onTaken: still.taken }}
           onPicture={(taken) => (taken ? downloadFile(taken, garmentFileName(name, "png"), "image/png") : capture.fail())}
           isFilming={capture.isFilming}
@@ -139,6 +140,7 @@ export default function GarmentPanel({ spec: design, dye, material, mannequin, l
       {isTop && !live.isManual && <UnderGarmentPicker value={underKind} onChange={setUnderKind} />}
       {pen.isOn && <PenPanel pen={pen} />}{mover.isOn && <PieceMovePanel hasPiece={mover.hasPiece} isMoved={mover.isMoved} step={mover.step} onNudge={mover.nudge} onReset={mover.reset} />}
       {still.isOpen && <StillDialog isRendering={still.asked !== null} hasFailed={still.hasFailed} onRender={still.render} onClose={still.close} />}
+      {!isDetail && <ShapeBar />}
       <FitMapPicker map={fitMap} reading={reading} isLive={live.isOn} onChange={setFitMap} />
       <EaseWindow spec={spec} mannequin={mannequin} garment={garment} body={scene.body} />{saved && <div className="contents md:hidden"><GarmentDownloads garment={saved} dye={dye} name={name} hasFailed={capture.hasFailed} isFilming={capture.isFilming} isLow={isTop} onPicture={capture.ask} onFilm={capture.film} onObj={() => savers?.obj()} /></div>}
       </div>

@@ -1,0 +1,42 @@
+import { Check, Shuffle, Trash2 } from "lucide-react";
+import { type CSSProperties, useState } from "react";
+import { useDictionary } from "@/lib/i18n/useDictionary";
+import type { ShapeKey } from "@/types/shaping";
+import { shapeBarTop } from "../_features/shapeBarTop";
+import { shapeName } from "../_features/shapeName";
+import { useShape } from "../_features/useShape";
+import ShapeChoices from "./ShapeChoices";
+import ShapeStepper from "./ShapeStepper";
+
+const KEYS: ShapeKey[] = ["long", "wide", "full"];
+const PLAIN = "flex h-9 flex-1 items-center justify-center gap-1.5 rounded-md border border-line bg-surface-2 px-2.5 text-[13px] font-medium whitespace-nowrap text-ink transition hover:border-line-strong";
+/** Beside the garment, level with the part, where the 3D window is wide; along its bottom where it is narrow (phones, split view). */
+const PLACE = "max-@2xl:bottom-2 max-@2xl:left-1/2 max-@2xl:-translate-x-1/2 @2xl:top-(--level) @2xl:right-3 @2xl:w-60 @2xl:-translate-y-1/2";
+
+/** The small bar for what is being shaped: its name, longer and shorter, fuller and flatter, change it, remove it, done. */
+export default function ShapeBar() {
+  const shape = useShape(), t = useDictionary().shaping;
+  const [openFor, setOpenFor] = useState<string | null>(null);
+  if (!shape?.target) return null;
+  const { target } = shape, now = shape.draft ?? shape.spec, { name, place } = shapeName(now, target, t);
+  const id = target.kind === "part" ? target.id : null, isOpen = id !== null && openFor === id;
+  return (
+    <section aria-label={t.bar.replace("{name}", name)} style={{ "--level": `${shapeBarTop(shape.spec, target)}%` } as CSSProperties}
+      className={`absolute z-20 flex w-[calc(100%-1rem)] max-w-96 flex-col gap-2 rounded-xl border border-line-strong bg-surface/95 p-2.5 text-ink shadow-xl backdrop-blur transition-opacity ${PLACE} ${shape.draft ? "pointer-events-none opacity-30" : ""}`}>
+      <header className="flex items-center gap-2 pl-1">
+        <h2 className="min-w-0 flex-1 truncate text-[14px] font-semibold">{name}{place && <span className="ml-1.5 text-[12px] font-normal text-ink-2">{place}</span>}</h2>
+        <button type="button" onClick={() => shape.select(null)} className="flex h-8 items-center gap-1.5 rounded-md bg-accent px-2.5 text-[13px] font-semibold text-accent-ink transition hover:brightness-105"><Check className="size-4" aria-hidden />{t.done}</button>
+      </header>
+      <div className="flex justify-around gap-2 @2xl:flex-col">
+        {KEYS.map((key) => <ShapeStepper key={key} shapeKey={key} now={now} target={target} onPress={shape.press} />)}
+      </div>
+      {isOpen && id && <ShapeChoices id={id} shape={shape} onDone={() => setOpenFor(null)} />}
+      {id && (
+        <div className="flex gap-1.5">
+          <button type="button" aria-expanded={isOpen} onClick={() => setOpenFor(isOpen ? null : id)} className={PLAIN}><Shuffle className="size-4" aria-hidden />{t.change}</button>
+          <button type="button" onClick={() => shape.remove(id)} className={PLAIN}><Trash2 className="size-4" aria-hidden />{t.remove}</button>
+        </div>
+      )}
+    </section>
+  );
+}

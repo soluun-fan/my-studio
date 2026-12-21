@@ -51,7 +51,7 @@ import SeamList from "./SeamList";
 import { usePieceFlags } from "../_features/usePieceFlags"; import { usePieceClipboard } from "../_features/usePieceClipboard";
 import { useCutHalfFabric } from "../_features/useCutHalfFabric";
 import type { FreePieceId } from "@/types/freePiece";
-import { useOutfit } from "../_features/useOutfit";
+import { useOutfit } from "../_features/useOutfit"; import { useShapeStudio } from "../_features/useShapeStudio";
 import { wornAsEdited } from "../_features/wornAsEdited";
 import { useTrimsStudio } from "../_features/useTrimsStudio";
 import StudioContexts from "./StudioContexts";
@@ -72,7 +72,7 @@ export default function StudioWorkspace({ initialSpec, initialPrompt, initialLoo
   const { mannequin, changeMannequin, resetAvatar, look, setLook, restoreMannequin } = useMannequinSettings();
   const fabricLooks = useFabricLooks(), canvasView = useCanvasView();
   const selection = usePieceSelection();
-  const { setSpec } = studio, { setPicked } = fabric, pieceLayout = usePieceLayout(garmentKind(studio.spec), restoreSaved);
+  const { setSpec } = studio, shape = useShapeStudio(studio.spec, studio.setSpec, guide.isGuided), { setPicked } = fabric, pieceLayout = usePieceLayout(garmentKind(studio.spec), restoreSaved);
   const restoreDesign = useCallback(({ spec, ...picked }: SavedDesign) => { setSpec(spec); setPicked(picked); }, [setSpec, setPicked]);
   const saveStatus = useDesignAutosave({ spec: studio.spec, picked: fabric.picked, shouldRestore: restoreSaved, onRestore: restoreDesign });
   useFabricsAutosave({ material, tuning: physics.tuning, pieceFabrics, pieceContacts: contacts.pieceContacts, colours, looks: fabricLooks.looks, shouldRestore: restoreSaved, onRestore: (saved) => {
@@ -100,7 +100,7 @@ export default function StudioWorkspace({ initialSpec, initialPrompt, initialLoo
   return (
     <div className={`uran ${theme.isDark ? "" : "light"} ${guide.isGuided ? "guided" : ""} studio flex min-h-screen flex-col bg-app font-sans text-ink max-md:pt-[env(safe-area-inset-top)] max-md:pb-[env(safe-area-inset-bottom)] max-md:[--stage-h:max(50svh,300px)] lg:h-screen lg:overflow-hidden`}>
       {/* While the measurement dialog is open, the studio behind it is out of reach for Tab and screen readers. */}
-      <StudioContexts settings={settings} trims={trims}>
+      <StudioContexts settings={settings} trims={trims} shape={shape}>
       <div inert={body.isDialogOpen} className="contents">
         <StudioHeader
           title={`${project.name} · ${garmentTitle(studio.spec, t.studio.title)}`}

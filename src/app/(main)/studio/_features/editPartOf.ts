@@ -37,6 +37,7 @@ export function editPartOf(before: StudioSnapshot, after: StudioSnapshot): EditP
   const { freePieces: drawnAfter, pointMoves: movedAfter, outlineEdits: editedAfter, measurements: sizeAfter, pieceScales: scaledAfter, internalLines: linesAfter, seams: seamsAfter, ...styleAfter } = after.spec;
   if (!same(before.outfit ?? [], after.outfit ?? [])) return "outfit";
   if (!same(before.pieceFlags ?? {}, after.pieceFlags ?? {})) return "pieceFlags";
+  if (!same(before.spec.addedParts ?? [], after.spec.addedParts ?? [])) return "addedPart";
   if (!same(drawnBefore, drawnAfter)) return "pieces";
   if (!same(linesBefore ?? null, linesAfter ?? null)) return "lines";
   if (!same(seamsBefore ?? null, seamsAfter ?? null)) return "seams";

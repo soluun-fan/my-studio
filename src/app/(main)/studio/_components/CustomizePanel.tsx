@@ -5,6 +5,7 @@ import type { GarmentKind, StyleOptions } from "@/types/pattern";
 import FabricSwatches from "./FabricSwatches";
 import GarmentPicker from "./GarmentPicker";
 import PanelSection from "./PanelSection";
+import PartsTray from "./PartsTray";
 import PillGroup from "./PillGroup";
 import PrintPicker from "./PrintPicker";
 import DressStyleSection from "./DressStyleSection";
@@ -50,6 +51,7 @@ export default function CustomizePanel({ kind, onKind, style, dye, onChange, onD
       <PanelSection title={t.garment}>
         <GarmentPicker value={kind} onChange={onKind} />
       </PanelSection>
+      <PartsTray />
       <PanelSection title={t.fit}>
         <PillGroup
           value={style.fit}
