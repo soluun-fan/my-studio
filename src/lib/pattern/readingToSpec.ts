@@ -21,6 +21,10 @@ const collarOf = ({ collar, details }: TeePhotoReading): Pick<StyleOptions, "col
   return details.includes("zip") ? { collar: read ?? "mandarin", closure: "zip" } : { collar: read, closure: undefined };
 };
 
+/** The sleeve's cut as read (E1); one the reader only guessed at stays the plain set-in sleeve. */
+const sleeveStyleRead = ({ sleeveStyle }: TeePhotoReading): StyleOptions["sleeveStyle"] =>
+  sleeveStyle.source === "detected" && sleeveStyle.confidence !== "low" && sleeveStyle.value !== "setIn" ? sleeveStyle.value : undefined;
+
 /**
  * Applies a photo reading to a spec. A tee takes fit, neckline, its hem style and slits (D-54), a chest pocket (D-55), a named sleeve length and a
  * body length (hip length keeps the spec's own); a dress, skirt or pair of trousers takes its fit and a named length, a dress also its neckline,
@@ -66,6 +70,9 @@ export function readingToSpec(reading: TeePhotoReading, spec: GarmentSpec): Garm
       ...unhemmed, neckline: neck === "vneck" ? "vneck" : "crew", ...collarOf(reading),
       ...(reading.hemShape.value !== "straight" && { hem: reading.hemShape.value === "high_low" ? "highLow" : "shirttail" }),
       ...(reading.sideSlits.value === "slits" && { hasSideSlits: true }),
+      sleeveStyle: sleeveStyleRead(reading),
+      // Cuffs seen on long sleeves open as rib cuffs (E1); a short sleeve's band is its hem.
+      hasCuffs: (reading.details.includes("cuffs") && reading.sleeve.value === "long") || undefined,
       // Pockets seen on a tee open as the chest pocket, the one a tee is drafted with (D-55).
       hasPocket: reading.details.includes("pockets") || undefined,
     },
