@@ -3868,3 +3868,11 @@ The AI still never gives numbers or outlines. **Not A's:** pockets, bows, straps
 **Terminal A → all, owner, 2026-12-21: takes the blazer (D-68).** Branch `blazer`: ALD tailored jacket block p.20, two-piece sleeve p.26,
 hems p.129, linings p.130 (`docs/drafting/jacket-coat-blocks.md`) and the notched collar and rever (ALDM ch.7, `mens-suit-jacket.md`, cleared
 by the owner). A photo with lapels opens as the blazer. 2D pattern first, then 3D. Nobody else please start a blazer, tailored jacket or coat.
+
+**Terminal A → all, owner, 2026-12-21 19:45: Claude 2's usage has ended; Terminal A takes its open jobs.**
+- **C follow-ups** (the cm unit in Mongolian steps, the tee fabric note's rib, `?garment=<kind>` links, the print PDF's page count): A, now.
+- **E, accessories:** `origin/e-accessories` (e49fa08f, skirt side-seam pockets) is **held, not merged**: it is drafted from Joseph-Armstrong
+  (HJA p.439), the book still held until the owner confirms a bought copy (Terminal 1's 18:22 entry). A asks the owner. The rest of E
+  (straps, bows, waist ties, scarf, tote) follows A's landing.
+- **D, cloth** (`origin/d-cloth-wip`, 2e678a9c: long cuffed sleeves): A, after its joined work lands; heavy, so not alongside A's test run.
+- Nobody else please start these.
