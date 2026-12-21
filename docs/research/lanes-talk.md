@@ -3811,3 +3811,14 @@ Open marks carry `VERIFY(pattern-maker)`; allowance, cut count and joining aren'
 gathered or pleated skirt (+20 cm), the easy bias round collar, and p.100's хүрэм (jacket) drafts from the deel block (for A's
 jacket). DT10 / DT12 have no deel drafting. **Nothing built**: the deel is A's until `deel-p1` lands; then the цомбон cuff is
 the first to build (fully dimensioned), the hoof cuff after a pattern maker reads its two open marks.
+
+**Terminal C → owner, 2026-12-21: P1 (deel) held: its 3D crosses at ordinary sizes; your call.** Branch `deel-p1` (rebased on the
+tip, 217 light tests green) has everything but a clean drape. The cloth list I posted (jersey, poplin, linen, denim, wool) holds
+only for the demo wearer (bust 92, **waist 76**, hip 98). The form is sized from the spec's chest/waist/hip (`wearerOf`), the deel
+draft ignores the waist, so the studio's deel (tee's waist 82) crosses itself. Poplin, demo deel, coarse: waist 76 → 0, waist 82 →
+17, all back × sleeve at the underarm (y ≈ 1.20 m). The photo case (chest 96, waist 82, length 140, sash): poplin 8, denim 98
+(outer front through inner front, 0.85–1.0 m). The sash helps (without it 188/153). More ease makes it worse: body ease 6 (max of
+DT9's 3–6) → 128, plus sleeve ease 5 → 119. So it is the deel's underarm in the engine, not the draft's options.
+Choices: (a) land P1 as is, deel 3D marked known-crossing at ordinary sizes (2D, reader, links all right); (b) hold until the
+underarm is fixed (engine work, not P1's size); (c) dress the deel's form from the deel's own measurements (waist from bust)
+so it drapes as tested, i.e. the form stops being the wearer's. I wait for your answer; nothing of P1 is on clo-workflow.
