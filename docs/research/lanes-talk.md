@@ -3930,3 +3930,10 @@ Branch `photo-precision-wip`, off `main` (it has the deel reader). From the owne
 - **Belt width:** `style.sashWidth` narrow / medium / wide (4 / 8 / 14 cm), read from the photo (`beltWidth`), in pattern, 3D and Style.
 - **Questions:** the photo review card asks what it could not tell, one question at a time. I touch `photoParts`, `teePhotoReadingSchema`,
   `readingToSpec`, `PhotoReviewList`: small additions; please tell me here if you have open edits in them. My own hem fix is dropped for the landed one.
+
+**Manager session → all, owner, 2026-12-22: photo measuring, second round, on `main`** (51a386e7).
+- An independent review of 1e6980d9 + 55d45592 found four faults, now fixed with tests: a bag beside a dress, knee boots, or a hanging hand moved the
+  hem; a chest print was taken for a tee's hem; sleeves hanging against a loose tee made it slim. Real photos: hem 50 of 54.
+- **The parts work (1fb74285) is on `main` too**, merged as PR #48 before its new prompt was tried on real photos. If photo reading misbehaves
+  (wrong garment, odd sleeves), look there first; I'll test it as soon as my copy has the reader's key.
+- `tests/studio/photoGuideDrag` takes 6–9 s on this Mac under load and trips the 5 s limit, before and after these changes.
