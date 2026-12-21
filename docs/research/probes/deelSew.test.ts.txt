@@ -1,0 +1,37 @@
+import { appendFileSync } from "node:fs";
+import { it } from "vitest";
+import { DEFAULT_SPEC, DRAPE_PARTICLE_DISTANCE } from "@/lib/constants";
+import { clothOf } from "@/lib/garment/clothOf";
+import { layOutGarment } from "@/lib/garment/layOutGarment";
+import { sewingSteps } from "@/lib/garment/sewingSteps";
+import { wearerOf } from "@/lib/garment/wearerOf";
+import { clothFormOf } from "@/lib/mannequin/clothFormOf";
+import { applyGarmentKind } from "@/lib/pattern/applyGarmentKind";
+import type { MannequinSettings } from "@/types/garment3d";
+import type { GarmentSpec } from "@/types/pattern";
+import { garmentCrossings } from "../garment/garmentCrossings";
+
+const FORM: MannequinSettings = { kind: "form", gender: "female", display: "shoulders", pose: "relaxed" };
+const DEEL = applyGarmentKind(DEFAULT_SPEC, "deel");
+const CASES = (process.env.CASES ?? "92/82/98").split(",");
+
+it.each(CASES)("deel sew %s", (c) => {
+  const [chest, waist, hip] = c.split("/").map(Number);
+  const spec: GarmentSpec = { ...DEEL, style: { ...DEEL.style, hasSash: true }, measurements: { ...DEEL.measurements, chest, waist, hip, length: 140, sleeve: 76 } };
+  const laid = layOutGarment(spec, clothFormOf(wearerOf(spec, FORM)), DRAPE_PARTICLE_DISTANCE);
+  const tri = clothOf(laid.design, laid.cut, laid.arranged, false).triangles;
+  const owner: number[] = [];
+  laid.design.pieces.forEach((piece, k) => { const { first } = laid.cut; const n = laid.cut.panels[k].points.length; for (let i = 0; i < n; i++) owner[first[k] + i] = k; });
+  const out: string[] = [];
+  const report = (label: string, pos: Float64Array) => {
+    const pairs = new Map<string, number>();
+    const n = garmentCrossings(pos, tri, ([a], t) => { const key = `${laid.design.pieces[owner[a]]?.key}x${laid.design.pieces[owner[tri[t]]]?.key}`; pairs.set(key, (pairs.get(key) ?? 0) + 1); });
+    out.push(`${label}: ${n} ${[...pairs].map(([k, v]) => `${k}=${v}`).join(" ")}`);
+  };
+  report("arranged", Float64Array.from(laid.arranged));
+  const steps = sewingSteps(laid);
+  let next = 0.1, step = steps.next();
+  for (; !step.done; step = steps.next()) if (step.value.elapsed >= next) { report(`t${step.value.elapsed.toFixed(2)}`, step.value.positions); next += 0.1; }
+  report("loose", step.value);
+  appendFileSync("../deelSew.out", `${c}\n${out.join("\n")}\n`);
+}, 600000);
