@@ -37,8 +37,8 @@ npx playwright install chromium          # shots, e2e and the photo eval drive a
 | `p2-2-backzip-handoff` (also `p2-2-backzip-wip`, older) | Terminal C | P2.2: centre-back zip when a woven neck is smaller than the head; built, its fingerprint was running | fingerprint identical → rebase → land |
 | `deel-p1` | Terminal C | P1 deel from a photo: kind, reader fields, 2D, 3D for jersey/poplin/linen/denim/wool (silk 44 and satin 123 crossings), tests | `tests/drape/deelDrape` + fingerprint → land |
 | `hood-wip` | Terminal 2 | the hood (D-58): Style ▸ Collar ▸ Hood, reader, draft and drape tests | fingerprint (non-hood identical) → land |
-| `p21-dress-sleeves-wip` | Terminal 1's agent | P2.1 sleeves on the dress (D-57): draft, 3D, Style panel, steps, reader; one test file was mid-edit (snapshot) | finish `tests/garment/dressSleeves.test.ts`, drape check + fingerprint → land |
-| `e0-eval` | Terminal 1's agent | E0 eval baseline (on clo-workflow already: 37 of 55 read, gate in) | read the last 18, then the after-run on the tip (see 4) |
+| `p21-dress-sleeves-handoff` (newest; `-wip` is an earlier snapshot) | Terminal 1's agent (stopped at the usage limit) | P2.1 sleeves on the dress (D-57): draft, 3D, Style panel, steps, reader, `tests/garment/dressSleeves.test.ts` | drape check + fingerprint → land |
+| `e0-eval`, `e0-eval-handoff` | Terminal 1's agent (stopped) | E0 done: baseline and after-run are on clo-workflow (4ec2569) | nothing |
 | `j1-help-handoff`, `photo-fix-handoff` | old clones | stale (808 / 348 commits behind); kept only in case | nothing unless the owner asks |
 
 Terminal D (raglan, bishop, cuffs, pairwise test) and Terminal 5 (3D health check) had everything pushed. Terminal D's next:
@@ -59,8 +59,10 @@ MAE 7.6 cm (tee 2.9, dress 3.9, skirt 11.8, trousers 15.4), sleeve 1.4 cm, ~15 s
 | Skirt / trouser length from the waistband's top | a6b63ed | skirts 11.8 → 1.8 cm, trousers 15.4 → 4.3 cm |
 | Eval scores a tee's neckline against the crew it was drawn with | 1fc04c5 | |
 
-**First job on the new Mac:** the E0 after-run: `npm run eval:photos` on all 55 renders on the tip (fresh, no `RESUME`), then
-`npm run eval:gate -- evals/results/<date>.json`, and post before / after per field and kind in `lanes-talk.md`.
+**E0 after-run, done (4ec2569, all 55 renders on the tip):** kind 98 → 100 %, fit 55 → 76 %, neckline 41 → 77 %, print 98 %,
+fabric 32 → 28 %; length MAE skirts 11.8 → 1.8 cm, trousers 15.4 → 4.2, tees 4.1, dresses 3.3; sleeve 4.7 cm. `eval:gate`
+fails on fabric alone (2 of 55 photos, no change touched it): owner decides whether to re-run for noise.
+**First jobs on the new Mac:** land the four branches in 3 (each needs its drape check); then fit for skirts and trousers.
 
 Known gaps: fit for skirts and trousers (no width check yet); dress boat / scoop necklines look like crew in 3D (ALD
 defaults, `OPEN_NECK`, pattern maker to decide); one pair of trousers reads its hem at the knee; fabric stays a guess
