@@ -9,9 +9,12 @@ import { photoRegions } from "./photoRegions";
 import { scanHemY } from "./scanHemY";
 import { scanSleeveEnd } from "./scanSleeveEnd";
 import { segmentClothes } from "./segmentClothes";
+import { topHemY } from "./topHemY";
 
 /** Long edge (px) the photo is shrunk to before it is scanned: a few millimetres on the body, and quick. */
 const SAMPLE_PX = 480;
+/** Where a top's mask is first followed: this share of the way from the shoulders to the hip joints. */
+const CHEST = 0.3;
 const NOTHING: PhotoScan = { hemY: null, sleeveAt: null };
 
 /**
@@ -35,7 +38,13 @@ export async function scanPhoto(photo: Blob, pose: PhotoPose, kind: GarmentKind)
     const mask = await segmentClothes(pixels);
     const swatch = mask ? null : garmentSwatch(pixels, regions.band);
     if (!mask && !swatch) return NOTHING;
-    const hems = regions.columns.map((column) => (mask ? maskHemY(mask, column) : scanHemY(pixels, column, swatch!)));
+    const wearer = kind === "pants" ? undefined : { pose: sampled, isOnePiece: kind !== "tee" };
+    // A crop top may end above where the colour is sampled: the mask is followed from the chest.
+    const chestY = Math.round((sampled.shoulderL.y + sampled.shoulderR.y) / 2 * (1 - CHEST) + (sampled.hipL.y + sampled.hipR.y) / 2 * CHEST);
+    const ends = regions.columns.map((column) => (mask ? maskHemY(mask, kind === "tee" ? { ...column, top: chestY } : column, wearer) : scanHemY(pixels, column, swatch!)));
+    // The mask runs on from a top into the trousers or skirt under it: there the hem is where the colour changes (`topHemY`).
+    const splitY = mask && kind === "tee" ? topHemY(pixels, mask, sampled) : null;
+    const hems = splitY === null ? ends : ends.map((end) => Math.min(end, splitY));
     const sleeveAt = !hasSleeves ? null : mask ? maskSleeveEnd(mask, sampled) : scanSleeveEnd(pixels, sampled, swatch!);
     const hemY = hems.reduce((sum, y) => sum + y, 0) / hems.length;
     const topY = mask && (kind === "skirt" || kind === "pants") ? maskTopY(mask, sampled) : null;

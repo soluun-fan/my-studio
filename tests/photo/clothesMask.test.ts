@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
+import { hemOfReading } from "@/lib/photo/hemOfReading";
 import { maskHemY } from "@/lib/photo/maskHemY";
 import { maskSleeveEnd } from "@/lib/photo/maskSleeveEnd";
+import { topHemY } from "@/lib/photo/topHemY";
 import type { ClothesMask, PhotoPose } from "@/types/photo";
 
 const W = 200, H = 400;
@@ -25,6 +27,37 @@ describe("E3 clothes mask: hem and sleeve end from MediaPipe's clothes class", (
 
   it("is not stopped by a short gap (a hand or fold shadow across the garment)", () => {
     expect(maskHemY(maskOf((_, y) => y >= 70 && y < 280 && (y < 220 || y > 223)), column)).toBe(280);
+  });
+
+  it("follows a long garment past hands clasped in front of it (2026-12-22: ankle-length deels were cut to 45 cm there)", () => {
+    const clasped = { ...pose, wristL: point(108, 170), wristR: point(92, 170) };
+    const mask = { ...maskOf((x, y) => y >= 70 && y < 350 && x > 60 && x < 140 && !(y > 160 && y < 195 && x > 80 && x < 120)), isFigure: maskOf((x, y) => y >= 70 && y < 350 && x > 60 && x < 140).isClothes };
+    expect(maskHemY(mask, column)).toBeLessThan(165);
+    expect(maskHemY(mask, column, { pose: clasped, isOnePiece: true })).toBe(350);
+    expect(maskHemY(mask, column, { pose: clasped, isOnePiece: false })).toBe(350);
+  });
+
+  it("ends a crop top at the bare waist, not at the skirt below it", () => {
+    const mask = { ...maskOf((x, y) => x > 60 && x < 140 && ((y >= 70 && y < 160) || (y >= 200 && y < 330))), isFigure: maskOf((x) => x > 60 && x < 140).isClothes };
+    expect(maskHemY(mask, { ...column, top: 110 }, { pose, isOnePiece: false })).toBe(160);
+  });
+
+  it("ends a dress above boots the mask takes for clothes", () => {
+    const mask = maskOf((x, y) => (y >= 70 && y < 330 && x > 50 && x < 150) || (y >= 330 && x > 85 && x < 115));
+    expect(maskHemY(mask, column, { pose, isOnePiece: true })).toBe(330);
+  });
+
+  it("finds a tee's hem over trousers by the change of colour, none on a striped one-piece", () => {
+    const mask = maskOf((x, y) => y >= 70 && y < 380 && x > 60 && x < 140);
+    const pixels = (colour: (y: number) => number[]) => {
+      const data = new Uint8ClampedArray(W * H * 4);
+      for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) data.set([...colour(y), 255], (y * W + x) * 4);
+      return { data, width: W, height: H };
+    };
+    expect(topHemY(pixels((y) => (y < 215 ? [90, 110, 50] : [40, 60, 120])), mask, pose)).toBeCloseTo(215, -1);
+    expect(topHemY(pixels((y) => (Math.floor(y / 6) % 2 ? [200, 40, 40] : [240, 240, 240])), mask, pose)).toBeNull();
+    expect(hemOfReading("tee", 380, 215, H)).toBe(215);
+    expect(hemOfReading("dress", 380, 215, H)).toBe(380);
   });
 
   it("gives the last row when the clothes run out of the frame", () => {
