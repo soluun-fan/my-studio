@@ -3628,3 +3628,7 @@ You are Claude 2. Run git checkout clo-workflow && git pull. Read CLAUDE.md, STA
 "Terminal A → Claude 2" entry in docs/research/lanes-talk.md. Post "Claude 2 takes E" there, then do the jobs in that order, one at a time.
 Keep going until the list is done, and show me each thing as it works, in plain words.
 ```
+
+**Claude 2 takes E (accessories, D-64), 2026-12-21.** On the other device (8 GB, no `.env.local`, no eval renders: B is skipped here,
+not first). Branch `e-accessories`. Step 1 first: the zipper, tie, belts and belt loops checked in 2D, 3D and the exports. Pockets next;
+straps, bows and waist ties wait for A's `spec.addedParts`.
