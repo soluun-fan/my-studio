@@ -12,7 +12,7 @@ import { garmentKind } from "./garmentKind";
  * sleeve on the wearer's figure.
  */
 export function studioSpecHref(
-  spec: GarmentSpec, look?: PhotoLook, hasPhoto = false, details: readonly UndraftedDetail[] = [], measures: Pick<PhotoMeasures, "hem" | "sleeveAt"> | null = null,
+  spec: GarmentSpec, look?: PhotoLook, hasPhoto = false, details: readonly UndraftedDetail[] = [], measures: Pick<PhotoMeasures, "hem" | "sleeveAt" | "top"> | null = null,
 ): string {
   const garment = garmentKind(spec);
   const params = new URLSearchParams({ garment });
@@ -47,6 +47,10 @@ export function studioSpecHref(
   if (hem) {
     params.set("hemRung", hem.isFloor ? "floor" : hem.rung);
     params.set("hemShare", hem.share.toFixed(3));
+  }
+  if (measures?.top && !measures.top.isFloor) {
+    params.set("topRung", measures.top.rung);
+    params.set("topShare", measures.top.share.toFixed(3));
   }
   if (typeof measures?.sleeveAt === "number") params.set("sleeveAt", measures.sleeveAt.toFixed(3));
   return `/studio?${params.toString()}`;

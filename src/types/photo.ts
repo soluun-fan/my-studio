@@ -18,7 +18,8 @@ export type HemPosition = { rung: LadderRung; share: number; isFloor?: true };
 export type QualityReason = "not_worn" | "not_front" | "unseen_body" | "leaning" | "turned" | "hem_cut_off" | "hem_unseen";
 
 /** What the photo says about lengths, before the wearer's body turns it into centimetres. */
-export type PhotoMeasures = { hem: HemPosition | null; sleeveAt: number | null; quality: QualityReason | null; fit?: import("./style").Fit | null };
+/** `top`: where a skirt's or trousers' waistband top lies on the body, when the photo shows it (they sit low or high, not always at the waist). */
+export type PhotoMeasures = { hem: HemPosition | null; sleeveAt: number | null; quality: QualityReason | null; fit?: import("./style").Fit | null; top?: HemPosition | null };
 
 /** A picture's pixels (RGBA rows), as a canvas gives them. */
 export type Pixels = { data: Uint8ClampedArray; width: number; height: number };
@@ -36,7 +37,7 @@ export type Swatch = { reference: Chroma; tolerance: number };
  * What a photo's pixels show, in its pixels: the hem's height and where the sleeve ends on the arm (0 shoulder, 1 elbow, 2 wrist);
  * with the clothes mask also `fitWidth`, the garment's width across the waist over the shoulders' (`maskFitWidth`).
  */
-export type PhotoScan = { hemY: number | null; sleeveAt: number | null; fitWidth?: number | null };
+export type PhotoScan = { hemY: number | null; sleeveAt: number | null; fitWidth?: number | null; topY?: number | null };
 
 /** A point on a photo as shares (0–1) of its width and height, so it holds at any size the photo is shown. */
 export type PhotoShare = { x: number; y: number };

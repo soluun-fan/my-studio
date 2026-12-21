@@ -38,7 +38,7 @@ export async function readPhotoToStudio(picture: Blob, signal: AbortSignal): Pro
   // The hem is followed from a clothes mask or the garment's colour; the AI's box, whose edges a small model places loosely, is the fallback.
   const scan = found && (await scanPhoto(picture, found.pose, readKind));
   const hemY = found && scan ? (scan.hemY ?? (reading.garmentBox.bottom / 1000) * found.height) : null;
-  const seen = found && scan && photoMeasures(found.pose, hemY, scan.sleeveAt, found.height);
+  const seen = found && scan && photoMeasures(found.pose, hemY, scan.sleeveAt, found.height, scan.topY ?? null);
   // Where the hem and sleeves lie on the body overrule the reader's kind when they clearly disagree (a long tee read as a dress).
   const kind = seen ? kindFromPhoto(readKind, seen.hem, seen.sleeveAt) : readKind;
   const read = kind === readKind ? readingToSpec(reading, DEFAULT_SPEC) : readingToSpec({ ...reading, garment: kind }, DEFAULT_SPEC);
