@@ -1,3 +1,4 @@
+import { writeFileSync } from "node:fs";
 import { drapeOn } from "@/lib/garment/drapeOn";
 import { requestWearer } from "@/lib/garment/requestWearer";
 import type { FabricId } from "@/types/fabric";
@@ -26,5 +27,7 @@ export function drapedWithParts(spec: GarmentSpec, fabric: FabricId = "jersey", 
     const ids = [...new Set(parts.map(({ pieceId }) => pieceId))].filter((id) => id.startsWith("part-"));
     process.stderr.write(`${JSON.stringify({ parts: spec.addedParts?.map((part) => (part.kind === "edge" ? [part.on, part.depth, part.gather, part.flare] : [part.on, part.width])), kind: spec.kind, fabric, crossings, stretch: +stretch.toFixed(3), points: state.positions.length / 3, seconds: Math.round((Date.now() - started) / 1000), heights: ids.map((id) => { const { low, middle, high } = heights(id); return [id, low, middle, high].map((v) => (typeof v === "number" ? +v.toFixed(2) : v)); }) })}\n`);
   }
+  // For a look at it without the app: the pieces' triangles, one file per garment.
+  if (process.env.PARTS_DUMP) writeFileSync(`${process.env.PARTS_DUMP}/${spec.kind}-${spec.addedParts?.map((part) => `${part.on}${part.depth}`).join("-")}.json`, JSON.stringify(parts.map(({ pieceId, position, index }) => ({ pieceId, position: position.map((v) => +v.toFixed(4)), index }))));
   return { parts, crossings, heights, stretch, isFinite };
 }
