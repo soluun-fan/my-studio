@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import type { Dictionary } from "@/types/i18n";
 import type { DraftedPattern, GarmentKind } from "@/types/pattern";
 import { patternDxf } from "@/lib/dxf/patternDxf";
+import { reportActivity } from "@/lib/activity/reportActivity";
 import { downloadFile } from "@/lib/projects/downloadFile";
 import { downloadSvg } from "./downloadSvg";
 import { garmentFileName } from "./garmentFileName";
@@ -18,6 +19,9 @@ export function usePatternExport(pattern: DraftedPattern, kind: GarmentKind, nam
   const [message, setMessageState] = useState<ExportMessageKey | null>(null);
   const hideTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
+  // A pattern file the member took away (SVG, DXF or the A4 print), counted for the admin's analytics.
+  const countDownload = () => reportActivity("pattern_download").catch(() => undefined);
+
   const setMessage = (key: ExportMessageKey) => {
     setMessageState(key);
     if (hideTimer.current) clearTimeout(hideTimer.current);
@@ -29,6 +33,7 @@ export function usePatternExport(pattern: DraftedPattern, kind: GarmentKind, nam
     try {
       downloadSvg(svgRef.current, garmentFileName(name, "svg"));
       setMessage("svgDone");
+      countDownload();
     } catch {
       setMessage("svgError");
     }
@@ -36,11 +41,16 @@ export function usePatternExport(pattern: DraftedPattern, kind: GarmentKind, nam
 
   const savePdf = () => {
     if (!svgRef.current) return;
-    setMessage(exportTiledPdf(svgRef.current, printText) ? "printOpened" : "printBlocked");
+    const isOpened = exportTiledPdf(svgRef.current, printText);
+    setMessage(isOpened ? "printOpened" : "printBlocked");
+    if (isOpened) countDownload();
   };
 
   // The pattern as the canvas shows it (hand edits and drawn pieces included), in mm for CAD programs (plan I3).
-  const saveDxf = () => downloadFile(patternDxf(pattern, kind), garmentFileName(name, "dxf"), "application/dxf");
+  const saveDxf = () => {
+    downloadFile(patternDxf(pattern, kind), garmentFileName(name, "dxf"), "application/dxf");
+    countDownload();
+  };
 
   return { svgRef, message, saveSvg, savePdf, saveDxf };
 }
