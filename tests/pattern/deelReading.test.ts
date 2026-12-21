@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 import { readSpecParams } from "@/app/(main)/studio/_features/readSpecParams";
 import { specSchema } from "@/app/(main)/studio/_features/specSchema";
 import { teePhotoReadingSchema } from "@/lib/ai/schema/teePhotoReadingSchema";
+import { readingToLook } from "@/lib/cloth/readingToLook";
+import { DEEL_DRAPE_FABRICS } from "@/lib/deel/deelDrapeFabrics";
 import { DEFAULT_SPEC } from "@/lib/constants";
 import { applyGarmentKind } from "@/lib/pattern/applyGarmentKind";
 import { draftPattern } from "@/lib/pattern/draftPattern";
@@ -76,5 +78,16 @@ describe("belt width from the photo (D-70)", () => {
     const belt = (details: TeePhotoReading["details"]) => photoReview({ ...GREEN_DEEL, details }, "deel", null).items.find(({ field }) => field === "belt");
     expect(belt([])).toEqual({ field: "belt", confidence: "low", note: "guessed" });
     expect(belt(["belt"])?.confidence).toBe("high");
+  });
+
+  it("always asks how wide a broad belt is", () => {
+    const items = photoReview({ ...GREEN_DEEL, beltWidth: seen("wide") }, "deel", null).items;
+    expect(items.find(({ field }) => field === "belt")).toEqual({ field: "belt", confidence: "low", note: "estimated" });
+  });
+
+  it("is opened in a cloth a deel drapes in, whatever the cloth looked like", () => {
+    const twill = { ...GREEN_DEEL, fabric: seen("silk" as const), clothDrape: seen("soft" as const), clothSheen: seen("soft" as const), clothSurface: seen("twill" as const) };
+    expect(DEEL_DRAPE_FABRICS).toContain(readingToLook(twill, null).fabric);
+    expect(readingToLook({ ...twill, garment: "dress" }, null).fabric).toBe("suiting");
   });
 });

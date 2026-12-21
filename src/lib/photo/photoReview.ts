@@ -19,9 +19,10 @@ export function photoReview(reading: TeePhotoReading, kind: GarmentKind, measure
   const sleeve: PhotoReviewItem[] = !hasSleeve ? [] : typeof measures?.sleeveAt === "number" ? [{ field: "sleeve", ...MEASURED }] : [seen("sleeve", reading.sleeve)];
   const neckline = kind === "tee" || kind === "dress" ? [seen("neckline", reading.neckline)] : [];
   const skirt = kind === "dress" ? [seen("skirt", reading.skirtShape)] : [];
-  // A deel is nearly always worn with a sash, so one not seen is asked about; a dress is asked only how wide the belt seen is.
+  // A deel is nearly always worn with a sash, so one not seen is asked about; a dress only about a belt seen. A broad belt's
+  // width is always asked: the reader called two of three 8 cm sashes wide (2026-12-22).
   const hasBelt = (kind === "dress" || kind === "deel") && reading.details.includes("belt");
-  const belt: PhotoReviewItem[] = hasBelt ? [seen("belt", reading.beltWidth)] : kind === "deel" ? [{ field: "belt", confidence: "low", note: "guessed" }] : [];
+  const belt: PhotoReviewItem[] = hasBelt ? [reading.beltWidth.value === "narrow" ? seen("belt", reading.beltWidth) : { field: "belt", confidence: "low", note: "estimated" }] : kind === "deel" ? [{ field: "belt", confidence: "low", note: "guessed" }] : [];
   const length: PhotoReviewItem = measures?.hem ? { field: "length", ...MEASURED } : seen("length", reading.lengthClass, "estimated");
   const fit: PhotoReviewItem = measures?.fit ? { field: "fit", ...MEASURED } : seen("fit", reading.fit);
   return {
