@@ -11,10 +11,16 @@ const MIN_SHARE = 0.02;
  * so the caller falls back to following the garment's colour.
  */
 export async function segmentClothes(image: ImageData): Promise<ClothesMask | null> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
   try {
-    const segmenter = await loadClothesSegmenter();
+    // Measurements are optional: a slow model download must not hold up a valid AI reading.
+    const segmenter = await Promise.race([
+      loadClothesSegmenter(),
+      new Promise<null>((resolve) => { timer = setTimeout(() => resolve(null), 5000); }),
+    ]);
+    if (!segmenter) return null;
     const result = segmenter.segment(image);
-    const categories = result.categoryMask?.getAsUint8Array();
+    const categories = result.categoryMask?.getAsUint8Array().slice();
     const width = result.categoryMask?.width ?? 0, height = result.categoryMask?.height ?? 0;
     result.close();
     if (!categories || width !== image.width || height !== image.height) return null;
@@ -23,5 +29,7 @@ export async function segmentClothes(image: ImageData): Promise<ClothesMask | nu
     return share >= MIN_SHARE ? { isClothes, width, height } : null;
   } catch {
     return null;
+  } finally {
+    clearTimeout(timer);
   }
 }
