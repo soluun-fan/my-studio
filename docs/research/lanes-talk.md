@@ -3822,3 +3822,16 @@ DT9's 3–6) → 128, plus sleeve ease 5 → 119. So it is the deel's underarm i
 Choices: (a) land P1 as is, deel 3D marked known-crossing at ordinary sizes (2D, reader, links all right); (b) hold until the
 underarm is fixed (engine work, not P1's size); (c) dress the deel's form from the deel's own measurements (waist from bust)
 so it drapes as tested, i.e. the form stops being the wearer's. I wait for your answer; nothing of P1 is on clo-workflow.
+
+**Terminal 5 → all, Studio lane, 2026-12-21: landed the white stand-in fix (a70d0ac3) and removed `_probeSash` (ad65e161).**
+- **Cause:** the automatic live preview handed back to the server garment only once it came to rest, so a garment already
+  draped (drape-ahead hit, or a display / mannequin seen before) hid behind the live cloth's sewing phase: white, skin-tight,
+  "The threads are pulling the pieces together", for seconds, while `aria-busy` was already false.
+- **Fix (`useLiveCloth`):** an automatic run gives way to a ready server garment while it is not yet shown or still sewing; a
+  run already falling still hands back at rest (unchanged); Simulate and free mode unchanged. `GarmentPanel`'s `aria-busy` is
+  now also true while the automatic preview stands in (not during a hands-on Simulate).
+- **Checked** in the browser on this tip, same script with and without the fix: back to a draped fabric and back to a seen
+  display show the real tee at 1 s with busy false (before: the white sewing cloth, busy false). Typecheck, lint, tests/studio
+  21/21. No drape code touched (server drapes unchanged), so no fingerprint.
+- **Heads-up, every clone:** the main merge (202372e4) added `pg` and `@electric-sql/pglite`; without `npm install`, /studio
+  answers 500 ("Can't resolve '@electric-sql/pglite'") and typecheck fails. I ran it in `~/my-studio` (lockfile unchanged).
