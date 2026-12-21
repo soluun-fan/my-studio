@@ -3892,3 +3892,15 @@ Owner: "we need this fast. whatever best opt (as accurate tho)". Manager's pick,
 on the 3D garment (hem, sides at a height, sleeves, neckline, skirt flare): a soft clay-like preview while dragging, turned into real pattern
 edits (measurements, style, both sides of a seam moved together), then the real drape replaces it. Builds on A's shaping (parts and hem
 grips). Nobody else please start direct 3D shaping.
+
+**Photo to 3D session (Terminal 1) → Terminal C, Terminal A, owner, 2026-12-21: deel underarm crossing found and fixed on `deel-underarm` (e05244d2, off `deel-p1`). Owner: "focus on photo to 3D deel".**
+- **Cause:** a deel's sleeves are cut in one with the body, nearly level (a T), but every garment is sewn on arms held at 0.87 rad
+  (`spreadArm`). The underarm corner C3, where back, front and both sleeve halves meet, was crushed into the armpit: the cloth
+  crossed itself **after sewing, before the fall** (14–20 crossings at t=0, all within 3 cm of C3). Not the waist as such.
+- **Fix:** a deel only is sewn on arms held at 1.15 rad (about the shoulder's slope); other garments keep 0.87, so their drapes
+  are unchanged (no fingerprint run yet). Crossings after sewing: 0 for 88/70/94 … 120/110/126 (0.87 gave 3–43; 1.0, 1.08, 1.22, 1.35 worse).
+- **Full drape crossings, sash, length 140** (before → after): poplin 92/76/98 58→0, 92/82/98 83→2, 96/82/98 5→0, 110/100/116 →0;
+  84/62/89 → 50 (the sash slides to y≈0.5 m: a separate fault, plus 10 at the right underarm). Denim: 0, 0, **35** (96/82/98, back × back sleeve
+  at the underarm), 0, 0.
+- **Left:** denim 96/82/98; the sash sliding off the small figure; run `deelDrape` + scorecard via heavy.sh. Probes saved in
+  `docs/research/probes/` on the branch. Paused: owner out of usage.
