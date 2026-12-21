@@ -12,7 +12,7 @@ import { settleDressedOver } from "./settleDressedOver";
 
 // Belt types (owner, 2026-12-17): the same tee with a leather, a suede, a webbing and an elastic belt, each a ring closed round the waist.
 // Each sits at the waist outside the tee. The elastic is cut snug (no ease, 80 % across its grain): at 90 % with 2 cm ease it slid
-// 12 cm to the hips. A soft sash slides 18 cm, and snug it crosses the tee unless cut thick from jersey: parked until it can be tied. A belt is dressed
+// 12 cm to the hips. A soft sash slid 18 cm until cloth gripped the cloth under it (D-63, `sashStays.test.ts`). A belt is dressed
 // last (`FreePiece.dressedLast`): sewn together with the tee, the ring closed across the back through it (leather, 143 crossings).
 const MANNEQUIN = { kind: "form", gender: "female", display: "torso", pose: "relaxed" } as const;
 const AT = { x: 200, y: 10 };

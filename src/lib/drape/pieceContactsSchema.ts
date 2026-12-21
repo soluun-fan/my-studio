@@ -17,6 +17,7 @@ export const pieceContactsSchema = z.record(
     weftPct: z.number().min(80).max(120).optional(), warpPct: z.number().min(80).max(120).optional(),
     state: z.enum(["frozen", "off", "solid"]).optional(), pressurePa: z.number().min(0).max(50).optional(), strengthen: z.number().min(1).max(20).optional(),
     glue: z.array(clothPieceIdSchema).max(8).optional(),
+    grip: z.literal(true).optional(),
     tacks: z.array(z.object({ at: point, cut, to: tackTo, strength: z.number().min(0.05).max(1) })).max(64).optional(),
     steam: z.array(z.object({ at: point, radius: z.number().min(1).max(50), percent: z.number().min(80).max(120), hardness: z.number().min(0).max(1) })).max(16).optional(),
     elastic: z.array(z.object({ edge: z.string().min(1).max(40), ratio: z.number().min(0.4).max(1), strength: z.number().min(0.05).max(1) })).max(8).optional(),

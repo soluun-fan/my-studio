@@ -57,6 +57,8 @@ export function createDrapeState(mesh: DrapeMesh, fabric: FabricPreset, threads?
   const clothLayers = (mesh.contactLayers || over) ? {
     layer: Int8Array.from({ length: count }, (_, v) => (v < own ? (mesh.contactLayers?.layer[v] ?? 0) + over : 0)),
     extra: Float64Array.from({ length: count }, (_, v) => mesh.contactLayers?.extra[v] ?? 0),
+    // Pieces that grip the cloth under them (D-63); worn cloth never does.
+    ...(mesh.contactLayers?.grips ? { grips: Uint8Array.from({ length: count }, (_, v) => (v < own ? mesh.contactLayers!.grips![v] ?? 0 : 0)) } : {}),
   } : undefined;
   const reach = CONTACT_REACH + 2 * (clothLayers ? clothLayers.extra.reduce((most, value) => Math.max(most, value), 0) : 0);
   const contact = {

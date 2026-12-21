@@ -35,7 +35,7 @@ export function withBelt(spec: GarmentSpec, type: BeltType, at: Point, name: str
     a: [{ piece: id, from: { segment: 1, at: 0 }, to: { segment: 1, at: 1 } }],
     b: [{ piece: id, from: { segment: 3, at: 1 }, to: { segment: 3, at: 0 }, isBackwards: true }],
   };
-  const contact: PieceContact = { layer: 1, strengthen: making.strengthen, thicknessMm: making.thicknessMm, ...(making.stretched ? { weftPct: making.stretched * 100 } : {}) };
+  const contact: PieceContact = { layer: 1, strengthen: making.strengthen, thicknessMm: making.thicknessMm, ...(making.stretched ? { weftPct: making.stretched * 100 } : {}), ...(making.grips ? { grip: true as const } : {}) };
   return {
     spec: { ...spec, freePieces: [...drawn, strap], arrangement: { ...spec.arrangement, [id]: "trunk.front.waist" }, seams: { added: [...added, ring], removed: spec.seams?.removed ?? [] } },
     piece: id, contact, fabric: making.fabric, hex: making.hex,

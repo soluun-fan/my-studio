@@ -1,4 +1,5 @@
 import type { DrapeState } from "@/types/drape";
+import { rubOnWorn } from "./rubOnWorn";
 
 /** A point already this far through another part of the cloth is left alone: snapping it across would tangle more. */
 const DEEPEST = 0.012;
@@ -16,8 +17,9 @@ const LAYER_DEEPEST = 0.03;
  * away from the body), wherever it was; crossed through, it alone is put back, so the lower layer stays. Extra thickness widens
  * the distance by both pieces' own.
  */
-export function collidePoints({ positions: p, previous: q, inverseMass: w, contact }: DrapeState) {
-  const { distance, tangled, touched, near, triangles, layers } = contact;
+export function collidePoints(state: DrapeState) {
+  const { positions: p, previous: q, inverseMass: w, contact } = state;
+  const { distance, tangled, touched, near, triangles, layers, own } = contact;
   for (let pair = 0; pair < near.pointCount; pair += 2) {
     const v = near.points[pair], t = near.points[pair + 1], i = v * 3, wv = w[v];
     const ia = triangles[t], ib = triangles[t + 1], ic = triangles[t + 2];
@@ -55,5 +57,7 @@ export function collidePoints({ positions: p, previous: q, inverseMass: w, conta
     p[i] += nx * wv * lambda; p[i + 1] += ny * wv * lambda; p[i + 2] += nz * wv * lambda;
     const push = (j: number, share: number) => { p[j] -= nx * share; p[j + 1] -= ny * share; p[j + 2] -= nz * share; };
     push(a, w[ia] * ba * under * lambda); push(b, w[ib] * bb * under * lambda); push(c, w[ic] * bc * under * lambda);
+    // A piece that grips (D-63, a soft sash) holds on to cloth worn underneath (still, D12) as it would to the body.
+    if (layers?.grips?.[v] && ia >= own && ib >= own && ic >= own) rubOnWorn(state, v, side * nx, side * ny, side * nz, depth);
   }
 }
