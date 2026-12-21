@@ -47,7 +47,7 @@ export type Dimension = { from: Point; to: Point; kind: DimensionKind; value: nu
 
 /** Pattern pieces, shared by the 2D pattern and the 3D garment (both sleeves map to "sleeve"). */
 export type PieceId =
-  | "front" | "back" | "sleeve" | "neckband" | "skirtFront" | "skirtBack" | "pantsFront" | "pantsBack" | "waistband" | "sash" | "topBand" | "armholeBand" | "collar" | "collarStand" | "placket" | "pocket";
+  | "front" | "back" | "sleeve" | "neckband" | "skirtFront" | "skirtBack" | "pantsFront" | "pantsBack" | "waistband" | "sash" | "topBand" | "armholeBand" | "collar" | "collarStand" | "placket" | "pocket" | "hood";
 
 export type PieceDraft = {
   id: ClothPieceId;

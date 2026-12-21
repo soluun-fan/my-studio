@@ -18,12 +18,12 @@ const boundsOf = (piece: GarmentPiece) => {
   return { width: right - left, top, bottom };
 };
 
-/** An upright shell clear of the body between two heights and at least `around` metres round. */
-function uprightShell({ surface: { positions, parts } }: Mannequin, lowY: number, highY: number, around: number, air: number): Shell {
+/** An upright shell clear of the body between two heights and at least `around` metres round; clear of the head too with `withHead` (a hood, D-58). */
+function uprightShell({ surface: { positions, parts } }: Mannequin, lowY: number, highY: number, around: number, air: number, withHead = false): Shell {
   const xs: number[] = [], zs: number[] = [];
   parts.forEach((part, v) => {
     const y = positions[v * 3 + 1];
-    if (y < lowY || y > highY || part.startsWith("arm") || part === "head") return;
+    if (y < lowY || y > highY || part.startsWith("arm") || (part === "head" && !withHead)) return;
     xs.push(Math.abs(positions[v * 3]));
     zs.push(positions[v * 3 + 2]);
   });
@@ -52,7 +52,7 @@ export function shellsFor({ pieces }: GarmentDesign, mannequin: Mannequin): Shel
     const { round, y } = piece.placement;
     const { width, top, bottom } = boundsOf(piece);
     if (round === "trunk") return trunkShell!;
-    if (round === "ring") return uprightShell(mannequin, y - Math.max(bottom, top + 0.02), y - top, width + APART, AIR.ring);
+    if (round === "ring") return uprightShell(mannequin, y - Math.max(bottom, top + 0.02), y - top, width + APART, AIR.ring, piece.pieceId === "hood");
     const arm = mannequin.arms.find(({ side }) => side === (round === "armLeft" ? 1 : -1))!;
     // Pieces sharing an arm (front and back halves of a sleeve cut in one with the body) lie side by side round it.
     const aroundArm = pieces.filter((other) => other.placement.round === round).reduce((sum, other) => sum + boundsOf(other).width + APART, 0);

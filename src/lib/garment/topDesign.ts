@@ -11,6 +11,7 @@ import { patternPieceOf } from "./patternPieceOf";
 import { pieceEdges } from "./pieceEdges";
 import { chestPocket } from "./chestPocket";
 import { collarNeck } from "./collarNeck";
+import { hoodPieces } from "./hoodPieces";
 import { sashRing } from "./sashRing";
 import { sleevePieces } from "./sleevePieces";
 import { splitWaistEdge } from "./splitWaistEdge";
@@ -29,7 +30,7 @@ const TOP_BAND_GRIP = 0.85;
 /**
  * A tee or a sleeveless dress: front and back joined at the shoulders and sides, a rib neckband and, on a tee, two sleeves.
  * An off-the-shoulder dress has no shoulders, and a band round its top edge instead; a dress with a waist seam has its skirt
- * sewn on there (D-39) and may wear a sash over it (D-38). A collared tee has its collar and placket in place of the neckband (D-49); a pocket is sewn onto the front (D-55).
+ * sewn on there (D-39) and may wear a sash over it (D-38). A collared tee has its collar and placket in place of the neckband (D-49), a hooded one its hood (D-58); a pocket is sewn onto the front (D-55).
  * Each edge is named by the tag its drafted segment carries.
  */
 export function topDesign(spec: GarmentSpec, pattern: DraftedPattern, mannequin: Mannequin): GarmentDesign {
@@ -50,7 +51,8 @@ export function topDesign(spec: GarmentSpec, pattern: DraftedPattern, mannequin:
   const open = isOffShoulder ? "top" : "neck";
   const topEdgeY = isOffShoulder ? pieces[1].edges.find(({ name }) => name === "topLeft")!.points[0].y : 0;
   const length = pattern.neckbandLength / 100;
-  const band = spec.style.collar ? collarNeck(pieces, length, spec.style.collar, spec.style.closure) : bandPiece(
+  const { collar } = spec.style;
+  const band = collar === "hood" ? hoodPieces(pattern) : collar ? collarNeck(pieces, length, collar, spec.style.closure) : bandPiece(
     isOffShoulder
       ? { id: "topBand", length, height: TOP_BAND_CM / 100, y: VIEWER.neckY - topEdgeY, elasticLength: Math.min(length, (spec.measurements.chest / 100) * TOP_BAND_GRIP) }
       : { id: "neckband", length, height: NECKBAND_FINISHED_CM / 100, y: VIEWER.neckY },

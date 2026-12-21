@@ -7,13 +7,13 @@ import { placketStrips } from "./placketStrips";
 import { zipTapes } from "./zipTapes";
 
 /** Bends this many times stiffer than the fabric: a folded rib polo collar holds its roll, an interfaced stand stands. TODO(pattern-maker). */
-const STIFFER: Record<Collar, number> = { polo: 2, mandarin: 4, shirt: 4, henley: 1 };
+const STIFFER: Record<Exclude<Collar, "hood">, number> = { polo: 2, mandarin: 4, shirt: 4, henley: 1 };
 
 /**
  * A collared tee's neck (D-49 to D-53): the two placket strips (or a quarter zip's tapes) in the front's opening and the collar, `length` long (m), round the
  * neckline from the under strip's top at centre front, over the body's left and the back, to the over strip's.
  */
-export function collarNeck(pieces: GarmentPiece[], length: number, collar: Collar, closure?: Closure): { pieces: GarmentPiece[]; seams: GarmentSeam[] } {
+export function collarNeck(pieces: GarmentPiece[], length: number, collar: Exclude<Collar, "hood">, closure?: Closure): { pieces: GarmentPiece[]; seams: GarmentSeam[] } {
   const front = pieces.find(({ key }) => key === "front")!;
   const placket = closure === "zip" ? zipTapes(front) : placketStrips(front);
   const shape = {

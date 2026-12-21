@@ -51,6 +51,14 @@ export const sewingText = {
       title: "Set in the quarter zip",
       detail: "Cut the 1 × 18 cm opening at centre front and stay its corners. Sew each zip tape to its side of the opening with {sa}, the teeth meeting at centre front, and stitch the zip's foot across the bottom of the opening.",
     },
+    prepareHood: {
+      title: "Prepare and cut",
+      detail: "Wash the fabric first. {fold}. Put FRONT and BACK on the fold, cut the SLEEVE twice and the HOOD twice, the second a mirror image of the first. Snip the notches, no deeper than {sa}.",
+    },
+    hood: {
+      title: "Attach the hood",
+      detail: "Right sides together, sew the two HOOD pieces along the curved head seam with {sa}. Turn the front edge under twice and stitch it. Pin the hood's neck edge round the neckline, the head seam at centre back and its notches at the shoulder seams, the front edges meeting at centre front, and sew with {sa}. Neaten the seam with tape.",
+    },
     henleyBand: {
       title: "Attach the henley band",
       detail: "Fold the rib NECKBAND lengthways, match its ends to the middle of each placket strip and sew it round the neckline with {sa}, easing it in without stretching. Sew the buttons and buttonholes on the placket.",

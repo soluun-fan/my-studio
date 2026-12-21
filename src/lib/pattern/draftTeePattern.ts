@@ -7,6 +7,7 @@ import { draftNeckband } from "./draftNeckband";
 import { draftPlacket } from "./draftPlacket";
 import { draftPocket } from "./draftPocket";
 import { draftCollar } from "./draftCollar";
+import { draftHood } from "./draftHood";
 import { draftSleeve } from "./draftSleeve";
 import { finishPiece } from "./finishPiece";
 import { flattenOutline } from "./flattenOutline";
@@ -20,7 +21,7 @@ import { withPocketGuide } from "./withPocketGuide";
 
 /**
  * Drafts all pieces and lays them out on the canvas (cm): front, back and sleeve in a row, the neckband (or a collar and its
- * placket, and a chest pocket) under the sleeve. A collar sits on the crew neckline.
+ * placket, or a hood, and a chest pocket) under the sleeve. A collar or hood sits on the crew neckline.
  */
 export function draftTeePattern(spec: GarmentSpec): DraftedPattern {
   const block = calcBodiceBlock(spec);
@@ -32,10 +33,12 @@ export function draftTeePattern(spec: GarmentSpec): DraftedPattern {
   const sleeve = draftSleeve(block, spec);
   // Half pieces cut on the fold: the full neckline is twice front + back.
   const necklineLength = 2 * (necklineSeamLength(front) + necklineSeamLength(back));
-  const [neckband, ...extras] = (collar ? [...draftCollar(collar, necklineLength), ...(closure === "zip" ? [] : [draftPlacket()])] : [draftNeckband(necklineLength)])
-    .concat(hasPocket ? [draftPocket(front)] : [])
-    .map((draft) => finishPiece(draft, allowance));
-  const opened = collar ? withPlacketOpening(front, closure) : front;
+  // A hood (D-58) is sewn to the whole neckline, so it takes the neckband's place and needs no opening.
+  const isHood = collar === "hood";
+  const neckFinish = isHood ? [draftHood(necklineLength / 2, necklineSeamLength(back))]
+    : collar ? [...draftCollar(collar, necklineLength), ...(closure === "zip" ? [] : [draftPlacket()])] : [draftNeckband(necklineLength)];
+  const [neckband, ...extras] = neckFinish.concat(hasPocket ? [draftPocket(front)] : []).map((draft) => finishPiece(draft, allowance));
+  const opened = collar && !isHood ? withPlacketOpening(front, closure) : front;
 
   let cursorX = CANVAS_GAP_CM;
   let height = 0;
@@ -68,7 +71,7 @@ export function draftTeePattern(spec: GarmentSpec): DraftedPattern {
     sleeveCapLength: polylineLength(flattenOutline(sleeve.start, sleeve.outline.slice(0, 2)).points),
     ...(sleeveStyleOf(spec) === "puff" && { capGather: PUFF_SLEEVE.gather }),
     necklineLength,
-    neckbandLength: neckband.dimensions.find((dimension) => dimension.kind === "bandLength")?.value ?? 0,
+    neckbandLength: isHood ? necklineLength : neckband.dimensions.find((dimension) => dimension.kind === "bandLength")?.value ?? 0,
     seamMismatch: seamMismatch(front, back),
   };
 }

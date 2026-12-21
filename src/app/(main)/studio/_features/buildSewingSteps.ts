@@ -16,10 +16,10 @@ export function buildSewingSteps(spec: GarmentSpec, text: Dictionary["sewing"], 
 
   const steps = text.steps;
   return [
-    style.collar ? (style.closure === "zip" ? steps.prepareZip : steps.preparePolo) : steps.prepare,
+    style.collar === "hood" ? steps.prepareHood : style.collar ? (style.closure === "zip" ? steps.prepareZip : steps.preparePolo) : steps.prepare,
     ...(style.hasPocket ? [steps.pocket] : []),
     steps.shoulders,
-    ...(style.collar ? [style.closure === "zip" ? steps.zip : steps.placket, { polo: steps.poloCollar, mandarin: steps.mandarinCollar, shirt: steps.shirtCollar, henley: steps.henleyBand }[style.collar]] : [style.neckline === "vneck" ? steps.vneck : steps.crew]),
+    ...(style.collar === "hood" ? [steps.hood] : style.collar ? [style.closure === "zip" ? steps.zip : steps.placket, { polo: steps.poloCollar, mandarin: steps.mandarinCollar, shirt: steps.shirtCollar, henley: steps.henleyBand }[style.collar]] : [style.neckline === "vneck" ? steps.vneck : steps.crew]),
     { setIn: steps.sleeves, bell: steps.sleeves, puff: steps.sleevesPuff, dropShoulder: steps.sleevesDropped }[sleeveStyleOf(spec)],
     style.hasSideSlits ? steps.sidesSlit : steps.sides,
     measurements.sleeve >= 40 ? steps.sleeveHemLong : steps.sleeveHemShort,
