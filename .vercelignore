@@ -14,3 +14,4 @@
 .omc/
 .claude/settings.local.json
 .vercel
+/.data

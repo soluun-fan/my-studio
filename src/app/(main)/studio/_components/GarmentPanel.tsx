@@ -13,7 +13,7 @@ import { useDictionary } from "@/lib/i18n/useDictionary";
 import type { FitMap, FitReading, MannequinSettings } from "@/types/garment3d";
 import type { GarmentSpec } from "@/types/pattern";
 import { useCameraView } from "../_features/useCameraView";
-import { useStudioDrape } from "../_features/useStudioDrape";
+import { useStudioDrape } from "../_features/useStudioDrape"; import { usePhotoStep } from "@/lib/journey/usePhotoStep";
 import { useGarmentCommands } from "../_features/useGarmentCommands";
 import { useTapeMeasure } from "../_features/useTapeMeasure";
 import { useArrangement } from "../_features/useArrangement";
@@ -54,6 +54,7 @@ export default function GarmentPanel({ spec: design, dye, material, mannequin, s
   const isTop = garmentKind(spec) === "tee" && !construction && !outfit?.length;
   const under = useMemo(() => (isTop && underKind ? { spec: applyGarmentKind(spec, underKind), fabric: UNDER_GARMENTS[underKind].fabric } : undefined), [isTop, underKind, spec]);
   const { scene, isFitting, hasFailed, isTooLong, retry, worn, live, free } = useStudioDrape({ spec, fabric: material, mannequin, construction, under, tuning, pieceFabrics, pieceContacts, outfit });
+  usePhotoStep("image_generated", Boolean(scene.garment)); usePhotoStep("generation_failed", hasFailed);
   const [fitMap, setFitMap] = useState<FitMap | null>(null);
   // A reading belongs to the garment it was taken on.
   const [read, setRead] = useState<{ on: unknown; reading: FitReading } | null>(null);

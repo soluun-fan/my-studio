@@ -20,6 +20,7 @@ export default function MemberSearchForm({ query, text }: MemberSearchFormProps)
         <option value="all">{text.filterAll}</option>
         <option value="never">{text.filterNever}</option>
       </select>
+      <input type="hidden" name="range" value={query.range} />
       <button type="submit" className="h-8 rounded-md bg-accent px-3 text-[13px] font-semibold text-accent-ink hover:opacity-90">
         {text.search}
       </button>

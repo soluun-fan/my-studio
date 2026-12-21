@@ -13,7 +13,7 @@ export default function UranMadeGallery({ text, items = MADE_WITH_URAN }: UranMa
   return (
     <section aria-labelledby="made-title" data-section="made" className="bg-ivory text-ink-black">
       <div className="mx-auto max-w-[1440px] border-t border-ink-black/10 px-5 py-20 sm:px-8">
-        <h2 id="made-title" className="text-[36px] leading-[1.02] font-semibold tracking-[-0.04em] sm:text-[56px]">{text.title}</h2>
+        <h2 id="made-title" className="font-serif text-[40px] leading-[1.02] font-normal sm:text-[64px]">{text.title}</h2>
         <ul className="mt-12 grid gap-10 md:grid-cols-2 lg:grid-cols-3">
           {items.map((item) => (
             <li key={`${item.name}-${item.photo.src}`}>
@@ -22,14 +22,14 @@ export default function UranMadeGallery({ text, items = MADE_WITH_URAN }: UranMa
                   {[item.render, item.photo].map((picture, index) => (
                     <div key={picture.src} className="relative aspect-[3/4] overflow-hidden bg-[#ecebe6]">
                       <Image src={picture.src} alt={picture.alt} fill sizes="(min-width: 1024px) 16vw, 50vw" className="object-cover" />
-                      <span className="absolute bottom-2 left-2 rounded-full bg-ink-black/75 px-2 py-0.5 text-[12px] font-medium text-ivory">
+                      <span className="absolute bottom-2 left-2 bg-ink-black/75 px-2 py-0.5 text-[11px] font-medium tracking-[0.14em] uppercase text-ivory">
                         {index === 0 ? text.render : text.photo}
                       </span>
                     </div>
                   ))}
                 </div>
                 <figcaption className="mt-4">
-                  <blockquote className="text-[15.5px] leading-relaxed text-ink-black/80">“{item.quote}”</blockquote>
+                  <blockquote className="font-serif text-[20px] leading-snug text-ink-black/85 italic">“{item.quote}”</blockquote>
                   <p className="mt-2 text-[13px] font-semibold text-ink-black">{item.name} · <span className="font-normal text-ink-black/70">{item.city}</span></p>
                 </figcaption>
               </figure>

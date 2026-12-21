@@ -104,6 +104,11 @@ The engine has automated tests in `tests/drape`, `tests/garment` and `tests/clot
   (`src/lib/photo/`): MediaPipe pose, then the hem and sleeve end followed from the garment's colour, sent as body positions
   (`hemRung`/`hemShare`/`sleeveAt`) that the studio turns into cm on the wearer's figure. `npm run eval:render` +
   `npm run eval:photos` measure it (results in `evals/results/`).
+- **Admin dashboard, visits and onboarding** (`/admin`, admins only, `requireAdmin`): members' activity is written by `src/lib/activity/`
+  (`events`, `generations`). Everybody's way from a visit to a pattern, signed in or not, is written by `/api/journey` and the photo route
+  (`JOURNEY_EVENTS`): a chosen photo is a run (`startPhotoRun`), finished in the studio by `usePhotoStep`; `dedupe_key` stops double
+  counting, and people are hashes and random ids there, never names. New members answer two questions once (`src/lib/onboarding/`). Tables
+  are in `schemaSql.ts`, reports in `src/lib/analytics/`. Recording must never throw or hold up what the person is doing.
 - **i18n**: Mongolian is the default. The locale is in the `locale` cookie (`setLocale` server action). Dictionaries
   live in `src/lib/i18n/{mn,en}/`, typed by `Dictionary` in `src/types/i18n.ts`. Server components use
   `getLocale`/`getDictionary`; client components use `useDictionary` under `DictionaryProvider`. Add every new UI
