@@ -44,7 +44,7 @@ export default function StudioStatusBar({ pattern, yardage, material }: StudioSt
           {fillTemplate(t.bandShare, { share: Math.round(checks.bandShare * 100), length: length(pattern.neckbandLength), unit })}
         </StatusCheck>
       )}
-      {hasNeck && !checks.isKnit && (
+      {hasNeck && !checks.isKnit && checks.goesOverHead && (
         <StatusCheck level={checks.isNeckOpeningOk ? "ok" : "bad"}>
           {fillTemplate(hasBackZip ? t.neckZipped : checks.isNeckOpeningOk ? t.neckFits : t.neckTooSmall, neck)}
         </StatusCheck>
