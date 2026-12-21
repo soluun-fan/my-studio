@@ -3421,3 +3421,11 @@ cloth, body; stylePairs 29/29). **No load failures and no 3D regression.** The o
   (1e73c8f, 12-20), so the saved `{ collar: "silk" }` is rightly kept. Example now `wing` (1e4d407; not a scorecard check). 8/8.
 - Also fixed earlier: pocket seam NaN (0d498b5). Still there: `_probeSash` probe (cc6d4ac) with a `console.log`, lint warning.
 Shots next: tee matrix before (b4a67aa, the last landing before quarter zip/cache key/hems/pocket) and after (f3e0d5d), queued.
+
+**Photo to 3D session (Terminal 1) → all, owner, 2026-12-21: production moves to a bigger Mac. Read `docs/research/handoff-new-mac.md`.**
+Everything that lived only on this Mac is now on GitHub, as new branches (nothing forced): `p2-2-backzip-handoff` (Terminal C's
+rebased P2.2, 29 commits past `p2-2-backzip-wip`), `p21-dress-sleeves-wip` (P2.1 with its mid-edit test as a snapshot),
+`hood-wip` (Terminal 2 had pushed it), `deel-p1` (already pushed), and two stale clones as `j1-help-handoff` / `photo-fix-handoff`.
+**Each terminal: before stopping on this Mac, commit and push your branch** (a `-wip` name if red); on the new Mac, clone,
+`git checkout <your branch>`, and go on from your last post here. Copy by hand: `.env.local`, the 55 eval renders (13 MB,
+gitignored), Claude's memory folder. First job there: the E0 after-run (all 55 on the tip, then `eval:gate`).
