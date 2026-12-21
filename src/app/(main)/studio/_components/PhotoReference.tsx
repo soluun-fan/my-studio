@@ -9,6 +9,7 @@ import { garmentKind } from "@/lib/pattern/garmentKind";
 import type { FabricId, FabricPrint } from "@/types/fabric";
 import { applyDraggedLength } from "../_features/applyDraggedLength";
 import { photoChoice } from "../_features/photoChoice";
+import { sashChoiceOf } from "../_features/sashChoiceOf";
 import { useStudioReview } from "../_features/useStudioReview";
 import PhotoGuideLines from "./PhotoGuideLines";
 import PhotoReviewList from "./PhotoReviewList";
@@ -30,7 +31,7 @@ export default function PhotoReference({ photo, details, look: { spec, fabric, p
   const dictionary = useDictionary(), t = dictionary.photo.reference;
   const [isOpen, setIsOpen] = useState(true);
   const review = useStudioReview(true), guides = review?.guides, dragHint = dictionary.photo.review.dragHint;
-  const current = { fit: spec.style.fit, neckline: spec.style.neckline, skirt: spec.style.skirt ?? "straight", sleeve: spec.measurements.sleeve, length: spec.measurements.length, fabric, print };
+  const current = { fit: spec.style.fit, neckline: spec.style.neckline, skirt: spec.style.skirt ?? "straight", sleeve: spec.measurements.sleeve, length: spec.measurements.length, fabric, print, belt: sashChoiceOf(spec.style) };
 
   if (!isOpen) {
     return (

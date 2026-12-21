@@ -13,6 +13,7 @@ export const styleSchema = z.object({
   seamAllowance: z.union([z.literal(1), z.literal(1.5)]),
   skirt: z.enum(["straight", "flared", "gathered"]).optional(),
   hasSash: z.boolean().optional(),
+  sashWidth: z.enum(["narrow", "medium", "wide"]).optional(),
   deelCuff: z.enum(["pointed"]).optional(),
   sleeveStyle: z.enum(SLEEVE_STYLES).optional(),
   collar: z.enum(["polo", "mandarin", "shirt", "henley"]).optional(),

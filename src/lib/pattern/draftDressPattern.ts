@@ -11,6 +11,7 @@ import { draftStrip } from "./draftStrip";
 import { finishPiece } from "./finishPiece";
 import { layoutPieces } from "./layoutPieces";
 import { necklineSeamLength } from "./necklineSeamLength";
+import { SASH_WIDTHS_CM } from "./sashWidths";
 import { seamMismatch } from "./seamMismatch";
 import { withPlacketOpening } from "./withPlacketOpening";
 
@@ -19,8 +20,7 @@ const HEM_FLARE_CM: Record<Fit, number> = { slim: 1, regular: 8, oversized: 16 }
 /** The off-the-shoulder top band (D-37): finished width (cm) and its length against the edge it is sewn to, like rib. */
 const TOP_BAND_CM = 2.5;
 const TOP_BAND_RATIO = 0.85;
-/** The tie sash (D-38): finished width (cm) and each tail past the waist (cm). TODO(pattern-maker). */
-const SASH_WIDTH_CM = 4;
+/** The tie sash (D-38): each tail past the waist (cm). TODO(pattern-maker). */
 const SASH_TAIL_CM = 45;
 
 /**
@@ -32,7 +32,7 @@ export function draftDressPattern(spec: GarmentSpec): DraftedPattern {
   const tee = calcBodiceBlock(spec);
   const hipQuarter = (spec.measurements.hip + FIT_EASE[spec.style.fit] / 2) / 4;
   const block = { ...tee, hemHalf: Math.max(hipQuarter + HEM_FLARE_CM[spec.style.fit], tee.chestHalf) };
-  const { neckline, skirt = "straight", hasSash = false, seamAllowance: allowance } = spec.style;
+  const { neckline, skirt = "straight", hasSash = false, sashWidth = "narrow", seamAllowance: allowance } = spec.style;
   const hasWaistSeam = skirt !== "straight" || hasSash, isOffShoulder = neckline === "offShoulder";
   const [front, drafted] = (["front", "back"] as const).map((side) =>
     isOffShoulder ? draftOffShoulderBodice(block, side, hasWaistSeam) : draftBodice(block, side, neckline, hasWaistSeam));
@@ -43,7 +43,7 @@ export function draftDressPattern(spec: GarmentSpec): DraftedPattern {
   // Half pieces cut on the fold: the whole neckline (or top edge) is twice front + back.
   const necklineLength = 2 * (necklineSeamLength(front) + necklineSeamLength(drafted));
   const band = isOffShoulder ? draftStrip("topBand", necklineLength * TOP_BAND_RATIO, TOP_BAND_CM, true) : draftNeckband(necklineLength);
-  const sash = hasSash ? [draftStrip("sash", spec.measurements.waist + 2 * SASH_TAIL_CM, SASH_WIDTH_CM, false)] : [];
+  const sash = hasSash ? [draftStrip("sash", spec.measurements.waist + 2 * SASH_TAIL_CM, SASH_WIDTHS_CM[sashWidth], false)] : [];
   // Each armhole bound with a knit band (D-45); an off-the-shoulder top has no armholes.
   const armholeBands = isOffShoulder ? [] : [draftArmholeBand(armholeLength(block, "back"), armholeLength(block, "front"))];
   const pieces = [front, back, ...skirts, band, ...armholeBands, ...sash].map((draft) => finishPiece(draft, allowance));
