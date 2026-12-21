@@ -12,6 +12,7 @@ export type GarmentSpec = {
   style: StyleOptions;
   /** Outline points moved by hand in the 2D pattern, kept over the draft. */ pointMoves?: PointMoves;
   /** Pieces drawn by hand (`FreePiece`, at most 24, checked by `freePiecesSchema`). */ freePieces?: import("./freePiece").FreePiece[];
+  /** Parts generated from a few numbers (ruffle, tier, peplum, patch …), checked by `addedPartsSchema`. */ addedParts?: import("./addedPart").AddedPart[];
   /** A garment of drawn pieces only (video step 2, "start from nothing"): nothing is drafted; absent = the kind's draft. */ isDrawnOnly?: boolean;
   /** Particle distance per piece (mm, plan D1, CLO's) in the finished drape; the coarse and live cloth keep the same share (`pieceFinenessOf`). */ pieceParticles?: Partial<Record<ClothPieceId, number>>;
   /** Pieces scaled by hand (CLO's Transform Pattern), 1 = as drafted, applied with the point moves. */ pieceScales?: Partial<Record<ClothPieceId, number>>;

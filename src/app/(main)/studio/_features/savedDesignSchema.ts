@@ -7,6 +7,7 @@ import { styleSchema } from "@/lib/pattern/styleSchema";
 import { KIND_MEASUREMENT_FIELDS } from "@/lib/pattern/kindMeasurementFields";
 import { pieceParticlesSchema } from "@/lib/pattern/pieceParticlesSchema";
 import { pieceScalesSchema } from "@/lib/pattern/pieceScalesSchema";
+import { addedPartsSchema } from "@/lib/pattern/addedPartsSchema";
 import { freePiecesSchema } from "@/lib/pattern/freePiecesSchema";
 import { seamEditsSchema } from "@/lib/sewing/seamEditsSchema";
 import { internalLinesSchema } from "@/lib/pattern/internalLinesSchema";
@@ -47,6 +48,7 @@ export const savedDesignSchema = z.object({
     pieceParticles: pieceParticlesSchema.optional().catch(undefined),
     outlineEdits: outlineEditsSchema.optional().catch(undefined),
     freePieces: freePiecesSchema.optional().catch(undefined),
+    addedParts: addedPartsSchema.optional().catch(undefined),
     isDrawnOnly: z.boolean().optional().catch(undefined),
     seams: seamEditsSchema.optional().catch(undefined),
     internalLines: internalLinesSchema.optional().catch(undefined),

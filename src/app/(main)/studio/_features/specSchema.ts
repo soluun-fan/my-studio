@@ -4,6 +4,7 @@ import { allowancesSchema } from "@/lib/pattern/allowancesSchema";
 import { garmentKind } from "@/lib/pattern/garmentKind";
 import { pieceParticlesSchema } from "@/lib/pattern/pieceParticlesSchema";
 import { pieceScalesSchema } from "@/lib/pattern/pieceScalesSchema";
+import { addedPartsSchema } from "@/lib/pattern/addedPartsSchema";
 import { freePiecesSchema } from "@/lib/pattern/freePiecesSchema";
 import { zipperSchema } from "@/lib/trims/zipperSchema";
 import { outlineEditsSchema } from "@/lib/pattern/outlineEditsSchema";
@@ -25,6 +26,7 @@ export const specSchema: z.ZodType<GarmentSpec> = z.object({
   pieceParticles: pieceParticlesSchema.optional(),
   outlineEdits: outlineEditsSchema.optional(),
   freePieces: freePiecesSchema.optional(),
+  addedParts: addedPartsSchema.optional(),
   isDrawnOnly: z.boolean().optional(),
   allowances: allowancesSchema.optional(),
   seams: seamEditsSchema.optional(),
