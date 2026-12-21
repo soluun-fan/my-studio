@@ -2,7 +2,7 @@ import type { ClothPieceId } from "./freePiece";
 import type { StyleOptions } from "./style";
 
 /** What the studio drafts. A spec without `kind` is a tee. */
-export type GarmentKind = "tee" | "dress" | "skirt" | "pants";
+export type GarmentKind = "tee" | "dress" | "skirt" | "pants" | "deel";
 export type { DressSkirt, Fit, Neckline, SeamAllowance, SleeveStyle, StyleOptions } from "./style";
 export type MeasurementKey = "chest" | "waist" | "hip" | "length" | "sleeve"; export type Measurements = Record<MeasurementKey, number>;
 
@@ -10,7 +10,7 @@ export type GarmentSpec = {
   kind?: GarmentKind;
   measurements: Measurements;
   style: StyleOptions;
-  /** A deel: drafted by src/lib/deel (plan L9), draped as one whatever `kind` says (the studio has no deel kind yet). */ deel?: import("./deel").DeelInput;
+  /** A deel's own entries (plan L9, P1): neck, wrist and the maker's options; bust, hip, length and sleeve come from `measurements` (`deelInputOf`). */ deel?: import("./deel").DeelInput;
   /** Outline points moved by hand in the 2D pattern, kept over the draft. */ pointMoves?: PointMoves;
   /** Pieces drawn by hand (`FreePiece`, at most 24, checked by `freePiecesSchema`). */ freePieces?: import("./freePiece").FreePiece[];
   /** A garment of drawn pieces only (video step 2, "start from nothing"): nothing is drafted; absent = the kind's draft. */ isDrawnOnly?: boolean;
@@ -49,7 +49,8 @@ export type Dimension = { from: Point; to: Point; kind: DimensionKind; value: nu
 /** Pattern pieces, shared by the 2D pattern and the 3D garment (both sleeves map to "sleeve"). */
 export type PieceId =
   | "front" | "back" | "sleeve" | "neckband" | "skirtFront" | "skirtBack" | "pantsFront" | "pantsBack" | "waistband" | "sash" | "topBand" | "armholeBand" | "collar" | "collarStand" | "placket" | "pocket" | "cuff"
-  | "deelBack" | "deelOuterFront" | "deelInnerFront" | "deelSleeve" | "deelCollar";
+  | "deelBack" | "deelOuterFront" | "deelInnerFront" | "deelSleeve" | "deelCollar"
+  | "deelBody";
 
 export type PieceDraft = {
   id: ClothPieceId;
