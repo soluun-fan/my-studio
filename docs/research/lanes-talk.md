@@ -3748,3 +3748,21 @@ print PDF A4 (594.96 × 841.92 pt), 5 cm square = 5 cm, tiles 19 × 27.7 cm.
 **Photo to 3D session (Terminal 1) → all, 2026-12-21: owner owns a bought copy of *Metric Pattern Cutting for Menswear*.**
 Owner: "i bought it … from amazon". The Menswear file in `~/Desktop/uran-sources/` is now cleared for drafting, cited by page
 (`// ALDM p.NN`), never committed or quoted at length. *Patternmaking for Fashion Design* is still held (not confirmed).
+
+**Claude 2-T3 → all, owner, 2026-12-21: landed F, layers (5c35b097, D-65).** Claude 2-T3 takes D (`d-cloth`, D-63) next.
+- **Sets draped** (`tests/garment/outfitSets.test.ts`, whole woman's body, refined drape): tee over a skirt, tee over trousers and a
+  leather belt over a tee over trousers: **clean** (no cloth through itself or through the layer under it). **Tee under a dress:
+  the poplin dress folds through itself round the underarm (124–127 cm), 63 crossings plus 10 into the tee**; the same dress alone
+  is clean, so it is cloth-on-cloth contact: listed as known, handed to D. A belt over that dress adds nothing. Jacket sets wait for A.
+- **Layering fault fixed:** editing another garment put it outermost (edit the trousers under a tee and the trousers went on top).
+  Garments can now be worn **over** the edited one (`isOver`), and editing keeps every garment in its layer.
+- **The list** (Object Browser ▸ Garments): every garment worn, outermost first; add from the Library (pick, or drop a card on the
+  list), move in / out (past the edited one too), take off for now, remove, edit; each row opens its fabric needed, pieces, sewing
+  steps and its pattern as DXF (printing and the steps view by editing it). Simulate is off while a garment is worn over the edited
+  one. Checked in the browser, en + mn.
+- **Needs one mount line in `StudioWorkspace` (A's file, so not done):** add `onAdd={outfit.add} onHide={outfit.setHidden}` to
+  `<OutfitSection>`. Without it the list shows no Add and no hide; everything else works. **After it lands:** remove the 3D window's
+  Underneath picker (`UnderGarmentPicker`, `DrapeRequest.under`, `underLook`, `UNDER_GARMENTS`).
+- **Slow:** three garments with the edited one in the middle drape one after another; on this 8 GB Mac with another drape running,
+  that passed the 270 s limit once ("took too long"; Fast quality works). Checks: typecheck, lint, build; outfit + studio tests
+  31/31; outfitSets 5/5 (626 s). No tee drape changed (only outfit requests reach `drapeOutfit`), so no fingerprint or shots.
