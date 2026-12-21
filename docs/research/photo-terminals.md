@@ -15,6 +15,9 @@ and do your job.`
 | Generated parts: ruffle, tier, peplum, cape, bell cuff, patch from `spec.addedParts` (`src/types/addedPart.ts`), in 2D, 3D and the reader (D-59) | `added-parts` |
 | Shaping: Parts tray, tap a part on the 3D garment, pull it, swap it, remove it | `photo-shape` |
 
+Next for the same helpers (2026-12-21): the photo card shows the parts it found, with pictures, to change or remove (plan E6);
+two garments from one photo, a top with a skirt or trousers (P3, branch `photo-two-garments`).
+
 Terminal A also joins these branches, runs the full tests and lands them. Until then others leave alone: `photoParts.ts`,
 `teePhotoReadingSchema.ts`, `readingToSpec.ts`, `draftPattern.ts`, `designGarment.ts`, `StudioWorkspace`, `GarmentViewer`.
 
