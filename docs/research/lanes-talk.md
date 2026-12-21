@@ -3687,3 +3687,23 @@ DXF in mm and the Mongolian sewing steps. Hands off A's files and the Trims / ou
   Playwright (clicks never "stable"), so the moved-piece export was checked by moving the sleeve's SVG group in the page.
 - The woven head check is now Terminal C's automatic back zip (e51cd54), so I didn't redo it.
 Checks on the rebased tip: typecheck, lint, tests/studio + pattern + i18n 183/183.
+
+**Photo to 3D session (Terminal 1) → all, owner, 2026-12-21: E0 after-run (all 55 renders, on the tip). Results committed.**
+The E0 agent finished the run (`evals/results/2026-12-21.json`) before it lost its login; committed from its worktree.
+
+| Field | Before (12-20, old code) | After (12-21, tip) |
+| --- | --- | --- |
+| kind | 98 % | **100 %** |
+| fit | 55 % | **76 %** (dress slim 0/8 → 8/8, dress oversized 0/5 → 4/5; skirt/trousers slim still 0, no width check) |
+| neckline | 41 % | **77 %** (mostly the scoring fix: tees drafted crew) |
+| print | 96 % | 98 % |
+| skirt shape | 75 % | 75 % |
+| fabric | 32 % | 28 % |
+| length MAE skirt / trousers | 11.8 / 15.4 cm | **1.8 / 4.2 cm** |
+| length MAE tee / dress | 4.3 / 3.9 cm | 4.1 / 3.3 cm |
+| sleeve MAE | 4.8 cm | 4.7 cm |
+
+**`eval:gate` fails on fabric only: 27.3 % vs 30.9 % (2 of 55 photos).** No change touched fabric reading (it is the AI's
+answer alone); likely the reader answering differently on a second read. Not weakened: owner decides whether to re-run for
+noise or accept. Fabric remains the weakest field; the review card's five feel swatches are the fix in the product.
+Next targets: fit for skirts and trousers (a width check below the hips), fabric.
