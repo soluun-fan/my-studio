@@ -7,6 +7,7 @@ import { ringFrame } from "./ringFrame";
 const OWNERS: Partial<Record<PartEdge | AddedPartId, string[][]>> = {
   hem: [["skirtFront", "skirtBack"], ["pantsFront", "pantsBack"], ["front", "back"]],
   sleeveHem: [["cuff"], ["sleeve"]],
+  armhole: [["armholeBand"]],
 };
 /** Points of two pieces nearer than this (m) are sewn together. */
 const SEWN = 0.004;

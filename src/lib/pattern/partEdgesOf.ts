@@ -16,6 +16,8 @@ export function partEdgesOf(spec: GarmentSpec): PartEdge[] {
   const { style } = spec, { collar, backZip } = style;
   const edges: PartEdge[] = [];
   if (!collar && (ids.has("topBand") || (ids.has("neckband") && !backZip))) edges.push("neckline");
+  // A sleeveless dress's armholes, bound by their bands (D-67); a top cut off the shoulders has none.
+  if (ids.has("armholeBand")) edges.push("armhole");
   if (ids.has("sleeve")) edges.push("sleeveHem");
   if (spec.kind === "dress" || ids.has("waistband")) edges.push("waist");
   // A split hem has no closed edge to sew a ring to.

@@ -10,7 +10,7 @@ const ARC_STEP = 0.03;
 /** One panel of an edge part as a cut piece (m): its sewn edge in as many parts (`sewn0`, `sewn1` …) as garment edges it is sewn to, then its end, free edge and start. */
 export function partPanelPiece(id: AddedPartId, key: string, part: PartPanel, placement: Placement, base: readonly RingEdge[]): { piece: GarmentPiece; seams: GarmentSeam[] } {
   const { cut } = part, total = base.reduce((sum, { length }) => sum + length, 0);
-  const at = (along: number, down: number): Point => { const { x, y } = partOutlinePoint(cut, along, down); return { x: x / 100, y: y / 100 }; };
+  const at = (along: number, down: number): Point => { const { x, y } = partOutlinePoint(cut, along, down, part.from + (part.to - part.from) * along); return { x: x / 100, y: y / 100 }; };
   const row = (from: number, to: number, down: number): Point[] => {
     const steps = cut.radius === null ? 1 : Math.max(1, Math.ceil((Math.abs(to - from) * cut.sewn) / cut.radius / ARC_STEP));
     return Array.from({ length: steps + 1 }, (_, k) => at(from + ((to - from) * k) / steps, down));

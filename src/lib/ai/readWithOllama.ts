@@ -2,14 +2,12 @@ import "server-only";
 import { z } from "zod";
 import { AiError } from "./AiError";
 import { AI_SETTINGS } from "./aiSettings";
-import type { EncodedPhoto } from "./readImageField";
-import { teePhotoReadingSchema } from "./schema/teePhotoReadingSchema";
-import { TEE_PHOTO_PROMPT } from "./teePhotoPrompt";
+import type { ReaderAsk } from "@/types/ai";
 
 type OllamaChatResponse = { message?: { content?: string }; error?: string };
 
-/** Reads the garment with the local Ollama vision model and returns its raw JSON answer. */
-export async function readWithOllama(photo: EncodedPhoto, signal?: AbortSignal): Promise<unknown> {
+/** Asks the local Ollama vision model about a garment photo or a part described in words, and returns its raw JSON answer. */
+export async function readWithOllama({ system, text, schema, photo }: ReaderAsk, signal?: AbortSignal): Promise<unknown> {
   const baseUrl = process.env.OLLAMA_BASE_URL?.trim() || "http://127.0.0.1:11434";
   const model = process.env.OLLAMA_VISION_MODEL?.trim() || "qwen3-vl:4b-instruct";
   let endpoint: URL;
@@ -32,15 +30,11 @@ export async function readWithOllama(photo: EncodedPhoto, signal?: AbortSignal):
       body: JSON.stringify({
         model,
         stream: false,
-        format: z.toJSONSchema(teePhotoReadingSchema),
+        format: z.toJSONSchema(schema),
         options: { temperature: 0, num_predict: 1024, repeat_penalty: 1.3 },
         messages: [
-          { role: "system", content: TEE_PHOTO_PROMPT },
-          {
-            role: "user",
-            content: "Read this garment.",
-            images: [photo.data],
-          },
+          { role: "system", content: system },
+          { role: "user", content: text, ...(photo && { images: [photo.data] }) },
         ],
       }),
     });

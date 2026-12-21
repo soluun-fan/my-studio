@@ -16,9 +16,9 @@ export function buildSewingSteps(spec: GarmentSpec, text: Dictionary["sewing"], 
   const kind = garmentKind(spec);
   const withParts = (own: readonly SewingStep[], anchors: PartAnchors) => partSewingSteps(own, spec, text.parts, anchors).map(withSa);
   if (kind === "dress") {
-    const { topBand, neckband, waist, hem } = text.dressSteps;
+    const { topBand, neckband, waist, hem, armholes } = text.dressSteps;
     const { sleeveHemShort, sleeveHemLong } = text.steps;
-    return withParts(dressSewingSteps(spec, text.dressSteps, text.steps), { neckline: style.neckline === "offShoulder" ? topBand : neckband, waist, hem, sleeveHem: style.dressSleeve === "long" ? sleeveHemLong : sleeveHemShort });
+    return withParts(dressSewingSteps(spec, text.dressSteps, text.steps), { neckline: style.neckline === "offShoulder" ? topBand : neckband, armhole: armholes, waist, hem, sleeveHem: style.dressSleeve === "long" ? sleeveHemLong : sleeveHemShort });
   }
   // The deel's source has no sewing order (docs/drafting/deel.md §3): no steps rather than made-up ones.
   if (kind === "deel") return [];

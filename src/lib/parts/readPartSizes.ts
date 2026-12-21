@@ -4,7 +4,7 @@
  */
 export const READ_PART_SIZES = {
   depth: {
-    neckline: { narrow: 4, medium: 9, deep: 18 }, sleeveHem: { narrow: 4, medium: 10, deep: 20 },
+    neckline: { narrow: 4, medium: 9, deep: 18 }, armhole: { narrow: 4, medium: 8, deep: 12 }, sleeveHem: { narrow: 4, medium: 10, deep: 20 },
     waist: { narrow: 8, medium: 15, deep: 25 }, hem: { narrow: 5, medium: 13, deep: 25 },
   },
   patch: { narrow: 8, medium: 13, deep: 20 },

@@ -1,3 +1,4 @@
+import { ADDED_PART_LIMITS } from "@/lib/pattern/addedPartLimits";
 import { describe, expect, it, vi } from "vitest";
 import { z } from "zod";
 import { buildSewingSteps } from "@/app/(main)/studio/_features/buildSewingSteps";
@@ -55,7 +56,8 @@ describe("parts read from a photo", () => {
     const tee = withReadParts(DEFAULT_SPEC, { parts: [read("peplum", "waist"), read("ruffle", "neckline"), read("patch", "front"), read("patch", "hem"), read("band", "front")] });
     expect(tee.addedParts?.map(({ on }) => on)).toEqual(["hem", "neckline", "front"]);
     expect(tee.addedParts?.[0]).toMatchObject({ flare: 1.4, gather: 1 });
-    expect(tee.addedParts?.[1]).toMatchObject({ gather: 1.4 });
+    // "Some" is 1.4, held to what a neckline takes.
+    expect(tee.addedParts?.[1]).toMatchObject({ gather: Math.min(1.4, ADDED_PART_LIMITS.on.neckline.gather.max) });
     const pants = withReadParts(garment("pants", 95), { parts: [read("ruffle", "neckline"), read("bell_cuff", "sleeve_hem")] });
     expect(pants).toEqual(garment("pants", 95));
   });

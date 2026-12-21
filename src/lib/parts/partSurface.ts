@@ -1,6 +1,7 @@
 import { Vector3 } from "three";
 import type { PartPanel } from "@/types/garment";
 import type { RingCurve } from "./ringCurve";
+import { partDepthAt } from "./partDepthAt";
 import { rippleTable, type Ripple } from "./rippleTable";
 
 /** Cloth (m) to one wave of a gathered strip as it is laid out: a few steps of the coarsest mesh. */
@@ -26,14 +27,16 @@ export function partSurface({ cut, hang }: PartPanel, curve: RingCurve, axis: Ve
   const outward = hang === "down" ? Math.min(WIDEST, Math.max(0, (free / sewn - 1) * start) / (2 * Math.PI * depth)) : 1;
   const downward = Math.sqrt(1 - outward ** 2);
   const lengthAt = (down: number) => start + 2 * Math.PI * depth * down * outward;
+  // A sailor collar is not as deep all round (`partDepthAt`); every other part is.
+  const deepAt = (share: number) => (cut.sailor ? partDepthAt(cut, share) / 100 : depth);
   const smooth = (share: number, down: number) => {
-    const from = parent ? parent.smooth(share, 1) : curve.at(share);
-    return from.addScaledVector(curve.out(share), depth * down * outward).addScaledVector(axis, depth * down * downward);
+    const from = parent ? parent.smooth(share, 1) : curve.at(share), deep = deepAt(share);
+    return from.addScaledVector(curve.out(share), deep * down * outward).addScaledVector(axis, deep * down * downward);
   };
   const rows: Ripple[] = Array.from({ length: ROWS + 1 }, (_, k) => rippleTable((sewn + ((free - sewn) * k) / ROWS) / lengthAt(k / ROWS)));
   const waves = Math.max(3, Math.round((sewn + free) / 2 / WAVE_CLOTH));
   const at = (share: number, down: number) => {
-    const grown = Math.min(1, (down * depth) / Math.min(depth, GROWS_OVER)), base = smooth(share, down);
+    const deep = deepAt(share), grown = Math.min(1, (down * deep) / Math.min(deep, GROWS_OVER)), base = smooth(share, down);
     const row = rows[Math.round(down * ROWS)], phase = share * waves, wave = Math.floor(phase), reached = row.at(phase - wave);
     const shifted = smooth((wave + reached) / waves, down);
     // Square to the part's own surface, always on its outer side.

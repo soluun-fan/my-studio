@@ -1,5 +1,6 @@
 import { z } from "zod";
 import type { AddedPart, AddedPartId } from "@/types/addedPart";
+import { KEPT_LOOKS } from "@/lib/parts/keptLooks";
 import { ADDED_PART_LIMITS } from "./addedPartLimits";
 import { partLimitsOf } from "./partLimitsOf";
 
@@ -11,7 +12,8 @@ const isWithin = (value: number, { min, max }: { min: number; max: number }) => 
 const share = z.number().min(0).max(1);
 
 const part: z.ZodType<AddedPart> = z.discriminatedUnion("kind", [
-  z.object({ ...base, kind: z.literal("edge"), on: z.union([z.enum(["neckline", "sleeveHem", "waist", "hem"]), id]), depth: within(edge.depth), gather: within(edge.gather), flare: within(edge.flare) }),
+  z.object({ ...base, kind: z.literal("edge"), on: z.union([z.enum(["neckline", "armhole", "sleeveHem", "waist", "hem"]), id]), depth: within(edge.depth), gather: within(edge.gather), flare: within(edge.flare),
+    look: z.enum(KEPT_LOOKS).optional() }),
   z.object({ ...base, kind: z.literal("patch"), on: z.enum(["front", "back"]), at: z.object({ x: share, y: share }), width: within(patch.width), depth: within(patch.depth) }),
 ]);
 
