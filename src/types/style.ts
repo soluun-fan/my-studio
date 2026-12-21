@@ -5,13 +5,14 @@ export type Neckline = "crew" | "vneck" | "scoop" | "square" | "boat" | "offShou
 /** A dress's skirt: one piece with the bodice (straight), or sewn on at a waist seam as a half circle (flared) or gathered (D-39). */ export type DressSkirt = "straight" | "flared" | "gathered";
 /** A dress's sleeves (P2.1, D-57): none (bound armholes), short or long; the tee's set-in sleeve. */ export type DressSleeve = "none" | "short" | "long";
 /** A tee's sleeve (E1): set in at the shoulder, dropped past it, puffed (gathered cap), belled (flared hem) bishop (full, gathered into a cuff) or raglan (to the neck). */ export type SleeveStyle = "setIn" | "dropShoulder" | "puff" | "bell" | "bishop" | "raglan";
+/** A sash's finished width by name (`SASH_WIDTHS_CM`, D-70). */ export type SashWidth = "narrow" | "medium" | "wide";
 export type SeamAllowance = 1 | 1.5;
 export type StyleOptions = {
   fit: Fit;
   neckline: Neckline;
   seamAllowance: SeamAllowance;
   /** Dresses only; a straight skirt when missing. */ skirt?: DressSkirt;
-  /** Dresses only: a tie sash over a waist seam (D-38). */ hasSash?: boolean;
+  /** Dresses (over a waist seam, D-38) and deels: a tie sash, and how wide it is (narrow when missing). */ hasSash?: boolean; sashWidth?: SashWidth;
   /** Dresses only: set-in sleeves (D-57); sleeveless when missing, so dresses saved before it draft as they did. */ dressSleeve?: DressSleeve;
   /** Tees only: the sleeve (set in when missing) and rib cuffs on its hem instead of a turned-up hem (E1). */ sleeveStyle?: SleeveStyle; hasCuffs?: boolean;
   /** Tees only: a collar in place of the neckband, and its opening's closure (absent: buttons). */ collar?: import("./collar").Collar; closure?: import("./collar").Closure;

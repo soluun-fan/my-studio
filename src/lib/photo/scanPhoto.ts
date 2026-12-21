@@ -22,7 +22,7 @@ const NOTHING: PhotoScan = { hemY: null, sleeveAt: null };
  * clothes mask (MediaPipe's multiclass segmenter; E3), or, when it cannot load or finds no clothes, from the garment's own colour: the hem's height (pixels down the photo, the mean of the trouser legs; the photo's height when the
  * frame cuts it off) and where the sleeves of a top or dress end on the arms (a dress's are measured to tell it from a long top: `kindFromPhoto`). Without the mask, nothing when the garment is a print; nothing when the photo cannot be drawn.
  */
-export async function scanPhoto(photo: Blob, pose: PhotoPose, kind: GarmentKind): Promise<PhotoScan> {
+export async function scanPhoto(photo: Blob, pose: PhotoPose, kind: GarmentKind, boxBottom?: number): Promise<PhotoScan> {
   try {
     const bitmap = await createImageBitmap(photo);
     const photoHeight = bitmap.height;
@@ -43,7 +43,7 @@ export async function scanPhoto(photo: Blob, pose: PhotoPose, kind: GarmentKind)
     const chestY = Math.round((sampled.shoulderL.y + sampled.shoulderR.y) / 2 * (1 - CHEST) + (sampled.hipL.y + sampled.hipR.y) / 2 * CHEST);
     const ends = regions.columns.map((column) => (mask ? maskHemY(mask, kind === "tee" ? { ...column, top: chestY } : column, wearer) : scanHemY(pixels, column, swatch!)));
     // The mask runs on from a top into the trousers or skirt under it: there the hem is where the colour changes (`topHemY`).
-    const splitY = mask && kind === "tee" ? topHemY(pixels, mask, sampled) : null;
+    const splitY = mask && kind === "tee" ? topHemY(pixels, mask, sampled, boxBottom === undefined ? undefined : boxBottom * scale) : null;
     const hems = splitY === null ? ends : ends.map((end) => Math.min(end, splitY));
     const sleeveAt = !hasSleeves ? null : mask ? maskSleeveEnd(mask, sampled) : scanSleeveEnd(pixels, sampled, swatch!);
     const hemY = hems.reduce((sum, y) => sum + y, 0) / hems.length;

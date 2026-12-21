@@ -26,7 +26,7 @@ afterEach(() => vi.clearAllMocks());
 const seen = <Value>(value: Value) => ({ value, confidence: "high" as const, source: "detected" as const });
 const READING: TeePhotoReading = {
   garment: "dress", fit: seen("regular"), neckline: seen("crew"), skirtShape: seen("straight"), sleeve: seen("long"), sleeveStyle: seen("setIn"), bodyLength: seen("regular"),
-  collar: seen("none"), hemShape: seen("straight"), sideSlits: seen("none"), lengthClass: seen("medium"), deelCollar: seen("stand"), deelSleeveEnd: seen("plain"), deelOpening: seen("right"),
+  collar: seen("none"), hemShape: seen("straight"), beltWidth: seen("narrow"), sideSlits: seen("none"), lengthClass: seen("medium"), deelCollar: seen("stand"), deelSleeveEnd: seen("plain"), deelOpening: seen("right"),
   fabric: seen("poplin"), clothKind: seen("woven"), clothWeight: seen("medium"), clothDrape: seen("stiff"), clothSheen: seen("matt"), clothStretch: seen("none"), clothSurface: seen("smooth"),
   print: seen("plain"), garmentBox: { left: 200, top: 150, right: 800, bottom: 800 }, details: [],
 };

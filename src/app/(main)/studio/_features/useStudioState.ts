@@ -14,6 +14,9 @@ import { useGraphicStudio } from "./useGraphicStudio";
 import { useInternalLineStudio } from "./useInternalLineStudio";
 import { withSeamsFollowed } from "./withSeamsFollowed";
 import { estimateYardage } from "@/lib/pattern/estimateYardage";
+import { trimNotions } from "@/lib/trims/trimNotions";
+import { trimSteps } from "@/lib/trims/trimSteps";
+import { withoutBoughtTrims } from "@/lib/trims/withoutBoughtTrims";
 import { withHeadOpening } from "@/lib/pattern/withHeadOpening";
 import type { FabricId } from "@/types/fabric";
 
@@ -27,8 +30,13 @@ export function useStudioState(initialSpec: GarmentSpec, stepText: Dictionary["s
   const spec = useMemo(() => withHeadOpening(edited, material), [edited, material]);
 
   const pattern = useMemo(() => draftPattern(spec), [spec]);
-  const yardage = useMemo(() => estimateYardage(pattern), [pattern]);
-  const steps = useMemo(() => buildSewingSteps(spec, stepText, yardage.layout), [spec, stepText, yardage.layout]);
+  // Trims (D-64): bought belts leave the fabric needed and are listed beside it; every trim gets its own sewing step.
+  const notions = useMemo(() => trimNotions(spec, pattern), [spec, pattern]);
+  const yardage = useMemo(() => {
+    const bought = notions.filter((notion) => notion.kind === "zipper" || notion.isBought);
+    return { ...estimateYardage(withoutBoughtTrims(pattern, spec)), ...(bought.length ? { alsoNeeded: bought } : {}) };
+  }, [pattern, spec, notions]);
+  const steps = useMemo(() => [...buildSewingSteps(spec, stepText, yardage.layout), ...trimSteps(notions, stepText.trims)], [spec, stepText, yardage.layout, notions]);
 
   const setMeasurement = (key: MeasurementKey, value: number) =>
     setSpec((prev) => ({ ...prev, measurements: { ...prev.measurements, [key]: value } }));

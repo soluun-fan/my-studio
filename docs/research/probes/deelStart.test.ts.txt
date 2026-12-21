@@ -1,0 +1,48 @@
+import { appendFileSync } from "node:fs";
+import { it } from "vitest";
+import { DEFAULT_SPEC } from "@/lib/constants";
+import { tunedFabric } from "@/lib/cloth/tunedFabric";
+import { prepareFall } from "@/lib/garment/prepareFall";
+import { sewnGarmentOf } from "@/lib/garment/sewnGarmentOf";
+import { wearerOf } from "@/lib/garment/wearerOf";
+import { applyGarmentKind } from "@/lib/pattern/applyGarmentKind";
+import type { MannequinSettings } from "@/types/garment3d";
+import type { GarmentSpec } from "@/types/pattern";
+import { garmentCrossings } from "../garment/garmentCrossings";
+
+const FORM: MannequinSettings = { kind: "form", gender: "female", display: "shoulders", pose: "relaxed" };
+const DEEL = applyGarmentKind(DEFAULT_SPEC, "deel");
+const CASES = (process.env.CASES ?? "92/76/98,92/82/98,96/82/98").split(",");
+
+it.each(CASES)("deel start %s", (c) => {
+  const [chest, waist, hip] = c.split("/").map(Number);
+  const spec: GarmentSpec = { ...DEEL, style: { ...DEEL.style, hasSash: process.env.NOSASH ? false : true }, measurements: { ...DEEL.measurements, chest, waist, hip, length: 140, sleeve: 76 } };
+  const wearer = wearerOf(spec, FORM);
+  const sewn = sewnGarmentOf(spec, wearer);
+  const { mesh, state } = prepareFall(sewn, sewn.loose, wearer, { main: tunedFabric("poplin", undefined) });
+  const owner = new Int32Array(state.positions.length / 3).fill(-1);
+  sewn.cut.panels.forEach((panel, k) => panel.particleOf.forEach((v) => { owner[v] = k; }));
+  const local = new Int32Array(state.positions.length / 3).fill(-1);
+  sewn.cut.panels.forEach((panel) => panel.particleOf.forEach((v, i) => { local[v] = i; }));
+  const flat = (v: number) => { const q = sewn.cut.panels[owner[v]]?.points[local[v]]; return q ? `[${(q.x * 100).toFixed(0)},${(q.y * 100).toFixed(0)}]` : "?"; };
+  const name = (v: number) => sewn.design.pieces[owner[v]]?.key;
+  const C3 = { x: 0.296, y: 0.262 };
+  const lines: string[] = [];
+  sewn.cut.panels.forEach((panel, k) => {
+    let best = -1, bd = 9;
+    panel.points.forEach((q, i) => { const d = Math.hypot(Math.abs(q.x) - C3.x, q.y - C3.y); if (d < bd) { bd = d; best = i; } });
+    if (bd > 0.02) return;
+    const v = panel.particleOf[best], P = state.positions;
+    lines.push(`  ${sewn.design.pieces[k].key} flat(${panel.points[best].x.toFixed(3)},${panel.points[best].y.toFixed(3)}) d${bd.toFixed(3)} -> 3D (${P[v * 3].toFixed(3)}, ${P[v * 3 + 1].toFixed(3)}, ${P[v * 3 + 2].toFixed(3)})`);
+  });
+  const arms = sewn.mannequin.arms.map((arm) => `arm ${arm.side} joint (${arm.joint.x.toFixed(3)},${arm.joint.y.toFixed(3)},${arm.joint.z.toFixed(3)}) elbow (${arm.elbow.x.toFixed(3)},${arm.elbow.y.toFixed(3)},${arm.elbow.z.toFixed(3)}) r ${JSON.stringify(arm.radii)}`);
+  appendFileSync("../deelStart.out", `${c} C3 corners\n${lines.join("\n")}\n${arms.join("\n")}\n`);
+  for (const [label, pos] of [["arranged", Float64Array.from(sewn.arranged)], ["state0", state.positions]] as const) {
+    const pairs = new Map<string, string[]>();
+    const total = pos.length === state.positions.length ? garmentCrossings(pos, mesh.triangles, ([a], t) => {
+      const key = `${name(a)} x ${name(mesh.triangles[t])}`;
+      const list = pairs.get(key) ?? []; list.push(`${flat(a)}>${flat(mesh.triangles[t])}`); pairs.set(key, list);
+    }) : -1;
+    appendFileSync("../deelStart.out", `${c} ${label} n=${pos.length / 3} vs ${state.positions.length / 3} total ${total}\n` + [...pairs].map(([k, l]) => `  ${k}: ${l.length} ${l.slice(0, 4).join(" ")}`).join("\n") + "\n");
+  }
+}, 600000);

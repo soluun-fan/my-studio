@@ -51,8 +51,10 @@ async function readPicture(picture: Blob, signal: AbortSignal): Promise<PhotoToS
   const [colours, isKept, found] = await Promise.all([photoColours(picture, reading.garmentBox), keepStudioPhoto(picture), posing]);
   const readKind = garmentKind(readingToSpec(reading, DEFAULT_SPEC));
   // The hem is followed from a clothes mask or the garment's colour; the AI's box, whose edges a small model places loosely, is the fallback.
-  const scan = found && (await scanPhoto(picture, found.pose, readKind));
-  const hemY = found && scan ? hemOfReading(readKind, scan.hemY, (reading.garmentBox.bottom / 1000) * found.height, found.height) : null;
+  // A reader that could not single out one garment ("other") boxed the whole outfit: that box says nothing about a hem.
+  const boxBottom = found && reading.garment !== "other" ? (reading.garmentBox.bottom / 1000) * found.height : undefined;
+  const scan = found && (await scanPhoto(picture, found.pose, readKind, boxBottom));
+  const hemY = found && scan ? hemOfReading(readKind, scan.hemY, (reading.garmentBox.bottom / 1000) * found.height, found.pose, found.height) : null;
   const seen = found && scan && photoMeasures(found.pose, hemY, scan.sleeveAt, found.height, scan.topY ?? null);
   // Where the hem and sleeves lie on the body overrule the reader's kind when they clearly disagree (a long tee read as a dress).
   const kind = seen ? kindFromPhoto(readKind, seen.hem, seen.sleeveAt) : readKind;

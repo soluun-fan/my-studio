@@ -11,11 +11,11 @@ const dressSleeveOf = ({ sleeve, details }: TeePhotoReading): DressSleeve | unde
 
 /** A dress's neckline, skirt and sleeves as read, with a sash when a belt was seen (D-38). */
 const dressStyle = (reading: TeePhotoReading): Partial<StyleOptions> => {
-  const { neckline, skirtShape, details } = reading, dressSleeve = dressSleeveOf(reading);
+  const { neckline, skirtShape, details, beltWidth } = reading, dressSleeve = dressSleeveOf(reading);
   return {
     neckline: neckline.value === "off_shoulder" ? "offShoulder" : neckline.value,
     ...(skirtShape.value !== "straight" && { skirt: skirtShape.value }),
-    ...(details.includes("belt") && { hasSash: true }),
+    ...(details.includes("belt") && { hasSash: true, sashWidth: beltWidth.value }),
     dressSleeve,
   };
 };
@@ -47,9 +47,10 @@ export function readingToSpec(reading: TeePhotoReading, spec: GarmentSpec): Garm
   // A deel (plan P1): its named length, its long sleeve (centre back to the wrist) and a sash when a belt is seen. Its collar, front
   // lapping to the right and plain sleeve end are how it is drafted; a collarless deel, a left opening or a hoof cuff are not yet.
   if (kind === "deel") {
-    const sash = reading.details.includes("belt") ? { hasSash: true } : {};
+    const sash = reading.details.includes("belt") ? { hasSash: true, sashWidth: reading.beltWidth.value } : {};
     const plain: StyleOptions = { ...style };
     delete plain.hasSash;
+    delete plain.sashWidth;
     return {
       kind, deel: spec.deel,
       style: { ...plain, ...sash },
