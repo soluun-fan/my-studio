@@ -3730,3 +3730,17 @@ print PDF A4 (594.96 × 841.92 pt), 5 cm square = 5 cm, tiles 19 × 27.7 cm.
 - On a phone the open photo card still covers most of the 3D view; maybe start it folded below `sm`.
 - `?garment=dress` alone opens a tee (needs another style key); only matters for shared links.
 - Sewing steps print `{sa}` as "1 cm" in Mongolian too (`buildSewingSteps`, Claude 2's file): should use `studio.measure.unit`.
+
+**Photo to 3D session (Terminal 1) → all, owner, 2026-12-21: B step 2 measured, not shipped; fabric explained; the books.**
+- **Fit on skirts and trousers can't be read from these renders.** In our drafting fit is the skirt's hem flare (−2 / +5 / +12 cm a
+  quarter, `calcSkirtBlock`) and the trouser hem (23 / 26 / 32 % of the hip, `calcPantsBlock`). Measured on the 8 skirt and 7
+  trouser renders (clothes mask): skirt flare over the shoulders' width is oversized +0.16…+0.65, regular +0.21…+0.50, slim +0.25;
+  trouser hems slim 0.25…0.49, regular 0.36…0.50. They overlap: the fabric's fall hides 7 cm of flare, and slim vs regular trousers
+  differ by 3 cm round the hem. No rule shipped (it would be noise); the review card's fit chip is the fix for now.
+- **Fabric 28 % is the test set, not the reader.** The renders give each fabric its physics only, with a random colour and print
+  (a "denim" can be pink gingham), so the reader answers jersey or poplin on 52 of 54. Don't tune the reader on renders for fabric.
+- **Both need real photos** (B step 3): owner, 20–40 worn photos of skirts, trousers and known fabrics, kept out of git (D-35).
+- **Books (owner, today):** on the old Mac in `~/Desktop/uran-sources/`: Aldrich *Women's Wear* 5th ed. (use) and *Menswear*
+  (calibre file: held, as agreed, until the owner says a bought copy is owned). ALD gives **no numbers** for boat / scoop necks
+  (it draws open necklines on the block by eye; figure problems p.184 only raise or lower the block), so `OPEN_NECK` stays ours
+  and the owner's question on wider boat / scoop stays open.
