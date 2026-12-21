@@ -24,10 +24,12 @@ export default function ShapeBar({ isSewing }: { /** The finer cloth is on its w
     <section aria-label={t.bar.replace("{name}", name)} style={{ "--level": `${level}%` } as CSSProperties}
       className={`absolute z-20 flex w-[calc(100%-1rem)] max-w-96 flex-col gap-2 rounded-xl border border-line-strong bg-surface/95 p-2.5 text-ink shadow-xl backdrop-blur transition-opacity ${WIDE} ${NARROW} ${level > 50 ? "@max-2xl:top-2" : "@max-2xl:bottom-2"} ${shape.draft ? "pointer-events-none opacity-30" : ""}`}>
       <header className="flex items-center gap-2 pl-1">
-        <h2 className="min-w-0 flex-1 text-[14px] leading-tight font-semibold">{name}{place && <span className="ml-1.5 inline-block text-[12px] font-normal text-ink-2">{place}</span>}</h2>
+        <div className="min-w-0 flex-1">
+          <h2 className="text-[14px] leading-tight font-semibold">{name}{place && <span className="ml-1.5 inline-block text-[12px] font-normal text-ink-2">{place}</span>}</h2>
+          {isSewing && <p role="status" className="flex items-center gap-1 text-[11.5px] leading-tight text-ink-2"><LoaderCircle className="size-3 shrink-0 animate-spin text-accent-strong" aria-hidden />{t.workingShort}</p>}
+        </div>
         <button type="button" onClick={() => shape.select(null)} className="flex h-8 items-center gap-1.5 rounded-md bg-accent px-2.5 text-[13px] font-semibold text-accent-ink transition hover:brightness-105"><Check className="size-4" aria-hidden />{t.done}</button>
       </header>
-      {isSewing && <p role="status" className="flex items-center gap-1.5 pl-1 text-[12px] leading-tight text-ink-2"><LoaderCircle className="size-3.5 shrink-0 animate-spin text-accent-strong" aria-hidden />{t.workingShort}</p>}
       <div className="flex justify-around gap-2 @2xl:flex-col">
         {KEYS.map((key) => <ShapeStepper key={key} shapeKey={key} now={now} target={target} onPress={shape.press} />)}
       </div>
