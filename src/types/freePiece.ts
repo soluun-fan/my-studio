@@ -26,6 +26,8 @@ export type FreePiece = {
    * and sewn in a last one of its own, so it closes round the finished garment instead of through it while that is sewn.
    */
   dressedLast?: boolean;
+  /** Added ready-made from the Trims tab (D-64): which belt, or a tie. Absent = drawn by hand. */
+  trim?: import("./pieceTrim").PieceTrim;
 };
 
 export type FreePieceId = FreePiece["id"];

@@ -34,7 +34,7 @@ describe("withBelt", () => {
   it("adds a strap of its type round the waist, one layer out, closed into a ring, cut from its own fabric", () => {
     const leather = withBelt(DEFAULT_SPEC, "leather", AT, "Belt")!;
     const strap = leather.spec.freePieces![0];
-    expect(strap).toMatchObject({ id: "free-1", allowance: 0, name: "Belt", dressedLast: true });
+    expect(strap).toMatchObject({ id: "free-1", allowance: 0, name: "Belt", dressedLast: true, trim: { kind: "belt" } });
     expect(leather.spec.arrangement).toEqual({ "free-1": "trunk.front.waist" });
     expect(leather.contact).toMatchObject({ layer: 1, strengthen: 12, thicknessMm: 3 });
     expect(leather.contact.tacks).toBeUndefined();
