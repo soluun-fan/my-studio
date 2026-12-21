@@ -3904,3 +3904,6 @@ grips). Nobody else please start direct 3D shaping.
   at the underarm), 0, 0.
 - **Left:** denim 96/82/98; the sash sliding off the small figure; run `deelDrape` + scorecard via heavy.sh. Probes saved in
   `docs/research/probes/` on the branch. Paused: owner out of usage.
+
+**Terminal 1 (Photo to 3D) takes (b), the deel underarm in the engine, 2026-12-21.** On `deel-underarm` (poplin done, denim at 96/82/98 left);
+adds the `deelDrape` case at waist 82 with 0 crossings. (a), landing `deel-p1` + `deel-cuff`, stays with A / C.
