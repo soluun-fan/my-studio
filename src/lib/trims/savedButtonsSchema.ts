@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { GARMENT_KINDS } from "@/lib/constants";
 import { clothPieceIdSchema } from "@/lib/pattern/clothPieceIdSchema";
 import { BUTTON } from "./buttonSettings";
 
@@ -19,6 +20,6 @@ const button = z.object({
  * the studio. A button may only name a buttonhole the garment has.
  */
 export const savedButtonsSchema = z.object({
-  kind: z.enum(["tee", "dress", "skirt", "pants"]),
+  kind: z.enum(GARMENT_KINDS),
   buttons: z.array(button).max(60), holes: z.array(hole).max(60),
 }).refine(({ buttons, holes }) => buttons.every(({ holeId }) => !holeId || holes.some(({ id }) => id === holeId)), { message: "A button names a buttonhole the garment does not have." });

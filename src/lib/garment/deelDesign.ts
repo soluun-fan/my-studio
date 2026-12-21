@@ -1,4 +1,5 @@
 import { VIEWER } from "@/lib/constants";
+import { deelInputOf } from "@/lib/deel/deelInputOf";
 import { draftDeel } from "@/lib/deel/draftDeel";
 import type { GarmentDesign, GarmentSeam } from "@/types/garment";
 import type { Mannequin } from "@/types/mannequin";
@@ -17,8 +18,7 @@ const seam = (a: [string, string], b: [string, string], isFold?: true): GarmentS
  * by fold seams that leave no seam. How the pieces are put together is not in the source: DECISION(D-29–D-32), TODO(pattern-maker).
  */
 export function deelDesign(spec: GarmentSpec, mannequin: Mannequin): GarmentDesign {
-  if (!spec.deel) throw new Error("A deel needs its own measurements");
-  const draft = draftDeel(spec.deel);
+  const draft = draftDeel(deelInputOf(spec));
   const shoulderTip = Math.max(...mannequin.arms.map(({ joint }) => Math.abs(joint.x)));
   const q = deelQuarter(draft, shoulderTip);
   const [back, outer, inner] = deelBodies(q);
