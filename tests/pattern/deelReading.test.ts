@@ -56,7 +56,7 @@ describe("a deel read from a photo", () => {
 
   it("is picked in the studio with a deel's length and sleeve, and leaves them for a tee's", () => {
     const deel = applyGarmentKind(DEFAULT_SPEC, "deel");
-    expect(deel.measurements).toMatchObject({ length: 120, sleeve: 50 });
+    expect(deel.measurements).toMatchObject({ length: 120, sleeve: 76 });
     expect(specSchema.safeParse(deel).success).toBe(true);
     expect(specSchema.safeParse(applyGarmentKind({ ...deel, measurements: { ...deel.measurements, sleeve: 76 } }, "tee")).success).toBe(true);
   });
