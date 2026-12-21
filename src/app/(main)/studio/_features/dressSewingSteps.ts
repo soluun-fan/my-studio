@@ -1,13 +1,15 @@
+import { hasDressWaistSeam } from "@/lib/pattern/hasDressWaistSeam";
 import type { Dictionary } from "@/types/i18n";
-import type { SewingStep, StyleOptions } from "@/types/pattern";
+import type { GarmentSpec, SewingStep } from "@/types/pattern";
 
 /**
  * The order a knit dress is sewn in for its style: an off-shoulder top has no shoulders, neckband or armholes but a top band;
- * a waist seam (a skirt cut on its own or a sash) closes bodice and skirt apart and joins them, gathering a gathered skirt first.
+ * a waist seam (a skirt cut on its own, a sash or a peplum) closes bodice and skirt apart and joins them, gathering a gathered skirt first.
  */
-export function dressSewingSteps(style: StyleOptions, steps: Dictionary["sewing"]["dressSteps"]): SewingStep[] {
+export function dressSewingSteps(spec: Pick<GarmentSpec, "style" | "addedParts">, steps: Dictionary["sewing"]["dressSteps"]): SewingStep[] {
+  const { style } = spec;
   const isOffShoulder = style.neckline === "offShoulder";
-  const hasWaistSeam = (style.skirt ?? "straight") !== "straight" || Boolean(style.hasSash);
+  const hasWaistSeam = hasDressWaistSeam(spec);
   const top = isOffShoulder ? [] : [steps.shoulders, style.backZip ? steps.backZip : steps.neckband, steps.armholes];
   const body = hasWaistSeam
     ? [steps.bodiceSides, ...(style.skirt === "gathered" ? [steps.gather] : []), steps.waist]

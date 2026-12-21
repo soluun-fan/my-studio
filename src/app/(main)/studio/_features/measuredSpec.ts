@@ -1,9 +1,9 @@
 import { figureLadder } from "@/lib/mannequin/figureLadder";
+import { withWholeLength } from "@/lib/parts/withWholeLength";
 import { garmentKind } from "@/lib/pattern/garmentKind";
 import { hemLengthCm } from "@/lib/pattern/hemLengthCm";
-import { KIND_MEASUREMENT_FIELDS } from "@/lib/pattern/kindMeasurementFields";
 import { sleeveLengthCm } from "@/lib/pattern/sleeveLengthCm";
-import type { GarmentSpec, MeasurementKey } from "@/types/pattern";
+import type { GarmentSpec } from "@/types/pattern";
 import type { HemPosition } from "@/types/photo";
 
 /**
@@ -14,16 +14,11 @@ import type { HemPosition } from "@/types/photo";
 export function measuredSpec(spec: GarmentSpec, hem: HemPosition | null, sleeveAt: number | null, top: HemPosition | null = null): GarmentSpec {
   if (!hem && sleeveAt === null) return spec;
   const kind = garmentKind(spec);
-  const fields = KIND_MEASUREMENT_FIELDS[kind];
-  const fit = (key: MeasurementKey, cm: number) => {
-    const range = fields.find((field) => field.key === key);
-    return range ? { [key]: Math.min(range.max, Math.max(range.min, Math.round(cm * 2) / 2)) } : {};
-  };
   try {
     const ladder = figureLadder(spec.measurements, "female");
-    const length = hem ? fit("length", hemLengthCm(kind, hem, ladder, top)) : {};
-    const sleeve = sleeveAt === null ? {} : fit("sleeve", sleeveLengthCm(sleeveAt, ladder));
-    return { ...spec, measurements: { ...spec.measurements, ...length, ...sleeve } };
+    // What the photo shows is the whole garment, a hem ruffle or a bell cuff included.
+    const hemmed = hem ? withWholeLength(spec, "length", hemLengthCm(kind, hem, ladder, top)) : spec;
+    return sleeveAt === null ? hemmed : withWholeLength(hemmed, "sleeve", sleeveLengthCm(sleeveAt, ladder));
   } catch {
     return spec;
   }

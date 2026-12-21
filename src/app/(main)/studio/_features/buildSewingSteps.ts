@@ -3,6 +3,7 @@ import { garmentKind } from "@/lib/pattern/garmentKind";
 import { isCuffed } from "@/lib/pattern/isCuffed";
 import { sleeveStyleOf } from "@/lib/pattern/sleeveStyleOf";
 import { dressSewingSteps } from "./dressSewingSteps";
+import { partSewingSteps, type PartAnchors } from "./partSewingSteps";
 import type { Dictionary } from "@/types/i18n";
 import type { GarmentSpec, SewingStep, YardageEstimate } from "@/types/pattern";
 
@@ -12,8 +13,13 @@ export function buildSewingSteps(spec: GarmentSpec, text: Dictionary["sewing"], 
   const sa = `${style.seamAllowance} cm`;
   const withSa = (step: SewingStep): SewingStep => ({ title: step.title, detail: fillTemplate(step.detail, { sa, fold: text.folds[layout].step }) });
   const kind = garmentKind(spec);
-  if (kind === "dress") return dressSewingSteps(style, text.dressSteps).map(withSa);
-  if (kind !== "tee") return text.kindSteps[kind].map(withSa);
+  const withParts = (own: readonly SewingStep[], anchors: PartAnchors) => partSewingSteps(own, spec, text.parts, anchors).map(withSa);
+  if (kind === "dress") {
+    const { topBand, neckband, waist, hem } = text.dressSteps;
+    return withParts(dressSewingSteps(spec, text.dressSteps), { neckline: style.neckline === "offShoulder" ? topBand : neckband, waist, hem });
+  }
+  // The waistband's own step is the third or fourth; the hem's the last.
+  if (kind !== "tee") return withParts(text.kindSteps[kind], { waist: text.kindSteps[kind][kind === "skirt" ? 3 : 4], hem: text.kindSteps[kind].at(-1) });
 
   const steps = text.steps, sleeve = sleeveStyleOf(spec);
   // A raglan has no shoulder seam: its sleeves go on first, and the neckline is finished over their tops.
@@ -22,14 +28,19 @@ export function buildSewingSteps(spec: GarmentSpec, text: Dictionary["sewing"], 
     ? [style.closure === "zip" ? steps.zip : steps.placket, { polo: steps.poloCollar, mandarin: steps.mandarinCollar, shirt: steps.shirtCollar, henley: steps.henleyBand }[style.collar]]
     : [style.backZip ? steps.backZip : style.neckline === "vneck" ? steps.vneck : steps.crew];
   const setIn = { setIn: steps.sleeves, bell: steps.sleeves, puff: steps.sleevesPuff, dropShoulder: steps.sleevesDropped, bishop: steps.sleeves, raglan: null }[sleeve];
-  return [
+  const sleeveHem = measurements.sleeve >= 40 ? steps.sleeveHemLong : steps.sleeveHemShort;
+  const bodyHem = (style.hem && style.hem !== "straight") || style.hasSideSlits ? steps.bodyHemCurved : steps.bodyHem;
+  const own = [
     style.collar ? (style.closure === "zip" ? steps.prepareZip : steps.preparePolo) : steps.prepare,
     ...(style.hasPocket ? [steps.pocket] : []),
     ...joins,
     ...neck,
     ...(setIn ? [setIn] : []),
     style.hasSideSlits ? steps.sidesSlit : steps.sides,
-    sleeve === "bishop" ? steps.cuffsBishop : isCuffed(spec) ? steps.cuffs : measurements.sleeve >= 40 ? steps.sleeveHemLong : steps.sleeveHemShort,
-    (style.hem && style.hem !== "straight") || style.hasSideSlits ? steps.bodyHemCurved : steps.bodyHem,
-  ].map(withSa);
+    sleeve === "bishop" ? steps.cuffsBishop : isCuffed(spec) ? steps.cuffs : sleeveHem,
+    bodyHem,
+  ];
+  // A cuffed sleeve has no hem step to replace: its part goes on the finished cuff.
+  const cuffed = isCuffed(spec) || sleeve === "bishop";
+  return withParts(own, { neckline: neck[0], ...(!cuffed && { sleeveHem }), hem: bodyHem });
 }
