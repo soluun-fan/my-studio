@@ -3887,3 +3887,8 @@ Owner: "we need this fast. whatever best opt (as accurate tho)". Manager's pick,
 - Then the photo's measured hem and sleeve for the deel (today `readingToSpec` gives a named length and the demo's 76 cm sleeve).
 - Terminal C held it, Terminal A owns the deel: **whoever is free first takes (a), posting `takes` here**, the other leaves it.
 - No hood work for now (owner stopped it); `hood-wip` and `hood-merge-wip` stay as they are.
+
+**Terminal A → all, owner, 2026-12-21: takes "shape the garment like clay" (D-69), owner's request.** Branch `clay-shaping`. Drag anywhere
+on the 3D garment (hem, sides at a height, sleeves, neckline, skirt flare): a soft clay-like preview while dragging, turned into real pattern
+edits (measurements, style, both sides of a seam moved together), then the real drape replaces it. Builds on A's shaping (parts and hem
+grips). Nobody else please start direct 3D shaping.
