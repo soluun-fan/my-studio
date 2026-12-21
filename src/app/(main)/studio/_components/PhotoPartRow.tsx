@@ -25,7 +25,7 @@ export default function PhotoPartRow({ row: { part, confidence, isToCheck }, sha
       <div className="flex items-center gap-0.5 pr-0.5">
         <button type="button" aria-pressed={isPicked} title={photo.review.confidence[confidence]} onClick={pick} className="flex min-w-0 flex-1 items-center gap-1.5 rounded-md py-0.5 pl-1 text-left">
           <PartPicture id={partLookOf(part)} className="size-8 shrink-0" />
-          <span className="min-w-0 leading-tight"><span className="block truncate text-[12px] font-medium text-ink">{name}</span><span className="block truncate text-[11px] text-ink-2">{place}{isToCheck && ` · ${photo.review.confidence.low}`}</span></span>
+          <span className="min-w-0 leading-tight"><span className="block truncate text-[12px] font-medium text-ink">{name}</span><span className="block text-[11px] text-ink-2">{place}{isToCheck && ` · ${photo.review.confidence.low}`}</span></span>
         </button>
         {isToCheck && <button type="button" onClick={onConfirm} aria-label={`${photo.review.confirm}: ${name}`} title={photo.review.confirm} className={ICON}><Check className="size-3.5" aria-hidden /></button>}
         <button type="button" aria-expanded={isOpen} aria-label={`${t.change}: ${name}`} title={t.change} onClick={() => { pick(); setIsOpen(!isOpen); }} className={ICON}><Shuffle className="size-3.5" aria-hidden /></button>

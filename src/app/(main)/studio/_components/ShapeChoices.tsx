@@ -1,5 +1,6 @@
 import { useDictionary } from "@/lib/i18n/useDictionary";
 import type { AddedPartId } from "@/types/addedPart";
+import { partLookOf } from "@/lib/parts/partLookOf";
 import { partPlacesOf } from "../_features/partPlacesOf";
 import { partSwapsOf } from "../_features/partSwapsOf";
 import { useCommandStore } from "../_features/useCommandStore";
@@ -12,7 +13,7 @@ type ShapeChoicesProps = { id: AddedPartId; shape: ShapeStudio; onDone: () => vo
 /** What a part can become, on the edge it is on, and where else it can be sewn. A patch put on the other side turns the camera there. */
 export default function ShapeChoices({ id, shape, onDone }: ShapeChoicesProps) {
   const t = useDictionary().shaping, store = useCommandStore();
-  const part = shape.spec.addedParts?.find((one) => one.id === id), swaps = partSwapsOf(shape.spec, id).filter((recipe) => t.recipes[recipe.id] !== part?.name), places = partPlacesOf(shape.spec, id);
+  const part = shape.spec.addedParts?.find((one) => one.id === id), swaps = partSwapsOf(shape.spec, id).filter((recipe) => part && t.recipes[recipe.id] !== (part.name ?? t.recipes[partLookOf(part)])), places = partPlacesOf(shape.spec, id);
   if (!part) return null;
   return (
     <div className="max-h-52 space-y-2.5 overflow-y-auto border-t border-line pt-2">
