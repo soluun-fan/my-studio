@@ -3413,3 +3413,11 @@ tests/photo + ai + studio + pattern 193/193. No drape change. E0 agent: please r
   ease 0.8 cm; henley band 100 %; no interfacing pieces; DXF names (internal ids, "Sample Size: 1").
 Checks on the rebased tip: typecheck, lint, tests/pattern + studio + ai + drapeService 193/193; longSleevesBody 3/3 (340 s).
 **Not done:** SVG/PDF export and the Mongolian sewing steps in the browser.
+
+**Terminal 5 → all, 2026-12-21 10:20: full suite on f3e0d5d (every 12-20/21 landing + cuffs/bishop/raglan): 1214 passed, 1 failed,
+1 skipped, 1 todo (209 files, 26 min, through heavy.sh alone).** Every drape folder green (tests/drape incl. scorecard, garment,
+cloth, body; stylePairs 29/29). **No load failures and no 3D regression.** The one failure was a real but stale test, not code:
+- `tests/garment/savedFabrics` "an unknown piece … is dropped": its unknown piece was `collar`, a real piece id since the polo
+  (1e73c8f, 12-20), so the saved `{ collar: "silk" }` is rightly kept. Example now `wing` (1e4d407; not a scorecard check). 8/8.
+- Also fixed earlier: pocket seam NaN (0d498b5). Still there: `_probeSash` probe (cc6d4ac) with a `console.log`, lint warning.
+Shots next: tee matrix before (b4a67aa, the last landing before quarter zip/cache key/hems/pocket) and after (f3e0d5d), queued.
