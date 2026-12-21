@@ -6,6 +6,9 @@ import { patternPieceOf } from "./patternPieceOf";
 import { pieceEdges } from "./pieceEdges";
 import { taggedEdgeNames } from "./taggedEdgeNames";
 
+/** The hood starts this far (m) above its neck seam and is drawn down onto it: started level, its slack was sewn into folds through each other at the neck. */
+const ABOVE_SEAM = 0.04;
+
 /**
  * A hooded tee's hood (D-58, ALD p.157): its two halves, each round the head from the centre back (its point 1 at the back neck)
  * towards the face, the body's left one first, then its mirror image. The halves are sewn together along the head curve and each
@@ -21,7 +24,7 @@ export function hoodPieces(pattern: DraftedPattern): Pick<GarmentDesign, "pieces
     return {
       key: `hood${side}`, pieceId: "hood", edges: pieceEdges(piece, names, isMirrored), finish: "fabric", hems: ["front"], lines: flatLines(piece, isMirrored),
       // Pattern x runs round the back towards the face: on the body's left for the first half, its right for the mirrored one.
-      placement: { round: "ring", turn: Math.PI, at: { x: 0, y: piece.start.y / 100 }, y: VIEWER.neckY, across: -1 },
+      placement: { round: "ring", turn: Math.PI, at: { x: 0, y: piece.start.y / 100 }, y: VIEWER.neckY + ABOVE_SEAM, across: -1 },
     };
   });
   const seams: GarmentSeam[] = [{ a: ["hoodLeft", "crown"], b: ["hoodRight", "crown"] }];
