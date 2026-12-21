@@ -2,7 +2,7 @@
 // (docs/photo-to-3d.md §7.4, D-35). The whole figure is kept in frame, as in a photo of someone wearing the garment.
 // The body wears the Avatar tab's "Natural" look (skin and hair): on the white shop figure a segmenter cannot tell skin from cloth.
 //   npm run eval:render -- [baseUrl]     COUNT=<n> cases (default 120); ONLY=<k,k> renders only those; LOOK=<shop|natural|…>;     needs the app running; writes evals/renders/<id>.png + <id>.json (not in git)
-import { mkdir, writeFile } from "node:fs/promises";
+import { access, mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { chromium } from "playwright";
 import { evalCases } from "./evalCases.mjs";
@@ -31,6 +31,8 @@ const page = await context.newPage();
 
 for (const { garment, fit, neckline, skirt, length, sleeve, fabric, print } of CASES.filter((_, k) => (!process.env.ONLY || process.env.ONLY.split(",").includes(String(k))) && k >= Number(process.env.FROM ?? 0))) {
   const id = `${garment}-${fit}-${neckline}${skirt ? `-${skirt}` : ""}-${length}${sleeve ? `-s${sleeve}` : ""}-${fabric}-${print}`;
+  // A case already rendered (a crashed run being resumed) is kept; REDO=1 renders every case again.
+  if (!process.env.REDO && (await access(path.join(folder, `${id}.png`)).then(() => true, () => false))) continue;
   // Every studio link carries a sleeve (a skirt's is ignored); one the studio cannot read restores the last saved design instead.
   const params = new URLSearchParams({ garment, fit, neckline, sleeve: String(sleeve ?? 22), length: String(length), fabric, print, ...(skirt ? { skirt } : {}) });
   await page.goto(`${base}/studio?${params}`);
