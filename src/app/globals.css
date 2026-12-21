@@ -1,10 +1,13 @@
 @import "tailwindcss";
 @import "./aura.css";
+@import "./landing-hero.css";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme inline {
   --font-sans: var(--font-inter), system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* Home page only: the classic tailoring house serif for headings (loaded in the home page.tsx). */
+  --font-serif: var(--font-cormorant), Georgia, "Times New Roman", serif;
   --color-accent: var(--accent);
   --color-accent-soft: var(--accent-soft);
   --color-accent-strong: var(--accent-strong);
@@ -37,6 +40,9 @@
   --color-stone: #b8aea2;
   --color-burgundy: #763b43;
   --color-taupe: #b8a58a;
+  /* The bright paper the ready-made designs stand on, and the warm near-black of the dark sections. */
+  --color-paper: #fbfaf7;
+  --color-charcoal: #1a1917;
 }
 
 .dot-grid {

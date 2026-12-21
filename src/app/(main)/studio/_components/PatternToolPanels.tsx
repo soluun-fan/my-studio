@@ -14,8 +14,6 @@ import SegmentPanel from "./SegmentPanel";
 import SeamToolPanel from "./SeamToolPanel";
 import ShapeSizePanel from "./ShapeSizePanel";
 import TransformPanel from "./TransformPanel";
-import TopstitchPanel from "./TopstitchPanel";
-import ButtonPanel from "./ButtonPanel";
 import InternalLinePanel from "./InternalLinePanel";
 
 type PatternToolPanelsProps = {
@@ -25,7 +23,7 @@ type PatternToolPanelsProps = {
     onMove: (piece: ClothPieceId, point: string, offset: Point | null) => void;
     onAdd: (piece: ClothPieceId, partKey: string, along: number) => void; onShape: (piece: ClothPieceId, partKey: string, shape: PartShape | null) => void;
   };
-  /** Rectangle or ellipse clicked once: the size to type, then place or cancel. */
+  /** Rectangle clicked once: the size to type, then place or cancel. */
   sizing: { isOpen: boolean; onPlace: (width: number, height: number) => void; onCancel: () => void };
   drawn: { change: (id: `free-${number}`, change: FreePieceChange) => void; remove: (id: `free-${number}`) => void };
   /** The seam picked with a sewing tool (C3), to flip or unpick. */
@@ -55,13 +53,11 @@ export default function PatternToolPanels({ tool, pattern, spec, selectedPiece, 
         onShape={(key, shape) => segment && points.onShape(segment.piece, key, shape)} />
     );
   }
-  if (tool === "rectangle" || tool === "ellipse") {
+  if (tool === "rectangle") {
     if (sizing.isOpen) return <ShapeSizePanel shape={tool} onPlace={sizing.onPlace} onCancel={sizing.onCancel} />;
     return <p className={hintBox}>{t.drawing.hint[tool]}</p>;
   }
   if (tool === "sewSegment" || tool === "sewFree") return <SeamToolPanel mode={tool === "sewSegment" ? "segment" : "free"} seams={spec.seams?.added ?? []} {...seamTool} />;
-  if (tool === "topstitch") return <TopstitchPanel />;
-  if (tool === "button") return <ButtonPanel />;
   if (tool === "internalLine") return <InternalLinePanel />;
   if (tool === "polygon") return <p className={hintBox}>{t.drawing.hint.polygon}</p>;
   if (!free || !selectedPiece || !isFreePieceId(selectedPiece)) return null;

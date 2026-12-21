@@ -24,3 +24,6 @@ tests/fixtures/dxf/_local/
 # Playwright (tests/e2e)
 /test-results/
 /playwright-report/
+
+# embedded development database (PGlite), when DATABASE_URL is not set
+/.data

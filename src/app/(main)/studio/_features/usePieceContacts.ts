@@ -6,9 +6,9 @@ import type { PieceContact, PieceContacts } from "@/types/layers";
 import { withPieceContact } from "./withPieceContact";
 
 /**
- * Each piece's simulation settings in the Property Editor (CLO): Layer and Additional Thickness – Collision (plan D3), Shrinkage
- * Weft / Warp (D6) and Freeze / Deactivate (D2). A change merges into the piece's settings; plain values are left out
- * (`withPieceContact`), so a garment with none sends none.
+ * Each piece's simulation settings (CLO): layer, shrinkage, pressure, elastic, glue, freeze/deactivate. The Property Editor no
+ * longer sets them (owner, 2026-12-18); those of a saved design, project or undo step still drape, and the belt and tie commands
+ * set their own pieces' (`setPieceContact`, merged by `withPieceContact`).
  */
 export function usePieceContacts() {
   const [contacts, setContacts] = useState<PieceContacts>({});

@@ -35,7 +35,7 @@ export default function MobileMenu({ links, locale, text }: MobileMenuProps) {
           </div>
           <nav aria-label={text.label} className="mt-6 flex flex-col">
             {links.map((link) => (
-              <Link key={link.href} href={link.href} onClick={close} className="flex min-h-14 items-center border-b border-ink-black/10 text-[22px] font-semibold tracking-[-0.02em] text-ink-black">
+              <Link key={link.href} href={link.href} onClick={close} className="flex min-h-14 items-center border-b border-ink-black/10 font-serif text-[28px] font-normal text-ink-black">
                 {link.label}
               </Link>
             ))}

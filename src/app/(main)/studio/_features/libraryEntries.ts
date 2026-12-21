@@ -1,31 +1,27 @@
-import { FABRIC_PRESETS } from "@/lib/cloth/fabricPresets";
 import { DEFAULT_SPEC, GARMENT_KINDS, STYLE_PRESETS } from "@/lib/constants";
 import { applyGarmentKind } from "@/lib/pattern/applyGarmentKind";
 import { garmentKind } from "@/lib/pattern/garmentKind";
 import type { DrapeRequest } from "@/types/drape";
-import type { FabricId } from "@/types/fabric";
-import type { MannequinPose, MannequinSettings } from "@/types/garment3d";
+import type { MannequinSettings } from "@/types/garment3d";
 import type { Dictionary } from "@/types/i18n";
 import type { GarmentSpec } from "@/types/pattern";
 import type { LibraryItem } from "./libraryItemSchema";
 import type { ProjectFile } from "./projectFileSchema";
 
-export type LibraryTab = "garments" | "avatars" | "poses" | "fabrics" | "trims" | "projects";
+export type LibraryTab = "garments" | "avatars" | "projects";
 
 /**
- * A card: what loading it does, its name, what its thumbnail shows (null: a fabric swatch), and whether it is in use now.
+ * A card: what loading it does, its name, what its thumbnail shows, and whether it is in use now.
  * `still`: a picture shipped in `public/library` (made once from the same drape, default colour), shown instead of draping
  * the thumbnail on every visit; only the visitor's own projects are drawn live.
  */
 export type LibraryEntry = {
   id: string; item: LibraryItem; label: string; isCurrent: boolean;
-  thumbnail: { request: DrapeRequest; colour: string; withGarment: boolean } | null;
+  thumbnail: { request: DrapeRequest; colour: string; withGarment: boolean };
   still?: string;
 };
 
-type LibraryState = { spec: GarmentSpec; material: FabricId; mannequin: MannequinSettings; colour: string; recent: ProjectFile[] };
-
-const POSES: MannequinPose[] = ["relaxed", "a_pose", "hands_on_hips", "crossed", "walking"];
+type LibraryState = { spec: GarmentSpec; mannequin: MannequinSettings; colour: string; recent: ProjectFile[] };
 
 /**
  * The cards of one Library tab. Garments are draped in jersey on a standing body of the avatar's gender, so their thumbnails
@@ -48,10 +44,6 @@ export function libraryEntries(tab: LibraryTab, state: LibraryState, t: Dictiona
     isCurrent: mannequin.kind === body && mannequin.gender === gender,
     thumbnail: bare({ kind: body, gender, display: body === "body" ? "full" : "shoulders", pose: "relaxed" }),
   }))).map((entry) => still(entry, false));
-  if (tab === "poses") return POSES.map((pose) => ({ id: `pose-${pose}`, item: { type: "pose" as const, pose }, label: t.library.poses[pose],
-    isCurrent: mannequin.pose === pose, thumbnail: bare({ ...stand, pose }) })).map((entry) => still(entry, true));
-  if (tab === "fabrics") return (Object.keys(FABRIC_PRESETS) as FabricId[]).map((fabric) => ({ id: `fabric-${fabric}`, item: { type: "fabric" as const, fabric },
-    label: t.studio.material.names[fabric], isCurrent: state.material === fabric, thumbnail: null }));
   if (tab === "projects") return state.recent.map((project) => ({ id: `project-${project.name}`, item: { type: "project" as const, name: project.name }, label: project.name,
     isCurrent: false, thumbnail: { request: { spec: project.design.spec, fabric: project.fabrics.material, mannequin: project.avatar }, colour: project.design.fabricHex ?? colour, withGarment: true } }));
   return [];

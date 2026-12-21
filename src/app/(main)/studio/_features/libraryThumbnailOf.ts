@@ -14,7 +14,7 @@ export function libraryThumbnailOf(request: DrapeRequest, colour: string, withGa
   const key = JSON.stringify({ request, colour, withGarment });
   const make = async () => {
     const body = await fetchMannequin(requestWearer(request));
-    const garment = withGarment ? await fetchDrapedGarment(request, new AbortController().signal) : null;
+    const garment = withGarment ? await fetchDrapedGarment(request, new AbortController().signal, "thumbnail") : null;
     return renderLibraryThumbnail(body, garment, colour);
   };
   return { key, make };
