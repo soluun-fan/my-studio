@@ -1,20 +1,16 @@
-import { useState } from "react";
 import { ArrowDown, ArrowUp, PenLine, X } from "lucide-react";
 import { FABRIC_PRESETS } from "@/lib/cloth/fabricPresets";
-import { GARMENT_KINDS } from "@/lib/constants";
 import { fillTemplate } from "@/lib/i18n/fillTemplate";
 import { useDictionary } from "@/lib/i18n/useDictionary";
 import { garmentKind } from "@/lib/pattern/garmentKind";
 import type { FabricId } from "@/types/fabric";
 import type { OutfitGarment } from "@/types/outfit";
-import type { GarmentKind, GarmentSpec } from "@/types/pattern";
+import type { GarmentSpec } from "@/types/pattern";
 
 type OutfitSectionProps = {
   /** The garment being edited, outermost. */
   edited: GarmentSpec;
   outfit: OutfitGarment[];
-  canAdd: boolean;
-  onAdd: (kind: GarmentKind) => void;
   onFabric: (index: number, fabric: FabricId) => void;
   onMove: (index: number, by: -1 | 1) => void;
   onRemove: (index: number) => void;
@@ -25,10 +21,9 @@ type OutfitSectionProps = {
 const FABRICS = Object.keys(FABRIC_PRESETS) as FabricId[];
 const icon = "grid size-6 place-items-center rounded text-ink-2 hover:bg-surface-3 hover:text-ink disabled:opacity-30";
 
-/** The Object Browser's garments (CLO's outfit): the one edited on top, those worn under it below, each layer movable in or out. */
-export default function OutfitSection({ edited, outfit, canAdd, onAdd, onFabric, onMove, onRemove, onEdit }: OutfitSectionProps) {
+/** The Object Browser's garments (CLO's outfit): the one edited on top, those worn under it below (from a saved design or project), each layer movable in or out. No garment is added here (owner, 2026-12-18): the 3D window's Underneath picker does that job. */
+export default function OutfitSection({ edited, outfit, onFabric, onMove, onRemove, onEdit }: OutfitSectionProps) {
   const t = useDictionary(), o = t.outfit, kinds = t.studio.customize.kinds;
-  const [adding, setAdding] = useState<GarmentKind>("pants");
   // Shown outermost first, as worn; the outfit itself is innermost first.
   const rows = outfit.map((garment, index) => ({ garment, index })).reverse();
   return (
@@ -56,14 +51,7 @@ export default function OutfitSection({ edited, outfit, canAdd, onAdd, onFabric,
           );
         })}
       </ul>
-      <div className="mt-2 flex items-center gap-1.5 px-2">
-        <select aria-label={o.add} value={adding} onChange={(event) => setAdding(event.target.value as GarmentKind)} disabled={!canAdd}
-          className="min-w-0 flex-1 rounded border border-line bg-surface-2 px-1 py-1 text-[12px]">
-          {GARMENT_KINDS.filter((kind) => kind !== "deel" && kind !== "jacket").map((kind) => <option key={kind} value={kind}>{kinds[kind]}</option>)}
-        </select>
-        <button type="button" disabled={!canAdd} onClick={() => onAdd(adding)} title={o.slow} className="rounded-md border border-line bg-surface-2 px-2 py-1 text-[12px] font-medium hover:bg-surface-3 disabled:opacity-40">{o.add}</button>
-      </div>
-      {!canAdd && <p className="mt-1 px-2 text-[11px] text-ink-3">{o.full}</p>}
+      {rows.length === 0 && <p className="mt-1 px-2 text-[11px] text-ink-3">{o.none}</p>}
     </div>
   );
 }

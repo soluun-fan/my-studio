@@ -11,7 +11,7 @@ export default function ExampleChips({ label, examples }: ExampleChipsProps) {
         <Link
           key={example.href}
           href={example.href}
-          className="glass rounded-full px-3 py-1 font-medium max-md:inline-flex max-md:min-h-11 max-md:items-center text-ink-2 transition hover:border-accent hover:text-ink"
+          className="border border-line-strong px-3 py-1 font-medium max-md:inline-flex max-md:min-h-11 max-md:items-center text-ink-2 transition hover:border-accent hover:text-ink"
         >
           {example.label}
         </Link>

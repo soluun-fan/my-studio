@@ -1,21 +1,17 @@
 import { useId } from "react";
 import { useDictionary } from "@/lib/i18n/useDictionary";
-import type { MannequinDisplay, MannequinGender, MannequinKind, MannequinLook, MannequinPose, MannequinSettings } from "@/types/garment3d";
-import PillGroup from "./PillGroup";
+import type { MannequinDisplay, MannequinGender, MannequinKind, MannequinSettings } from "@/types/garment3d";
 
-type MannequinDisplayControlsProps = { /** Trousers only go on a whole body, whatever was picked. */ needsLegs: boolean; mannequin: MannequinSettings; look: MannequinLook; onChange: (change: Partial<MannequinSettings>) => void; onLook: (look: MannequinLook) => void };
-
-const LOOKS: MannequinLook[] = ["gloss", "sculpted", "shop", "chrome", "natural"];
+type MannequinDisplayControlsProps = { /** Trousers only go on a whole body, whatever was picked. */ needsLegs: boolean; mannequin: MannequinSettings; onChange: (change: Partial<MannequinSettings>) => void; };
 
 const select = "w-full rounded-md border border-line-strong bg-surface-2 px-3 py-2 text-[13px] text-ink outline-none focus-visible:ring-2 focus-visible:ring-accent";
 const label = "block text-[12px] text-ink-2";
 
-/** Mannequin type (dress form or whole body), a body's look, its figure, what is shown and the pose (a whole body can also walk). Its size is in `AvatarBodyControls`. */
-export default function MannequinDisplayControls({ needsLegs, mannequin, look, onChange, onLook }: MannequinDisplayControlsProps) {
+/** Mannequin type (dress form or whole body), its figure and what is shown. Its size is in `AvatarBodyControls`. */
+export default function MannequinDisplayControls({ needsLegs, mannequin, onChange }: MannequinDisplayControlsProps) {
   const id = useId();
   const { mannequin: text } = useDictionary().studio;
   const isBody = needsLegs || mannequin.kind === "body";
-  const hasArms = isBody ? mannequin.display !== "none" : mannequin.display === "full";
   return (
     <div className="space-y-3">
       <label htmlFor={`${id}-kind`} className={label}>{text.kind}</label>
@@ -24,7 +20,6 @@ export default function MannequinDisplayControls({ needsLegs, mannequin, look, o
         <option value="body">{text.anatomy}</option>
       </select>
       {needsLegs && <p className="text-[12px] text-ink-3">{text.needsLegs}</p>}
-      {isBody && mannequin.display !== "none" && <PillGroup label={text.look} value={look} onChange={onLook} options={LOOKS.map((value) => ({ value, label: text.looks[value] }))} />}
       <label htmlFor={`${id}-gender`} className={label}>{text.gender}</label>
       <select id={`${id}-gender`} value={mannequin.gender} onChange={(event) => onChange({ gender: event.target.value as MannequinGender })} className={select}>
         <option value="female">{text.female}</option>
@@ -39,16 +34,6 @@ export default function MannequinDisplayControls({ needsLegs, mannequin, look, o
         </>}
         <option value="none">{text.noShoulders}</option>
       </select>
-      {hasArms && <>
-        <label htmlFor={`${id}-pose`} className={label}>{text.pose}</label>
-        <select id={`${id}-pose`} value={mannequin.pose} onChange={(event) => onChange({ pose: event.target.value as MannequinPose })} className={select}>
-          <option value="relaxed">{text.relaxed}</option>
-          <option value="a_pose">{text.aPose}</option>
-          <option value="hands_on_hips">{text.handsOnHips}</option>
-          <option value="crossed">{text.crossed}</option>
-          {isBody && <option value="walking">{text.walking}</option>}
-        </select>
-      </>}
     </div>
   );
 }

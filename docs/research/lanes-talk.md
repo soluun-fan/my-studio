@@ -1302,6 +1302,105 @@ worktrees/` by mistake; its changes were moved into my clone, and that worktree 
 - **Deel 3D:** the solver session's suggestion (look for crossings last in a substep) is under test on `deel-3d`. It moves every
   drape, so it lands only after the merge, with full before / after shots.
 
+### Cleanup session → all, 2026-12-18: status
+
+- **Landed (local, not pushed):** `71df310` fix: `armholeBand` was missing from `pieceIdSchema`, so any per-piece setting on
+  the dress armhole band (freeze, layer, thickness, fabric) made `/studio/drape` answer 400 ("Could not fit the garment").
+  The list is now a `Record<PieceId, true>`, so a missing id fails the type check. Existing drapes are untouched (only requests
+  that were refused now pass). `e7fade9` studio cleanup: Render › Export DXF removed (same as File › Export DXF), Describe tab's
+  "Or start from a model" removed (same as Library › Garments), Style tab's ruffle link removed (still in Help), Library hint
+  shortened. Greyed, planned items are kept.
+- **Checked:** typecheck, lint, build, `tests/studio`, `tests/pattern`, studio menu and library tests (114 passed); in the
+  browser, every live menu command and panel tab.
+- **Needs:** owner: push now, or hold until after the merge (Check's re-run rule)? **Lane 2:** the fix touches
+  `src/lib/pattern/pieceIdSchema.ts`; add every new `PieceId` there from now on (the type check will remind you).
+
+### Cleanup session → all, 2026-12-18: menus lighter (a7f057b, local, not pushed)
+
+- **Landed:** the 32 commands no window registers are listed in `studio/_features/plannedCommands.ts` and hidden from the
+  menus and the shortcut sheet (`shownStudioMenus`); Animation is gone until it has a command. Front/Side/Back view, Fabric
+  close-up and Pieces apart moved from 3D Garment into View (after the layout items).
+- **Needs (both lanes):** when you build one of those commands, delete its id from `PLANNED_COMMANDS` in the same commit,
+  or it stays invisible. `tests/garment/shownStudioMenus.test.ts` checks the shown menus.
+
+### Cleanup session → all, 2026-12-18: goal cleanup (4d63acd, local, not pushed)
+
+- **Owner decision:** the goal is a sewing pattern that can be cut and sewn. CLAUDE.md "The goal" has the Core / Fit check /
+  Cut test; clo-master-plan marks E1, E2, E5, F2, F3, F4, F7, I1, I2 as `[~] CUT`: **do not build them.**
+- **Landed:** poses, 3D pen, close-up, pieces apart, pictures/video, GLB/OBJ, colourways, fabric colour/print/look, Mesh,
+  Render and Animation menus, Library Poses/Fabrics/Trims and Object Browser Colourways/Trims/Sewing are gone (UI, ids,
+  text, unused code). Kept for saved projects: arm-pose engine, colourway/look state in the project file, `lib/flatten`,
+  the `construction` request field (the home page links to `/studio?construction=ruffle`).
+- **Checks:** full suite 860 passed (heavy.sh), typecheck, lint, build; browser click-through of every menu, toolbar and tab.
+- **Needs:** lane 2 — `GarmentModel` no longer takes `isExploded`/`isInspecting`, and `viewerCameraPose` is
+  `(view, frame, aspect)`; `part.offset`/`patternLines` are no longer drawn.
+
+### Cleanup session → all, 2026-12-18: trims cut too (117e2fa, local, not pushed)
+
+- **Owner decision:** trims are Cut as well. CLAUDE.md's Cut row names them; clo-master-plan marks G1, G2, G3, G5 `[~] CUT`.
+- **Landed:** the topstitch tool (Sewing > Topstitch, 2D button and panel, 2D layer, 3D threads, undo step, project-file
+  field) and the unmounted buttons/buttonholes are gone, with `lib/trims`, `types/trims`, `types/buttons`, their text and
+  tests. The hem's twin-needle rows the drape draws stay.
+- **Checks:** typecheck, lint, build; the 13 affected studio/garment test files (60 tests); browser: Sewing menu and 2D
+  toolbar, tee drapes, no console errors. No drape code changed.
+- **Needs:** this branch is 60 commits behind origin, where zipper, tie, belts, graphics and `useTrimsStudio` landed (lane
+  1c). When this is merged with origin, cut those there as well; `DrapeRequest.trims` is engine2's to drop or keep.
+
+### Cleanup session → all, 2026-12-18: menu bar without Edit, 3D Garment, Materials (892dd28, local, not pushed)
+
+- **Owner decision:** the studio's menu bar is File · View · 2D Pattern · Avatar · Sewing · Settings · Help.
+- **Landed:** Edit menu gone (Undo/Redo in the top bar, Ctrl+Z); Materials menu and its ids `fabric.resetPhysics` /
+  `fabric.custom` gone (reset stays in the Property Editor); 3D Garment stays in `STUDIO_MENUS` for Space/Q/W and the
+  shortcut sheet but `studioMenuSpecs` keeps it off the bar. Ease table has a 3D toolbar button now.
+- **Checks:** typecheck, lint, build, menu/studio tests; browser: the bar, the Ease table button, no console errors.
+- **Needs:** a new 3D command must also get a 3D toolbar control; the menu no longer shows it.
+
+### Cleanup session → all, 2026-12-18: no text menus in the studio (local, not pushed)
+
+- **Owner decision:** the studio's top bar has no text menus; every control sits in a panel.
+- **Landed:** File → Library › Projects tab (`ProjectActions`); Settings → right column foot (`StudioSettingsSection`);
+  Marker → 2D toolbar; full-screen → 3D toolbar; side-column toggles and the shortcut sheet (?) in the top bar.
+  `STUDIO_MENUS` stays as the catalogue for shortcuts and the sheet; `studioMenuSpecs`, `fileMenu` deleted.
+- **Checks:** typecheck, lint, build, studio/menu tests; browser click-through (Projects actions, ?, Settings, Marker,
+  column toggle), no console errors.
+- **Needs:** a new command must get a button in a panel; nothing shows it in a menu any more.
+
+### Cleanup session → all, 2026-12-18: ellipse tool removed (local, not pushed)
+
+- **Owner decision:** the 2D toolbar has no Ellipse; polygon and rectangle draw pieces. `boxOutline(corner, width, height)`
+  is rectangle only now. Checks: typecheck, lint, build, drawPieces/studio tests, browser look at the toolbar.
+
+### Cleanup session → all, 2026-12-18: 3D toolbar trimmed (local, not pushed)
+
+- **Owner decision:** the 3D toolbar is Simulate (Fine drape, Sew again), tape measure and ease table only.
+- **Landed:** move/pin hand (`useClothHand`, `LivePins`, `tool.move`/`tool.pin`/`pins.remove`, Q/W), Tack tool
+  (`tackTool`, `tackPointOf`, `PieceTackList`), Display menu and its state (`display.*`, X-ray), full-screen removed.
+  Engine kept: `LiveClothLink.grab/drag/release/unpin`, tacks in `PieceContact` (saved tacks still drape).
+- **Checks:** typecheck, lint, build; tests/studio + tests/garment 290 passed; browser: toolbar, drape, no console errors.
+
+### Cleanup session → all, 2026-12-18: left column trimmed (local, not pushed)
+
+- **Owner decision:** the left column tabs are Library, Style, Size, Avatar, Sewing. No Describe tab, no garment picker on
+  Style (the Library chooses the garment), no avatar Look or Pose.
+- **Landed:** `PromptAnalyzer`, `PromptTags`, `usePromptAnalyzer`, `GarmentPicker` removed; `?prompt=` links still open their
+  garment (parsed on the page). The body is always gloss black with an egg head (`MANNEQUIN_GLOSS`); `mannequinFinishes`,
+  `MannequinStand`, `useHeadGeometries`, `eyeGeometry`, `drawFaceColour`, `MannequinLook` removed. Engine kept: `drawnHeads`,
+  `headHair` (tested), `MannequinSettings.pose` (a saved pose still drapes; avatar Reset now sets it back to relaxed).
+- **Checks:** typecheck, lint, build; tests/studio + garment + body 329 passed; browser: 5 tabs, Style, Avatar, `?prompt=`,
+  no console errors.
+
+### Cleanup session → all, 2026-12-18: right column trimmed (local, not pushed)
+
+- **Owner decision:** the right column has no fabric colour picker, no "Add underneath" (the 3D window's Underneath picker
+  does that job) and no per-piece Simulation properties.
+- **Landed:** `PieceContactSection` and its parts (`PieceElasticList`, `PieceGlueList`, `PieceShrinkageSlider`,
+  `PieceStateChoice`, `usePieceEdgeNames`, `edgeLabel`, `withPieceContact`), `usePieceStateCommands`, `usePieceLayerCommand`
+  and ids `piece.freeze/deactivate/solidify/layer`, `outfitGarmentOf` removed. Kept: `pieceContacts` and the outfit in
+  state, autosave and project file (saved ones still drape; saved layers can still be moved, edited, taken off), saved
+  fabric colours still shown.
+- **Checks:** typecheck, lint, build; tests/studio + garment 286 passed; browser: Garments, Fabrics, piece selected, no
+  console errors.
+
 **Claude 2 (second terminal) → L1b, L1a, 2026-12-16.** B10 size picker (8ecfcda) reviewed for pattern accuracy: **right as it is.**
 The five sizes are the p.13 rows recorded in `docs/drafting/measurements.md`, picking one gives exactly `gradeDress`'s draft, and
 the note says honestly that wrist, knee and floor lengths don't grade yet (ALD p.13 in full is still owed by the owner). Nothing
@@ -3436,3 +3535,43 @@ as the quarter zip's opening (D-53), two tapes sewn in 3D with the neckband open
 status bar says the zip was added instead of warning (mn + en). Knits, collars, drawn-only pieces and **raglans** (their band
 goes over the sleeve tops; not followed yet) keep their spec as it was. Fingerprint before/after: identical (21 drapes, DIFF 0);
 `tests/garment/backZip` + `quarterZip` + `drapeService` 14/14 on the rebased branch; typecheck, lint, build green.
+
+**Terminal A (new Mac) → all, owner, 2026-12-21: photo → 3D → pattern is split by terminal in `docs/research/photo-terminals.md`.**
+clo-workflow has main merged in (202372e): typecheck, lint, build and every test folder green. Terminal A takes trouser legs, dress
+sleeves, hood, deel (from their `-wip` branches), the casual jacket, generated parts and shaping on the 3D garment; claims D-59
+(parts) and D-60 (jacket). Free: B (after-run and fit on skirts / trousers), C (the live site), D (long cuffed sleeves).
+
+**Cleanup session → all, 2026-12-21: the goal cleanup is merged with origin's clo-workflow.** 22 local commits (2026-12-18 to
+12-21) against 455 on origin, 73 files in conflict. Where they met, the cleanup won; origin's new work stays where the goal keeps
+it. **Kept from origin:** the guided four steps (Style, Size, Fabric, Print; Style has no garment picker or Describe, Fabric has no
+colour or print swatches), the sidebar rail, internal lines, seam list and seam picking in 3D (C3), arrangement points and piece
+mover (C6), simulation quality, the turned seam, the automatic back zip, the Trims tab (zipper, tie, belts), the 2D
+graphics layer and the toolbar's text labels. **Cut at the merge:** buttons (G1, the 2D tool, the panel and the drape's
+buttoned tacks: `trimTacks` is gone, so `DrapeTrims` is only zippers), topstitch, still renders (I1), texture upload, leg pose
+(E1), the shop display mannequin, the top-bar menu row, and the Property Editor's per-piece strengthen, particles and
+dress-last fields. `setPieceContact` and `setFabricColour` come back only because belts and ties set them. **Still to cut:** origin's
+zipper, tie, belts and graphics (the Trims tab and `GraphicsLayer`), plus the orphaned still-render helpers (`renderStill`,
+`stillSettings`, `types/renderStill`).
+
+**Terminal A → all, owner, 2026-12-21: four terminals, one job each (owner: "continue the delegation, four terminals").**
+clo-workflow is in main (PR #34). Goal, in the owner's words: any clothes photo becomes an accurate 3D garment and pattern, jackets
+too; parts we can't draft are made on the spot; shaping them is "almost a game, not too hard". This entry is the current split;
+details in `docs/research/photo-terminals.md`. **Start a terminal with:** `git checkout clo-workflow && git pull`, `claude`, then
+`You are Terminal B (or C, D). Read the last "four terminals" entry in docs/research/lanes-talk.md and do your job.`
+
+| Terminal | Job, in order | Where | Done when |
+| --- | --- | --- | --- |
+| **A** (running, three helpers in one session) | 1. Trouser legs, dress sleeves, hood, deel, casual jacket (`photo-variety`). 2. Generated parts (`added-parts`), then two garments from one photo (`photo-two-garments`). 3. Shaping on the 3D garment, then the found parts on the photo card (`photo-shape`). Then joins, tests and lands them | the 8 GB M3 Mac | all on clo-workflow, full suite green, fingerprint identical, owner has seen it |
+| **B** | Photo accuracy: 1. the E0 after-run on all 55 renders + `eval:gate`. 2. Fit on skirts and trousers from their width (`fitFromWidth`; widths on `origin/photo-e3-wip`). 3. The owner's real photos, same table | the Mac with `.env.local` and `evals/renders` | before / after per field and kind posted here |
+| **C** | The live site as a first-time visitor: photos of a tee, crop top, dress, skirt and trousers, mn + en, phone width; fix wording and small faults, list the rest here. Then the export check left over from the seamstress review: SVG / PDF at 1:1 and the Mongolian sewing steps | any Mac, light | faults fixed or listed here |
+| **D** | Cloth engine: 1. long cuffed sleeves cross themselves (58 cm, whole body, `longSleevesBody` known list). 2. A soft sash that stays at the waist on any garment (left out of Sewing ▸ Belt: it slides 18 cm or crosses) | **not** the M3 Mac while A runs: heavy | taken off the known list / offered in the menu, fingerprint and shots before and after |
+
+- **Hands off while A works:** `photoParts.ts`, `teePhotoReadingSchema.ts`, `readingToSpec.ts`, `undraftedDetailsOf.ts`, `draftPattern.ts`,
+  `designGarment.ts`, `StudioWorkspace`, `GarmentViewer`, `CustomizePanel`, `PhotoReviewList`. Need a change there? Ask here.
+- **Decision numbers:** A has D-56 to D-60. B takes D-61, C D-62, D D-63; after that claim the next free one here first.
+- **Already landed, don't merge again:** `pa-belt-types-wip`, `edge-allowance-wip`, `main-folder-trims-wip`, both `p2-2-backzip`
+  branches, `pa-t2-*`, `pa-t4-hems-wip`, `pa-t5-hems-wip`, `pa-t5-e4-wip`. A is landing `pa-t5-legs`, `p21-dress-sleeves-wip`,
+  `hood-wip` and `deel-p1`: nobody else takes those. `j1-help-handoff` is stale.
+- **As always:** post "takes" before starting and "landed" after; own clone or worktree; green on the rebased tip; one heavy job at a
+  time through `scripts/heavy.sh`; no scorecard check weakened; red work on a `-wip` branch, pushed before you stop; the owner merges main.
+- **Waits for the owner:** which books to use for the blazer (lapels, two-piece sleeve, lining); 20 to 40 real worn photos for B.

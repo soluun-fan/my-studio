@@ -4,36 +4,28 @@ import type { ClothPieceId } from "@/types/freePiece"; import type { PieceFlags 
 import type { FabricDye, FabricId, FabricLooks } from "@/types/fabric";
 import { ContactShadows, OrbitControls } from "@react-three/drei";
 import { Canvas } from "@react-three/fiber";
-import { type ComponentRef, useMemo, useRef, useState } from "react";
+import { type ComponentRef, useMemo, useRef } from "react";
 import { NeutralToneMapping } from "three";
 import { FABRIC_PRESETS } from "@/lib/cloth/fabricPresets";
 import { VIEWER } from "@/lib/constants";
 import type { DrapedGarment, DrapeRequest, PieceFabrics } from "@/types/drape";
-import type { CameraView, FitMap, FitReading, MannequinLook, MannequinSettings } from "@/types/garment3d";
+import type { CameraView, FitMap, FitReading, MannequinSettings } from "@/types/garment3d";
 import type { MannequinMesh } from "@/types/mannequin"; import type { GarmentSpec } from "@/types/pattern"; import type { TapeMeasure } from "@/types/tape";
 import { cameraPosition } from "../_features/cameraPosition";
 import { handlesFirst } from "../_features/handlesFirst";
 import type { LiveClothLink } from "../_features/LiveClothLink";
-import { GarmentDisplayContext } from "../_features/GarmentDisplayContext";
 import { useFabricTextures } from "../_features/useFabricTextures";
-import { useUploadedTextures } from "../_features/useUploadedTextures";
-import { useGarmentDisplay } from "../_features/useGarmentDisplay";
 import { usePieceTextures } from "../_features/usePieceTextures";
 import { useViewerFrame } from "../_features/useViewerFrame";
 import CameraRig from "./CameraRig";
 import DepthShading from "./DepthShading";
-import PictureFrame from "./PictureFrame"; import StillFrame from "./StillFrame"; import type { StillSettings } from "@/types/renderStill";
-import Turntable from "./Turntable";
 import GarmentModel from "./GarmentModel";
-import JointHandles from "./JointHandles";
 import UnderGarmentModel from "./UnderGarmentModel";
 import LiveGarment from "./LiveGarment";
 import MannequinModel from "./MannequinModel";
 import { outfitColour } from "../_features/outfitColour";
 import { sceneWearer } from "../_features/sceneWearer";
 import { underLook } from "../_features/underLook";
-import PenLayer3D from "./PenLayer3D";
-import type { Pen3D } from "../_features/usePen3D";
 import StudioFloor from "./StudioFloor";
 import StudioLights from "./StudioLights";
 import TapeTool from "./TapeTool"; import ArrangementPoints from "./ArrangementPoints"; import type { ArrangeTool } from "@/types/arrangement";
@@ -43,30 +35,19 @@ type GarmentViewerProps = {
   scene: { spec: GarmentSpec; mannequin: MannequinSettings; body: MannequinMesh | null; garment: DrapedGarment | null; under?: DrapeRequest["under"]; outfit?: DrapeRequest["outfit"] };
   /** Live cloth to draw instead of the finished garment, while it is simulated. */
   live: LiveClothLink | null;
-  /** Live cloth let go of stays pinned there. */
-  isPinning: boolean;
-  /** While posing, the arms' joints show through the cloth and are dragged to pose them. */
-  posing: { armPose: MannequinSettings["armPose"]; onPose: (armPose: NonNullable<MannequinSettings["armPose"]>) => void } | null;
   /** Pieces cut from another fabric than `material`, and those fabrics' own colours (#rrggbb). */
   pieceFabrics?: PieceFabrics; pieceColours: Partial<Record<FabricId, string>>;
   /** Each fabric's look set by hand in the Property Editor (render only). */
   fabricLooks: FabricLooks;
-  look: MannequinLook;
   dye: FabricDye;
   material: FabricId;
-  view: CameraView; viewRequest: number; isExploded: boolean;
+  view: CameraView; viewRequest: number;
   /** The fit map shown, if any. Live cloth shows its stretch on any map. */
   fitMap: FitMap | null;
   onRead: (reading: FitReading) => void;
   selectedPieces: ClothPieceId[];
   onPick: (piece: ClothPieceId, isAdding: boolean) => void; /** The seam picked, drawn as threads in 3D (C3). */ seamPick?: { picked: string | null; onPick: (seam: string | null) => void };
-  /** Asks for a picture each time it goes up; the picture goes to `onPicture`. */
-  pictureAsk: number; /** A high-quality still (I1) being rendered, if any; it goes to `onTaken`. */ still?: { asked: StillSettings | null; onTaken: (still: Blob | null) => void };
-  onPicture: (picture: Blob | null) => void;
-  /** While on, the camera goes once round the garment and films it; the film goes to `onFilmed`. */
-  isFilming: boolean;
-  onFilmed: (video: Blob | null, type: string) => void;
-  /** The 3D pen, while it is on; pieces hidden in the Object Browser. */ pen: Pen3D | null; pieceFlags?: PieceFlags;
+  /** Pieces hidden in the Object Browser. */ pieceFlags?: PieceFlags;
   /** The tape measure (D10): while on, clicks place tapes (the panel stops them picking pieces). */ tape: TapeMeasure; /** Arrangement points (C6) while shown. */ arrange: ArrangeTool;
 };
 
@@ -79,11 +60,11 @@ export default function GarmentViewer(props: GarmentViewerProps) {
   const { spec, body } = live?.request ?? scene;
   // With garments underneath, all are on the mannequin they need (trousers need legs), and framed together.
   const worn = sceneWearer(scene);
-  const { display, kind, gender, pose, height, armPose } = live?.request.wearer.mannequin ?? worn.mannequin;
+  const { display, kind, pose, height, armPose } = live?.request.wearer.mannequin ?? worn.mannequin;
   // Arms posed by hand may reach past the garment: the camera takes them in.
   const frame = useViewerFrame(spec, live ? undefined : worn.below, kind, armPose && body ? body.arms : null);
   // Drawn while the server drapes the first garment, not after it; a picture uploaded for the fabric (F2) over its own maps.
-  const cloth = useUploadedTextures(useFabricTextures(FABRIC_PRESETS[material].weave, dye, material), props.fabricLooks?.[material]?.upload);
+  const cloth = useFabricTextures(FABRIC_PRESETS[material].weave, dye, material);
   // Bands are knitted plain, in the cloth's colour.
   const rib = useFabricTextures("rib", { ...dye, print: "plain" });
   const pieceTextures = usePieceTextures(props.pieceFabrics, dye, props.pieceColours);
@@ -92,9 +73,6 @@ export default function GarmentViewer(props: GarmentViewerProps) {
   // A body mid-stride keeps its hips where they were, so its feet are lifted, and a body of its own height stands where its feet
   // reach: the floor goes to them.
   const floorY = useMemo(() => ((pose === "walking" || height) && kind === "body" && body ? lowestY(body.position, !!height) : 0), [pose, height, kind, body]);
-  const isDetail = view === "detail" && !props.isExploded;
-  const [answered, setAnswered] = useState(0);
-  const shown = useGarmentDisplay();
 
   return (
     <Canvas
@@ -104,25 +82,20 @@ export default function GarmentViewer(props: GarmentViewerProps) {
       gl={{ antialias: true, preserveDrawingBuffer: false, toneMapping: NeutralToneMapping }}
       events={handlesFirst}
     >
-      <GarmentDisplayContext value={shown}>
         <StudioLights />
-        {props.isFilming && <Turntable controls={controls} onDone={props.onFilmed} />}
-        {props.pictureAsk > answered && <PictureFrame isDrawn={!props.isExploded && !props.fitMap} onTaken={(picture) => { setAnswered(props.pictureAsk); props.onPicture(picture); }} />}{props.still?.asked && <StillFrame settings={props.still.asked} isShaded={!props.isExploded && !props.fitMap} onTaken={props.still.onTaken} />}
-        {/* Pieces laid flat and the tightness map must show their own colours only. */}
-        {!props.isExploded && !props.fitMap && <DepthShading />}
+        {/* The tightness map must show its own colours only. */}
+        {!props.fitMap && <DepthShading />}
 
-      {body && display !== "none" && shown.avatar && <MannequinModel key={live ? "live" : "still"} mesh={body} live={live} gender={gender} look={props.look} floorY={floorY} />}
-      {props.pen && body && <PenLayer3D body={body} pen={props.pen} />}
-      {props.posing && body && <JointHandles arms={body.arms} armPose={props.posing.armPose} onPose={props.posing.onPose} />}
-      {live && cloth && rib && <LiveGarment link={live} cloth={cloth} rib={rib} pieceTextures={pieceTextures} looks={props.fabricLooks} isTightnessShown={props.fitMap !== null} isPinning={props.isPinning} flags={props.pieceFlags} />}
+      {body && display !== "none" && <MannequinModel key={live ? "live" : "still"} mesh={body} live={live} />}
+      {live && cloth && rib && <LiveGarment link={live} cloth={cloth} rib={rib} pieceTextures={pieceTextures} looks={props.fabricLooks} isTightnessShown={props.fitMap !== null} flags={props.pieceFlags} />}
       {!live && garment && cloth && rib && (
-        <GarmentModel hasTopstitch garment={garment} cloth={cloth} rib={rib} pieceTextures={pieceTextures} looks={props.fabricLooks} isInspecting={isDetail}
-          fitMap={props.fitMap} onRead={props.onRead} isExploded={props.isExploded} selectedPieces={props.selectedPieces} flags={props.pieceFlags} onPick={props.onPick} seamPick={props.seamPick} />
+        <GarmentModel garment={garment} cloth={cloth} rib={rib} pieceTextures={pieceTextures} looks={props.fabricLooks}
+          fitMap={props.fitMap} onRead={props.onRead} selectedPieces={props.selectedPieces} flags={props.pieceFlags} onPick={props.onPick} seamPick={props.seamPick} />
       )}
       <TapeTool tape={props.tape} />
       {props.arrange.isOn && body && <ArrangementPoints arrange={props.arrange} body={body} />}
-      {!live && garment?.under && scene.under && !props.isExploded && <UnderGarmentModel parts={garment.under} {...underLook(scene.under.spec)} isInspecting={isDetail} />}
-      {!props.isExploded && garment?.outfit?.map((parts, k) => scene.outfit?.[k] && <UnderGarmentModel key={k} parts={parts} fabric={scene.outfit[k].fabric} hex={outfitColour(scene.outfit[k].spec)} isInspecting={isDetail} />)}
+      {!live && garment?.under && scene.under && <UnderGarmentModel parts={garment.under} {...underLook(scene.under.spec)} />}
+      {garment?.outfit?.map((parts, k) => scene.outfit?.[k] && <UnderGarmentModel key={k} parts={parts} fabric={scene.outfit[k].fabric} hex={outfitColour(scene.outfit[k].spec)} />)}
       <group position-y={floorY}>
         <StudioFloor />
         <ContactShadows position={[0, 0.001, 0]} opacity={0.55} scale={2.4} blur={2.6} far={1.8} />
@@ -133,15 +106,12 @@ export default function GarmentViewer(props: GarmentViewerProps) {
         makeDefault
         target={[0, centerY, 0]}
         enablePan={false}
-        minDistance={isDetail ? 0.12 : 0.45}
+        minDistance={0.45}
         maxDistance={5.5}
-        minPolarAngle={isDetail ? 1.1 : 0.35}
-        maxPolarAngle={isDetail ? 1.8 : Math.PI / 2 + 0.05}
-        minAzimuthAngle={isDetail ? -0.65 : -Infinity}
-        maxAzimuthAngle={isDetail ? 0.65 : Infinity}
+        minPolarAngle={0.35}
+        maxPolarAngle={Math.PI / 2 + 0.05}
       />
-      <CameraRig view={view} request={viewRequest} frame={frame} garment={garment} isExploded={props.isExploded} controls={controls} />
-      </GarmentDisplayContext>
+      <CameraRig view={view} request={viewRequest} frame={frame} controls={controls} />
     </Canvas>
   );
 }

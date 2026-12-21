@@ -19,15 +19,15 @@ const piece = (shape: Pick<FreePiece, "start" | "outline">, id: FreePiece["id"] 
 const closes = ({ start, outline }: Pick<FreePiece, "start" | "outline">) => outline.at(-1)!.to.x === start.x && outline.at(-1)!.to.y === start.y;
 
 describe("drawing new pieces (B3)", () => {
-  it("closes polygons, rectangles and ellipses; curve points give curves, corners lines", () => {
+  it("closes polygons and rectangles; curve points give curves, corners lines", () => {
     const polygon = drawnOutline([{ at: { x: 0, y: 0 }, isCurve: false }, { at: { x: 20, y: 0 }, isCurve: true }, { at: { x: 20, y: 30 }, isCurve: false }, { at: { x: 0, y: 30 }, isCurve: false }]);
     expect(closes(polygon)).toBe(true);
     expect(polygon.outline.map((segment) => segment.kind)).toEqual(["cubic", "cubic", "line", "line"]);
-    for (const shape of ["rectangle", "ellipse"] as const) expect(closes(boxOutline(shape, { x: 5, y: 5 }, 30, 20))).toBe(true);
+    expect(closes(boxOutline({ x: 5, y: 5 }, 30, 20))).toBe(true);
   });
 
   it("a drawn piece lies on the sheet where it was drawn, with a name, a grain line and an allowance", () => {
-    const spec: GarmentSpec = { ...DEFAULT_SPEC, freePieces: [piece(boxOutline("rectangle", { x: 200, y: 10 }, 30, 20))] };
+    const spec: GarmentSpec = { ...DEFAULT_SPEC, freePieces: [piece(boxOutline({ x: 200, y: 10 }, 30, 20))] };
     const pattern = draftPattern(spec);
     const drawn = pattern.pieces.find(({ id }) => id === "free-1")!;
     expect(drawn.name).toBe("Panel");
@@ -38,7 +38,7 @@ describe("drawing new pieces (B3)", () => {
   });
 
   it("points moved on a drawn piece reach the 3D cut, and deleting it takes its edits away", () => {
-    const shape = boxOutline("rectangle", { x: 0, y: 0 }, 30, 20);
+    const shape = boxOutline({ x: 0, y: 0 }, 30, 20);
     const corner = outlineVertices({ ...shape, id: "free-1", cut: "single", notches: [], grainline: { from: shape.start, to: shape.start }, labelAt: shape.start, dimensions: [] })[1].name;
     const spec: GarmentSpec = { ...DEFAULT_SPEC, freePieces: [piece(shape)], pointMoves: { "free-1": { [corner]: { x: 5, y: 0 } } } };
     const cut = designGarment(spec, draftPattern(spec), buildMannequin(wearerOf(spec, MANNEQUIN))).pieces.find(({ key }) => key === "free-1")!;
@@ -50,8 +50,8 @@ describe("drawing new pieces (B3)", () => {
   });
 
   it("never reuses an id, and the schema refuses open outlines and repeated ids", () => {
-    expect(nextFreePieceId([piece(boxOutline("rectangle", { x: 0, y: 0 }, 9, 9), "free-3")])).toBe("free-4");
-    const square = piece(boxOutline("rectangle", { x: 0, y: 0 }, 10, 10));
+    expect(nextFreePieceId([piece(boxOutline({ x: 0, y: 0 }, 9, 9), "free-3")])).toBe("free-4");
+    const square = piece(boxOutline({ x: 0, y: 0 }, 10, 10));
     expect(freePiecesSchema.safeParse([square]).success).toBe(true);
     expect(freePiecesSchema.safeParse([square, square]).success).toBe(false);
     expect(freePiecesSchema.safeParse([{ ...square, outline: square.outline.slice(0, 3) }]).success).toBe(false);

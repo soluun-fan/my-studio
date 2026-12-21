@@ -42,7 +42,6 @@ export default async function StudioPage({ searchParams }: StudioPageProps) {
   return (
     <PatternStudio
       initialSpec={preset?.spec ?? linkedSpec ?? DEFAULT_SPEC}
-      initialPrompt={preset ? dictionary.studio.presets[preset.slug].prompt : prompt}
       initialLook={linkLook}
       showPhoto={isPhotoLink && params.photo === "1"}
       photoDetails={isPhotoLink ? readDetailsParam(params.details) : []}

@@ -1,0 +1,38 @@
+/* Clerk's waiting cards (the bot "protect check", the return from Google) show only a title and a spinner. There the spinner
+   becomes the animated Uran mark (`/loading-mark.svg`) and the still logo above the title is hidden, so the mark is shown once.
+   A card with a form or buttons (a spinner inside a pressed button) keeps Clerk's own spinner. */
+.cl-cardBox:has(.cl-spinner):not(:has(form, .cl-formButtonPrimary, .cl-socialButtons)) .cl-logoBox {
+  display: none;
+}
+
+.cl-cardBox:has(.cl-spinner):not(:has(form, .cl-formButtonPrimary, .cl-socialButtons)) .cl-spinner {
+  width: 72px !important;
+  height: 72px !important;
+  margin-block: 4px;
+  position: relative;
+  isolation: isolate;
+  border: 0 !important;
+  border-radius: 0 !important;
+  animation: none !important;
+  background: url("/loading-mark.svg") center / contain no-repeat;
+}
+
+/* A soft rose glow breathing under the mark while it waits. */
+.cl-cardBox:has(.cl-spinner):not(:has(form, .cl-formButtonPrimary, .cl-socialButtons)) .cl-spinner::before {
+  content: "";
+  position: absolute;
+  inset: 18%;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(201 112 124 / 0.28), transparent 70%);
+  animation: uran-mark-glow 2.4s ease-in-out infinite;
+}
+
+@keyframes uran-mark-glow {
+  0%, 100% { transform: scale(0.8); opacity: 0.4; }
+  50% { transform: scale(1.25); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cl-cardBox .cl-spinner::before { animation: none; }
+}

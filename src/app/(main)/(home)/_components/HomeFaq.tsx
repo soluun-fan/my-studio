@@ -5,9 +5,9 @@ type HomeFaqProps = { text: Dictionary["home"]["faq"] };
 /** Short questions and answers under the closing call to action, as native <details> (no script needed). An answer still "TODO" is not shown. */
 export default function HomeFaq({ text }: HomeFaqProps) {
   return (
-    <section id="faq" data-section="faq" aria-labelledby="faq-title" className="scroll-mt-16 bg-black px-5 pb-20 sm:px-8">
+    <section id="faq" data-section="faq" aria-labelledby="faq-title" className="scroll-mt-16 bg-charcoal px-5 pb-20 sm:px-8">
       <div className="mx-auto max-w-2xl border-t border-white/10 pt-12">
-        <h2 id="faq-title" className="text-[24px] font-semibold tracking-[-0.02em] text-white">{text.title}</h2>
+        <h2 id="faq-title" className="font-serif text-[36px] font-normal text-ivory">{text.title}</h2>
         <div className="mt-6 divide-y divide-white/10">
           {text.items.filter((item) => !item.answer.startsWith("TODO")).map((item) => (
             <details key={item.question} className="group py-1">

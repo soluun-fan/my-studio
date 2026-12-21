@@ -1,6 +1,10 @@
 /**
  * Uran's own tables (Clerk owns the accounts; `app_users` copies who they are so activity can be joined to them). Every
  * row of activity belongs to one member (`user_id`), so a member's data is found, and removed, by that id alone.
+ * Visits and photo runs are kept apart, for people who may never sign in: `journey_visitors` is one browser (a random id from
+ * a cookie), `journey_events` what it did (`dedupe_key` is unique, so a repeated call never counts twice), and
+ * `member_onboarding` one row per member with their two first answers. Their `member_key` is a hash of the account id.
+ * Row level security is on with no policies, so a host that serves tables over a public API (Supabase) shows them to nobody.
  * Idempotent: applied once per server process.
  */
 export const schemaSql = `
@@ -36,4 +40,33 @@ create table if not exists events (
 create unique index if not exists events_one_login_per_session on events (session_id) where kind = 'login';
 create index if not exists events_kind_time on events (kind, created_at);
 create index if not exists events_user_time on events (user_id, created_at desc);
+
+create table if not exists journey_visitors (
+  visitor_id uuid primary key,
+  member_key text,
+  created_at timestamptz not null default now()
+);
+create table if not exists journey_events (
+  id bigint generated always as identity primary key,
+  dedupe_key text not null unique,
+  visitor_id uuid not null references journey_visitors (visitor_id) on delete cascade,
+  member_key text,
+  run_id uuid,
+  name text not null,
+  detail text,
+  created_at timestamptz not null default now()
+);
+create index if not exists journey_events_created_at on journey_events (created_at);
+create index if not exists journey_events_run_id on journey_events (run_id);
+create table if not exists member_onboarding (
+  member_key text primary key,
+  role text,
+  role_other text,
+  source text,
+  source_other text,
+  created_at timestamptz not null default now()
+);
+alter table journey_visitors enable row level security;
+alter table journey_events enable row level security;
+alter table member_onboarding enable row level security;
 `;

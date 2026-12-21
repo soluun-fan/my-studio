@@ -1,5 +1,6 @@
 import { readingToLook } from "@/lib/cloth/readingToLook";
 import { DEFAULT_SPEC } from "@/lib/constants";
+import { currentPhotoRun } from "@/lib/journey/currentPhotoRun";
 import { garmentKind } from "@/lib/pattern/garmentKind";
 import { readingToSpec } from "@/lib/pattern/readingToSpec";
 import { studioSpecHref } from "@/lib/pattern/studioSpecHref";
@@ -30,7 +31,8 @@ export async function readPhotoToStudio(picture: Blob, signal: AbortSignal): Pro
   form.append("photo", picture, "photo.jpg");
   // The person in the photo is found in this browser while the server reads the garment.
   const posing = detectPose(picture);
-  const result = await postAiRequest<{ reading: TeePhotoReading }>("/api/analyse-tee-photo", form, signal);
+  const run = currentPhotoRun();
+  const result = await postAiRequest<{ reading: TeePhotoReading }>(`/api/analyse-tee-photo${run ? `?run=${run}` : ""}`, form, signal);
   if (!result.ok) return result;
   const { reading } = result.data;
   const [colours, isKept, found] = await Promise.all([photoColours(picture, reading.garmentBox), keepStudioPhoto(picture), posing]);
