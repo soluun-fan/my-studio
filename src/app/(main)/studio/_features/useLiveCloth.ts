@@ -41,10 +41,13 @@ export function useLiveCloth(spec: GarmentSpec, fabric: FabricId, mannequin: Man
   const [isManual, setIsManual] = useState(false);
   const [resting, setResting] = useState<Resting | null>(null);
   const isResting = resting?.spec === spec && resting.mannequin === mannequin && resting.construction === construction && (resting.byUser || (!auto.isFitting && !auto.isFinal));
-  const isOn = isManual || (auto.isAllowed && !isResting);
   const [run, setRun] = useState(0);
   const [link, setLink] = useState<LiveClothLink | null>(null);
   const [phase, setPhase] = useState<LivePhase | null>(null);
+  // A server garment already there (draped ahead, or kept) wins over a preview not yet a garment: it would only flash the pieces
+  // being sewn, white and skin-tight, for seconds (2026-12-21). Cloth already falling still hands back once it comes to rest.
+  const isUnformed = phase === null || phase === "sewing";
+  const isOn = isManual || (auto.isAllowed && !isResting && !(isUnformed && !auto.isFitting && !auto.isFinal));
   const [hasFailed, setHasFailed] = useState(false);
   const newest = useRef({ fabric, tuning, pieceFabrics, pieceContacts, trims });
   // The cloth as it hung when the last run stopped, and on what: a pattern edit on the same mannequin starts from it.

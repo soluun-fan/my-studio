@@ -34,7 +34,9 @@ export const photoText: Dictionary["photo"] = {
     dragSleeve: "Ханцуйн төгсгөлийг байранд нь чирнэ",
     hem: "хормой",
     /** The fabrics the card offers, named by how they feel. */
-    feels: { jersey: "Сунадаг футболк", poplin: "Хатуувтар цамц", denim: "Жинс", chiffon: "Зөөлөн, урсдаг", wool: "Зузаан ноос" },
+    feels: { jersey: "Сунадаг сүлжмэл", poplin: "Хатуувтар хөвөн", denim: "Жийнс", chiffon: "Зөөлөн, урсдаг", wool: "Зузаан ноос" },
+    /** The prints a cloth can be read in (`FABRIC_PRINTS`). */
+    prints: { plain: "Нэг өнгө", stripes: "Судалтай", pinstripe: "Нарийн судалтай", gingham: "Жижиг дөрвөлжин", tartan: "Шотланд дөрвөлжин", dots: "Толботой", meander: "Алхан хээ" },
     parts: "Олдсон хэсгүүд",
     partsHint: "Дараад 3D хувцсан дээр татаж хэлбэржүүлнэ.",
     toCheck: "Шалгах {count}",

@@ -29,6 +29,7 @@ import ShapeBar from "./ShapeBar";
 import { usePickToShape } from "../_features/usePickToShape";
 import { viewerHint } from "../_features/viewerHint";
 import { useClothSpec } from "../_features/useClothSpec";
+import { useWornOutfit } from "../_features/useWornOutfit";
 
 // three.js is large and browser-only: load it on the client, after the page is interactive.
 const GarmentViewer = dynamic(() => import("./GarmentViewer"), { ssr: false, loading: ViewerLoading });
@@ -50,8 +51,9 @@ type GarmentPanelProps = {
 
 /** Without other fabrics nothing has a colour of its own; without changes every fabric looks as its preset. */
 const NONE = {};
-export default function GarmentPanel({ spec: design, dye, material, mannequin, selection, construction, tuning, pieceFabrics, pieceContacts, pieceColours = NONE, fabricLooks = NONE, outfit, pieceFlags, onSpec }: GarmentPanelProps) {
+export default function GarmentPanel({ spec: design, dye, material, mannequin, selection, construction, tuning, pieceFabrics, pieceContacts, pieceColours = NONE, fabricLooks = NONE, outfit: dressed, pieceFlags, onSpec }: GarmentPanelProps) {
   const t = useDictionary(), spec = useClothSpec(design); // graphics (F4) are drawn, never draped
+  const outfit = useWornOutfit(dressed);
   const camera = useCameraView();
   const [underKind, setUnderKind] = useState<UnderKind | null>(null);
   const isTop = garmentKind(spec) === "tee" && !construction && !outfit?.length;
@@ -63,7 +65,7 @@ export default function GarmentPanel({ spec: design, dye, material, mannequin, s
   // A reading belongs to the garment it was taken on.
   const [read, setRead] = useState<{ on: unknown; reading: FitReading } | null>(null);
   const reading = fitMap && read?.on === scene.garment ? read.reading : null;
-  const simulate = () => { if (outfit?.length && !worn) return; // over an outfit, once its finished cloth is there to sew over
+  const simulate = () => { if (outfit?.length && !worn) return; // over an outfit, once its finished cloth is there to sew over; never under a garment (D-65)
     live.start(); };
   const garment = !live.isOn ? scene.garment : null;
   const tape = useTapeMeasure(scene.garment, scene.body, !live.isOn);
@@ -78,7 +80,7 @@ export default function GarmentPanel({ spec: design, dye, material, mannequin, s
   const hint = viewerHint(t, { live, isFree: free.isFinal, isTaping: tape.isOn, isArranging: arrange.isOn, isSewing, isPicked: picking.isPicked, isTapToShape: picking.isTapToShape });
 
   return (
-    <section aria-label={t.studio.viewer.stageLabel} aria-busy={isFitting} className="studio-stage flex min-h-[60vh] min-w-0 flex-1 flex-col max-md:min-h-0 lg:min-h-0">
+    <section aria-label={t.studio.viewer.stageLabel} aria-busy={isFitting || (live.isOn && !live.isManual && !free.isFinal)} className="studio-stage flex min-h-[60vh] min-w-0 flex-1 flex-col max-md:min-h-0 lg:min-h-0">
       <Garment3DToolbar isLive={free.isFinal ? live.isManual : live.isOn} isRunning={live.isManual} onSimulate={simulate} onStop={live.stop} onFine={free.isFinal ? free.askFine : undefined} tape={tape} />
       <div className="@container relative min-h-0 flex-1">
       <div className="absolute inset-0">

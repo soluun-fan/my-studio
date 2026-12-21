@@ -25,13 +25,16 @@ describe("outfits in the studio (D12)", () => {
     expect(outfitSchema.safeParse([trousers, trousers, trousers, trousers]).success).toBe(false);
   });
 
-  it("taking one up to edit swaps it with the garment edited, fabric and all", () => {
+  it("taking one up to edit swaps it with the garment edited, fabric and all, each staying in its layer (D-65)", () => {
     const worn = wornAsEdited({ ...base, pieceFabrics: { sleeve: "poplin" }, outfit: [trousers] }, 0);
     expect(garmentKind(worn.spec)).toBe("pants");
     expect(worn.material).toBe("denim");
     expect(worn.pieceFabrics).toBeUndefined();
-    expect(worn.outfit).toEqual([{ spec: tee, fabric: "jersey", tuning: undefined, pieceFabrics: { sleeve: "poplin" }, pieceContacts: undefined }]);
-    expect(wornAsEdited(worn, 0).spec).toEqual(tee);
+    // The tee was worn over the trousers, and still is.
+    expect(worn.outfit).toEqual([{ spec: tee, fabric: "jersey", tuning: undefined, pieceFabrics: { sleeve: "poplin" }, pieceContacts: undefined, isOver: true }]);
+    const back = wornAsEdited(worn, 0);
+    expect(back.spec).toEqual(tee);
+    expect(back.outfit).toEqual([trousers]);
   });
 
   it("an outfit change is one undo step named outfit", () => {

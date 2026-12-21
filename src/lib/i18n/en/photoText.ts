@@ -33,7 +33,9 @@ export const photoText = {
     dragSleeve: "Drag to where the sleeve ends",
     hem: "hem",
     /** The fabrics the card offers, named by how they feel. */
-    feels: { jersey: "Stretchy T-shirt", poplin: "Crisp shirt", denim: "Denim", chiffon: "Soft and flowy", wool: "Thick wool" },
+    feels: { jersey: "Stretchy knit", poplin: "Crisp cotton", denim: "Denim", chiffon: "Soft and flowy", wool: "Thick wool" },
+    /** The prints a cloth can be read in (`FABRIC_PRINTS`). */
+    prints: { plain: "Plain", stripes: "Stripes", pinstripe: "Pinstripe", gingham: "Gingham", tartan: "Tartan", dots: "Dots", meander: "Meander" },
     parts: "Parts found",
     partsHint: "Tap one to pull it into shape on the 3D garment.",
     toCheck: "{count} to check",

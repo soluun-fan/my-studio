@@ -6,7 +6,7 @@ export const stepsText = {
   intros: {
     style: "Add parts, pull them into shape on the 3D garment, then pick its fit and details.",
     size: "Enter the measurements of the person who will wear it.",
-    fabric: "Choose the fabric, its colour and print. The 3D garment follows.",
+    fabric: "Choose the fabric. The 3D garment follows.",
     print: "Your pattern is ready. Print it at true size or save it.",
   },
   next: "Next",
