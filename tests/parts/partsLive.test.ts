@@ -27,4 +27,18 @@ describe("generated parts in the live cloth (Simulate)", () => {
     // Sewn cloth, not blown apart: nothing far from the wearer.
     for (let v = 0; v < positions.length; v += 3) expect(Math.hypot(positions[v], positions[v + 2])).toBeLessThan(1);
   }, 600_000);
+
+  it("taken off again, leaves the garment hanging where it was instead of sewing it anew", () => {
+    const spec = partGarment("tee", [{ kind: "edge", on: "hem", depth: 8, gather: 1.5, flare: 1 }]), plain = { ...spec, addedParts: undefined };
+    const wearer = wearerOf(spec, { kind: "body", gender: "female", display: "full", pose: "relaxed" });
+    const body = meshOfMannequin(buildMannequin(wearer));
+    const cloth = new LiveCloth({ spec, fabric: "jersey", wearer, body, relaxed: body });
+    for (let step = 0; step < PLENTY && cloth.phase === "sewing"; step++) cloth.step();
+    cloth.recut(plain);
+    expect(cloth.phase).toBe("falling");
+    expect(cloth.parts.some(({ pieceId }) => pieceId.startsWith("part-"))).toBe(false);
+    // A new part hangs nowhere yet, so it is sewn on.
+    cloth.recut(spec);
+    expect(cloth.phase).toBe("sewing");
+  }, 600_000);
 });
