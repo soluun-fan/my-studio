@@ -1,5 +1,6 @@
 import { DRAPE_FINE_BEND_PASSES, DRAPE_FINE_GRAIN_PASSES, DRAPE_FINE_SECONDS, DRAPE_PARTICLE_DISTANCE, DRAPE_SECONDS, DRAPE_SUBSTEP } from "@/lib/constants";
 import { stepDrape } from "@/lib/drape/stepDrape";
+import { untangleAtStart } from "@/lib/drape/untangleAtStart";
 import type { GarmentFabrics } from "@/types/drape";
 import type { FabricId, FabricPreset } from "@/types/fabric";
 import type { MannequinRequest } from "@/types/mannequin";
@@ -29,6 +30,8 @@ export function refineDrape(
   const form = formAt(DRAPE_SECONDS);
   state.bendPasses = bendPasses;
   state.grainPasses = DRAPE_FINE_GRAIN_PASSES;
+  // Carried over into tight folds, the finer cloth can start through itself: freed first, and held firmly from the start (D-63).
+  untangleAtStart(state);
   while (state.elapsed < DRAPE_FINE_SECONDS) {
     beat?.();
     stepDrape(state, form, DRAPE_SUBSTEP);
