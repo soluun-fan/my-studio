@@ -57,8 +57,9 @@ async function readPicture(picture: Blob, signal: AbortSignal): Promise<PhotoToS
   // Where the hem and sleeves lie on the body overrule the reader's kind when they clearly disagree (a long tee read as a dress).
   const kind = seen ? kindFromPhoto(readKind, seen.hem, seen.sleeveAt) : readKind;
   const read = kind === readKind ? readingToSpec(reading, DEFAULT_SPEC) : readingToSpec({ ...reading, garment: kind }, DEFAULT_SPEC);
-  // Until the studio's dress has sleeves, a dress's measured sleeve is only used to tell it from a top.
-  const measured = seen && (kind === "dress" ? { ...seen, sleeveAt: null } : seen);
+  // A dress opens with sleeves only when the reader saw them (D-57); else its measured sleeve was only used to tell it from a top.
+  const isSleeveless = kind === "dress" && (!read.style.dressSleeve || read.style.neckline === "offShoulder");
+  const measured = seen && (isSleeveless ? { ...seen, sleeveAt: null } : seen);
   // The garment's width on the body (clothes mask) settles the fit when the person faces the camera; else the AI's reading stays.
   const fit = measured && (!measured.quality || measured.quality.startsWith("hem_")) ? fitFromWidth(kind, scan.fitWidth ?? null, reading.fit.value) : null;
   const spec = fit ? { ...read, style: { ...read.style, fit } } : read;

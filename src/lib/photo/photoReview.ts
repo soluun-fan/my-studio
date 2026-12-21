@@ -12,7 +12,8 @@ const MEASURED = { confidence: "high", note: "measured" } as const;
 /**
  * What the studio's review lists for a garment read from a photo: each style choice with how sure the AI was, and the length
  * and sleeve as measured on the body when the photo allowed it (`measures`), otherwise estimated from the AI's named lengths.
- * Skirts and trousers have no neckline or sleeve; only a dress has a skirt sewn on. `guides`: the lines the user may drag on the photo.
+ * Skirts and trousers have no neckline or sleeve; only a dress has a skirt sewn on. `guides`: the lines the user may drag on the photo;
+ * a dress's sleeve is short or long, with no length to drag to (D-57).
  */
 export function photoReview(reading: TeePhotoReading, kind: GarmentKind, measures: PhotoMeasures | null, guides: PhotoGuides | null = null): PhotoReview {
   const hasSleeve = kind !== "skirt" && kind !== "pants";
@@ -25,6 +26,6 @@ export function photoReview(reading: TeePhotoReading, kind: GarmentKind, measure
     items: [fit, ...neckline, ...skirt, ...sleeve, length, seen("fabric", reading.fabric), seen("print", reading.print)],
     quality: measures?.quality ?? null,
     isPersonFound: measures !== null,
-    ...(guides ? { guides: hasSleeve ? guides : { ...guides, sleeveAt: null } } : {}),
+    ...(guides ? { guides: hasSleeve && kind !== "dress" ? guides : { ...guides, sleeveAt: null } } : {}),
   };
 }

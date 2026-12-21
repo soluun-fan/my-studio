@@ -31,7 +31,7 @@ export const PHOTO_PARTS: PhotoPart[] = [
     { value: "flared", look: "fitted top and a smooth skirt flaring out from a waist seam, no gathers" },
     { value: "gathered", look: "fitted top and a full skirt gathered or tiered from a waist seam" },
   ] },
-  { field: "sleeve", about: "Only tees have sleeves.", otherwise: "short", choices: [
+  { field: "sleeve", about: "A tee's sleeves, or a dress's when it has them (a sleeveless dress: answer \"short\" with source \"guessed\" and add \"sleeveless\" to details).", otherwise: "short", choices: [
     { value: "short", look: "upper arm" },
     { value: "three_quarter", look: "below the elbow" },
     { value: "long", look: "to the wrist" },

@@ -11,6 +11,8 @@ export const customizeText: Dictionary["studio"]["customize"] = {
   cuffChoices: { none: "Үгүй", rib: "Сүлжмэл ханцуйвч" },
   skirt: "Юбка",
   skirts: { straight: "Шулуун", flared: "Дэлгэр", gathered: "Хуниастай" },
+  dressSleeve: "Ханцуй",
+  dressSleeves: { none: "Ханцуйгүй", short: "Богино", long: "Урт" },
   sash: "Бүс",
   sashes: { none: "Үгүй", tie: "Уяатай бүс" },
   deelCuff: "Нударга",
