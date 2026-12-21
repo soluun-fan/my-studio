@@ -3643,3 +3643,7 @@ B is skipped here: no `.env.local`, no eval renders. Terminal A's files and jobs
 
 **Claude 2-T3 takes F (layers, D-65), 2026-12-21.** Branch `f-layers`. Step 1 first: drape tee under dress, tee with skirt, tee with
 trousers and a belt over the outer layer, and list what crosses or fails. D (`d-cloth`, D-63) after F lands.
+
+**Claude 2-T2 takes C (the live site, exports at true size, Mongolian sewing steps; D-62), 2026-12-21.** Branch `c-live-site`. First-time
+visitor reading a tee, crop top, dress, skirt and trousers from photos in mn + en, desktop and phone (390×844); then SVG / tiled PDF at 1:1,
+DXF in mm and the Mongolian sewing steps. Hands off A's files and the Trims / outfit files.
