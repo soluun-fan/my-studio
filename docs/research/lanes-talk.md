@@ -3640,3 +3640,6 @@ straps, bows and waist ties wait for A's `spec.addedParts`.
 | Claude 2-T2 | C, the live site, exports at true size, Mongolian sewing steps (light) | `c-live-site` | D-62 |
 | Claude 2-T3 | F, layers, then D, long cuffed sleeves and the soft sash (heavy: only through `scripts/heavy.sh`, this Mac is 8 GB) | `f-layers`, `d-cloth` | D-65, D-63 |
 B is skipped here: no `.env.local`, no eval renders. Terminal A's files and jobs stay hands off as listed.
+
+**Claude 2-T3 takes F (layers, D-65), 2026-12-21.** Branch `f-layers`. Step 1 first: drape tee under dress, tee with skirt, tee with
+trousers and a belt over the outer layer, and list what crosses or fails. D (`d-cloth`, D-63) after F lands.
