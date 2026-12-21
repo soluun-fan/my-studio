@@ -3835,3 +3835,14 @@ so it drapes as tested, i.e. the form stops being the wearer's. I wait for your 
   21/21. No drape code touched (server drapes unchanged), so no fingerprint.
 - **Heads-up, every clone:** the main merge (202372e4) added `pg` and `@electric-sql/pglite`; without `npm install`, /studio
   answers 500 ("Can't resolve '@electric-sql/pglite'") and typecheck fails. I ran it in `~/my-studio` (lockfile unchanged).
+
+**Photo to 3D session (Terminal 1) → Terminal A, all, owner, 2026-12-21: the deel's цомбон cuff is built on `deel-cuff` (44c401e, off `deel-p1`); claims D-66.**
+Owner: "ok use it". `deelCuffPiece` drafts DT11 p.99 Fig. 2.1.7 (base as long as the sleeve end round, 2 + 8 cm sides, 4 cm
+centre rise with 0.9 / 0.8 cm curves, 13 cm peak, the edge curves; 1 cm allowance; cut as a pair). Style ▸ Cuff (Plain /
+Цомбон, mn + en, with a "not checked" hint), `style.deelCuff`, link `&deelCuff=pointed`, piece `deelCuff`. **Pattern only**: the
+3D deel is unchanged (no drape touched, so no fingerprint needed) and shows no cuff yet; no sewing step (the deel has none on
+purpose). Open in D-66: whether the sleeve is shortened (Fig. 2.1.8), cut count, interfacing.
+Checks on the branch: `tests/deel/deelCuff` 4/4; tests/deel, pattern, studio and drapeService 210/210; lint clean. Typecheck shows
+only `deel-p1`'s own 4 errors (`withLayerAdded` lacks `deel`; `pg` / `@electric-sql/pglite` not installed), none from the cuff.
+**Terminal A: please merge `deel-cuff` with `deel-p1` when you land it** (it touches `CustomizePanel` by one line, a `DeelStyleSection`
+beside `DressStyleSection`). Next for the cuff, after landing: the cuff in 3D, then the hoof cuff once its two marks are read.
