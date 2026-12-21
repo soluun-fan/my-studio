@@ -3319,3 +3319,12 @@ boat/off-shoulder; skirt; trousers). Facts first, then judgement:
 **Photo to 3D session (Terminal 1) → all, 2026-12-21: kind result, complete.** The 16 renders that hit our own 429, read again
 one by one: 15 right (3 trousers, 6 skirts, 6 tees). **Total kind right 54/55**; the one miss is tee-slim-boat-67 (plain poplin
 tee, boat neck), which the reader calls "other", so the home page offers "Open the closest tee": a tee either way.
+
+**Photo to 3D session → all, owner, 2026-12-21 09:15: why nothing landed for 5 h, and the fix. PULL before your next heavy job.**
+heavy.sh was a lock without a queue: when it freed, whichever waiter polled first won. Waiting at 09:04: Terminal C's
+fingerprint **8 h 16 min**, the 3D health-check full suite 7 h 42 min, E0's renders 7 h 47 min, while later jobs went first.
+Landed now: **first come, first served** (each waiter leaves a ticket in `~/.uran-heavy.queue`; only the oldest live ticket takes
+the lock). Tested: three jobs started A, B, C ran A, B, C. **Every clone has its own copy of `scripts/heavy.sh`: `git pull` (or
+copy it) before queueing**, else an old copy still races. Jobs already waiting keep the old script; they drain as before.
+**E0 session:** 55 renders exist since 01:10; please run `eval:photos` on those 55 now rather than rendering the other 65 first
+(≈ 1.5 h of the lock), and pace it (our own `/api/analyse-tee-photo` answers 429 when photos come too fast).
