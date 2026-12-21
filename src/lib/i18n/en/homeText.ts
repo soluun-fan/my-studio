@@ -10,7 +10,12 @@ export const homeText = {
   landing: {
     hero: {
       eyebrow: "3D sewing-pattern studio",
-      title: "From idea to pattern.",
+      title: "From idea",
+      titleAccent: "to real pattern.",
+      live: "Truly sewn in 3D",
+      marks: [{ label: "Gathers", note: "Sewn by one solver" }, { label: "Flared sleeve", note: "Real drape" }],
+      fit: "To your measurements",
+      sheet: { title: "Pattern ready", caption: "A4 · true scale" },
       lead: "Get a T-shirt pattern that fits your measurements in minutes. Pick a style, fit it in 3D, print on A4.",
       /** Phones: the lead and trust line, short enough for the first screen. */
       leadShort: "A T-shirt pattern that fits you, in minutes.",
@@ -30,7 +35,7 @@ export const homeText = {
           text: "Panels, darts, flared sleeves and a gathered ruffle, stitched on the same cloth solver that drapes every garment.",
           cta: "Open the ruffle study",
           href: "/studio?construction=ruffle",
-          image: "/home/hero-ruffle.jpg",
+          image: "/home/hero-ruffle-slim.jpg",
           /** A short film of the step (muted, looping); empty until one is made, the picture shows instead. */
           video: "",
           imageAlt: "Orange off-shoulder ruffle top on a 3D body",
@@ -43,7 +48,7 @@ export const homeText = {
           href: "/studio?model=oversized-long-sleeve",
           image: "/home/tee-form.jpg",
           video: "",
-          imageAlt: "Cream long-sleeve tee on a glossy black dress form",
+          imageAlt: "Cream long-sleeve tee on a slim sculpted 3D mannequin",
         },
       ],
     },
@@ -105,7 +110,7 @@ export const homeText = {
       title: "Ruffle top",
       text: "Front and back panels, four darts, flared sleeves and a gathered ruffle on a stayed band.",
       href: "/studio?construction=ruffle",
-      image: "/home/hero-ruffle.jpg",
+      image: "/home/hero-ruffle-slim.jpg",
       imageAlt: "Orange off-shoulder ruffle top on a 3D body",
     },
   },
