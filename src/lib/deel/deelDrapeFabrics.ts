@@ -2,7 +2,7 @@ import type { FabricId } from "@/types/fabric";
 
 /**
  * The cloths a deel is draped in for now (plan P1, owner 2026-12-21: offer deel 3D only for the cloths that pass the crossing
- * check). Measured 2026-12-21 on the woman's dress form and whole body (`tests/drape/deelDrape.test.ts`): these settle with no cloth
- * through cloth on both; silk (44 crossings) and satin (123) still cross on the form. The owner may change the list.
+ * check). They settle with no cloth through cloth on the woman's dress form (`tests/drape/deelDrape.test.ts`) and whole body. Silk (44
+ * crossings) and satin (123) joined on 2026-12-22 at 0 on both, once the deel was sewn on raised arms and its sash went round the body.
  */
-export const DEEL_DRAPE_FABRICS: readonly FabricId[] = ["jersey", "poplin", "linen", "denim", "wool"];
+export const DEEL_DRAPE_FABRICS: readonly FabricId[] = ["jersey", "poplin", "linen", "denim", "wool", "silk", "satin"];
