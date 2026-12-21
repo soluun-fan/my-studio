@@ -49,7 +49,7 @@ export function jacketDesign(spec: GarmentSpec, pattern: DraftedPattern, mannequ
   const ribDepth = rib.pieces.length ? pattern.pieces.find(({ id }) => id === "hemBand")!.dimensions.find(({ kind }) => kind === "bandWidth")!.value / 200 : 0;
   const closing = jacketClosure(front, halfOpening, [top, foot, foot + ribDepth], closure === "zip");
   const sleeves = sleevePieces(pattern, mannequin, front);
-  const neck = collar === "hood" ? hoodPieces(pattern) : collarRound([front, back, ...closing.pieces], pattern.neckbandLength / 100, collar);
+  const neck = collar === "hood" ? hoodPieces(pattern, mannequin) : collarRound([front, back, ...closing.pieces], pattern.neckbandLength / 100, collar);
   const cuffs = cuffPieces(pattern, sleeves.pieces);
   const seams: GarmentSeam[] = ["shoulderLeft", "shoulderRight", "sideLeft", "sideRight"].map((edge) => ({ a: ["front", edge], b: ["back", edge] }));
   const underarm = drafted.dimensions.find(({ kind }) => kind === "quarterChest")!.from.y / 100;
