@@ -3,6 +3,8 @@ import type { FabricDye, FabricId, FabricPrint } from "@/types/fabric";
 import type { GarmentSpec } from "@/types/pattern";
 import type { ReviewField } from "@/types/photo";
 import type { DressSkirt, Fit, Neckline } from "@/types/style";
+import type { SashChoice } from "./sashChoices";
+import { sashStyleOf } from "./sashStyleOf";
 
 type PhotoChoiceTargets = {
   setSpec: Dispatch<SetStateAction<GarmentSpec>>;
@@ -15,6 +17,7 @@ export function photoChoice({ setSpec, setMaterial, changeDye }: PhotoChoiceTarg
   return (field: ReviewField, value: string) => {
     if (field === "fabric") return setMaterial(value as FabricId);
     if (field === "print") return changeDye({ print: value as FabricPrint });
+    if (field === "belt") return setSpec((spec) => ({ ...spec, style: { ...spec.style, ...sashStyleOf(value as SashChoice) } }));
     const style = field === "fit" ? { fit: value as Fit } : field === "neckline" ? { neckline: value as Neckline } : field === "skirt" ? { skirt: value as DressSkirt } : null;
     if (!style) return;
     setSpec((spec) => ({ ...spec, style: { ...spec.style, ...style } }));

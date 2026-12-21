@@ -44,6 +44,11 @@ export const PHOTO_PARTS: PhotoPart[] = [
     { value: "bell", look: "narrow above, flaring wide open at its end" },
     { value: "bishop", look: "long and full, gathered at the wrist into a cuff" },
   ] },
+  { field: "beltWidth", about: "The belt or sash at the waist of a dress or deel: its height up the body, all its windings together, against the person's head.", otherwise: "narrow", choices: [
+    { value: "narrow", look: "a cord, ribbon or slim belt, under a quarter of the head's height" },
+    { value: "medium", look: "about a third of the head's height" },
+    { value: "wide", look: "half the head's height or more: a broad sash, corset belt, obi or a deel's wound sash" },
+  ] },
   { field: "hemShape", about: "Tees only: the line of the hem.", otherwise: "straight", choices: [
     { value: "straight", look: "level all round, or dipping only a little at centre front" },
     { value: "shirttail", look: "curves up at both sides and rounds down at the centre, front and back alike, like a shirt's tails" },

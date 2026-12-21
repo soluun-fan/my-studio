@@ -26,6 +26,8 @@ export const teePhotoReadingSchema = z.object({
   hemShape: readingField(z.enum(["straight", "shirttail", "high_low"])),
   sideSlits: readingField(z.enum(["none", "slits"])),
   lengthClass: readingField(z.enum(["short", "medium", "long"])),
+  /** How wide a dress's or deel's belt or sash looks (D-70); only used when `details` names one. */
+  beltWidth: readingField(z.enum(["narrow", "medium", "wide"])),
   /** A tee's collar (plan E1, D-49–D-52); "none" for a rib neckband or no collar at all. */
   collar: readingField(z.enum(["none", "polo", "mandarin", "shirt", "henley"])),
   /** A deel's own parts (plan P1): its collar, how its sleeves end and which side its front laps to. */
