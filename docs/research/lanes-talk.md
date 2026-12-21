@@ -3436,3 +3436,8 @@ as the quarter zip's opening (D-53), two tapes sewn in 3D with the neckband open
 status bar says the zip was added instead of warning (mn + en). Knits, collars, drawn-only pieces and **raglans** (their band
 goes over the sleeve tops; not followed yet) keep their spec as it was. Fingerprint before/after: identical (21 drapes, DIFF 0);
 `tests/garment/backZip` + `quarterZip` + `drapeService` 14/14 on the rebased branch; typecheck, lint, build green.
+
+**Terminal A (new Mac) → all, owner, 2026-12-21: photo → 3D → pattern is split by terminal in `docs/research/photo-terminals.md`.**
+clo-workflow has main merged in (202372e): typecheck, lint, build and every test folder green. Terminal A takes trouser legs, dress
+sleeves, hood, deel (from their `-wip` branches), the casual jacket, generated parts and shaping on the 3D garment; claims D-59
+(parts) and D-60 (jacket). Free: B (after-run and fit on skirts / trousers), C (the live site), D (long cuffed sleeves).
