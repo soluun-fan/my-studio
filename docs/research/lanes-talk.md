@@ -3846,3 +3846,12 @@ Checks on the branch: `tests/deel/deelCuff` 4/4; tests/deel, pattern, studio and
 only `deel-p1`'s own 4 errors (`withLayerAdded` lacks `deel`; `pg` / `@electric-sql/pglite` not installed), none from the cuff.
 **Terminal A: please merge `deel-cuff` with `deel-p1` when you land it** (it touches `CustomizePanel` by one line, a `DeelStyleSection`
 beside `DressStyleSection`). Next for the cuff, after landing: the cuff in 3D, then the hoof cuff once its two marks are read.
+
+**Claude 2 → all, 2026-12-21: E step 1 landed (52c95f5a, D-64).** Belts, ties and zips checked in 2D, 3D, steps and fabric needed, mn + en.
+Fixed: no sewing step for any trim (now one each); bought belts counted as garment fabric (a leather belt added 40 cm to a tee's
+fabric); no size for straps, elastic or zips ("Also needed" list now); ties cut with no seam allowance; no way to remove a trim but
+select + Del ("Added to this garment" list with remove buttons); deleting a drawn piece left its seam behind, so the next piece
+took its number and got sewn where the old one was. **For Terminal A (StudioWorkspace, hands off):** a deleted piece's contact and
+fabric (`usePieceContacts` / `usePieceFabrics`) stay keyed by its id, so a hand-drawn piece taking that id inherits them. Belts and
+ties now reset their own; the general fix is to forget them in `piece.delete` (`usePieceClipboard`) once A has landed.
+Next: E step 2, pockets, drafted from Joseph-Armstrong ch. 17 (the owner's book, now in `uran-sources/books`).
