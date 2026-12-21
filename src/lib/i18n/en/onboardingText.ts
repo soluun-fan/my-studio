@@ -1,0 +1,30 @@
+/** The two questions a member is asked once, on any page, after first signing in. */
+export const onboardingText = {
+  progress: "Question {step} of {count}",
+  roleQuestion: "What best describes you?",
+  roles: {
+    designer: "Fashion designer",
+    tailor: "Tailor / sewing professional",
+    student: "Fashion design student",
+    hobbyist: "Sewing enthusiast / hobbyist",
+    other: "Other",
+  },
+  sourceQuestion: "How did you first hear about Uran Studio?",
+  sources: {
+    instagram: "Instagram",
+    facebook: "Facebook",
+    tiktok: "TikTok",
+    youtube: "YouTube",
+    friend: "Friend / word of mouth",
+    school: "University / school",
+    other: "Other",
+  },
+  otherLabel: "Tell us more (optional)",
+  back: "Back",
+  next: "Next",
+  complete: "Complete",
+  failed: "Could not save your answers. Try again.",
+  later: "Later",
+  doneTitle: "Thank you",
+  doneNote: "You're all set.",
+};

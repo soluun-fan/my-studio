@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
+import { startPhotoRun } from "@/lib/journey/startPhotoRun";
 import { readPhotoToStudio } from "@/lib/photo/readPhotoToStudio";
 import { usePhotoFile } from "@/lib/photo/usePhotoFile";
 import { track } from "@/lib/track";
@@ -34,7 +35,8 @@ export function usePhotoToPattern() {
     track("demo_upload_start", { type: file.type });
     reset();
     setTab("photo");
-    if (!(await photo.choose(file))) setError("decode");
+    if (await photo.choose(file)) startPhotoRun();
+    else setError("decode");
   };
 
   const open = (href: string) => {

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { startPhotoRun } from "@/lib/journey/startPhotoRun";
 import { downscaleImage } from "@/lib/photo/downscaleImage";
 import { readPhotoToStudio } from "@/lib/photo/readPhotoToStudio";
 import type { AiErrorCode } from "@/types/ai";
@@ -29,6 +30,7 @@ export function usePhotoImport() {
     const picture = await downscaleImage(file).catch(() => null);
     if (request.current !== controller) return;
     if (!picture) return setState({ step: "failed", code: "decode" });
+    startPhotoRun();
     const result = await readPhotoToStudio(picture, controller.signal);
     if (request.current !== controller) return;
     if (!result.ok) return setState(result.code === "cancelled" ? { step: "idle" } : { step: "failed", code: result.code });

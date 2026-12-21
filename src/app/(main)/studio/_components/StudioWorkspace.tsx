@@ -20,7 +20,7 @@ import { useMannequinSettings } from "../_features/useMannequinSettings";
 import { usePatternExport } from "../_features/usePatternExport";
 import { usePieceSelection } from "../_features/usePieceSelection";
 import { usePromptAnalyzer } from "../_features/usePromptAnalyzer";
-import { useStudioPhoto } from "../_features/useStudioPhoto";
+import { useStudioPhoto } from "../_features/useStudioPhoto"; import { usePhotoStep } from "@/lib/journey/usePhotoStep";
 import { useProjectFile } from "../_features/useProjectFile";
 import { useLibraryLoader } from "../_features/useLibraryLoader";
 import { usePieceLayout } from "../_features/usePieceLayout";
@@ -64,7 +64,7 @@ export default function StudioWorkspace({ initialSpec, initialPrompt, initialLoo
   const analyzer = usePromptAnalyzer(studio.spec, studio.setSpec, initialPrompt);
   const exporter = usePatternExport(studio.pattern, garmentKind(studio.spec), t.studio.customize.kinds[garmentKind(studio.spec)], t.pattern.print);
   const theme = useTheme(), layout = useWorkspaceLayout(), guide = useStudioStep(layout.setViewMode), settings = useSettingsState();
-  const viewMode = guide.isGuided && layout.viewMode === "split" ? "3d" : layout.viewMode, showProperties = layout.showProperties && !guide.isGuided;
+  const viewMode = guide.isGuided && layout.viewMode === "split" ? "3d" : layout.viewMode, showProperties = layout.showProperties && !guide.isGuided; usePhotoStep("pattern_generated", viewMode !== "3d");
   const fabric = useFabricChoice(initialLook);
   const photo = useStudioPhoto(showPhoto), { material, setMaterial } = fabric;
   const physics = useFabricTuning(material);
