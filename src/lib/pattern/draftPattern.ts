@@ -1,13 +1,9 @@
 import type { FreePiece } from "@/types/freePiece";
 import type { DraftedPattern, GarmentSpec } from "@/types/pattern";
-import { draftDressPattern } from "./draftDressPattern";
-import { draftPantsPattern } from "./draftPantsPattern";
-import { draftSkirtPattern } from "./draftSkirtPattern";
-import { draftTeePattern } from "./draftTeePattern";
+import { draftKindPattern } from "./draftKindPattern";
 import { editedPattern } from "./editedPattern";
 import { withEdgeAllowances } from "./withEdgeAllowances";
 import { freePatternPiece } from "./freePatternPiece";
-import { garmentKind } from "./garmentKind";
 import { linkedFreePieces } from "./linkedFreePieces";
 import { mirroredOutline } from "./mirroredOutline";
 
@@ -16,27 +12,12 @@ import { mirroredOutline } from "./mirroredOutline";
  * what was moved, added, bent and scaled by hand to drafted and drawn pieces alike.
  */
 export function draftPattern(spec: GarmentSpec): DraftedPattern {
-  const kindDraft = draftKind(spec);
+  const kindDraft = draftKindPattern(spec);
   const freePieces = spec.freePieces?.length ? linkedFreePieces(spec.freePieces) : undefined;
   const drafted = freePieces ? withFreePieces(kindDraft, freePieces) : kindDraft;
   const edited = spec.pointMoves || spec.pieceScales || spec.outlineEdits ? editedPattern(drafted, spec.pointMoves ?? {}, spec.pieceScales, spec.outlineEdits) : drafted;
   const linked = freePieces?.some(({ mirror }) => mirror) && edited !== drafted ? withMirrorsFollowing(edited, freePieces) : edited;
   return withEdgeAllowances(linked, spec.allowances);
-}
-
-function draftKind(spec: GarmentSpec): DraftedPattern {
-  // A garment of drawn pieces only: an empty sheet, which `withFreePieces` grows to take them in.
-  if (spec.isDrawnOnly) return { pieces: [], width: 0, height: 0, armholeLength: 0, sleeveCapLength: 0, necklineLength: 0, neckbandLength: 0, seamMismatch: 0 };
-  switch (garmentKind(spec)) {
-    case "dress":
-      return draftDressPattern(spec);
-    case "skirt":
-      return draftSkirtPattern(spec);
-    case "pants":
-      return draftPantsPattern(spec);
-    default:
-      return draftTeePattern(spec);
-  }
 }
 
 /** The drafted pattern with the drawn pieces after its own; the sheet grows to take them in. */

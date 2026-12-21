@@ -1,0 +1,21 @@
+import type { PartEdge } from "@/types/addedPart";
+import type { ClothPieceId } from "@/types/freePiece";
+import type { GarmentSpec } from "@/types/pattern";
+import { draftKindPattern } from "./draftKindPattern";
+
+/**
+ * The edges a generated part (`GarmentSpec.addedParts`) can be sewn to on this garment, read off the pieces it is drafted with; a
+ * part on any other edge is left out of the pattern and the 3D garment (it stays in the spec). The neckline needs its closed band:
+ * a collar or a back zip opens it. A dress gets a waist seam for a part sewn there; a tee has none, so its peplum hangs from the hem.
+ */
+export function partEdgesOf(spec: GarmentSpec): PartEdge[] {
+  if (spec.isDrawnOnly) return [];
+  const ids = new Set<ClothPieceId>(draftKindPattern(spec).pieces.map(({ id }) => id));
+  const { collar, backZip } = spec.style;
+  const edges: PartEdge[] = [];
+  if (!collar && (ids.has("topBand") || (ids.has("neckband") && !backZip))) edges.push("neckline");
+  if (ids.has("sleeve")) edges.push("sleeveHem");
+  if (spec.kind === "dress" || ids.has("waistband")) edges.push("waist");
+  if (ids.has("front") || ids.has("skirtFront") || ids.has("pantsFront")) edges.push("hem");
+  return edges;
+}
