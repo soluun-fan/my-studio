@@ -14,10 +14,17 @@ import { useGraphicStudio } from "./useGraphicStudio";
 import { useInternalLineStudio } from "./useInternalLineStudio";
 import { withSeamsFollowed } from "./withSeamsFollowed";
 import { estimateYardage } from "@/lib/pattern/estimateYardage";
+import { withHeadOpening } from "@/lib/pattern/withHeadOpening";
+import type { FabricId } from "@/types/fabric";
 
-/** Garment spec plus everything derived from it (pattern, steps, yardage), recalculated live. */
-export function useStudioState(initialSpec: GarmentSpec, stepText: Dictionary["sewing"]) {
-  const [spec, setSpec] = useState<GarmentSpec>(initialSpec);
+/**
+ * Garment spec plus everything derived from it (pattern, steps, yardage), recalculated live. The spec given out is the one that
+ * can be sewn in `material`: a woven neck smaller than the head gets its back zip here (P2.2), so the 2D, the 3D, the export
+ * and the photo path all see it, and choosing a knit takes it away again.
+ */
+export function useStudioState(initialSpec: GarmentSpec, stepText: Dictionary["sewing"], material: FabricId) {
+  const [edited, setSpec] = useState<GarmentSpec>(initialSpec);
+  const spec = useMemo(() => withHeadOpening(edited, material), [edited, material]);
 
   const pattern = useMemo(() => draftPattern(spec), [spec]);
   const yardage = useMemo(() => estimateYardage(pattern), [pattern]);

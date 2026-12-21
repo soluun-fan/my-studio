@@ -2,9 +2,12 @@ import { CAP_EASE, CAP_HEIGHT_RATIO } from "@/lib/constants";
 import type { BodiceBlock, GarmentSpec, PieceDraft, Point } from "@/types/pattern";
 import { armholeLength } from "./armholeLength";
 import { fitSleeveCap } from "./fitSleeveCap";
+import { plainSleeveTaper } from "./plainSleeveTaper";
 import { pointAtLength } from "./pointAtLength";
 import { PUFF_SLEEVE } from "./puffSleeve";
 import { sampleCubic } from "./sampleCubic";
+import { isCuffed } from "./isCuffed";
+import { RIB_CUFF } from "./ribCuff";
 import { sleeveCapHalf } from "./sleeveCapHalf";
 import { sleeveStyleOf } from "./sleeveStyleOf";
 
@@ -12,10 +15,15 @@ import { sleeveStyleOf } from "./sleeveStyleOf";
 const DROPPED_CAP_RATIO = 0.36;
 /** A bell sleeve's hem: each half this many times the bicep's, with no taper, so it flares from the underarm down. */
 const BELL_FLARE = 1.5;
+/**
+ * A bishop sleeve's hem, as a share of the bicep: about twice its cuff on a long sleeve. At the full bicep (1) a long poplin one
+ * folded once through the bodice at the underarm. TODO(pattern-maker): our number.
+ */
+const BISHOP_FULLNESS = 0.9;
 
 /**
  * Sleeve with the cap top at (0, 0). Cap halves are sized to the front and back armhole lengths (a puff's to more, for
- * gathers); the hem tapers from the bicep (a bell's flares). Always five edges in the same order, so 3D sews every style alike.
+ * gathers); the hem tapers from the bicep (a bell's flares, a bishop's keeps its width). Always five edges in the same order, so 3D sews every style alike.
  */
 export function draftSleeve(block: BodiceBlock, spec: GarmentSpec): PieceDraft {
   const { measurements, style } = spec, sleeveStyle = sleeveStyleOf(spec);
@@ -28,8 +36,11 @@ export function draftSleeve(block: BodiceBlock, spec: GarmentSpec): PieceDraft {
   const front = sleeveCapHalf(frontWidth, capHeight, "front");
   const back = sleeveCapHalf(backWidth, capHeight, "back");
 
-  const length = Math.max(capHeight + 5, measurements.sleeve - block.dropShoulder);
-  const taper = sleeveStyle === "bell" ? BELL_FLARE : length <= 30 ? 0.88 : Math.max(0.5, 0.88 - (length - 30) * 0.012);
+  // A cuff carries on the sleeve's length, so the sleeve stops short by its depth; its hem is then a seam, not turned up.
+  const cuff = isCuffed(spec) ? RIB_CUFF.finished : 0;
+  const length = Math.max(capHeight + (cuff ? RIB_CUFF.minUnderarm : 5), measurements.sleeve - block.dropShoulder - cuff);
+  // A bishop stays nearly the bicep's width down to its hem, gathered into a cuff cut to a plain sleeve's hem (`draftTeePattern`).
+  const taper = sleeveStyle === "bell" ? BELL_FLARE : sleeveStyle === "bishop" ? BISHOP_FULLNESS : plainSleeveTaper(length);
   const frontHem: Point = { x: frontWidth * taper, y: length };
   const backHem: Point = { x: -backWidth * taper, y: length };
 
@@ -45,7 +56,7 @@ export function draftSleeve(block: BodiceBlock, spec: GarmentSpec): PieceDraft {
       { kind: "cubic", c1: back.lowControl, c2: back.highControl, to: back.top },
       { kind: "cubic", c1: front.highControl, c2: front.lowControl, to: front.underarm },
       { kind: "line", to: frontHem },
-      { kind: "line", to: backHem, isHem: true },
+      { kind: "line", to: backHem, isHem: cuff === 0 },
       { kind: "line", to: back.underarm },
     ],
     notches: [
@@ -53,10 +64,8 @@ export function draftSleeve(block: BodiceBlock, spec: GarmentSpec): PieceDraft {
       { at: frontNotch.point, angle: frontNotch.angle + Math.PI, count: 1 },
       { at: back.top, angle: 0, count: 1 },
     ],
-    grainline: {
-      from: { x: frontHem.x * 0.55, y: capHeight + 1.5 },
-      to: { x: frontHem.x * 0.55, y: Math.max(capHeight + 4, length - 3.5) },
-    },
+    // From half way up the cap to just above the hem, so even a short sleeve's is long enough to lay along the selvedge.
+    grainline: { from: { x: frontWidth * 0.45, y: capHeight * 0.5 }, to: { x: frontWidth * 0.45, y: length - 1.5 } },
     labelAt: { x: -backWidth * 0.2, y: capHeight + Math.min(6, (length - capHeight) * 0.45) },
     dimensions: [
       { from: back.underarm, to: front.underarm, kind: "bicep", value: frontWidth + backWidth, offset: 0 },

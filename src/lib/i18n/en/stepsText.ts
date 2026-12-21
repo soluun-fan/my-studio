@@ -4,9 +4,9 @@ export const stepsText = {
   of: "Step {n}/{count}",
   names: { style: "Style", size: "Size", fabric: "Fabric", print: "Print" },
   intros: {
-    style: "Pick a garment and its shape. Or describe it in words.",
+    style: "Choose the garment's shape. The 3D garment follows.",
     size: "Enter the measurements of the person who will wear it.",
-    fabric: "Choose the fabric, its colour and print. The 3D garment follows.",
+    fabric: "Choose the fabric. The 3D garment follows.",
     print: "Your pattern is ready. Print it at true size or save it.",
   },
   next: "Next",

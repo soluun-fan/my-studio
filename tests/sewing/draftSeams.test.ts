@@ -44,6 +44,14 @@ describe("the draft's own seams (C5) and their lengths (C4)", () => {
     }
   });
 
+  it("a side sewn onto a mark (the chest pocket onto its place on the front) has a length too", () => {
+    const pocketed = designOf({ ...DEFAULT_SPEC, style: { ...DEFAULT_SPEC.style, hasPocket: true } });
+    const pocket = seamLengths(pocketed, pocketed).find(({ id }) => id === "pocket.sewn~front.mark:pocket")!;
+    expect(pocket.a).toBeCloseTo(32, 0); // 11 + 10 + 11 cm: the sides and bottom
+    expect(pocket.b).toBeCloseTo(pocket.a, 6);
+    expect(pocket.kind).toBe("matched");
+  });
+
   it("says what the draft meant: bands stretched, the cap eased, sides matched; as drafted nothing is off", () => {
     const lengths = seamLengths(plain, plain);
     expect(lengths.every(({ off }) => off === 0)).toBe(true);

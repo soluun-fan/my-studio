@@ -4,6 +4,7 @@ import { garmentSwatch } from "./garmentSwatch";
 import { maskFitWidth } from "./maskFitWidth";
 import { maskHemY } from "./maskHemY";
 import { maskSleeveEnd } from "./maskSleeveEnd";
+import { maskTopY } from "./maskTopY";
 import { photoRegions } from "./photoRegions";
 import { scanHemY } from "./scanHemY";
 import { scanSleeveEnd } from "./scanSleeveEnd";
@@ -37,7 +38,8 @@ export async function scanPhoto(photo: Blob, pose: PhotoPose, kind: GarmentKind)
     const hems = regions.columns.map((column) => (mask ? maskHemY(mask, column) : scanHemY(pixels, column, swatch!)));
     const sleeveAt = !hasSleeves ? null : mask ? maskSleeveEnd(mask, sampled) : scanSleeveEnd(pixels, sampled, swatch!);
     const hemY = hems.reduce((sum, y) => sum + y, 0) / hems.length;
-    return { hemY: hems.some((y) => y >= height - 1) ? photoHeight : hemY / scale, sleeveAt, fitWidth: mask ? maskFitWidth(mask, sampled) : null };
+    const topY = mask && (kind === "skirt" || kind === "pants") ? maskTopY(mask, sampled) : null;
+    return { hemY: hems.some((y) => y >= height - 1) ? photoHeight : hemY / scale, sleeveAt, fitWidth: mask ? maskFitWidth(mask, sampled) : null, topY: topY === null ? null : topY / scale };
   } catch {
     return NOTHING;
   }

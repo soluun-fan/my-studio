@@ -47,7 +47,7 @@ export type Dimension = { from: Point; to: Point; kind: DimensionKind; value: nu
 
 /** Pattern pieces, shared by the 2D pattern and the 3D garment (both sleeves map to "sleeve"). */
 export type PieceId =
-  | "front" | "back" | "sleeve" | "neckband" | "skirtFront" | "skirtBack" | "pantsFront" | "pantsBack" | "waistband" | "sash" | "topBand" | "armholeBand" | "collar" | "collarStand" | "placket" | "pocket" | "hood";
+  | "front" | "back" | "sleeve" | "neckband" | "skirtFront" | "skirtBack" | "pantsFront" | "pantsBack" | "waistband" | "sash" | "topBand" | "armholeBand" | "collar" | "collarStand" | "placket" | "pocket" | "cuff" | "hood";
 
 export type PieceDraft = {
   id: ClothPieceId;
@@ -122,7 +122,7 @@ export type YardageEstimate = {
 
 export type PresetSlug = "relaxed-crew-tee" | "slim-v-neck" | "oversized-long-sleeve";
 
-/** Text (label, description, prompt) lives in the dictionaries under studio.presets[slug]. */
+/** Text (label, description) lives in the dictionaries under studio.presets[slug]. */
 export type StylePreset = { slug: PresetSlug; spec: GarmentSpec };
 
 /** Who the tee is for: decides which body measurements the studio asks for and where they are taken. */

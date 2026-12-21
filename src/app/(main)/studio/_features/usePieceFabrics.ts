@@ -7,7 +7,7 @@ import type { ClothPieceId } from "@/types/freePiece";
 
 /**
  * Which pieces are cut from another fabric than the garment's (CLO's fabric per pattern piece); null puts a piece back in the
- * garment's. Each other fabric may have a colour of its own (`colours`, #rrggbb); without one it takes the garment's.
+ * garment's. Each other fabric may have a colour (`colours`, #rrggbb): an older save's, or a belt's; none is picked in the panels now.
  */
 export function usePieceFabrics() {
   const [chosen, setChosen] = useState<PieceFabrics>({});

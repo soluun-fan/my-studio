@@ -1,6 +1,6 @@
 import type { SeamName, SeamPlace } from "@/types/seamList";
 
-const BANDS = ["neckband", "armholeBand", "waistband"] as const;
+const BANDS = ["neckband", "armholeBand", "waistband", "cuff"] as const;
 const bandOf = (key: string) => BANDS.find((band) => key.startsWith(band)) ?? null;
 
 /**
@@ -17,6 +17,7 @@ export function seamNameOf(id: string): { name: SeamName; place: SeamPlace } {
   if (bandA ?? bandB) return place((bandA ?? bandB)!);
   const edges = `${edgeA} ${edgeB}`;
   if (edges.includes("shoulder")) return place("shoulder");
+  if (edges.includes("raglan")) return place("raglan");
   if (/\bcap|armhole/.test(edges)) return place("armhole");
   if (edges.includes("underarm")) return place("underarm");
   if (edges.includes("inseam")) return place("inseam");

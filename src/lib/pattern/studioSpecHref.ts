@@ -12,7 +12,7 @@ import { garmentKind } from "./garmentKind";
  * sleeve on the wearer's figure.
  */
 export function studioSpecHref(
-  spec: GarmentSpec, look?: PhotoLook, hasPhoto = false, details: readonly UndraftedDetail[] = [], measures: Pick<PhotoMeasures, "hem" | "sleeveAt"> | null = null,
+  spec: GarmentSpec, look?: PhotoLook, hasPhoto = false, details: readonly UndraftedDetail[] = [], measures: Pick<PhotoMeasures, "hem" | "sleeveAt" | "top"> | null = null,
 ): string {
   const garment = garmentKind(spec);
   const params = new URLSearchParams({ garment });
@@ -28,6 +28,7 @@ export function studioSpecHref(
   if (garment === "tee" && spec.style.hem && spec.style.hem !== "straight") params.set("hem", spec.style.hem);
   if (garment === "tee" && spec.style.hasSideSlits) params.set("slits", "1");
   if (garment === "tee" && spec.style.hasPocket) params.set("pocket", "1");
+  if (garment === "tee" && spec.style.hasCuffs) params.set("cuffs", "1");
   if (look) {
     params.set("fabric", look.fabric);
     params.set("print", look.print);
@@ -46,6 +47,10 @@ export function studioSpecHref(
   if (hem) {
     params.set("hemRung", hem.isFloor ? "floor" : hem.rung);
     params.set("hemShare", hem.share.toFixed(3));
+  }
+  if (measures?.top && !measures.top.isFloor) {
+    params.set("topRung", measures.top.rung);
+    params.set("topShare", measures.top.share.toFixed(3));
   }
   if (typeof measures?.sleeveAt === "number") params.set("sleeveAt", measures.sleeveAt.toFixed(3));
   return `/studio?${params.toString()}`;

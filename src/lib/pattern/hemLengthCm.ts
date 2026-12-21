@@ -10,11 +10,16 @@ const FLOOR_CLEARANCE = 0.01;
 /**
  * The spec length (cm) that puts a garment's hem where the photo shows it on this figure. Tees and dresses hang from
  * the neck point (`VIEWER.neckY`) and are measured from it. Skirts and trousers are measured from the top of the waistband,
- * which `skirtDesign` centres on the waist (`calcSkirtBlock` cuts the panel `length − WAISTBAND_FINISHED_CM` long).
+ * which `skirtDesign` centres on the waist (`calcSkirtBlock` cuts the panel `length − WAISTBAND_FINISHED_CM` long), or from
+ * `top`, where the photo showed the band's top (eval 2026-12-21: renders' skirts sat 12 cm below the waist, lengths read 12 cm long).
  */
-export function hemLengthCm(kind: GarmentKind, hem: HemPosition, { rungs, waistY, floorY }: FigureLadder): number {
-  const next = LADDER_RUNGS[LADDER_RUNGS.indexOf(hem.rung) + 1];
-  const hemY = hem.isFloor ? floorY + FLOOR_CLEARANCE : next ? rungs[hem.rung] + hem.share * (rungs[next] - rungs[hem.rung]) : rungs[hem.rung];
-  const topY = kind === "skirt" || kind === "pants" ? waistY + WAISTBAND_FINISHED_CM / 200 : VIEWER.neckY;
+export function hemLengthCm(kind: GarmentKind, hem: HemPosition, { rungs, waistY, floorY }: FigureLadder, top: HemPosition | null = null): number {
+  const heightOf = (at: HemPosition) => {
+    const next = LADDER_RUNGS[LADDER_RUNGS.indexOf(at.rung) + 1];
+    return at.isFloor ? floorY + FLOOR_CLEARANCE : next ? rungs[at.rung] + at.share * (rungs[next] - rungs[at.rung]) : rungs[at.rung];
+  };
+  const hemY = heightOf(hem), isBottom = kind === "skirt" || kind === "pants";
+  // A skirt or trousers measured from where the photo shows its waistband's top (worn low or high), else from the waist.
+  const topY = isBottom ? (top ? heightOf(top) : waistY + WAISTBAND_FINISHED_CM / 200) : VIEWER.neckY;
   return (topY - hemY) * 100;
 }

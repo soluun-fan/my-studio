@@ -10,6 +10,7 @@ import type { MannequinSettings } from "@/types/garment3d";
 import type { MannequinMesh } from "@/types/mannequin";
 import type { GarmentSpec } from "@/types/pattern";
 import type { SimulationQuality } from "@/types/quality";
+import { reportActivity } from "@/lib/activity/reportActivity";
 import { DrapeTooLongError } from "./DrapeTooLongError";
 import { fetchDrapedGarment } from "./fetchDrapedGarment";
 import { fetchMannequin } from "./fetchMannequin";
@@ -61,6 +62,8 @@ export function useDrapedGarment(spec: GarmentSpec, fabric: FabricId, mannequin:
         if (signal.aborted) return;
         setShown({ ...fitting, body, garment });
         setFailed(null);
+        // The member now sees their garment in 3D (counted for the admin's analytics; never in the way).
+        reportActivity("preview_3d").catch(() => undefined);
       } catch (error) {
         if (signal.aborted) return;
         setIsTooLong(error instanceof DrapeTooLongError);

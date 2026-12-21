@@ -19,4 +19,6 @@ export const styleSchema = z.object({
   hasPocket: z.boolean().optional(),
   hem: z.enum(["straight", "shirttail", "highLow"]).optional(),
   hasSideSlits: z.boolean().optional(),
+  hasCuffs: z.boolean().optional(),
+  backZip: z.boolean().optional(),
 }) satisfies z.ZodType<StyleOptions>;

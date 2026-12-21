@@ -38,7 +38,7 @@ export default function StudioMoreMenu({ viewMode, onViewMode, isDark, onToggleT
   const views = [{ mode: "3d" as const, label: t.view3d, icon: Box }, { mode: "pattern" as const, label: t.viewPattern, icon: Shapes }];
   const actions = [
     { label: isDark ? t.light : t.dark, icon: isDark ? Sun : Moon, run: onToggleTheme },
-    ...(onPrint ? [{ label: t.print, icon: Printer, run: onPrint }] : []),
+    ...(onPrint ? [{ label: studio.menus.printPdf, icon: Printer, run: onPrint }] : []),
     { label: studio.menus.exportSvg, icon: FileDown, run: onDownloadSvg },
   ];
   // Phones show one window at a time: with both picked (the desktop default) it is the 3D one.

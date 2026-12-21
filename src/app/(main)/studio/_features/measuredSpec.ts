@@ -11,7 +11,7 @@ import type { HemPosition } from "@/types/photo";
  * body, fitted to the spec's measurements), rounded to 0.5 cm and kept in the garment's range. A garment without a sleeve
  * field (skirt, trousers) keeps only the length. The spec as it was if the figure cannot be made.
  */
-export function measuredSpec(spec: GarmentSpec, hem: HemPosition | null, sleeveAt: number | null): GarmentSpec {
+export function measuredSpec(spec: GarmentSpec, hem: HemPosition | null, sleeveAt: number | null, top: HemPosition | null = null): GarmentSpec {
   if (!hem && sleeveAt === null) return spec;
   const kind = garmentKind(spec);
   const fields = KIND_MEASUREMENT_FIELDS[kind];
@@ -21,7 +21,7 @@ export function measuredSpec(spec: GarmentSpec, hem: HemPosition | null, sleeveA
   };
   try {
     const ladder = figureLadder(spec.measurements, "female");
-    const length = hem ? fit("length", hemLengthCm(kind, hem, ladder)) : {};
+    const length = hem ? fit("length", hemLengthCm(kind, hem, ladder, top)) : {};
     const sleeve = sleeveAt === null ? {} : fit("sleeve", sleeveLengthCm(sleeveAt, ladder));
     return { ...spec, measurements: { ...spec.measurements, ...length, ...sleeve } };
   } catch {

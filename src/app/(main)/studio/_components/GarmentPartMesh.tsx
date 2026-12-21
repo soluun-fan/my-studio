@@ -8,10 +8,7 @@ import type { FitMap, FitReading, GarmentPart } from "@/types/garment3d";
 import { fitMapShares } from "../_features/fitMapShares";
 import { fitReadingOf } from "../_features/fitReadingOf";
 import { nearestCorner } from "../_features/nearestCorner";
-import { tackPointOf } from "../_features/tackPointOf";
-import { tackTool } from "../_features/tackTool";
 import { useTightnessColors } from "../_features/useTightnessColors";
-import ClothDisplayLines from "./ClothDisplayLines";
 import ClothMaterial from "./ClothMaterial";
 import TightnessMaterial from "./TightnessMaterial";
 
@@ -22,7 +19,6 @@ type GarmentPartMeshProps = {
   /** The texture drawn this many times its real size. */
   textureScale: number;
   isSelected: boolean;
-  isInspecting: boolean;
   /** The fit map shown, if any: the piece is coloured by it, and a click reads it instead of picking the piece. */
   fitMap: FitMap | null;
   onPick: (piece: ClothPieceId, isAdding: boolean) => void;
@@ -39,37 +35,22 @@ const HOVER_WIDTH = 0.0018;
 const THREAD_OFFSET = -30;
 const DRAG_TOLERANCE_PX = 5;
 
-/** One clickable fabric part with a hover/selected outline, its stitching (sewn) and its seam/cut lines (flat). */
-export default function GarmentPartMesh({ part, fabric, textures, textureScale, isInspecting, fitMap, isSelected, onPick, onRead }: GarmentPartMeshProps) {
+/** One clickable fabric part with a hover/selected outline and its stitching. */
+export default function GarmentPartMesh({ part, fabric, textures, textureScale, fitMap, isSelected, onPick, onRead }: GarmentPartMeshProps) {
   const [isHovered, setIsHovered] = useState(false);
   const shares = useMemo(() => (fitMap ? fitMapShares(part, fitMap) : part.tightness), [part, fitMap]);
   useTightnessColors(part.geometry, shares, fitMap !== null);
   const fabricHex = textures.hex;
-  const stitch = new Color(fabricHex).multiplyScalar(0.72).getStyle();
   // Threads are drawn unlit, so they are dyed darker than the cloth to sit tone-on-tone on its shaded surface.
   const thread = new Color(fabricHex).multiplyScalar(0.5).getStyle();
   // An outline, not a tint: tinting the whole piece hid the fabric colour it is meant to show.
-  const outline = isInspecting ? null : isSelected ? { color: SELECTED_OUTLINE, metres: SELECTED_WIDTH } : isHovered ? { color: HOVER_OUTLINE, metres: HOVER_WIDTH } : null;
-  useEffect(() => {
-    if (isInspecting) document.body.style.cursor = "";
-    return () => { document.body.style.cursor = ""; };
-  }, [isInspecting]);
+  const outline = isSelected ? { color: SELECTED_OUTLINE, metres: SELECTED_WIDTH } : isHovered ? { color: HOVER_OUTLINE, metres: HOVER_WIDTH } : null;
+  useEffect(() => () => { document.body.style.cursor = ""; }, []);
 
   const pick = (event: ThreeEvent<MouseEvent>) => {
     event.stopPropagation();
-    if (isInspecting) return;
     // A drag (orbiting the camera) is not a click.
     if (event.delta > DRAG_TOLERANCE_PX) return;
-    // The Tack tool (D8): the click is a tack's start (it also selects the piece, whose panel keeps the tack) or its other end.
-    if (tackTool.snapshot().isOn && event.uv) {
-      const { x, y, z } = event.object.worldToLocal(event.point.clone());
-      // Added as Shift adds (the panel shows the last picked), so the view is not taken apart as a plain click would.
-      if (!tackTool.snapshot().start && !isSelected) onPick(part.pieceId, true);
-      // A piece cut twice (sleeves) names the cut clicked, so the tack holds that one, not the nearer (`Tack.cut`).
-      const cut = part.key !== part.pieceId ? part.key : undefined;
-      tackTool.clickCloth({ piece: part.pieceId, at: tackPointOf(part.geometry, event.uv), ...(cut ? { cut } : {}) }, [x, y, z]);
-      return;
-    }
     if (fitMap && part.fit && event.face) {
       onRead(fitReadingOf(part.fit, nearestCorner(part.geometry, event.face, event.point)));
       return;
@@ -81,7 +62,7 @@ export default function GarmentPartMesh({ part, fabric, textures, textureScale, 
   const hover = (isOver: boolean) => (event: ThreeEvent<PointerEvent>) => {
     event.stopPropagation();
     setIsHovered(isOver);
-    document.body.style.cursor = isOver && !isInspecting ? "pointer" : "";
+    document.body.style.cursor = isOver ? "pointer" : "";
   };
 
   return (
@@ -93,20 +74,10 @@ export default function GarmentPartMesh({ part, fabric, textures, textureScale, 
             and showed through the inside of the shirt (neck, sleeves, hem) as dark patches. */}
         {outline && <Outlines angle={0} thickness={outline.metres} color={outline.color} />}
       </mesh>
-      <ClothDisplayLines geometry={part.geometry} hex={fabricHex} />
       <group userData={{ showWhen: "sewn" }}>
         {part.stitches.map((points, index) => (
           <Line key={index} points={points} color={thread} lineWidth={0.8} dashed dashSize={0.003} gapSize={0.0012} polygonOffset polygonOffsetUnits={THREAD_OFFSET} />
         ))}
-      </group>
-      <group userData={{ showWhen: "flat" }} visible={false}>
-        {part.patternLines.map((line, index) =>
-          line.isCut ? (
-            <Line key={index} points={line.points} color={stitch} lineWidth={1.4} />
-          ) : (
-            <Line key={index} points={line.points} color={stitch} lineWidth={1.1} dashed dashSize={0.008} gapSize={0.005} />
-          ),
-        )}
       </group>
     </group>
   );

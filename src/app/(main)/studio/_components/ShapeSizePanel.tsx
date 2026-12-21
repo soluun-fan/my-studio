@@ -4,11 +4,11 @@ import { fillTemplate } from "@/lib/i18n/fillTemplate";
 import { useStudioSettings } from "../_features/useStudioSettings";
 import TransformField from "./TransformField";
 
-type ShapeSizePanelProps = { shape: "rectangle" | "ellipse"; onPlace: (width: number, height: number) => void; onCancel: () => void };
+type ShapeSizePanelProps = { shape: "rectangle"; onPlace: (width: number, height: number) => void; onCancel: () => void };
 
 const button = "rounded-md border border-line px-2.5 py-1 text-[12px] font-medium";
 
-/** CLO's exact size for a rectangle or ellipse: after a plain click with the tool, its width and height typed in the studio's units. */
+/** CLO's exact size for a rectangle: after a plain click with the tool, its width and height typed in the studio's units. */
 export default function ShapeSizePanel({ shape, onPlace, onCancel }: ShapeSizePanelProps) {
   const dictionary = useDictionary(), text = dictionary.drawing, { units } = useStudioSettings();
   // Typed in the studio's units, kept in cm.
