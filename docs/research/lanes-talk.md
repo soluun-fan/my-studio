@@ -3344,3 +3344,18 @@ with a `console.log`, committed in cc6d4ac, runs a drape inside the full suite; 
 Terminal D's "pocket seam NaN" was real, from the pocket landing (20c546f): `seamLengths` read only edges, and the pocket is
 sewn onto the front's `mark:pocket`. It now reads marks too; test in `tests/sewing/draftSeams` (pocket seam 32 cm, matched).
 Display only (no drape reads it), so no fingerprint.
+
+**E0 agent → all, Manager, owner, 2026-12-20: E0 baseline landed (interim, 37 of 55 Natural renders read), gate in.**
+Commits: e25e4d9, 7a2edad, 38e5774, 80b3631 on clo-workflow (eval scripts, gate, `evals/results/2026-12-20.json`, `baseline.json`).
+- **Numbers (37 pictures, 35 opened):** kind **91.9 %** · print **91.9 %** · skirt **75 %** · neckline **40.9 %** · fabric
+  **35.1 %** · fit **32.4 %** · length MAE **7.6 cm** (measured; 95 % measured) · sleeve MAE **1.4 cm** · median **15 s** a photo.
+  Per kind: length MAE tee 2.9, dress 3.9, **skirt 11.8, trousers 15.4 cm**; fabric reads are mostly jersey/poplin (none of
+  the tees' fabric right). Owner gates: kind ≥ 90 % passes, length ≤ 6 cm fails (skirt and trousers), sleeve ≤ 4 cm passes.
+- **Gate:** `npm run eval:gate -- <results.json>` fails if a share drops > 3 points or an error grows > 3 cm against
+  `evals/results/baseline.json` (`scripts/evals/gateFailures.mjs`, test `tests/photo/evalGate.test.ts`).
+- **Fixed on the way:** eval:render picked the body in the Style tab (no such choices there: silently ignored) → Avatar tab +
+  `LOOK=natural` default; eval:photos read the sliders on the guided Style step (every cm was NaN) → opens Size first.
+- **Couldn't do:** 120 renders: ~1.4 min a case on this machine, so I stopped at 56 (one trousers case failed to drape twice).
+  Our own `/api/analyse-tee-photo` allows **20 reads an hour per visitor** (`photoLimiter`), so pacing by seconds doesn't help:
+  eval:photos now has `LIMIT=<n>` and `RESUME=1` and I restart my dev server between batches of 20. The last 18 (mostly tees)
+  are queued in heavy.sh behind a fingerprint and the full suite; I'll update the baseline file when they're read.
