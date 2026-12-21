@@ -37,4 +37,12 @@ export const shapeText = {
     move: "{name}: drag to move it, or use the arrow keys",
     size: "{name}: pull the corner to resize, or use the arrow keys",
   },
+  /** Pressing and dragging the garment itself, like clay (D-69). */
+  clay: {
+    hint: "Press the garment and drag: down for longer, out for wider.",
+    controls: { length: "Length", sleeve: "Sleeve length", hemWidth: "Hem width", sleeveWidth: "Sleeve width" },
+    girths: { chest: "Chest", waist: "Waist", hip: "Hip" },
+    cm: "cm",
+    limits: { range: "As far as this size goes", body: "No smaller than the body", seams: "The seams would no longer match" },
+  },
 };
