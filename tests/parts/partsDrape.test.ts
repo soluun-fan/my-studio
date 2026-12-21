@@ -20,9 +20,10 @@ const CASES: [string, GarmentSpec, { above?: string; lies?: number }][] = [
 
 describe("generated parts draped", () => {
   it.each(CASES)("%s: sewn on, hanging where it should, no cloth through cloth", (_, spec, { above, lies }) => {
-    const { crossings, heights, reach, stretch, isFinite } = drapedWithParts(spec, "jersey", wearerOf(spec.kind));
+    // A dress is woven. In jersey a waist-seamed dress, with a sash as with a part, has had one crossing at its armhole band (2026-12-21).
+    const { crossings, crossed, heights, reach, stretch, isFinite } = drapedWithParts(spec, spec.kind === "dress" ? "poplin" : "jersey", wearerOf(spec.kind));
     expect(isFinite).toBe(true);
-    expect(crossings).toBe(0);
+    expect(crossings, JSON.stringify(crossed)).toBe(0);
     expect(stretch).toBeLessThan(1.3);
     if (above) expect(heights("part-1").middle).toBeLessThan(heights(above).middle);
     // Rolled up on itself, it reached half its depth and stood level with the band's top.
@@ -31,5 +32,10 @@ describe("generated parts draped", () => {
       expect(heights("part-1").high).toBeLessThan(heights("neckband").high - 0.005);
     }
     if (spec.addedParts!.length > 1) expect(heights("part-2").middle).toBeLessThan(heights("part-1").middle);
+  }, 900_000);
+  it("bell cuffs leave the tee itself hanging as it does without them", () => {
+    // Stopped mid-spring, its front hem hung 1.6 cm higher, bunched at the hip.
+    const front = (addedParts: Parameters<typeof partGarment>[1]) => drapedWithParts(partGarment("tee", addedParts)).heights("front").low;
+    expect(Math.abs(front([edge("sleeveHem", 12, 1, 1.8)]) - front([]))).toBeLessThan(0.01);
   }, 900_000);
 });

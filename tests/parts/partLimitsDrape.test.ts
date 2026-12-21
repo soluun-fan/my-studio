@@ -29,9 +29,9 @@ const LIMITS: [string, GarmentSpec][] = [
 
 describe("generated parts at their limits", () => {
   it.each(LIMITS)("%s: does not break the garment", (_, spec) => {
-    const { crossings, stretch, isFinite } = drapedWithParts(spec, "jersey", spec.kind === "tee" || spec.kind === "dress" ? undefined : BODY);
+    const { crossings, crossed, stretch, isFinite } = drapedWithParts(spec, "jersey", spec.kind === "tee" || spec.kind === "dress" ? undefined : BODY);
     expect(isFinite).toBe(true);
     expect(stretch).toBeLessThan(1.5);
-    expect(crossings).toBe(0);
+    expect(crossings, JSON.stringify(crossed)).toBe(0);
   }, 1_800_000);
 });
