@@ -14,7 +14,7 @@ export function wearerOf({ measurements, ...spec }: GarmentSpec, settings: Manne
   const mannequin: MannequinSettings = kind === "pants" ? { ...settings, kind: "body", display: settings.display === "none" ? "none" : "full" } : settings;
   const { girths } = settings;
   const body = girths ? { ...measurements, chest: girths.bust, waist: girths.waist, hip: girths.hip } : measurements;
-  // A hooded tee (D-58) needs the head in what cloth meets; every other garment's request is left exactly as it was.
-  const hood = kind === "tee" && spec.style.collar === "hood" ? { hasHood: true as const } : {};
+  // A hooded tee (D-58) or jacket (D-60) needs the head in what cloth meets; every other garment's request is left exactly as it was.
+  const hood = (kind === "tee" || kind === "jacket") && spec.style.collar === "hood" ? { hasHood: true as const } : {};
   return { mannequin, measurements: { ...body, length: mannequin.kind === "form" && kind !== "tee" ? Math.min(reach, LONGEST_FORM_CM) : reach }, ...hood };
 }

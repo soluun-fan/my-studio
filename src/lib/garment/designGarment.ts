@@ -8,6 +8,7 @@ import { linkedSeams } from "@/lib/sewing/linkedSeams";
 import { linkedFreePieces } from "@/lib/pattern/linkedFreePieces";
 import { freeGarmentPieces } from "./freeGarmentPieces";
 import { withLineFolds } from "./withLineFolds";
+import { jacketDesign } from "./jacketDesign";
 import { pantsDesign } from "./pantsDesign";
 import { skirtDesign } from "./skirtDesign";
 import { topDesign } from "./topDesign";
@@ -71,6 +72,7 @@ function draftedDesign(spec: GarmentSpec, pattern: DraftedPattern, mannequin: Ma
   switch (garmentKind(spec)) {
     case "skirt": return skirtDesign(spec, pattern, mannequin);
     case "pants": return pantsDesign(spec, pattern, mannequin);
+    case "jacket": return jacketDesign(spec, pattern, mannequin);
     default: return topDesign(spec, pattern, mannequin);
   }
 }
