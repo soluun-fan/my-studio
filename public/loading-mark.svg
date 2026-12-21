@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- The Uran mark as a loader: the U is drawn like a seam, its stitches run along it, the pin drops onto the right arm with a
+       small bounce, then the mark fades and starts again. One 2.4 s loop; still (fully drawn) when reduced motion is asked for. -->
+  <style>
+    .u { stroke-dasharray: 100 100; stroke-dashoffset: 100; animation: draw 2.4s cubic-bezier(.65, 0, .35, 1) infinite; }
+    .s { stroke-dasharray: 1.6 1.7; opacity: 0; animation: stitch .7s linear infinite, show 2.4s ease infinite; }
+    .pin { transform-box: fill-box; transform-origin: 50% 100%; opacity: 0; animation: drop 2.4s infinite; }
+    @keyframes draw { 0% { stroke-dashoffset: 100; opacity: 1; } 45% { stroke-dashoffset: 0; } 82% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+    @keyframes stitch { to { stroke-dashoffset: -3.3; } }
+    @keyframes show { 0%, 30% { opacity: 0; } 50%, 82% { opacity: .55; } 100% { opacity: 0; } }
+    @keyframes drop {
+      0%, 38% { opacity: 0; transform: translateY(-9px); animation-timing-function: cubic-bezier(.5, 0, 1, .6); }
+      48% { opacity: 1; transform: translateY(0) scale(1.15, .8); }
+      55% { transform: translateY(-1.6px) scale(.95, 1.06); }
+      62%, 82% { opacity: 1; transform: translateY(0) scale(1); }
+      100% { opacity: 0; transform: translateY(0) scale(1); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .u, .s, .pin { animation: none; }
+      .u { stroke-dashoffset: 0; }
+      .s { opacity: .55; }
+      .pin { opacity: 1; }
+    }
+  </style>
+  <path class="u" pathLength="100" d="M8.5 6.5V17.5a7.5 7.5 0 0 0 15 0V11" fill="none" stroke="#f5f1f3" stroke-width="3.4" stroke-linecap="round" />
+  <path class="s" d="M12.4 9V17.5a3.6 3.6 0 0 0 7.2 0V13" fill="none" stroke="#f5f1f3" stroke-width="1.1" stroke-linecap="round" />
+  <g class="pin">
+    <circle cx="23.5" cy="6.6" r="3.5" fill="#c9707c" />
+    <circle cx="22.4" cy="5.5" r="1" fill="#fff" opacity=".55" />
+  </g>
+</svg>

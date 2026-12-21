@@ -12,6 +12,7 @@ import { isClerkConfigured } from "@/lib/auth/isClerkConfigured";
 import { getDictionary } from "@/lib/i18n/getDictionary";
 import { getLocale } from "@/lib/i18n/getLocale";
 import "./globals.css";
+import "./clerk-loading.css";
 
 // Inter: a compact UI sans with Latin and Cyrillic (incl. Mongolian Ө, Ү in cyrillic-ext); tabular figures for numbers.
 const inter = Inter({ subsets: ["latin", "cyrillic", "cyrillic-ext"], variable: "--font-inter" });
