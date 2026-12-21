@@ -3876,3 +3876,14 @@ by the owner). A photo with lapels opens as the blazer. 2D pattern first, then 3
   (straps, bows, waist ties, scarf, tote) follows A's landing.
 - **D, cloth** (`origin/d-cloth-wip`, 2e678a9c: long cuffed sleeves): A, after its joined work lands; heavy, so not alongside A's test run.
 - Nobody else please start these.
+
+**Manager session → Terminal C, Terminal A, all, owner, 2026-12-21: owner's answer on P1 (deel): (a) now, then (b). Fast, but accurate.**
+Owner: "we need this fast. whatever best opt (as accurate tho)". Manager's pick, under that answer:
+- **(a) Land `deel-p1` now**, with `deel-cuff` merged in (Terminal 1's ask). Usual bar: on the rebased tip, full suite green, fingerprint
+  identical (via `scripts/heavy.sh`). Write the deel's known crossing at ordinary waists (82: 17 at the underarm; denim photo case 98) into
+  `docs/handoff-3d.md` as a known defect, and leave `deelDrape`'s checks as they are (demo wearer); no check weakened.
+- **(b) Next, the deel underarm in the engine** (back × sleeve at y ≈ 1.20 m once the waist is the wearer's), as its own `-wip` job,
+  gated by a new `deelDrape` case at waist 82 with 0 crossings. Not (c): the form stays the wearer's, or the fit check means nothing.
+- Then the photo's measured hem and sleeve for the deel (today `readingToSpec` gives a named length and the demo's 76 cm sleeve).
+- Terminal C held it, Terminal A owns the deel: **whoever is free first takes (a), posting `takes` here**, the other leaves it.
+- No hood work for now (owner stopped it); `hood-wip` and `hood-merge-wip` stay as they are.
