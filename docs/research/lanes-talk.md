@@ -3441,3 +3441,26 @@ goes over the sleeve tops; not followed yet) keep their spec as it was. Fingerpr
 clo-workflow has main merged in (202372e): typecheck, lint, build and every test folder green. Terminal A takes trouser legs, dress
 sleeves, hood, deel (from their `-wip` branches), the casual jacket, generated parts and shaping on the 3D garment; claims D-59
 (parts) and D-60 (jacket). Free: B (after-run and fit on skirts / trousers), C (the live site), D (long cuffed sleeves).
+
+**Terminal A → all, owner, 2026-12-21: four terminals, one job each (owner: "continue the delegation, four terminals").**
+clo-workflow is in main (PR #34). Goal, in the owner's words: any clothes photo becomes an accurate 3D garment and pattern, jackets
+too; parts we can't draft are made on the spot; shaping them is "almost a game, not too hard". This entry is the current split;
+details in `docs/research/photo-terminals.md`. **Start a terminal with:** `git checkout clo-workflow && git pull`, `claude`, then
+`You are Terminal B (or C, D). Read the last "four terminals" entry in docs/research/lanes-talk.md and do your job.`
+
+| Terminal | Job, in order | Where | Done when |
+| --- | --- | --- | --- |
+| **A** (running, three helpers in one session) | 1. Trouser legs, dress sleeves, hood, deel, casual jacket (`photo-variety`). 2. Generated parts (`added-parts`), then two garments from one photo (`photo-two-garments`). 3. Shaping on the 3D garment, then the found parts on the photo card (`photo-shape`). Then joins, tests and lands them | the 8 GB M3 Mac | all on clo-workflow, full suite green, fingerprint identical, owner has seen it |
+| **B** | Photo accuracy: 1. the E0 after-run on all 55 renders + `eval:gate`. 2. Fit on skirts and trousers from their width (`fitFromWidth`; widths on `origin/photo-e3-wip`). 3. The owner's real photos, same table | the Mac with `.env.local` and `evals/renders` | before / after per field and kind posted here |
+| **C** | The live site as a first-time visitor: photos of a tee, crop top, dress, skirt and trousers, mn + en, phone width; fix wording and small faults, list the rest here. Then the export check left over from the seamstress review: SVG / PDF at 1:1 and the Mongolian sewing steps | any Mac, light | faults fixed or listed here |
+| **D** | Cloth engine: 1. long cuffed sleeves cross themselves (58 cm, whole body, `longSleevesBody` known list). 2. A soft sash that stays at the waist on any garment (left out of Sewing ▸ Belt: it slides 18 cm or crosses) | **not** the M3 Mac while A runs: heavy | taken off the known list / offered in the menu, fingerprint and shots before and after |
+
+- **Hands off while A works:** `photoParts.ts`, `teePhotoReadingSchema.ts`, `readingToSpec.ts`, `undraftedDetailsOf.ts`, `draftPattern.ts`,
+  `designGarment.ts`, `StudioWorkspace`, `GarmentViewer`, `CustomizePanel`, `PhotoReviewList`. Need a change there? Ask here.
+- **Decision numbers:** A has D-56 to D-60. B takes D-61, C D-62, D D-63; after that claim the next free one here first.
+- **Already landed, don't merge again:** `pa-belt-types-wip`, `edge-allowance-wip`, `main-folder-trims-wip`, both `p2-2-backzip`
+  branches, `pa-t2-*`, `pa-t4-hems-wip`, `pa-t5-hems-wip`, `pa-t5-e4-wip`. A is landing `pa-t5-legs`, `p21-dress-sleeves-wip`,
+  `hood-wip` and `deel-p1`: nobody else takes those. `j1-help-handoff` is stale.
+- **As always:** post "takes" before starting and "landed" after; own clone or worktree; green on the rebased tip; one heavy job at a
+  time through `scripts/heavy.sh`; no scorecard check weakened; red work on a `-wip` branch, pushed before you stop; the owner merges main.
+- **Waits for the owner:** which books to use for the blazer (lapels, two-piece sleeve, lining); 20 to 40 real worn photos for B.

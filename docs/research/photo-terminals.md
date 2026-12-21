@@ -30,13 +30,16 @@ Terminal A also joins these branches, runs the full tests and lands them. Until 
    see the unlanded widths on `origin/photo-e3-wip`. Calibrate on the renders, measure again.
 3. The owner's real photos when they come (kept out of git, D-35): the same table for them.
 
-**Terminal C: the public site, as a first-time visitor.** Light. After clo-workflow is merged into main: read a tee, a crop top,
-a dress, a skirt and trousers from photos on the live site, in mn and en, on a phone-sized window too. Fix wording and small
-interface faults outside Terminal A's files; list the rest in `lanes-talk.md`.
+**Terminal C: the public site, as a first-time visitor.** Light. Read a tee, a crop top, a dress, a skirt and trousers from photos
+on the live site (clo-workflow is in main since PR #34), in mn and en, on a phone-sized window too. Fix wording and small interface
+faults outside Terminal A's files; list the rest in `lanes-talk.md`. Then check the exports (SVG / PDF at 1:1) and the Mongolian
+sewing steps, left over from the seamstress review.
 
 **Terminal D: long cuffed sleeves cross themselves** (58 cm, whole body; `tests/garment/longSleevesBody.test.ts` lists it as
 known). Engine work in the cloth-on-cloth contact, so heavy: not on the 8 GB Mac while Terminal A runs. Needs the fingerprint and
 `npm run shots` before and after.
+Then the soft sash (`BELT_TYPES.sash`): it slides 18 cm to the hips, or crosses the garment when cut snug, so the menu leaves it
+out (`useBeltCommands`). Find a way to hold or tie it at the waist on any garment, then offer it.
 
 ## Later
 
