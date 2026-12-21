@@ -127,7 +127,7 @@ export const studioText: Dictionary["studio"] = {
   presets: {
     "relaxed-crew-tee": {
       label: "Сул дугуй захтай",
-      description: "Өдөр тутмын богино ханцуйтай, резин дугуй захтай подволк.",
+      description: "Өдөр тутмын богино ханцуйтай, судалтай сүлжмэл дугуй захтай подволк.",
       prompt: "Сул, дугуй захтай, богино ханцуйтай подволк",
     },
     "slim-v-neck": {

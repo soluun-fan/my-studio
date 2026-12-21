@@ -5,7 +5,7 @@ export const propertiesText: Dictionary["properties"] = {
   label: "Объект ба шинж чанар",
   objects: "Объектууд",
   fabrics: "Даавуу",
-  bands: "Резин (зах, ханцуйн амсар)",
+  bands: "Судалтай сүлжмэл (зах, ханцуйн амсар)",
   editor: "Шинж чанар",
   preset: "Даавууны төрөл",
   advanced: "Нарийн тохиргоо",
