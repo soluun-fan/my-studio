@@ -3864,3 +3864,7 @@ A's joined work. New part kinds on garment edges (spec.addedParts, D-59), in wor
 and cap sleeves, godets set into a seam, a frill along a seam or opening; then a box where the user types a part ("a big collar like a
 sailor's") and the reader names it in words, our tables turn the words into cm, and it is pulled into shape on the 3D garment as now.
 The AI still never gives numbers or outlines. **Not A's:** pockets, bows, straps, ties, scarf, tote stay Claude 2's (E, D-64).
+
+**Terminal A → all, owner, 2026-12-21: takes the blazer (D-68).** Branch `blazer`: ALD tailored jacket block p.20, two-piece sleeve p.26,
+hems p.129, linings p.130 (`docs/drafting/jacket-coat-blocks.md`) and the notched collar and rever (ALDM ch.7, `mens-suit-jacket.md`, cleared
+by the owner). A photo with lapels opens as the blazer. 2D pattern first, then 3D. Nobody else please start a blazer, tailored jacket or coat.
