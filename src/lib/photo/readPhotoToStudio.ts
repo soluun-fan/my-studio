@@ -1,6 +1,7 @@
 import { readingToLook } from "@/lib/cloth/readingToLook";
 import { DEFAULT_SPEC } from "@/lib/constants";
 import { detailsOfParts } from "@/lib/parts/detailsOfParts";
+import { readPartsReview } from "@/lib/parts/readPartsReview";
 import { withReadParts } from "@/lib/parts/withReadParts";
 import { currentPhotoRun } from "@/lib/journey/currentPhotoRun";
 import { garmentKind } from "@/lib/pattern/garmentKind";
@@ -53,7 +54,7 @@ export async function readPhotoToStudio(picture: Blob, signal: AbortSignal): Pro
   const spec = withReadParts(fit ? { ...read, style: { ...read.style, fit } } : read, reading);
   const measures = measured && { ...measured, fit };
   const guides = found && scan && measures ? photoGuides(found, hemY, measures.sleeveAt) : null;
-  keepStudioReview(photoReview({ ...reading, garment: kind }, kind, measures, guides));
+  keepStudioReview({ ...photoReview({ ...reading, garment: kind }, kind, measures, guides), ...readPartsReview(reading.parts ?? [], spec.addedParts ?? []) });
   const href = studioSpecHref(spec, readingToLook(reading, colours), isKept, undraftedDetailsOf(kind, reading.details, detailsOfParts(spec.addedParts)), measures);
   return { ok: true, href, isDrafted: reading.garment !== "other" };
 }

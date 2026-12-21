@@ -19,7 +19,7 @@ export const photoText = {
     alt: "The photo the garment was read from",
     hide: "Hide photo",
     show: "Show photo",
-    undrafted: "Seen in the photo but not drafted yet:",
+    undrafted: "We saw this in the photo but can’t make it on this garment: {list}. It is left out of the pattern.",
     details: {
       hood: "hood", collar: "collar", buttons: "buttons", zip: "zip", pockets: "pockets", cuffs: "cuffs", pleats: "pleats",
       ruffles: "ruffles", wrap: "wrap front", sleeveless: "no sleeves", asymmetric: "asymmetric cut", belt: "belt or sash",
@@ -34,6 +34,8 @@ export const photoText = {
     hem: "hem",
     /** The fabrics the card offers, named by how they feel. */
     feels: { jersey: "Stretchy T-shirt", poplin: "Crisp shirt", denim: "Denim", chiffon: "Soft and flowy", wool: "Thick wool" },
+    parts: "Parts found",
+    partsHint: "Tap one to pull it into shape on the 3D garment.",
     toCheck: "{count} to check",
     confirm: "Looks right",
     noPerson: "Nobody is wearing it, so lengths are estimated",

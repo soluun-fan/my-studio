@@ -16,6 +16,7 @@ export const shapeText: typeof english = {
   under: "доод давхар: {name}",
   add: "Нэмэх: {name}",
   remove: "Хасах",
+  removeChain: "Доор нь оёсон хэсэгтэй нь хасах",
   removeNamed: "Хасах: {name}",
   cm: "см",
   longer: "Уртасгах",

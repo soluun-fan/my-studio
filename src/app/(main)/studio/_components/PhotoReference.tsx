@@ -8,9 +8,13 @@ import type { GarmentSpec } from "@/types/pattern";
 import { garmentKind } from "@/lib/pattern/garmentKind";
 import type { FabricId, FabricPrint } from "@/types/fabric";
 import { applyDraggedLength } from "../_features/applyDraggedLength";
+import { photoLeftOut } from "../_features/photoLeftOut";
+import { usePhotoParts } from "../_features/usePhotoParts";
+import { useShape } from "../_features/useShape";
 import { photoChoice } from "../_features/photoChoice";
 import { useStudioReview } from "../_features/useStudioReview";
 import PhotoGuideLines from "./PhotoGuideLines";
+import PhotoPartsList from "./PhotoPartsList";
 import PhotoReviewList from "./PhotoReviewList";
 
 /** `look`: the studio's current choices, so the review can tell which ones the user has changed since. */
@@ -30,6 +34,7 @@ export default function PhotoReference({ photo, details, look: { spec, fabric, p
   const dictionary = useDictionary(), t = dictionary.photo.reference;
   const [isOpen, setIsOpen] = useState(true);
   const review = useStudioReview(true), guides = review?.guides, dragHint = dictionary.photo.review.dragHint;
+  const shape = useShape(), found = usePhotoParts(review, spec.addedParts), missing = photoLeftOut(details, review?.leftOut, dictionary);
   const current = { fit: spec.style.fit, neckline: spec.style.neckline, skirt: spec.style.skirt ?? "straight", sleeve: spec.measurements.sleeve, length: spec.measurements.length, fabric, print };
 
   if (!isOpen) {
@@ -46,13 +51,14 @@ export default function PhotoReference({ photo, details, look: { spec, fabric, p
   }
 
   return (
-    <figure className="absolute bottom-3 left-3 z-20 w-52 overflow-hidden rounded-md border border-line bg-surface/95 text-[12px] text-ink shadow-lg backdrop-blur sm:w-60">
+    <figure className="absolute bottom-3 left-3 z-20 flex max-h-[calc(100%-1.5rem)] w-52 flex-col overflow-hidden rounded-md border border-line bg-surface/95 text-[12px] text-ink shadow-lg backdrop-blur sm:w-60">
       <figcaption className="flex items-center justify-between gap-2 border-b border-line px-2.5 py-1.5">
         <span className="truncate font-medium">{t.title}</span>
         <button type="button" onClick={() => setIsOpen(false)} aria-label={t.hide} title={t.hide} className="flex size-6 items-center justify-center rounded text-ink-2 hover:bg-surface-2 hover:text-ink">
           <X className="size-3.5" aria-hidden />
         </button>
       </figcaption>
+      <div className="min-h-0 overflow-y-auto">
       {/* A data URL from this tab's storage: next/image cannot optimise it. */}
       <div className="flex justify-center bg-surface-2">
         <div className="relative">
@@ -62,12 +68,14 @@ export default function PhotoReference({ photo, details, look: { spec, fabric, p
         </div>
       </div>
       {guides && <p className="px-2.5 pt-1 text-[10px] leading-snug text-ink-2">{dragHint}</p>}
+      {shape && <PhotoPartsList found={found} shape={shape} />}
       {review && <PhotoReviewList review={review} current={current} kind={garmentKind(spec)} onChoose={photoChoice(studio)} />}
-      {details.length > 0 && (
+      {missing.length > 0 && (
         <p role="note" className="border-t border-line px-2.5 py-1.5 text-[11px] leading-snug text-ink-2">
-          {t.undrafted} {details.map((detail) => t.details[detail]).join(", ")}
+          {t.undrafted.replace("{list}", missing.join(", "))}
         </p>
       )}
+      </div>
     </figure>
   );
 }

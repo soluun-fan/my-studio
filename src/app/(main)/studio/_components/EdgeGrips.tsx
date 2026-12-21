@@ -28,7 +28,7 @@ export default function EdgeGrips({ rings, lines, target, now, name, shape, t }:
   if (!long || !right || !front) return null;
   const drawn = { color: colour, lineWidth: 3, renderOrder: 5, transparent: true, raycast: () => null };
   // Clear where it is seen, faint where the garment hides it.
-  const looks = [{ depthTest: false, opacity: 0.25 }, { depthTest: true, opacity: 0.95 }];
+  const looks = [{ depthTest: false, opacity: 0.25 }, { depthTest: true, opacity: 0.95, polygonOffset: true, polygonOffsetFactor: -6, polygonOffsetUnits: -60 }];
   const label = (key: "long" | "full") => t.gripLabels[key].replace("{name}", name);
   return (
     <>

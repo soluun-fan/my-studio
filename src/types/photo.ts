@@ -1,3 +1,6 @@
+import type { ADDED_PART_VALUES } from "@/lib/ai/addedPartValues";
+import type { AddedPartId } from "./addedPart";
+
 /** A body point found in a photo, in the photo's pixels, and how sure the pose model is that it can be seen (0–1). */
 export type PhotoPoint = { x: number; y: number; visibility: number };
 
@@ -53,7 +56,10 @@ export type ReviewField = "fit" | "neckline" | "skirt" | "sleeve" | "length" | "
 export type ReviewNote = "measured" | "detected" | "estimated" | "guessed";
 export type PhotoReviewItem = { field: ReviewField; confidence: "high" | "medium" | "low"; note: ReviewNote };
 /** The reading behind a studio opened from a photo, kept in the tab beside the photo. `isPersonFound`: someone wears the garment. */
-export type PhotoReview = { items: PhotoReviewItem[]; quality: QualityReason | null; isPersonFound: boolean; guides?: PhotoGuides };
+export type PhotoReview = { items: PhotoReviewItem[]; quality: QualityReason | null; isPersonFound: boolean; guides?: PhotoGuides;
+  /** The sewn-on parts made from the photo, and how sure the reader was of each. */ parts?: { id: AddedPartId; confidence: PhotoReviewItem["confidence"] }[];
+  /** Parts the photo showed that this garment has no place for. */ leftOut?: (typeof ADDED_PART_VALUES.name)[number][];
+};
 
 /** Pixel columns a hem is followed in (x0–x1, from row `top` down). */
 export type ScanColumn = { x0: number; x1: number; top: number };

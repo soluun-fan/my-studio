@@ -34,7 +34,7 @@ export default function ShapeBar({ isSewing }: { /** The finer cloth is on its w
       {isOpen && <ShapeChoices id={id} shape={shape} onDone={() => setOpenFor(null)} />}
       <div className="flex gap-1.5">
         <button type="button" aria-expanded={isOpen} onClick={() => setOpenFor(isOpen ? null : id)} className={PLAIN}><Shuffle className="size-4" aria-hidden />{t.change}</button>
-        <button type="button" onClick={() => shape.remove(id)} className={PLAIN}><Trash2 className="size-4" aria-hidden />{t.remove}</button>
+        <button type="button" title={now.addedParts?.some(({ on }) => on === id) ? t.removeChain : undefined} onClick={() => shape.remove(id)} className={PLAIN}><Trash2 className="size-4" aria-hidden />{t.remove}</button>
       </div>
     </section>
   );

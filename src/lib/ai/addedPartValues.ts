@@ -5,4 +5,5 @@ export const ADDED_PART_VALUES = {
   depth: ["narrow", "medium", "deep"],
   fullness: ["none", "some", "full"],
   tiers: ["one", "two", "three", "four"],
+  confidence: ["high", "medium", "low"],
 } as const;

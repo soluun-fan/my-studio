@@ -20,7 +20,7 @@ export const photoText: Dictionary["photo"] = {
     alt: "Хувцсыг уншсан зураг",
     hide: "Зургийг нуух",
     show: "Зургийг харах",
-    undrafted: "Зурган дээр харагдсан ч одоогоор зурагдахгүй:",
+    undrafted: "Зурган дээр харагдсан ч энэ хувцсанд хийж чадахгүй нь: {list}. Эсгүүрт ороогүй.",
     details: {
       hood: "малгай (капюшон)", collar: "эргэдэг зах", buttons: "товч", zip: "цахилгаан товч", pockets: "халаас", cuffs: "ханцуйн манжет",
       pleats: "хуниас", ruffles: "сэрвэн хуниас", wrap: "ороодог энгэр", sleeveless: "ханцуйгүй", asymmetric: "тэгш бус эсгүүр", belt: "бүс",
@@ -35,6 +35,8 @@ export const photoText: Dictionary["photo"] = {
     hem: "хормой",
     /** The fabrics the card offers, named by how they feel. */
     feels: { jersey: "Сунадаг футболк", poplin: "Хатуувтар цамц", denim: "Жинс", chiffon: "Зөөлөн, урсдаг", wool: "Зузаан ноос" },
+    parts: "Олдсон хэсгүүд",
+    partsHint: "Дараад 3D хувцсан дээр татаж хэлбэржүүлнэ.",
     toCheck: "Шалгах {count}",
     confirm: "Зөв байна",
     noPerson: "Хүн өмсөөгүй тул уртыг тооцоолж гаргалаа",

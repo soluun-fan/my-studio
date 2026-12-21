@@ -14,6 +14,7 @@ export const shapeText = {
   under: "under {name}",
   add: "Add: {name}",
   remove: "Remove",
+  removeChain: "Remove, with what hangs from it",
   removeNamed: "Remove: {name}",
   cm: "cm",
   longer: "Longer",

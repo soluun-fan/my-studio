@@ -42,7 +42,7 @@ export default function PartsTray() {
                   <button type="button" aria-pressed={isPicked} onClick={() => { shape.select(isPicked ? null : { kind: "part", id }); if (part.kind === "patch") store.run(part.on === "back" ? "view.back" : "view.front"); }} className="flex h-9 items-center gap-1.5 pr-1 pl-3">
                     {name}{place && <span className="font-normal text-ink-3">{place}</span>}{isIdle && <span className="sr-only">{t.noPlace}</span>}
                   </button>
-                  <button type="button" aria-label={fillTemplate(t.removeNamed, { name })} title={t.remove} onClick={() => shape.remove(id)} className="mr-1 flex size-7 items-center justify-center rounded-full text-ink-3 hover:bg-surface-3 hover:text-ink"><X className="size-3.5" aria-hidden /></button>
+                  <button type="button" aria-label={fillTemplate(t.removeNamed, { name })} title={parts.some(({ on }) => on === id) ? t.removeChain : t.remove} onClick={() => shape.remove(id)} className="mr-1 flex size-7 items-center justify-center rounded-full text-ink-3 hover:bg-surface-3 hover:text-ink"><X className="size-3.5" aria-hidden /></button>
                 </li>
               );
             })}
