@@ -66,7 +66,7 @@ export function topDesign(spec: GarmentSpec, pattern: DraftedPattern, mannequin:
     ? bandedEdges([...pieces, ...zip.pieces], [[BACK_ZIP.under, "topOut"], ...round, [BACK_ZIP.over, "topOut"]]).map((edge, k) => ({ ...edge, isAgainst: k === 2 || k === 4 }))
     : bandedEdges(pieces, round);
   const { collar } = spec.style;
-  const band = collar === "hood" ? hoodPieces(pattern) : collar ? collarNeck(pieces, length, collar, spec.style.closure) : bandPiece(
+  const band = collar === "hood" ? hoodPieces(pattern, mannequin) : collar ? collarNeck(pieces, length, collar, spec.style.closure) : bandPiece(
     isOffShoulder
       ? { id: "topBand", length, height: TOP_BAND_CM / 100, y: VIEWER.neckY - topEdgeY, elasticLength: Math.min(length, (spec.measurements.chest / 100) * TOP_BAND_GRIP) }
       : { id: "neckband", length, height: NECKBAND_FINISHED_CM / 100, y: VIEWER.neckY, isOpen: Boolean(zip) },
