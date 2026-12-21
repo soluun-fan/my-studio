@@ -8,12 +8,12 @@ export const ADDED_PART_LIMITS = {
   /** The widest any edge allows; `partLimitsOf` gives a part's own. */
   edge: { depth: { min: 2, max: 60 }, gather: { min: 1, max: 3 }, flare: { min: 1, max: 3 } },
   on: {
-    /** Deeper, or fuller off the shoulders, it is caught between arm and body. */
-    neckline: { depth: { min: 2, max: 30 }, gather: { min: 1, max: 1.6 }, flare: { min: 1, max: 3 } },
-    /** Fuller, its folds tangle between the arm and the body as the arm comes down. */
-    sleeveHem: { depth: { min: 2, max: 20 }, gather: { min: 1, max: 1.8 }, flare: { min: 1, max: 2 } },
+    /** Deeper or fuller off the shoulders, it is caught between arm and body. */
+    neckline: { depth: { min: 2, max: 14 }, gather: { min: 1, max: 1.4 }, flare: { min: 1, max: 3 } },
+    /** Fuller, gathered and flared at once, its folds tangle between the arm and the body as the arm comes down. */
+    sleeveHem: { depth: { min: 2, max: 20 }, gather: { min: 1, max: 1.5 }, flare: { min: 1, max: 1.5 } },
     /** Deeper or fuller, its folds meet the hands and each other. */
-    waist: { depth: { min: 2, max: 30 }, gather: { min: 1, max: 1.5 }, flare: { min: 1, max: 2.5 } },
+    waist: { depth: { min: 2, max: 25 }, gather: { min: 1, max: 1.3 }, flare: { min: 1, max: 2 } },
     hem: { depth: { min: 2, max: 60 }, gather: { min: 1, max: 3 }, flare: { min: 1, max: 3 } },
   },
   patch: { width: { min: 3, max: 40 }, depth: { min: 3, max: 40 } },

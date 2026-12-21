@@ -10,6 +10,9 @@ import { fineSpacing } from "./fineSpacing";
 import { prepareFall } from "./prepareFall";
 import type { sewOnMannequin } from "./sewOnMannequin";
 
+/** A garment with generated parts rests this long (s) once cloth is held off cloth, and settles this long at most: a full cuff frees itself late, and stopping then leaves the body mid-spring. */
+const PART_REST = { after: 0.35, most: 0.9 };
+
 /**
  * The draped garment cut again finer, from where it hangs, and let settle a little longer: what CLO does when it lowers the particle
  * distance for the final look. Folds then form at the size real cloth makes them; the drape itself was found on the coarse cloth, quickly.
@@ -29,9 +32,12 @@ export function refineDrape(
   const form = formAt(DRAPE_SECONDS);
   state.bendPasses = bendPasses;
   state.grainPasses = DRAPE_FINE_GRAIN_PASSES;
-  while (state.elapsed < DRAPE_FINE_SECONDS) {
+  const hasParts = sewn.design.pieces.some(({ part }) => part);
+  let until: number = DRAPE_FINE_SECONDS;
+  while (state.elapsed < until) {
     beat?.();
     stepDrape(state, form, DRAPE_SUBSTEP);
+    if (hasParts && !state.contact.isFirm) until = Math.min(PART_REST.most, Math.max(until, state.elapsed + PART_REST.after));
   }
   return { cut, state, mesh, form };
 }
