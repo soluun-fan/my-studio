@@ -3,6 +3,7 @@ import { CLOTH_VALUES } from "@/lib/cloth/clothValues";
 import { EVERYDAY_FABRICS } from "@/lib/cloth/everydayFabrics";
 import { FABRIC_PRINTS } from "@/lib/cloth/fabricPrints";
 import { UNDRAFTED_DETAILS } from "../undraftedDetails";
+import { addedPartsReadingSchema } from "./addedPartsReadingSchema";
 import { readingField } from "./readingField";
 
 /** Thousandths of the photo's width or height: Qwen-VL's own grid for locating things, which it also used when asked for percent (2026-12-11). */
@@ -38,4 +39,6 @@ export const teePhotoReadingSchema = z.object({
   garmentBox: z.object({ left: share, top: share, right: share, bottom: share }),
   /** Seen but not drafted (a hood, pockets): only named in the studio, never drafted or guessed at. */
   details: z.array(z.enum(UNDRAFTED_DETAILS)).max(6),
+  /** Ruffles, tiers, bands and patches sewn on, which Uran generates (`withReadParts`). */
+  parts: addedPartsReadingSchema,
 });

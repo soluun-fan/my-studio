@@ -11,7 +11,6 @@ import type { MannequinSettings } from "@/types/garment3d";
 import { usePieceEdgeNames } from "../_features/usePieceEdgeNames";
 import type { ClothPieceId, FreePiece } from "@/types/freePiece";
 import type { PieceContact, PieceContacts } from "@/types/layers";
-import { isFreePieceId } from "@/lib/pattern/isFreePieceId";
 import { pieceLabel } from "@/lib/pattern/pieceLabel";
 import PieceContactSection from "./PieceContactSection";
 import ObjectBrowserTabs from "./ObjectBrowserTabs";
@@ -56,7 +55,7 @@ export default function PropertyEditor({ browser, selection, material, dye, tuni
   const t = useDictionary(), p = t.properties;
   const others = Object.entries(pieces.fabrics ?? {}).reduce<Partial<Record<FabricId, ClothPieceId[]>>>((used, [piece, id]) => (id ? { ...used, [id]: [...(used[id] ?? []), piece as ClothPieceId] } : used), {});
   const preset = FABRIC_PRESETS[material];
-  const nameOf = (piece: ClothPieceId) => (isFreePieceId(piece) ? pieces.all.find(({ id }) => id === piece)?.name ?? piece : t.pattern.pieces[piece]);
+  const nameOf = (piece: ClothPieceId) => pieceLabel(pieces.all.find(({ id }) => id === piece) ?? { id: piece }, t.pattern.pieces);
   // A linked mirror (B7) follows its source's setting, so only a source piece offers it.
   const drawnPiece = pieces.drawn?.find(({ id, mirror }) => id === pieces.selected && !mirror);
   const { selected } = pieces, edges = usePieceEdgeNames(pieces.design.spec, pieces.design.mannequin, selected);

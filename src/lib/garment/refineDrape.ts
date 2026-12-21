@@ -23,7 +23,7 @@ export function refineDrape(
   const loose = new Float64Array(cut.looseCount * 3);
   cut.panels.forEach((panel, k) => carryOver(panel, sewn.cut.panels[k], positions, loose, cut.first[k]));
   // Every piece wound the same way, as the first cut was: a seam between two pieces wound apart reads as folded flat, and the cloth folds it.
-  faceOutward(cut, loose);
+  faceOutward(cut, loose, sewn.design.pieces);
   const { state, formAt, mesh } = prepareFall({ ...sewn, cut }, loose, wearer, fabric);
   // The mannequin as the fall left it: on a bare torso the hands that held the sleeves open are gone by then, and must not reappear inside them.
   const form = formAt(DRAPE_SECONDS);

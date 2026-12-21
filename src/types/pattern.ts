@@ -65,6 +65,8 @@ export type PieceDraft = {
   pointNames?: string[]; partKeys?: string[];
   /** A piece drawn by hand carries the name the user gave it (drafted pieces are named by `id`). */
   name?: string;
+  /** A generated part (`addedParts`): how it is cut, and what it looks like (its name when it was given none). */ part?: import("./addedPart").PartShape; look?: import("./addedPart").PartLook;
+  /** How many are cut, when `cut` ("single") does not say: a ruffle's panels, a sleeve flounce's two rings. */ copies?: number;
 };
 export type Bounds = { minX: number; minY: number; maxX: number; maxY: number };
 

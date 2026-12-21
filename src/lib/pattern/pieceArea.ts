@@ -7,10 +7,10 @@ const shoelace = (points: Point[]) =>
 
 /**
  * A piece's area (cm², plan B11) as it is drawn: inside its seam line (`seam`) and inside its cut line (`cut`, with the
- * allowances), and as cut from the cloth (`cloth`: the cut area doubled for a half on the fold, times two for a pair).
+ * allowances), and as cut from the cloth (`cloth`: the cut area doubled for a half on the fold, times two for a pair, times `copies` for a part cut oftener).
  */
 export function pieceArea(piece: PatternPiece): { seam: number; cut: number; cloth: number } {
   const seam = shoelace(flattenOutline(piece.start, piece.outline).points);
   const cut = shoelace(piece.cutPoints);
-  return { seam, cut, cloth: piece.cut === "single" ? cut : 2 * cut };
+  return { seam, cut, cloth: (piece.copies ?? (piece.cut === "single" ? 1 : 2)) * cut };
 }

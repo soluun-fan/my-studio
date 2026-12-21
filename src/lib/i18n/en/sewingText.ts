@@ -1,3 +1,4 @@
+import { partText } from "./partText";
 export const sewingText = {
   fabricTitle: "Fabric needed",
   guideTitle: "Sewing steps · {count}",
@@ -124,4 +125,5 @@ export const sewingText = {
       { title: "Hem the legs", detail: "Press up the 2.5 cm hem on each leg and twin-needle." },
     ],
   },
+  parts: partText,
 };

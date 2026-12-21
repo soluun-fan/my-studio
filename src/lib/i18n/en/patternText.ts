@@ -1,6 +1,7 @@
 export const patternText = {
-  pieces: { front: "FRONT", back: "BACK", sleeve: "SLEEVE", neckband: "NECKBAND", skirtFront: "SKIRT FRONT", skirtBack: "SKIRT BACK", pantsFront: "TROUSER FRONT", pantsBack: "TROUSER BACK", waistband: "WAISTBAND", sash: "SASH", topBand: "TOP BAND", armholeBand: "ARMHOLE BAND", collar: "COLLAR", collarStand: "COLLAR STAND", placket: "PLACKET", pocket: "POCKET", cuff: "CUFF" },
-  cut: { fold: "CUT 1 ON FOLD", pair: "CUT 2 (MIRRORED)", single: "CUT 1", rib: "CUT 1 · RIB" },
+  pieces: { front: "FRONT", back: "BACK", sleeve: "SLEEVE", neckband: "NECKBAND", skirtFront: "SKIRT FRONT", skirtBack: "SKIRT BACK", pantsFront: "TROUSER FRONT", pantsBack: "TROUSER BACK", waistband: "WAISTBAND", sash: "SASH", topBand: "TOP BAND", armholeBand: "ARMHOLE BAND", collar: "COLLAR", collarStand: "COLLAR STAND", placket: "PLACKET", pocket: "POCKET", cuff: "CUFF",
+    ruffle: "RUFFLE", tier: "TIER", peplum: "PEPLUM", flounce: "FLOUNCE", capeCollar: "CAPE COLLAR", bellCuff: "BELL CUFF", band: "BAND", patch: "PATCH" },
+  cut: { fold: "CUT 1 ON FOLD", pair: "CUT 2 (MIRRORED)", single: "CUT 1", rib: "CUT 1 · RIB", many: "CUT {n}" },
   allowance: "Seam {sa} cm included · Hem 2.5 cm",
   placeOnFold: "PLACE ON FOLD",
   foldLine: "fold line",

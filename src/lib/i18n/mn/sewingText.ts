@@ -1,4 +1,5 @@
 import type { Dictionary } from "@/types/i18n";
+import { partText } from "./partText";
 
 export const sewingText: Dictionary["sewing"] = {
   fabricTitle: "Шаардлагатай даавуу",
@@ -126,4 +127,5 @@ export const sewingText: Dictionary["sewing"] = {
       { title: "Эгэлийн зах", detail: "Эгэл бүрийн захыг 2.5 см нугалж индүүдээд хос зүүгээр оёно." },
     ],
   },
+  parts: partText,
 };

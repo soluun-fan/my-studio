@@ -63,7 +63,7 @@ function pieceBlock(piece: PatternPiece, style: string): string {
     line(7, piece.grainline.from, piece.grainline.to),
     ...piece.notches.flatMap((notch) => notchLines(piece, notch)),
     text(1, piece.labelAt, `Piece Name: ${piece.id}`),
-    text(1, { x: piece.labelAt.x, y: piece.labelAt.y + 1 }, `Quantity: ${piece.cut === "pair" ? 2 : 1}`),
+    text(1, { x: piece.labelAt.x, y: piece.labelAt.y + 1 }, `Quantity: ${piece.copies ?? (piece.cut === "pair" ? 2 : 1)}`),
     text(1, { x: piece.labelAt.x, y: piece.labelAt.y + 2 }, `Material: SELF`),
   ];
   // A piece cut on the fold carries its fold as the mirror line (layer 6), so the CAD can open it out.

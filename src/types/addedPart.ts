@@ -1,4 +1,4 @@
-import type { Point } from "./pattern";
+import type { PieceId, Point } from "./pattern";
 
 /** Where a generated part is sewn on: an edge every garment of the kind may have, or the free edge of another part (tiers). */
 export type PartEdge = "neckline" | "sleeveHem" | "waist" | "hem";
@@ -19,3 +19,17 @@ export type PatchPart = PartBase & { kind: "patch"; on: "front" | "back"; at: Po
 /** A part generated from a few numbers (never from an AI's geometry): our code drafts it, sews it on and drapes it like any piece. */
 export type AddedPart = EdgePart | PatchPart;
 export type AddedPartId = AddedPart["id"];
+
+/**
+ * How a part sewn along an edge is cut (cm), worked out by `partCut` from its numbers and the edge it is sewn to: `panels` equal
+ * pieces to each of `rings` closed rings (two on sleeves and trouser legs), each `sewn` long at its sewn edge and `free` at its free
+ * one, `depth` deep. `radius`: of the sewn edge's arc on a flounce (`flare` over 1); null on a straight strip.
+ */
+export type PartCut = { kind: "edge"; on: EdgePart["on"]; panels: number; rings: number; sewn: number; free: number; depth: number; radius: number | null };
+
+/** Where a patch lies: the drafted piece it is sewn to and its box there (cm, the piece opened out: x grows to the wearer's left on a piece cut on the fold). `leg`: which of a pair of legs. */
+export type PatchPlace = { kind: "patch"; piece: PieceId; leg?: "Left" | "Right"; left: number; right: number; top: number; bottom: number };
+export type PartShape = PartCut | PatchPlace;
+
+/** What a generated part looks like, by its numbers and place: picks the name shown when it was given none. */
+export type PartLook = "ruffle" | "tier" | "peplum" | "flounce" | "capeCollar" | "bellCuff" | "band" | "patch";

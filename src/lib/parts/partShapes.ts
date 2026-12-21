@@ -1,0 +1,35 @@
+import type { AddedPartId, PartEdge, PartShape } from "@/types/addedPart";
+import type { DraftedPattern, GarmentSpec } from "@/types/pattern";
+import { partEdgesOf } from "@/lib/pattern/partEdgesOf";
+import { partCut } from "./partCut";
+import { PART_CUT_LIMITS } from "./partCutLimits";
+import { partEdgeLength } from "./partEdgeLength";
+import { patchPlaceOf } from "./patchPlaceOf";
+
+/**
+ * How each generated part of the spec is cut on this pattern (as drafted and edited), in order: a tier from the free edge of the part
+ * it hangs from. A part the garment cannot take (no such edge, no room for the patch, its parent left out, or past the cloth all
+ * parts together may use) is left out, with the tiers under it; it stays in the spec.
+ */
+export function partShapes(spec: GarmentSpec, pattern: Pick<DraftedPattern, "pieces">): Map<AddedPartId, PartShape> {
+  const shapes = new Map<AddedPartId, PartShape>();
+  const edges = partEdgesOf(spec);
+  let cloth = 0;
+  for (const part of spec.addedParts ?? []) {
+    if (part.kind === "patch") {
+      const place = patchPlaceOf(part, pattern, [...shapes.values()].filter((shape) => shape.kind === "patch"));
+      if (place) shapes.set(part.id, place);
+      continue;
+    }
+    const parent = part.on.startsWith("part-") ? shapes.get(part.on as AddedPartId) : undefined;
+    const edge = parent?.kind === "edge" ? { length: parent.free * parent.panels, rings: parent.rings }
+      : edges.includes(part.on as PartEdge) ? partEdgeLength(pattern, part.on as PartEdge) : undefined;
+    // One edge takes one part: a second would lie in the same seam.
+    if (!edge || [...shapes.values()].some((shape) => shape.kind === "edge" && shape.on === part.on)) continue;
+    const cut = partCut(part, edge.length, edge.rings);
+    cloth += ((cut.sewn + cut.free) / 2) * cut.depth * cut.panels * cut.rings;
+    if (cloth > PART_CUT_LIMITS.area) break;
+    shapes.set(part.id, cut);
+  }
+  return shapes;
+}
