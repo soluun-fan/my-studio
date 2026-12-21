@@ -50,7 +50,7 @@ export type Dimension = { from: Point; to: Point; kind: DimensionKind; value: nu
 export type PieceId =
   | "front" | "back" | "sleeve" | "neckband" | "skirtFront" | "skirtBack" | "pantsFront" | "pantsBack" | "waistband" | "sash" | "topBand" | "armholeBand" | "collar" | "collarStand" | "placket" | "pocket" | "cuff"
   | "deelBack" | "deelOuterFront" | "deelInnerFront" | "deelSleeve" | "deelCollar"
-  | "deelBody";
+  | "deelBody" | "deelCuff";
 
 export type PieceDraft = {
   id: ClothPieceId;

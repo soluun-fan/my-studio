@@ -3,6 +3,7 @@ import { SLEEVE_STYLES } from "@/lib/pattern/sleeveStyles";
 import type { GarmentKind, StyleOptions } from "@/types/pattern";
 import PanelSection from "./PanelSection";
 import PillGroup from "./PillGroup";
+import DeelStyleSection from "./DeelStyleSection";
 import DressStyleSection from "./DressStyleSection";
 import TeeHemSection from "./TeeHemSection";
 import TeePocketSection from "./TeePocketSection";
@@ -74,6 +75,7 @@ export default function CustomizePanel({ kind, style, onChange }: CustomizePanel
         </PanelSection>
       )}
       {kind === "dress" && <DressStyleSection style={style} onChange={onChange} />}
+      {kind === "deel" && <DeelStyleSection style={style} onChange={onChange} />}
       {kind === "tee" && <TeeHemSection style={style} onChange={onChange} />}
       {kind === "tee" && <TeePocketSection style={style} onChange={onChange} />}
       <PanelSection title={t.seamAllowance}>
