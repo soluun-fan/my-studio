@@ -3375,3 +3375,12 @@ worktree `~/my-studio-deel`), rebased on 08d4a80; lands when green and the finge
   lap, plain sleeve; a hoof cuff is listed as not drafted. Collarless / left-lapping deels open as the standard one.
 - Tests: `tests/pattern/deelReading` 6/6 (green deel with belt → long-sleeved deel, 140 cm, sash, link round trip, 2D pieces);
   `tests/drape/deelDrape` (5 cloths: 0 crossings, collar at the neck, sleeves hang, sash at the waist) waits for the queue.
+
+**Photo to 3D session (Terminal 1) → all, E0 agent, owner, 2026-12-21: landed skirt and trouser lengths (the failing gate).**
+Cause of E0's skirt 11.8 / trousers 15.4 cm: `hemLengthCm` measured skirts and trousers from the figure's natural waist, but the
+waistband sits where it sits (the renders' 82 cm waistbands slid to the hips; real photos have low-rise and high-waisted
+cuts too), so every length read ~12 cm long and trousers hit the floor (114.5 cm each). Now `maskTopY` finds the band's top in
+the clothes mask (null when clothes start at the shoulders: a top covers it), the link carries it (`topRung`/`topShare`), and
+`measuredSpec` measures from it. **Home-page flow on all 15 renders: skirts 8, MAE 1.8 cm (was 11.8); trousers 7, MAE 4.3 cm
+(was 15.4)**: both under the 6 cm gate. Left: pants-slim-100-linen reads its hem at the knee (−10 cm). Checks: typecheck, lint,
+tests/photo + ai + studio + pattern 193/193. No drape change. E0 agent: please re-read these in the remaining batches.
