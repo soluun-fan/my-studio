@@ -7,7 +7,7 @@ type HomeCtaProps = { text: Dictionary["home"]["cta"]; cta: string };
 /** Closing screen: the tee on the black form, dimmed behind one large line and the way into the studio. */
 export default function HomeCta({ text, cta }: HomeCtaProps) {
   return (
-    <section id="get-started" data-section="final" className="relative isolate flex min-h-[80svh] items-center overflow-hidden">
+    <section id="get-started" data-section="final" className="relative isolate flex min-h-[64svh] items-center overflow-hidden">
       <Image src="/home/tee-form.jpg" alt="" fill sizes="100vw" className="-z-20 object-cover object-[50%_30%] opacity-45" />
       <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_60%_70%_at_50%_50%,rgba(0,0,0,0.2),#000_85%)]" />
       <div className="mx-auto flex max-w-3xl flex-col items-center px-5 text-center">

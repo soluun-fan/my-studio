@@ -15,6 +15,10 @@ Photo analysis runs on a self-hosted Ollama vision model. It does not need an An
 
 The 4B model download is about 3.3 GB and runs on a 16 GB Apple-silicon Mac. The app defaults to `http://127.0.0.1:11434` and `qwen3-vl:4b-instruct`. `qwen3-vl:8b-instruct` (6.2 GB) reads fabric and fit better if there is room; `qwen3-vl:2b-instruct` (1.9 GB) is often wrong about them. The garment's colours are measured from the photo's pixels in the browser, not by the model.
 
+## Database
+
+The admin dashboard's analytics and the two onboarding questions are kept in Postgres. Locally nothing has to be set up: `npm run dev` keeps a real Postgres (PGlite) in `.data/` (not in git). A deployment needs `DATABASE_URL`, the connection string of any Postgres (Neon, Supabase, …); the tables are made on the first connection. Without it the site works as usual, nothing is counted and nobody is asked the questions.
+
 ## Deployment
 
 Run Ollama with the selected vision model on a server reachable from the Next.js server, then set `OLLAMA_BASE_URL` and `OLLAMA_VISION_MODEL` in the deployment's server environment. Keep the Ollama endpoint private; the browser only talks to Uran's Next.js route.

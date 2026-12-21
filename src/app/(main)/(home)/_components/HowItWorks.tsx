@@ -25,13 +25,13 @@ export default function HowItWorks({ text, cta, photoText, presetText, patternTe
 
   return (
     <section id="how" data-section="how" className="scroll-mt-16 bg-ivory text-ink-black">
-      <div className="mx-auto max-w-[1440px] px-5 py-24 sm:px-8 sm:py-36">
+      <div className="mx-auto max-w-[1440px] px-5 py-20 sm:px-8 sm:py-28">
         <Reveal>
           <p className="text-[12px] font-semibold tracking-[0.28em] text-ink-black/70 uppercase">{text.eyebrow}</p>
-          <h2 className="mt-4 text-[44px] leading-[1] font-semibold tracking-[-0.045em] sm:text-[88px]">{text.title}</h2>
+          <h2 className="mt-4 text-[44px] leading-[1] font-semibold tracking-[-0.045em] sm:text-[72px]">{text.title}</h2>
         </Reveal>
 
-        <div className="mt-20 grid items-center gap-12 border-t border-ink-black/10 pt-16 lg:grid-cols-12 lg:gap-16">
+        <div className="mt-14 grid items-center gap-10 border-t border-ink-black/10 pt-12 lg:grid-cols-12 lg:gap-16">
           <Reveal className="lg:col-span-5">
             <HowStepText step={create} />
           </Reveal>
@@ -40,26 +40,26 @@ export default function HowItWorks({ text, cta, photoText, presetText, patternTe
           </Reveal>
         </div>
 
-        <div className="mt-24 grid gap-16 border-t border-ink-black/10 pt-16 md:grid-cols-2 md:gap-10">
+        <div className="mt-14 grid gap-12 border-t border-ink-black/10 pt-12 md:grid-cols-2 md:gap-10">
           <Reveal>
-            <div className="relative aspect-[4/5] overflow-hidden bg-ink-black">
+            <div className="relative aspect-[4/5] overflow-hidden bg-ink-black md:aspect-[6/5]">
               <Image src="/home/tee-form.jpg" alt={text.fitImageAlt} fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
             </div>
-            <div className="mt-8">
+            <div className="mt-6">
               <HowStepText step={fit} />
             </div>
           </Reveal>
           <Reveal delayMs={120}>
-            <div className="uran light flex aspect-[4/5] items-center justify-center border border-ink-black/10 bg-white p-8 sm:p-12">
+            <div className="uran light flex aspect-[4/5] items-center justify-center border border-ink-black/10 bg-white p-8 sm:p-12 md:aspect-[6/5]">
               <PatternThumbnail spec={DEFAULT_SPEC} label={text.patternLabel} labels={patternText} />
             </div>
-            <div className="mt-8">
+            <div className="mt-6">
               <HowStepText step={generate} />
             </div>
           </Reveal>
         </div>
 
-        <div className="mt-14 flex justify-center border-t border-ink-black/10 pt-12">
+        <div className="mt-12 flex justify-center border-t border-ink-black/10 pt-10">
           <PrimaryCta label={cta} place="how" tone="dark" />
         </div>
       </div>
