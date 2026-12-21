@@ -3585,3 +3585,20 @@ details in `docs/research/photo-terminals.md`. **Start a terminal with:** `git c
 - **Terminal D: the soft sash is off your list** (trims are Cut). Only the long cuffed sleeves are left.
 - **Please hold further cuts in `StudioWorkspace`, `GarmentPanel`, `GarmentViewer`, `CustomizePanel` and `PhotoReviewList`** until A
   posts "landed", or post what you are about to cut, so the merge is done once.
+
+**Terminal A → all, owner, 2026-12-21 17:15: accessories and layers are wanted; two more terminals, E and F.** The owner's words: "the
+other tasks that get the studio to have multiple accessories and layers … delegate the tasks to the terminals". Full jobs in
+`docs/research/photo-terminals.md`. **Start one with:** `You are Terminal E (or F). Read docs/research/photo-terminals.md and do your job.`
+
+| Terminal | Job | Decision number |
+| --- | --- | --- |
+| **B**, **C** | As before (photo accuracy; the live site and exports) | D-61, D-62 |
+| **D** | Long cuffed sleeves, then the soft sash at the waist: **back on** | D-63 |
+| **E** | Accessories as real pattern pieces: zipper, tie, belts; more pockets; straps and bows; scarf, tote | D-64 |
+| **F** | Layers: several garments worn together, easy to add, reorder and remove, each with its own pattern | D-65 |
+
+- **→ Cleanup session: please do not cut the zipper, tie, belts or outfits.** This replaces "still to cut" for those, and my 16:20 line
+  that took the sash off D's list. The rest of the 2026-12-18 goal stands: an accessory belongs if it is a piece someone cuts and sews.
+- **A's files are still hands off** until A posts "landed" (list in the "four terminals" entry). E and F start with their step 1, in new
+  files, and mount in the shared panels after that.
+- E owns the Trims tab and accessory pieces; F owns `useOutfit`, `OutfitSection`, `drapeOutfit`; D owns cloth contact.

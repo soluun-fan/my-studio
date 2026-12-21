@@ -4,7 +4,7 @@ The owner's goal: any clothes photo becomes an accurate 3D garment and sewing pa
 spot, and shaping them is as easy as a game. One job per terminal. Rules as always: `CLAUDE.md`, `START-HERE.md` ("Shared by
 both lanes"), own clone or worktree, heavy jobs only through `scripts/heavy.sh`, "takes" / "landed" in `lanes-talk.md`.
 
-**To start a terminal:** open the project, run `claude`, paste: `You are Terminal B (or C, D). Read docs/research/photo-terminals.md
+**To start a terminal:** open the project, run `claude`, paste: `You are Terminal B (or C, D, E, F). Read docs/research/photo-terminals.md
 and do your job.`
 
 ## Taken: Terminal A (helpers inside it, already running; don't start these again)
@@ -38,7 +38,26 @@ sewing steps, left over from the seamstress review.
 **Terminal D: long cuffed sleeves cross themselves** (58 cm, whole body; `tests/garment/longSleevesBody.test.ts` lists it as
 known). Engine work in the cloth-on-cloth contact, so heavy: not on the 8 GB Mac while Terminal A runs. Needs the fingerprint and
 `npm run shots` before and after.
-The soft sash is off the list: trims are Cut (CLAUDE.md, "The goal").
+Then the soft sash that stays at the waist on any garment (today it slides 18 cm or crosses): back on the list, owner, 2026-12-21.
+
+**Terminal E: accessories a person can cut and sew.** The owner asked for "multiple accessories" on 2026-12-21, so the zipper, tie
+and belts **stay**; the 2026-12-18 cut of them is lifted. Each one is a real pattern piece (outline, seam allowance, cut count, sewing
+step, SVG / PDF / DXF, fabric needed), mn + en, and can be added, changed and removed. In order:
+1. What is there (Trims tab: zipper, tie, belts; belt loops): check each in 2D, 3D and the export, and fix what fails.
+2. Pockets beyond the chest one: patch pockets on skirt, trousers and dress; a hoodie's front pocket once A's hood has landed.
+3. Straps and ties: shoulder straps, neck tie or bow, waist tie. 4. Separate pieces: scarf, then a simple tote bag.
+Use a generated part (`spec.addedParts`, D-59) wherever its numbers can make the piece; no second system for the same job. Hats and
+anything else needing a drafting source: list it under "Sources needed", don't invent the maths.
+Still Cut: decoration with no pattern piece (topstitch looks, rivets, 3D trim objects), poses, renders, colourways.
+
+**Terminal F: several garments worn in layers.** Outfits exist (`DrapeRequest.outfit`, `useOutfit`, `OutfitSection`, plan D3 / D12): build on them.
+1. Drape the common sets and list which cross or fail: tee under dress, tee with skirt, tee with trousers, tee under an open or closed
+   jacket (after A lands it), a belt over the outer layer. Fix those that are layering faults; hand cloth-contact faults to D.
+2. Make it easy: add a garment from the Library as a layer, reorder, hide or remove it, and choose which one is being edited. One control
+   per job: decide between the Underneath picker and the outfit list, and post which goes before removing it.
+3. Every garment in the outfit exports its own pattern and has its own fabric needed and sewing steps.
+Two garments read from one photo is A's (`photo-two-garments`); it opens as an outfit, so tell A before changing the `outfit` type.
+Heavy: use a Mac with more than 8 GB.
 
 ## Later
 
