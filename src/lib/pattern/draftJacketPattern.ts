@@ -18,7 +18,11 @@ import { RIB_CUFF } from "./ribCuff";
 import { seamMismatch } from "./seamMismatch";
 import { withPocketGuide } from "./withPocketGuide";
 
-/** A rib hem band's length against the hem it is stretched onto. TODO(pattern-maker): ours, the studio neckband's share. */
+/**
+ * A rib hem band's length against the hem it is stretched onto, and the cuffs' against the sleeve hem (the tee's 0.8 gathered
+ * a woven sleeve so tightly that the bomber's poplin sleeve folded through itself above the cuff: 7 crossings, none at 0.85).
+ * TODO(pattern-maker): ours, the studio neckband's share.
+ */
 const HEM_BAND_SHARE = 0.85;
 
 /**
@@ -41,7 +45,7 @@ export function draftJacketPattern(spec: GarmentSpec): DraftedPattern {
   const opening = isZip ? draftJacketFacing(front) : draftPlacket(edgeLength(front, "placket") + rib);
   // A bomber's ribs: a band round the hem between the front edges, whose zip or straps run on down it, and one round each sleeve end.
   const hemRound = 2 * (edgeLength(back, "hem") + edgeLength(front, "hem"));
-  const ribs = hasCuffs ? [draftStrip("hemBand", hemRound * HEM_BAND_SHARE, rib, true), draftCuff(edgeLength(sleeve, "hem"), measurements.sleeve)] : [];
+  const ribs = hasCuffs ? [draftStrip("hemBand", hemRound * HEM_BAND_SHARE, rib, true), draftCuff(edgeLength(sleeve, "hem"), measurements.sleeve, HEM_BAND_SHARE)] : [];
   const drafts = [back, hasPocket ? withPocketGuide(front) : front, sleeve, ...neckFinish, opening, ...(hasPocket ? [draftPocket(whole)] : []), ...ribs];
   const pieces = drafts.map((draft) => finishPiece(draft, seamAllowance));
   return {
