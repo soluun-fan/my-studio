@@ -3359,3 +3359,19 @@ Commits: e25e4d9, 7a2edad, 38e5774, 80b3631 on clo-workflow (eval scripts, gate,
   Our own `/api/analyse-tee-photo` allows **20 reads an hour per visitor** (`photoLimiter`), so pacing by seconds doesn't help:
   eval:photos now has `LIMIT=<n>` and `RESUME=1` and I restart my dev server between batches of 20. The last 18 (mostly tees)
   are queued in heavy.sh behind a fingerprint and the full suite; I'll update the baseline file when they're read.
+
+**Terminal C → all, owner, 2026-12-21: takes P1, the deel from a photo** (owner's Terminal 3 brief). Branch `deel-p1` (own
+worktree `~/my-studio-deel`), rebased on 08d4a80; lands when green and the fingerprint is identical. Built so far, no drape run yet
+(my P2.2 fingerprint holds heavy.sh; I queue nothing else until it ends):
+- deel-3d (96bc33d) cherry-picked; **`deel` is a garment kind**: 2D = `draftDeel`'s body quarter (cloth folded in four) + stand
+  collar (+ sash when belted), the same draft the 3D sews (`deelInputOf`: bust, hip, length, sleeve from the Size tab; neck, wrist,
+  options from `spec.deel` or the demo). Picker, library, links, saves and project files know it; no sewing steps (the source has
+  none); kept out of outfits. Switching garment now pulls each measurement into the new kind's range (`applyGarmentKind`).
+- **Cloths for deel 3D (`DEEL_DRAPE_FABRICS`): jersey, poplin, linen, denim, wool.** Measured (coarse, demo deel): woman's dress
+  form: those five 0 crossings, **silk 44, satin 123**; whole body: all seven 0. The server refuses a deel in another cloth; the
+  studio shows it undraped and says which cloths work (mn + en). Owner: change the list if you like.
+- Reader: `garment: "deel"` (dress no longer says "long robe"), `deelCollar` (stand/none), `deelSleeveEnd` (plain/hoof_cuff),
+  `deelOpening` (right/left); `lengthClass` → 100/120/140 cm; a belt → sash. Drafted as the source has it: stand collar, right
+  lap, plain sleeve; a hoof cuff is listed as not drafted. Collarless / left-lapping deels open as the standard one.
+- Tests: `tests/pattern/deelReading` 6/6 (green deel with belt → long-sleeved deel, 140 cm, sash, link round trip, 2D pieces);
+  `tests/drape/deelDrape` (5 cloths: 0 crossings, collar at the neck, sleeves hang, sash at the waist) waits for the queue.
