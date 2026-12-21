@@ -7,6 +7,7 @@ import type { AddedPartId, PartEdge } from "@/types/addedPart";
 import type { GarmentSpec } from "@/types/pattern";
 import type { PartRecipe, ShapeKey, ShapeTarget } from "@/types/shaping";
 import { shapeRange } from "./shapeRange";
+import { useEscape } from "./useEscape";
 import { withPartMoved } from "./withPartMoved";
 import { withPartSwapped } from "./withPartSwapped";
 import { withRecipe } from "./withRecipe";
@@ -27,6 +28,7 @@ export function useShapeStudio(spec: GarmentSpec, setSpec: Dispatch<SetStateActi
   const [draft, setDraft] = useState<GarmentSpec | null>(null);
   const isThere = picked && (picked.kind === "part" ? spec.addedParts?.some(({ id }) => id === picked.id) : shapeRange(spec, picked, "long"));
   const target = isThere ? picked : null;
+  useEscape(target !== null, () => select(null));
 
   return {
     spec, target, draft, select, isGuided,

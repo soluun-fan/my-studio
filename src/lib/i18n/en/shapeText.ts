@@ -4,6 +4,7 @@ export const shapeText = {
   trayHint: "Tap one to sew it on. Then pull it into shape on the 3D garment.",
   full: "This garment has as many parts as it can take. Remove one to add another.",
   noRoom: "No room or cloth left for one more",
+  workingShort: "Sewing the real cloth. Keep shaping.",
   working: "Sewing the real cloth, up to a minute. You can keep shaping.",
   tapHint: "Tap the body, a sleeve or a part, then pull. Drag beside it to turn.",
   onGarment: "Added parts",

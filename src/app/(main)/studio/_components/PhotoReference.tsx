@@ -32,50 +32,54 @@ type PhotoReferenceProps = {
  */
 export default function PhotoReference({ photo, details, look: { spec, fabric, print }, studio }: PhotoReferenceProps) {
   const dictionary = useDictionary(), t = dictionary.photo.reference;
-  const [isOpen, setIsOpen] = useState(true);
+  /** Until the user opens or folds it: open beside the garment, folded on a phone, where it would cover it. */
+  const [isOpen, setIsOpen] = useState<boolean | null>(null);
   const review = useStudioReview(true), guides = review?.guides, dragHint = dictionary.photo.review.dragHint;
   const shape = useShape(), found = usePhotoParts(review, spec.addedParts), missing = photoLeftOut(details, review?.leftOut, dictionary);
   const current = { fit: spec.style.fit, neckline: spec.style.neckline, skirt: spec.style.skirt ?? "straight", sleeve: spec.measurements.sleeve, length: spec.measurements.length, fabric, print };
 
-  if (!isOpen) {
-    return (
-      <button
-        type="button"
-        onClick={() => setIsOpen(true)}
-        className="absolute bottom-3 left-3 z-20 flex items-center gap-1.5 rounded-md border border-line bg-surface/95 px-2.5 py-1.5 text-[12px] text-ink-2 shadow-lg backdrop-blur hover:text-ink"
-      >
-        <ImageIcon className="size-3.5" aria-hidden />
-        {t.show}
-      </button>
-    );
-  }
+  const folded = (
+    <button
+      type="button"
+      onClick={() => setIsOpen(true)}
+      className={`${isOpen === null ? "sm:hidden" : ""} ${shape?.target ? "max-sm:hidden" : ""} absolute bottom-3 left-3 z-20 flex items-center gap-1.5 max-sm:top-2 max-sm:bottom-auto max-sm:left-14 max-sm:h-10 rounded-md border border-line bg-surface/95 px-2.5 py-1.5 text-[12px] text-ink-2 shadow-lg backdrop-blur hover:text-ink`}
+    >
+      <ImageIcon className="size-3.5" aria-hidden />
+      {t.show}
+      {found.toCheck > 0 && <span className="rounded bg-[var(--warn)]/15 px-1.5 text-[10px] text-ink">{dictionary.photo.review.toCheck.replace("{count}", String(found.toCheck))}</span>}
+    </button>
+  );
+  if (isOpen === false) return folded;
 
   return (
-    <figure className="absolute bottom-3 left-3 z-20 flex max-h-[calc(100%-1.5rem)] w-52 flex-col overflow-hidden rounded-md border border-line bg-surface/95 text-[12px] text-ink shadow-lg backdrop-blur sm:w-60">
-      <figcaption className="flex items-center justify-between gap-2 border-b border-line px-2.5 py-1.5">
-        <span className="truncate font-medium">{t.title}</span>
-        <button type="button" onClick={() => setIsOpen(false)} aria-label={t.hide} title={t.hide} className="flex size-6 items-center justify-center rounded text-ink-2 hover:bg-surface-2 hover:text-ink">
-          <X className="size-3.5" aria-hidden />
-        </button>
-      </figcaption>
-      <div className="min-h-0 overflow-y-auto">
-      {/* A data URL from this tab's storage: next/image cannot optimise it. */}
-      <div className="flex justify-center bg-surface-2">
-        <div className="relative">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={photo} alt={t.alt} className="block max-h-56 max-w-full" />
-          {guides && <PhotoGuideLines guides={guides} onDrop={(drop) => applyDraggedLength(spec, guides, drop, studio.setSpec)} />}
+    <>
+      {isOpen === null && folded}
+      <figure className={`${isOpen === null ? "hidden sm:flex" : "flex"} absolute inset-x-3 bottom-3 z-20 max-h-[calc(100%-1.5rem)] flex-col overflow-hidden rounded-md border border-line bg-surface/95 text-[12px] text-ink shadow-lg backdrop-blur sm:right-auto sm:w-60`}>
+        <figcaption className="flex items-center justify-between gap-2 border-b border-line px-2.5 py-1.5">
+          <span className="truncate font-medium">{t.title}</span>
+          <button type="button" onClick={() => setIsOpen(false)} aria-label={t.hide} title={t.hide} className="flex size-6 items-center justify-center rounded text-ink-2 hover:bg-surface-2 hover:text-ink">
+            <X className="size-3.5" aria-hidden />
+          </button>
+        </figcaption>
+        <div className="min-h-0 overflow-y-auto">
+          {/* A data URL from this tab's storage: next/image cannot optimise it. */}
+          <div className="flex justify-center bg-surface-2">
+            <div className="relative">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={photo} alt={t.alt} className="block max-h-36 max-w-full sm:max-h-56" />
+              {guides && <PhotoGuideLines guides={guides} onDrop={(drop) => applyDraggedLength(spec, guides, drop, studio.setSpec)} />}
+            </div>
+          </div>
+          {guides && <p className="px-2.5 pt-1 text-[10px] leading-snug text-ink-2">{dragHint}</p>}
+          {shape && <PhotoPartsList found={found} shape={shape} onPick={() => { if (window.matchMedia("(max-width: 639px)").matches) setIsOpen(false); }} />}
+          {review && <PhotoReviewList review={review} current={current} kind={garmentKind(spec)} onChoose={photoChoice(studio)} />}
+          {missing.length > 0 && (
+            <p role="note" className="border-t border-line px-2.5 py-1.5 text-[11px] leading-snug text-ink-2">
+              {t.undrafted.replace("{list}", missing.join(", "))}
+            </p>
+          )}
         </div>
-      </div>
-      {guides && <p className="px-2.5 pt-1 text-[10px] leading-snug text-ink-2">{dragHint}</p>}
-      {shape && <PhotoPartsList found={found} shape={shape} />}
-      {review && <PhotoReviewList review={review} current={current} kind={garmentKind(spec)} onChoose={photoChoice(studio)} />}
-      {missing.length > 0 && (
-        <p role="note" className="border-t border-line px-2.5 py-1.5 text-[11px] leading-snug text-ink-2">
-          {t.undrafted.replace("{list}", missing.join(", "))}
-        </p>
-      )}
-      </div>
-    </figure>
+      </figure>
+    </>
   );
 }
