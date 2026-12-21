@@ -15,6 +15,8 @@ const VIEWS = ["Front", "Side", "Back"];
 /** Time (ms) for the camera to glide to a view, and the longest a drape may take. */
 const GLIDE = 1500;
 const LONGEST_DRAPE = 90_000;
+/** How long a ready garment takes to replace its stand-in on screen (it took up to 10 s; 15 s was always right). */
+const SHOWN_MS = 15_000;
 
 const folder = path.resolve("shots", label);
 await mkdir(folder, { recursive: true });
@@ -37,6 +39,8 @@ const settled = async () => {
   await page.waitForTimeout(150);
   if (process.env.SETTLE_MS) return page.waitForTimeout(Number(process.env.SETTLE_MS));
   await page.locator('section[aria-label="3D preview"][aria-busy="false"]').waitFor({ timeout: LONGEST_DRAPE });
+  // A garment draped ahead is "not busy" at once, but a white stand-in shows for a few seconds before it (seen 2026-12-21).
+  await page.waitForTimeout(SHOWN_MS);
 };
 
 // The fabric: a Material select in the Style tab before the Property Editor's swatches (a "Material" radiogroup) replaced it.
@@ -63,6 +67,10 @@ for (const { name, kind, gender, display } of MANNEQUINS) {
   await page.locator('select[id$="-display"]').selectOption(display);
   if (hasAvatarTab) await page.getByRole("tab", { name: "Style", exact: true }).click();
   const files = [];
+  // The first fabric after a mannequin change kept the white stand-in past SHOWN_MS: start each mannequin on the last one.
+  await pickFabric(FABRICS.at(-1));
+  await stopLiveCloth();
+  await settled();
   for (const fabric of FABRICS) {
     await pickFabric(fabric);
     await stopLiveCloth();
