@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { DEFAULT_SPEC } from "@/lib/constants";
 import type { DrapeRequest } from "@/types/drape";
+import type { StyleOptions } from "@/types/pattern";
 import { drapeRequestSchema } from "@/app/(main)/studio/_features/drapeRequestSchema";
 
 type Job = { request: DrapeRequest; finish: () => void; fail: () => void };
@@ -39,6 +40,26 @@ describe("drape service", () => {
     expect(names()).toEqual(["90-jersey"]);
     jobs[0].finish();
     expect(await Promise.all(answers)).toEqual(["90-jersey", "90-jersey", "90-jersey"]);
+  });
+
+  it("drapes a tee of another sleeve style as another garment (2026-12-20: one sleeve style was served another's drape)", async () => {
+    const puff: DrapeRequest = { ...request(90), spec: { ...DEFAULT_SPEC, measurements: { ...DEFAULT_SPEC.measurements, chest: 90 }, style: { ...DEFAULT_SPEC.style, sleeveStyle: "puff" } } };
+    void getDrapedGarment(request(90), stay());
+    void getDrapedGarment(puff, stay());
+    expect(jobs.map(({ request: { spec } }) => spec.style.sleeveStyle ?? "setIn")).toEqual(["setIn", "puff"]);
+  });
+
+  it("drapes a garment differing in any one style choice as another garment (the key is the whole request)", async () => {
+    // Typed over every field: a new style choice fails the typecheck here until it has a value to try.
+    const other: { [K in keyof Required<StyleOptions>]: StyleOptions[K] } = { fit: "oversized", neckline: "vneck", seamAllowance: 1.5, skirt: "flared", hasSash: true, sleeveStyle: "puff", collar: "polo", closure: "zip", hem: "shirttail", hasSideSlits: true, hasPocket: true, hasCuffs: true, backZip: true };
+    for (const [field, value] of Object.entries(other)) {
+      jobs.length = 0;
+      vi.resetModules();
+      ({ getDrapedGarment } = await import("@/app/(main)/studio/_features/getDrapedGarment"));
+      void getDrapedGarment(request(90), stay());
+      void getDrapedGarment({ ...request(90), spec: { ...request(90).spec, style: { ...DEFAULT_SPEC.style, [field]: value } } }, stay());
+      expect(jobs.length, field).toBe(2);
+    }
   });
 
   it("then drapes the other fabrics ahead, keeping a worker free, so choosing one is immediate", async () => {

@@ -1,0 +1,4 @@
+{
+  "file": "2026-12-20.json",
+  "note": "E0 baseline: 120 seeded renders (scripts/evals/evalCases.mjs) on the Avatar's Natural look, read through the home page. npm run eval:gate compares a run with this file."
+}

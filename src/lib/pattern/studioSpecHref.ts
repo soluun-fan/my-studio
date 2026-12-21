@@ -6,13 +6,13 @@ import { garmentKind } from "./garmentKind";
 
 /**
  * Studio link that opens with this garment's kind, style and length (read back by the studio's `readSpecParams`), and with a
- * photo's fabric and colours when given (`readLookParams`).
+ * photo's fabric, its weight and hang if the photo nudged them, and colours when given (`readLookParams`).
  * `hasPhoto`: the photo waits in this tab's storage, to be shown beside it. `details`: what the photo showed that Uran does not draft.
  * `measures`: where the photo showed the hem and the sleeve ends on the body, which the studio turns into the length and
  * sleeve on the wearer's figure.
  */
 export function studioSpecHref(
-  spec: GarmentSpec, look?: PhotoLook, hasPhoto = false, details: readonly UndraftedDetail[] = [], measures: Pick<PhotoMeasures, "hem" | "sleeveAt"> | null = null,
+  spec: GarmentSpec, look?: PhotoLook, hasPhoto = false, details: readonly UndraftedDetail[] = [], measures: Pick<PhotoMeasures, "hem" | "sleeveAt" | "top"> | null = null,
 ): string {
   const garment = garmentKind(spec);
   const params = new URLSearchParams({ garment });
@@ -22,6 +22,13 @@ export function studioSpecHref(
   params.set("length", String(spec.measurements.length));
   if (spec.style.skirt) params.set("skirt", spec.style.skirt);
   if (spec.style.hasSash) params.set("sash", "1");
+  if (garment === "tee" && spec.style.sleeveStyle && spec.style.sleeveStyle !== "setIn") params.set("sleeveStyle", spec.style.sleeveStyle);
+  if (spec.style.collar) params.set("collar", spec.style.collar);
+  if (spec.style.collar && spec.style.closure) params.set("closure", spec.style.closure);
+  if (garment === "tee" && spec.style.hem && spec.style.hem !== "straight") params.set("hem", spec.style.hem);
+  if (garment === "tee" && spec.style.hasSideSlits) params.set("slits", "1");
+  if (garment === "tee" && spec.style.hasPocket) params.set("pocket", "1");
+  if (garment === "tee" && spec.style.hasCuffs) params.set("cuffs", "1");
   if (look) {
     params.set("fabric", look.fabric);
     params.set("print", look.print);
@@ -31,6 +38,8 @@ export function studioSpecHref(
       params.set("accent", look.accent.hex);
       params.set("accentAt", look.accent.at);
     }
+    if (look.tuning?.gsm) params.set("gsm", String(look.tuning.gsm));
+    if (look.tuning?.bendingLengthCm) params.set("bend", String(look.tuning.bendingLengthCm));
   }
   if (hasPhoto) params.set("photo", "1");
   if (details.length) params.set("details", details.join(","));
@@ -38,6 +47,10 @@ export function studioSpecHref(
   if (hem) {
     params.set("hemRung", hem.isFloor ? "floor" : hem.rung);
     params.set("hemShare", hem.share.toFixed(3));
+  }
+  if (measures?.top && !measures.top.isFloor) {
+    params.set("topRung", measures.top.rung);
+    params.set("topShare", measures.top.share.toFixed(3));
   }
   if (typeof measures?.sleeveAt === "number") params.set("sleeveAt", measures.sleeveAt.toFixed(3));
   return `/studio?${params.toString()}`;

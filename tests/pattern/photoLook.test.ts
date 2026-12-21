@@ -12,7 +12,7 @@ import type { TeePhotoReading } from "@/types/ai";
 const seen = <Value>(value: Value) => ({ value, confidence: "high" as const, source: "detected" as const });
 const READING: TeePhotoReading = {
   garment: "dress", fit: seen("regular"), neckline: seen("vneck"), skirtShape: seen("straight"), sleeve: seen("short"), bodyLength: seen("regular"),
-  lengthClass: seen("medium"), fabric: seen("silk"), print: seen("dots"), garmentBox: { left: 200, top: 150, right: 800, bottom: 950 }, details: [],
+  collar: seen("none"), lengthClass: seen("medium"), fabric: seen("silk"), hemShape: seen("straight"), sideSlits: seen("none"), clothKind: seen("woven"), clothWeight: seen("light"), clothDrape: seen("fluid"), clothSheen: seen("soft"), clothStretch: seen("none"), clothSurface: seen("smooth"), print: seen("dots"), garmentBox: { left: 200, top: 150, right: 800, bottom: 950 }, details: [],
 };
 
 /** RGBA pixels: `count` of each colour, every one a little lighter or darker as folds make it. */
@@ -60,6 +60,16 @@ describe("photo look: fabric and colours from a photo", () => {
     expect(readLookParams(params)).toEqual({ ...look, fabricHex: "#f0eee6" });
     expect(readLookParams({ ...params, fabric: "cotton" })).toBeUndefined();
     expect(readLookParams({ ...params, hex: "red" })).toBeUndefined();
+  });
+
+  it("a hang the photo showed travels in the link to the Property Editor, inside its range (plan E4)", () => {
+    const softSilk = { ...READING, clothDrape: seen("soft" as const) };
+    const look = readingToLook(softSilk, null);
+    expect(look.fabric).toBe("silk");
+    expect(look.tuning).toEqual({ bendingLengthCm: 1.4 });
+    const params = Object.fromEntries(new URLSearchParams(studioSpecHref(readingToSpec(READING, DEFAULT_SPEC), look).split("?")[1]));
+    expect(readLookParams(params)).toEqual(look);
+    expect(readLookParams({ ...params, gsm: "5000", bend: "x" })?.tuning).toBeUndefined();
   });
 });
 

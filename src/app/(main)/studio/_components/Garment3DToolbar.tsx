@@ -29,7 +29,7 @@ type Garment3DToolbarProps = {
 
 /** The 3D window's tools, as CLO's: simulate, then what the hand does to the cloth (pull it, or pin it), then remove pins; posing the avatar; the 3D pen, the tape measure, and what the window shows (Display). */
 export default function Garment3DToolbar(props: Garment3DToolbarProps) {
-  const { toolbar: t, pen: { tool: pen } } = useDictionary();
+  const { toolbar: t, pen: { tool: pen }, toolbox: { labels } } = useDictionary();
   const isTacking = useTackCommand(props.tape.isAvailable);
   const hint = (label: string) => (props.isRunning ? label : `${label} · ${t.needsSimulate}`);
   return (
@@ -51,26 +51,26 @@ export default function Garment3DToolbar(props: Garment3DToolbarProps) {
         </ToolButton>
       )}
       <ToolDivider />
-      <ToolButton label={hint(t.move)} shortcut="Q" isActive={props.isRunning && !props.isPinning} disabled={!props.isRunning} onClick={() => props.onPinning(false)}>
+      <ToolButton label={hint(t.move)} text={labels.move} shortcut="Q" isActive={props.isRunning && !props.isPinning} disabled={!props.isRunning} onClick={() => props.onPinning(false)}>
         <Hand className="size-4" aria-hidden />
       </ToolButton>
-      <ToolButton label={hint(t.pin)} shortcut="W" isActive={props.isRunning && props.isPinning} disabled={!props.isRunning} onClick={() => props.onPinning(true)}>
+      <ToolButton label={hint(t.pin)} text={labels.pin} shortcut="W" isActive={props.isRunning && props.isPinning} disabled={!props.isRunning} onClick={() => props.onPinning(true)}>
         <Pin className="size-4" aria-hidden />
       </ToolButton>
-      <ToolButton label={t.unpin} disabled={!props.isRunning} onClick={props.onUnpin}>
+      <ToolButton label={t.unpin} text={labels.unpin} disabled={!props.isRunning} onClick={props.onUnpin}>
         <PinOff className="size-4" aria-hidden />
       </ToolButton>
       <ToolDivider />
-      <ToolButton label={props.posing.canPose ? t.pose : t.needsArms} shortcut="E" isActive={props.posing.isOn} disabled={!props.posing.canPose} onClick={props.posing.onToggle}>
+      <ToolButton label={props.posing.canPose ? t.pose : t.needsArms} text={labels.pose} shortcut="E" isActive={props.posing.isOn} disabled={!props.posing.canPose} onClick={props.posing.onToggle}>
         <PersonStanding className="size-4" aria-hidden />
       </ToolButton>
-      <ToolButton label={pen} isActive={props.pen.isOn} disabled={!props.pen.canPen} onClick={props.pen.onToggle}>
+      <ToolButton label={pen} text={labels.pen} isActive={props.pen.isOn} disabled={!props.pen.canPen} onClick={props.pen.onToggle}>
         <PenTool className="size-4" aria-hidden />
       </ToolButton>
-      <ToolButton label={props.tape.isAvailable ? t.tape : t.tapeNeedsGarment} isActive={props.tape.isOn} disabled={!props.tape.isAvailable} onClick={props.tape.toggle}>
+      <ToolButton label={props.tape.isAvailable ? t.tape : t.tapeNeedsGarment} text={labels.tape} isActive={props.tape.isOn} disabled={!props.tape.isAvailable} onClick={props.tape.toggle}>
         <Ruler className="size-4" aria-hidden />
       </ToolButton>
-      <ToolButton label={props.tape.isAvailable ? t.tack : t.tapeNeedsGarment} isActive={isTacking} disabled={!props.tape.isAvailable} onClick={() => tackTool.setOn(!isTacking)}>
+      <ToolButton label={props.tape.isAvailable ? t.tack : t.tapeNeedsGarment} text={labels.tack} isActive={isTacking} disabled={!props.tape.isAvailable} onClick={() => tackTool.setOn(!isTacking)}>
         <Paperclip className="size-4" aria-hidden />
       </ToolButton>
       <ToolDivider />

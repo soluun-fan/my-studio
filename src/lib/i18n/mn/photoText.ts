@@ -28,6 +28,13 @@ export const photoText: Dictionary["photo"] = {
   },
   review: {
     title: "Зургаас уншсан нь",
+    tapToChange: "Сонголтыг дарж солино.",
+    dragHint: "Зурган дээрх хормой, ханцуйн төгсгөлийг чирж уртыг тохируулна.",
+    dragHem: "Хормойн шугамыг байранд нь чирнэ",
+    dragSleeve: "Ханцуйн төгсгөлийг байранд нь чирнэ",
+    hem: "хормой",
+    /** The fabrics the card offers, named by how they feel. */
+    feels: { jersey: "Сунадаг футболк", poplin: "Хатуувтар цамц", denim: "Жинс", chiffon: "Зөөлөн, урсдаг", wool: "Зузаан ноос" },
     toCheck: "Шалгах {count}",
     confirm: "Зөв байна",
     noPerson: "Хүн өмсөөгүй тул уртыг тооцоолж гаргалаа",

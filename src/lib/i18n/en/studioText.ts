@@ -15,7 +15,7 @@ export const studioText = {
     exportDxf: "Export DXF (mm, for CAD)",
     printPdf: "Print tiled PDF",
   },
-  status: { pieces: "{count} pieces", capEase: "Sleeve cap ease {ease} {unit}", capEaseWoven: "Sleeve cap ease {ease} {unit} (woven needs {min}–{max} {unit})", neckTooSmall: "Neck opening {opening} {unit} < head {head} {unit}: needs a placket or zip", neckFits: "Neck opening {opening} {unit} ≥ head {head} {unit}", bandShare: "Neckband {length} {unit} = {share}% of neckline", seamsMatch: "Front and back seams match", seamsDiffer: "Front and back seams differ by {gap} {unit}", fabric: "Fabric {length} {unit} × {width} {unit}", units: "cm", inches: "in" },
+  status: { pieces: "{count} pieces", capEase: "Sleeve cap ease {ease} {unit}", capEaseWoven: "Sleeve cap ease {ease} {unit} (woven needs {min}–{max} {unit})", neckTooSmall: "Neck opening {opening} {unit} < head {head} {unit}: needs a placket or zip", neckFits: "Neck opening {opening} {unit} ≥ head {head} {unit}", neckZipped: "Neck opening {opening} {unit} < head {head} {unit}: a back zip was added", bandShare: "Neckband {length} {unit} = {share}% of neckline", seamsMatch: "Front and back seams match", seamsDiffer: "Front and back seams differ by {gap} {unit}", fabric: "Fabric {length} {unit} × {width} {unit}", units: "cm", inches: "in" },
   tabs: { describe: "Describe", customize: "Style", measure: "Size", avatar: "Avatar", sewing: "Sewing" },
   describe: {
     title: "Describe your garment",
@@ -97,7 +97,7 @@ export const studioText = {
     wornUnder: "Underneath", wornNothing: "Nothing",
     liveRefining: "Live preview. The finer drape replaces it when ready.", liveFree: "Free mode: draped in this browser. Fine drape asks the server for a finer one.", liveStarting: "Laying out the pieces…", liveSewing: "The threads are pulling the pieces together", liveHint: "Drag the cloth to pull it. Drag beside it to rotate.",
     liveFailed: "Could not simulate the cloth. Try again.",
-    fitting: "Fitting the garment…", fittingFailed: "Could not fit the garment.", retry: "Try again",
+    fitting: "Fitting the garment…", fittingFailed: "Could not fit the garment.", fittingTooLong: "This garment took too long to drape.", useFast: "Use Fast quality", retry: "Try again",
     front: "Front", side: "Side", back: "Back", reset: "Reset view",
     pinHint: "Drag the cloth and let go: it stays pinned there." },
   save: {

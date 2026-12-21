@@ -7,9 +7,12 @@ import { studioSpecHref } from "@/lib/pattern/studioSpecHref";
 import { undraftedDetailsOf } from "@/lib/pattern/undraftedDetailsOf";
 import type { AiErrorCode, TeePhotoReading } from "@/types/ai";
 import { detectPose } from "./detectPose";
+import { fitFromWidth } from "./fitFromWidth";
+import { kindFromPhoto } from "./kindFromPhoto";
 import { keepStudioPhoto } from "./keepStudioPhoto";
 import { keepStudioReview } from "./keepStudioReview";
 import { photoColours } from "./photoColours";
+import { photoGuides } from "./photoGuides";
 import { photoMeasures } from "./photoMeasures";
 import { photoReview } from "./photoReview";
 import { postAiRequest } from "./postAiRequest";
@@ -33,11 +36,22 @@ export async function readPhotoToStudio(picture: Blob, signal: AbortSignal): Pro
   if (!result.ok) return result;
   const { reading } = result.data;
   const [colours, isKept, found] = await Promise.all([photoColours(picture, reading.garmentBox), keepStudioPhoto(picture), posing]);
-  const spec = readingToSpec(reading, DEFAULT_SPEC), kind = garmentKind(spec);
-  // The hem is followed from the garment's colour; the AI's box, whose edges a small model places loosely, is the fallback.
-  const scan = found && (await scanPhoto(picture, found.pose, kind));
-  const measures = found && scan && photoMeasures(found.pose, scan.hemY ?? (reading.garmentBox.bottom / 1000) * found.height, scan.sleeveAt, found.height);
-  keepStudioReview(photoReview(reading, kind, measures));
+  const readKind = garmentKind(readingToSpec(reading, DEFAULT_SPEC));
+  // The hem is followed from a clothes mask or the garment's colour; the AI's box, whose edges a small model places loosely, is the fallback.
+  const scan = found && (await scanPhoto(picture, found.pose, readKind));
+  const hemY = found && scan ? (scan.hemY ?? (reading.garmentBox.bottom / 1000) * found.height) : null;
+  const seen = found && scan && photoMeasures(found.pose, hemY, scan.sleeveAt, found.height, scan.topY ?? null);
+  // Where the hem and sleeves lie on the body overrule the reader's kind when they clearly disagree (a long tee read as a dress).
+  const kind = seen ? kindFromPhoto(readKind, seen.hem, seen.sleeveAt) : readKind;
+  const read = kind === readKind ? readingToSpec(reading, DEFAULT_SPEC) : readingToSpec({ ...reading, garment: kind }, DEFAULT_SPEC);
+  // Until the studio's dress has sleeves, a dress's measured sleeve is only used to tell it from a top.
+  const measured = seen && (kind === "dress" ? { ...seen, sleeveAt: null } : seen);
+  // The garment's width on the body (clothes mask) settles the fit when the person faces the camera; else the AI's reading stays.
+  const fit = measured && (!measured.quality || measured.quality.startsWith("hem_")) ? fitFromWidth(kind, scan.fitWidth ?? null) : null;
+  const spec = fit ? { ...read, style: { ...read.style, fit } } : read;
+  const measures = measured && { ...measured, fit };
+  const guides = found && scan && measures ? photoGuides(found, hemY, measures.sleeveAt) : null;
+  keepStudioReview(photoReview({ ...reading, garment: kind }, kind, measures, guides));
   const href = studioSpecHref(spec, readingToLook(reading, colours), isKept, undraftedDetailsOf(kind, reading.details), measures);
   return { ok: true, href, isDrafted: reading.garment !== "other" };
 }

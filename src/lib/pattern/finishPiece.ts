@@ -2,10 +2,9 @@ import type { CornerStyle, PieceAllowances } from "@/types/allowance";
 import type { PatternPiece, PieceDraft } from "@/types/pattern";
 import { allowanceCutLine } from "./allowanceCutLine";
 import { flattenOutline } from "./flattenOutline";
+import { HEM_ALLOWANCE } from "./hemAllowance";
 import { outlineToPath } from "./outlineToPath";
 import { pointsToPath } from "./pointsToPath";
-
-const HEM_ALLOWANCE = 2.5;
 
 /**
  * Adds the seam line, the cut line and bounds. Each edge's allowance is the garment's (`allowance`; hems 2.5 cm, fold edges

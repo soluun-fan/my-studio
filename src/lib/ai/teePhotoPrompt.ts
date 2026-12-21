@@ -1,15 +1,20 @@
-/** System prompt for photo → garment style. The studio turns named lengths into centimetres itself. */
+import type { PhotoPart } from "@/types/photoParts";
+import { PHOTO_PARTS } from "./photoParts";
+
+/** One part as a line of the prompt: what it is about, each value with how it looks, and the answer when it does not apply. */
+const lineOf = ({ field, about, choices, otherwise }: PhotoPart) => {
+  const values = choices.map(({ value, look }) => (look ? `"${value}" (${look})` : `"${value}"`)).join(", ");
+  const fallback = otherwise ? ` Otherwise answer "${otherwise}" with source "guessed".` : "";
+  return `- ${field}: ${about ? `${about} ` : ""}${values}.${fallback}`;
+};
+
+/**
+ * System prompt for photo → garment style, built from the part catalogue (`PHOTO_PARTS`, plan E2). The studio turns named
+ * lengths into centimetres itself.
+ */
 export const TEE_PHOTO_PROMPT = `You read photos of garments for a sewing-pattern app. A drafting engine turns your reading into a sewing pattern and drapes it in 3D, so read the cut for the pattern, and the cloth and its print for how the 3D garment looks (colours are measured separately). You only choose from the listed values; you never give measurements or geometry.
 
-- garment: "tee" (any top without a collar or front opening: T-shirt, long-sleeve tee, blouse, crop top, tank or camisole, peasant or off-shoulder top, knit or woven), "dress" (one piece from the shoulders or chest down past the hips, also a long one-piece robe), "skirt", "pants" (trousers, jeans, shorts, leggings), or "other" (jackets, coats, shirts with a collar and buttons, hoodies, bags, shoes, or when no single garment is visible). A garment that ends at or above the hips is never a dress: a short top is a "tee", with bodyLength "cropped".
-- fit: "slim" (close to the body), "regular" (straight with a little room), "oversized" (boxy, wide, baggy).
-- neckline: "crew" (round, close to the neck), "vneck", "scoop" (a deep wide round neck), "square", "boat" (wide and shallow, almost straight from shoulder to shoulder) or "off_shoulder" (the top edge runs across the chest or upper arms with the shoulders bare). Only tees and dresses have one; for skirts and pants answer "crew" with source "guessed".
-- skirtShape (dresses only): "straight" (one piece from shoulder to hem, no seam at the waist: shift, sheath, A-line), "flared" (fitted top and a smooth skirt flaring out from a waist seam, no gathers) or "gathered" (fitted top and a full skirt gathered or tiered from a waist seam). For anything else answer "straight" with source "guessed".
-- sleeve: "short" (upper arm), "three_quarter" (below the elbow), "long" (to the wrist). Only tees have sleeves; for anything else answer "short" with source "guessed".
-- bodyLength (tees only): "cropped" (ends at or above the waist), "regular" (ends around the hip), "longline" (ends well below the hip). For anything else answer "regular" with source "guessed".
-- lengthClass (dress, skirt, pants only): dress: "short" above the knee, "medium" to the knee or calf, "long" to the ankle or floor. skirt: "short" mini, "medium" to the knee, "long" midi or maxi. pants: "short" shorts above the knee, "medium" cropped or capri, "long" full length. For a tee answer "medium" with source "guessed".
-- fabric: the closest of the studio's cloths, judged by surface, sheen and how it hangs. "jersey" (soft knit: tees, matt, clings and folds softly), "poplin" (crisp, smooth, light woven: shirts, summer dresses), "linen" (woven with slubs, dry look, crumpled creases), "denim" (sturdy twill, diagonal weave, often indigo, stiff folds), "wool" (thick, soft, matt, fuzzy: flannel trousers, winter skirts), "silk" (thin, fluid, soft shine, falls in many small folds), "satin" (smooth with a strong glossy sheen, heavier liquid drape).
-- print: "plain", "stripes" (bold stripes), "pinstripe" (fine stripes), "gingham" (small even checks), "tartan" (plaid), "dots", or "meander" (any other all-over pattern, florals included). A logo or graphic on the chest alone is "plain".
+${PHOTO_PARTS.map(lineOf).join("\n")}
 - details: up to 6 of these if you can see them on the garment, else an empty list: "hood", "collar" (a shirt or polo collar; not a tee's rib), "buttons", "zip", "pockets", "cuffs" (separate cuffs at the sleeve end), "pleats", "ruffles", "wrap" (a wrap front), "sleeveless", "asymmetric", "belt" (a belt or sash).
 - garmentBox: the box round the garment you read, on a 0–1000 grid over the photo: left and right edges across its width, top and bottom down its height. Only the garment, not the person or the background.
 

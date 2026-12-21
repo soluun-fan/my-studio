@@ -1,6 +1,7 @@
 import { Worker } from "node:worker_threads";
 import { describe, expect, it, vi } from "vitest";
 import { DEFAULT_SPEC } from "@/lib/constants";
+import { DrapeTooLongError } from "@/app/(main)/studio/_features/DrapeTooLongError";
 import { DrapeWorkerPool } from "@/app/(main)/studio/_features/DrapeWorkerPool";
 import type { DrapeRequest } from "@/types/drape";
 
@@ -50,7 +51,8 @@ describe("drape worker pool", () => {
   it("is not stuck while the drape says it is still working", async () => {
     vi.useFakeTimers({ toFake: ["setInterval", "clearInterval", "setTimeout", "clearTimeout"] });
     try {
-      const pool = new DrapeWorkerPool<DrapeRequest>(() => new Worker(BEATING, { eval: true }));
+      // No time limit here: only the stuck rule is under test.
+      const pool = new DrapeWorkerPool<DrapeRequest>(() => new Worker(BEATING, { eval: true }), Infinity);
       let failure = "";
       const run = pool.run(request("silk")).catch((error: Error) => { failure = error.message; });
       // Five minutes of checks, each after the thread has had a real moment to say it is working.
@@ -62,6 +64,35 @@ describe("drape worker pool", () => {
       }
       expect(failure).toBe("");
       void run;
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("ends a drape that works past the time limit, though it keeps saying it is working, and frees its place", async () => {
+    vi.useFakeTimers({ toFake: ["setInterval", "clearInterval", "setTimeout", "clearTimeout"] });
+    try {
+      let ended = 0;
+      const pool = new DrapeWorkerPool<DrapeRequest>(() => {
+        const worker = new Worker(BEATING, { eval: true });
+        worker.once("exit", () => ended++);
+        return worker;
+      }, 10_000);
+      let failure: unknown = null;
+      const run = pool.run(request("silk")).catch((error: unknown) => { failure = error; });
+      const moment = new Int32Array(new SharedArrayBuffer(4));
+      for (let second = 0; second < 8; second += 2) {
+        Atomics.wait(moment, 0, 0, 15);
+        await new Promise((done) => setImmediate(done));
+        vi.advanceTimersByTime(2_000);
+      }
+      expect(failure).toBeNull();
+      vi.advanceTimersByTime(2_000);
+      await run;
+      expect(failure).toBeInstanceOf(DrapeTooLongError);
+      expect(pool.free).toBe(pool.size);
+      vi.useRealTimers();
+      await vi.waitFor(() => expect(ended).toBe(1));
     } finally {
       vi.useRealTimers();
     }

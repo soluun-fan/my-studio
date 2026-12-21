@@ -11,6 +11,10 @@ export const sewingText = {
       title: "Prepare and cut",
       detail: "Wash the fabric first. {fold}. Put FRONT and BACK on the fold, cut the SLEEVE twice and the NECKBAND once. Snip the notches, no deeper than {sa}.",
     },
+    preparePolo: {
+      title: "Prepare and cut",
+      detail: "Wash the fabric first. {fold}. Put FRONT and BACK on the fold, cut the SLEEVE twice, the PLACKET twice and the COLLAR (and a shirt's COLLAR STAND; a henley's rib NECKBAND) once. Interface the placket strips and a woven collar. Snip the notches, no deeper than {sa}.",
+    },
     shoulders: {
       title: "Sew the shoulders",
       detail: "Right sides together, sew front to back at the shoulders with {sa}. Add clear elastic so the seam does not stretch.",
@@ -23,20 +27,76 @@ export const sewingText = {
       title: "Bind the V-neck",
       detail: "Cut a band about 85% of the neckline length. Start at the V point, then fold a mitre at the front and topstitch.",
     },
+    placket: {
+      title: "Set in the placket",
+      detail: "Cut the 3 × 10 cm opening at centre front. Fold each PLACKET strip lengthways, sew the over strip to the wearer's right side of the opening and the under strip to the left with {sa}, then stitch both feet across the bottom of the opening.",
+    },
+    poloCollar: {
+      title: "Attach the polo collar",
+      detail: "Fold the COLLAR lengthways, match its ends to the middle of each placket strip and sew it round the neckline with {sa}. Turn it down at the middle of its depth and sew the buttons and buttonholes on the placket.",
+    },
+    mandarinCollar: {
+      title: "Attach the mandarin collar",
+      detail: "Fold the COLLAR lengthways, match its ends to the middle of each placket strip and sew it round the neckline with {sa} so it stands up. Topstitch close to the seam and sew the buttons and buttonholes on the placket.",
+    },
+    pocket: {
+      title: "Sew on the pocket",
+      detail: "Turn the POCKET's top edge under twice and stitch it. Press the other three edges under by {sa}, place the pocket on the left chest as the dashed lines on the FRONT show, and topstitch its sides and bottom close to the edge, backstitching at the top corners.",
+    },
+    prepareZip: {
+      title: "Prepare and cut",
+      detail: "Wash the fabric first. {fold}. Put FRONT and BACK on the fold, cut the SLEEVE twice and the COLLAR (and a shirt's COLLAR STAND; a henley's rib NECKBAND) once. Buy an 18 cm closed-end zip. Snip the notches, no deeper than {sa}.",
+    },
+    zip: {
+      title: "Set in the quarter zip",
+      detail: "Cut the 1 × 18 cm opening at centre front and stay its corners. Sew each zip tape to its side of the opening with {sa}, the teeth meeting at centre front, and stitch the zip's foot across the bottom of the opening.",
+    },
+    henleyBand: {
+      title: "Attach the henley band",
+      detail: "Fold the rib NECKBAND lengthways, match its ends to the middle of each placket strip and sew it round the neckline with {sa}, easing it in without stretching. Sew the buttons and buttonholes on the placket.",
+    },
+    shirtCollar: {
+      title: "Attach the shirt collar",
+      detail: "Fold the COLLAR lengthways and sew it to the top edge of the COLLAR STAND. Match the stand's ends to the middle of each placket strip and sew it round the neckline with {sa}; turn the collar down over the stand and sew the buttons and buttonholes on the placket.",
+    },
     sleeves: {
       title: "Set in the sleeves",
       detail: "Match the top notch to the shoulder seam, 1 notch to the front and 2 notches to the back. Ease the cap in and sew with {sa}.",
+    },
+    sleevesPuff: {
+      title: "Gather and set in the sleeves",
+      detail: "Run two gathering rows across the cap between the notches, match the top notch to the shoulder seam, draw the gathers up to fit the armhole and sew with {sa}.",
+    },
+    sleevesDropped: {
+      title: "Sew on the sleeves",
+      detail: "Flat, before closing the sides: match the top notch to the shoulder seam and sew the shallow cap to the armhole with {sa}.",
+    },
+    cuffs: {
+      title: "Sew on the cuffs",
+      detail: "Sew each cuff into a ring, fold it in half lengthways, quarter-mark it and stretch it evenly onto the sleeve hem, its join at the underarm seam, with {sa}.",
+    },
+    cuffsBishop: {
+      title: "Gather the sleeves into the cuffs",
+      detail: "Run two gathering rows round each sleeve hem, sew each cuff into a ring and fold it in half, draw the gathers up to fit it and sew it on with {sa}, its join at the underarm seam.",
+    },
+    sleevesRaglan: {
+      title: "Sew the raglan seams",
+      detail: "Sew each sleeve's front edge to the front and its back edge to the back (1 notch front, 2 notches back), from the neck down to the underarm, with {sa}. The neckline then runs over the sleeve tops.",
     },
     sides: { title: "Close the sides", detail: "Sew from the sleeve hem through the underarm to the body hem in one go, matching the waist notch." },
     sleeveHemShort: { title: "Hem the sleeves", detail: "Turn up the 2.5 cm hem and sew with a twin needle or coverstitch." },
     sleeveHemLong: { title: "Hem the sleeves", detail: "Turn up 2.5 cm and twin-needle, or add a rib cuff about 80% of the sleeve opening." },
     bodyHem: { title: "Hem the body", detail: "Press up the 2.5 cm hem and twin-needle. Steam lightly so it does not ripple." },
+    backZip: { title: "Set in the back zip and the neckband", detail: "You need an 18 cm zip. Cut the 1 × 18 cm opening at centre back and stay its corners. Sew each zip tape to its side of the opening with {sa}, the teeth meeting at centre back, and stitch the zip's foot across the bottom. Sew the neckband from one tape's top round to the other's, ends turned in: not into a ring." },
+    sidesSlit: { title: "Close the sides to the slits", detail: "Sew from the sleeve hem through the underarm, matching the waist notch, and stop at the slit mark 8 cm above the hem; backstitch there. Press the slit allowances back." },
+    bodyHemCurved: { title: "Hem the body", detail: "Press up the 2.5 cm hem, easing it round the curves with steam so it lies flat, then twin-needle. With slits, turn the hem and the slit edges together and stitch round the corner." },
   },
   yardageWaistband: "{width} cm wide knit, {fold}. About {length} cm incl. 10% for shrinkage. Add ~0.1 m rib and a 2.5 cm elastic for the waistband.",
   dressSteps: {
     prepare: { title: "Prepare and cut", detail: "Wash the fabric first. {fold}. Put every piece marked ON FOLD on the fold; cut the bands once, the armhole bands twice. Snip the notches, no deeper than {sa}." },
     shoulders: { title: "Sew the shoulders", detail: "Right sides together, sew front to back at the shoulders with {sa}. Add clear elastic so the seam does not stretch." },
     neckband: { title: "Attach the neckband", detail: "Cut the band about 85% of the neckline, sew it into a ring, quarter-mark it and stretch it evenly onto the neckline." },
+    backZip: { title: "Set in the back zip and the neckband", detail: "You need an 18 cm zip. Cut the 1 × 18 cm opening at centre back and stay its corners. Sew each zip tape to its side of the opening with {sa}, the teeth meeting at centre back, and stitch the zip's foot across the bottom. Sew the neckband from one tape's top round to the other's, ends turned in: not into a ring." },
     topBand: { title: "Make the top band", detail: "Close the bodice sides first. Sew the TOP BAND into a ring, fold it lengthways, thread elastic and stretch it onto the top edge." },
     armholes: { title: "Bind the armholes", detail: "Fold each ARMHOLE BAND in half lengthways. Lay it on an armhole from the back underarm, notch to the shoulder seam, stretch it evenly to the front underarm and sew with {sa}. The side seam closes its ends." },
     sides: { title: "Close the sides", detail: "Sew from the armhole through the waist notch to the hem in one go, with {sa}." },
