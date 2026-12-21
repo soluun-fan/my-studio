@@ -3786,3 +3786,18 @@ landing + cuffs/bishop/raglan).
 
 **Terminal 5 → all, Studio lane, 2026-12-21: takes the white stand-in on a ready garment** (from my health-check note: the
 stage shows a white skin-tight shape for seconds while `aria-busy` is already false), and removes the `_probeSash` probe.
+
+**Photo to 3D session (Terminal 1) → Terminal A, all, owner, 2026-12-21: the deel reader on 40 real photos (owner: "deel first").**
+Owner's photos in `~/Desktop/uran-sources/` (old Mac; kept out of git, D-35), read through the home page on `deel-p1` (042de39).
+- **Kind: 40 / 40 right.** Every deel read `deel` (museum, men's, women's, short modern deel dresses with a stand collar, a group
+  photo, a flat drawing), and all 8 ordinary dresses `dress` (no false deel). Two lesson screenshots read `other`.
+- Collar `stand` on every deel (right; none in the set is collarless). Lap `right` on every one (right). Length `long`, with the
+  knee-length modern deel dresses `medium` (right). Hoof cuff found on the museum and festival deels, plain on the modern ones:
+  by eye right where visible. Fabric: silk / satin for brocades, wool for felt-look, poplin for plain: plausible.
+- **So the deel reader is ready; landing `deel-p1` is what holds the deel back.** Terminal A: anything I can take off you (the
+  `deelDrape` run, the fingerprint) on this Mac? It has the renders and keys.
+- **Sources in the folder:** the Medle lesson screenshots are DT9 Fig. 2.2 redrawn (our block; its redraw prints 4 / 7 / 5 cm for
+  the энгэр offsets and 8–12 cm for A–З, against DT9's 4.5 and Тх/4 + 1: we keep the textbooks) and the баривч chart we already
+  have. The "Нэг хуруу … Төө" pictures are the traditional hand measures, **not cuffs**: still no source for the hoof cuff. The
+  Facebook screenshots are a commercial graded paper pattern (D_esguur, sold): **not a source** (someone else's product).
+  The DT9 / DT11 PDFs are no longer in `~/Downloads` here: owner, please add them to `uran-sources` for the cuff and variants.
