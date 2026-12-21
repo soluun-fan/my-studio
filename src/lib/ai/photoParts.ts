@@ -44,6 +44,11 @@ export const PHOTO_PARTS: PhotoPart[] = [
     { value: "none", look: "the side seams are closed down to the hem" },
     { value: "slits", look: "a short split at each side of the hem" },
   ] },
+  { field: "legShape", about: "Trousers only: the leg's line from the hip to the hem.", otherwise: "straight", choices: [
+    { value: "straight", look: "about as wide at the hem as at the knee: chinos, straight jeans, joggers without cuffs" },
+    { value: "wide", look: "widening below the hip to a hem much wider than the knee: wide-leg, palazzo, flares" },
+    { value: "tapered", look: "narrowing to a close ankle: skinny jeans, slim chinos, cigarette trousers" },
+  ] },
   { field: "bodyLength", about: "Tees only.", otherwise: "regular", choices: [
     { value: "cropped", look: "ends at or above the waist, a crop top" },
     { value: "regular", look: "ends around the hip" },

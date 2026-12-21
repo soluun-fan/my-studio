@@ -29,6 +29,7 @@ export function studioSpecHref(
   if (garment === "tee" && spec.style.hasSideSlits) params.set("slits", "1");
   if (garment === "tee" && spec.style.hasPocket) params.set("pocket", "1");
   if (garment === "tee" && spec.style.hasCuffs) params.set("cuffs", "1");
+  if (garment === "pants" && spec.style.legShape && spec.style.legShape !== "straight") params.set("leg", spec.style.legShape);
   if (look) {
     params.set("fabric", look.fabric);
     params.set("print", look.print);

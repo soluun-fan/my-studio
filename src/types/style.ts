@@ -16,4 +16,5 @@ export type StyleOptions = {
   /** Tees only: the hem's shape (level when missing), and side seams left open above it (D-54). */ hem?: import("./teeHem").HemShape; hasSideSlits?: boolean;
   /** Tees only: a patch pocket on the left chest (D-55). */ hasPocket?: boolean;
   /** Tees and dresses: a zip at centre back, so a woven neck smaller than the head opens over it (P2.2). Set from the fabric by `withHeadOpening`. */ backZip?: boolean;
+  /** Trousers only: the leg's line to the hem (D-56); as drafted when missing. */ legShape?: import("./legShape").LegShape;
 };
