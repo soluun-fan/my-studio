@@ -20,7 +20,7 @@ export function useShownPieces(spec: GarmentSpec, garment: DrapedGarment | null,
   const last = useRef<{ at: number; frame: LiveFrame | null }>({ at: 0, frame: null });
   useFrame(({ clock }) => {
     const frame = live?.frame;
-    if (!live || !frame || isHeld || frame.phase === "sewing" || frame === last.current.frame || clock.elapsedTime - last.current.at < EVERY) return;
+    if (!live || !frame || isHeld || frame.phase === "sewing" || frame === last.current.frame || (read?.link === live && clock.elapsedTime - last.current.at < EVERY)) return;
     last.current = { at: clock.elapsedTime, frame };
     setRead({ link: live, pieces: live.parts.map(({ key, pieceId, uv, index, first, count }) => ({ key, pieceId, uv, index, position: frame.positions.slice(first * 3, (first + count) * 3) })) });
   });

@@ -4,6 +4,7 @@ export const shapeText = {
   trayHint: "Tap one to sew it on. Then pull it into shape on the 3D garment.",
   full: "This garment has as many parts as it can take. Remove one to add another.",
   noRoom: "No room or cloth left for one more",
+  working: "Sewing the real cloth, up to a minute. You can keep shaping.",
   onGarment: "Shape by hand",
   recipes: { ruffle: "Ruffle", flounce: "Flounce", tier: "Tier", peplum: "Peplum", capeCollar: "Cape collar", bellCuff: "Bell cuff", band: "Band", patch: "Patch" },
   targets: { length: "Garment length", sleeve: "Sleeve length" },

@@ -6,6 +6,8 @@ import { ringFrame } from "./ringFrame";
 const OVER = 0.01;
 /** A cloth cannot fall away from its edge flatter than this (share of its depth going outward). */
 const FLATTEST = 0.92;
+/** Gathered cloth stands off its seam: twice the cloth goes this far outward (share of its depth), read off draped ruffles. */
+const SPRING = 0.3;
 /** One ripple per this much edge (m), and how far out (m) twice the cloth throws it. */
 const RIPPLE = 0.075, SWING = 0.016;
 
@@ -16,17 +18,23 @@ const eased = (row: Vector3[]) => {
   return now;
 };
 
+/** Fewer points than this round an edge draw its ripples as a zigzag: one more is put between every two. */
+const FINE = 120;
+const fine = (points: Vec3[]): Vec3[] => (points.length >= FINE ? points : points.flatMap((point, i) => [point, point.map((value, axis) => (value + points[(i + 1) % points.length][axis]) / 2) as Vec3]));
+
 type Hang = { /** m; below 0 the cloth is shortened, and the preview climbs. */ depth: number; gather: number; flare: number };
 
 /**
  * A quick preview of cloth sewn along an edge, without simulating it: every point of the edge walks `depth` of cloth down, out by
  * the flare, over whatever cloth is under it (`reach`), rippling with the gathers. Its last row is the part's free edge.
  */
-export function hangRows({ points, centre, hangs }: EdgeRing, { depth, gather, flare }: Hang, reach: ClothReach | null, steps = 14): GhostSheet {
+export function hangRows({ points: edge, centre, hangs }: EdgeRing, { depth, gather, flare }: Hang, reach: ClothReach | null, steps = 14): GhostSheet {
+  const points = fine(edge);
   const { outOf, turnOf } = ringFrame(centre, hangs), way = new Vector3(...hangs).multiplyScalar(depth < 0 ? -1 : 1), length = Math.abs(depth), step = length / steps;
   const around = points.reduce((sum, point, i) => sum + new Vector3(...point).distanceTo(new Vector3(...points[(i + 1) % points.length])), 0);
-  const ripples = Math.max(3, Math.min(Math.round((around * Math.sqrt(gather)) / RIPPLE), Math.floor(points.length / 4)));
-  const slope = Math.min(FLATTEST, length > 0 ? ((flare - 1) * around) / (2 * Math.PI) / length : 0), fall = Math.sqrt(1 - slope * slope);
+  const ripples = Math.max(3, Math.min(Math.round((around * Math.sqrt(gather)) / RIPPLE), Math.floor(points.length / 8)));
+  const springs = depth > 0 ? SPRING * Math.sqrt(Math.max(0, gather - 1)) : 0;
+  const slope = Math.min(FLATTEST, length > 0 ? ((flare - 1) * around) / (2 * Math.PI) / length + springs : 0), fall = Math.sqrt(1 - slope * slope);
   const walks = points.map((point) => {
     const { out } = outOf(point), at = new Vector3(...point);
     const walk = [at.clone()];

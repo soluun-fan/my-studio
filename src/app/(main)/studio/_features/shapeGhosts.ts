@@ -1,4 +1,5 @@
 import type { AddedPartId, PartEdge } from "@/types/addedPart";
+import { stableJson } from "@/lib/format/stableJson";
 import { garmentKind } from "@/lib/pattern/garmentKind";
 import type { GarmentSpec } from "@/types/pattern";
 import type { EdgeRing, GhostSheet, ShownPiece } from "@/types/shaping";
@@ -8,7 +9,7 @@ import { hangRows } from "./hangRows";
 import { partsInPlace } from "./partsInPlace";
 import { patchSheet } from "./patchSheet";
 
-const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
+const same = (a: unknown, b: unknown) => stableJson(a) === stableJson(b);
 const isPart = (id: string) => id.startsWith("part-"), isSleeve = (id: string) => id === "sleeve" || id === "cuff";
 
 export type ShapeGhosts = {

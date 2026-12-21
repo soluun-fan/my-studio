@@ -34,7 +34,7 @@ import { sceneWearer } from "../_features/sceneWearer";
 import { underLook } from "../_features/underLook";
 import PenLayer3D from "./PenLayer3D";
 import type { Pen3D } from "../_features/usePen3D";
-import StudioFloor from "./StudioFloor"; import ShapeLayer3D from "./ShapeLayer3D"; import { useShape } from "../_features/useShape";
+import StudioFloor from "./StudioFloor"; import ShapeLayer3D from "./ShapeLayer3D"; import { useShape } from "../_features/useShape"; import { useShownFlags } from "../_features/useShownFlags";
 import StudioLights from "./StudioLights";
 import TapeTool from "./TapeTool"; import ArrangementPoints from "./ArrangementPoints"; import type { ArrangeTool } from "@/types/arrangement";
 
@@ -94,7 +94,7 @@ export default function GarmentViewer(props: GarmentViewerProps) {
   const floorY = useMemo(() => ((pose === "walking" || height) && kind === "body" && body ? lowestY(body.position, !!height) : 0), [pose, height, kind, body]);
   const isDetail = view === "detail" && !props.isExploded;
   const [answered, setAnswered] = useState(0);
-  const shown = useGarmentDisplay(), shape = useShape();
+  const shown = useGarmentDisplay(), shape = useShape(), pieceFlags = useShownFlags(props.pieceFlags, spec, Boolean(props.isShaping));
 
   return (
     <Canvas
@@ -114,10 +114,10 @@ export default function GarmentViewer(props: GarmentViewerProps) {
       {body && display !== "none" && shown.avatar && <MannequinModel key={live ? "live" : "still"} mesh={body} live={live} gender={gender} look={props.look} floorY={floorY} />}
       {props.pen && body && <PenLayer3D body={body} pen={props.pen} />}
       {props.posing && body && <JointHandles arms={body.arms} armPose={props.posing.armPose} onPose={props.posing.onPose} />}
-      {live && cloth && rib && <LiveGarment link={live} cloth={cloth} rib={rib} pieceTextures={pieceTextures} onTap={props.isShaping ? props.onPick : undefined} looks={props.fabricLooks} isTightnessShown={props.fitMap !== null} isPinning={props.isPinning} flags={props.pieceFlags} />}
+      {live && cloth && rib && <LiveGarment link={live} cloth={cloth} rib={rib} pieceTextures={pieceTextures} onTap={props.isShaping ? props.onPick : undefined} looks={props.fabricLooks} isTightnessShown={props.fitMap !== null} isPinning={props.isPinning} flags={pieceFlags} />}
       {!live && garment && cloth && rib && (
         <GarmentModel hasTopstitch garment={garment} cloth={cloth} rib={rib} pieceTextures={pieceTextures} looks={props.fabricLooks} isInspecting={isDetail}
-          fitMap={props.fitMap} onRead={props.onRead} isExploded={props.isExploded} selectedPieces={props.selectedPieces} flags={props.pieceFlags} onPick={props.onPick} seamPick={props.seamPick} />
+          fitMap={props.fitMap} onRead={props.onRead} isExploded={props.isExploded} selectedPieces={props.selectedPieces} flags={pieceFlags} onPick={props.onPick} seamPick={props.seamPick} />
       )}
       {props.isShaping && body && <ShapeLayer3D spec={scene.spec} garment={garment} live={live} waistY={body.landmarks.waistY} />}
       <TapeTool tape={props.tape} />

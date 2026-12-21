@@ -1,4 +1,4 @@
-import { Check, Shuffle, Trash2 } from "lucide-react";
+import { Check, LoaderCircle, Shuffle, Trash2 } from "lucide-react";
 import { type CSSProperties, useState } from "react";
 import { useDictionary } from "@/lib/i18n/useDictionary";
 import type { ShapeKey } from "@/types/shaping";
@@ -14,7 +14,7 @@ const PLAIN = "flex h-9 flex-1 items-center justify-center gap-1.5 rounded-md bo
 const WIDE = "@2xl:top-(--level) @2xl:right-3 @2xl:w-60 @2xl:-translate-y-1/2", NARROW = "@max-2xl:left-1/2 @max-2xl:-translate-x-1/2";
 
 /** The small bar for what is being shaped: its name, longer and shorter, fuller and flatter, change it, remove it, done. */
-export default function ShapeBar() {
+export default function ShapeBar({ isSewing }: { /** The finer cloth is on its way: said here, so nobody waits for it. */ isSewing: boolean }) {
   const shape = useShape(), t = useDictionary().shaping;
   const [openFor, setOpenFor] = useState<string | null>(null);
   if (!shape?.target) return null;
@@ -27,6 +27,7 @@ export default function ShapeBar() {
         <h2 className="min-w-0 flex-1 truncate text-[14px] font-semibold">{name}{place && <span className="ml-1.5 text-[12px] font-normal text-ink-2">{place}</span>}</h2>
         <button type="button" onClick={() => shape.select(null)} className="flex h-8 items-center gap-1.5 rounded-md bg-accent px-2.5 text-[13px] font-semibold text-accent-ink transition hover:brightness-105"><Check className="size-4" aria-hidden />{t.done}</button>
       </header>
+      {isSewing && <p role="status" className="flex items-center gap-1.5 pl-1 text-[12px] leading-tight text-ink-2"><LoaderCircle className="size-3.5 shrink-0 animate-spin text-accent-strong" aria-hidden />{t.working}</p>}
       <div className="flex justify-around gap-2 @2xl:flex-col">
         {KEYS.map((key) => <ShapeStepper key={key} shapeKey={key} now={now} target={target} onPress={shape.press} />)}
       </div>

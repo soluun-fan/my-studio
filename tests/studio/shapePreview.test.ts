@@ -2,6 +2,7 @@ import { PerspectiveCamera } from "three";
 import { describe, expect, it } from "vitest";
 import { axisOnScreen } from "@/app/(main)/studio/_features/axisOnScreen";
 import { edgeRings } from "@/app/(main)/studio/_features/edgeRings";
+import { freeEdgeLines } from "@/app/(main)/studio/_features/freeEdgeLines";
 import { fullnessPerCm } from "@/app/(main)/studio/_features/fullnessPerCm";
 import { gripTravel } from "@/app/(main)/studio/_features/gripTravel";
 import { hemDrop } from "@/app/(main)/studio/_features/hemDrop";
@@ -9,6 +10,7 @@ import { PART_RECIPES } from "@/app/(main)/studio/_features/partRecipes";
 import { patchPanel } from "@/app/(main)/studio/_features/patchPanel";
 import { ringPointToward } from "@/app/(main)/studio/_features/ringPointToward";
 import { shapeGhosts } from "@/app/(main)/studio/_features/shapeGhosts";
+import { stalePartIds } from "@/app/(main)/studio/_features/stalePartIds";
 import { withRecipe } from "@/app/(main)/studio/_features/withRecipe";
 import { withShape } from "@/app/(main)/studio/_features/withShape";
 import { DEFAULT_SPEC } from "@/lib/constants";
@@ -38,6 +40,16 @@ describe("finding the garment's edges on its cloth", () => {
     expect(rings.waist?.[0].centre[1]).toBeCloseTo(1.1, 1);
     expect(rings.sleeveHem).toEqual([]);
   });
+  it("follows the hem's own cloth, not the side seams or the neckline, and stops where a part hides it", () => {
+    const along = (lines: Vec3[]) => { let sum = 0; for (let i = 0; i < lines.length; i += 2) sum += Math.hypot(...lines[i].map((value, axis) => value - lines[i + 1][axis])); return sum; };
+    const hem = freeEdgeLines("hem", PIECES, [], rings.hem!), parts = withRecipe(DEFAULT_SPEC, recipe("band"), "band").addedParts!;
+    for (const [, y] of hem) expect(y).toBeCloseTo(0.8, 2);
+    expect(along(hem)).toBeCloseTo(0.8, 1);
+    // A part hanging from the hem does not hide the hem itself, and has a free edge of its own.
+    const sewn = [...PIECES, panel("part-1" as ClothPieceId, 1, 0.8, 0.7), panel("part-1" as ClothPieceId, -1, 0.8, 0.7)].map((piece, i) => ({ ...piece, key: String(i) })), under = edgeRings(sewn, parts, 1.1);
+    expect(along(freeEdgeLines("hem", sewn, parts, under.hem!))).toBeCloseTo(0.8, 1);
+    for (const [, y] of freeEdgeLines("part-1", sewn, parts, under["part-1"]!)) expect(y).toBeCloseTo(0.7, 2);
+  });
   it("puts grips on the side facing the camera", () => {
     expect(ringPointToward(rings.hem!, [0, 0, 1])?.at[2]).toBeGreaterThan(0.1);
     expect(ringPointToward(rings.hem!, [1, 0, 0])?.at[0]).toBeGreaterThan(0.1);
@@ -47,6 +59,13 @@ describe("finding the garment's edges on its cloth", () => {
 describe("previewing what is not draped yet", () => {
   const edges = edgeRings(PIECES, [], 1.1), ghostsOf = (spec: typeof DEFAULT_SPEC) => shapeGhosts(spec, DEFAULT_SPEC, PIECES, edges);
   it("shows nothing while the cloth is as designed", () => expect(ghostsOf(DEFAULT_SPEC).sheets).toEqual([]));
+  it("takes the old cloth of a changed part, and of what hangs from it, off the screen", () => {
+    const two = [recipe("tier"), recipe("tier"), recipe("patch")].reduce((now, one) => withRecipe(now, one, one.id), DEFAULT_SPEC);
+    expect(stalePartIds(two, two)).toEqual([]);
+    expect(stalePartIds(withShape(two, { kind: "part", id: "part-2" }, "long", 30), two)).toEqual(["part-2"]);
+    expect(stalePartIds(withShape(two, { kind: "length" }, "long", 60), two)).toEqual(["part-1", "part-2"]);
+    expect(stalePartIds(DEFAULT_SPEC, two)).toEqual(["part-1", "part-2", "part-3"]);
+  });
   it("hangs a part its depth below the hem, and a tier below that", () => {
     const spec = [recipe("tier"), recipe("tier")].reduce((now, one) => withRecipe(now, one, one.id), DEFAULT_SPEC), { sheets, rings } = ghostsOf(spec);
     expect(sheets.map(({ id }) => id)).toEqual(["part-1", "part-2"]);

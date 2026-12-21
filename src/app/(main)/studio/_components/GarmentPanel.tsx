@@ -18,6 +18,7 @@ import { useStudioDrape } from "../_features/useStudioDrape";
 import { useGarmentCommands } from "../_features/useGarmentCommands";
 import { garmentSavers } from "../_features/garmentSavers";
 import { useTapeMeasure } from "../_features/useTapeMeasure"; import { useArrangement } from "../_features/useArrangement";
+import { viewerHint } from "../_features/viewerHint";
 import { useViewCapture } from "../_features/useViewCapture";
 import { usePen3D } from "../_features/usePen3D";
 import type { PenTarget } from "../_features/usePen3D";
@@ -95,9 +96,9 @@ export default function GarmentPanel({ spec: design, dye, material, mannequin, l
     explode: { isOn: selection.isExploded, toggle: selection.toggleExploded },
     outputs: savers && { picture: capture.ask, turntable: capture.film, isFilming: capture.isFilming, ...savers },
   });
-  const settledText = isPosing ? t.toolbar.poseHint : isPinning ? t.studio.viewer.pinHint : live.isManual ? t.studio.viewer.liveHint : free.isFinal ? t.studio.viewer.liveFree : t.studio.viewer.liveRefining;
-  const liveText = live.phase === null ? t.studio.viewer.liveStarting : live.phase === "sewing" ? t.studio.viewer.liveSewing : settledText;
-  const stillText = isDetail ? `${t.studio.material.names[material]} · ${t.studio.viewer.detailHint}` : tape.isOn ? t.toolbar.tapeHint : arrange.isOn ? t.arrangement.hint : isPosing ? t.toolbar.poseHint : undefined;
+  // The server is sewing the finer cloth: a minute in which the live cloth and the previews go on taking changes.
+  const isSewing = isFitting && !live.isManual && picking.canShape;
+  const hint = viewerHint(t, { live, isFree: free.isFinal, isPosing, isPinning, isTaping: tape.isOn, isArranging: arrange.isOn, detail: isDetail ? t.studio.material.names[material] : null, isSewing, isPicked: picking.isPicked });
 
   return (
     <section aria-label={t.studio.viewer.stageLabel} aria-busy={isFitting} className="studio-stage flex min-h-[60vh] min-w-0 flex-1 flex-col max-md:min-h-0 lg:min-h-0">
@@ -130,7 +131,7 @@ export default function GarmentPanel({ spec: design, dye, material, mannequin, l
           }}
         />
       </PieceGraphicsContext></div>
-      <ViewerNotices hint={live.isOn ? liveText : stillText}>
+      <ViewerNotices hint={hint} isWorking={isSewing && live.isOn}>
         {!isDetail && selection.selectedPiece && <p className="rounded-full bg-accent px-3 py-1 text-[13px] font-semibold text-accent-ink">
           {t.studio.viewer.selected} {pieceLabel({ id: selection.selectedPiece, name: spec.freePieces?.find(({ id }) => id === selection.selectedPiece)?.name }, t.pattern.pieces)}</p>}
         {live.hasFailed && <p role="alert" className="rounded-full border border-line bg-surface/90 px-3 py-1 text-[13px] text-bad">{t.studio.viewer.liveFailed}</p>}
@@ -140,7 +141,7 @@ export default function GarmentPanel({ spec: design, dye, material, mannequin, l
       {isTop && !live.isManual && <UnderGarmentPicker value={underKind} onChange={setUnderKind} />}
       {pen.isOn && <PenPanel pen={pen} />}{mover.isOn && <PieceMovePanel hasPiece={mover.hasPiece} isMoved={mover.isMoved} step={mover.step} onNudge={mover.nudge} onReset={mover.reset} />}
       {still.isOpen && <StillDialog isRendering={still.asked !== null} hasFailed={still.hasFailed} onRender={still.render} onClose={still.close} />}
-      {!isDetail && <ShapeBar />}
+      {!isDetail && <ShapeBar isSewing={isSewing} />}
       <FitMapPicker map={fitMap} reading={reading} isLive={live.isOn} onChange={setFitMap} />
       <EaseWindow spec={spec} mannequin={mannequin} garment={garment} body={scene.body} />{saved && <div className="contents md:hidden"><GarmentDownloads garment={saved} dye={dye} name={name} hasFailed={capture.hasFailed} isFilming={capture.isFilming} isLow={isTop} onPicture={capture.ask} onFilm={capture.film} onObj={() => savers?.obj()} /></div>}
       </div>
