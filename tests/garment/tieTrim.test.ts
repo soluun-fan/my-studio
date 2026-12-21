@@ -15,10 +15,10 @@ const HEM = { piece: "front" as const, index: front.outline.findIndex((segment) 
 const SPEC = withTie(DEFAULT_SPEC, pattern, HEM, { x: pattern.width + 5, y: 0 }, "Tie 1")!;
 
 describe("a tie sewn to an edge", () => {
-  it("adds one finished strip and one seam from its top to the edge's middle; refuses an edge that isn't there", () => {
+  it("adds one strip, cut with the seam allowance, and one seam from its top to the edge's middle; refuses an edge that isn't there", () => {
     expect(HEM.index).toBeGreaterThanOrEqual(0);
     expect(SPEC.freePieces).toHaveLength(1);
-    expect(SPEC.freePieces![0]).toMatchObject({ id: "free-1", allowance: 0, name: "Tie 1" });
+    expect(SPEC.freePieces![0]).toMatchObject({ id: "free-1", allowance: DEFAULT_SPEC.style.seamAllowance, name: "Tie 1", trim: { kind: "tie" } });
     const seam = SPEC.seams!.added[0];
     expect(seam.a[0]).toMatchObject({ piece: "front", from: { segment: HEM.index }, to: { segment: HEM.index } });
     expect(seam.a[0].from.at).toBeLessThan(0.5);

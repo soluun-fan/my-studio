@@ -121,6 +121,8 @@ export type YardageEstimate = {
   lengthCm: number;
   yards: number;
   meters: number;
+  /** What else to buy for the trims added (D-64): straps, elastic, zips; absent = nothing. */
+  alsoNeeded?: import("./trimNotion").TrimNotion[];
 };
 
 export type PresetSlug = "relaxed-crew-tee" | "slim-v-neck" | "oversized-long-sleeve";

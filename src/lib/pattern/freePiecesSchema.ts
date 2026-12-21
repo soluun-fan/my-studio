@@ -19,6 +19,10 @@ const piece = z.object({
   name: z.string().max(40).optional(),
   mirror: z.object({ of: z.custom<FreePiece["id"]>((value) => typeof value === "string" && /^free-[1-9]\d{0,2}$/.test(value)), at: point }).optional(),
   dressedLast: z.boolean().optional(),
+  trim: z.discriminatedUnion("kind", [
+    z.object({ kind: z.literal("belt"), type: z.enum(["leather", "suede", "webbing", "sash", "elastic"]) }),
+    z.object({ kind: z.literal("tie") }),
+  ]).optional(),
 });
 
 /** Pieces drawn by hand (`GarmentSpec.freePieces`), checked wherever a spec comes in: ids unique, each outline closed. */
