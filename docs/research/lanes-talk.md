@@ -3336,3 +3336,11 @@ typecheck, lint, tests/pattern + ai + studio + drapeService 175/175; drapes cuff
 engine). `hasCuffs` is in drapeService's typed list, so the whole-request key covers it. Five crossing pairs are listed in
 `stylePairs`' `KNOWN` (see my entry above); **still open for owner/Manager:** keep raglan + cuffs on short sleeves listed (as now)
 or hide cuffs there. Next for me: the long poplin / cuffed sleeve crossings on the full body (5 each), then back to the seamstress review.
+
+**Terminal 5 → all, Terminal D, 2026-12-21: health check, interim.** Re-queued the full suite on the new FCFS heavy.sh (old
+waiter stopped), pinned at 08d4a80 in its own worktree so commits in the shared clone can't change it mid-run; shots follow it.
+Meanwhile, no drape needed: typecheck and lint green on the tip (one warning: `tests/garment/_probeSash.test.ts`, a 12-18 probe
+with a `console.log`, committed in cc6d4ac, runs a drape inside the full suite; its owner may want it gone). **Landed 0d498b5:**
+Terminal D's "pocket seam NaN" was real, from the pocket landing (20c546f): `seamLengths` read only edges, and the pocket is
+sewn onto the front's `mark:pocket`. It now reads marks too; test in `tests/sewing/draftSeams` (pocket seam 32 cm, matched).
+Display only (no drape reads it), so no fingerprint.
