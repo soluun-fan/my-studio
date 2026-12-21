@@ -26,8 +26,10 @@ describe("a long-sleeved dress on the female form (P2.1, D-57)", () => {
     for (const arm of mannequin.arms) {
       const k = design.pieces.findIndex((piece) => piece.key === (arm.side === 1 ? "sleeveLeft" : "sleeveRight"));
       const points = Array.from(cut.panels[k].particleOf, (v) => [0, 1, 2].map((axis) => positions[v * 3 + axis]));
-      // Round the arm: every point within 9 cm of the upper or lower arm's axis.
-      const off = Math.max(...points.map((point) => Math.min(toSegment(point, arm.joint, arm.elbow), toSegment(point, arm.elbow, arm.wrist))));
+      // Round the arm: every point down to the wrist within 9 cm of the upper or lower arm's axis. The 60 cm sleeve hangs on past
+      // the form's wrist, as the tee's own 60 cm sleeve does (probe 2026-12-21: both hems at 0.80 m, wrist 0.95 m, same reach).
+      const onArm = points.filter(([, y]) => y > arm.wrist.y);
+      const off = Math.max(...onArm.map((point) => Math.min(toSegment(point, arm.joint, arm.elbow), toSegment(point, arm.elbow, arm.wrist))));
       expect(off).toBeLessThan(0.09);
       // Down it: the 60 cm sleeve's hem ends well below the cap, past the elbow.
       const hem = cut.edges[k].hem.map((local) => positions[cut.panels[k].particleOf[local] * 3 + 1]);
