@@ -80,10 +80,25 @@ describe("E3 fit from the garment's width (calibrated on the Natural renders)", 
 
   it("measures the waist width over the shoulders' and reads slim, regular and oversized", () => {
     const ratio = (half: number) => maskFitWidth(wide(half), pose)!;
-    expect(ratio(40)).toBeCloseTo(1, 1);
-    expect(fitFromWidth("tee", ratio(34))).toBe("slim");
-    expect(fitFromWidth("tee", ratio(40))).toBe("regular");
-    expect(fitFromWidth("tee", ratio(60))).toBe("oversized");
+    expect(ratio(26)).toBeCloseTo(0.65, 1);
+    expect(fitFromWidth("tee", ratio(26))).toBe("slim");
+  });
+
+  it("lets the reader choose only between the two fits the width allows", () => {
+    expect(fitFromWidth("tee", 0.8, "oversized")).toBe("slim");
+    expect(fitFromWidth("tee", 0.93, "slim")).toBe("slim");
+    expect(fitFromWidth("tee", 0.93, "oversized")).toBe("regular");
+    expect(fitFromWidth("tee", 1.02, "oversized")).toBe("oversized");
+    expect(fitFromWidth("tee", 1.02, "slim")).toBe("regular");
+    expect(fitFromWidth("tee", 1.3, "slim")).toBe("oversized");
+  });
+
+  it("does not count sleeves: hands on the hips, or arms hanging in wide sleeves", () => {
+    const akimbo = { ...pose, elbowL: point(175, 140), elbowR: point(25, 140), wristL: point(135, 195), wristR: point(65, 195) };
+    const sleeved = maskOf((x, y) => y >= 70 && y < 300 && Math.abs(x - 100) <= 75);
+    expect(maskFitWidth(wide(75), { ...pose, wristL: point(140, 81), wristR: point(60, 81), elbowL: point(140, 82), elbowR: point(60, 82) })!).toBeGreaterThan(1.7);
+    expect(maskFitWidth(sleeved, akimbo)!).toBeLessThan(1.7);
+    expect(maskFitWidth(sleeved, pose)!).toBeLessThan(1);
   });
 
   it("leaves skirts, trousers and a bare torso to the AI", () => {

@@ -60,7 +60,7 @@ async function readPicture(picture: Blob, signal: AbortSignal): Promise<PhotoToS
   // Until the studio's dress has sleeves, a dress's measured sleeve is only used to tell it from a top.
   const measured = seen && (kind === "dress" ? { ...seen, sleeveAt: null } : seen);
   // The garment's width on the body (clothes mask) settles the fit when the person faces the camera; else the AI's reading stays.
-  const fit = measured && (!measured.quality || measured.quality.startsWith("hem_")) ? fitFromWidth(kind, scan.fitWidth ?? null) : null;
+  const fit = measured && (!measured.quality || measured.quality.startsWith("hem_")) ? fitFromWidth(kind, scan.fitWidth ?? null, reading.fit.value) : null;
   const spec = fit ? { ...read, style: { ...read.style, fit } } : read;
   const measures = measured && { ...measured, fit };
   const guides = found && scan && measures ? photoGuides(found, hemY, measures.sleeveAt) : null;
