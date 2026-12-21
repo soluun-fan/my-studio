@@ -23,6 +23,8 @@ const context = await browser.newContext({ viewport: { width: 1180, height: 860 
 await context.addCookies([{ name: "locale", value: "en", url: base }]);
 // A browser that has already answered "who is it for", so the first-visit dialog does not cover the studio.
 await context.addInitScript(() => window.localStorage.setItem("uran.studio.body.v1", JSON.stringify({ wearer: null })));
+// Pro mode (the full workspace with its tabs): /studio opens in the guided steps since 2026-12-17, which have no tabs.
+await context.addInitScript(() => window.localStorage.setItem("uran.studio.step.v1", JSON.stringify({ step: "style", isGuided: false })));
 const page = await context.newPage();
 await page.goto(`${base}/studio`);
 await page.getByRole("radio", { name: "3D", exact: true }).click();
