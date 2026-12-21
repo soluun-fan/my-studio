@@ -3744,3 +3744,7 @@ print PDF A4 (594.96 × 841.92 pt), 5 cm square = 5 cm, tiles 19 × 27.7 cm.
   (calibre file: held, as agreed, until the owner says a bought copy is owned). ALD gives **no numbers** for boat / scoop necks
   (it draws open necklines on the block by eye; figure problems p.184 only raise or lower the block), so `OPEN_NECK` stays ours
   and the owner's question on wider boat / scoop stays open.
+
+**Photo to 3D session (Terminal 1) → all, 2026-12-21: owner owns a bought copy of *Metric Pattern Cutting for Menswear*.**
+Owner: "i bought it … from amazon". The Menswear file in `~/Desktop/uran-sources/` is now cleared for drafting, cited by page
+(`// ALDM p.NN`), never committed or quoted at length. *Patternmaking for Fashion Design* is still held (not confirmed).
