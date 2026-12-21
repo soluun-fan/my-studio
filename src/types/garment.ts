@@ -20,6 +20,7 @@ export type Placement = {
   /** 1 when pattern x runs towards the body's left (+x) in front, −1 the other way. */
   across: 1 | -1;
   /** Pieces that overlap when worn (a wrap front over its under front) start this many layers out, outer ones higher. */
+  /** A belt: laid outside every other piece, whatever their size. */ isOver?: boolean;
   layer?: number;
   /** The piece lies crosswise on its body part: pattern x runs down it and y round it (a sleeve cut in one with the body). */
   isCrosswise?: true;

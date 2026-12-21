@@ -48,9 +48,14 @@ export function shellsFor({ pieces }: GarmentDesign, mannequin: Mannequin): Shel
     ? uprightShell(mannequin, range(trunk.map(({ y, bottom }) => y - bottom))[0], range(trunk.map(({ y, top }) => y - top))[1], around, AIR.trunk)
     : null;
   const shells = pieces.map((piece) => {
-    const { round, y } = piece.placement;
+    const { round, y, isOver } = piece.placement;
     const { width, top, bottom } = boundsOf(piece);
     if (round === "trunk") return trunkShell!;
+    // A belt tied over the garment is laid outside every piece round the trunk, stretched to meet its own end, and draws in from there.
+    if (round === "ring" && isOver && trunkShell) {
+      const radius = trunkShell.radius + (Math.max(...trunk.map(({ layer }) => layer)) + 1) * LAYER_GAP;
+      return { ...trunkShell, radius, stretch: (4 * trunkShell.straight + 2 * Math.PI * radius - APART) / width };
+    }
     if (round === "ring") return uprightShell(mannequin, y - Math.max(bottom, top + 0.02), y - top, width + APART, AIR.ring);
     const arm = mannequin.arms.find(({ side }) => side === (round === "armLeft" ? 1 : -1))!;
     // Pieces sharing an arm (front and back halves of a sleeve cut in one with the body) lie side by side round it.

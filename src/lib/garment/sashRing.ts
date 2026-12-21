@@ -25,7 +25,7 @@ export function sashRing(pattern: DraftedPattern, waistCm: number, bodices: Garm
       { name: "top", points: [corners[2], corners[3]] },
       { name: "start", points: [corners[0], corners[3]], isBackwards: true },
     ],
-    placement: { round: "ring", turn: Math.PI, at: { x: 0, y: 0 }, y: neckY - waistY - height / 2, across: -1 },
+    placement: { round: "ring", turn: Math.PI, at: { x: 0, y: 0 }, y: neckY - waistY - height / 2, across: -1, isOver: true },
     lines: [{ points: [...corners, corners[0]], isCut: false }],
   };
   return { pieces: [piece], seams: [{ a: ["sash", "start"], b: ["sash", "end"] }] };

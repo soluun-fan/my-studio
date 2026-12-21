@@ -60,7 +60,7 @@ function rub(p: Float64Array, q: Float64Array, i: number, bx: number, by: number
 export function stepDrape(state: DrapeState, form: ClothForm, dt: number) {
   const { positions: p, previous: q, moved, inverseMass: w, hinges } = state;
   // Smoothstep from the arranged lengths to the pattern's: no edge snaps, so nothing is flung or tangled.
-  const sewn = Math.min(1, state.elapsed / DRAPE_SEWING_SECONDS);
+  const sewn = Math.min(1, state.elapsed / (state.drawSeconds ?? DRAPE_SEWING_SECONDS));
   const toFlat = sewn * sewn * (3 - 2 * sewn);
   const count = w.length;
   state.chatter.last.set(p);

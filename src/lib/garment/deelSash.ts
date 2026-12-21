@@ -33,7 +33,7 @@ export function deelSash(side: Point[], waistY: number, waistCm: number, bodyWai
       { name: "top", points: [corners[2], corners[3]] },
       { name: "start", points: [corners[0], corners[3]], isBackwards: true },
     ],
-    placement: { round: "ring", turn: Math.PI, at: { x: 0, y: 0 }, y: bodyWaistY + height / 2, across: -1, layer: LAYER },
+    placement: { round: "ring", turn: Math.PI, at: { x: 0, y: 0 }, y: bodyWaistY + height / 2, across: -1, isOver: true },
     lines: [{ points: [...corners, corners[0]], isCut: false }],
   };
 }

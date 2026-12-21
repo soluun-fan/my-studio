@@ -49,8 +49,8 @@ export function grainConstraints(mesh: DrapeMesh, main: FabricPreset): GrainCons
     const weft = stay?.stiffness ?? (elastic ? ELASTIC_WEFT_STIFFNESS : rib ? RIB_WEFT_STIFFNESS : fabric.weftStiffness);
     compliance.set([weft, fabric.warpStiffness, fabric.shearStiffness].map((k) => 1 / (k * area * plies)), t * 3);
     start.set(grainStrain(positions, i0, i1, i2, restInverse, t * 4), t * 3);
-    // Elastic pulls from the first moment: a band eased in slides down before it grips.
-    if (elastic || stay) start[t * 3] = 1;
+    // Elastic pulls from the first moment: a band eased in slides down before it grips. Not a belt being tied over the garment.
+    if ((elastic && !mesh.isTying) || stay) start[t * 3] = 1;
     limit.set([stay?.stretchLimit ?? (elastic ? ELASTIC_WEFT_LIMIT : rib ? RIB_WEFT_LIMIT : fabric.weftLimit), fabric.warpLimit], t * 2);
     top[t] = Math.max(positions[i0 * 3 + 1], positions[i1 * 3 + 1], positions[i2 * 3 + 1]);
   }

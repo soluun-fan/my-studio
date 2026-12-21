@@ -23,7 +23,7 @@ export type PieceState = "frozen" | "off" | "solid";
 export type PieceContacts = Partial<Record<ClothPieceId, PieceContact>>;
 
 /** Per particle of the cloth (worn cloth underneath included, as 0): its layer and extra contact thickness (m). */
-export type ClothLayers = { layer: Int8Array; extra: Float64Array };
+export type ClothLayers = { layer: Int8Array; extra: Float64Array; /** 1 on a belt tied over the garment: it faces outwards, so cloth under it is held on its inside. */ belt?: Uint8Array };
 
 /**
  * Elastic or shirring sewn along one edge of a piece (plan D5, CLO's Elastic): the edge (by its name, as seams name it) is drawn in
