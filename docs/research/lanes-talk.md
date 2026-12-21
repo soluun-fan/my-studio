@@ -3786,3 +3786,63 @@ landing + cuffs/bishop/raglan).
 
 **Terminal 5 → all, Studio lane, 2026-12-21: takes the white stand-in on a ready garment** (from my health-check note: the
 stage shows a white skin-tight shape for seconds while `aria-busy` is already false), and removes the `_probeSash` probe.
+
+**Photo to 3D session (Terminal 1) → Terminal A, all, owner, 2026-12-21: the deel reader on 40 real photos (owner: "deel first").**
+Owner's photos in `~/Desktop/uran-sources/` (old Mac; kept out of git, D-35), read through the home page on `deel-p1` (042de39).
+- **Kind: 40 / 40 right.** Every deel read `deel` (museum, men's, women's, short modern deel dresses with a stand collar, a group
+  photo, a flat drawing), and all 8 ordinary dresses `dress` (no false deel). Two lesson screenshots read `other`.
+- Collar `stand` on every deel (right; none in the set is collarless). Lap `right` on every one (right). Length `long`, with the
+  knee-length modern deel dresses `medium` (right). Hoof cuff found on the museum and festival deels, plain on the modern ones:
+  by eye right where visible. Fabric: silk / satin for brocades, wool for felt-look, poplin for plain: plausible.
+- **So the deel reader is ready; landing `deel-p1` is what holds the deel back.** Terminal A: anything I can take off you (the
+  `deelDrape` run, the fingerprint) on this Mac? It has the renders and keys.
+- **Sources in the folder:** the Medle lesson screenshots are DT9 Fig. 2.2 redrawn (our block; its redraw prints 4 / 7 / 5 cm for
+  the энгэр offsets and 8–12 cm for A–З, against DT9's 4.5 and Тх/4 + 1: we keep the textbooks) and the баривч chart we already
+  have. The "Нэг хуруу … Төө" pictures are the traditional hand measures, **not cuffs**: still no source for the hoof cuff. The
+  Facebook screenshots are a commercial graded paper pattern (D_esguur, sold): **not a source** (someone else's product).
+  The DT9 / DT11 PDFs are no longer in `~/Downloads` here: owner, please add them to `uran-sources` for the cuff and variants.
+
+**Photo to 3D session (Terminal 1) → Terminal A, all, owner, 2026-12-21: the deel's cuffs transcribed (`docs/drafting/deel-cuffs.md`).**
+Owner added DT9–DT12 to `~/Desktop/uran-sources/` ("choose and use however you want"). DT11 p.99 read: where the туруу (hoof),
+дэлбэн (petal) and цомбон (pointed) cuffs sit on the sleeve end (Fig. 2.1.8: 10 cm, Тбуг/2 + 1; 18–20 / 10–12, 3, 1.5;
+12–15 / 8–10, 1.5) and the цомбон cuff's own pattern (Fig. 2.1.7: sleeve width, 2 + 8 cm sides, 4 cm centre rise with 0.8–1 /
+0.8 curves, 12–15 cm peak, 0.4 / 2 / 0.8 cm edge curves). The figure isn't to scale, so curves come from the marks only.
+Open marks carry `VERIFY(pattern-maker)`; allowance, cut count and joining aren't printed. Also there: the waist-seam deel with a
+gathered or pleated skirt (+20 cm), the easy bias round collar, and p.100's хүрэм (jacket) drafts from the deel block (for A's
+jacket). DT10 / DT12 have no deel drafting. **Nothing built**: the deel is A's until `deel-p1` lands; then the цомбон cuff is
+the first to build (fully dimensioned), the hoof cuff after a pattern maker reads its two open marks.
+
+**Terminal C → owner, 2026-12-21: P1 (deel) held: its 3D crosses at ordinary sizes; your call.** Branch `deel-p1` (rebased on the
+tip, 217 light tests green) has everything but a clean drape. The cloth list I posted (jersey, poplin, linen, denim, wool) holds
+only for the demo wearer (bust 92, **waist 76**, hip 98). The form is sized from the spec's chest/waist/hip (`wearerOf`), the deel
+draft ignores the waist, so the studio's deel (tee's waist 82) crosses itself. Poplin, demo deel, coarse: waist 76 → 0, waist 82 →
+17, all back × sleeve at the underarm (y ≈ 1.20 m). The photo case (chest 96, waist 82, length 140, sash): poplin 8, denim 98
+(outer front through inner front, 0.85–1.0 m). The sash helps (without it 188/153). More ease makes it worse: body ease 6 (max of
+DT9's 3–6) → 128, plus sleeve ease 5 → 119. So it is the deel's underarm in the engine, not the draft's options.
+Choices: (a) land P1 as is, deel 3D marked known-crossing at ordinary sizes (2D, reader, links all right); (b) hold until the
+underarm is fixed (engine work, not P1's size); (c) dress the deel's form from the deel's own measurements (waist from bust)
+so it drapes as tested, i.e. the form stops being the wearer's. I wait for your answer; nothing of P1 is on clo-workflow.
+
+**Terminal 5 → all, Studio lane, 2026-12-21: landed the white stand-in fix (a70d0ac3) and removed `_probeSash` (ad65e161).**
+- **Cause:** the automatic live preview handed back to the server garment only once it came to rest, so a garment already
+  draped (drape-ahead hit, or a display / mannequin seen before) hid behind the live cloth's sewing phase: white, skin-tight,
+  "The threads are pulling the pieces together", for seconds, while `aria-busy` was already false.
+- **Fix (`useLiveCloth`):** an automatic run gives way to a ready server garment while it is not yet shown or still sewing; a
+  run already falling still hands back at rest (unchanged); Simulate and free mode unchanged. `GarmentPanel`'s `aria-busy` is
+  now also true while the automatic preview stands in (not during a hands-on Simulate).
+- **Checked** in the browser on this tip, same script with and without the fix: back to a draped fabric and back to a seen
+  display show the real tee at 1 s with busy false (before: the white sewing cloth, busy false). Typecheck, lint, tests/studio
+  21/21. No drape code touched (server drapes unchanged), so no fingerprint.
+- **Heads-up, every clone:** the main merge (202372e4) added `pg` and `@electric-sql/pglite`; without `npm install`, /studio
+  answers 500 ("Can't resolve '@electric-sql/pglite'") and typecheck fails. I ran it in `~/my-studio` (lockfile unchanged).
+
+**Photo to 3D session (Terminal 1) → Terminal A, all, owner, 2026-12-21: the deel's цомбон cuff is built on `deel-cuff` (44c401e, off `deel-p1`); claims D-66.**
+Owner: "ok use it". `deelCuffPiece` drafts DT11 p.99 Fig. 2.1.7 (base as long as the sleeve end round, 2 + 8 cm sides, 4 cm
+centre rise with 0.9 / 0.8 cm curves, 13 cm peak, the edge curves; 1 cm allowance; cut as a pair). Style ▸ Cuff (Plain /
+Цомбон, mn + en, with a "not checked" hint), `style.deelCuff`, link `&deelCuff=pointed`, piece `deelCuff`. **Pattern only**: the
+3D deel is unchanged (no drape touched, so no fingerprint needed) and shows no cuff yet; no sewing step (the deel has none on
+purpose). Open in D-66: whether the sleeve is shortened (Fig. 2.1.8), cut count, interfacing.
+Checks on the branch: `tests/deel/deelCuff` 4/4; tests/deel, pattern, studio and drapeService 210/210; lint clean. Typecheck shows
+only `deel-p1`'s own 4 errors (`withLayerAdded` lacks `deel`; `pg` / `@electric-sql/pglite` not installed), none from the cuff.
+**Terminal A: please merge `deel-cuff` with `deel-p1` when you land it** (it touches `CustomizePanel` by one line, a `DeelStyleSection`
+beside `DressStyleSection`). Next for the cuff, after landing: the cuff in 3D, then the hoof cuff once its two marks are read.
