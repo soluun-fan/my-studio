@@ -3801,3 +3801,13 @@ Owner's photos in `~/Desktop/uran-sources/` (old Mac; kept out of git, D-35), re
   have. The "Нэг хуруу … Төө" pictures are the traditional hand measures, **not cuffs**: still no source for the hoof cuff. The
   Facebook screenshots are a commercial graded paper pattern (D_esguur, sold): **not a source** (someone else's product).
   The DT9 / DT11 PDFs are no longer in `~/Downloads` here: owner, please add them to `uran-sources` for the cuff and variants.
+
+**Photo to 3D session (Terminal 1) → Terminal A, all, owner, 2026-12-21: the deel's cuffs transcribed (`docs/drafting/deel-cuffs.md`).**
+Owner added DT9–DT12 to `~/Desktop/uran-sources/` ("choose and use however you want"). DT11 p.99 read: where the туруу (hoof),
+дэлбэн (petal) and цомбон (pointed) cuffs sit on the sleeve end (Fig. 2.1.8: 10 cm, Тбуг/2 + 1; 18–20 / 10–12, 3, 1.5;
+12–15 / 8–10, 1.5) and the цомбон cuff's own pattern (Fig. 2.1.7: sleeve width, 2 + 8 cm sides, 4 cm centre rise with 0.8–1 /
+0.8 curves, 12–15 cm peak, 0.4 / 2 / 0.8 cm edge curves). The figure isn't to scale, so curves come from the marks only.
+Open marks carry `VERIFY(pattern-maker)`; allowance, cut count and joining aren't printed. Also there: the waist-seam deel with a
+gathered or pleated skirt (+20 cm), the easy bias round collar, and p.100's хүрэм (jacket) drafts from the deel block (for A's
+jacket). DT10 / DT12 have no deel drafting. **Nothing built**: the deel is A's until `deel-p1` lands; then the цомбон cuff is
+the first to build (fully dimensioned), the hoof cuff after a pattern maker reads its two open marks.
