@@ -13,9 +13,11 @@ const dressStyle = ({ neckline, skirtShape, details }: TeePhotoReading): Partial
 
 /**
  * The collar read (plan E1); a collar named only among the details opens as the polo (D-49). A zip seen on a tee is a quarter zip
- * (D-53), on a mandarin collar when no collar was read.
+ * (D-53), on a mandarin collar when no collar was read. A hood seen opens as the hood (D-58), sewn to the whole neckline: no placket
+ * or zip (a zip all the way down the front is not drafted).
  */
 const collarOf = ({ collar, details }: TeePhotoReading): Pick<StyleOptions, "collar" | "closure"> => {
+  if (details.includes("hood")) return { collar: "hood", closure: undefined };
   const read: Collar | undefined = collar.value !== "none" ? collar.value : details.includes("collar") ? "polo" : undefined;
   return details.includes("zip") ? { collar: read ?? "mandarin", closure: "zip" } : { collar: read, closure: undefined };
 };
