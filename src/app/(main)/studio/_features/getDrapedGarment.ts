@@ -1,5 +1,6 @@
 import { Worker } from "node:worker_threads";
 import { EVERYDAY_FABRICS } from "@/lib/cloth/everydayFabrics";
+import { stableJson } from "@/lib/format/stableJson";
 import { garmentKind } from "@/lib/pattern/garmentKind";
 import type { DrapeRequest } from "@/types/drape";
 import { DrapeWorkerPool } from "./DrapeWorkerPool";
@@ -23,13 +24,15 @@ let ahead = 0;
 const queued = () => [...orders].filter(([, order]) => !order.isStarted);
 
 /**
- * A dress form drapes the same with its body shown or hidden, so both share one garment; what is worn underneath makes another,
- * and so do outline points moved by hand.
+ * The whole request, so a field added to the spec or the request can never be left out (2026-12-20: the sleeve style and the
+ * hem were, and one garment was served another's drape). Left out on purpose: a dress form drapes the same with its body shown
+ * or hidden, graphics are display only, and lines drawn inside pieces count only when they fold.
  */
-const keyOf = ({ spec, fabric, tuning, pieceFabrics, pieceContacts, mannequin, construction, under, outfit, quality }: DrapeRequest) => {
-  const { measurements: m, style } = spec;
+const keyOf = ({ spec, mannequin, quality, ...rest }: DrapeRequest) => {
   const display = mannequin.kind === "form" && mannequin.display === "none" ? "shoulders" : mannequin.display;
-  return [garmentKind(spec), m.chest, m.waist, m.hip, m.length, m.sleeve, style.fit, style.neckline, style.skirt ?? "straight", Boolean(style.hasSash), style.seamAllowance, JSON.stringify(spec.pointMoves ?? null), JSON.stringify(spec.pieceScales ?? null), JSON.stringify(spec.outlineEdits ?? null), JSON.stringify(spec.freePieces ?? null), JSON.stringify(spec.seams ?? null), fabric, JSON.stringify(tuning ?? null), JSON.stringify(pieceFabrics ?? null), JSON.stringify(pieceContacts ?? null), JSON.stringify({ ...mannequin, display }), construction, JSON.stringify(under ?? null), JSON.stringify(outfit ?? null), quality ?? "normal"].join("|");
+  const internalLines = spec.internalLines?.filter((line) => line.use === "fold");
+  const garment = { ...spec, kind: garmentKind(spec), graphics: undefined, internalLines: internalLines?.length ? internalLines : undefined };
+  return stableJson({ ...rest, spec: garment, mannequin: { ...mannequin, display }, quality: quality ?? "normal" });
 };
 
 /** Starts the garments visitors wait for, newest choice first; garments draped ahead leave them a free worker and most of the machine. */

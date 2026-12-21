@@ -1,7 +1,7 @@
 /** The Object Browser's tabs and lists (plan A5). */
 export const browserText = {
   label: "Object Browser lists",
-  tabs: { garments: "Garments", fabrics: "Fabrics", pieces: "Pieces" },
+  tabs: { garments: "Garments", fabrics: "Fabrics", pieces: "Pieces", sewing: "Sewing" },
   rename: "Name of {name}",
   hide: "Hide {name} in 2D and 3D",
   show: "Show {name}",

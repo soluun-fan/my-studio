@@ -17,7 +17,8 @@ export function useMenuShortcuts(store: CommandStore) {
     const keys: Map<string, StudioCommandId> = studioShortcutKeys();
     const press = (event: KeyboardEvent) => {
       if (event.metaKey || event.ctrlKey || event.altKey || isTyping(event.target)) return;
-      const id = keys.get(event.key.toLowerCase());
+      // Shift+F runs its own command where there is one; otherwise Shift does not change a key.
+      const key = event.key.toLowerCase(), id = (event.shiftKey ? keys.get(`shift+${key}`) : undefined) ?? keys.get(key);
       if (id && store.run(id)) event.preventDefault();
     };
     window.addEventListener("keydown", press);

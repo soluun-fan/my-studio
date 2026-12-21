@@ -1,11 +1,15 @@
 import { z } from "zod";
+import { arrangementSchema } from "@/lib/garment/arrangementSchema";
+import { graphicsSchema } from "@/lib/graphics/graphicsSchema";
 import { FABRIC_PRINTS } from "@/lib/cloth/fabricPrints";
 import { COLOURWAYS_MAX, GARMENT_KINDS } from "@/lib/constants";
 import { styleSchema } from "@/lib/pattern/styleSchema";
 import { KIND_MEASUREMENT_FIELDS } from "@/lib/pattern/kindMeasurementFields";
+import { pieceParticlesSchema } from "@/lib/pattern/pieceParticlesSchema";
 import { pieceScalesSchema } from "@/lib/pattern/pieceScalesSchema";
 import { freePiecesSchema } from "@/lib/pattern/freePiecesSchema";
 import { seamEditsSchema } from "@/lib/sewing/seamEditsSchema";
+import { internalLinesSchema } from "@/lib/pattern/internalLinesSchema";
 import { outlineEditsSchema } from "@/lib/pattern/outlineEditsSchema";
 import { pointMovesSchema } from "@/lib/pattern/pointMovesSchema";
 import type { MeasurementKey } from "@/types/pattern";
@@ -40,9 +44,14 @@ export const savedDesignSchema = z.object({
     // Points moved by hand; a save whose moves no longer read opens as drafted.
     pointMoves: pointMovesSchema.optional().catch(undefined),
     pieceScales: pieceScalesSchema.optional().catch(undefined),
+    pieceParticles: pieceParticlesSchema.optional().catch(undefined),
     outlineEdits: outlineEditsSchema.optional().catch(undefined),
     freePieces: freePiecesSchema.optional().catch(undefined),
+    isDrawnOnly: z.boolean().optional().catch(undefined),
     seams: seamEditsSchema.optional().catch(undefined),
+    internalLines: internalLinesSchema.optional().catch(undefined),
+    arrangement: arrangementSchema.optional().catch(undefined),
+    graphics: graphicsSchema.optional().catch(undefined),
   }),
   ...dye,
   colourways: z.array(z.object(dye)).max(COLOURWAYS_MAX).default([]),

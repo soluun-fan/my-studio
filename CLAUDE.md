@@ -53,6 +53,8 @@ The engine has automated tests in `tests/drape`, `tests/garment` and `tests/clot
 - **Studio:** `StudioWorkspace` composes hooks under `studio/_features/`, the pattern canvas and garment viewer. UI is in `_components/`.
   Left column tabs (owner, 2026-12-18): Library, Style, Size, Avatar, Sewing. No Describe tab (a `?prompt=` link still opens its
   garment) and no garment picker on Style: the garment is chosen in the Library.
+  It opens guided (`useStudioStep`): four steps (Style, Size, Fabric, Print) in the header, one panel each (`StepPanel`),
+  no menus or window toolbars (`.guided`). "Pro mode" (`GuideToggle`) gives the full CLO-style workspace; both share every hook.
 - **3D pipeline:** `designGarment` → `cutGarment` → `arrangePieces` → `sewOnMannequin` → `clothOf` → `settleGarment` → `refineDrape` (10 mm) → `drapedParts`.
   Tee, dress, skirt and trousers share the same solver. External seams weld; internal dart stitches retain the folded intake.
 - **Stage 3:** `construction.ts` describes internal darts, signed folds and band stays; unequal seams match arc fractions.
@@ -65,7 +67,10 @@ The engine has automated tests in `tests/drape`, `tests/garment` and `tests/clot
   longer shown): cloth never meets it. The Avatar tab has no look or pose choice (owner, 2026-12-18); a saved pose still drapes
   and Reset puts it back to standing. The avatar has its own
   size and cm detail measurements (`MannequinSettings.girths`/`details`, `measureDetails`, Avatar tab, D-42), apart from the
-  garment's Size tab.
+  garment's Size tab. A new woman starts as a shop display mannequin (`DISPLAY_FIGURES`: 177 cm, 84/62/89, matte white
+  "shop" look, egg head, square steel stand from `standOf`, join lines from `mannequinSeams`). `evenBustShading` evens only
+  the drawn normals at the bust (the padded chest squeezes the model's nipple into a knot that shades as a point); the
+  surface cloth meets is unchanged. Never smooth the chest in `softenChest` for looks: it broke five drape checks.
 - **Server simulation:** `getDrapedGarment` → `DrapeWorkerPool` → `drapeWorker`; the browser receives finished and flat geometry.
   There is no separate-pieces view.
 - **Live cloth (Simulate button):** the same solver in a browser worker, coarser: `useLiveCloth` → `LiveClothLink` → `liveClothWorker` →

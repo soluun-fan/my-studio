@@ -24,6 +24,9 @@ import SaveStatus from "./SaveStatus";
 import StudioMoreMenu from "./StudioMoreMenu";
 import UndoRedoButtons from "./UndoRedoButtons";
 import ViewModeToggle from "./ViewModeToggle";
+import GuideToggle from "./GuideToggle";
+import StepBar from "./StepBar";
+import type { StudioGuide } from "../_features/useStudioStep";
 
 type StudioHeaderProps = {
   title: string;
@@ -40,6 +43,8 @@ type StudioHeaderProps = {
   onDownloadSvg: () => void;
   /** Left out when the garment has no tiled print: the print item is hidden. */
   onPrint?: () => void;
+  /** Guided: the four steps replace the menus; pro mode: the full menu bar. */
+  guide: StudioGuide;
 };
 
 /**
@@ -50,7 +55,7 @@ type StudioHeaderProps = {
 export default function StudioHeader(props: StudioHeaderProps) {
   const dictionary = useDictionary(), studio = dictionary.studio;
   const t = studio.header;
-  const { onPrint, layout, photo } = props;
+  const { onPrint, layout, photo, guide } = props;
   const [isSheetOpen, setIsSheetOpen] = useState(false);
   const states = useCommandStates();
   useRegisterCommands({ "help.shortcuts": { run: () => setIsSheetOpen(true), isEnabled: true } });
@@ -85,15 +90,18 @@ export default function StudioHeader(props: StudioHeaderProps) {
       <span className="contents max-md:hidden">
         <ToolButton label={dictionary.menus.commands["help.shortcuts"]} onClick={() => setIsSheetOpen(true)}><CircleHelp className="size-4" aria-hidden /></ToolButton>
       </span>
+      {guide.isGuided && <span className="contents max-md:hidden"><ViewModeToggle value={layout.viewMode} onChange={layout.setViewMode} hasSplit={false} /></span>}
+      <GuideToggle guide={guide} />
       <StudioMoreMenu viewMode={layout.viewMode} onViewMode={layout.setViewMode} isDark={props.isDark} onToggleTheme={props.onToggleTheme} onDownloadSvg={props.onDownloadSvg} onPrint={onPrint} />
       <LanguageSwitch locale={props.locale} />
-      <AccountButton label={dictionary.account.signIn} className="flex h-7 items-center rounded-md px-2.5 text-[12px] font-medium text-ink-2 transition hover:bg-surface-2 hover:text-ink" />
+      <AccountButton label={dictionary.account.signIn} className="flex h-7 items-center rounded-md border border-ink-2/60 px-2.5 text-[12px] font-semibold text-ink transition hover:border-ink hover:bg-surface-2" />
     </>
   );
 
   return (
     <>
-      <MenuBar brand={brand} menus={[]} label={studio.a11y.menu} center={center} right={right} />
+      <MenuBar brand={brand} menus={[]} label={studio.a11y.menu} center={guide.isGuided ? <span className="contents max-md:hidden"><StepBar guide={guide} /></span> : center} right={right} />
+      {guide.isGuided && <div className="flex justify-center border-b border-line bg-app px-2 py-1.5 md:hidden"><StepBar guide={guide} /></div>}
       {isSheetOpen && <ShortcutSheet states={states} onClose={() => setIsSheetOpen(false)} />}
     </>
   );

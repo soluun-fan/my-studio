@@ -10,7 +10,8 @@ type SewingLayerProps = {
   pattern: DraftedPattern; layout: PieceLayout; scale: number; seams: readonly Seam[];
   /** The sewing tool in use: its edges can be clicked, and what is clicked so far is drawn. None: the seams are only shown. */
   tool: {
-    first: SeamSide | null; clicks: { piece: ClothPieceId; at: OutlineAt[] } | null; onPick: (piece: ClothPieceId, at: OutlineAt) => void;
+    /** The sides of a half-made seam (several when sewn M:N), drawn dashed. */
+    pending: SeamSide[]; clicks: { piece: ClothPieceId; at: OutlineAt[] } | null; onPick: (piece: ClothPieceId, at: OutlineAt, isAdding: boolean) => void;
     /** A sewn seam clicked on (C3), drawn thicker; null when none is. */
     selected: string | null; onSelect: (id: string) => void;
   } | null;
@@ -33,7 +34,7 @@ const frameOf = (piece: PatternPiece, layout: PieceLayout) =>
 export default function SewingLayer({ pattern, layout, scale, seams, tool }: SewingLayerProps) {
   const byId = new Map(pattern.pieces.map((piece) => [piece.id, piece]));
   const sides = seams.flatMap((seam, k) => [...seam.a, ...seam.b].map((side) => ({ side, colour: COLOURS[k % COLOURS.length], isPending: false, id: seam.id as string | null })));
-  if (tool?.first) sides.push({ side: tool.first, colour: "var(--accent)", isPending: true, id: null });
+  for (const side of tool?.pending ?? []) sides.push({ side, colour: "var(--accent)", isPending: true, id: null });
   return (
     <g data-ui="true">
       {tool && pattern.pieces.map((piece) => (
@@ -41,14 +42,14 @@ export default function SewingLayer({ pattern, layout, scale, seams, tool }: Sew
           {piece.outline.map((segment, index) => {
             const from = index === 0 ? piece.start : piece.outline[index - 1].to;
             return (
-              <path key={index} d={pathOf(segmentPolyline(from, segment))} fill="none" stroke="transparent" strokeWidth={GRAB_PX / scale}
+              <path key={index} d={pathOf(segmentPolyline(from, segment))} fill="none" stroke="transparent" strokeWidth={GRAB_PX / scale} data-sew-piece={piece.id} data-sew-edge={index}
                 className="cursor-crosshair hover:[stroke:var(--accent)] hover:[stroke-opacity:0.35]"
                 onPointerDown={(event) => {
                   const frame = event.currentTarget.getScreenCTM();
                   if (!frame || event.button !== 0) return;
                   event.stopPropagation();
                   const local = new DOMPoint(event.clientX, event.clientY).matrixTransform(frame.inverse());
-                  tool.onPick(piece.id, nearestOnOutline(piece.start, piece.outline, { x: local.x, y: local.y }, [index]));
+                  tool.onPick(piece.id, nearestOnOutline(piece.start, piece.outline, { x: local.x, y: local.y }, [index]), event.shiftKey);
                 }} />
             );
           })}

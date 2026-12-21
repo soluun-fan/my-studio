@@ -17,8 +17,8 @@ import FabricSwatch from "./FabricSwatch";
 import PieceFabricSection from "./PieceFabricSection";
 
 type PropertyEditorProps = {
-  /** The Object Browser's other lists (A5): the garments worn (outfit), the pattern pieces. */
-  browser?: { garments: ReactNode; pieces: ReactNode };
+  /** The Object Browser's other lists (A5): the garments worn (outfit), the pattern pieces, the sewing. */
+  browser?: { garments: ReactNode; pieces: ReactNode; sewing?: ReactNode };
   /** What is selected and its properties (A6), at the top of the Property Editor. */
   selection?: ReactNode;
   material: FabricId; dye: FabricDye; tuning?: FabricTuning;
@@ -38,7 +38,7 @@ const PROPERTIES = Object.keys(FABRIC_TUNING_RANGES) as (keyof FabricPhysics)[];
  */
 export default function PropertyEditor({ browser, selection, material, dye, tuning, onMaterial, onProperty, onReset, pieces }: PropertyEditorProps) {
   const t = useDictionary(), p = t.properties;
-  const others = Object.entries(pieces.fabrics ?? {}).reduce<Partial<Record<FabricId, PieceId[]>>>((used, [piece, id]) => ({ ...used, [id]: [...(used[id] ?? []), piece as PieceId] }), {});
+  const others = Object.entries(pieces.fabrics ?? {}).reduce<Partial<Record<FabricId, ClothPieceId[]>>>((used, [piece, id]) => (id ? { ...used, [id]: [...(used[id] ?? []), piece as ClothPieceId] } : used), {});
   const preset = FABRIC_PRESETS[material];
   const { selected } = pieces, drafted = selected && !isFreePieceId(selected) ? selected : null;
   const fabrics = (
@@ -48,11 +48,11 @@ export default function PropertyEditor({ browser, selection, material, dye, tuni
         <span className="flex-1 truncate">{t.studio.material.names[material]}</span>
         {tuning && <span className="text-[11px] text-accent-strong">{p.tuned}</span>}
       </li>
-      {(Object.entries(others) as [FabricId, PieceId[]][]).map(([id, used]) => (
+      {(Object.entries(others) as [FabricId, ClothPieceId[]][]).map(([id, used]) => (
         <li key={id} className="flex items-center gap-2 px-2 py-1.5 text-ink">
           <FabricSwatch weave={FABRIC_PRESETS[id].weave} dye={{ ...dye, hex: pieces.colours[id] ?? dye.hex }} />
           <span className="flex-1 truncate">{t.studio.material.names[id]}</span>
-          <span className="truncate text-[11px] text-ink-3">{p.usedBy} {used.map((piece) => t.pattern.pieces[piece]).join(", ")}</span>
+          <span className="truncate text-[11px] text-ink-3">{p.usedBy} {used.map((piece) => (isFreePieceId(piece) ? piece : t.pattern.pieces[piece])).join(", ")}</span>
         </li>
       ))}
       <li className="flex items-center gap-2 px-2 py-1.5 text-ink-3">
@@ -65,6 +65,7 @@ export default function PropertyEditor({ browser, selection, material, dye, tuni
   const tabs = [
     { id: "garments", label: b.tabs.garments, content: browser?.garments ?? null }, { id: "fabrics", label: b.tabs.fabrics, content: fabrics },
     { id: "pieces", label: b.tabs.pieces, content: browser?.pieces ?? null },
+    ...(browser?.sewing ? [{ id: "sewing", label: b.tabs.sewing, content: browser.sewing }] : []),
   ];
   return (
     <aside aria-label={p.label} className="flex min-h-0 flex-col overflow-y-auto border-l border-line bg-surface">
@@ -72,22 +73,26 @@ export default function PropertyEditor({ browser, selection, material, dye, tuni
         <div className="-mx-3 -mb-3"><ObjectBrowserTabs tabs={tabs} label={b.label} /></div>
       </PanelSection>
       {selection}
-      {drafted && <PieceFabricSection piece={drafted} material={material} fabric={pieces.fabrics?.[drafted]} onFabric={(fabric) => pieces.onFabric(drafted, fabric)} />}
+      {drafted && <PieceFabricSection label={t.pattern.pieces[drafted]} material={material} fabric={pieces.fabrics?.[drafted]} onFabric={(fabric) => pieces.onFabric(drafted, fabric)} />}
       <PanelSection title={p.editor}>
         <div className="space-y-4">
           <div className="space-y-1">
             <p className="text-[11px] text-ink-3">{p.preset}</p>
             <FabricLibrary value={material} dye={dye} onChange={onMaterial} />
           </div>
+        </div>
+      </PanelSection>
+      {/* The fabric's physics, contact and render look: for those who tune cloth, folded away until asked for. */}
+      <PanelSection title={p.advanced} meta={tuning ? p.tuned : undefined} defaultOpen={false}>
+        <div className="space-y-4">
           <div className="space-y-3">
             <div className="flex items-center justify-between">
-              <p className="text-[11px] font-semibold tracking-[0.08em] text-ink-2 uppercase">{p.physics}</p>
+              <p className="text-[11px] font-semibold tracking-[0.08em] text-ink-2 uppercase" title={p.hint}>{p.physics}</p>
               {tuning && <button type="button" onClick={onReset} className="text-[12px] text-accent-strong hover:underline">{p.reset}</button>}
             </div>
             {PROPERTIES.map((key) => (
               <FabricPropertySlider key={key} property={key} label={p.names[key]} value={tuning?.[key] ?? preset[key]} isEdited={tuning?.[key] !== undefined} onChange={(value) => onProperty(key, value)} />
             ))}
-            <p className="text-[11px] leading-relaxed text-ink-3">{p.hint}</p>
           </div>
           <FabricContactSection preset={preset} tuning={tuning} onChange={onProperty} />
         </div>

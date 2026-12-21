@@ -2,7 +2,7 @@ import type { SelfContact } from "./contact";
 import type { ClothLayers, PieceContacts } from "./layers";
 import type { FabricId, FabricPreset, FabricTuning } from "./fabric";
 import type { GarmentPart, MannequinSettings } from "./garment3d";
-import type { GarmentSpec, PieceId } from "./pattern";
+import type { GarmentSpec } from "./pattern";
 import type { ClothTrim } from "./trim";
 import type { BandStay, InternalMesh, MeshFold, StayLengths } from "./construction";
 
@@ -12,13 +12,13 @@ export type UnderKind = "pants" | "skirt";
 
 /** `under`: a garment worn underneath (trousers under a tee), draped first on the same body; this one goes on over it. */
 /** A fabric for some pieces other than the garment's own, as CLO assigns a fabric to each pattern piece. */
-export type PieceFabrics = Partial<Record<PieceId, FabricId>>;
+export type PieceFabrics = Partial<Record<import("./freePiece").ClothPieceId, FabricId>>;
 
 /** The garment's fabric (tuned or not) and, where they differ, its pieces'. */
-export type GarmentFabrics = { main: FabricPreset; pieces?: PieceFabrics; /** Layers and extra contact thickness per piece (D3). */ contacts?: PieceContacts };
+export type GarmentFabrics = { main: FabricPreset; pieces?: PieceFabrics; /** Layers and extra contact thickness per piece (D3). */ contacts?: PieceContacts; /** Buttons and other trims that hold (G1). */ trims?: import("./drapeTrims").DrapeTrims };
 
 /** `tuning`: the fabric's own physical properties, set in the Property Editor; `pieceFabrics`: pieces cut from another fabric. */
-export type DrapeRequest = { spec: GarmentSpec; fabric: FabricId; tuning?: FabricTuning; pieceFabrics?: PieceFabrics; pieceContacts?: PieceContacts; mannequin: MannequinSettings; construction?: "ruffle"; under?: { spec: GarmentSpec; fabric: FabricId }; /** Garments worn underneath, innermost first (D12). */ outfit?: import("./outfit").OutfitGarment[]; /** D1, absent = normal. */ quality?: import("./quality").SimulationQuality };
+export type DrapeRequest = { spec: GarmentSpec; fabric: FabricId; tuning?: FabricTuning; pieceFabrics?: PieceFabrics; pieceContacts?: PieceContacts; mannequin: MannequinSettings; construction?: "ruffle"; under?: { spec: GarmentSpec; fabric: FabricId }; /** Garments worn underneath, innermost first (D12). */ outfit?: import("./outfit").OutfitGarment[]; /** D1, absent = normal. */ quality?: import("./quality").SimulationQuality; /** G1 / G2. */ trims?: import("./drapeTrims").DrapeTrims };
 
 /** A draped piece as sent to the browser: plain number lists (x, y, z in metres; uv in metres of fabric). */
 export type DrapedPart = Pick<GarmentPart, "key" | "pieceId" | "finish" | "offset"> & {
@@ -42,7 +42,7 @@ export type DrapedPart = Pick<GarmentPart, "key" | "pieceId" | "finish" | "offse
 export type ClothFit = { stretch: number[]; limit: number[]; pressure: number[]; /** Largest stretch any way (H1). */ strain: number[]; /** Largest membrane tension, N/m (H1). */ stress: number[] };
 
 /** `under`: the pieces of the garment worn underneath, draped first. */
-export type DrapedGarment = { parts: DrapedPart[]; under?: DrapedPart[]; /** Each outfit garment worn underneath, innermost first (D12). */ outfit?: DrapedPart[][] };
+export type DrapedGarment = { parts: DrapedPart[]; under?: DrapedPart[]; /** Each outfit garment worn underneath, innermost first (D12). */ outfit?: DrapedPart[][]; /** C3, a few per seam. */ threads?: import("./drapedThread").DrapedThread[] };
 
 /**
  * A garment ready to drape: particles (one per mesh point, welded across seams), triangles over them, and the flat
@@ -133,7 +133,7 @@ export type DrapeState = {
   stitches?: DrapeState["threads"];
   stays?: StayLengths;
   /** Share of gravity that acts; simulated seconds so far; pressure (Pa) on each grain triangle, pieces with pressure only (D7). */
-  weight: number; elapsed: number; pressure?: Float32Array;
+  weight: number; elapsed: number; pressure?: Float32Array; /** E1: firm contact looks for crossings at a substep's end (`lookForCrossings`); set for hand-posed legs. */ crossingsAtEnd?: boolean;
   /** Static and kinetic friction per particle (μ, J4; absent: 0.35 for all); elastic edges (D5); tacks and kept pins (D8). */
   friction?: { static: Float32Array; kinetic: Float32Array }; elastic?: import("./layers").ElasticChain; tacks?: import("./layers").TackChain;
   /** Bending passes, then stretch and shear passes, per substep (1 when absent; λ carried between passes, XPBD). */

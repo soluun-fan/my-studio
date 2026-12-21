@@ -8,14 +8,14 @@ Sources: ALD p.30 (dress blocks), SW p.14–19 (dress skirt, sheath skirt), GEO.
 |---|---|
 | `waistSeam: 'none'` + `silhouette: sheath | shift` | **One-piece dress block** (§2) |
 | `waistSeam: 'natural'` | Bodice + skirt joined at the waist (**two-piece dress block**, §3, or a skirt module, §4–7) |
-| `waistSeam: 'empire'` | Bodice cut at an underbust line (TODO: needs ALD ch.8), skirt from that line |
-| `waistSeam: 'dropped'` | Bodice extended to a line below the waist (default 10 cm below), skirt from there (TODO) |
+| `waistSeam: 'empire'` | Bodice cut at a high waist about 6 above the waist (ALD p.120 ref. 8, `dress-adaptations.md`), skirt from that line |
+| `waistSeam: 'dropped'` | Bodice extended to a line below the waist, skirt from there. ALD has no dropped-waist dress; nearest is the low-waistband shift, ALD p.114 ref. 2 (`dress-adaptations.md`): depth and position need a D-n decision |
 
 Skirt length: `length_mm` if set, otherwise named length measured from the waist: mini = waistToKnee − 15 · knee = waistToKnee · midi = waistToKnee + 15 · ankle = waistToFloor − 7 · floor = waistToFloor − 1. **TODO(pattern-maker)** confirm these offsets.
 
 ## 2. One-piece dress block (ALD p.30)
 - **Unshaped:** extend the bodice block to the finished length and square across.
-- **Close fitting:** trace the close bodice to the hip line and apply classic waist shaping. Square down from the CB and CF hip points to the hem. At the hem, the side seam is midway between CB and CF; square up to the hip-line side point and join to the waist side points with curves (back and front). **Extend back and front darts 13 cm below the waist** (diamond darts). **VERIFY** point labels 1–8 against the p.30 diagram.
+- **Close fitting:** trace the close bodice to the hip line and apply classic waist shaping. Square down from the CB and CF hip points to the hem. At the hem, the side seam is midway between CB and CF; square up to the hip-line side point and join to the waist side points with curves (back and front). **Extend back and front darts 13 cm below the waist** (diamond darts). Point labels checked against the p.30 diagram (2026-12-17): 1–4 on the waistline (CB, back side, front side, CF), 5–6 at the hem under CB and CF, 7 midway on the hem, 8 squared up from 7 on the hip line.
 
 ## 3. Two-piece (waist-seam) dress block (ALD p.30)
 1. Trace the chosen bodice. Lower the front waist 1 cm. Apply classic shaping (close block) or side-seam shaping only (easy block).
@@ -31,10 +31,10 @@ Skirt length: `length_mm` if set, otherwise named length measured from the waist
 - Side seam: midway + 1 towards the front, raised 1 above the waist. Hip curve guides 2 each side of the side seam, blending 6.5 below the waist.
 - Darts: back dart 13 long, the second back dart 12 long, front dart 12 long, positioned as in SW Fig. 10. Total suppression = (draft waist − finished waist/2) − 2 (waistband ease), split equally between the three dart positions.
 - In a dress, skip the waistband ease and take the skirt waist from the bodice (§3 step 7).
-- **Replace with the ALD p.80 tailored skirt block when those pages are available.**
+- **Replace with the ALD p.80 tailored skirt block when those pages are available.** Now written up: `tailored-skirt.md` (2026-12-16). In a dress the skirt comes from the two-piece dress block (ALD p.30, §3), not the tailored block (ALD p.82).
 
-## 5. A-line and six-gore — TODO(pattern-maker), needs ALD ch.6
-Standard method, to be confirmed against ALD:
+## 5. A-line and six-gore — ALD method now in `tailored-skirt.md` (ALD p.88–93)
+The ALD methods are written up in `tailored-skirt.md` (A-line ref. 10, four gore ref. 11, gored A-line ref. 13, six-panel gored ref. 16). Where they differ from the interim notes below, ALD wins. Interim notes (pre-ALD):
 - **A-line:** from the straight skirt, slash from the hem to each dart point and close each dart fully or partly, so the waist suppression turns into hem flare. Add side-seam flare (default 4 cm per side at the hem). Param `flareClosure ∈ [0, 1]`.
 - **Six-gore:** split the front and back into a centre panel + side panel along the dart lines, and add equal flare to each panel edge. Param `goreFlare` per seam.
 Implement behind a feature flag. Do **not** ship until a pattern-maker signs them off.

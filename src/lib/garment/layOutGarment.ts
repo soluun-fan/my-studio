@@ -5,6 +5,7 @@ import { arrangePieces } from "./arrangePieces";
 import { cutGarment } from "./cutGarment";
 import { designGarment } from "./designGarment";
 import { faceOutward } from "./faceOutward";
+import { pieceFinenessOf } from "./pieceFinenessOf";
 import { spreadArm } from "./spreadArm";
 
 /** The garment cut out about `spacing` (m) fine and laid round the mannequin, whose arms are held out (`spread`). `arranged` is where its loose points start. */
@@ -12,9 +13,11 @@ export function layOutGarment(spec: GarmentSpec, form: DressingForm, spacing: nu
   const spread = form.mannequin.arms.map(spreadArm);
   // A walking body is dressed standing: its legs stride out once the garment is sewn (`prepareFall`).
   const held = { ...form.mannequin, surface: form.standing ?? form.mannequin.surface, arms: spread };
-  const design = designGarment(spec, draftPattern(spec), held, construction);
-  const cut = cutGarment(design, spacing);
+  const pattern = draftPattern(spec);
+  const design = designGarment(spec, pattern, held, construction);
+  const fineness = pieceFinenessOf(spec);
+  const cut = cutGarment(design, spacing, fineness);
   const arranged = arrangePieces(design, cut, held);
   faceOutward(cut, arranged);
-  return { ...form, spread, design, cut, arranged };
+  return { ...form, spread, pattern, design, cut, arranged, fineness };
 }

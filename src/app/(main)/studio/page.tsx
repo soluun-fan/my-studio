@@ -3,6 +3,7 @@ import { DEFAULT_SPEC, STUDIO_PROMPT_MAX_CHARS } from "@/lib/constants";
 import { getDictionary } from "@/lib/i18n/getDictionary";
 import { getLocale } from "@/lib/i18n/getLocale";
 import PatternStudio from "./_components/PatternStudio";
+import { requireStudioSignIn } from "./_middleware/requireStudioSignIn";
 import { findPreset } from "./_features/findPreset";
 import { parsePrompt } from "./_features/parsePrompt";
 import { measuredSpec } from "./_features/measuredSpec";
@@ -21,10 +22,11 @@ type StudioPageProps = { searchParams: Promise<{ [key: string]: string | string[
 
 /**
  * `?model=` opens a preset; `?fit=…` (photo reading) or `?prompt=…` (description) opens that garment
- * instead of the saved one. A photo reading also names its fabric and colours (`?fabric=…`), `?photo=1` shows the photo beside it
+ * instead of the saved one. A photo reading or a preset's link may also name its fabric and colours (`?fabric=…`), `?photo=1` shows the photo beside it
  * and `?details=` lists what the photo showed that Uran does not draft.
  */
 export default async function StudioPage({ searchParams }: StudioPageProps) {
+  await requireStudioSignIn();
   const locale = await getLocale();
   const dictionary = getDictionary(locale);
   const params = await searchParams;
@@ -32,15 +34,15 @@ export default async function StudioPage({ searchParams }: StudioPageProps) {
   const prompt = typeof params.prompt === "string" ? params.prompt.trim().slice(0, STUDIO_PROMPT_MAX_CHARS) : "";
   const linkSpec = readSpecParams(params), hem = readHemParams(params), sleeveAt = readSleeveParam(params);
   // Where a photo showed the hem and sleeve end gives the lengths on the wearer's own figure; otherwise its named ones stay.
-  const photoSpec = linkSpec && measuredSpec(linkSpec, hem, sleeveAt);
+  const photoSpec = linkSpec && measuredSpec(linkSpec, hem, sleeveAt, readHemParams(params, "top"));
   const linkedSpec = photoSpec ?? (prompt ? parsePrompt(prompt, DEFAULT_SPEC).spec : undefined);
   const isPhotoLink = !preset && Boolean(photoSpec);
-  const photoLook = isPhotoLink ? readLookParams(params) : undefined;
+  const linkLook = isPhotoLink || preset ? readLookParams(params) : undefined;
 
   return (
     <PatternStudio
       initialSpec={preset?.spec ?? linkedSpec ?? DEFAULT_SPEC}
-      initialLook={photoLook}
+      initialLook={linkLook}
       showPhoto={isPhotoLink && params.photo === "1"}
       photoDetails={isPhotoLink ? readDetailsParam(params.details) : []}
       restoreSaved={!preset && !linkedSpec}

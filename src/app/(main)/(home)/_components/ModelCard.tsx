@@ -1,48 +1,35 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import { fillTemplate } from "@/lib/i18n/fillTemplate";
-import { draftPattern } from "@/lib/pattern/draftPattern";
-import type { Dictionary } from "@/types/i18n";
-import type { StylePreset } from "@/types/pattern";
 
-type ModelCardProps = {
-  preset: StylePreset;
-  text: { label: string; description: string };
-  category: string;
-  /** "Start with …", this model's own link text. */
+export type ModelCardProps = {
+  /** Names the card for `data-cta` (`models-<slug>`). */
+  slug: string;
+  href: string;
+  image: string;
+  imageAlt: string;
+  tag: string;
+  title: string;
   startLabel: string;
-  studioText: Pick<Dictionary["studio"], "fitNames" | "necklineNames" | "status">;
 };
 
 /**
- * One ready-made model as a lookbook page: the model sewn on the 3D dress form (rendered from the studio and saved in
- * `public/models/<slug>.jpg`; re-make it when the 3D or the model changes), then a short caption below.
+ * One ready-made design: the figure alone, straight on the page, then its name and the way into the studio. The picture is the 3D studio's
+ * own, with nothing behind it (`public/models/cutout/<slug>.webp`, transparent, its shadow kept); re-make it when the 3D or the design changes.
+ * `isCopy`: a repeat that fills the endless row; it can be clicked, but is left out for screen readers and the keyboard.
  */
-export default function ModelCard({ preset, text, category, startLabel, studioText }: ModelCardProps) {
-  const { fit, neckline } = preset.spec.style;
-  const pieces = fillTemplate(studioText.status.pieces, { count: draftPattern(preset.spec).pieces.length });
-
+export default function ModelCard({ slug, href, image, imageAlt, tag, title, startLabel, isCopy }: ModelCardProps & { isCopy: boolean }) {
   return (
-    <Link href={`/studio?model=${preset.slug}`} data-cta={`models-${preset.slug}`} className="group block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-burgundy">
-      <div className="relative aspect-[3/4] overflow-hidden bg-[#ecebe6]">
-        <Image
-          src={`/models/${preset.slug}.jpg`}
-          alt={text.label}
-          fill
-          sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-          className="object-cover transition duration-[1400ms] ease-out group-hover:scale-[1.04]"
-        />
-      </div>
-      <p className="mt-5 text-[12px] font-semibold tracking-[0.22em] text-ink-black/70 uppercase">
-        {category} · {studioText.fitNames[fit]} · {studioText.necklineNames[neckline]} · {pieces}
-      </p>
-      <h3 className="mt-2 text-[22px] font-semibold tracking-[-0.02em] text-ink-black">{text.label}</h3>
-      <p className="mt-1.5 max-w-sm text-[14px] leading-relaxed text-ink-black/60">{text.description}</p>
-      <span className="mt-4 inline-flex items-center gap-1.5 border-b border-ink-black/25 pb-0.5 text-[13px] font-medium text-ink-black transition group-hover:border-burgundy group-hover:text-burgundy">
-        {startLabel}
-        <ArrowRight className="size-3.5 transition group-hover:translate-x-0.5" aria-hidden />
-      </span>
-    </Link>
+    <li aria-hidden={isCopy || undefined} className="w-[84vw] shrink-0 sm:w-[clamp(400px,36vw,680px)]">
+      <Link href={href} draggable={false} tabIndex={isCopy ? -1 : undefined} data-cta={`models-${slug}`}
+        className="group block text-center focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-burgundy">
+        <div className="relative aspect-[8/9]">
+          <Image src={image} alt={imageAlt} fill draggable={false} sizes="(min-width: 640px) 36vw, 84vw"
+            className="object-contain transition duration-[1400ms] ease-out group-hover:scale-[1.035] motion-reduce:transition-none" />
+        </div>
+        <p className="mt-6 text-[12px] text-ink-black/75">{tag}</p>
+        <h3 className="mt-1.5 text-[20px] font-medium tracking-[-0.015em] text-ink-black sm:text-[22px]">{title}</h3>
+        <span className="mt-3 inline-block border-b border-ink-black/40 pb-0.5 text-[13px] text-ink-black/85 transition group-hover:border-burgundy group-hover:text-burgundy">{startLabel}</span>
+      </Link>
+    </li>
   );
 }

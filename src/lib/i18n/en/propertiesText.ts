@@ -6,6 +6,7 @@ export const propertiesText = {
   bands: "Rib (bands)",
   editor: "Property editor",
   preset: "Preset",
+  advanced: "Advanced settings",
   physics: "Physical properties",
   tuned: "Edited",
   reset: "Back to preset",

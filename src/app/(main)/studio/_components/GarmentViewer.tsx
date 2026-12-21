@@ -28,7 +28,7 @@ import { sceneWearer } from "../_features/sceneWearer";
 import { underLook } from "../_features/underLook";
 import StudioFloor from "./StudioFloor";
 import StudioLights from "./StudioLights";
-import TapeTool from "./TapeTool";
+import TapeTool from "./TapeTool"; import ArrangementPoints from "./ArrangementPoints"; import type { ArrangeTool } from "@/types/arrangement";
 
 type GarmentViewerProps = {
   /** The garment to draw and the mannequin it was draped on; null until the first ones are ready. */
@@ -46,12 +46,13 @@ type GarmentViewerProps = {
   fitMap: FitMap | null;
   onRead: (reading: FitReading) => void;
   selectedPieces: ClothPieceId[];
-  onPick: (piece: ClothPieceId, isAdding: boolean) => void;
+  onPick: (piece: ClothPieceId, isAdding: boolean) => void; /** The seam picked, drawn as threads in 3D (C3). */ seamPick?: { picked: string | null; onPick: (seam: string | null) => void };
   /** Pieces hidden in the Object Browser. */ pieceFlags?: PieceFlags;
-  /** The tape measure (D10): while on, clicks place tapes (the panel stops them picking pieces). */ tape: TapeMeasure;
+  /** The tape measure (D10): while on, clicks place tapes (the panel stops them picking pieces). */ tape: TapeMeasure; /** Arrangement points (C6) while shown. */ arrange: ArrangeTool;
 };
 
-const lowestY = (position: number[]) => { let low = Infinity; for (let i = 1; i < position.length; i += 3) low = Math.min(low, position[i]); return Math.max(0, low); };
+/** Where the floor goes: to the feet, though never above 0 for a body that only lifts them (a stride). */
+const lowestY = (position: number[], canSink: boolean) => { let low = Infinity; for (let i = 1; i < position.length; i += 3) low = Math.min(low, position[i]); return canSink ? low : Math.max(0, low); };
 
 export default function GarmentViewer(props: GarmentViewerProps) {
   const { scene, live, dye, material, view, viewRequest } = props;
@@ -62,7 +63,7 @@ export default function GarmentViewer(props: GarmentViewerProps) {
   const { display, kind, pose, height, armPose } = live?.request.wearer.mannequin ?? worn.mannequin;
   // Arms posed by hand may reach past the garment: the camera takes them in.
   const frame = useViewerFrame(spec, live ? undefined : worn.below, kind, armPose && body ? body.arms : null);
-  // Drawn while the server drapes the first garment, not after it.
+  // Drawn while the server drapes the first garment, not after it; a picture uploaded for the fabric (F2) over its own maps.
   const cloth = useFabricTextures(FABRIC_PRESETS[material].weave, dye, material);
   // Bands are knitted plain, in the cloth's colour.
   const rib = useFabricTextures("rib", { ...dye, print: "plain" });
@@ -71,7 +72,7 @@ export default function GarmentViewer(props: GarmentViewerProps) {
   const centerY = (frame.topY + frame.bottomY) / 2;
   // A body mid-stride keeps its hips where they were, so its feet are lifted, and a body of its own height stands where its feet
   // reach: the floor goes to them.
-  const floorY = useMemo(() => ((pose === "walking" || height) && kind === "body" && body ? lowestY(body.position) : 0), [pose, height, kind, body]);
+  const floorY = useMemo(() => ((pose === "walking" || height) && kind === "body" && body ? lowestY(body.position, !!height) : 0), [pose, height, kind, body]);
 
   return (
     <Canvas
@@ -86,12 +87,13 @@ export default function GarmentViewer(props: GarmentViewerProps) {
         {!props.fitMap && <DepthShading />}
 
       {body && display !== "none" && <MannequinModel key={live ? "live" : "still"} mesh={body} live={live} />}
-      {live && cloth && rib && <LiveGarment link={live} cloth={cloth} rib={rib} pieceTextures={pieceTextures} looks={props.fabricLooks} isTightnessShown={props.fitMap !== null} />}
+      {live && cloth && rib && <LiveGarment link={live} cloth={cloth} rib={rib} pieceTextures={pieceTextures} looks={props.fabricLooks} isTightnessShown={props.fitMap !== null} flags={props.pieceFlags} />}
       {!live && garment && cloth && rib && (
         <GarmentModel garment={garment} cloth={cloth} rib={rib} pieceTextures={pieceTextures} looks={props.fabricLooks}
-          fitMap={props.fitMap} onRead={props.onRead} selectedPieces={props.selectedPieces} flags={props.pieceFlags} onPick={props.onPick} />
+          fitMap={props.fitMap} onRead={props.onRead} selectedPieces={props.selectedPieces} flags={props.pieceFlags} onPick={props.onPick} seamPick={props.seamPick} />
       )}
       <TapeTool tape={props.tape} />
+      {props.arrange.isOn && body && <ArrangementPoints arrange={props.arrange} body={body} />}
       {!live && garment?.under && scene.under && <UnderGarmentModel parts={garment.under} {...underLook(scene.under.spec)} />}
       {garment?.outfit?.map((parts, k) => scene.outfit?.[k] && <UnderGarmentModel key={k} parts={parts} fabric={scene.outfit[k].fabric} hex={outfitColour(scene.outfit[k].spec)} />)}
       <group position-y={floorY}>

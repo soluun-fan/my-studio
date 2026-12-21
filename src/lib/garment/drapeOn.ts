@@ -10,6 +10,7 @@ import { drapedParts } from "./drapedParts";
 import { settleGarment } from "./settleGarment";
 import { qualitySpacing } from "./qualitySpacing";
 import { refineDrape } from "./refineDrape";
+import { seamThreadPairs } from "./seamThreadPairs";
 import { sewnGarmentOf } from "./sewnGarmentOf";
 
 /** Sent to 0.01 mm: far finer than the eye, and a third of the size of full numbers. */
@@ -21,7 +22,7 @@ export function drapeOn(request: DrapeRequest, wearer: MannequinRequest, worn?: 
   const sewn = sewnGarmentOf(request.spec, wearer, request.construction, worn);
   // Cut as fine as the simulation quality asks (D1); normal as always.
   const distance = qualitySpacing(request.quality, sewn.cut.looseCount, DRAPE_PARTICLE_DISTANCE);
-  const { cut, state, form } = refineDrape(sewn, coarse, wearer, { main: tunedFabric(request.fabric, request.tuning), pieces: request.pieceFabrics, contacts: request.pieceContacts }, distance, undefined, beat);
+  const { cut, state, form } = refineDrape(sewn, coarse, wearer, { main: tunedFabric(request.fabric, request.tuning), pieces: request.pieceFabrics, contacts: request.pieceContacts, trims: request.trims }, distance, undefined, beat);
   const pressure = contactPressure(state, form), { across, limit } = grainStretch(state), { strain, stress } = clothStrainStress(state);
   const parts: DrapedPart[] = drapedParts(design, cut, state.positions, clothTightness(state)).map((part, k) => ({
     ...part,
@@ -40,5 +41,5 @@ export function drapeOn(request: DrapeRequest, wearer: MannequinRequest, worn?: 
     stitches: part.stitches.map(rounded),
     patternLines: part.patternLines.map((line) => ({ ...line, points: rounded(line.points) })),
   }));
-  return { parts, state };
+  return { parts, state, threads: seamThreadPairs(sewn.design, cut) };
 }

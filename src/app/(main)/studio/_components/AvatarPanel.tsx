@@ -36,9 +36,8 @@ export default function AvatarPanel({ spec, needsLegs, mannequin, girths, onChan
     <>
       <PanelSection title={t.title} hint={t.hint}>
         <MannequinDisplayControls needsLegs={needsLegs} mannequin={mannequin} onChange={onChange} />
-        <div className="mt-4"><PropertyRangeField label={t.friction} value={mannequin.friction ?? 1} min={0.25} max={3} step={0.05} unit="×" isEdited={mannequin.friction !== undefined}
-          onChange={(friction) => onChange({ friction: friction === 1 ? undefined : friction })} />
-          <p className="mt-1 text-[11px] leading-relaxed text-ink-3">{t.frictionHint}</p></div>
+        <div className="mt-4"><PropertyRangeField label={t.friction} hint={t.frictionHint} value={mannequin.friction ?? 1} min={0.25} max={3} step={0.05} unit="×" isEdited={mannequin.friction !== undefined}
+          onChange={(friction) => onChange({ friction: friction === 1 ? undefined : friction })} /></div>
       </PanelSection>
       <PanelSection title={t.body} hint={t.bodyHint}>
         <AvatarBodyControls mannequin={mannequin} girths={girths} isBody={isBody} reading={reading} onChange={onChange} />

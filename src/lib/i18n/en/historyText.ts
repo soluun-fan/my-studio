@@ -18,6 +18,8 @@ export const historyText = {
     layer: "piece simulation setting",
     outfit: "outfit",
     pieceFlags: "hide or lock a piece",
+    lines: "internal line",
+    seams: "seam",
     look: "fabric look",
     avatar: "avatar change",
     pose: "pose change",

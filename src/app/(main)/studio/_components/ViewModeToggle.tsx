@@ -2,9 +2,10 @@ import { Box, Columns2, Shapes } from "lucide-react";
 import { useDictionary } from "@/lib/i18n/useDictionary";
 import type { ViewMode } from "@/types/garment3d";
 
-type ViewModeToggleProps = { value: ViewMode; onChange: (mode: ViewMode) => void };
+/** `hasSplit` false leaves out the side-by-side choice (the guided studio shows one window at a time). */
+type ViewModeToggleProps = { value: ViewMode; onChange: (mode: ViewMode) => void; hasSplit?: boolean };
 
-export default function ViewModeToggle({ value, onChange }: ViewModeToggleProps) {
+export default function ViewModeToggle({ value, onChange, hasSplit = true }: ViewModeToggleProps) {
   const studio = useDictionary().studio;
   const t = studio.header;
   const a11yLabel = studio.a11y.viewMode;
@@ -12,7 +13,7 @@ export default function ViewModeToggle({ value, onChange }: ViewModeToggleProps)
     { mode: "3d" as const, label: t.view3d, icon: Box },
     { mode: "pattern" as const, label: t.viewPattern, icon: Shapes },
     { mode: "split" as const, label: t.viewSplit, icon: Columns2 },
-  ];
+  ].filter(({ mode }) => hasSplit || mode !== "split");
 
   return (
     <div role="radiogroup" aria-label={a11yLabel} className="flex h-7 items-center rounded-md border border-line bg-surface p-0.5">
@@ -30,7 +31,7 @@ export default function ViewModeToggle({ value, onChange }: ViewModeToggleProps)
           } ${mode === "split" ? "hidden lg:flex" : ""}`}
         >
           <Icon className="size-3.5" aria-hidden />
-          <span className="hidden 2xl:inline">{label}</span>
+          <span className="max-sm:hidden">{label}</span>
         </button>
       ))}
     </div>

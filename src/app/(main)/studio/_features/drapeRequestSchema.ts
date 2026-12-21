@@ -3,6 +3,7 @@ import { fabricIdSchema } from "@/lib/cloth/fabricIdSchema";
 import { fabricTuningSchema } from "@/lib/cloth/fabricTuningSchema";
 import { pieceFabricsSchema } from "@/lib/cloth/pieceFabricsSchema";
 import { pieceContactsSchema } from "@/lib/drape/pieceContactsSchema";
+import { zipperSchema } from "@/lib/trims/zipperSchema";
 import type { DrapeRequest } from "@/types/drape";
 import { mannequinSettingsSchema } from "./mannequinSettingsSchema";
 import { outfitSchema } from "./outfitSchema";
@@ -21,4 +22,6 @@ export const drapeRequestSchema: z.ZodType<DrapeRequest> = z.object({
   // Outfit (D12): up to three garments underneath, innermost first; each takes a full drape on the server.
   outfit: outfitSchema.optional(),
   quality: z.enum(["fast", "normal", "fitting"]).optional(),
+  // Trims that hold the cloth: zippers zipped up (G2).
+  trims: z.object({ zippers: z.array(zipperSchema).max(12).optional() }).optional(),
 });

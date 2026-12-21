@@ -7,9 +7,10 @@ const SNAP_SHARE = 0.04;
 
 /**
  * The place on a piece's outline (cm, its own frame) nearest `point`: the segment and how far along it by length (0–1).
- * Only the segments listed in `among` are searched, when given (the one the pointer is over).
+ * Only the segments listed in `among` are searched, when given (the one the pointer is over). Unsnapped, a place near a corner
+ * stays where it is (a seam end carried to a re-cut outline must not move).
  */
-export function nearestOnOutline(start: Point, outline: readonly OutlineSegment[], point: Point, among?: number[]): OutlineAt {
+export function nearestOnOutline(start: Point, outline: readonly OutlineSegment[], point: Point, among?: number[], isSnapped = true): OutlineAt {
   let best = { segment: 0, at: 0, distance: Infinity };
   let from = start;
   outline.forEach((segment, index) => {
@@ -27,6 +28,6 @@ export function nearestOnOutline(start: Point, outline: readonly OutlineSegment[
       walked += length;
     });
   });
-  const at = best.at < SNAP_SHARE ? 0 : best.at > 1 - SNAP_SHARE ? 1 : best.at;
+  const at = !isSnapped ? best.at : best.at < SNAP_SHARE ? 0 : best.at > 1 - SNAP_SHARE ? 1 : best.at;
   return { segment: best.segment, at };
 }

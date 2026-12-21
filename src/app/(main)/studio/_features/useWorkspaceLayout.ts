@@ -16,6 +16,9 @@ const layoutSchema = z.object({
 
 export type WorkspaceLayout = z.infer<typeof layoutSchema>;
 
+/** From this width (Tailwind's 2xl) the Library panel, both windows and the Property Editor all fit side by side. */
+const ROOMY_WIDTH = 1536;
+
 const FIRST: WorkspaceLayout = { viewMode: "split", showLibrary: true, showProperties: true, split: SPLIT.first };
 
 /**
@@ -32,6 +35,8 @@ export function useWorkspaceLayout() {
     try {
       const saved = layoutSchema.safeParse(JSON.parse(window.localStorage.getItem(SAVED_DESIGN.layoutKey) ?? "null"));
       if (saved.success) { const found = saved.data; window.setTimeout(() => setLayout(found)); }
+      // A first visit on a narrower screen starts with the Library folded (its rail stays), so the windows have the room.
+      else if (window.innerWidth < ROOMY_WIDTH) window.setTimeout(() => setLayout((now) => ({ ...now, showLibrary: false })));
     } catch {
       // Unreadable storage: the first layout.
     }

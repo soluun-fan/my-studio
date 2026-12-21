@@ -2,6 +2,7 @@ import { useDictionary } from "@/lib/i18n/useDictionary";
 import { isFreePieceId } from "@/lib/pattern/isFreePieceId";
 import { pieceLabel } from "@/lib/pattern/pieceLabel";
 import type { ClothPieceId } from "@/types/freePiece";
+import type { Seam } from "@/types/sewing";
 import type { PartShape } from "@/types/outlineEdits";
 import type { DraftedPattern, GarmentSpec, PieceLayout, PiecePlacement, Point } from "@/types/pattern";
 import type { FreePieceChange } from "../_features/useFreePieces";
@@ -13,6 +14,7 @@ import SegmentPanel from "./SegmentPanel";
 import SeamToolPanel from "./SeamToolPanel";
 import ShapeSizePanel from "./ShapeSizePanel";
 import TransformPanel from "./TransformPanel";
+import InternalLinePanel from "./InternalLinePanel";
 
 type PatternToolPanelsProps = {
   tool: PatternTool; pattern: DraftedPattern; spec: GarmentSpec; selectedPiece: ClothPieceId | null; segment: PickedSegment | null;
@@ -25,7 +27,7 @@ type PatternToolPanelsProps = {
   sizing: { isOpen: boolean; onPlace: (width: number, height: number) => void; onCancel: () => void };
   drawn: { change: (id: `free-${number}`, change: FreePieceChange) => void; remove: (id: `free-${number}`) => void };
   /** The seam picked with a sewing tool (C3), to flip or unpick. */
-  seamTool: { selected: string | null; onFlip: (id: string) => void; onUnpick: (id: string) => void };
+  seamTool: { making: { side: number; edges: number } | null; selected: string | null; onFlip: (id: string) => void; onType: (id: string, change: Pick<Seam, "kind" | "fold">) => void; onUnpick: (id: string) => void };
 };
 
 const hintBox = "absolute top-3 left-3 z-10 w-64 rounded-lg border border-line bg-surface/95 p-3 text-[12px] shadow-lg backdrop-blur";
@@ -56,6 +58,7 @@ export default function PatternToolPanels({ tool, pattern, spec, selectedPiece, 
     return <p className={hintBox}>{t.drawing.hint[tool]}</p>;
   }
   if (tool === "sewSegment" || tool === "sewFree") return <SeamToolPanel mode={tool === "sewSegment" ? "segment" : "free"} seams={spec.seams?.added ?? []} {...seamTool} />;
+  if (tool === "internalLine") return <InternalLinePanel />;
   if (tool === "polygon") return <p className={hintBox}>{t.drawing.hint.polygon}</p>;
   if (!free || !selectedPiece || !isFreePieceId(selectedPiece)) return null;
   return (

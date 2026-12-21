@@ -1,6 +1,10 @@
+import { toolboxText as enToolbox } from "./en/toolboxText";
+import { toolboxText as mnToolbox } from "./mn/toolboxText";
 import type { Dictionary, Locale } from "@/types/i18n";
 import { accountText as enAccount } from "./en/accountText";
 import { accountText as mnAccount } from "./mn/accountText";
+import { adminText as enAdmin } from "./en/adminText";
+import { adminText as mnAdmin } from "./mn/adminText";
 import { avatarText as enAvatar } from "./en/avatarText";
 import { avatarText as mnAvatar } from "./mn/avatarText";
 import { dressText as enDress } from "./en/dressText";
@@ -29,6 +33,18 @@ import { segmentText as enSegments } from "./en/segmentText";
 import { segmentText as mnSegments } from "./mn/segmentText";
 import { drawingText as enDrawing } from "./en/drawingText";
 import { drawingText as mnDrawing } from "./mn/drawingText";
+import { seamListText as enSeamList } from "./en/seamListText";
+import { seamListText as mnSeamList } from "./mn/seamListText";
+import { internalLineText as enInternalLines } from "./en/internalLineText";
+import { internalLineText as mnInternalLines } from "./mn/internalLineText";
+import { foldText as enFolds } from "./en/foldText";
+import { foldText as mnFolds } from "./mn/foldText";
+import { arrangementText as enArrangement } from "./en/arrangementText";
+import { arrangementText as mnArrangement } from "./mn/arrangementText";
+import { graphicText as enGraphics } from "./en/graphicText";
+import { graphicText as mnGraphics } from "./mn/graphicText";
+import { stepsText as enSteps } from "./en/stepsText";
+import { stepsText as mnSteps } from "./mn/stepsText";
 import { outfitText as enOutfit } from "./en/outfitText";
 import { browserText as enBrowser } from "./en/browserText";
 import { selectionText as enSelection } from "./en/selectionText";
@@ -49,6 +65,6 @@ import { wizardText as mnWizard } from "./mn/wizardText";
 import { workbenchText as mnWorkbench } from "./mn/workbenchText";
 
 export function getDictionary(locale: Locale): Dictionary {
-  if (locale === "en") return { home: enHome, studio: enStudio, studio3d: enStudio3d, avatar: enAvatar, sewing: enSewing, pattern: enPattern, wizard: enWizard, photo: enPhoto, dress: enDress, workbench: enWorkbench, properties: enProperties, toolbar: enToolbar, history: enHistory, project: enProject, menus: enMenus, library: enLibrary, fabricKit: enFabricKit, segments: enSegments, drawing: enDrawing, outfit: enOutfit, browser: enBrowser, selection: enSelection, marker: enMarker, account: enAccount };
-  return { home: mnHome, studio: mnStudio, studio3d: mnStudio3d, avatar: mnAvatar, sewing: mnSewing, pattern: mnPattern, wizard: mnWizard, photo: mnPhoto, dress: mnDress, workbench: mnWorkbench, properties: mnProperties, toolbar: mnToolbar, history: mnHistory, project: mnProject, menus: mnMenus, library: mnLibrary, fabricKit: mnFabricKit, segments: mnSegments, drawing: mnDrawing, outfit: mnOutfit, browser: mnBrowser, selection: mnSelection, marker: mnMarker, account: mnAccount };
+  if (locale === "en") return { toolbox: enToolbox, home: enHome, studio: enStudio, studio3d: enStudio3d, avatar: enAvatar, sewing: enSewing, pattern: enPattern, wizard: enWizard, photo: enPhoto, dress: enDress, workbench: enWorkbench, properties: enProperties, toolbar: enToolbar, history: enHistory, project: enProject, menus: enMenus, library: enLibrary, fabricKit: enFabricKit, segments: enSegments, drawing: enDrawing, seamList: enSeamList, internalLines: enInternalLines, folds: enFolds, outfit: enOutfit, browser: enBrowser, selection: enSelection, marker: enMarker, account: enAccount, admin: enAdmin, arrangement: enArrangement, graphics: enGraphics, steps: enSteps };
+  return { toolbox: mnToolbox, home: mnHome, studio: mnStudio, studio3d: mnStudio3d, avatar: mnAvatar, sewing: mnSewing, pattern: mnPattern, wizard: mnWizard, photo: mnPhoto, dress: mnDress, workbench: mnWorkbench, properties: mnProperties, toolbar: mnToolbar, history: mnHistory, project: mnProject, menus: mnMenus, library: mnLibrary, fabricKit: mnFabricKit, segments: mnSegments, drawing: mnDrawing, seamList: mnSeamList, internalLines: mnInternalLines, folds: mnFolds, outfit: mnOutfit, browser: mnBrowser, selection: mnSelection, marker: mnMarker, account: mnAccount, admin: mnAdmin, arrangement: mnArrangement, graphics: mnGraphics, steps: mnSteps };
 }

@@ -20,7 +20,7 @@ type Garment3DToolbarProps = {
 
 /** The 3D window's tools (owner, 2026-12-18: only what checks the fit): simulate, then the tape measure and the ease table. */
 export default function Garment3DToolbar(props: Garment3DToolbarProps) {
-  const { toolbar: t, menus } = useDictionary();
+  const { toolbar: t, menus, toolbox: { labels } } = useDictionary();
   const store = useCommandStore();
   return (
     <WindowToolbar title={t.window3d} label={t.tools3d}>
@@ -41,7 +41,7 @@ export default function Garment3DToolbar(props: Garment3DToolbarProps) {
         </ToolButton>
       )}
       <ToolDivider />
-      <ToolButton label={props.tape.isAvailable ? t.tape : t.tapeNeedsGarment} isActive={props.tape.isOn} disabled={!props.tape.isAvailable} onClick={props.tape.toggle}>
+      <ToolButton label={props.tape.isAvailable ? t.tape : t.tapeNeedsGarment} text={labels.tape} isActive={props.tape.isOn} disabled={!props.tape.isAvailable} onClick={props.tape.toggle}>
         <Ruler className="size-4" aria-hidden />
       </ToolButton>
       <ToolButton label={menus.commands["garment.ease"]} onClick={() => store.run("garment.ease")}>

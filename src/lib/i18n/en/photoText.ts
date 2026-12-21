@@ -27,6 +27,13 @@ export const photoText = {
   },
   review: {
     title: "Photo reading",
+    tapToChange: "Tap a choice to change it.",
+    dragHint: "Drag the hem and sleeve end on the photo to set the lengths.",
+    dragHem: "Drag to where the hem is",
+    dragSleeve: "Drag to where the sleeve ends",
+    hem: "hem",
+    /** The fabrics the card offers, named by how they feel. */
+    feels: { jersey: "Stretchy T-shirt", poplin: "Crisp shirt", denim: "Denim", chiffon: "Soft and flowy", wool: "Thick wool" },
     toCheck: "{count} to check",
     confirm: "Looks right",
     noPerson: "Nobody is wearing it, so lengths are estimated",
@@ -45,12 +52,12 @@ export const photoText = {
   },
   errors: {
     decode: "This file can’t be opened as a picture. Try a JPG or PNG.",
-    not_configured: "The photo-reading AI isn’t available right now. Try describing the garment in words.",
+    not_configured: "Photo reading isn’t available right now. Try describing the garment in words.",
     bad_image: "We couldn’t read that picture. Try another uploaded photo.",
     bad_request: "Add a photo or a description first.",
-    busy: "The AI is busy right now. Please try again in a minute.",
-    refused: "The AI couldn’t read this picture. Try a photo where the garment is clearly visible.",
-    unreadable: "The AI couldn’t read this picture. Try a clearer photo.",
+    busy: "The studio is busy right now. Please try again in a minute.",
+    refused: "We couldn’t read this picture. Try a photo where the garment is clearly visible.",
+    unreadable: "We couldn’t read this picture. Try a clearer photo.",
     failed: "Something went wrong. Please try again.",
   },
 };

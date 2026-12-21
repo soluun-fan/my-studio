@@ -10,7 +10,13 @@ import type { Point } from "./pattern";
  * `solid` (CLO's Solidify) moves and lies on the body as one body, keeping the shape it had when it was made solid. `pressurePa`
  * (plan D7, CLO's Pressure; 0 … 50 Pa) pushes the piece out along its face, as padding does: sewn at its edges, it puffs up.
  */
-export type PieceContact = { layer?: number; thicknessMm?: number; weftPct?: number; warpPct?: number; state?: PieceState; pressurePa?: number; elastic?: EdgeElastic[]; tacks?: Tack[]; /** Pieces it is glued to (D7, CLO's Glue): bonded flat wherever they lie together once sewn. */ glue?: ClothPieceId[] };
+export type PieceContact = { layer?: number; thicknessMm?: number; weftPct?: number; warpPct?: number; state?: PieceState; pressurePa?: number; /** CLO's Strengthen (D2): bends this many times harder (1 … 20), as if interfaced. */ strengthen?: number; elastic?: EdgeElastic[]; tacks?: Tack[]; /** Pieces it is glued to (D7, CLO's Glue): bonded flat wherever they lie together once sewn. */ glue?: ClothPieceId[]; /** Steamed spots (D7, CLO's Steam). */ steam?: SteamSpot[] };
+/**
+ * A spot steamed on a piece (plan D7, CLO's Steam brush): within `radius` (cm) of `at` (cm in the piece's 2D frame, as tacks) its cloth
+ * takes `percent` (80 … 120) of its size, fully out to `hardness` (0 … 1) of the radius and fading to none at its edge. 3D only: the
+ * pattern is not changed. Several spots on one triangle multiply.
+ */
+export type SteamSpot = { at: Point; radius: number; percent: number; hardness: number };
 export type PieceState = "frozen" | "off" | "solid";
 
 /** Contact settings of the pieces that have any; others are layer 0, no extra thickness. */
@@ -34,7 +40,7 @@ export type ElasticChain = { a: Uint32Array; b: Uint32Array; rest: Float64Array;
  * nearer cut), to the avatar (it stays where it lies once the garment is sewn), or to a fixed place (world m: a pin kept after Stop).
  * On a piece cut twice it holds both cuts.
  */
-export type Tack = { at: Point; to: { piece: ClothPieceId; at: Point } | { avatar: true } | { world: [number, number, number] }; strength: number };
+export type Tack = { at: Point; /** On a piece cut twice, the cut (`DrapedPart.key`, e.g. sleeveLeft); else both. */ cut?: string; to: { piece: ClothPieceId; at: Point; /** The cut held to; else the nearer. */ cut?: string } | { avatar: true } | { world: [number, number, number] }; strength: number };
 
 /** Tacks as the solver holds them: particle `a`, to particle `b` (cloth) or to `target` (avatar, world; `b` −1), with its strength. */
 export type TackChain = {

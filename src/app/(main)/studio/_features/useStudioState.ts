@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { applyGarmentKind } from "@/lib/pattern/applyGarmentKind";
+import { useDrawnOnlyCommand } from "./useDrawnOnlyCommand";
 import { draftPattern } from "@/lib/pattern/draftPattern";
 import type { Dictionary } from "@/types/i18n";
 import type { GarmentKind, GarmentSpec, MeasurementKey, StyleOptions } from "@/types/pattern";
@@ -9,11 +10,21 @@ import { buildSewingSteps } from "./buildSewingSteps";
 import { useFreePieces } from "./useFreePieces";
 import { useOutlineEdits } from "./useOutlineEdits";
 import { useSeams } from "./useSeams";
+import { useGraphicStudio } from "./useGraphicStudio";
+import { useInternalLineStudio } from "./useInternalLineStudio";
+import { withSeamsFollowed } from "./withSeamsFollowed";
 import { estimateYardage } from "@/lib/pattern/estimateYardage";
+import { withHeadOpening } from "@/lib/pattern/withHeadOpening";
+import type { FabricId } from "@/types/fabric";
 
-/** Garment spec plus everything derived from it (pattern, steps, yardage), recalculated live. */
-export function useStudioState(initialSpec: GarmentSpec, stepText: Dictionary["sewing"]) {
-  const [spec, setSpec] = useState<GarmentSpec>(initialSpec);
+/**
+ * Garment spec plus everything derived from it (pattern, steps, yardage), recalculated live. The spec given out is the one that
+ * can be sewn in `material`: a woven neck smaller than the head gets its back zip here (P2.2), so the 2D, the 3D, the export
+ * and the photo path all see it, and choosing a knit takes it away again.
+ */
+export function useStudioState(initialSpec: GarmentSpec, stepText: Dictionary["sewing"], material: FabricId) {
+  const [edited, setSpec] = useState<GarmentSpec>(initialSpec);
+  const spec = useMemo(() => withHeadOpening(edited, material), [edited, material]);
 
   const pattern = useMemo(() => draftPattern(spec), [spec]);
   const yardage = useMemo(() => estimateYardage(pattern), [pattern]);
@@ -23,14 +34,15 @@ export function useStudioState(initialSpec: GarmentSpec, stepText: Dictionary["s
     setSpec((prev) => ({ ...prev, measurements: { ...prev.measurements, [key]: value } }));
 
   const setKind = (kind: GarmentKind) => setSpec((prev) => applyGarmentKind(prev, kind));
+  useDrawnOnlyCommand(spec, setSpec);
 
   const setStyle = <K extends keyof StyleOptions>(key: K, value: StyleOptions[K]) =>
     setSpec((prev) => ({ ...prev, style: { ...prev.style, [key]: value } }));
 
   /** Outline points dragged, added and parts bent in the 2D pattern, and every one of those put back. */
   const outline = useOutlineEdits(setSpec);
-  const freePieces = useFreePieces(spec, setSpec), seams = useSeams(setSpec);
-  const resetPoints = () => setSpec((prev) => ({ ...prev, pointMoves: undefined, outlineEdits: undefined }));
+  const freePieces = useFreePieces(spec, setSpec), seams = useSeams(setSpec), internalLines = useInternalLineStudio(spec, setSpec), graphics = useGraphicStudio(spec, setSpec);
+  const resetPoints = () => setSpec((prev) => withSeamsFollowed(prev, { ...prev, pointMoves: undefined, outlineEdits: undefined }));
 
-  return { spec, pattern, steps, yardage, setSpec, setKind, setMeasurement, setStyle, ...outline, resetPoints, freePieces, seams };
+  return { spec, pattern, steps, yardage, setSpec, setKind, setMeasurement, setStyle, ...outline, resetPoints, freePieces, seams, internalLines, graphics };
 }

@@ -1,3 +1,4 @@
+import type { toolboxText } from "@/lib/i18n/en/toolboxText";
 import type { avatarText } from "@/lib/i18n/en/avatarText";
 import type { dressText } from "@/lib/i18n/en/dressText";
 import type { fabricKitText } from "@/lib/i18n/en/fabricKitText";
@@ -16,16 +17,24 @@ import type { studio3dText } from "@/lib/i18n/en/studio3dText";
 import type { toolbarText } from "@/lib/i18n/en/toolbarText";
 import type { segmentText } from "@/lib/i18n/en/segmentText";
 import type { drawingText } from "@/lib/i18n/en/drawingText";
+import type { seamListText } from "@/lib/i18n/en/seamListText";
+import type { internalLineText } from "@/lib/i18n/en/internalLineText";
+import type { foldText } from "@/lib/i18n/en/foldText";
 import type { outfitText } from "@/lib/i18n/en/outfitText";
 import type { browserText } from "@/lib/i18n/en/browserText";
 import type { selectionText } from "@/lib/i18n/en/selectionText";
 import type { wizardText } from "@/lib/i18n/en/wizardText";
 import type { workbenchText } from "@/lib/i18n/en/workbenchText";
 import type { accountText } from "@/lib/i18n/en/accountText";
+import type { adminText } from "@/lib/i18n/en/adminText";
+import type { arrangementText } from "@/lib/i18n/en/arrangementText";
+import type { graphicText } from "@/lib/i18n/en/graphicText";
+import type { stepsText } from "@/lib/i18n/en/stepsText";
 
 export type Locale = "mn" | "en";
 
 export type Dictionary = {
+  toolbox: typeof toolboxText;
   home: typeof homeText;
   studio: typeof studioText;
   studio3d: typeof studio3dText;
@@ -45,9 +54,16 @@ export type Dictionary = {
   fabricKit: typeof fabricKitText;
   segments: typeof segmentText;
   drawing: typeof drawingText;
+  seamList: typeof seamListText;
+  internalLines: typeof internalLineText;
+  folds: typeof foldText;
   outfit: typeof outfitText;
   browser: typeof browserText;
   selection: typeof selectionText;
   marker: typeof markerText;
   account: typeof accountText;
+  admin: typeof adminText;
+  arrangement: typeof arrangementText;
+  graphics: typeof graphicText;
+  steps: typeof stepsText;
 };

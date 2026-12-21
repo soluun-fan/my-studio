@@ -2,7 +2,7 @@ import { pieceLabel } from "@/lib/pattern/pieceLabel";
 import type { ClothPieceId } from "@/types/freePiece";
 import type { FabricDye, FabricId, FabricLooks, FabricTuning } from "@/types/fabric";
 import dynamic from "next/dynamic";
-import { useMemo, useState } from "react";
+import { type Dispatch, type SetStateAction, useMemo, useState } from "react";
 import { UNDER_GARMENTS } from "@/lib/garment/underGarments";
 import { applyGarmentKind } from "@/lib/pattern/applyGarmentKind";
 import { garmentKind } from "@/lib/pattern/garmentKind";
@@ -16,14 +16,16 @@ import { useCameraView } from "../_features/useCameraView";
 import { useStudioDrape } from "../_features/useStudioDrape";
 import { useGarmentCommands } from "../_features/useGarmentCommands";
 import { useTapeMeasure } from "../_features/useTapeMeasure";
+import { useArrangement } from "../_features/useArrangement";
 import EaseWindow from "./EaseWindow";
 import FittingStatus from "./FittingStatus";
 import Garment3DToolbar from "./Garment3DToolbar";
 import FitMapPicker from "./FitMapPicker";
 import ViewerLoading from "./ViewerLoading";
-import ViewerToolStrip from "./ViewerToolStrip";
+import ViewerToolStrip from "./ViewerToolStrip"; import PieceMovePanel from "./PieceMovePanel"; import { usePieceMover } from "../_features/usePieceMover";
 import UnderGarmentPicker from "./UnderGarmentPicker";
 import ViewerNotices from "./ViewerNotices";
+import { useClothSpec } from "../_features/useClothSpec";
 
 // three.js is large and browser-only: load it on the client, after the page is interactive.
 const GarmentViewer = dynamic(() => import("./GarmentViewer"), { ssr: false, loading: ViewerLoading });
@@ -37,19 +39,21 @@ type GarmentPanelProps = {
   /** Each fabric's look set by hand (render only). */ fabricLooks?: FabricLooks;
   mannequin: MannequinSettings;
   construction?: "ruffle";
-  selection: { selectedPiece: ClothPieceId | null; selectedPieces: ClothPieceId[]; clickGarmentPiece: (piece: ClothPieceId, isAdding: boolean) => void };
+  selection: { selectedPiece: ClothPieceId | null; selectedPieces: ClothPieceId[]; clickGarmentPiece: (piece: ClothPieceId, isAdding: boolean) => void; pickedSeam?: string | null; pickSeam?: (seam: string | null) => void; showSeams?: boolean };
+  /** Changes the garment: arrangement points (C6) put pieces on the body. */
+  onSpec?: Dispatch<SetStateAction<GarmentSpec>>;
   /** Garments worn under this one (D12), innermost first; while there are any, the old "Underneath" pick is off. */ outfit?: OutfitGarment[]; pieceFlags?: import("@/types/pieceFlags").PieceFlags;
 };
 
 /** Without other fabrics nothing has a colour of its own; without changes every fabric looks as its preset. */
 const NONE = {};
-export default function GarmentPanel({ spec, dye, material, mannequin, selection, construction, tuning, pieceFabrics, pieceContacts, pieceColours = NONE, fabricLooks = NONE, outfit, pieceFlags }: GarmentPanelProps) {
-  const t = useDictionary();
+export default function GarmentPanel({ spec: design, dye, material, mannequin, selection, construction, tuning, pieceFabrics, pieceContacts, pieceColours = NONE, fabricLooks = NONE, outfit, pieceFlags, onSpec }: GarmentPanelProps) {
+  const t = useDictionary(), spec = useClothSpec(design); // graphics (F4) are drawn, never draped
   const camera = useCameraView();
   const [underKind, setUnderKind] = useState<UnderKind | null>(null);
   const isTop = garmentKind(spec) === "tee" && !construction && !outfit?.length;
   const under = useMemo(() => (isTop && underKind ? { spec: applyGarmentKind(spec, underKind), fabric: UNDER_GARMENTS[underKind].fabric } : undefined), [isTop, underKind, spec]);
-  const { scene, isFitting, hasFailed, retry, worn, live, free } = useStudioDrape({ spec, fabric: material, mannequin, construction, under, tuning, pieceFabrics, pieceContacts, outfit });
+  const { scene, isFitting, hasFailed, isTooLong, retry, worn, live, free } = useStudioDrape({ spec, fabric: material, mannequin, construction, under, tuning, pieceFabrics, pieceContacts, outfit });
   const [fitMap, setFitMap] = useState<FitMap | null>(null);
   // A reading belongs to the garment it was taken on.
   const [read, setRead] = useState<{ on: unknown; reading: FitReading } | null>(null);
@@ -58,13 +62,15 @@ export default function GarmentPanel({ spec, dye, material, mannequin, selection
     live.start(); };
   const garment = !live.isOn ? scene.garment : null;
   const tape = useTapeMeasure(scene.garment, scene.body, !live.isOn);
+  const parts = scene.garment?.parts ?? live.link?.parts ?? null, canPlace = !live.isManual;
+  const arrange = useArrangement(spec, onSpec, parts, selection.selectedPiece, canPlace), mover = usePieceMover(spec, onSpec, parts, selection.selectedPiece, canPlace);
   useGarmentCommands({
     live: { isOn: live.isOn, start: simulate, stop: live.stop },
     camera: { view: camera.view, showView: camera.showView },
   });
   const settledText = live.isManual ? t.studio.viewer.liveHint : free.isFinal ? t.studio.viewer.liveFree : t.studio.viewer.liveRefining;
   const liveText = live.phase === null ? t.studio.viewer.liveStarting : live.phase === "sewing" ? t.studio.viewer.liveSewing : settledText;
-  const stillText = tape.isOn ? t.toolbar.tapeHint : t.studio.viewer.hint;
+  const stillText = tape.isOn ? t.toolbar.tapeHint : arrange.isOn ? t.arrangement.hint : t.studio.viewer.hint;
 
   return (
     <section aria-label={t.studio.viewer.stageLabel} aria-busy={isFitting} className="studio-stage flex min-h-[60vh] min-w-0 flex-1 flex-col max-md:min-h-0 lg:min-h-0">
@@ -74,7 +80,7 @@ export default function GarmentPanel({ spec, dye, material, mannequin, selection
         <GarmentViewer pieceFlags={pieceFlags}
           scene={scene}
           live={live.link}
-          tape={tape}
+          tape={tape} arrange={arrange}
           pieceFabrics={pieceFabrics} pieceColours={pieceColours}
           fabricLooks={fabricLooks}
           material={material} dye={dye}
@@ -82,7 +88,7 @@ export default function GarmentPanel({ spec, dye, material, mannequin, selection
           viewRequest={camera.request}
           fitMap={fitMap}
           onRead={(taken) => setRead({ on: scene.garment, reading: taken })}
-          selectedPieces={selection.selectedPieces}
+          selectedPieces={selection.selectedPieces} seamPick={selection.pickSeam && selection.showSeams !== false ? { picked: selection.pickedSeam ?? null, onPick: selection.pickSeam } : undefined}
           onPick={tape.isOn ? () => undefined : selection.clickGarmentPiece}
         />
       </div>
@@ -90,10 +96,11 @@ export default function GarmentPanel({ spec, dye, material, mannequin, selection
         {selection.selectedPiece && <p className="rounded-full bg-accent px-3 py-1 text-[13px] font-semibold text-accent-ink">
           {t.studio.viewer.selected} {pieceLabel({ id: selection.selectedPiece, name: spec.freePieces?.find(({ id }) => id === selection.selectedPiece)?.name }, t.pattern.pieces)}</p>}
         {live.hasFailed && <p role="alert" className="rounded-full border border-line bg-surface/90 px-3 py-1 text-[13px] text-bad">{t.studio.viewer.liveFailed}</p>}
-        {!live.isOn && <FittingStatus isFitting={isFitting} hasFailed={hasFailed} onRetry={retry} />}
+        {!live.isOn && <FittingStatus isFitting={isFitting} hasFailed={hasFailed} isTooLong={isTooLong} onRetry={retry} />}
       </ViewerNotices>
       <ViewerToolStrip view={camera.view} onView={camera.showView} />
       {isTop && !live.isManual && <UnderGarmentPicker value={underKind} onChange={setUnderKind} />}
+      {mover.isOn && <PieceMovePanel hasPiece={mover.hasPiece} isMoved={mover.isMoved} step={mover.step} onNudge={mover.nudge} onReset={mover.reset} />}
       <FitMapPicker map={fitMap} reading={reading} isLive={live.isOn} onChange={setFitMap} />
       <EaseWindow spec={spec} mannequin={mannequin} garment={garment} body={scene.body} />
       </div>

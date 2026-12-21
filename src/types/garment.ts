@@ -23,6 +23,8 @@ export type Placement = {
   layer?: number;
   /** The piece lies crosswise on its body part: pattern x runs down it and y round it (a sleeve cut in one with the body). */
   isCrosswise?: true;
+  /** Moved by hand in 3D (D9): this much further out from the body (m), and turned this much in its own plane (radians). */
+  out?: number; spin?: number;
 };
 
 /** One cut piece of cloth. Two sleeves are two pieces of the same pattern piece. */
@@ -52,15 +54,23 @@ export type GarmentPiece = {
 /**
  * Two edges sewn together from start to start. When one is longer it is gathered evenly into the other. `isFold`: no seam in the
  * real garment, only where one cut piece was divided to be laid round the body (a shoulder fold, a sleeve cut in one with the
- * body); it is joined the same way but carries no seam allowance.
+ * body); it is joined the same way but carries no seam allowance. `id` / `kind`: the user seam (C1) this part of it comes from and
+ * its type (C3), absent on drafted seams (their id is `draftSeamId`).
  */
-export type GarmentSeam = { a: [piece: string, edge: string]; b: [piece: string, edge: string]; isFold?: true; fold?: SeamFold };
+export type GarmentSeam = {
+  a: [piece: string, edge: string]; b: [piece: string, edge: string]; isFold?: true; fold?: SeamFold;
+  id?: string; kind?: import("./sewing").SeamKind;
+};
 
 /**
  * How the cloth lies across a seam once sewn (CLO's fold angle and strength): `angle` (radians) as a dart's, positive towards the face,
- * 0 flat; `strength` multiplies the bending stiffness across the seam. Without it a seam folds as freely as its fabric.
+ * 0 flat; `strength` multiplies the bending stiffness across the seam (the studio's 0–20, as CLO's); `taper` makes it Variable.
+ * Without it a seam folds as freely as its fabric.
  */
-export type SeamFold = { angle: number; strength: number };
+export type SeamFold = { angle: number; strength: number; taper?: FoldTaper };
+
+/** CLO's Variable fold (2026.1): the end of the seam or line (as drawn or sewn) that carries the full angle; the other end lies flat. */
+export type FoldTaper = "start" | "end";
 
 /** A garment as data: what is cut, what is sewn to what, and where each piece starts on the body. */
 export type GarmentDesign = {

@@ -5,14 +5,16 @@ import { SAVED_DESIGN } from "@/lib/constants";
 import { pieceFlagsSchema } from "@/lib/pattern/pieceFlagsSchema";
 import type { ClothPieceId } from "@/types/freePiece";
 import type { PieceFlag, PieceFlags } from "@/types/pieceFlags";
+import { useRegisterCommands } from "./useRegisterCommands";
 
 const NONE: PieceFlags = {};
 
 /**
  * Pieces hidden from the 2D and 3D views or locked against edits on the sheet (Object Browser, A5). Hidden pieces are still
- * cut and simulated, as CLO's. Kept in this browser like the design (restored once, saved on change), and in undo.
+ * cut and simulated, as CLO's. Kept in this browser like the design (restored once, saved on change), and in undo. 3D Garment ▸
+ * Hide (D2) hides or shows the `selected` piece, ticked while hidden; greyed with nothing selected.
  */
-export function usePieceFlags(shouldRestore: boolean) {
+export function usePieceFlags(shouldRestore: boolean, selected: ClothPieceId | null = null) {
   const [flags, setFlags] = useState<PieceFlags>(NONE);
   const hasRestored = useRef(false);
   useEffect(() => {
@@ -35,6 +37,7 @@ export function usePieceFlags(shouldRestore: boolean) {
     const next = { ...flag, [key]: !flag[key] };
     return next.hidden || next.locked ? { ...rest, [piece]: next } : rest;
   });
+  useRegisterCommands({ "piece.hide": { run: () => { if (selected) toggle(selected, "hidden"); }, isEnabled: selected !== null, isChecked: Boolean(selected && flags[selected]?.hidden) } });
   return {
     flags,
     toggleHidden: (piece: ClothPieceId) => toggle(piece, "hidden"),

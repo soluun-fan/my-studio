@@ -4,7 +4,7 @@ import type { PieceId } from "@/types/pattern";
 /** Every piece id, as a record so a new `PieceId` that is missing here fails the type check. */
 const PIECE_ID_SET: Record<PieceId, true> = {
   front: true, back: true, sleeve: true, neckband: true, skirtFront: true, skirtBack: true, pantsFront: true, pantsBack: true,
-  waistband: true, sash: true, topBand: true, armholeBand: true,
+  waistband: true, sash: true, topBand: true, armholeBand: true, collar: true, collarStand: true, placket: true, pocket: true, cuff: true,
 };
 const PIECE_IDS = Object.keys(PIECE_ID_SET) as [PieceId, ...PieceId[]];
 

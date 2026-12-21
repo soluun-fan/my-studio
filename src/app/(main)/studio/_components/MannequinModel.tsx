@@ -14,7 +14,7 @@ type MannequinModelProps = { mesh: MannequinMesh; live: LiveClothLink | null };
 
 /** The mannequin: a body in black lacquer standing on the floor, or a linen dress form with a wooden neck cap and base on its stand. Live cloth moves its arms. */
 export default function MannequinModel({ mesh, live }: MannequinModelProps) {
-  const geometry = useMannequinGeometry(mesh);
+  const geometry = useMannequinGeometry(mesh, false);
   useLiveArms(geometry, live);
   const reflection = useStudioReflection(mesh.heads === null ? null : "gloss");
   const { neckEnd, bottomEnd, heads } = mesh;

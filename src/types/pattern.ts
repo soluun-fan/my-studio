@@ -1,27 +1,10 @@
 import type { ClothPieceId } from "./freePiece";
-
+import type { StyleOptions } from "./style";
 
 /** What the studio drafts. A spec without `kind` is a tee. */
 export type GarmentKind = "tee" | "dress" | "skirt" | "pants";
-export type Fit = "slim" | "regular" | "oversized";
-/** Crew and V on tees and dresses; the open necklines (scoop, square, boat: ALD adaptations §3) and off-the-shoulder (D-37) on dresses. */
-export type Neckline = "crew" | "vneck" | "scoop" | "square" | "boat" | "offShoulder";
-/** A dress's skirt: one piece with the bodice (straight), or sewn on at a waist seam as a half circle (flared) or gathered (D-39). */
-export type DressSkirt = "straight" | "flared" | "gathered";
-export type SeamAllowance = 1 | 1.5;
-
-export type MeasurementKey = "chest" | "waist" | "hip" | "length" | "sleeve";
-export type Measurements = Record<MeasurementKey, number>;
-
-export type StyleOptions = {
-  fit: Fit;
-  neckline: Neckline;
-  seamAllowance: SeamAllowance;
-  /** Dresses only; a straight skirt when missing. */
-  skirt?: DressSkirt;
-  /** Dresses only: a tie sash over a waist seam (D-38). */
-  hasSash?: boolean;
-};
+export type { DressSkirt, Fit, Neckline, SeamAllowance, SleeveStyle, StyleOptions } from "./style";
+export type MeasurementKey = "chest" | "waist" | "hip" | "length" | "sleeve"; export type Measurements = Record<MeasurementKey, number>;
 
 export type GarmentSpec = {
   kind?: GarmentKind;
@@ -29,12 +12,17 @@ export type GarmentSpec = {
   style: StyleOptions;
   /** Outline points moved by hand in the 2D pattern, kept over the draft. */ pointMoves?: PointMoves;
   /** Pieces drawn by hand (`FreePiece`, at most 24, checked by `freePiecesSchema`). */ freePieces?: import("./freePiece").FreePiece[];
+  /** A garment of drawn pieces only (video step 2, "start from nothing"): nothing is drafted; absent = the kind's draft. */ isDrawnOnly?: boolean;
+  /** Particle distance per piece (mm, plan D1, CLO's) in the finished drape; the coarse and live cloth keep the same share (`pieceFinenessOf`). */ pieceParticles?: Partial<Record<ClothPieceId, number>>;
   /** Pieces scaled by hand (CLO's Transform Pattern), 1 = as drafted, applied with the point moves. */ pieceScales?: Partial<Record<ClothPieceId, number>>;
   /** Seams sewn or unpicked by hand (C1–C5, `SeamEdits`, checked by `seamEditsSchema`); absent = the draft's seams only. */ seams?: import("./sewing").SeamEdits;
+  /** Zippers (G2) made from seams sewn by hand, each with how far it is zipped up; sent to the drape as `trims.zippers`. */ zippers?: import("./zipper").Zipper[];
+  /** Lines and shapes drawn inside pieces (B4, `InternalLine`, checked by `internalLinesSchema`). */ internalLines?: import("./internalLines").InternalLine[];
   /** Points added, edges bent or straightened by hand (CLO's Edit Curve Point), after `pointMoves`. */ outlineEdits?: import("./outlineEdits").OutlineEdits;
   /** Seam allowances set by hand per edge, with corner styles (plan B6). */ allowances?: import("./allowance").GarmentAllowances;
+  /** Pieces put on an arrangement point round the avatar (C6), by piece key; absent = each starts where its garment lays it. */ arrangement?: import("./arrangement").Arrangement;
+  /** Graphics and logos printed on pieces (F4): display only, left out of every drape. */ graphics?: import("./pieceGraphic").PieceGraphic[];
 };
-
 export type Point = { x: number; y: number };
 /**
  * Outline points moved by hand (CLO's Edit Pattern): per piece, each point's name (`outlineVertices`) and how far (cm) it moved
@@ -59,7 +47,7 @@ export type Dimension = { from: Point; to: Point; kind: DimensionKind; value: nu
 
 /** Pattern pieces, shared by the 2D pattern and the 3D garment (both sleeves map to "sleeve"). */
 export type PieceId =
-  | "front" | "back" | "sleeve" | "neckband" | "skirtFront" | "skirtBack" | "pantsFront" | "pantsBack" | "waistband" | "sash" | "topBand" | "armholeBand";
+  | "front" | "back" | "sleeve" | "neckband" | "skirtFront" | "skirtBack" | "pantsFront" | "pantsBack" | "waistband" | "sash" | "topBand" | "armholeBand" | "collar" | "collarStand" | "placket" | "pocket" | "cuff";
 
 export type PieceDraft = {
   id: ClothPieceId;
@@ -77,7 +65,6 @@ export type PieceDraft = {
   /** A piece drawn by hand carries the name the user gave it (drafted pieces are named by `id`). */
   name?: string;
 };
-
 export type Bounds = { minX: number; minY: number; maxX: number; maxY: number };
 
 export type PatternPiece = PieceDraft & {
@@ -114,11 +101,10 @@ export type DraftedPattern = {
   height: number;
   armholeLength: number;
   sleeveCapLength: number;
+  /** Cap length (cm) meant to be gathered into the armhole (a puff sleeve), not counted as ease; absent = none. */ capGather?: number;
   necklineLength: number;
-  /** Rib neckband length before it is stretched into the neckline (cm). */
-  neckbandLength: number;
-  /** Largest length difference (cm) between front and back seams sewn together (shoulders, sides). */
-  seamMismatch: number;
+  /** Rib neckband length before it is stretched into the neckline (cm). */ neckbandLength: number;
+  /** Largest length difference (cm) between front and back seams sewn together (shoulders, sides). */ seamMismatch: number;
 };
 
 export type SewingStep = { title: string; detail: string };

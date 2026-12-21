@@ -16,6 +16,17 @@ CLO 2025.0–2025.2 release notes (Library window, keyframe animation, seamless 
 > marked `[~] CUT` are dropped: posing, animation, renders and video, colourways, fabric looks/colours/prints, graphics,
 > 3D pen UI, GLB/OBJ export. Their studio UI was removed on 2026-12-18; built engine code that saved projects still read stays.
 
+## Video first (owner, 2026-12-16): the finish line for now
+
+The owner's decision: build only what "The owner's CLO video" below needs, end to end in /studio, then the rest. **In scope:**
+B4, B7, B9 (and B2 as built), C1–C6, D1 (with per-piece particle distance), D2, D4 (with turned seams and a variable fold angle),
+D7, D8, D9, D3 (done), E1, F2, F4, G1, G3 (done), I1, plus editing in 2D while the 3D keeps simulating. **Parked until the video
+test passes:** L1–L9 (users draw their own pieces, B3), E2–E7, J2–J6, G2, G4, G5, F3, F5, F7, H2, H3, I2, I4, B5, B6, B8, B10–B13,
+K1. Who does what: "Manager → all: video first" in `lanes-talk.md`. Done = `tests/e2e/cloVideo` passes every step.
+**Checks (owner, same day):** per commit, the touched tests plus the drape fingerprint (`tests/drape/fingerprint.test.ts`,
+through `scripts/heavy.sh`); the full suite once per batch, by the session merging, before each merge into `main`. A fingerprint
+that changes still needs full before / after shots.
+
 ## Two sessions at once: lanes (added 2026-12-15)
 
 Two sessions work on `clo-workflow` at the same time. Each builds only its own lane, so they rarely touch the same files.
@@ -240,11 +251,17 @@ AI reads style choices only, never geometry (CLAUDE.md rule).
         solid (laid out on the server, where it hangs now in the live cloth), moved and turned as one body by shape matching
         each substep (`solveSolids`); it still falls, rides its seams and lies on the body. Lane 1: un-grey Solidify in
         `PieceStateChoice.tsx` (`{ id: "solid", state: "solid" }`) and register the menu's `piece.solidify` like Freeze.
+      - *Strengthen* (Claude PA-T4, 2026-12-17): `pieceContacts[id].strengthen` (1–20 ×, `pieceStiffen` → `DrapeMesh.stiffen`, server
+        and live cloth); Property Editor field `PieceStrengthenField`, 3D Garment ▸ Strengthen ticks it (4 ×) or clears it.
 - [x] D3 (engine fb1ccf7; studio 17b6840) **Layers** per piece (outer layers stay outside inner ones) and per-piece **additional collision thickness**.
       - *Engine side landed* (lane 2, 2026-12-15): `pieceContacts` in the drape request and live cloth, layer and thickness
         in cloth-on-cloth contact. Left: the Property Editor fields and saving them (lane 1).
 - [ ] D4 **Fold angle and fold strength** per seam and internal line (exists in construction code: expose it); **fold
       arrangement** to fold collars, cuffs and pleats before simulating.
+      - *Fold angle / strength, Turned, Variable* (Claude PA-T4, 2026-12-17): internal lines with `use: "fold"` become creases
+        (`withLineFolds`, in `designGarment`); `SeamFold.taper` ("start" | "end") fades the angle to flat (`taperedFoldAngle`);
+        CLO's 0–360° ↔ radians (`foldAngleOfDegrees`). Studio: seam type Turned / Fold angle in the sewing tool panel
+        (`SeamTypeFields`), fold fields on fold lines (`FoldFields`). Left: fold arrangement; the neckband fold waits for the owner.
 - [ ] D5 **Elastic / shirring** on an edge or internal line (ratio, strength): gathers in 3D. (Edges: engine + studio 883065c; internal lines wait for B4.)
 - [x] D6 (studio 247f69a) **Shrinkage** weft / warp per piece (%).
       - *Engine side landed* (lane 2, 2026-12-15): `weftPct` / `warpPct` per piece in `pieceContacts`; left: the two fields.

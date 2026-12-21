@@ -2,10 +2,13 @@
 export const selectionText = {
   title: "Selection",
   copyName: "{name} copy",
+  mirrorName: "{name} mirror",
   garment: "Garment",
   piece: "Piece",
   edge: "Edge",
   kind: "Kind",
+  drawnPieces: "Drawn pieces",
+  pieceCount: "Pieces",
   fabric: "Fabric",
   size: "Size",
   cut: "Cut",
@@ -18,4 +21,19 @@ export const selectionText = {
   straight: "Straight",
   hint: "Select a piece in 2D, 3D or the Object Browser to see and set its properties; with the edit tool, pick an edge.",
   edgeHint: "Type an exact length or change its shape in the edge panel on the 2D window.",
+  allowance: {
+    title: "Seam allowance",
+    hint: "Only the cut line moves: the seam line, the sewing and the 3D garment stay as they are. Print, DXF and fabric needed follow.",
+    width: "Width",
+    hemWidth: "Hem depth",
+    corner: "Corner at the end",
+    corners: { mitred: "Mitred", squared: "Squared", turnedBack: "Turned back" },
+    cornerHints: {
+      mitred: "The two allowance lines meet in a point.",
+      squared: "The next edge's allowance is cut square to its seam.",
+      turnedBack: "Mirrored across the hem line, so the turned-up hem lies on the seam allowance beside it.",
+    },
+    reset: "Use the garment's allowance",
+    fold: "A fold edge: it is cut on the fold, so it has no allowance.",
+  },
 };

@@ -1,0 +1,16 @@
+# What `vercel` never uploads: the same as .gitignore (the CLI does not read it), so secrets, builds,
+# screenshots and the owner's photos stay on this machine.
+/node_modules
+/.next/
+/out/
+/build
+.DS_Store
+.env*
+!.env.example
+*.tsbuildinfo
+/shots
+/evals/renders
+/evals/photos
+.omc/
+.claude/settings.local.json
+.vercel

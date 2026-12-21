@@ -2,25 +2,23 @@ import { tunedFabric } from "@/lib/cloth/tunedFabric";
 import { clearTriangles } from "@/lib/drape/clearTriangles";
 import { elasticGrip } from "@/lib/drape/elasticGrip";
 import { stepDrape } from "@/lib/drape/stepDrape";
-import { bendArm } from "@/lib/mannequin/bendArm";
 import { dressingForm } from "@/lib/mannequin/dressingForm";
 import { mannequinOfMesh } from "@/lib/mannequin/mannequinOfMesh";
 import type { DrapeMesh } from "@/types/drape";
 import type { ArmRig } from "@/types/garment3d";
 import type { GarmentFabrics } from "@/types/drape";
 import type { LiveFabric, LiveFrame, LivePart, LivePhase, LiveRequest, LiveThreads } from "@/types/live";
+import { bentBody } from "./bentBody";
 import { carryCloth } from "./carryCloth";
+import { cutLiveGarment } from "./cutLiveGarment";
 import { ClothHand } from "./ClothHand";
 import { ClothPins } from "./ClothPins";
-import { layOutGarment } from "./layOutGarment";
-import { livePartsOf } from "./livePartsOf";
-import { liveSpacing } from "./liveSpacing";
-import { liveView } from "./liveView";
+import { liveViewOf } from "./liveViewOf";
 import { pieceDrapeState } from "./pieceDrapeState";
 import { pieceSlots } from "./pieceSlots";
 import { prepareFall } from "./prepareFall";
-import { seamOfThreads } from "./seamOfThreads";
-import { sewingSteps } from "./sewingSteps";
+
+type LiveCut = ReturnType<typeof cutLiveGarment>;
 
 /** Coarser and in longer steps than the server's finished garment, so it keeps up with the clock. */
 const SUBSTEP = 1 / 360;
@@ -28,41 +26,38 @@ const SUBSTEP = 1 / 360;
 const CLEAR_EVERY = 2;
 /** Cloth rests once its points move less than this (m, on average) in this many substeps. The arms are in place well before `SETTLING` (s). */
 const STILL = 0.0002;
-const LOOK_EVERY = 90;
-const SETTLING = 1.5;
+const LOOK_EVERY = 90, SETTLING = 1.5;
 /** Cloth carried over from an edited pattern starts this late (s) in the fall: the arms are already in their pose. */
 const CARRIED_AT = 1;
 
 /** A garment sewn and worn while you watch (the server's solver, a substep at a time), with a hand that can pull the cloth.
- * An edited pattern starts from the cloth before the edit (`carried`) and settles to its new shape. */
+ * An edited pattern starts from the cloth before the edit (`carried`, or `recut` in place) and settles to its new shape. */
 export class LiveCloth {
   static readonly substep = SUBSTEP;
-  readonly parts: LivePart[];
-  readonly threads: LiveThreads;
+  parts!: LivePart[]; threads!: LiveThreads;
   phase: LivePhase = "sewing";
-  private readonly laid: ReturnType<typeof layOutGarment>;
-  private readonly sewing: ReturnType<typeof sewingSteps>;
-  private loose: Float64Array;
+  private laid!: LiveCut["laid"]; private sewing!: LiveCut["sewing"]; private loose!: Float64Array;
+  private readonly form: Parameters<typeof cutLiveGarment>[1];
   private fall: ReturnType<typeof prepareFall> | null = null;
   private fabric: GarmentFabrics;
-  private hand: ClothHand | null = null;
-  private pins: ClothPins | null = null;
-  private lookedAt: Float64Array | null = null;
-  private shownArms: ArmRig[] | null = null;
-  private steps = 0;
+  private hand: ClothHand | null = null; private pins: ClothPins | null = null;
+  private lookedAt: Float64Array | null = null; private shownArms: ArmRig[] | null = null; private steps = 0;
 
-  constructor(private readonly request: LiveRequest) {
-    const { spec, wearer, body, relaxed, construction } = request;
+  constructor(private request: LiveRequest) {
+    const { wearer, body, relaxed } = request;
     const mannequin = mannequinOfMesh(body);
-    this.fabric = { main: tunedFabric(request.fabric, request.tuning), pieces: request.pieceFabrics, contacts: request.pieceContacts };
-    this.laid = layOutGarment(spec, { ...dressingForm(wearer, mannequin, body === relaxed ? mannequin : mannequinOfMesh(relaxed)), worn: request.worn }, liveSpacing(request.quality), construction);
-    const { design, cut, arranged } = this.laid;
-    this.sewing = sewingSteps(this.laid);
-    this.loose = arranged;
-    this.parts = livePartsOf(design, cut);
-    this.threads = { ...cut.threads, seam: seamOfThreads(design, cut) };
-    const carried = request.carried && carryCloth(request.carried, this.parts, cut.looseCount);
-    if (carried) this.fallFrom(carried, CARRIED_AT);
+    this.fabric = { main: tunedFabric(request.fabric, request.tuning), pieces: request.pieceFabrics, contacts: request.pieceContacts, trims: request.trims };
+    this.form = { ...dressingForm(wearer, mannequin, body === relaxed ? mannequin : mannequinOfMesh(relaxed)), worn: request.worn };
+    this.cutOut(request.carried, CARRIED_AT);
+  }
+
+  /** The pattern edited in 2D, cut again while the cloth keeps simulating: carried over from where it hangs now, on the same form. */
+  recut(spec: LiveRequest["spec"]): void {
+    const hanging = this.fall ? { parts: this.parts, positions: this.view().positions } : undefined;
+    const elapsed = Math.max(CARRIED_AT, this.fall?.state.elapsed ?? 0);
+    this.letGo();
+    Object.assign(this, { request: { ...this.request, spec }, fall: null, pins: null, phase: "sewing", steps: 0, lookedAt: null });
+    this.cutOut(hanging, elapsed);
   }
 
   /** Moves the cloth on by one substep. */
@@ -82,13 +77,13 @@ export class LiveCloth {
   }
 
   /** The same garment in other cloth (pieces too), from where it hangs now. */
-  changeFabric({ fabric, tuning, pieceFabrics, pieceContacts }: LiveFabric): void {
-    this.fabric = { main: tunedFabric(fabric, tuning), pieces: pieceFabrics, contacts: pieceContacts };
+  changeFabric({ fabric, tuning, pieceFabrics, pieceContacts, trims }: LiveFabric): void {
+    this.fabric = { main: tunedFabric(fabric, tuning), pieces: pieceFabrics, contacts: pieceContacts, trims };
     if (!this.fall) return;
     this.letGo();
     const { mesh, state } = this.fall, { positions, previous, moved, elapsed } = state;
     Object.assign(mesh, pieceSlots(this.laid.design, this.laid.cut, this.fabric.main, pieceFabrics, pieceContacts));
-    Object.assign(state, pieceDrapeState(mesh, this.fabric.main, this.laid.design, this.laid.cut, pieceContacts, positions), { positions, previous, moved, elapsed });
+    Object.assign(state, pieceDrapeState(mesh, this.fabric.main, this.laid.design, this.laid.cut, pieceContacts, positions, trims, this.laid.pattern), { positions, previous, moved, elapsed });
     this.pins?.reapply();
     this.steadyBands(mesh);
     this.wake();
@@ -113,14 +108,21 @@ export class LiveCloth {
 
   /** The cloth as it is now; the mannequin's points too when its arms have moved since the last frame. */
   frame(): LiveFrame {
-    const { cut, spread, mannequin } = this.laid;
-    const view = this.fall ? liveView(cut, this.fall.state, this.fall.formAt(this.fall.state.elapsed).field) : { positions: Float32Array.from(this.loose), tightness: new Float32Array(cut.looseCount) };
+    const { spread, mannequin } = this.laid;
+    const view = this.view();
     const arms = this.fall?.armsAt(this.fall.state.elapsed) ?? spread;
-    const hasMoved = arms !== this.shownArms;
+    const body = arms !== this.shownArms ? bentBody(mannequin, arms) : null;
     this.shownArms = arms;
-    const body = hasMoved ? Float32Array.from(mannequin.surface.positions) : null;
-    if (body) arms.forEach((arm, k) => bendArm(mannequin.surface, mannequin.arms[k], arm, body));
     return { phase: this.phase, ...view, body, pins: this.pins?.positions() ?? new Float32Array(0) };
+  }
+
+  private view() { return liveViewOf(this.laid.cut, this.fall, this.loose); }
+
+  /** Cuts the request's pattern on the form; with cloth `carried` in, it falls from there (`elapsed` s into the fall), else it is sewn. */
+  private cutOut(carried: LiveRequest["carried"], elapsed: number): void {
+    Object.assign(this, cutLiveGarment(this.request, this.form));
+    const cloth = carried && carryCloth(carried, this.parts, this.laid.cut.looseCount);
+    if (cloth) this.fallFrom(cloth, elapsed);
   }
 
   /** Lets the sewn cloth fall from `loose`, `elapsed` (s) into the fall. */
@@ -136,7 +138,6 @@ export class LiveCloth {
   private steadyBands(mesh: DrapeMesh): void { if (this.fall) this.fall.state.grip = elasticGrip(mesh, this.fall.state.grain, this.fall.state.inverseMass, SUBSTEP); }
 
   private letGo(): void { this.hand?.letGo(); this.hand = null; }
-
   private wake(): void { if (this.phase === "still") this.phase = "falling"; this.lookedAt = null; }
 
   private look(): void {

@@ -3,7 +3,7 @@
 import type { StudioCommand, StudioCommandId } from "@/types/studioCommands";
 import { useRegisterCommands } from "./useRegisterCommands";
 
-type PatternTool = "select" | "transform" | "edit" | "polygon" | "rectangle" | "sewSegment" | "sewFree";
+type PatternTool = "select" | "transform" | "edit" | "polygon" | "rectangle" | "sewSegment" | "sewFree" | "internalLine";
 
 type PatternWindow = {
   tool: PatternTool; setTool: (tool: PatternTool) => void;
@@ -26,6 +26,9 @@ export function usePatternCommands({ tool, setTool, hasMovedPoints, resetPoints,
     "tool.rectangle": on(() => setTool("rectangle"), true, tool === "rectangle"),
     "sew.segment": on(() => setTool("sewSegment"), true, tool === "sewSegment"),
     "sew.free": on(() => setTool("sewFree"), true, tool === "sewFree"),
+    "tool.internalLine": on(() => setTool("internalLine"), true, tool === "internalLine"),
+    // Seam allowance per edge (B6): pick an edge with the edit tool; the Property Editor sets its width and corner.
+    "pattern.seamAllowance": on(() => setTool("edit")),
     "points.reset": on(resetPoints, hasMovedPoints),
     "pattern.dimensions": on(view.toggleDimensions, true, view.showDimensions),
     "pattern.zoomIn": on(view.zoomIn, view.canZoomIn),

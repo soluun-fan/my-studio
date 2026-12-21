@@ -7,10 +7,10 @@ import { nextFreePieceId } from "./nextFreePieceId";
 import { withoutFreePiece } from "./withoutFreePiece";
 
 /** An outline to add; a pasted copy also brings its cut, grain, allowance and name. */
-type Shape = { start: Point; outline: OutlineSegment[] } & Partial<Pick<FreePiece, "cut" | "grainAngle" | "allowance" | "name">>;
+type Shape = { start: Point; outline: OutlineSegment[] } & Partial<Pick<FreePiece, "cut" | "grainAngle" | "allowance" | "name" | "mirror">>;
 
 /** What the user can change on a drawn piece in its panel. */
-export type FreePieceChange = Partial<Pick<FreePiece, "name" | "cut" | "grainAngle" | "allowance">>;
+export type FreePieceChange = Partial<Pick<FreePiece, "name" | "cut" | "grainAngle" | "allowance" | "dressedLast">>;
 
 /**
  * Pieces drawn by hand in the 2D window (CLO's polygon and rectangle tools): add one from a drawn outline (named from

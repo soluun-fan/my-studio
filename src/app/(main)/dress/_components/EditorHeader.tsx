@@ -35,7 +35,7 @@ export default function EditorHeader(p: Props) {
         </div>
       </details>
       <div className="hidden sm:block"><LanguageSwitch locale={p.locale} /></div>
-      <AccountButton label={p.signIn} className="flex h-7 items-center rounded-md px-2.5 text-[12px] font-medium text-ink-2 transition hover:bg-surface-2 hover:text-ink" />
+      <AccountButton label={p.signIn} className="flex h-7 items-center rounded-md border border-ink-2/60 px-2.5 text-[12px] font-semibold text-ink transition hover:border-ink hover:bg-surface-2" />
     </div>
     <div className="flex min-h-11 items-center gap-2 overflow-x-auto border-t border-line px-3 text-sm md:px-5">
       <button aria-label={t.undo} title={`${t.undo} · ⌘Z`} onClick={p.undo} disabled={!p.canUndo} className="rounded p-2 hover:bg-surface-2 disabled:opacity-30"><Undo2 className="size-4" /></button>

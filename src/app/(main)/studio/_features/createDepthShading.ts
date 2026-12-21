@@ -2,12 +2,10 @@ import { DepthTexture, HalfFloatType, Vector2, WebGLRenderTarget } from "three";
 import type { PerspectiveCamera, Scene, WebGLRenderer } from "three";
 import { GTAOPass } from "three/examples/jsm/postprocessing/GTAOPass.js";
 import { OutputPass } from "three/examples/jsm/postprocessing/OutputPass.js";
+import { DEPTH_SHADE } from "./depthShade";
 
-/** How far (m) a surface looks round itself for what shades it: about the depth of a garment's folds. */
-const REACH = { radius: 0.07, distanceExponent: 1.4, thickness: 0.06, distanceFallOff: 1, scale: 1.25, samples: 16 };
-const SMOOTHING = { lumaPhi: 10, depthPhi: 2, normalPhi: 3, radius: 6, radiusExponent: 1.5, rings: 2, samples: 12 };
-/** The deepest this shade gets (1 = black): light bounces about even in a narrow gap, such as between neck and neckband. */
-const DEEPEST = 0.8;
+const { reach: REACH, smoothing: SMOOTHING, deepest: DEEPEST } = DEPTH_SHADE;
+
 /** Edge smoothing of the picture the shading is worked out from. */
 const SAMPLES = 4;
 

@@ -6,14 +6,14 @@ import type { StudioCommandId } from "@/types/studioCommands";
  */
 export const PLANNED_COMMANDS: ReadonlySet<StudioCommandId> = new Set<StudioCommandId>([
   // 2D Pattern
-  "tool.internalLine", "tool.dart", "tool.notch", "pattern.seamAllowance", "pattern.symmetric", "pattern.slashSpread",
-  "pattern.pleats", "pattern.cutSew", "pattern.grainLine", "pattern.grading", "pattern.measure", "pattern.importDxf",
+  "tool.dart", "tool.notch", "pattern.slashSpread",
+  "pattern.pleats", "pattern.grainLine", "pattern.grading", "pattern.measure", "pattern.importDxf",
   // 3D Garment
-  "sim.quality", "tool.foldArrange", "arrange.reset", "piece.strengthen", "piece.hide",
+  "tool.foldArrange",
   // Avatar
   "avatar.tapes", "avatar.fittingSuit",
   // Sewing
-  "sew.multi", "sew.check", "sew.show",
+  "sew.multi", "sew.check",
   // Export
   "export.techPack",
 ]);

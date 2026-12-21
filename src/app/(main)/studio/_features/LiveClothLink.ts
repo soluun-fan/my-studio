@@ -1,6 +1,7 @@
 import type { LiveCommand, LiveFabric, LiveFrame, LiveMessage, LivePart, LivePhase, LiveRequest, LiveThreads } from "@/types/live";
 
-type Listener = { onReady: () => void; onPhase: (phase: LivePhase) => void; onFail: () => void };
+/** `onRecut`: the pattern was cut again in place (`recut`), so the parts drawn have changed. */
+type Listener = { onReady: () => void; onPhase: (phase: LivePhase) => void; onFail: () => void; onRecut?: () => void };
 
 /** The page's end of the live cloth: talks to its worker and holds the newest frame for the 3D view to draw. React only hears of changes of phase. */
 export class LiveClothLink {
@@ -11,10 +12,10 @@ export class LiveClothLink {
   body: Float32Array | null = null;
   private readonly worker = new Worker(new URL("./liveClothWorker.ts", import.meta.url), { type: "module" });
 
-  constructor(readonly request: LiveRequest, { onReady, onPhase, onFail }: Listener) {
+  constructor(readonly request: LiveRequest, { onReady, onPhase, onFail, onRecut }: Listener) {
     this.worker.onmessage = ({ data }: MessageEvent<LiveMessage>) => {
       if (data.type === "failed") { onFail(); return; }
-      if (data.type === "ready") { this.parts = data.parts; this.threads = data.threads; return; }
+      if (data.type === "ready") { this.parts = data.parts; this.threads = data.threads; if (this.frame) onRecut?.(); return; }
       const before = this.frame;
       this.frame = data;
       this.body = data.body ?? this.body;
@@ -26,6 +27,8 @@ export class LiveClothLink {
   }
 
   changeFabric(fabric: LiveFabric) { this.tell({ type: "fabric", ...fabric }); }
+  /** An edit in 2D, cut into the cloth while it keeps simulating. */
+  recut(spec: LiveRequest["spec"]) { this.tell({ type: "recut", spec }); }
   grab(point: number) { this.tell({ type: "grab", point }); }
   drag(to: [number, number, number]) { this.tell({ type: "drag", to }); }
   /** Lets go; `pin` leaves the cloth pinned there. */

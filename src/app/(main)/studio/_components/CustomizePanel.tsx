@@ -1,8 +1,11 @@
 import { useDictionary } from "@/lib/i18n/useDictionary";
+import { SLEEVE_STYLES } from "@/lib/pattern/sleeveStyles";
 import type { GarmentKind, StyleOptions } from "@/types/pattern";
 import PanelSection from "./PanelSection";
 import PillGroup from "./PillGroup";
 import DressStyleSection from "./DressStyleSection";
+import TeeHemSection from "./TeeHemSection";
+import TeePocketSection from "./TeePocketSection";
 
 const TEE_NECKLINES = ["crew", "vneck"] as const;
 const DRESS_NECKLINES = ["crew", "vneck", "scoop", "square", "boat", "offShoulder"] as const;
@@ -25,7 +28,25 @@ export default function CustomizePanel({ kind, style, onChange }: CustomizePanel
           options={(["slim", "regular", "oversized"] as const).map((fit) => ({ value: fit, label: fitNames[fit] }))}
         />
       </PanelSection>
-      {(kind === "tee" || kind === "dress") && (
+      {kind === "tee" && (
+        <PanelSection title={t.collar} hint={t.collarHint}>
+          <PillGroup
+            value={style.collar ?? "none"}
+            onChange={(value) => onChange("collar", value === "none" ? undefined : value)}
+            options={(["none", "henley", "polo", "mandarin", "shirt"] as const).map((collar) => ({ value: collar, label: t.collars[collar] }))}
+          />
+        </PanelSection>
+      )}
+      {kind === "tee" && style.collar && (
+        <PanelSection title={t.closure}>
+          <PillGroup
+            value={style.closure ?? "buttons"}
+            onChange={(value) => onChange("closure", value === "buttons" ? undefined : value)}
+            options={(["buttons", "zip"] as const).map((closure) => ({ value: closure, label: t.closures[closure] }))}
+          />
+        </PanelSection>
+      )}
+      {(kind === "dress" || (kind === "tee" && !style.collar)) && (
         <PanelSection title={t.neckline}>
           <PillGroup
             value={style.neckline}
@@ -34,7 +55,27 @@ export default function CustomizePanel({ kind, style, onChange }: CustomizePanel
           />
         </PanelSection>
       )}
+      {kind === "tee" && (
+        <PanelSection title={t.sleeveStyle}>
+          <PillGroup
+            value={style.sleeveStyle ?? "setIn"}
+            onChange={(value) => onChange("sleeveStyle", value)}
+            options={SLEEVE_STYLES.map((sleeve) => ({ value: sleeve, label: t.sleeveStyles[sleeve] }))}
+          />
+          {/* A bell hangs open and a bishop is always gathered into its cuffs: only the others choose. */}
+          {style.sleeveStyle !== "bell" && style.sleeveStyle !== "bishop" && <div className="mt-3">
+            <PillGroup
+              label={t.cuffs}
+              value={style.hasCuffs ? "rib" : "none"}
+              onChange={(value) => onChange("hasCuffs", value === "rib")}
+              options={(["none", "rib"] as const).map((cuff) => ({ value: cuff, label: t.cuffChoices[cuff] }))}
+            />
+          </div>}
+        </PanelSection>
+      )}
       {kind === "dress" && <DressStyleSection style={style} onChange={onChange} />}
+      {kind === "tee" && <TeeHemSection style={style} onChange={onChange} />}
+      {kind === "tee" && <TeePocketSection style={style} onChange={onChange} />}
       <PanelSection title={t.seamAllowance}>
         <PillGroup
           value={style.seamAllowance}

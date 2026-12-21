@@ -25,8 +25,12 @@ const fitOf = (a: number, b: number): SeamFit => {
 export function seamLengths(design: GarmentDesign, drafted?: GarmentDesign): SeamLength[] {
   const lengthsOf = (garment: GarmentDesign) => {
     const lengthOf = ([key, name]: [string, string]) => {
-      const edge = garment.pieces.find((piece) => piece.key === key)?.edges.find((candidate) => candidate.name === name);
-      return edge ? polylineLength(edge.points) * 100 : NaN;
+      const piece = garment.pieces.find((candidate) => candidate.key === key);
+      // A side sewn onto a mark (the chest pocket onto its place on the front) is named `mark:<name>`, as `cutGarment` keys it.
+      const line = name.startsWith("mark:")
+        ? piece?.marks?.find((mark) => `mark:${mark.name}` === name)
+        : piece?.edges.find((candidate) => candidate.name === name);
+      return line ? polylineLength(line.points) * 100 : NaN;
     };
     return new Map(garment.seams.map((seam) => [draftSeamId(seam), { a: lengthOf(seam.a), b: lengthOf(seam.b) }]));
   };

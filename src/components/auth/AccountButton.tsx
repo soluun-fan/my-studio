@@ -13,7 +13,7 @@ export default function AccountButton({ label, className }: AccountButtonProps) 
     <>
       <Show when="signed-out">
         <SignInButton mode="modal">
-          <button type="button" className={className ?? "flex h-8 items-center rounded-full px-3 text-[13px] font-medium text-white/80 transition hover:bg-white/10 hover:text-white"}>
+          <button type="button" className={className ?? "flex h-8 items-center rounded-full border border-white/60 px-4 text-[13px] font-semibold text-white transition hover:border-white hover:bg-white/15"}>
             {label}
           </button>
         </SignInButton>
