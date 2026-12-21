@@ -46,7 +46,7 @@ export default function PhotoReference({ photo, details, look: { spec, fabric, p
   }
 
   return (
-    <figure className="absolute bottom-3 left-3 z-20 w-52 overflow-hidden rounded-md border border-line bg-surface/95 text-[12px] text-ink shadow-lg backdrop-blur sm:w-60">
+    <figure className="absolute bottom-3 left-3 z-20 max-h-[calc(100%-1.5rem)] w-52 overflow-y-auto rounded-md border border-line bg-surface/95 text-[12px] text-ink shadow-lg backdrop-blur sm:w-60">
       <figcaption className="flex items-center justify-between gap-2 border-b border-line px-2.5 py-1.5">
         <span className="truncate font-medium">{t.title}</span>
         <button type="button" onClick={() => setIsOpen(false)} aria-label={t.hide} title={t.hide} className="flex size-6 items-center justify-center rounded text-ink-2 hover:bg-surface-2 hover:text-ink">
@@ -57,7 +57,7 @@ export default function PhotoReference({ photo, details, look: { spec, fabric, p
       <div className="flex justify-center bg-surface-2">
         <div className="relative">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={photo} alt={t.alt} className="block max-h-56 max-w-full" />
+          <img src={photo} alt={t.alt} className="block max-h-32 max-w-full sm:max-h-56" />
           {guides && <PhotoGuideLines guides={guides} onDrop={(drop) => applyDraggedLength(spec, guides, drop, studio.setSpec)} />}
         </div>
       </div>

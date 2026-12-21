@@ -100,7 +100,7 @@ describe("patterned cloth", () => {
 describe("the garment fills the picture", () => {
   it.each(GARMENT_KINDS.flatMap((kind) => [0.7, 1, 1.6].map((aspect) => [kind, aspect] as const)))("%s, picture %f times as wide as high", (kind, aspect) => {
     const frame = garmentFrame(applyGarmentKind(DEFAULT_SPEC, kind), "body");
-    const { position, target, fov } = viewerCameraPose("front", frame, false, null, aspect);
+    const { position, target, fov } = viewerCameraPose("front", frame, aspect);
     const high = 2 * position.distanceTo(target) * Math.tan((fov * Math.PI) / 360);
     const shown = frame.topY + frame.headroom - frame.bottomY;
     expect(high).toBeGreaterThan(shown);

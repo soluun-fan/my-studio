@@ -20,7 +20,7 @@ const posed = (arm: ArmJoints, raise: number, elbow: number): ArmJoints => {
   const hand = wrist.clone().add(wrist.clone().sub(bent).setLength(0.08));
   return { ...arm, joint: joint.toArray(), elbow: bent.toArray(), wrist: wrist.toArray(), hand: hand.toArray() };
 };
-const TEE: ViewerFrame = { topY: 1.45, bottomY: 0.85, detailY: 1.2, headroom: 0.3, width: 0.92 };
+const TEE: ViewerFrame = { topY: 1.45, bottomY: 0.85, headroom: 0.3, width: 0.92 };
 
 // Raised arms were cut off by the picture's edge (2026-12-15).
 describe("the camera takes in arms posed by hand", () => {
@@ -54,7 +54,7 @@ describe("the camera steps back for what its widest lens cannot take in", () => 
   it("an arm out at shoulder height stays in a narrow picture", () => {
     const framed = framedWithArms(TEE, armReach([posed(LEFT, 90, 0), mirrored(LEFT)]));
     const aspect = 0.6;
-    const { position, target, fov } = viewerCameraPose("front", framed, false, null, aspect);
+    const { position, target, fov } = viewerCameraPose("front", framed, aspect);
     const high = 2 * position.distanceTo(target) * Math.tan((fov * Math.PI) / 360);
     expect(high * aspect).toBeGreaterThan(framed.width);
   });

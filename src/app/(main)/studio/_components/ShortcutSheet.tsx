@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import { X } from "lucide-react";
 import { useDictionary } from "@/lib/i18n/useDictionary";
 import type { CommandStates } from "../_features/createCommandStore";
-import { STUDIO_MENUS } from "../_features/studioMenus";
+import { shownStudioMenus } from "../_features/shownStudioMenus";
 
 /** File and Edit shortcuts, which are not in the catalogue (their menus are built with the project and the history). */
 const FILE_AND_EDIT = [
@@ -43,7 +43,7 @@ export default function ShortcutSheet({ states, onClose }: ShortcutSheetProps) {
             {row(t.history.redo, "Ctrl+Shift+Z / Ctrl+Y")}
           </ul>
         </section>
-        {STUDIO_MENUS.map(({ key, entries }) => {
+        {shownStudioMenus().map(({ key, entries }) => {
           const keyed = entries.filter((entry) => entry.shortcut);
           if (keyed.length === 0) return null;
           return (

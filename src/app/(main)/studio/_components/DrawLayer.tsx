@@ -39,7 +39,6 @@ export default function DrawLayer({ tool, sheet, scale, points, box, pointer, ha
           ? <circle key={k} cx={at.x} cy={at.y} r={dot} strokeWidth={line} style={{ ...ink, fill: "var(--surface)" }} />
           : <rect key={k} x={at.x - dot} y={at.y - dot} width={dot * 2} height={dot * 2} strokeWidth={line} style={{ ...ink, fill: k === 0 ? "var(--accent)" : "var(--surface)" }} />))}
         {box && tool === "rectangle" && <rect x={left} y={top} width={width} height={height} strokeWidth={line} style={ink} />}
-        {box && tool === "ellipse" && <ellipse cx={left + width / 2} cy={top + height / 2} rx={width / 2} ry={height / 2} strokeWidth={line} style={ink} />}
         {box && <text x={left + width} y={top + height + dot * 4} fontSize={dot * 3} textAnchor="end" style={{ fill: "var(--ink)" }}>{`${width.toFixed(1)} × ${height.toFixed(1)} cm`}</text>}
       </g>
     </g>

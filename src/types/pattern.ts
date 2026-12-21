@@ -122,7 +122,7 @@ export type YardageEstimate = {
 
 export type PresetSlug = "relaxed-crew-tee" | "slim-v-neck" | "oversized-long-sleeve";
 
-/** Text (label, description, prompt) lives in the dictionaries under studio.presets[slug]. */
+/** Text (label, description) lives in the dictionaries under studio.presets[slug]. */
 export type StylePreset = { slug: PresetSlug; spec: GarmentSpec };
 
 /** Who the tee is for: decides which body measurements the studio asks for and where they are taken. */

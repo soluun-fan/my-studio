@@ -1,25 +1,20 @@
 "use client";
 
 import { LoaderCircle } from "lucide-react";
-import { FABRIC_PRESETS } from "@/lib/cloth/fabricPresets";
 import { useDictionary } from "@/lib/i18n/useDictionary";
-import type { FabricDye } from "@/types/fabric";
 import { LIBRARY_DRAG_TYPE } from "../_features/libraryDragType";
 import type { LibraryEntry } from "../_features/libraryEntries";
 import { libraryThumbnailOf } from "../_features/libraryThumbnailOf";
 import { useLibraryThumbnail } from "../_features/useLibraryThumbnail";
-import FabricSwatch from "./FabricSwatch";
 
-type LibraryCardProps = { entry: LibraryEntry; dye: FabricDye; onLoad: () => void };
+type LibraryCardProps = { entry: LibraryEntry; onLoad: () => void };
 
 /** One Library card: the engine's picture of it, its name; double-click or Enter loads it, and it can be dragged onto a window. */
-export default function LibraryCard({ entry, dye, onLoad }: LibraryCardProps) {
+export default function LibraryCard({ entry, onLoad }: LibraryCardProps) {
   const t = useDictionary().library;
-  const thumbnail = entry.thumbnail && !entry.still ? libraryThumbnailOf(entry.thumbnail.request, entry.thumbnail.colour, entry.thumbnail.withGarment) : null;
+  const thumbnail = !entry.still ? libraryThumbnailOf(entry.thumbnail.request, entry.thumbnail.colour, entry.thumbnail.withGarment) : null;
   const url = useLibraryThumbnail(thumbnail?.key ?? null, thumbnail?.make ?? (() => Promise.reject(new Error("no thumbnail"))));
-  const picture = entry.item.type === "fabric"
-    ? <FabricSwatch weave={FABRIC_PRESETS[entry.item.fabric].weave} dye={dye} size="large" />
-    : entry.still
+  const picture = entry.still
       // eslint-disable-next-line @next/next/no-img-element -- a small shipped picture; next/image adds nothing here
       ? <img src={entry.still} alt="" className="h-full w-full object-contain" draggable={false} />
       : url && url !== "failed"
@@ -31,7 +26,7 @@ export default function LibraryCard({ entry, dye, onLoad }: LibraryCardProps) {
       onDragStart={(event) => { event.dataTransfer.setData(LIBRARY_DRAG_TYPE, JSON.stringify(entry.item)); event.dataTransfer.effectAllowed = "copy"; }}
       aria-label={`${entry.label}${entry.isCurrent ? ` (${t.current})` : ""}`} title={entry.label}
       className={`group flex flex-col gap-1 rounded-md p-1 text-left transition ${entry.isCurrent ? "bg-select/15 ring-1 ring-select" : "hover:bg-surface-2"}`}>
-      <span className={`flex items-center justify-center overflow-hidden rounded bg-surface-2 ${entry.item.type === "fabric" ? "aspect-square" : "aspect-[4/5]"}`}>{picture}</span>
+      <span className={`flex items-center justify-center overflow-hidden rounded bg-surface-2 aspect-[4/5]`}>{picture}</span>
       <span className="block truncate text-[11px] leading-tight text-ink-2 group-hover:text-ink">{entry.label}</span>
     </button>
   );

@@ -11,6 +11,11 @@ Sources for CLO's feature set: `reports/CLO3D cloth garment and avatar engine.md
 `docs/research/clo3d-gap.md` (what differs), CLO's manual and feature pages (support.clo3d.com, clo3d.com/en/clo/features),
 CLO 2025.0–2025.2 release notes (Library window, keyframe animation, seamless blocking, knit swatch editor, notch grading).
 
+
+> **Owner decision, 2026-12-18:** the goal is a sewing pattern that can be cut and sewn (CLAUDE.md, "The goal"). Items
+> marked `[~] CUT` are dropped: posing, animation, renders and video, colourways, fabric looks/colours/prints, graphics,
+> 3D pen UI, GLB/OBJ export. Their studio UI was removed on 2026-12-18; built engine code that saved projects still read stays.
+
 ## Video first (owner, 2026-12-16): the finish line for now
 
 The owner's decision: build only what "The owner's CLO video" below needs, end to end in /studio, then the rest. **In scope:**
@@ -276,14 +281,14 @@ AI reads style choices only, never geometry (CLAUDE.md rule).
 
 ## Phase E — avatar
 
-- [ ] E1 **Leg posing** (hips, knees) like the arm posing; collision follows the posed legs (check with trousers).
-- [ ] E2 **Joint posing for the torso, neck and head** (X-ray joints), plus a **pose library** (A-pose, T-pose, walk, sit, hands
+- [~] **CUT 2026-12-18 (goal: a pattern to cut and sew; see CLAUDE.md), do not build.** E1 **Leg posing** (hips, knees) like the arm posing; collision follows the posed legs (check with trousers).
+- [~] **CUT 2026-12-18 (goal: a pattern to cut and sew; see CLAUDE.md), do not build.** E2 **Joint posing for the torso, neck and head** (X-ray joints), plus a **pose library** (A-pose, T-pose, walk, sit, hands
       on hips, crossed); save a pose.
 - [ ] E7 **More bodies and size charts**: children (by age), plus-size and tall/petite figures; size charts for Mongolia,
       EU, US and Asia (cited sources in `docs/drafting/measurements.md`); pick a chart size or enter measurements.
 - [ ] E3 **Avatar editor** (exists in part): every measurement with its tape drawn on the body; presets by size; save avatars.
 - [ ] E4 **Fitting suit** (a tight base layer that smooths the avatar) and **skin offset** setting.
-- [ ] E5 **Motion and keyframe animation**: a timeline; poses as keyframes; walk cycle; the cloth simulated frame by frame on
+- [~] **CUT 2026-12-18 (goal: a pattern to cut and sew; see CLAUDE.md), do not build.** E5 **Motion and keyframe animation**: a timeline; poses as keyframes; walk cycle; the cloth simulated frame by frame on
       the server with progress; playback and video export.
 - [ ] E6 Shoes, hair, faces: drawn only (cloth never meets hair, as today); shoe height lifts the body.
 
@@ -296,21 +301,21 @@ AI reads style choices only, never geometry (CLAUDE.md rule).
 - [x] F8 (d7a3ad6; fur and quilting wait for sources) **Looks that need more than a texture**: see-through fabrics (chiffon, organza, tulle, lace, mesh: opacity and the
       body showing through), pile (velvet, corduroy, faux fur: sheen that changes with the viewing angle, fur strands),
       quilting (stitched channels with puffed fill, linked to D7 pressure). Render only; the drape stays physical.
-- [ ] F2 **Fabric look** (Phase 0) plus **normal / displacement map from the weave or a print**, **colour / texture upload**.
-- [ ] F3 **Colourways**: several fabric-and-colour sets per garment; switch; thumbnail per colourway; in project and tech pack.
-- [ ] F4 **Graphics / logos / prints**: upload an image, place, scale, rotate and repeat it on a piece in 2D; seen on the cloth.
+- [~] **CUT 2026-12-18 (goal: a pattern to cut and sew; see CLAUDE.md), do not build.** F2 **Fabric look** (Phase 0) plus **normal / displacement map from the weave or a print**, **colour / texture upload**.
+- [~] **CUT 2026-12-18 (goal: a pattern to cut and sew; see CLAUDE.md), do not build.** F3 **Colourways**: several fabric-and-colour sets per garment; switch; thumbnail per colourway; in project and tech pack.
+- [~] **CUT 2026-12-18 (goal: a pattern to cut and sew; see CLAUDE.md), do not build.** F4 **Graphics / logos / prints**: upload an image, place, scale, rotate and repeat it on a piece in 2D; seen on the cloth.
 - [ ] F5 **Seamless blocking**: two fabrics inside one piece without a seam (a region on the piece).
 - [x] F6 (cb8ece3) **Fabric physical presets and the Fabric Kit idea**: enter test results (bending length, stretch, weight) to make a
       fabric; save custom fabrics.
-- [ ] F7 **Knit swatch editor** (CLO 2025.2) — only after F1–F6: stitch type and yarn thickness drive the knit texture.
+- [~] **CUT 2026-12-18 (goal: a pattern to cut and sew; see CLAUDE.md), do not build.** F7 **Knit swatch editor** (CLO 2025.2) — only after F1–F6: stitch type and yarn thickness drive the knit texture.
 
 ## Phase G — trims and details
 
-- [ ] G1 **Buttons and buttonholes**: place on pieces, link button to hole, buttoned in 3D (held to each other).
-- [ ] G2 **Zipper** along two edges: puller, tape, open / closed.
-- [x] G3 (e575493; bands 3D and seam / internal-line topstitch to follow) **Topstitch**: single, double, triple, stitch length, thread colour and thickness, distance from edge; on seams and lines.
+- [~] **CUT 2026-12-18 (goal: a pattern to cut and sew; see CLAUDE.md), do not build.** G1 **Buttons and buttonholes**: place on pieces, link button to hole, buttoned in 3D (held to each other).
+- [~] **CUT 2026-12-18 (goal: a pattern to cut and sew; see CLAUDE.md), do not build.** G2 **Zipper** along two edges: puller, tape, open / closed.
+- [~] **CUT 2026-12-18 (goal: a pattern to cut and sew; see CLAUDE.md), do not build.** G3 (built in e575493, removed 2026-12-18) **Topstitch**: single, double, triple, stitch length, thread colour and thickness, distance from edge; on seams and lines.
 - [ ] G4 **Puckering** along a seam (intensity); **seam taping**, **binding** and **piping** along an edge.
-- [ ] G5 **Trims (3D objects)**: place a simple trim (label, rivet, eyelet) on the cloth; it moves with the cloth.
+- [~] **CUT 2026-12-18 (goal: a pattern to cut and sew; see CLAUDE.md), do not build.** G5 **Trims (3D objects)**: place a simple trim (label, rivet, eyelet) on the cloth; it moves with the cloth.
 
 ## Phase H — fit analysis
 
@@ -324,9 +329,9 @@ AI reads style choices only, never geometry (CLAUDE.md rule).
 
 ## Phase I — render, animation output, export
 
-- [ ] I1 **Render**: high-quality still (2K / 4K, soft shadows, no UI, transparent background option), lights presets,
+- [~] **CUT 2026-12-18 (goal: a pattern to cut and sew; see CLAUDE.md), do not build.** I1 **Render**: high-quality still (2K / 4K, soft shadows, no UI, transparent background option), lights presets,
       camera views; download PNG.
-- [ ] I2 **Turntable / animation video** with length and quality options.
+- [~] **CUT 2026-12-18 (goal: a pattern to cut and sew; see CLAUDE.md), do not build.** I2 **Turntable / animation video** with length and quality options.
 - [x] I3 (engine 5423377; studio 3e2d91e) **Export**: DXF (AAMA/ASTM) with allowances and notches, OBJ and GLB of the draped garment (GLB exists),
       pattern PDF (exists in part).
       - *Engine side landed* (lane 2, 2026-12-15): `patternDxf` / `readPatternDxf` (AAMA / ASTM layers), `garmentObj` +

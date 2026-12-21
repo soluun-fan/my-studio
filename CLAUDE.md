@@ -7,6 +7,24 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+## The goal (owner, 2026-12-18)
+
+**Uran produces a sewing pattern that can be cut and sewn.** Everything in the studio must serve that. Before adding or
+keeping any menu item, toolbar button, tab or panel section, classify it:
+
+| Class | What belongs | Rule |
+| --- | --- | --- |
+| **Core** | Makes, edits or exports the pattern: drafting, 2D tools, size, style, seam allowance, marker, SVG/DXF/PDF export, project files, photo/describe input, sewing steps, fabric needed | Keep and polish |
+| **Fit check** | Shows whether the pattern fits before cutting: simulate, sewing, avatar and its size, tape measure, ease table, fit map, basic fabrics and their physics (Property Editor) | Keep, lean |
+| **Cut** | Poses, rendered pictures/video, 3D file export (GLB/OBJ), colourways, fabric colour/print/look, graphics, trims (topstitch, buttons, zips, 3D trim objects), 3D pen, demos, decorative extras, duplicate controls | Do not build; remove if found |
+
+Test for anything new: *does it change, check or export the pattern a person will cut?* If not, it is Cut. One control per
+job: a second control doing the same job is Cut, except a command offered both as a toolbar button and by its shortcut.
+The studio has no text menus (owner, 2026-12-18): every control sits in the left column, the 3D and 2D windows' toolbars
+or the right column. The cut on 2026-12-18 kept the engine code that only rendering or
+saved projects still read (arm poses in the drape, colourway and fabric-look state in the project file, `lib/flatten`,
+the `construction` request field), so old projects still open.
+
 Uran: a parametric sewing-pattern studio with a 2D pattern canvas and a shared 3D garment engine.
 
 Stack: Next.js 16 (App Router, Turbopack) · React 19 · TypeScript · Tailwind v4 · zod · three.js via
@@ -33,27 +51,32 @@ The engine has automated tests in `tests/drape`, `tests/garment` and `tests/clot
 - **Pattern:** `src/lib/pattern/` drafts the flat pattern from `GarmentSpec`; `src/lib/dress/` remains the separate Aldrich engine.
   Outline corners dragged in 2D (Edit, Z) are `spec.pointMoves`, offsets applied after drafting (`editedPattern`), so 2D and 3D share them.
 - **Studio:** `StudioWorkspace` composes hooks under `studio/_features/`, the pattern canvas and garment viewer. UI is in `_components/`.
+  Left column tabs (owner, 2026-12-18): Library, Style, Size, Avatar, Sewing. No Describe tab (a `?prompt=` link still opens its
+  garment) and no garment picker on Style: the garment is chosen in the Library.
   It opens guided (`useStudioStep`): four steps (Style, Size, Fabric, Print) in the header, one panel each (`StepPanel`),
   no menus or window toolbars (`.guided`). "Pro mode" (`GuideToggle`) gives the full CLO-style workspace; both share every hook.
 - **3D pipeline:** `designGarment` → `cutGarment` → `arrangePieces` → `sewOnMannequin` → `clothOf` → `settleGarment` → `refineDrape` (10 mm) → `drapedParts`.
   Tee, dress, skirt and trousers share the same solver. External seams weld; internal dart stitches retain the folded intake.
 - **Stage 3:** `construction.ts` describes internal darts, signed folds and band stays; unequal seams match arc fractions.
   `/studio?construction=ruffle` demonstrates real front/back panels, four darts, flared sleeves, a stayed band and gathered strip.
-  The Help menu and Style panel link to it. It is a construction study, not a fit-validated or exportable pattern.
+  Only the home page links to it (no studio menu). It is a construction study, not a fit-validated or exportable pattern.
   `solveBandContact` alternates stay and body constraints; never lock body-contact vertices for the grain stretch limit.
   That experiment diverged beside the ruffle band. `hashTriangles` now rejects nonfinite or excessively large triangles promptly.
 - **Mannequin:** `buildMannequin` and `clothFormOf` use the same fitted body surface for display and collision. A body's
-  heads and hair (`drawnHeads`, `headHair`; four looks) are drawn only: cloth never meets them. The avatar has its own
+  head is drawn only, as a gloss-black showroom egg (`MANNEQUIN_GLOSS`; the face and hair in `drawnHeads`/`headHair` are no
+  longer shown): cloth never meets it. The Avatar tab has no look or pose choice (owner, 2026-12-18); a saved pose still drapes
+  and Reset puts it back to standing. The avatar has its own
   size and cm detail measurements (`MannequinSettings.girths`/`details`, `measureDetails`, Avatar tab, D-42), apart from the
   garment's Size tab. A new woman starts as a shop display mannequin (`DISPLAY_FIGURES`: 177 cm, 84/62/89, matte white
   "shop" look, egg head, square steel stand from `standOf`, join lines from `mannequinSeams`). `evenBustShading` evens only
   the drawn normals at the bust (the padded chest squeezes the model's nipple into a knot that shades as a point); the
   surface cloth meets is unchanged. Never smooth the chest in `softenChest` for looks: it broke five drape checks.
 - **Server simulation:** `getDrapedGarment` → `DrapeWorkerPool` → `drapeWorker`; the browser receives finished and flat geometry.
-  The separate-pieces view interpolates those shapes; it is not live sewing playback.
+  There is no separate-pieces view.
 - **Live cloth (Simulate button):** the same solver in a browser worker, coarser: `useLiveCloth` → `LiveClothLink` → `liveClothWorker` →
-  `LiveCloth`. Server and browser share `layOutGarment`, `sewingSteps` and `prepareFall`: change those, never one side only. `ClothHand`
-  is the dragging hand. Stopping returns to the server's garment, which stays the one to judge.
+  `LiveCloth`. Server and browser share `layOutGarment`, `sewingSteps` and `prepareFall`: change those, never one side only. The
+  3D toolbar has only Simulate, the tape measure and the ease table (owner, 2026-12-18: no move/pin hand, tack, Display
+  or full-screen; saved tacks still drape). Stopping returns to the server's garment, which stays the one to judge.
 - **Light:** `StudioLights` turns with the viewer; `DepthShading` adds shade in folds from depth, never on the cloth, and not on flat pieces or the map.
 - **Hanging length:** `drapeTethers` removes the solver's false stretch; without it cloth stands off the body instead of folding.
 - **Cloth on cloth:** `settleContact` (points on triangles, edges on edges, taking turns with the body) looks only at what `near` lists.
@@ -67,10 +90,14 @@ The engine has automated tests in `tests/drape`, `tests/garment` and `tests/clot
 - **Undo and project file** (CLO plan A1–A2): `useStudioHistory` keeps one undo history over `StudioSnapshot` (everything
   the user edits; one step per pointer press or key burst, `currentGesture`). New editable state goes into `StudioSnapshot`, its
   restore, and `projectFileSchema`/`projectFileOf`/`snapshotOfProject` (raise `PROJECT_FILE.version` if the file's shape changes).
-- **Menus and shortcuts** (A3): every menu after File/Edit is the catalogue `STUDIO_MENUS` (ids in `types/studioCommands.ts`,
-  labels in `menuText.ts`). A window offers a command with `useRegisterCommands` (see `useGarmentCommands`, `usePatternCommands`,
-  `useWorkspaceCommands`); unregistered ones show greyed. Single-key shortcuts run only through the catalogue (`useMenuShortcuts`):
-  a new tool adds its id, entry and labels, then registers itself.
+- **Commands and shortcuts** (A3): the top bar has no text menus (owner, 2026-12-18). File is on the Library's Projects
+  tab (`ProjectActions`), the tools on the windows' toolbars (`Garment3DToolbar`, `Pattern2DToolbar`), Settings at the foot
+  of the right column (`StudioSettingsSection`), the side columns and the shortcut sheet (?) in the top bar. `STUDIO_MENUS`
+  stays as the command catalogue (ids in `types/studioCommands.ts`, labels in `menuText.ts`): it holds the shortcuts and the
+  shortcut sheet. A window offers a command with `useRegisterCommands` (see `useGarmentCommands`, `usePatternCommands`,
+  `useWorkspaceCommands`); a control can run one with `useCommandStore().run(id)`. Commands still to be built are in
+  `PLANNED_COMMANDS` (left out of the sheet, `shownStudioMenus`). Single-key shortcuts run only through the catalogue
+  (`useMenuShortcuts`): a new tool adds its id, entry and labels, registers itself, **and gets a button in a panel**.
 - **Photo reading** (`docs/photo-to-3d.md`): `/api/analyse-tee-photo` (`src/lib/ai/`) asks the first reader that answers (Claude →
   Gemini free tier → Groq free plan → local Ollama, each only with its key; `photoReaders`, `readWithFallback`) for style choices only, never geometry. Colours, plain or printed and a second colour with where it sits
   (`photoColours`, `photoPalette`) and lengths come from pixels in the browser
@@ -91,6 +118,9 @@ The engine has automated tests in `tests/drape`, `tests/garment` and `tests/clot
   checked by `drapeRequestSchema`) and the live cloth alike. Edits belong to the preset they were made on (`useFabricTuning`).
   A piece can be cut from another fabric (`pieceFabrics`, CLO's fabric per pattern piece): `pieceFabricSlots` gives each particle
   a fabric (`DrapeMesh.fabrics`/`cloth`, read through `fabricAt`); with one fabric the solver is unchanged to the bit.
+  Not in the right column (owner, 2026-12-18): a fabric colour picker, adding a garment underneath (the 3D window's Underneath
+  picker does it) and a piece's simulation properties (shrinkage, pressure, elastic, glue, freeze/deactivate/solidify, layer).
+  Those saved in a design or project still drape.
   The 3D and 2D windows have CLO-style toolbars (`Garment3DToolbar`, `Pattern2DToolbar`; Space simulates, `useShortcuts`).
 - **Theming**: one pro-CAD palette for every page: colour tokens are CSS variables on `.uran.light` (bright) /
   `.uran` alone (dark graphite, the default since 2026-12-14; the choice is kept in browser storage, `useTheme`) in `src/app/globals.css` (`--app`, `--surface`/`-2`/`-3`, `--ink`, logo-pink `--accent` (dark plum `--accent-ink` text on it, deeper rose `--accent-strong` for pink text),

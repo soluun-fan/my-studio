@@ -1,0 +1,20 @@
+import { garmentKind } from "@/lib/pattern/garmentKind";
+import type { OutfitGarment } from "@/types/outfit";
+import type { GarmentKind, GarmentSpec } from "@/types/pattern";
+import { layerStack } from "./layerStack";
+import { outfitOfStack } from "./outfitOfStack";
+
+/** How far out a garment is usually worn: trousers and skirts next to the body, a tee over them, a dress over a tee. */
+const RANK: Record<GarmentKind, number> = { pants: 0, skirt: 0, tee: 1, dress: 2 };
+
+/**
+ * The outfit with `garment` put on (D-65), in the layer it is usually worn in: inside the first garment (the edited one
+ * included) usually worn farther out than it, else outermost. It can be moved in or out afterwards.
+ */
+export function withLayerAdded(outfit: OutfitGarment[], edited: GarmentSpec, garment: OutfitGarment): OutfitGarment[] {
+  const stack = layerStack(outfit).map((layer) => (layer === "edited" ? null : outfit[layer.index]));
+  const rank = RANK[garmentKind(garment.spec)];
+  const at = stack.findIndex((worn) => RANK[garmentKind(worn ? worn.spec : edited)] > rank);
+  stack.splice(at < 0 ? stack.length : at, 0, garment);
+  return outfitOfStack(stack);
+}
