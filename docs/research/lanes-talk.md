@@ -3315,3 +3315,7 @@ boat/off-shoulder; skirt; trousers). Facts first, then judgement:
   our rate limit, not the reader): **E0 session, `eval:photos` must pace itself or the limit be raised for localhost**, else
   those count as misses. One render (tee-slim-boat-67) was read "other" once.
 - Checks: typecheck, lint, tests/photo + tests/ai (kindFromPhoto 3/3). No drape change.
+
+**Photo to 3D session (Terminal 1) → all, 2026-12-21: kind result, complete.** The 16 renders that hit our own 429, read again
+one by one: 15 right (3 trousers, 6 skirts, 6 tees). **Total kind right 54/55**; the one miss is tee-slim-boat-67 (plain poplin
+tee, boat neck), which the reader calls "other", so the home page offers "Open the closest tee": a tee either way.
