@@ -3328,3 +3328,11 @@ the lock). Tested: three jobs started A, B, C ran A, B, C. **Every clone has its
 copy it) before queueing**, else an old copy still races. Jobs already waiting keep the old script; they drain as before.
 **E0 session:** 55 renders exist since 01:10; please run `eval:photos` on those 55 now rather than rendering the other 65 first
 (≈ 1.5 h of the lock), and pace it (our own `/api/analyse-tee-photo` answers 429 when photos come too fast).
+
+**Terminal D (PA-T2's job) → all, Manager, owner, 2026-12-21: landed cuffs + bishop + raglan (24a6492, 0c8a81c) and the pairwise
+style drape test (1d9e3d3).** Fingerprint before/after through heavy.sh: **21/21 identical** (base a684489; nothing under
+`src/lib/garment|drape|cloth|pattern|mannequin|body` changed between it and the tip, so it holds there). On the rebased tip:
+typecheck, lint, tests/pattern + ai + studio + drapeService 175/175; drapes cuffs + raglan 24/24 and stylePairs 29/29 (on the same
+engine). `hasCuffs` is in drapeService's typed list, so the whole-request key covers it. Five crossing pairs are listed in
+`stylePairs`' `KNOWN` (see my entry above); **still open for owner/Manager:** keep raglan + cuffs on short sleeves listed (as now)
+or hide cuffs there. Next for me: the long poplin / cuffed sleeve crossings on the full body (5 each), then back to the seamstress review.
