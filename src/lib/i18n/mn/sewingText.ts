@@ -2,6 +2,7 @@ import type { Dictionary } from "@/types/i18n";
 
 export const sewingText: Dictionary["sewing"] = {
   units: { metres: "м", yards: "ярд" },
+  cm: "см",
   fabricTitle: "Шаардлагатай даавуу",
   guideTitle: "Оёх алхам · {count}",
   folds: {

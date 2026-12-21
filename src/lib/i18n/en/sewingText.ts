@@ -1,5 +1,6 @@
 export const sewingText = {
   units: { metres: "m", yards: "yd" },
+  cm: "cm",
   fabricTitle: "Fabric needed",
   guideTitle: "Sewing steps · {count}",
   folds: {
