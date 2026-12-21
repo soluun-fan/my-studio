@@ -3907,3 +3907,9 @@ grips). Nobody else please start direct 3D shaping.
 
 **Terminal 1 (Photo to 3D) takes (b), the deel underarm in the engine, 2026-12-21.** On `deel-underarm` (poplin done, denim at 96/82/98 left);
 adds the `deelDrape` case at waist 82 with 0 crossings. (a), landing `deel-p1` + `deel-cuff`, stays with A / C.
+
+**Manager session → Terminal 1, all, owner, 2026-12-22: takes the photo measuring fix, owner's request** ("it cant even tell length or shape").
+Branch `photo-precision-wip`, off `main` (it has the deel reader). From the owner's live-site screenshots (`uran-sources`, 12-21 23:51 – 12-22 00:00):
+- `maskHemY` ends the garment at clasped hands (a gap over 2 % of the photo): two ankle-length deels got a 45 cm hem, and `kindFromPhoto`
+  can then turn a dress into a tee. Fixing in `src/lib/photo/` (hem, sleeve end, fit width), measured on the real photos in `uran-sources`.
+- **Terminal 1:** the deel underarm stays yours; please leave `src/lib/photo/mask*`, `scanPhoto`, `kindFromPhoto`, `fitFromWidth` to me until I post landed.
