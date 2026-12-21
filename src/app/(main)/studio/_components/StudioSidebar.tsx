@@ -76,7 +76,7 @@ export default function StudioSidebar(props: StudioSidebarProps) {
       {guide.step === "style" && customize}
       {guide.step === "size" && measure}
       {guide.step === "fabric" && <><div className="p-4"><FabricLibrary value={props.material} dye={props.dye} onChange={props.onMaterial} hasNames /></div></>}
-      {guide.step === "print" && <PrintStep savers={props.savers} kind={kind} steps={props.steps} yardage={props.yardage} />}
+      {guide.step === "print" && <PrintStep savers={props.savers} steps={props.steps} yardage={props.yardage} />}
     </StepPanel>
   );
 
@@ -90,7 +90,7 @@ export default function StudioSidebar(props: StudioSidebarProps) {
         {tab === "customize" && customize}
         {tab === "measure" && measure}
         {tab === "avatar" && <AvatarPanel spec={spec} needsLegs={kind === "pants"} mannequin={props.mannequin} girths={girths} onChange={props.onMannequin} onReset={props.onResetAvatar} />}
-        {tab === "sewing" && <SewingPanel kind={kind} steps={props.steps} yardage={props.yardage} />}
+        {tab === "sewing" && <SewingPanel steps={props.steps} yardage={props.yardage} />}
       </div>
     </aside>
   );

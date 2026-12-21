@@ -1,14 +1,15 @@
 import { fillTemplate } from "@/lib/i18n/fillTemplate";
 import { useDictionary } from "@/lib/i18n/useDictionary";
-import type { GarmentKind, SewingStep, YardageEstimate } from "@/types/pattern";
+import type { SewingStep, YardageEstimate } from "@/types/pattern";
+import { yardageNote } from "../_features/yardageNote";
 import AlsoNeededList from "./AlsoNeededList";
 import PanelSection from "./PanelSection";
 import SewingStepsList from "./SewingStepsList";
 import YardageCard from "./YardageCard";
 
-type SewingPanelProps = { kind: GarmentKind; steps: SewingStep[]; yardage: YardageEstimate };
+type SewingPanelProps = { steps: SewingStep[]; yardage: YardageEstimate };
 
-export default function SewingPanel({ kind, steps, yardage }: SewingPanelProps) {
+export default function SewingPanel({ steps, yardage }: SewingPanelProps) {
   const t = useDictionary().sewing;
 
   return (
@@ -16,7 +17,7 @@ export default function SewingPanel({ kind, steps, yardage }: SewingPanelProps) 
       <PanelSection title={t.fabricTitle}>
         <YardageCard
           yardage={yardage}
-          note={fillTemplate(kind === "skirt" || kind === "pants" ? t.yardageWaistband : t.yardage, { width: yardage.fabricWidthCm, fold: t.folds[yardage.layout].note, length: yardage.lengthCm.toFixed(0) })}
+          note={yardageNote(yardage, t)}
         />
         {yardage.alsoNeeded && <AlsoNeededList notions={yardage.alsoNeeded} />}
       </PanelSection>

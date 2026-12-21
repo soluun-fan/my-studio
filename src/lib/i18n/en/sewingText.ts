@@ -7,11 +7,12 @@ export const sewingText = {
     halfFold: { note: "folded in half lengthwise", step: "Fold it in half lengthwise" },
     centreFolds: { note: "both selvedges folded to the centre", step: "Fold both selvedges to the centre" },
   },
-  yardage: "{width} cm wide fabric, {fold}. About {length} cm incl. 10% for shrinkage. Add ~0.2 m rib for the neckband.",
+  yardage: "{width} cm wide fabric, {fold}. About {length} cm incl. 10% for shrinkage.",
+  ribFor: { neckband: "Add ~0.2 m rib for the neckband.", waistband: "Add ~0.1 m rib and a 2.5 cm elastic for the waistband." },
   steps: {
     prepare: {
       title: "Prepare and cut",
-      detail: "Wash the fabric first. {fold}. Put FRONT and BACK on the fold, cut the SLEEVE twice and the NECKBAND once. Snip the notches, no deeper than {sa}.",
+      detail: "Wash the fabric first. {fold}. Put FRONT and BACK on the fold, cut the SLEEVE twice; cut the NECKBAND once from rib. Snip the notches, no deeper than {sa}.",
     },
     preparePolo: {
       title: "Prepare and cut",
@@ -93,7 +94,6 @@ export const sewingText = {
     sidesSlit: { title: "Close the sides to the slits", detail: "Sew from the sleeve hem through the underarm, matching the waist notch, and stop at the slit mark 8 cm above the hem; backstitch there. Press the slit allowances back." },
     bodyHemCurved: { title: "Hem the body", detail: "Press up the 2.5 cm hem, easing it round the curves with steam so it lies flat, then twin-needle. With slits, turn the hem and the slit edges together and stitch round the corner." },
   },
-  yardageWaistband: "{width} cm wide fabric, {fold}. About {length} cm incl. 10% for shrinkage. Add ~0.1 m rib and a 2.5 cm elastic for the waistband.",
   trims: {
     strap: { title: "Cut the {name}", detail: "Cut a strap {width} cm wide and {length} cm long: it closes round the waist over the garment. Add the length your buckle needs, then fit the buckle." },
     elastic: { title: "Make the {name}", detail: "Cut {width} cm wide elastic {length} cm long (it is stretched a little to fit) plus 2 cm. Overlap the ends 2 cm and zigzag them into a ring." },

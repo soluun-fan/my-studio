@@ -2,6 +2,7 @@ import { CM_PER_YARD, FABRIC_WIDTH_CM } from "@/lib/constants";
 import type { DraftedPattern, YardageEstimate } from "@/types/pattern";
 import { packOnCentreFolds } from "./packOnCentreFolds";
 import { packOnFoldedFabric } from "./packOnFoldedFabric";
+import { isRibBand } from "./isRibBand";
 import { withoutRibBands } from "./withoutRibBands";
 
 const SHRINK_AND_SQUARING = 1.1;
@@ -22,5 +23,6 @@ export function estimateYardage(pattern: DraftedPattern): YardageEstimate {
     lengthCm,
     meters: Math.ceil(lengthCm / 10) / 10,
     yards: Math.ceil((lengthCm / CM_PER_YARD) * 8) / 8,
+    ribBands: pattern.pieces.filter(isRibBand).map((piece) => piece.id),
   };
 }

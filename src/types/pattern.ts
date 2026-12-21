@@ -118,6 +118,8 @@ export type YardageEstimate = {
   lengthCm: number;
   yards: number;
   meters: number;
+  /** The rib bands the pattern leaves out of the fabric count (bought as rib apart): neckband, waistband; empty = none. */
+  ribBands: string[];
   /** What else to buy for the trims added (D-64): straps, elastic, zips; absent = nothing. */
   alsoNeeded?: import("./trimNotion").TrimNotion[];
 };

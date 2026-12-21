@@ -9,7 +9,7 @@ describe("Mongolian rib and waistband terms", () => {
   it.each([
     ["the crew neckband step", sewingText.steps.crew.detail],
     ["the long sleeve hem's cuff", sewingText.steps.sleeveHemLong.detail],
-    ["the tee's fabric note", sewingText.yardage],
+    ["the tee's neckband rib note", sewingText.ribFor.neckband],
     ["the rib knit fabric", fabricNames.ribKnit],
   ])("%s calls rib судалтай сүлжмэл, never резин", (_, text) => {
     expect(text.toLowerCase()).toContain("судалтай сүлжмэл");
@@ -17,8 +17,8 @@ describe("Mongolian rib and waistband terms", () => {
   });
 
   it("the waistband note asks for rib and elastic by their own names", () => {
-    expect(sewingText.yardageWaistband).toContain("судалтай сүлжмэл");
-    expect(sewingText.yardageWaistband).toContain("резин");
+    expect(sewingText.ribFor.waistband).toContain("судалтай сүлжмэл");
+    expect(sewingText.ribFor.waistband).toContain("резин");
   });
 
   it("the waistband and the sash are named apart, in the pieces and the steps", () => {
