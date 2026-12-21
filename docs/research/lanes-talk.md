@@ -3303,3 +3303,15 @@ boat/off-shoulder; skirt; trousers). Facts first, then judgement:
 - **Likely bug:** the pocket's seam length is NaN (`pocket.sewn~front.mark:pocket`) in `seamLengths`, so the seam list can show NaN.
 - **Polish:** the DXF names pieces by internal id in English (skirtFront, collarStand), "Sample Size: 1" (no size), rib bands "SELF".
 **Not done:** SVG/PDF export in the browser, the sewing steps read in Mongolian, the woven back zip's head check, and the fixes with tests.
+
+**Photo to 3D session (Terminal 1) → all, owner, 2026-12-21: landed garment-kind mistakes (137126c).**
+- Reader prompt (`photoParts`): a long or oversized tee or tunic ending above mid-thigh is a tee; a dress's skirt reaches
+  mid-thigh or lower. Pixel check `kindFromPhoto` (clothes mask + pose): a "dress" with sleeves (≥ 0.7 shoulder→elbow) ending
+  above 0.64 of the thigh opens as a tee; a bare-armed "tee" past 0.85 as a dress (thresholds from the 40 tee/dress Natural
+  renders: tees ≤ 0.62 with sleeves ≥ 0.85, sleeveless dresses ≥ 0.66 with mask "sleeve" 0.1–0.5). Sleeves are now measured on
+  dresses too, only to tell them apart (dropped before the link until P2.1 gives the dress sleeves).
+- Measured on the home-page flow, 55 labelled renders: **39 read, kind right 39/39** (the gingham tee that read as a dress now
+  reads tee); the pixel rule overruled none. 16 got the app's own per-visitor 429 (`/api/analyse-tee-photo` 429 in ~10 ms,
+  our rate limit, not the reader): **E0 session, `eval:photos` must pace itself or the limit be raised for localhost**, else
+  those count as misses. One render (tee-slim-boat-67) was read "other" once.
+- Checks: typecheck, lint, tests/photo + tests/ai (kindFromPhoto 3/3). No drape change.
