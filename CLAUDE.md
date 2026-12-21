@@ -56,12 +56,17 @@ The engine has automated tests in `tests/drape`, `tests/garment` and `tests/clot
   It opens guided (`useStudioStep`): four steps (Style, Size, Fabric, Print) in the header, one panel each (`StepPanel`),
   no menus or window toolbars (`.guided`). "Pro mode" (`GuideToggle`) gives the full CLO-style workspace; both share every hook.
 - **3D pipeline:** `designGarment` → `cutGarment` → `arrangePieces` → `sewOnMannequin` → `clothOf` → `settleGarment` → `refineDrape` (10 mm) → `drapedParts`.
-  Tee, dress, skirt and trousers share the same solver. External seams weld; internal dart stitches retain the folded intake.
+  Tee, dress, skirt, trousers, casual jacket (D-60) and deel share the same solver (the deel only in `DEEL_DRAPE_FABRICS`). External seams weld; internal dart stitches retain the folded intake.
 - **Stage 3:** `construction.ts` describes internal darts, signed folds and band stays; unequal seams match arc fractions.
   `/studio?construction=ruffle` demonstrates real front/back panels, four darts, flared sleeves, a stayed band and gathered strip.
   Only the home page links to it (no studio menu). It is a construction study, not a fit-validated or exportable pattern.
   `solveBandContact` alternates stay and body constraints; never lock body-contact vertices for the grain stretch limit.
   That experiment diverged beside the ruffle band. `hashTriangles` now rejects nonfinite or excessively large triangles promptly.
+- **Generated parts** (D-59): `spec.addedParts` (`src/types/addedPart.ts`) makes pieces we have no draft for (ruffle, tier, peplum,
+  flounce, cape collar, bell cuff, band, patch) from a few numbers, cut to the edited edges (`withPartPieces`), sewn on in 3D
+  and given sewing steps. Edges a garment offers: `partEdgesOf` (none on a jacket or deel yet). How far each may go: `ADDED_PART_LIMITS.on`,
+  set by drape tests (`tests/parts/partLimitsDrape`): raise one only with that test green. A photo reader names parts in words only.
+  **Shaping**: the Parts tray on Style, tap a part on the 3D garment and pull it (`useShapeStudio`); the photo card lists the parts it found.
 - **Mannequin:** `buildMannequin` and `clothFormOf` use the same fitted body surface for display and collision. A body's
   head is drawn only, as a gloss-black showroom egg (`MANNEQUIN_GLOSS`; the face and hair in `drawnHeads`/`headHair` are no
   longer shown): cloth never meets it. The Avatar tab has no look or pose choice (owner, 2026-12-18); a saved pose still drapes
