@@ -59,8 +59,8 @@ describe("drafting a generated part", () => {
     expect([upper.look, lower.look]).toEqual(["ruffle", "tier"]);
   });
 
-  it("a part on both sleeves or legs is cut for each, and the marker lays them all", () => {
-    for (const spec of [wearing([edge("sleeveHem", 12, 1, 1.7)]), wearing([edge("hem", 10, 1.5)], "pants")]) {
+  it("a part on both sleeves is cut for each, and the marker lays them all", () => {
+    for (const spec of [wearing([edge("sleeveHem", 12, 1, 1.7)]), wearing([edge("sleeveHem", 12, 1.6)], "tee", { hasCuffs: true })]) {
       const piece = partOf(spec), cut = piece.part as PartCut;
       expect(cut.rings).toBe(2);
       expect(piece.copies).toBe(2 * cut.panels);

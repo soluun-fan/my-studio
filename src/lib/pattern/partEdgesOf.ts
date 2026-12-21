@@ -7,6 +7,7 @@ import { draftKindPattern } from "./draftKindPattern";
  * The edges a generated part (`GarmentSpec.addedParts`) can be sewn to on this garment, read off the pieces it is drafted with; a
  * part on any other edge is left out of the pattern and the 3D garment (it stays in the spec). The neckline needs its closed band:
  * a collar or a back zip opens it; side slits do the same to a hem. A dress gets a waist seam for a part sewn there; a tee has none, so its peplum hangs from the hem.
+ * Trousers take none at the hem: at their usual lengths it lies in a heap on the floor, where the solver cannot keep cloth out of cloth.
  */
 export function partEdgesOf(spec: GarmentSpec): PartEdge[] {
   if (spec.isDrawnOnly) return [];
@@ -17,6 +18,6 @@ export function partEdgesOf(spec: GarmentSpec): PartEdge[] {
   if (ids.has("sleeve")) edges.push("sleeveHem");
   if (spec.kind === "dress" || ids.has("waistband")) edges.push("waist");
   // A split hem has no closed edge to sew a ring to.
-  if (!style.hasSideSlits && (ids.has("front") || ids.has("skirtFront") || ids.has("pantsFront"))) edges.push("hem");
+  if (!style.hasSideSlits && (ids.has("front") || ids.has("skirtFront"))) edges.push("hem");
   return edges;
 }

@@ -1,4 +1,5 @@
 import { ADDED_PART_LIMITS } from "@/lib/pattern/addedPartLimits";
+import { heldPart } from "@/lib/pattern/heldPart";
 import { partEdgesOf } from "@/lib/pattern/partEdgesOf";
 import type { TeePhotoReading } from "@/types/ai";
 import type { AddedPart, AddedPartId, EdgePart, PartEdge } from "@/types/addedPart";
@@ -36,7 +37,7 @@ export function readingToParts(parts: readonly ReadPart[], spec: GarmentSpec): A
     };
     let above: EdgePart["on"] = on;
     for (let k = 0; k < count && made.length < ADDED_PART_LIMITS.most; k++) {
-      const next: EdgePart = { id: id(), ...shape, on: above };
+      const next: EdgePart = heldPart({ id: id(), ...shape, on: above }, made);
       made.push(next);
       above = next.id;
     }

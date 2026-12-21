@@ -10,7 +10,8 @@ describe("the edges a generated part can be sewn to", () => {
     expect(partEdgesOf(styled({}, "dress"))).toEqual(["neckline", "waist", "hem"]);
     expect(partEdgesOf(styled({ neckline: "offShoulder" }, "dress"))).toContain("neckline");
     expect(partEdgesOf(styled({}, "skirt"))).toEqual(["waist", "hem"]);
-    expect(partEdgesOf(styled({}, "pants"))).toEqual(["waist", "hem"]);
+    // A trouser hem's ruffle lies in a heap on the floor (D-59).
+    expect(partEdgesOf(styled({}, "pants"))).toEqual(["waist"]);
   });
   it("leave out a neckline that opens, and everything on a drawn-only garment", () => {
     expect(partEdgesOf(styled({ collar: "polo" }))).not.toContain("neckline");
