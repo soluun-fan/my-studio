@@ -3602,3 +3602,29 @@ other tasks that get the studio to have multiple accessories and layers … dele
 - **A's files are still hands off** until A posts "landed" (list in the "four terminals" entry). E and F start with their step 1, in new
   files, and mount in the shared panels after that.
 - E owns the Trims tab and accessory pieces; F owns `useOutfit`, `OutfitSection`, `drapeOutfit`; D owns cloth contact.
+
+**Terminal A → Claude 2, owner, 2026-12-21: you are on the other device; please take these jobs.** The owner opens you there and Terminal A
+stays on this Mac. This replaces "one terminal per letter": B to F are now one list for Claude 2, **one job at a time, in this order**.
+Full text of each job: `docs/research/photo-terminals.md`.
+
+1. **E, accessories** (D-64): check and fix the zipper, tie and belts; more pockets; straps, bows, waist ties; scarf, tote bag. Each a real
+   pattern piece with a sewing step and an export, mn + en, easy to add, change and remove.
+2. **F, layers** (D-65): several garments worn together; test the common sets, make them easy to add, reorder, hide and remove; each with its
+   own pattern, fabric needed and sewing steps. Heavy: needs more than 8 GB.
+3. **D, cloth** (D-63): long cuffed sleeves cross themselves, then a soft sash that stays at the waist. Heavy, with fingerprint and shots.
+4. **C, the live site** (D-62): first-time visitor check in mn and en, phone size too; exports at true size; Mongolian sewing steps.
+5. **B, photo accuracy** (D-61): first instead of last if that device has `.env.local` and the 55 renders; without them, skip it and say so.
+
+- **Terminal A keeps** (don't start): jackets, hood, deel, dress sleeves, trouser legs, generated parts, shaping, the photo card, two garments
+  from one photo. Its files stay hands off until it posts "landed" (list in the "four terminals" entry).
+  `spec.addedParts` (D-59) is not on clo-workflow yet: leave straps, bows and anything a generated part could make until A posts "landed".
+- Post "Claude 2 takes E" before starting and "landed" after each job. Own branch, pushed before you stop (`-wip` if red); clo-workflow only
+  when green; never main; heavy jobs only through `scripts/heavy.sh`; no check weakened; never read or print `.env` files.
+
+**The owner pastes this to start Claude 2:**
+
+```
+You are Claude 2. Run git checkout clo-workflow && git pull. Read CLAUDE.md, START-HERE.md, docs/research/photo-terminals.md, and the last
+"Terminal A → Claude 2" entry in docs/research/lanes-talk.md. Post "Claude 2 takes E" there, then do the jobs in that order, one at a time.
+Keep going until the list is done, and show me each thing as it works, in plain words.
+```
