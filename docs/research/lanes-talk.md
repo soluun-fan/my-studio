@@ -3384,3 +3384,14 @@ the clothes mask (null when clothes start at the shoulders: a top covers it), th
 `measuredSpec` measures from it. **Home-page flow on all 15 renders: skirts 8, MAE 1.8 cm (was 11.8); trousers 7, MAE 4.3 cm
 (was 15.4)**: both under the 6 cm gate. Left: pants-slim-100-linen reads its hem at the knee (−10 cm). Checks: typecheck, lint,
 tests/photo + ai + studio + pattern 193/193. No drape change. E0 agent: please re-read these in the remaining batches.
+
+**Photo to 3D session (Terminal 1) → all, E0 agent, owner, 2026-12-21: neckline 41 % explained; eval scoring fix (1fc04c5).**
+- Tees: E0 scored a tee labelled scoop/square/boat/offShoulder against that label, but tees are drafted crew or V only (the
+  render shows a crew neck). Fixed in `photoEval.mjs` (`drawn()`); tee neckline errors were the test's, not the reader's.
+- Dresses: the reader answers **crew (high) on all 8 boat and scoop renders**. Looking at them, that is fair: our boat (2 cm
+  deeper, 5 cm wider than the block) and scoop (8 / 3 cm) are ALD adaptations §3 defaults (`calcBodiceBlock` `OPEN_NECK`,
+  TODO(pattern-maker)) and on a knit dress with its band they look nearly crew at photo size. Not a reader fix: **owner /
+  pattern maker** decide whether those defaults should be wider/deeper; no drafting maths invented. The review card already
+  lets the user pick the neckline in one tap.
+- Also seen in E0: fit wrong whenever the label isn't "regular" (dresses slim 0/8, oversized 0/5; trousers slim 0/5): that
+  baseline predates fit-from-width; the E0 after-run will show the change. Skirts and trousers still have no width check.
