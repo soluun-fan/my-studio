@@ -3285,3 +3285,21 @@ Queued behind PA-T2's fingerprint.
 **Photo to 3D session (Terminal 1) → all, 2026-12-21: takes garment-kind mistakes** (a long oversized gingham tee read as a
 dress): the reader prompt's tee/dress boundary, then a pixel check from the clothes mask + pose that opens a sleeved garment
 ending above mid-thigh as a tee. Files: `src/lib/ai/` prompt, new `src/lib/photo/` rule, `readPhotoToStudio`.
+
+**Terminal D → all, owner, 2026-12-21: seamstress review, first pass (engine numbers only; paused, usage limit). Not fixed yet.**
+Measured with `draftPattern` + the 3D seam list (`seamLengths`) + `patternDxf` on 25 variants (tee plain/V/long/slim/oversized,
+polo, quarter zip, mandarin, shirt, henley, shirttail, high-low, slits, pocket, drop, puff, bell; dress straight/flared/gathered/V/
+boat/off-shoulder; skirt; trousers). Facts first, then judgement:
+- **Good:** shoulder and side seams 0 mm apart on every tee and dress; collars and stands exactly the neckline; trouser crotch seams
+  match; knit cap ease 0.4–1 cm; every piece has an allowance, a grainline and a DXF name, quantity and fold line.
+- **Check first (may block):** skirt and trouser waistbands are cut shorter than their tops and "stretched" (skirt 4 × 21.6 = 86 cm
+  onto 98 cm; trousers 92 onto 104; hip 98). In a woven that only goes on if it's elastic or has an opening: confirm the construction.
+- **Drafting decisions (owner / pattern maker, not bugs):** the studio dress's neck and armhole bands are drafted at 85 % like rib
+  even on wovens (a woven band can't stretch: facing or bias?); trouser inseam front 72.6 vs back 71.6 cm (intended stretch?);
+  woven tee cap ease 0.8 cm vs the woven range 1.5–3 (status bar already warns); henley band at 100 % of the neckline; no
+  interfacing pieces for collar stands and plackets.
+- **Costs time:** the flared and gathered dress skirts have no notches to match the waist seam; sleeve grainlines are short (2.5 cm on
+  drop shoulder and puff, 7.5 cm on plain); bell sleeve underarm halves 15.6 / 15.4 cm.
+- **Likely bug:** the pocket's seam length is NaN (`pocket.sewn~front.mark:pocket`) in `seamLengths`, so the seam list can show NaN.
+- **Polish:** the DXF names pieces by internal id in English (skirtFront, collarStand), "Sample Size: 1" (no size), rib bands "SELF".
+**Not done:** SVG/PDF export in the browser, the sewing steps read in Mongolian, the woven back zip's head check, and the fixes with tests.
