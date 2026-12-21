@@ -116,8 +116,10 @@ export function stepDrape(state: DrapeState, form: ClothForm, dt: number) {
   solveBandSeams(state, dt);
   if (substep % (state.contact.isTangled ? UNTANGLE_EVERY : LOOK_EVERY) === 0) {
     hashTriangles(p, state.contact.triangles, state.contact);
-    untangle(state);
-    if (!state.threads && !state.contact.isTangled && !state.contact.isFirm) startFirmContact(state.contact);
+    // Firm once the garment is free of crossings in itself: an outer garment's crossings with the cloth under it are put right by
+    // the layers, and waiting for them too kept its edges unheld, so its sleeve folded through its side under the arm (J1).
+    const crossesItself = untangle(state);
+    if (!state.threads && !crossesItself && !state.contact.isFirm) startFirmContact(state.contact);
   }
   for (let v = 0; v < count; v++) {
     if (w[v] === 0) continue;

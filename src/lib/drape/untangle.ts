@@ -34,7 +34,8 @@ function crossingLine(p: Float64Array, triangles: Uint32Array, t: number, ia: nu
  * Frees cloth that has passed through cloth (Volino & Magnenat-Thalmann 2006, "Resolving surface collisions through
  * intersection contour minimization"). Where an edge pierces a triangle, both are moved the way that shortens the line the two
  * sheets cross along, until it is gone; nothing needs to know which side was right. Points caught up in a crossing are marked
- * `tangled`, so that contact does not hold them on the wrong side. Expects the triangles to be hashed already.
+ * `tangled`, so that contact does not hold them on the wrong side. Expects the triangles to be hashed already. Returns whether the
+ * garment passes through itself: crossings with cloth worn underneath are the layers' to mend (`collidePoints`), not edge contact's.
  */
 export function untangle({ positions: p, previous: q, inverseMass: w, contact }: DrapeState) {
   const { triangles } = contact;
@@ -42,6 +43,7 @@ export function untangle({ positions: p, previous: q, inverseMass: w, contact }:
   const mask = cellStart.length - 2;
   tangled.fill(0);
   contact.isTangled = false;
+  let crossesItself = false;
   // Every triangle's plane, so that most edges are found clear of it at once.
   for (let t = 0; t < triangles.length; t += 3) {
     const a = triangles[t] * 3, b = triangles[t + 1] * 3, c = triangles[t + 2] * 3, at = (t / 3) * 4;
@@ -85,6 +87,7 @@ export function untangle({ positions: p, previous: q, inverseMass: w, contact }:
         // Cloth worn underneath crossing itself is not this garment's to mend.
         if (Math.min(ia, ib, i0, i1, i2) >= contact.own) continue;
         contact.isTangled = true;
+        crossesItself ||= Math.max(ia, ib, i0, i1, i2) < contact.own;
         tangled[ia] = tangled[ib] = tangled[i0] = tangled[i1] = tangled[i2] = 1;
         const size = Math.sqrt(area);
         nx /= size; ny /= size; nz /= size;
@@ -110,4 +113,5 @@ export function untangle({ positions: p, previous: q, inverseMass: w, contact }:
       }
     }
   }
+  return crossesItself;
 }
