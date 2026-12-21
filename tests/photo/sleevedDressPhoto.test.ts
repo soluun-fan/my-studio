@@ -1,12 +1,17 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { measuredSpec } from "@/app/(main)/studio/_features/measuredSpec";
+import { photoChoice } from "@/app/(main)/studio/_features/photoChoice";
 import { readSleeveParam } from "@/app/(main)/studio/_features/readSleeveParam";
 import { readSpecParams } from "@/app/(main)/studio/_features/readSpecParams";
+import { reviewChoices } from "@/app/(main)/studio/_features/reviewChoices";
+import { DEFAULT_SPEC } from "@/lib/constants";
 import { photoReview } from "@/lib/photo/photoReview";
 import { postAiRequest } from "@/lib/photo/postAiRequest";
 import { readPhotoToStudio } from "@/lib/photo/readPhotoToStudio";
 import { scanPhoto } from "@/lib/photo/scanPhoto";
+import type { SetStateAction } from "react";
 import type { TeePhotoReading } from "@/types/ai";
+import type { GarmentSpec } from "@/types/pattern";
 
 const at = (x: number, y: number) => ({ x, y, visibility: 1 });
 const pose = {
@@ -56,6 +61,18 @@ describe("a photo of a dress with sleeves (D-57)", () => {
     const guessed = { ...READING, sleeve: { value: "short" as const, confidence: "low" as const, source: "guessed" as const } };
     expect(await opened(guessed, 0.4)).toEqual({ measuredAt: null, dressSleeve: undefined });
     expect((await opened({ ...READING, neckline: seen("off_shoulder") }, 1.9)).measuredAt).toBeNull();
+  });
+
+  it("asks on the review card whether the dress has no, short or long sleeves, and applies the answer", () => {
+    expect(reviewChoices("sleeve", "dress", "long")).toEqual(["none", "short", "long"]);
+    expect(reviewChoices("sleeve", "tee", 22)).toBeNull();
+    let spec: GarmentSpec = { ...DEFAULT_SPEC, kind: "dress" };
+    const setSpec = (next: SetStateAction<GarmentSpec>) => { spec = typeof next === "function" ? next(spec) : next; };
+    photoChoice({ setSpec, setMaterial: vi.fn(), changeDye: vi.fn() })("sleeve", "long");
+    expect(spec.style.dressSleeve).toBe("long");
+    const rows = (reading: TeePhotoReading) => photoReview(reading, "dress", null).items.map(({ field }) => field);
+    expect(rows(READING)).toContain("sleeve");
+    expect(rows({ ...READING, neckline: seen("off_shoulder") })).not.toContain("sleeve");
   });
 
   it("offers no sleeve line to drag on a dress, whose sleeve is short or long", () => {
