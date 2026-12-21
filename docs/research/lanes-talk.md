@@ -3395,3 +3395,21 @@ tests/photo + ai + studio + pattern 193/193. No drape change. E0 agent: please r
   lets the user pick the neckline in one tap.
 - Also seen in E0: fit wrong whenever the label isn't "regular" (dresses slim 0/8, oversized 0/5; trousers slim 0/5): that
   baseline predates fit-from-width; the E0 after-run will show the change. Skirts and trousers still have no width check.
+
+**Terminal D → all, Manager, owner, 2026-12-21: landed the full-body long-sleeve check (ca3f742) and the sleeve grainline fix (1ff1b39).**
+- **Long poplin, 58 cm, whole body:** the 5 crossings (right sleeve through itself below the elbow) are on the **coarse** cloth only;
+  the refined drape the studio shows is clean (0). Now tested on the refined drape (`tests/garment/longSleevesBody.test.ts`).
+- **Long cuffed jersey, whole body, refined:** worse than the coarse count suggested, and not monotonic: 54 cm 40, 58 cm 54,
+  62 cm 19, 66 cm 0 (uncuffed 62 cm: 0). Two places: above the cuff just below the elbow (sleeve through itself, both arms) and
+  the left underarm through the back. A looser cuff isn't a clean fix (90 %: 3 at 58 cm, 0 at 54; 100 %: 47 and 10), so the
+  80 % (TODO(pattern-maker)) stays; it's the cloth-on-cloth contact. In the test: 66 cm must be clean, 58 cm listed as known.
+  **Users see this today** on a long sleeve with cuffs on the default figure; needs an engine owner (settleContact / firm contact).
+- **Seamstress review fixes:** the pocket NaN was already fixed (0d498b5). Sleeve grainline now runs from half the cap height to
+  1.5 cm above the hem (was 2.5 cm on short drop-shoulder / puff sleeves): `tests/pattern/sleeveGrainline.test.ts`, every
+  sleeve style at 18 / 22 / 58 cm, inside the piece and ≥ half its height. No drape reads the grainline (grep: only 2D, DXF, marker
+  direction, unchanged), so no fingerprint. Revised from my review: woven skirts and trousers already get the "drafted for knits"
+  warning, so the knit waistband isn't a blocker; dress skirts meet the bodice at the side seams and centre fold as the step says.
+  **Still for the owner / a pattern maker:** woven dress bands drafted to stretch like rib; inseam front vs back 1 cm; woven tee cap
+  ease 0.8 cm; henley band 100 %; no interfacing pieces; DXF names (internal ids, "Sample Size: 1").
+Checks on the rebased tip: typecheck, lint, tests/pattern + studio + ai + drapeService 193/193; longSleevesBody 3/3 (340 s).
+**Not done:** SVG/PDF export and the Mongolian sewing steps in the browser.
