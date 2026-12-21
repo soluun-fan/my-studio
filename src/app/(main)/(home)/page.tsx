@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Cormorant_Garamond } from "next/font/google";
 import { SITE } from "@/config/site";
 import { getDictionary } from "@/lib/i18n/getDictionary";
 import { getLocale } from "@/lib/i18n/getLocale";
@@ -14,6 +15,9 @@ import HomeFaq from "./_components/HomeFaq";
 import HomeTracking from "./_components/HomeTracking";
 import StickyCta from "./_components/StickyCta";
 import UranMadeGallery from "./_components/UranMadeGallery";
+
+/** The serif of the page's headings (a classic tailoring house look); Cyrillic for Mongolian. Used through `font-serif`. */
+const serif = Cormorant_Garamond({ subsets: ["latin", "cyrillic", "cyrillic-ext"], weight: ["400", "500", "600"], style: ["normal", "italic"], variable: "--font-cormorant" });
 
 /** Title, description, canonical link and share tags (og:image comes from `opengraph-image.tsx` beside this page). */
 export async function generateMetadata(): Promise<Metadata> {
@@ -35,7 +39,7 @@ export default async function HomePage() {
   const t = getDictionary(locale);
 
   return (
-    <div className="uran isolate min-h-screen bg-black font-sans text-ink">
+    <div className={`uran isolate min-h-screen bg-charcoal font-sans text-ink ${serif.variable}`}>
       <HomeNav text={t.home.nav} locale={locale} signIn={t.account.signIn} />
       <main>
         <LandingHero text={t.home.landing.hero} cta={t.home.primaryCta} />

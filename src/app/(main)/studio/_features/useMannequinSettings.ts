@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { AVATAR } from "@/lib/constants";
-import type { AvatarGirths, MannequinGender, MannequinLook, MannequinSettings } from "@/types/garment3d";
+import type { AvatarGirths, MannequinGender, MannequinSettings } from "@/types/garment3d";
 import { DISPLAY_FIGURES } from "./displayFigures";
 import { mannequinSettingsSchema } from "./mannequinSettingsSchema";
 
@@ -40,8 +40,6 @@ const displayFigure = (gender: MannequinGender) => ({ height: undefined, muscle:
 export function useMannequinSettings() {
   const [mannequin, setMannequin] = useState<MannequinSettings>(START);
   const [isLoaded, setIsLoaded] = useState(false);
-  // Apart from the settings: the cloth hangs the same whatever a body is made of, so nothing is draped again.
-  const [look, setLook] = useState<MannequinLook>("shop");
 
   useEffect(() => {
     const saved = readSaved();
@@ -60,7 +58,7 @@ export function useMannequinSettings() {
       const next = isNewGender ? { ...current, ...change, ...displayFigure(change.gender!) } : { ...current, ...change };
       return next.kind === "body" && next.display !== "none" ? { ...next, display: "full" } : next;
     });
-  /** Back to the display figure; the type, gender, display and pose stay. */
-  const resetAvatar = () => setMannequin(({ kind, gender, display, pose }) => ({ kind, gender, display, pose, ...displayFigure(gender) }));
-  return { mannequin, changeMannequin, resetAvatar, look, setLook, restoreMannequin: setMannequin };
+  /** Back to the display figure and the standing pose (an older save may hold another); the type, gender and display stay. */
+  const resetAvatar = () => setMannequin(({ kind, gender, display }) => ({ kind, gender, display, pose: START.pose, ...displayFigure(gender) }));
+  return { mannequin, changeMannequin, resetAvatar, restoreMannequin: setMannequin };
 }

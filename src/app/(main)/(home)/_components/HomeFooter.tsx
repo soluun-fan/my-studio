@@ -36,12 +36,12 @@ export default function HomeFooter({ text }: { text: Dictionary["home"]["footer"
   const feedbackEmail = SITE.feedbackEmail || SITE.email;
 
   return (
-    <footer className="overflow-hidden border-t border-white/10 bg-black">
+    <footer className="overflow-hidden border-t border-white/10 bg-charcoal">
       <div className="mx-auto grid max-w-[1440px] gap-12 px-5 pt-16 pb-10 sm:px-8 md:grid-cols-[2fr_repeat(3,1fr)]">
         <div>
           <Link href="/" className="flex items-center gap-2.5 max-md:min-h-11">
             <BrandLogo className="size-8" />
-            <span className="text-[15px] font-semibold tracking-tight text-white">Uran</span>
+            <span className="font-serif text-[22px] font-medium tracking-[0.32em] text-ivory uppercase">Uran</span>
           </Link>
         </div>
         {columns.map((column) => (
@@ -71,7 +71,7 @@ export default function HomeFooter({ text }: { text: Dictionary["home"]["footer"
       </div>
       <p
         aria-hidden
-        className="pointer-events-none -mb-[4vw] text-center text-[27vw] leading-[0.8] font-semibold tracking-[-0.07em] text-white/[0.05] select-none"
+        className="pointer-events-none -mb-[4vw] text-center font-serif text-[27vw] leading-[0.8] font-normal tracking-[0.04em] text-white/[0.05] select-none"
       >
         URAN
       </p>

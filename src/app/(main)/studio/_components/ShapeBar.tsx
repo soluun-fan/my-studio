@@ -13,13 +13,13 @@ const PLAIN = "flex h-9 flex-1 items-center justify-center gap-1.5 rounded-md bo
 /** Beside the garment, level with the part, where the 3D window is wide. Where it is narrow (phones, split view), across its far end: the part's grips stay free. */
 const WIDE = "@2xl:top-(--level) @2xl:right-3 @2xl:w-60 @2xl:-translate-y-1/2", NARROW = "@max-2xl:left-1/2 @max-2xl:-translate-x-1/2";
 
-/** The small bar for what is being shaped: its name, longer and shorter, fuller and flatter, change it, remove it, done. */
+/** The small bar for the part being shaped (the garment's own lengths have their sliders on the Size step): its name, longer and shorter, fuller and flatter, change it, remove it, done. */
 export default function ShapeBar({ isSewing }: { /** The finer cloth is on its way: said here, so nobody waits for it. */ isSewing: boolean }) {
   const shape = useShape(), t = useDictionary().shaping;
   const [openFor, setOpenFor] = useState<string | null>(null);
-  if (!shape?.target) return null;
-  const { target } = shape, now = shape.draft ?? shape.spec, { name, place } = shapeName(now, target, t);
-  const id = target.kind === "part" ? target.id : null, isOpen = id !== null && openFor === id, level = shapeBarTop(shape.spec, target);
+  if (shape?.target?.kind !== "part") return null;
+  const { target } = shape, { id } = target, now = shape.draft ?? shape.spec, { name, place } = shapeName(now, target, t);
+  const isOpen = openFor === id, level = shapeBarTop(shape.spec, target);
   return (
     <section aria-label={t.bar.replace("{name}", name)} style={{ "--level": `${level}%` } as CSSProperties}
       className={`absolute z-20 flex w-[calc(100%-1rem)] max-w-96 flex-col gap-2 rounded-xl border border-line-strong bg-surface/95 p-2.5 text-ink shadow-xl backdrop-blur transition-opacity ${WIDE} ${NARROW} ${level > 50 ? "@max-2xl:top-2" : "@max-2xl:bottom-2"} ${shape.draft ? "pointer-events-none opacity-30" : ""}`}>
@@ -31,13 +31,11 @@ export default function ShapeBar({ isSewing }: { /** The finer cloth is on its w
       <div className="flex justify-around gap-2 @2xl:flex-col">
         {KEYS.map((key) => <ShapeStepper key={key} shapeKey={key} now={now} target={target} onPress={shape.press} />)}
       </div>
-      {isOpen && id && <ShapeChoices id={id} shape={shape} onDone={() => setOpenFor(null)} />}
-      {id && (
-        <div className="flex gap-1.5">
-          <button type="button" aria-expanded={isOpen} onClick={() => setOpenFor(isOpen ? null : id)} className={PLAIN}><Shuffle className="size-4" aria-hidden />{t.change}</button>
-          <button type="button" onClick={() => shape.remove(id)} className={PLAIN}><Trash2 className="size-4" aria-hidden />{t.remove}</button>
-        </div>
-      )}
+      {isOpen && <ShapeChoices id={id} shape={shape} onDone={() => setOpenFor(null)} />}
+      <div className="flex gap-1.5">
+        <button type="button" aria-expanded={isOpen} onClick={() => setOpenFor(isOpen ? null : id)} className={PLAIN}><Shuffle className="size-4" aria-hidden />{t.change}</button>
+        <button type="button" onClick={() => shape.remove(id)} className={PLAIN}><Trash2 className="size-4" aria-hidden />{t.remove}</button>
+      </div>
     </section>
   );
 }

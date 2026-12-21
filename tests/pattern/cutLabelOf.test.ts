@@ -9,7 +9,7 @@ import type { GarmentSpec } from "@/types/pattern";
 
 const spec: GarmentSpec = {
   ...DEFAULT_SPEC,
-  freePieces: [{ id: "free-1", ...boxOutline("rectangle", { x: 200, y: 10 }, 30, 20), cut: "single", grainAngle: 0, allowance: 1, name: "Panel" }],
+  freePieces: [{ id: "free-1", ...boxOutline({ x: 200, y: 10 }, 30, 20), cut: "single", grainAngle: 0, allowance: 1, name: "Panel" }],
 };
 const pieceOf = (id: string) => draftPattern(spec).pieces.find((piece) => piece.id === id)!;
 

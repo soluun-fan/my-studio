@@ -11,7 +11,6 @@ import { projectFileSchema } from "@/app/(main)/studio/_features/projectFileSche
 import { savedDesignSchema } from "@/app/(main)/studio/_features/savedDesignSchema";
 import { shapeRange } from "@/app/(main)/studio/_features/shapeRange";
 import { shapeTargetAt } from "@/app/(main)/studio/_features/shapeTargetAt";
-import { shapeTargetsOf } from "@/app/(main)/studio/_features/shapeTargetsOf";
 import { specSchema } from "@/app/(main)/studio/_features/specSchema";
 import { withPartMoved } from "@/app/(main)/studio/_features/withPartMoved";
 import { withPartSwapped } from "@/app/(main)/studio/_features/withPartSwapped";
@@ -83,7 +82,7 @@ describe("shaping a number", () => {
     expect(shapeRange(withShape(spec, part, "long", 13.3), part, "long")?.value).toBe(13.5);
     expect(shapeRange(withShape(spec, part, "long", 999), part, "long")?.value).toBe(ADDED_PART_LIMITS.edge.depth.max);
     expect(shapeRange(withShape(spec, part, "full", 0), part, "full")?.value).toBe(1);
-    for (const target of shapeTargetsOf(DEFAULT_SPEC)) for (const wanted of [-50, 33.3, 500]) expect(specSchema.safeParse(withShape(DEFAULT_SPEC, target, "long", wanted)).success).toBe(true);
+    for (const target of [{ kind: "length" }, { kind: "sleeve" }] as const) for (const wanted of [-50, 33.3, 500]) expect(specSchema.safeParse(withShape(DEFAULT_SPEC, target, "long", wanted)).success).toBe(true);
     expect(withShape(spec, part, "long", 8)).toBe(spec);
   });
   it("pulls gathers in a gathered or plain part, flare in a part cut on a curve", () => {
@@ -96,6 +95,7 @@ describe("shaping a number", () => {
     expect(shapeTargetAt(spec, "part-1" as ClothPieceId)).toEqual(part);
     expect(shapeTargetAt(spec, "sleeve")).toEqual({ kind: "sleeve" });
     expect(shapeTargetAt(spec, "back")).toEqual({ kind: "length" });
-    expect(shapeTargetsOf(KINDS[2])).toEqual([{ kind: "length" }]);
+    // A garment without sleeves has only its length.
+    expect(shapeTargetAt(KINDS[2], "sleeve")).toEqual({ kind: "length" });
   });
 });

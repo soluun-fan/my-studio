@@ -9,15 +9,21 @@ export const homeText = {
   },
   landing: {
     hero: {
-      title: "From idea to pattern.",
-      lead: "A T-shirt pattern that fits you, in minutes.",
-      /** The studio recorded at work, in this language (muted, looping), and its first picture. */
-      video: "/home/studio-en.mp4",
-      videoSmall: "/home/studio-en-small.mp4",
-      poster: "/home/studio-en.jpg",
-      videoAlt: "Uran Studio at work: a 3D avatar turns in a blue linen dress, close-ups of the neckline, weave and hem, the skirt moving as it is pulled, pattern pieces arranged in 2D, then the pieces coming together into the finished dress",
-      pause: "Pause the film",
-      play: "Play the film",
+      eyebrow: "3D sewing-pattern studio",
+      title: "From idea",
+      titleAccent: "to real pattern.",
+      live: "Truly sewn in 3D",
+      marks: [{ label: "Gathers", note: "Sewn by one solver" }, { label: "Flared sleeve", note: "Real drape" }],
+      fit: "To your measurements",
+      sheet: { title: "Pattern ready", caption: "A4 · true scale" },
+      lead: "Get a T-shirt pattern that fits your measurements in minutes. Pick a style, fit it in 3D, print on A4.",
+      /** Phones: the lead and trust line, short enough for the first screen. */
+      leadShort: "A T-shirt pattern that fits you, in minutes.",
+      trust: ["Free", "No sign-up", "Prints on A4"],
+      trustShort: ["Free", "No sign-up", "A4"],
+      explore: "See it in 3D",
+      scroll: "Scroll",
+      imageAlt: "Close-up of a ruffle top sewn in Uran's 3D studio",
     },
     showcase: {
       eyebrow: "The 3D experience",
@@ -29,7 +35,7 @@ export const homeText = {
           text: "Panels, darts, flared sleeves and a gathered ruffle, stitched on the same cloth solver that drapes every garment.",
           cta: "Open the ruffle study",
           href: "/studio?construction=ruffle",
-          image: "/home/hero-ruffle.jpg",
+          image: "/home/hero-ruffle-slim.jpg",
           /** A short film of the step (muted, looping); empty until one is made, the picture shows instead. */
           video: "",
           imageAlt: "Orange off-shoulder ruffle top on a 3D body",
@@ -42,7 +48,7 @@ export const homeText = {
           href: "/studio?model=oversized-long-sleeve",
           image: "/home/tee-form.jpg",
           video: "",
-          imageAlt: "Cream long-sleeve tee on a glossy black dress form",
+          imageAlt: "Cream long-sleeve tee on a slim sculpted 3D mannequin",
         },
       ],
     },

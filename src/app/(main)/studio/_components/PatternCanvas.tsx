@@ -21,7 +21,7 @@ import type { FabricId } from "@/types/fabric";
 import FitNote from "./FitNote";
 import Pattern2DToolbar from "./Pattern2DToolbar";
 import { InternalLinesContext } from "../_features/InternalLinesContext";
-import { GraphicStudioContext } from "../_features/GraphicStudioContext"; import { useGraphicCommand } from "../_features/useGraphicCommand"; import { useTurnedSeamCommand } from "../_features/useTurnedSeamCommand";
+import { GraphicStudioContext } from "../_features/GraphicStudioContext"; import { useTurnedSeamCommand } from "../_features/useTurnedSeamCommand";
 import GraphicPanel from "./GraphicPanel"; import type { GraphicStudio } from "@/types/pieceGraphic";
 import type { InternalLineStudio } from "../_features/useInternalLineStudio";
 import { useCutSewCommand } from "../_features/useCutSewCommand";
@@ -87,18 +87,17 @@ export default function PatternCanvas(props: PatternCanvasProps) {
   const [tool, setTool] = useState<PatternTool>("select");
   const [showToolPanel, setShowToolPanel] = useState(true);
   const { picked: segment, onPick: setSegment } = props.edge;
-  const drawTool = tool === "polygon" || tool === "rectangle" || tool === "ellipse" ? tool : null;
+  const drawTool = tool === "polygon" || tool === "rectangle" ? tool : null;
   const sewing = useSewingTool(tool === "sewSegment" ? "segment" : tool === "sewFree" ? "free" : null, pattern, props.sewing.add, { selected: props.seamPick.selected, select: props.seamPick.onPick });
   const hasMovedPoints = Boolean(props.spec.pointMoves || props.spec.outlineEdits);
   usePatternCommands({ tool, setTool, hasMovedPoints, resetPoints: props.points.onReset, view });
-  useGraphicCommand(props.graphics, selectedPiece, pattern);
   useTurnedSeamCommand(props.spec, props.seamPick.selected, props.sewing.setType);
   useCutSewCommand(props.internalLines);
   // 100% = the whole pattern fits the panel width; zoom buttons scale from there.
   const sheetWidth = sheetBoxOf(pattern, props.layout.pieces).width;
   const fitScale = viewportWidth > 0 ? Math.min(CANVAS_PX_PER_CM, (viewportWidth - 48) / sheetWidth) : CANVAS_PX_PER_CM;
   const scale = fitScale * view.zoom;
-  // A drawn shape becomes a new piece, selected at once (CLO's polygon, rectangle and ellipse tools).
+  // A drawn shape becomes a new piece, selected at once (CLO's polygon and rectangle tools).
   const draw = useShapeDraw(drawTool, scale, (shape) => onSelectPiece(props.drawn.add(shape, (n) => fillTemplate(t.drawing.pieceName, { n: String(n) }))));
 
   return (

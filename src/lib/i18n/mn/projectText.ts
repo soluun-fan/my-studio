@@ -2,7 +2,6 @@ import type { Dictionary } from "@/types/i18n";
 
 /** «Файл» цэс: төслийн файл (шинэ, нээх, хадгалах) ба юу болсныг хэлэх мэдэгдэл. */
 export const projectText: Dictionary["project"] = {
-  file: "Файл",
   untitled: "Нэргүй",
   new: "Шинэ төсөл",
   open: "Төсөл нээх…",
