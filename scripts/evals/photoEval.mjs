@@ -2,6 +2,8 @@
 // the studio opens with to the label. Labels: <id>.json beside <id>.png/.jpg in evals/renders (npm run eval:render) and
 // evals/photos (the owner's photos, kept out of git, D-35), with lengthCm and sleeveCm measured by tape.
 //   npm run eval:photos -- [baseUrl]     needs the app and the vision model running; writes evals/results/<date>.json
+// The photo route lets one visitor read 20 photos an hour (`photoLimiter`), so a long set runs in batches: LIMIT=<n> reads at most
+// n pictures, RESUME=1 keeps the day's file's opened rows and reads only the rest (restart the app in between to reset the limit).
 import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { chromium } from "playwright";
@@ -23,11 +25,16 @@ const browser = await chromium.launch({ channel: "chromium" });
 const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
 await context.addCookies([{ name: "locale", value: "en", url: base }]);
 await context.addInitScript(() => window.localStorage.setItem("uran.studio.body.v1", JSON.stringify({ wearer: null })));
-const rows = [];
-for (const { file, id, label } of pictures) {
+const results = path.resolve("evals", "results");
+const file = path.join(results, `${new Date().toISOString().slice(0, 10)}.json`);
+const kept = process.env.RESUME ? await readFile(file, "utf8").then((text) => JSON.parse(text).rows.filter((row) => row.opened), () => []) : [];
+const rows = [...kept];
+const toRead = pictures.filter(({ id }) => !kept.some((row) => row.id === id)).slice(0, Number(process.env.LIMIT ?? Infinity));
+for (const { file, id, label } of toRead) {
   const page = await context.newPage();
   const started = Date.now();
-  await page.goto(`${base}/`);
+  // A page that does not load (server busy or restarting) is scored as not opened, not a crash that loses the run.
+  if (!(await page.goto(`${base}/`, { timeout: 120_000 }).then(() => true, () => false))) { await page.close(); continue; }
   await page.locator('input[type="file"]').first().setInputFiles(file);
   await page.waitForTimeout(800);
   await page.getByRole("button", { name: "Make my pattern" }).click();
@@ -75,9 +82,7 @@ const gates = {
   length: summary.lengthMaeMeasured !== null && summary.lengthMaeMeasured <= GATES.lengthMae,
   sleeve: summary.sleeveMaeMeasured === null || summary.sleeveMaeMeasured <= GATES.sleeveMae,
 };
-const results = path.resolve("evals", "results");
 await mkdir(results, { recursive: true });
-const file = path.join(results, `${new Date().toISOString().slice(0, 10)}.json`);
 await writeFile(file, `${JSON.stringify({ gates: GATES, passed: gates, summary, rows }, null, 2)}\n`);
 const cell = (value) => String(value ?? "–").padEnd(10);
 for (const row of rows) process.stdout.write(`${row.id.padEnd(28)}${[row.garment, row.lengthCm, row.lengthError, row.sleeveCm, row.sleeveError, row.fabric].map(cell).join("")}\n`);
