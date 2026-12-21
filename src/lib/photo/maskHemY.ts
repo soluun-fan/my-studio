@@ -8,16 +8,16 @@ const ROW_SHARE = 0.5;
 const FIGURE_SHARE = 0.35;
 /** Such a row must also be this wide beside the garment above it: the legs and boots under a hem are narrower. */
 const KEEPS_WIDTH = 0.7;
-/** From this far below the hip joints (shoulder-to-hip spans), where no sleeve hangs beside it any more, a one-piece garment suddenly this much narrower than a few rows (share of the picture's height) above has ended: boots the mask takes for clothes. */
+/** From this far below the hip joints and the wrists (shoulder-to-hip spans), where no sleeve hangs beside it any more, a one-piece garment suddenly this much narrower than a few rows (share of the picture's height) above has ended: boots the mask takes for clothes. */
 const BELOW_ARMS = 0.35;
 const LEGS_WIDTH = 0.6;
 const LEGS_ROWS = 0.06;
 /** Rows (share of the picture's height) that must be free of clothes below the hem: a fold's shadow is a shorter gap. */
 const GAP_SHARE = 0.02;
 
-const belowArms = ({ shoulderL, shoulderR, hipL, hipR }: PhotoPose) => {
-  const hipY = (hipL.y + hipR.y) / 2;
-  return hipY + (hipY - (shoulderL.y + shoulderR.y) / 2) * BELOW_ARMS;
+const belowArms = ({ shoulderL, shoulderR, hipL, hipR, wristL, wristR }: PhotoPose) => {
+  const hipY = (hipL.y + hipR.y) / 2, torso = hipY - (shoulderL.y + shoulderR.y) / 2;
+  return Math.max(hipY, wristL.y, wristR.y) + torso * BELOW_ARMS;
 };
 
 /** Who wears the garment (`pose`, in the mask's pixels), and whether it is one piece to its hem (a dress, a deel, a skirt), not a top that may show the waist. */
@@ -41,20 +41,20 @@ export function maskHemY(mask: ClothesMask, { x0, x1, top }: ScanColumn, wearer?
     for (let x = x0; x <= x1; x++) clothes += isClothes[y * width + x];
     const run = wearer ? figureRun(mask, y, x0 - (x1 - x0), x1 + (x1 - x0)) : null, runWidth = run ? run.x1 - run.x0 + 1 : 0;
     const isWide = run !== null && run.clothes >= FIGURE_SHARE && runWidth >= widthAbove * KEEPS_WIDTH;
-    return { isGarment: clothes / (x1 - x0 + 1) >= ROW_SHARE || isWide, isWide, runWidth };
+    return { isGarment: clothes / (x1 - x0 + 1) >= ROW_SHARE || isWide, isWide, runWidth, clothesWidth: run ? Math.round(runWidth * run.clothes) : 0 };
   };
   let hem = -1;
   for (let y = Math.max(0, top); y < height; y++) {
-    const { isGarment, isWide, runWidth } = rowOf(y);
-    widths[y] = runWidth;
+    const { isGarment, isWide, runWidth, clothesWidth } = rowOf(y);
+    widths[y] = clothesWidth;
     // Clothes that go on, but suddenly narrow, for as long as a gap would be: the garment ended where the narrowing began.
-    narrow = hem < 0 && isGarment && y > legsFrom && runWidth && runWidth < widths[y - back] * LEGS_WIDTH ? narrow + 1 : 0;
+    narrow = hem < 0 && isGarment && y > legsFrom && clothesWidth && clothesWidth < widths[y - back] * LEGS_WIDTH ? narrow + 1 : 0;
     if (narrow >= gap) return y - narrow + 1;
     const isBroken = hem >= 0 && y - hem >= gap;
     if (!wearer && isBroken) return hem;
     if (!isGarment) { if (hem < 0) hem = y; continue; }
-    // Clothes again below a break: the same garment only behind a hand, or as wide as before.
-    if (isBroken && wearer && !isHandGap(wearer.pose, hem, y) && !(wearer.isOnePiece && isWide)) {
+    // Clothes again below a break: the same garment only as wide as before (boots are not), and for a top only behind a hand.
+    if (isBroken && wearer && !(isWide && (wearer.isOnePiece || isHandGap(wearer.pose, hem, y)))) {
       if (wearer.isOnePiece) continue;
       return hem;
     }
