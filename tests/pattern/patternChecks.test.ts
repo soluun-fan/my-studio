@@ -1,9 +1,10 @@
 import { describe, expect, it } from "vitest";
 import { DEFAULT_SPEC } from "@/lib/constants";
 import { calcBodiceBlock } from "@/lib/pattern/calcBodiceBlock";
+import { applyGarmentKind } from "@/lib/pattern/applyGarmentKind";
 import { draftPattern } from "@/lib/pattern/draftPattern";
 import { patternChecks } from "@/app/(main)/studio/_features/patternChecks";
-import type { GarmentSpec } from "@/types/pattern";
+import type { GarmentKind, GarmentSpec } from "@/types/pattern";
 
 const styles = (["slim", "regular", "oversized"] as const).flatMap((fit) => (["crew", "vneck"] as const).map((neckline) => ({ fit, neckline })));
 
@@ -35,5 +36,10 @@ describe("tee pattern checks", () => {
     expect(denim.isNeckOpeningOk).toBe(false);
     expect(denim.easeRange.min).toBeGreaterThan(patternChecks(pattern, "jersey").easeRange.min);
     expect(patternChecks({ ...pattern, neckbandLength: 60, necklineLength: 62 }, "denim").isNeckOpeningOk).toBe(true);
+  });
+
+  it("asks of a neck whether the head passes only when the garment goes on over it: not a jacket (D-60) or a deel", () => {
+    const over = (kind: GarmentKind) => patternChecks(draftPattern(applyGarmentKind(DEFAULT_SPEC, kind)), "denim").goesOverHead;
+    expect((["tee", "dress", "jacket", "deel"] as const).map(over)).toEqual([true, true, false, false]);
   });
 });

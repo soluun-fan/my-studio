@@ -31,7 +31,7 @@ describe("a jacket read from a photo", () => {
       const spec = readingToSpec(reading, DEFAULT_SPEC);
       expect(spec.kind).toBe("jacket");
       expect(specSchema.safeParse(spec).success).toBe(true);
-      expect(patternChecks(draftPattern(spec), "denim")).toMatchObject({ isBandOk: true, isNeckOpeningOk: true, isSeamOk: true });
+      expect(patternChecks(draftPattern(spec), "denim")).toMatchObject({ isBandOk: true, isNeckOpeningOk: true, goesOverHead: false, isSeamOk: true });
     }
     expect(readingToSpec(BOMBER, DEFAULT_SPEC)).toMatchObject({ style: { closure: "zip", hasCuffs: true }, measurements: { length: 55, sleeve: 58.5 } });
     expect(readingToSpec(DENIM, DEFAULT_SPEC).style).toEqual({ fit: "regular", neckline: "crew", seamAllowance: DEFAULT_SPEC.style.seamAllowance, collar: "shirt", hasPocket: true });

@@ -24,6 +24,8 @@ export function patternChecks(pattern: DraftedPattern, material: FabricId) {
   const hasPlacket = pattern.pieces.some(({ outline }) => outline.some(({ edge }) => edge === "placket"));
   // A hood (D-58) is sewn to the whole neckline, as a collar is, but has no opening: a woven neck must still pass the head.
   const isWholeNeckline = hasPlacket || pattern.pieces.some(({ id }) => id === "hood");
+  // A jacket's front (D-60) is cut open to the hem, a deel's laps over: neither goes on over the head.
+  const isOpenFront = pattern.pieces.some(({ id, cut }) => id === "deelBody" || (id === "front" && cut === "pair"));
   return {
     isKnit,
     capEase,
@@ -32,7 +34,9 @@ export function patternChecks(pattern: DraftedPattern, material: FabricId) {
     bandShare,
     isBandOk: isWholeNeckline ? Math.abs(bandShare - 1) <= SHARE_SLACK : bandShare >= NECKBAND_SHARE_OK.min - SHARE_SLACK && bandShare <= NECKBAND_SHARE_OK.max + SHARE_SLACK,
     neckOpening,
-    isNeckOpeningOk: hasPlacket || neckOpening >= HEAD_GIRTH_CM,
+    /** Whether the garment goes on over the head at all; when not, its neck opening says nothing. */
+    goesOverHead: !isOpenFront,
+    isNeckOpeningOk: isOpenFront || hasPlacket || neckOpening >= HEAD_GIRTH_CM,
     seamGap: pattern.seamMismatch,
     isSeamOk: pattern.seamMismatch <= SEAM_MATCH_TOLERANCE_CM,
   };
