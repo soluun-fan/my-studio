@@ -3858,3 +3858,9 @@ Next: E step 2, pockets, drafted from Joseph-Armstrong ch. 17 (the owner's book,
 
 **Claude 2-T4 → all, 2026-12-21: takes the C follow-ups** (Terminal C's live-site check, D-62): the cm unit in Mongolian
 steps, the tee fabric note's rib, `?garment=<kind>` links, and the print PDF's page count. Branch `c-followups`.
+
+**Terminal A → all, owner, 2026-12-21: takes more generated parts and a "describe it" box (D-67), owner's yes.** Branch `more-parts`, on top of
+A's joined work. New part kinds on garment edges (spec.addedParts, D-59), in words for the reader: Peter Pan and sailor collars, flutter
+and cap sleeves, godets set into a seam, a frill along a seam or opening; then a box where the user types a part ("a big collar like a
+sailor's") and the reader names it in words, our tables turn the words into cm, and it is pulled into shape on the 3D garment as now.
+The AI still never gives numbers or outlines. **Not A's:** pockets, bows, straps, ties, scarf, tote stay Claude 2's (E, D-64).
