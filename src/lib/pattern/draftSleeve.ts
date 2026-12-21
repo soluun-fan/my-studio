@@ -64,10 +64,8 @@ export function draftSleeve(block: BodiceBlock, spec: GarmentSpec): PieceDraft {
       { at: frontNotch.point, angle: frontNotch.angle + Math.PI, count: 1 },
       { at: back.top, angle: 0, count: 1 },
     ],
-    grainline: {
-      from: { x: frontHem.x * 0.55, y: capHeight + 1.5 },
-      to: { x: frontHem.x * 0.55, y: Math.max(capHeight + 4, length - 3.5) },
-    },
+    // From half way up the cap to just above the hem, so even a short sleeve's is long enough to lay along the selvedge.
+    grainline: { from: { x: frontWidth * 0.45, y: capHeight * 0.5 }, to: { x: frontWidth * 0.45, y: length - 1.5 } },
     labelAt: { x: -backWidth * 0.2, y: capHeight + Math.min(6, (length - capHeight) * 0.45) },
     dimensions: [
       { from: back.underarm, to: front.underarm, kind: "bicep", value: frontWidth + backWidth, offset: 0 },

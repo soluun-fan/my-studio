@@ -65,7 +65,7 @@ export function draftRaglanSleeve(block: BodiceBlock, spec: GarmentSpec, seams: 
   return {
     id: "sleeve", cut: "pair", start: back.lower.to, outline,
     notches: [{ at: front.notch, angle: 0, count: 1 }, { at: back.notch, angle: Math.PI, count: 2 }, { at: { x: 0, y: 0 }, angle: 0, count: 1 }],
-    grainline: { from: { x: 0, y: underarmY + 1.5 }, to: { x: 0, y: Math.max(underarmY + 4, hemY - 3.5) } },
+    grainline: { from: { x: 0, y: top * 0.5 }, to: { x: 0, y: hemY - 1.5 } },
     labelAt: { x: -back.width * 0.2, y: underarmY + Math.min(6, (hemY - underarmY) * 0.45) },
     dimensions: [
       { from: back.lower.to, to: front.lower.to, kind: "bicep", value: front.width + back.width, offset: 0 },
