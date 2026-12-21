@@ -27,7 +27,7 @@ export function usePatternExport(pattern: DraftedPattern, kind: GarmentKind, nam
   const saveSvg = () => {
     if (!svgRef.current) return;
     try {
-      downloadSvg(svgRef.current, pattern, garmentFileName(name, "svg"));
+      downloadSvg(svgRef.current, garmentFileName(name, "svg"));
       setMessage("svgDone");
     } catch {
       setMessage("svgError");
@@ -36,7 +36,7 @@ export function usePatternExport(pattern: DraftedPattern, kind: GarmentKind, nam
 
   const savePdf = () => {
     if (!svgRef.current) return;
-    setMessage(exportTiledPdf(svgRef.current, pattern, printText) ? "printOpened" : "printBlocked");
+    setMessage(exportTiledPdf(svgRef.current, printText) ? "printOpened" : "printBlocked");
   };
 
   // The pattern as the canvas shows it (hand edits and drawn pieces included), in mm for CAD programs (plan I3).
