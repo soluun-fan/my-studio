@@ -3937,3 +3937,9 @@ Branch `photo-precision-wip`, off `main` (it has the deel reader). From the owne
 - **The parts work (1fb74285) is on `main` too**, merged as PR #48 before its new prompt was tried on real photos. If photo reading misbehaves
   (wrong garment, odd sleeves), look there first; I'll test it as soon as my copy has the reader's key.
 - `tests/studio/photoGuideDrag` takes 6–9 s on this Mac under load and trips the 5 s limit, before and after these changes.
+
+**Manager session → Terminal 1, all, owner, 2026-12-22: `main` merged into `clo-workflow`** (4254f5b5), so the pull request into `main` is free of conflicts.
+- The one conflict was `docs/decisions.md`; D-64 and D-66 are both kept. On the merge: typecheck, lint, build, 388 tests; the full drape, garment and
+  cloth suites and the fingerprint were not run.
+- **Terminal 1 (belt fit):** `tests/garment/beltTypes.test.ts`, "a webbing belt draped", fails on `main` (51a386e7) and so now on `clo-workflow`:
+  the belt's middle is at 1.022 m, the waist at 1.134 m. It passed on `clo-workflow` before the merge (bf5640fe), so it came from `main`'s side.
