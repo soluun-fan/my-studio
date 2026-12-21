@@ -1,10 +1,12 @@
-import { Circle, CircleDot, Ellipsis, Link2, PanelTopClose, PenLine, Move, MousePointer2, Pentagon, RotateCcw, Ruler, Spline, Square, Waypoints } from "lucide-react";
+import { LayoutGrid, Link2, Move, MousePointer2, PanelTopClose, PenLine, Pentagon, RotateCcw, Ruler, Spline, Square, Waypoints } from "lucide-react";
 import ToolButton from "@/components/workspace/ToolButton";
 import ToolDivider from "@/components/workspace/ToolDivider";
 import { useDictionary } from "@/lib/i18n/useDictionary";
+import { useCommandStates } from "../_features/useCommandStates";
+import { useCommandStore } from "../_features/useCommandStore";
 import WindowToolbar from "./WindowToolbar";
 
-export type PatternTool = "select" | "transform" | "edit" | "polygon" | "rectangle" | "ellipse" | "sewSegment" | "sewFree" | "topstitch" | "button" | "internalLine";
+export type PatternTool = "select" | "transform" | "edit" | "polygon" | "rectangle" | "sewSegment" | "sewFree" | "internalLine";
 
 type Pattern2DToolbarProps = {
   tool: PatternTool; onTool: (tool: PatternTool) => void; showDimensions: boolean; onToggleDimensions: () => void;
@@ -16,7 +18,8 @@ type Pattern2DToolbarProps = {
 
 /** The 2D window's tools, as CLO's: select a piece, transform it (move, turn, flip, scale), or edit the pattern (its points and hems drag), then what is drawn on it. */
 export default function Pattern2DToolbar({ tool, onTool, showDimensions, onToggleDimensions, showToolPanel, onToggleToolPanel, hasMovedPoints, onResetPoints }: Pattern2DToolbarProps) {
-  const { toolbar: t, drawing, trims, internalLines, buttons, toolbox: { labels } } = useDictionary();
+  const { toolbar: t, drawing, menus, internalLines, toolbox: { labels } } = useDictionary();
+  const store = useCommandStore(), marker = useCommandStates()["pattern.marker"];
   return (
     <WindowToolbar title={t.window2d} label={t.tools2d}>
       <ToolButton label={t.select} text={labels.select} isActive={tool === "select"} onClick={() => onTool("select")}>
@@ -38,9 +41,6 @@ export default function Pattern2DToolbar({ tool, onTool, showDimensions, onToggl
       <ToolButton label={drawing.rectangle} text={labels.rectangle} shortcut="S" isActive={tool === "rectangle"} onClick={() => onTool("rectangle")}>
         <Square className="size-4" aria-hidden />
       </ToolButton>
-      <ToolButton label={drawing.ellipse} text={labels.ellipse} isActive={tool === "ellipse"} onClick={() => onTool("ellipse")}>
-        <Circle className="size-4" aria-hidden />
-      </ToolButton>
       <ToolButton label={internalLines.tool} text={labels.internalLine} isActive={tool === "internalLine"} onClick={() => onTool("internalLine")}>
         <PenLine className="size-4" aria-hidden />
       </ToolButton>
@@ -51,11 +51,12 @@ export default function Pattern2DToolbar({ tool, onTool, showDimensions, onToggl
       <ToolButton label={t.sewFree} text={labels.sewFree} shortcut="M" isActive={tool === "sewFree"} onClick={() => onTool("sewFree")}>
         <Waypoints className="size-4" aria-hidden />
       </ToolButton>
-      <ToolButton label={trims.topstitch} text={labels.topstitch} isActive={tool === "topstitch"} onClick={() => onTool("topstitch")}><Ellipsis className="size-4" aria-hidden /></ToolButton>
-      <ToolButton label={buttons.tool} text={labels.button} isActive={tool === "button"} onClick={() => onTool("button")}><CircleDot className="size-4" aria-hidden /></ToolButton>
       <ToolDivider />
       <ToolButton label={t.dimensions} text={labels.dimensions} variant="toggle" isActive={showDimensions} onClick={onToggleDimensions}>
         <Ruler className="size-4" aria-hidden />
+      </ToolButton>
+      <ToolButton label={menus.commands["pattern.marker"]} disabled={!marker?.isEnabled} onClick={() => store.run("pattern.marker")}>
+        <LayoutGrid className="size-4" aria-hidden />
       </ToolButton>
       <ToolButton label={t.toolPanel} text={labels.toolPanel} variant="toggle" isActive={showToolPanel} onClick={onToggleToolPanel}>
         <PanelTopClose className="size-4" aria-hidden />

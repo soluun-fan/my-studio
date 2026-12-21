@@ -21,10 +21,10 @@ describe("the studio's review of a photo reading", () => {
     expect(flat.isPersonFound).toBe(false);
   });
 
-  it("keeps the AI's confidence, has no sleeve for skirts and trousers, and passes its own check", () => {
+  it("keeps the AI's confidence, has no neckline or sleeve for skirts and trousers, and passes its own check", () => {
     const review = photoReview(READING, "skirt", { hem: null, sleeveAt: null, quality: "leaning" });
-    expect(review.items.map((item) => item.field)).toEqual(["fit", "neckline", "length", "fabric", "print"]);
-    expect(review.items.find((item) => item.field === "neckline")?.confidence).toBe("low");
+    expect(review.items.map((item) => item.field)).toEqual(["fit", "length", "fabric", "print"]);
+    expect(review.items.find((item) => item.field === "length")?.confidence).toBe("medium");
     expect(review.quality).toBe("leaning");
     expect(photoReviewSchema.safeParse(JSON.parse(JSON.stringify(review))).success).toBe(true);
     expect(photoReviewSchema.safeParse({ ...review, items: [{ field: "colour", confidence: "high", note: "measured" }] }).success).toBe(false);

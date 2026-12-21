@@ -26,6 +26,8 @@ export default function StudioStatusBar({ pattern, yardage, material }: StudioSt
   const neck = { opening: length(checks.neckOpening), head: length(HEAD_GIRTH_CM, 0), unit };
   // Skirts and trousers have no neck, and the seam check compares shoulders and sides: both are for tees and dresses.
   const hasNeck = pattern.necklineLength > 0;
+  // Added by the studio when the woven neck is smaller than the head (P2.2): said, so nobody wonders where it came from.
+  const hasBackZip = pattern.pieces.some(({ id, outline }) => id === "back" && outline.some(({ edge }) => edge === "placket"));
   return (
     <StatusBar>
       <span className="flex items-center gap-1.5">
@@ -44,7 +46,7 @@ export default function StudioStatusBar({ pattern, yardage, material }: StudioSt
       )}
       {hasNeck && !checks.isKnit && (
         <StatusCheck level={checks.isNeckOpeningOk ? "ok" : "bad"}>
-          {fillTemplate(checks.isNeckOpeningOk ? t.neckFits : t.neckTooSmall, neck)}
+          {fillTemplate(hasBackZip ? t.neckZipped : checks.isNeckOpeningOk ? t.neckFits : t.neckTooSmall, neck)}
         </StatusCheck>
       )}
       {hasNeck && (

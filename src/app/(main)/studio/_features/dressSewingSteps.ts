@@ -10,7 +10,7 @@ export function dressSewingSteps(style: StyleOptions, steps: Dictionary["sewing"
   const isOffShoulder = style.neckline === "offShoulder";
   const sleeve = isOffShoulder ? "none" : (style.dressSleeve ?? "none"), isSleeved = sleeve !== "none";
   const hasWaistSeam = (style.skirt ?? "straight") !== "straight" || Boolean(style.hasSash);
-  const top = isOffShoulder ? [] : [steps.shoulders, steps.neckband, isSleeved ? teeSteps.sleeves : steps.armholes];
+  const top = isOffShoulder ? [] : [steps.shoulders, style.backZip ? steps.backZip : steps.neckband, isSleeved ? teeSteps.sleeves : steps.armholes];
   const body = hasWaistSeam
     ? [isSleeved ? steps.sleevedBodiceSides : steps.bodiceSides, ...(style.skirt === "gathered" ? [steps.gather] : []), steps.waist]
     : [isSleeved ? steps.sleevedSides : steps.sides];

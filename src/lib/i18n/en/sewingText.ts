@@ -1,11 +1,12 @@
 export const sewingText = {
+  units: { metres: "m", yards: "yd" },
   fabricTitle: "Fabric needed",
   guideTitle: "Sewing steps · {count}",
   folds: {
     halfFold: { note: "folded in half lengthwise", step: "Fold it in half lengthwise" },
     centreFolds: { note: "both selvedges folded to the centre", step: "Fold both selvedges to the centre" },
   },
-  yardage: "{width} cm wide knit, {fold}. About {length} cm incl. 10% for shrinkage. Add ~0.2 m rib for the neckband.",
+  yardage: "{width} cm wide fabric, {fold}. About {length} cm incl. 10% for shrinkage. Add ~0.2 m rib for the neckband.",
   steps: {
     prepare: {
       title: "Prepare and cut",
@@ -21,11 +22,11 @@ export const sewingText = {
     },
     crew: {
       title: "Attach the crew neckband",
-      detail: "Cut a rib band about 85% of the neckline length, sew it into a loop, mark quarters and stretch it evenly onto the neckline.",
+      detail: "Sew the NECKBAND into a ring and fold it in half lengthways. Quarter-mark band and neckline, match the marks and stretch the band evenly onto the neckline with {sa}.",
     },
     vneck: {
       title: "Bind the V-neck",
-      detail: "Cut a band about 85% of the neckline length. Start at the V point, then fold a mitre at the front and topstitch.",
+      detail: "Fold the NECKBAND in half lengthways. Starting at the V point, stretch it gently onto the neckline with {sa}, then fold the two ends into a mitre at the V and topstitch.",
     },
     placket: {
       title: "Set in the placket",
@@ -87,14 +88,16 @@ export const sewingText = {
     sleeveHemShort: { title: "Hem the sleeves", detail: "Turn up the 2.5 cm hem and sew with a twin needle or coverstitch." },
     sleeveHemLong: { title: "Hem the sleeves", detail: "Turn up 2.5 cm and twin-needle, or add a rib cuff about 80% of the sleeve opening." },
     bodyHem: { title: "Hem the body", detail: "Press up the 2.5 cm hem and twin-needle. Steam lightly so it does not ripple." },
+    backZip: { title: "Set in the back zip and the neckband", detail: "You need an 18 cm zip. Cut the 1 × 18 cm opening at centre back and stay its corners. Sew each zip tape to its side of the opening with {sa}, the teeth meeting at centre back, and stitch the zip's foot across the bottom. Sew the neckband from one tape's top round to the other's, ends turned in: not into a ring." },
     sidesSlit: { title: "Close the sides to the slits", detail: "Sew from the sleeve hem through the underarm, matching the waist notch, and stop at the slit mark 8 cm above the hem; backstitch there. Press the slit allowances back." },
     bodyHemCurved: { title: "Hem the body", detail: "Press up the 2.5 cm hem, easing it round the curves with steam so it lies flat, then twin-needle. With slits, turn the hem and the slit edges together and stitch round the corner." },
   },
-  yardageWaistband: "{width} cm wide knit, {fold}. About {length} cm incl. 10% for shrinkage. Add ~0.1 m rib and a 2.5 cm elastic for the waistband.",
+  yardageWaistband: "{width} cm wide fabric, {fold}. About {length} cm incl. 10% for shrinkage. Add ~0.1 m rib and a 2.5 cm elastic for the waistband.",
   dressSteps: {
     prepare: { title: "Prepare and cut", detail: "Wash the fabric first. {fold}. Put every piece marked ON FOLD on the fold; cut the bands once, the armhole bands twice. Snip the notches, no deeper than {sa}." },
     shoulders: { title: "Sew the shoulders", detail: "Right sides together, sew front to back at the shoulders with {sa}. Add clear elastic so the seam does not stretch." },
-    neckband: { title: "Attach the neckband", detail: "Cut the band about 85% of the neckline, sew it into a ring, quarter-mark it and stretch it evenly onto the neckline." },
+    neckband: { title: "Attach the neckband", detail: "Sew the NECKBAND into a ring and fold it lengthways. Quarter-mark band and neckline and stretch the band evenly onto the neckline with {sa}." },
+    backZip: { title: "Set in the back zip and the neckband", detail: "You need an 18 cm zip. Cut the 1 × 18 cm opening at centre back and stay its corners. Sew each zip tape to its side of the opening with {sa}, the teeth meeting at centre back, and stitch the zip's foot across the bottom. Sew the neckband from one tape's top round to the other's, ends turned in: not into a ring." },
     topBand: { title: "Make the top band", detail: "Close the bodice sides first. Sew the TOP BAND into a ring, fold it lengthways, thread elastic and stretch it onto the top edge." },
     armholes: { title: "Bind the armholes", detail: "Fold each ARMHOLE BAND in half lengthways. Lay it on an armhole from the back underarm, notch to the shoulder seam, stretch it evenly to the front underarm and sew with {sa}. The side seam closes its ends." },
     sides: { title: "Close the sides", detail: "Sew from the armhole through the waist notch to the hem in one go, with {sa}." },
@@ -121,7 +124,7 @@ export const sewingText = {
       { title: "Sew the side seams", detail: "Right sides together, sew each front leg to its back leg along the side seam with {sa}, matching the notches." },
       { title: "Sew the inseams", detail: "Sew each inseam from the hem up to the crotch with {sa}, matching the knee notches. Above the knee front and back may differ a little in length: stretch the shorter one slightly to meet the other at the crotch." },
       { title: "Join the legs", detail: "Turn one leg right side out and slide it inside the other. Sew the curved crotch seam in one go and sew it again within the seam allowance." },
-      { title: "Attach the waistband", detail: "Sew the band into a ring, quarter-mark it and stretch it evenly onto the top edge with {sa}. Thread a 2.5 cm elastic through it." },
+      { title: "Attach the waistband", detail: "Sew the band into a ring, quarter-mark it and stretch it evenly onto the top edge with {sa}. Thread a 2.5 cm elastic about 90% of your waist through it." },
       { title: "Hem the legs", detail: "Press up the 2.5 cm hem on each leg and twin-needle." },
     ],
   },

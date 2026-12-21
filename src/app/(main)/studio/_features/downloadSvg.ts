@@ -1,8 +1,7 @@
-import type { DraftedPattern } from "@/types/pattern";
 import { prepareSvgForExport } from "./prepareSvgForExport";
 
-export function downloadSvg(svg: SVGSVGElement, pattern: DraftedPattern, fileName: string): void {
-  const markup = `<?xml version="1.0" encoding="UTF-8"?>\n${prepareSvgForExport(svg, pattern)}`;
+export function downloadSvg(svg: SVGSVGElement, fileName: string): void {
+  const markup = `<?xml version="1.0" encoding="UTF-8"?>\n${prepareSvgForExport(svg)}`;
   const url = URL.createObjectURL(new Blob([markup], { type: "image/svg+xml" }));
   const link = document.createElement("a");
   link.href = url;

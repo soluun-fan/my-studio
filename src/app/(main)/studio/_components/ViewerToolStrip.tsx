@@ -1,4 +1,4 @@
-import { Camera, Expand, RotateCcw, ScanSearch, Shrink, ZoomOut } from "lucide-react";
+import { Camera, RotateCcw } from "lucide-react";
 import { useState } from "react";
 import ToolButton from "@/components/workspace/ToolButton";
 import { useDictionary } from "@/lib/i18n/useDictionary";
@@ -8,18 +8,12 @@ import ViewIcon from "./ViewIcon";
 type ViewerToolStripProps = {
   view: CameraView;
   onView: (view: CameraView) => void;
-  /** Close-up and separate pieces look at the finished drape, so they wait while the live cloth runs. */
-  isLive: boolean;
-  isDetail: boolean;
-  onToggleDetail: () => void;
-  isExploded: boolean;
-  onToggleExploded: () => void;
 };
 
 const VIEWS = ["front", "side", "back"] as const;
 
 /**
- * The 3D window's tools in one vertical strip on its left edge, as in CAD tools: camera views, then display modes. On phones the
+ * The 3D window's tools in one vertical strip on its left edge, as in CAD tools: the camera views. On phones the
  * strip would cover the garment, so it folds into one button in the top-left corner that opens the same tools in a small grid.
  */
 export default function ViewerToolStrip(props: ViewerToolStripProps) {
@@ -42,17 +36,6 @@ export default function ViewerToolStrip(props: ViewerToolStripProps) {
       <ToolButton label={t.reset} tooltipSide="right" onClick={() => props.onView("front")}>
         <RotateCcw className="size-4" aria-hidden />
       </ToolButton>
-      {!props.isLive && (
-        <>
-          <span className="mx-auto my-1 h-px w-5 bg-line max-md:hidden" aria-hidden />
-          <ToolButton label={props.isDetail ? t.fullGarment : t.detail} isActive={props.isDetail} variant="toggle" tooltipSide="right" onClick={props.onToggleDetail}>
-            {props.isDetail ? <ZoomOut className="size-4" aria-hidden /> : <ScanSearch className="size-4" aria-hidden />}
-          </ToolButton>
-          <ToolButton label={props.isExploded ? t.assemble : t.explode} isActive={props.isExploded} variant="toggle" tooltipSide="right" onClick={props.onToggleExploded}>
-            {props.isExploded ? <Shrink className="size-4" aria-hidden /> : <Expand className="size-4" aria-hidden />}
-          </ToolButton>
-        </>
-      )}
       </span>
     </div>
   );

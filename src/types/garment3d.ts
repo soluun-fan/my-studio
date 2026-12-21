@@ -21,11 +21,6 @@ export type MannequinKind = "form" | "body";
 export type MannequinGender = "female" | "male";
 /** The figure the garment is fitted on: it shapes the body the cloth drapes over. */
 export type Figure = { kind: MannequinKind; gender: MannequinGender };
-/**
- * What a whole body looks like: a showroom mannequin in gloss black or a shop mannequin, both with a plain egg for a head; a white
- * sculpture or polished metal with a person's own face; or a person with skin and hair. Cloth falls the same on all of them.
- */
-export type MannequinLook = "gloss" | "shop" | "sculpted" | "chrome" | "natural";
 /** The avatar's own girths (cm), apart from any garment's size. */
 export type AvatarGirths = { bust: number; waist: number; hip: number };
 /**
@@ -71,11 +66,11 @@ export type ArmRig = {
  * What the camera needs to frame a garment (world m): the height of its top, its bottom and the patch its fabric close-up
  * shows, how much of the mannequin above it belongs in the picture, and how wide it is.
  */
-export type ViewerFrame = { topY: number; bottomY: number; detailY: number; headroom: number; width: number };
+export type ViewerFrame = { topY: number; bottomY: number; headroom: number; width: number };
 
 export type ViewMode = "3d" | "pattern" | "split";
 
-export type CameraView = "front" | "side" | "back" | "detail";
+export type CameraView = "front" | "side" | "back";
 
 /** Pattern outline drawn on a flat (exploded) piece: dashed seam line or solid cut line. */
 export type PatternLine = { points: Vector3[]; isCut: boolean };
@@ -98,6 +93,3 @@ export type GarmentPart = {
   fit?: ClothFit;
 };
 
-/** What the 3D window shows (CLO's 3D Garment › Display; render only, never the simulation): the pieces' outlines on the cloth, the
- * seams where they are sewn, the cloth's triangles, the avatar, and the garment see-through (X-ray). */
-export type GarmentDisplay = { outlines: boolean; seams: boolean; mesh: boolean; avatar: boolean; xray: boolean };

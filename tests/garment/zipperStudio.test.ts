@@ -3,7 +3,6 @@ import { specSchema } from "@/app/(main)/studio/_features/specSchema";
 import { studioTrimsOf } from "@/app/(main)/studio/_features/studioTrimsOf";
 import { withZippersClosed } from "@/lib/trims/withZippersClosed";
 import { zipperOfSeam } from "@/lib/trims/zipperOfSeam";
-import type { SavedButtons } from "@/types/buttons";
 import { VIDEO_TOP } from "./videoTop";
 
 // G2 zipper, studio side (ready-made trims): a seam sewn by hand becomes a zipper, zipped up; open / closed; what the drape gets.
@@ -31,11 +30,9 @@ describe("zipper from a seam", () => {
     expect(withZippersClosed(VIDEO_TOP, false)).toBe(VIDEO_TOP);
   });
 
-  it("sends the drape only zippers zipped some of the way, beside buttoned buttons; nothing holding, nothing sent", () => {
-    expect(studioTrimsOf(undefined, zipped.zippers)).toEqual({ zippers: zipped.zippers });
-    expect(studioTrimsOf(undefined, withZippersClosed(zipped, false).zippers)).toBeUndefined();
-    expect(studioTrimsOf(null, undefined)).toBeUndefined();
-    const loose: SavedButtons = { kind: "round", buttons: [], holes: [] } as unknown as SavedButtons;
-    expect(studioTrimsOf(loose, zipped.zippers)).toEqual({ zippers: zipped.zippers });
+  it("sends the drape only zippers zipped some of the way; nothing holding, nothing sent", () => {
+    expect(studioTrimsOf(zipped.zippers)).toEqual({ zippers: zipped.zippers });
+    expect(studioTrimsOf(withZippersClosed(zipped, false).zippers)).toBeUndefined();
+    expect(studioTrimsOf(undefined)).toBeUndefined();
   });
 });

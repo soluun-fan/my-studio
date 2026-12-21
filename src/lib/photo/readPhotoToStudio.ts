@@ -1,5 +1,6 @@
 import { readingToLook } from "@/lib/cloth/readingToLook";
 import { DEFAULT_SPEC } from "@/lib/constants";
+import { currentPhotoRun } from "@/lib/journey/currentPhotoRun";
 import { garmentKind } from "@/lib/pattern/garmentKind";
 import { readingToSpec } from "@/lib/pattern/readingToSpec";
 import { studioSpecHref } from "@/lib/pattern/studioSpecHref";
@@ -26,11 +27,21 @@ export type PhotoToStudio = { ok: true; href: string; isDrafted: boolean } | { o
  * The photo and what was read are kept in this tab's storage for the studio to show beside the garment.
  */
 export async function readPhotoToStudio(picture: Blob, signal: AbortSignal): Promise<PhotoToStudio> {
+  try {
+    return await readPicture(picture, signal);
+  } catch {
+    return { ok: false, code: signal.aborted ? "cancelled" : "failed" };
+  }
+}
+
+async function readPicture(picture: Blob, signal: AbortSignal): Promise<PhotoToStudio> {
+  if (signal.aborted) return { ok: false, code: "cancelled" };
   const form = new FormData();
   form.append("photo", picture, "photo.jpg");
   // The person in the photo is found in this browser while the server reads the garment.
   const posing = detectPose(picture);
-  const result = await postAiRequest<{ reading: TeePhotoReading }>("/api/analyse-tee-photo", form, signal);
+  const run = currentPhotoRun();
+  const result = await postAiRequest<{ reading: TeePhotoReading }>(`/api/analyse-tee-photo${run ? `?run=${run}` : ""}`, form, signal);
   if (!result.ok) return result;
   const { reading } = result.data;
   const [colours, isKept, found] = await Promise.all([photoColours(picture, reading.garmentBox), keepStudioPhoto(picture), posing]);
@@ -49,6 +60,7 @@ export async function readPhotoToStudio(picture: Blob, signal: AbortSignal): Pro
   const spec = fit ? { ...read, style: { ...read.style, fit } } : read;
   const measures = measured && { ...measured, fit };
   const guides = found && scan && measures ? photoGuides(found, hemY, measures.sleeveAt) : null;
+  if (signal.aborted) return { ok: false, code: "cancelled" };
   keepStudioReview(photoReview({ ...reading, garment: kind }, kind, measures, guides));
   const href = studioSpecHref(spec, readingToLook(reading, colours), isKept, undraftedDetailsOf(kind, reading.details), measures);
   return { ok: true, href, isDrafted: reading.garment !== "other" };

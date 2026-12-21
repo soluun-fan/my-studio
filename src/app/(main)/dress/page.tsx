@@ -4,6 +4,7 @@ import { getDictionary } from "@/lib/i18n/getDictionary";
 import { getLocale } from "@/lib/i18n/getLocale";
 import { templates } from "@/lib/garment/templates";
 import PatternEditor from "./_components/PatternEditor";
+import { requireDressSignIn } from "./_middleware/requireDressSignIn";
 import { parseDesignParams } from "./_features/parseDesignParams";
 import { parseViewParam } from "./_features/parseViewParam";
 
@@ -15,6 +16,7 @@ export async function generateMetadata(): Promise<Metadata> {
 type Props = { searchParams: Promise<{ [key: string]: string | string[] | undefined }> };
 
 export default async function DressPage({ searchParams }: Props) {
+  await requireDressSignIn();
   const locale = await getLocale();
   const text = getDictionary(locale);
   const params = await searchParams;

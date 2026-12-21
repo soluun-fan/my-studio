@@ -20,7 +20,7 @@ export default function PhotoDropArea({ previewUrl, onFile, onRemove, text }: Ph
 
   if (previewUrl) {
     return (
-      <div className="relative flex h-52 items-center justify-center overflow-hidden rounded-xl border border-line bg-surface-2">
+      <div className="relative flex h-52 items-center justify-center overflow-hidden border border-line bg-surface-2">
         {/* eslint-disable-next-line @next/next/no-img-element -- local blob preview, not an optimisable asset */}
         <img src={previewUrl} alt={text.previewAlt} className="h-full w-full object-contain" />
         <button
@@ -49,7 +49,7 @@ export default function PhotoDropArea({ previewUrl, onFile, onRemove, text }: Ph
         pick(event.dataTransfer.files);
       }}
       data-over={isOver}
-      className="flex h-52 cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-line-strong bg-surface-2/60 px-6 text-center transition hover:border-accent data-[over=true]:border-accent data-[over=true]:bg-accent-soft"
+      className="flex h-52 cursor-pointer flex-col items-center justify-center gap-2 border border-dashed border-line-strong bg-surface-2/60 px-6 text-center transition hover:border-accent data-[over=true]:border-accent data-[over=true]:bg-accent-soft"
     >
       <ImagePlus aria-hidden className="mb-1 size-9 text-accent-strong" />
       <span className="text-[15.5px] font-semibold text-ink">{text.drop}</span>
