@@ -14,7 +14,7 @@ import { fillTemplate } from "@/lib/i18n/fillTemplate";
 import type { FitMap, FitReading, MannequinLook, MannequinSettings } from "@/types/garment3d";
 import type { GarmentSpec } from "@/types/pattern";
 import { useCameraView } from "../_features/useCameraView";
-import { useStudioDrape } from "../_features/useStudioDrape";
+import { useStudioDrape } from "../_features/useStudioDrape"; import { usePhotoStep } from "@/lib/journey/usePhotoStep";
 import { useGarmentCommands } from "../_features/useGarmentCommands";
 import { garmentSavers } from "../_features/garmentSavers";
 import { useTapeMeasure } from "../_features/useTapeMeasure"; import { useArrangement } from "../_features/useArrangement";
@@ -65,6 +65,7 @@ export default function GarmentPanel({ spec: design, dye, material, mannequin, l
   const isTop = garmentKind(spec) === "tee" && !construction && !outfit?.length;
   const under = useMemo(() => (isTop && underKind ? { spec: applyGarmentKind(spec, underKind), fabric: UNDER_GARMENTS[underKind].fabric } : undefined), [isTop, underKind, spec]);
   const { scene, isFitting, hasFailed, isTooLong, retry, worn, live, saved, free } = useStudioDrape({ spec, fabric: material, mannequin, construction, under, tuning, pieceFabrics, pieceContacts, outfit });
+  usePhotoStep("image_generated", Boolean(scene.garment ?? saved)); usePhotoStep("generation_failed", hasFailed);
   const [fitMap, setFitMap] = useState<FitMap | null>(null);
   const pen = usePen3D(live.isOn ? null : scene.body, penTarget, (n) => fillTemplate(t.pen.pieceName, { n: String(n) }));
   const [wantsPins, setIsPinning] = useState(false);

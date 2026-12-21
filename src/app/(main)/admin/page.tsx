@@ -3,6 +3,7 @@ import AdminHeader from "@/components/admin/AdminHeader";
 import AdminNotice from "@/components/admin/AdminNotice";
 import { getDictionary } from "@/lib/i18n/getDictionary";
 import { getLocale } from "@/lib/i18n/getLocale";
+import AnalyticsSection from "./_components/AnalyticsSection";
 import FunnelSection from "./_components/FunnelSection";
 import MembersSection from "./_components/MembersSection";
 import OverviewSection from "./_components/OverviewSection";
@@ -18,7 +19,7 @@ export const dynamic = "force-dynamic";
 
 type AdminPageProps = { searchParams: Promise<{ [key: string]: string | string[] | undefined }> };
 
-/** The administrators' dashboard: overview, product funnel and members, from Uran's database. Administrators only. */
+/** The administrators' dashboard: overview, product funnel, analytics of the chosen dates and members, from Uran's database. Administrators only. */
 export default async function AdminPage({ searchParams }: AdminPageProps) {
   const access = await requireAdminAccess();
   const locale = await getLocale();
@@ -41,6 +42,7 @@ export default async function AdminPage({ searchParams }: AdminPageProps) {
             {!dashboard.isSynced && <AdminNotice text={t.admin.syncFailed} tone="warn" />}
             <OverviewSection overview={dashboard.overview} text={t.admin} />
             <FunnelSection funnel={dashboard.funnel} text={t.admin} />
+            <AnalyticsSection journey={dashboard.journey} audience={dashboard.audience} registered={dashboard.registered} query={query} text={t.analytics} questions={t.onboarding} locale={locale} />
             <MembersSection members={dashboard.members} query={query} text={t.admin} locale={locale} />
           </>
         )}

@@ -30,6 +30,8 @@ import type { wizardText } from "@/lib/i18n/en/wizardText";
 import type { workbenchText } from "@/lib/i18n/en/workbenchText";
 import type { accountText } from "@/lib/i18n/en/accountText";
 import type { adminText } from "@/lib/i18n/en/adminText";
+import type { analyticsText } from "@/lib/i18n/en/analyticsText";
+import type { onboardingText } from "@/lib/i18n/en/onboardingText";
 import type { trimsText } from "@/lib/i18n/en/trimsText";
 import type { buttonsText } from "@/lib/i18n/en/buttonsText";
 import type { stillText } from "@/lib/i18n/en/stillText";
@@ -72,6 +74,8 @@ export type Dictionary = {
   marker: typeof markerText;
   account: typeof accountText;
   admin: typeof adminText;
+  analytics: typeof analyticsText;
+  onboarding: typeof onboardingText;
   trims: typeof trimsText;
   buttons: typeof buttonsText;
   still: typeof stillText;
