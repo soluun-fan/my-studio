@@ -14,9 +14,9 @@ function lengthWhere(piece: PatternPiece, isPicked: (segment: PatternPiece["outl
   return total;
 }
 
-/** The true length (cm) of a garment's edge round one ring (one sleeve, one leg, or the whole body), as drafted and edited, and how many rings it makes. Undefined without one. */
-export function partEdgeLength(pattern: Pick<DraftedPattern, "pieces">, on: PartEdge): { length: number; rings: number } | undefined {
-  const { pieces, edge, rings } = partEdgePieces(pattern, on);
+/** The true length (cm) of a garment's edge round one ring (one sleeve, one leg, or the whole body), as drafted and edited, how many rings it makes, and how far it turns where a part lies out over the shoulders from it (`NECK_TURN`). Undefined without one. */
+export function partEdgeLength(pattern: Pick<DraftedPattern, "pieces">, on: PartEdge): { length: number; rings: number; turn?: number } | undefined {
+  const { pieces, edge, rings, turn } = partEdgePieces(pattern, on);
   const once = pieces.reduce((sum, piece) => {
     // A cuff's free edge is the fold down its middle: as long as the strip.
     if (piece.id === "cuff") return sum + (piece.dimensions.find(({ kind }) => kind === "bandLength")?.value ?? 0);
@@ -24,5 +24,5 @@ export function partEdgeLength(pattern: Pick<DraftedPattern, "pieces">, on: Part
   }, 0);
   // Halves on the fold and pairs count twice, shared between the rings.
   const length = (once * 2) / rings;
-  return length > 1 ? { length, rings } : undefined;
+  return length > 1 ? { length, rings, ...(turn && { turn }) } : undefined;
 }

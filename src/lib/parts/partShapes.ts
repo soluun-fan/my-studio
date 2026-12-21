@@ -14,6 +14,8 @@ import { patchPlaceOf } from "./patchPlaceOf";
 export function partShapes(spec: GarmentSpec, pattern: Pick<DraftedPattern, "pieces">): Map<AddedPartId, PartShape> {
   const shapes = new Map<AddedPartId, PartShape>();
   const edges = partEdgesOf(spec);
+  /** Parts lying over the shoulders, and the tiers under them. */
+  const turns = new Map<string, number>();
   let cloth = 0;
   for (const part of spec.addedParts ?? []) {
     if (part.kind === "patch") {
@@ -22,13 +24,14 @@ export function partShapes(spec: GarmentSpec, pattern: Pick<DraftedPattern, "pie
       continue;
     }
     const parent = part.on.startsWith("part-") ? shapes.get(part.on as AddedPartId) : undefined;
-    const edge = parent?.kind === "edge" ? { length: parent.free * parent.panels, rings: parent.rings }
+    const edge = parent?.kind === "edge" ? { length: parent.free * parent.panels, rings: parent.rings, turn: turns.get(part.on) }
       : edges.includes(part.on as PartEdge) ? partEdgeLength(pattern, part.on as PartEdge) : undefined;
     // One edge takes one part: a second would lie in the same seam.
     if (!edge || [...shapes.values()].some((shape) => shape.kind === "edge" && shape.on === part.on)) continue;
-    const cut = partCut(part, edge.length, edge.rings);
+    const cut = partCut(part, edge.length, edge.rings, edge.turn);
     cloth += ((cut.sewn + cut.free) / 2) * cut.depth * cut.panels * cut.rings;
     if (cloth > PART_CUT_LIMITS.area) break;
+    if (edge.turn) turns.set(part.id, edge.turn);
     shapes.set(part.id, cut);
   }
   return shapes;

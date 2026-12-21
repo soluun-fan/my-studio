@@ -15,6 +15,8 @@ export function drapedWithParts(spec: GarmentSpec, fabric: FabricId = "jersey", 
     const ys = parts.filter((part) => part.pieceId === id).flatMap((part) => part.position.filter((_, i) => i % 3 === 1)).sort((a, b) => a - b);
     return { low: ys[0], middle: ys[Math.floor(ys.length / 2)], high: ys.at(-1)! };
   };
+  /** How far (m) a piece reaches to its farther side of the middle. */
+  const reach = (id: string) => Math.max(...parts.filter((part) => part.pieceId === id).flatMap((part) => part.position.filter((_, i) => i % 3 === 0).map(Math.abs)));
   const crossings = garmentCrossings(state.positions, state.grain.triangles);
   const ratios = parts.flatMap((part) => part.index.flatMap((a, k) => {
     const b = part.index[k % 3 === 2 ? k - 2 : k + 1], gap = (values: number[]) => Math.hypot(...[0, 1, 2].map((axis) => values[a * 3 + axis] - values[b * 3 + axis]));
@@ -22,5 +24,5 @@ export function drapedWithParts(spec: GarmentSpec, fabric: FabricId = "jersey", 
   })).sort((a, b) => a - b);
   const stretch = ratios[Math.floor(ratios.length * 0.99)];
   const isFinite = state.positions.every(Number.isFinite);
-  return { parts, crossings, heights, stretch, isFinite };
+  return { parts, crossings, heights, reach, stretch, isFinite };
 }
