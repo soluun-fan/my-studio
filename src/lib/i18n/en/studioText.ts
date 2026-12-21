@@ -70,7 +70,7 @@ export const studioText = {
     fit: { slim: "Slim", regular: "Relaxed", oversized: "Oversized" },
     neck: { crew: "crew-neck", vneck: "V-neck", scoop: "scoop-neck", square: "square-neck", boat: "boat-neck", offShoulder: "off-shoulder" },
     garment: { short: "tee", long: "long-sleeve tee" },
-    kind: { dress: "dress", skirt: "skirt", pants: "trousers", deel: "deel" },
+    kind: { dress: "dress", skirt: "skirt", pants: "trousers", deel: "deel", jacket: "jacket" },
   },
   tags: { fit: "Fit", neckline: "Neckline", sleeve: "Sleeve", length: "Length", knit: "Knit jersey" },
   canvas: {

@@ -22,7 +22,7 @@ export const photoText = {
     undrafted: "Seen in the photo but not drafted yet:",
     details: {
       hood: "hood", collar: "collar", buttons: "buttons", zip: "zip", pockets: "pockets", cuffs: "cuffs", pleats: "pleats",
-      ruffles: "ruffles", wrap: "wrap front", sleeveless: "no sleeves", asymmetric: "asymmetric cut", belt: "belt or sash",
+      ruffles: "ruffles", wrap: "wrap front", sleeveless: "no sleeves", asymmetric: "asymmetric cut", belt: "belt or sash", lapels: "tailored lapels (opened as a simplified jacket)", coat_length: "coat length (opened as a simplified jacket)",
     },
   },
   review: {

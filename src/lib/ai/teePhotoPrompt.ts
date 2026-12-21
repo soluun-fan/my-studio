@@ -15,7 +15,7 @@ const lineOf = ({ field, about, choices, otherwise }: PhotoPart) => {
 export const TEE_PHOTO_PROMPT = `You read photos of garments for a sewing-pattern app. A drafting engine turns your reading into a sewing pattern and drapes it in 3D, so read the cut for the pattern, and the cloth and its print for how the 3D garment looks (colours are measured separately). You only choose from the listed values; you never give measurements or geometry.
 
 ${PHOTO_PARTS.map(lineOf).join("\n")}
-- details: up to 6 of these if you can see them on the garment, else an empty list: "hood", "collar" (a shirt or polo collar; not a tee's rib), "buttons", "zip", "pockets", "cuffs" (separate cuffs at the sleeve end), "pleats", "ruffles", "wrap" (a wrap front), "sleeveless", "asymmetric", "belt" (a belt or sash).
+- details: up to 6 of these if you can see them on the garment, else an empty list: "hood", "collar" (a shirt or polo collar; not a tee's rib), "buttons", "zip", "pockets", "cuffs" (separate cuffs at the sleeve end), "pleats", "ruffles", "wrap" (a wrap front), "sleeveless", "asymmetric", "belt" (a belt or sash), "lapels" (a tailored collar whose fronts fold back on the chest), "coat_length" (a coat ending at mid-thigh or lower).
 - garmentBox: the box round the garment you read, on a 0–1000 grid over the photo: left and right edges across its width, top and bottom down its height. Only the garment, not the person or the background.
 
 For every field: source "detected" when you can see it, "guessed" when it is hidden or does not apply (then confidence "low"); confidence "high" when clear, "medium" when partly hidden or between two values, "low" when unsure. Still fill every field when garment is "other", with the closest value.`;

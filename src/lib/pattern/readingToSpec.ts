@@ -1,6 +1,7 @@
 import { DEEL_DEMO_INPUT } from "@/lib/deel/deelDemoInput";
 import { KIND_PHOTO_LENGTHS_CM } from "@/lib/pattern/kindPhotoLengths";
 import { TEE_PHOTO_LENGTHS_CM } from "@/lib/pattern/teePhotoLengths";
+import { jacketFromReading } from "@/lib/pattern/jacketFromReading";
 import type { TeePhotoReading } from "@/types/ai";
 import type { Collar } from "@/types/collar";
 import type { DressSleeve, GarmentSpec, StyleOptions } from "@/types/pattern";
@@ -41,7 +42,7 @@ function legStyle(style: StyleOptions, { legShape }: TeePhotoReading): StyleOpti
 /**
  * Applies a photo reading to a spec. A tee takes fit, neckline, its hem style and slits (D-54), a chest pocket (D-55), a named sleeve length and a
  * body length (hip length keeps the spec's own); a dress, skirt or pair of trousers takes its fit and a named length, a dress also its neckline,
- * skirt, sash and sleeves; a deel its length, long sleeve and sash. Chest, waist and hip are
+ * skirt, sash and sleeves; a deel its length, long sleeve and sash; a jacket what `jacketFromReading` says. Chest, waist and hip are
  * never touched. A garment the studio cannot draft
  * ("other") opens as the closest tee.
  */
@@ -61,6 +62,8 @@ export function readingToSpec(reading: TeePhotoReading, spec: GarmentSpec): Garm
       measurements: { ...spec.measurements, length: KIND_PHOTO_LENGTHS_CM.deel[reading.lengthClass.value], sleeve: DEEL_DEMO_INPUT.measurements.sleeve },
     };
   }
+
+  if (kind === "jacket") return jacketFromReading(reading, spec);
 
   if (kind !== "tee") {
     const length = KIND_PHOTO_LENGTHS_CM[kind][reading.lengthClass.value];

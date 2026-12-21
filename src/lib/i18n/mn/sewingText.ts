@@ -1,4 +1,5 @@
 import type { Dictionary } from "@/types/i18n";
+import { jacketStepsText } from "./jacketStepsText";
 
 export const sewingText: Dictionary["sewing"] = {
   fabricTitle: "Шаардлагатай даавуу",
@@ -119,6 +120,7 @@ export const sewingText: Dictionary["sewing"] = {
     sash: { title: "Бүс хийх", detail: "БҮСИЙГ нүүрээр нь нугалж урт зах, үзүүрүүдийг {sa} оёдлоор оёно, нүх үлдээж эргүүлээд индүүднэ." },
     hem: { title: "Доод зах", detail: "2.5 см нугалж индүүдээд хос зүүгээр оёно. Долгионтохгүй байх үүднээс уураар зөөлөн индүүднэ." },
   },
+  jacketSteps: jacketStepsText,
   kindSteps: {
     skirt: [
       { title: "Бэлтгэж, зүсэх", detail: "Даавуугаа эхлээд угаана. {fold}. ЮБКА УРД, ЮБКА АР хэсгийг нугалаан дээр тавина. БҮСЛҮҮРИЙГ 1 ширхэг зүснэ. Тэмдгүүдийг {sa}-ээс гүнзгий биш хайчилна." },

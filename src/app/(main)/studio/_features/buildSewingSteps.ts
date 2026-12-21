@@ -3,6 +3,7 @@ import { garmentKind } from "@/lib/pattern/garmentKind";
 import { isCuffed } from "@/lib/pattern/isCuffed";
 import { sleeveStyleOf } from "@/lib/pattern/sleeveStyleOf";
 import { dressSewingSteps } from "./dressSewingSteps";
+import { jacketSewingSteps } from "./jacketSewingSteps";
 import type { Dictionary } from "@/types/i18n";
 import type { GarmentSpec, SewingStep, YardageEstimate } from "@/types/pattern";
 
@@ -15,6 +16,7 @@ export function buildSewingSteps(spec: GarmentSpec, text: Dictionary["sewing"], 
   if (kind === "dress") return dressSewingSteps(style, text.dressSteps, text.steps).map(withSa);
   // The deel's source has no sewing order (docs/drafting/deel.md §3): no steps rather than made-up ones.
   if (kind === "deel") return [];
+  if (kind === "jacket") return jacketSewingSteps(style, text).map(withSa);
   if (kind !== "tee") return text.kindSteps[kind].map(withSa);
 
   const steps = text.steps, sleeve = sleeveStyleOf(spec);

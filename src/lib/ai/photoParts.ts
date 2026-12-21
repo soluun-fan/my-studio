@@ -11,7 +11,8 @@ export const PHOTO_PARTS: PhotoPart[] = [
     { value: "skirt", look: "skirt" },
     { value: "pants", look: "trousers, jeans, shorts, leggings" },
     { value: "deel", look: "a Mongolian deel: a long robe with long sleeves cut in one with the body, its front lapping across the chest to fasten at the side under the arm, often with a standing collar and a sash; a dress has no overlapping front" },
-    { value: "other", look: "jackets, coats, shirts that button down the whole front, hoodies that zip all the way down the front, bags, shoes, or when no single garment is visible" },
+    { value: "jacket", look: "outerwear with sleeves that opens all the way down centre front: bomber, denim or trucker jacket, zip-up hoodie or track top, overshirt, windbreaker; also a blazer or a coat, with \"lapels\" or \"coat_length\" added to details" },
+    { value: "other", look: "shirts that button down the whole front, bags, shoes, or when no single garment is visible" },
   ] },
   { field: "fit", choices: [
     { value: "slim", look: "close to the body" },
@@ -31,7 +32,7 @@ export const PHOTO_PARTS: PhotoPart[] = [
     { value: "flared", look: "fitted top and a smooth skirt flaring out from a waist seam, no gathers" },
     { value: "gathered", look: "fitted top and a full skirt gathered or tiered from a waist seam" },
   ] },
-  { field: "sleeve", about: "A tee's sleeves, or a dress's when it has them (a sleeveless dress: answer \"short\" with source \"guessed\" and add \"sleeveless\" to details).", otherwise: "short", choices: [
+  { field: "sleeve", about: "A tee's or jacket's sleeves, or a dress's when it has them (a sleeveless dress: answer \"short\" with source \"guessed\" and add \"sleeveless\" to details).", otherwise: "short", choices: [
     { value: "short", look: "upper arm" },
     { value: "three_quarter", look: "below the elbow" },
     { value: "long", look: "to the wrist" },
@@ -55,12 +56,12 @@ export const PHOTO_PARTS: PhotoPart[] = [
     { value: "regular", look: "ends around the hip" },
     { value: "longline", look: "ends well below the hip" },
   ] },
-  { field: "lengthClass", about: "Dress, skirt, pants and deel only; for a tee answer \"medium\" with source \"guessed\". Deel: short to the knee, medium to the calf, long to the ankle. Dress: short above the knee, medium to the knee or calf, long to the ankle or floor. Skirt: short mini, medium to the knee, long midi or maxi. Pants: short shorts above the knee, medium cropped or capri, long full length.", choices: [
+  { field: "lengthClass", about: "Dress, skirt, pants, deel and jacket only; for a tee answer \"medium\" with source \"guessed\". Jacket: short to the waist, medium to the hip, long past the hip. Deel: short to the knee, medium to the calf, long to the ankle. Dress: short above the knee, medium to the knee or calf, long to the ankle or floor. Skirt: short mini, medium to the knee, long midi or maxi. Pants: short shorts above the knee, medium cropped or capri, long full length.", choices: [
     { value: "short", look: "" },
     { value: "medium", look: "" },
     { value: "long", look: "" },
   ] },
-  { field: "collar", about: "Tees only: what is sewn round the neckline.", otherwise: "none", choices: [
+  { field: "collar", about: "Tees and jackets: what is sewn round the neckline.", otherwise: "none", choices: [
     { value: "none", look: "no collar: a plain rib band or bound edge all round the neck, no opening at the front" },
     { value: "henley", look: "no collar: a rib band round the neck that opens at the front on a short button placket" },
     { value: "polo", look: "a soft knit collar folded down over itself, on a short button placket: a polo shirt" },

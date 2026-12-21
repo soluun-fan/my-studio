@@ -1,3 +1,5 @@
+import { jacketStepsText } from "./jacketStepsText";
+
 export const sewingText = {
   fabricTitle: "Fabric needed",
   guideTitle: "Sewing steps · {count}",
@@ -117,6 +119,7 @@ export const sewingText = {
     sash: { title: "Make the sash", detail: "Fold the SASH right sides together, sew the long edge and the ends with {sa}, leave a gap, turn it out and press." },
     hem: { title: "Hem the dress", detail: "Press up the 2.5 cm hem and twin-needle. Steam lightly so it does not ripple." },
   },
+  jacketSteps: jacketStepsText,
   kindSteps: {
     skirt: [
       { title: "Prepare and cut", detail: "Wash the fabric first. {fold}. Put SKIRT FRONT and SKIRT BACK on the fold and cut the WAISTBAND once. Snip the notches, no deeper than {sa}." },

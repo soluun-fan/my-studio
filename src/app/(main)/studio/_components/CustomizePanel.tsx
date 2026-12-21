@@ -8,6 +8,7 @@ import PanelSection from "./PanelSection";
 import PillGroup from "./PillGroup";
 import PrintPicker from "./PrintPicker";
 import DressStyleSection from "./DressStyleSection";
+import JacketStyleSection from "./JacketStyleSection";
 import PantsLegSection from "./PantsLegSection";
 import TeeHemSection from "./TeeHemSection";
 import TeePocketSection from "./TeePocketSection";
@@ -106,6 +107,7 @@ export default function CustomizePanel({ kind, onKind, style, dye, onChange, onD
       {kind === "dress" && <DressStyleSection style={style} onChange={onChange} />}
       {kind === "tee" && <TeeHemSection style={style} onChange={onChange} />}
       {kind === "tee" && <TeePocketSection style={style} onChange={onChange} />}
+      {kind === "jacket" && <JacketStyleSection style={style} onChange={onChange} />}
       {kind === "pants" && <PantsLegSection style={style} onChange={onChange} />}
       <PanelSection title={t.seamAllowance}>
         <PillGroup
