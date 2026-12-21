@@ -20,10 +20,10 @@ const mean = (values: number[]) => values.reduce((sum, value) => sum + value, 0)
 describe.each(DEEL_DRAPE_FABRICS.map((fabric) => [fabric]))("a belted deel in %s on the dress form", (fabric) => {
   const { design, cut, arranged } = sewnGarmentOf(BELTED, wearerOf(BELTED, FORM));
   const { mesh, positions: p } = settleGarment({ spec: BELTED, fabric, mannequin: FORM });
-  const heights = (key: string, from: ArrayLike<number> = p) => {
-    const k = design.pieces.findIndex((piece) => piece.key === key);
-    return Array.from(cut.panels[k].particleOf, (v) => from[v * 3 + 1]);
-  };
+  const indexOf = (key: string) => design.pieces.findIndex((piece) => piece.key === key);
+  const heights = (key: string) => Array.from(cut.panels[indexOf(key)].particleOf, (v) => p[v * 3 + 1]);
+  // Laid out, before any seam is sewn, a piece's points are its own (`cut.first`), not yet the garment's shared ones.
+  const laidHeights = (key: string) => cut.panels[indexOf(key)].points.map((_, local) => arranged[(cut.first[indexOf(key)] + local) * 3 + 1]);
 
   it("settles with no cloth through cloth", () => {
     expect(Array.from(p).every(Number.isFinite)).toBe(true);
@@ -31,7 +31,7 @@ describe.each(DEEL_DRAPE_FABRICS.map((fabric) => [fabric]))("a belted deel in %s
   });
 
   it("keeps its collar at the neck", () => {
-    expect(Math.abs(mean(heights("deelCollar")) - mean(heights("deelCollar", arranged)))).toBeLessThan(0.06);
+    expect(Math.abs(mean(heights("deelCollar")) - mean(laidHeights("deelCollar")))).toBeLessThan(0.06);
   });
 
   it("lets its long sleeves hang down the arms", () => {
