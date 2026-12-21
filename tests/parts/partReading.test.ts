@@ -7,6 +7,7 @@ import { ADDED_PART_VALUES } from "@/lib/ai/addedPartValues";
 import { addedPartsReadingSchema } from "@/lib/ai/schema/addedPartsReadingSchema";
 import { teePhotoReadingSchema } from "@/lib/ai/schema/teePhotoReadingSchema";
 import { TEE_PHOTO_PROMPT } from "@/lib/ai/teePhotoPrompt";
+import { withReadableParts } from "@/lib/ai/withReadableParts";
 import { DEFAULT_SPEC } from "@/lib/constants";
 import { sewingText as en } from "@/lib/i18n/en/sewingText";
 import { sewingText as mn } from "@/lib/i18n/mn/sewingText";
@@ -34,6 +35,12 @@ describe("parts read from a photo", () => {
     const json = JSON.stringify((z.toJSONSchema(teePhotoReadingSchema) as { properties: Record<string, unknown> }).properties.parts);
     expect(json).not.toMatch(/"type":"(number|integer)"/);
     for (const values of Object.values(ADDED_PART_VALUES)) for (const value of values) expect(TEE_PHOTO_PROMPT).toContain(`"${value}"`);
+  });
+
+  it("an odd part is dropped, not the whole reading", () => {
+    expect(withReadableParts({ garment: "tee", parts: [read("ruffle", "hem"), { name: "wings" }, null] })).toEqual({ garment: "tee", parts: [read("ruffle", "hem")] });
+    expect(withReadableParts({ garment: "tee", parts: "none" })).toEqual({ garment: "tee", parts: undefined });
+    expect(withReadableParts("no")).toBe("no");
   });
 
   it("become parts of a garment: tiers hang one from the other, sizes from our own table", () => {

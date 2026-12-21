@@ -3,6 +3,7 @@ import type { AiErrorCode, PhotoReader, TeePhotoReading } from "@/types/ai";
 import { AiError } from "./AiError";
 import type { EncodedPhoto } from "./readImageField";
 import { teePhotoReadingSchema } from "./schema/teePhotoReadingSchema";
+import { withReadableParts } from "./withReadableParts";
 
 /** When every reader fails, the most useful reason wins: busy (try again) over a bad answer over a bad photo over none set up. */
 const REPORT_ORDER: AiErrorCode[] = ["busy", "unreadable", "refused", "bad_image", "failed", "not_configured"];
@@ -16,7 +17,7 @@ export async function readWithFallback(readers: PhotoReader[], photo: EncodedPho
   for (const reader of readers) {
     if (signal?.aborted) throw signal.reason;
     try {
-      const reading = teePhotoReadingSchema.safeParse(await reader.read(photo, signal));
+      const reading = teePhotoReadingSchema.safeParse(withReadableParts(await reader.read(photo, signal)));
       if (reading.success) return reading.data;
       failures.push("unreadable");
     } catch (error) {
