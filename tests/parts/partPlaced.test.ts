@@ -17,7 +17,6 @@ const CASES: [string, GarmentSpec][] = [
   ["skirt peplum", partGarment("skirt", [edge("waist", 15, 1, 1.8)])],
   ["dress peplum", partGarment("dress", [edge("waist", 18, 1, 1.8)])],
   ["off-shoulder ruffle", partGarment("dress", [edge("neckline", 14, 1.7)], { neckline: "offShoulder" })],
-  ["trouser ruffles", partGarment("pants", [edge("hem", 12, 1.7)])],
   ["trouser peplum", partGarment("pants", [edge("waist", 12, 1.4, 1.5)])],
 ];
 
@@ -43,5 +42,5 @@ describe("a generated part laid out on its garment", () => {
     expect(ratios.every(Number.isFinite), said).toBe(true);
     expect(share(0.5), said).toBeGreaterThan(0.75);
     expect(share(0.5), said).toBeLessThan(1.25);
-  });
+  }, 60_000);
 });

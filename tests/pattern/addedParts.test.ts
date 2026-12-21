@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { DEFAULT_SPEC } from "@/lib/constants";
+import { ADDED_PART_LIMITS } from "@/lib/pattern/addedPartLimits";
 import { addedPartsSchema } from "@/lib/pattern/addedPartsSchema";
 import { withAddedPart } from "@/lib/pattern/withAddedPart";
 import { withPartChanged } from "@/lib/pattern/withPartChanged";
@@ -18,6 +19,17 @@ describe("generated parts", () => {
     expect(pulled?.[0]).toMatchObject({ depth: 60, gather: 1 });
     expect(pulled?.[1]).toMatchObject({ depth: 10 });
     expect(addedPartsSchema.safeParse(pulled).success).toBe(true);
+  });
+  it("each edge stops a drag, a recipe and a saved design at the same limits, a tier at those of the edge it hangs from", () => {
+    const wild = { ...ruffle, depth: 500, gather: 9, flare: 9 };
+    for (const on of ["neckline", "sleeveHem", "waist", "hem"] as const) {
+      const most = ADDED_PART_LIMITS.on[on], full = { depth: most.depth.max, gather: most.gather.max, flare: most.flare.max };
+      const added = withAddedPart(withAddedPart(DEFAULT_SPEC, { ...wild, on }), { ...wild, on: "part-1" });
+      expect(added.addedParts).toMatchObject([full, full]);
+      expect(addedPartsSchema.safeParse(added.addedParts).success).toBe(true);
+      expect(withPartChanged(added, "part-2", { depth: 500 }).addedParts).toEqual(added.addedParts);
+      expect(addedPartsSchema.safeParse([{ ...added.addedParts![0], depth: most.depth.max + 1 }]).success).toBe(false);
+    }
   });
   it("takes a part's tiers away with it, back to the plain spec", () => {
     expect(withoutAddedPart(tiered, "part-2").addedParts).toHaveLength(1);

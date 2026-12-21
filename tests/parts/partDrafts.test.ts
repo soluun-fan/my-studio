@@ -38,6 +38,20 @@ describe("drafting a generated part", () => {
     expect(edgeLength(piece, "end")).toBeCloseTo(15, 6);
   });
 
+  it("a neckline part is wide enough to lie out over the shoulders, however plain it was asked for; a top's band below them needs no more", () => {
+    // Drawn `d` outside the neck on the pattern laid open, a flat collar's edge is about 4.9 × d longer than the neck.
+    const neck = partEdgeLength(draftPattern(wearing([])), "neckline")!;
+    for (const [depth, gather, flare] of [[8, 1.6, 1], [20, 1, 1], [40, 1, 3], [4, 1, 1]]) {
+      const cut = partOf(wearing([edge("neckline", depth, gather, flare)])).part as PartCut;
+      expect(cut.free * cut.panels, `${depth} ${gather} ${flare}`).toBeGreaterThan(neck.length + 4.8 * depth);
+    }
+    const tiers = wearing([edge("neckline", 8, 1), { ...edge("part-1", 8, 1), id: "part-2" }]);
+    const lower = partOf(tiers, "part-2").part as PartCut;
+    expect(lower.free * lower.panels).toBeGreaterThan(neck.length + 4.8 * 16);
+    const straight = partOf(wearing([edge("neckline", 14, 1.4)], "dress", { neckline: "offShoulder" })).part as PartCut;
+    expect(straight.free).toBeCloseTo(straight.sewn, 6);
+  });
+
   it("a tier is gathered into the free edge of the one above", () => {
     const spec = wearing([edge("hem", 15, 1.5), { ...edge("part-1", 18, 1.6), id: "part-2" }], "skirt");
     const [upper, lower] = [partOf(spec), partOf(spec, "part-2")], [one, two] = [upper.part as PartCut, lower.part as PartCut];
@@ -45,8 +59,8 @@ describe("drafting a generated part", () => {
     expect([upper.look, lower.look]).toEqual(["ruffle", "tier"]);
   });
 
-  it("a part on both sleeves or legs is cut for each, and the marker lays them all", () => {
-    for (const spec of [wearing([edge("sleeveHem", 12, 1, 1.7)]), wearing([edge("hem", 10, 1.5)], "pants")]) {
+  it("a part on both sleeves is cut for each, and the marker lays them all", () => {
+    for (const spec of [wearing([edge("sleeveHem", 12, 1, 1.7)]), wearing([edge("sleeveHem", 12, 1.6)], "tee", { hasCuffs: true })]) {
       const piece = partOf(spec), cut = piece.part as PartCut;
       expect(cut.rings).toBe(2);
       expect(piece.copies).toBe(2 * cut.panels);
