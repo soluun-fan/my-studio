@@ -1,6 +1,6 @@
 export const customizeText = {
   garmentName: "Knit T-shirt",
-  kinds: { tee: "T-shirt", dress: "Dress", skirt: "Skirt", pants: "Trousers" },
+  kinds: { tee: "T-shirt", dress: "Dress", skirt: "Skirt", pants: "Trousers", deel: "Deel" },
   fit: "Fit",
   neckline: "Neckline",
   sleeveStyle: "Sleeve",
@@ -11,6 +11,9 @@ export const customizeText = {
   skirts: { straight: "Straight", flared: "Flared", gathered: "Gathered" },
   sash: "Sash",
   sashes: { none: "None", tie: "Tie sash" },
+  deelCuff: "Cuff",
+  deelCuffs: { none: "Plain", pointed: "Pointed (цомбон)" },
+  deelCuffHint: "The pointed cuff is drafted from the 11th-grade textbook (DT11 p.99), sewn on as the sleeve is drafted. Shown in the pattern only, not yet in 3D; not yet checked by a pattern maker.",
   collar: "Collar",
   collars: { none: "Rib neckband", polo: "Polo collar", mandarin: "Mandarin collar", shirt: "Shirt collar", henley: "Henley" },
   closure: "Fastening",

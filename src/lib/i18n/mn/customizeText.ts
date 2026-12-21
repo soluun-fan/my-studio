@@ -2,7 +2,7 @@ import type { Dictionary } from "@/types/i18n";
 
 export const customizeText: Dictionary["studio"]["customize"] = {
   garmentName: "Сүлжмэл подволк",
-  kinds: { tee: "Подволк", dress: "Даашинз", skirt: "Юбка", pants: "Өмд" },
+  kinds: { tee: "Подволк", dress: "Даашинз", skirt: "Юбка", pants: "Өмд", deel: "Дээл" },
   fit: "Тохирц",
   neckline: "Зах",
   sleeveStyle: "Ханцуй",
@@ -13,6 +13,9 @@ export const customizeText: Dictionary["studio"]["customize"] = {
   skirts: { straight: "Шулуун", flared: "Дэлгэр", gathered: "Хуниастай" },
   sash: "Бүс",
   sashes: { none: "Үгүй", tie: "Уяатай бүс" },
+  deelCuff: "Нударга",
+  deelCuffs: { none: "Энгийн", pointed: "Цомбон" },
+  deelCuffHint: "Цомбон нударгыг XI ангийн сурах бичгээс (99-р хуудас) зурсан, ханцуйг уртаар нь үлдээж оёно. Одоогоор зөвхөн эсгүүр дээр, 3D дээр хараахан харагдахгүй; оёдлын мэргэжилтэн хараахан шалгаагүй.",
   collar: "Захны загвар",
   collars: { none: "Сүлжмэл тууз", polo: "Поло зах", mandarin: "Босоо зах", shirt: "Цамцны зах", henley: "Хенли" },
   closure: "Энгэрийн хаалт",

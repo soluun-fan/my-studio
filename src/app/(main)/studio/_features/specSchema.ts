@@ -1,4 +1,6 @@
 import { z } from "zod";
+import { GARMENT_KINDS } from "@/lib/constants";
+import { deelInputSchema } from "@/lib/deel/deelInputSchema";
 import { arrangementSchema } from "@/lib/garment/arrangementSchema";
 import { allowancesSchema } from "@/lib/pattern/allowancesSchema";
 import { garmentKind } from "@/lib/pattern/garmentKind";
@@ -17,7 +19,8 @@ import { measurementsSchema } from "./measurementsSchema";
 
 /** A garment the studio can draft: its own choices, every measurement within the sliders' ranges for that kind of garment. */
 export const specSchema: z.ZodType<GarmentSpec> = z.object({
-  kind: z.enum(["tee", "dress", "skirt", "pants"]).optional(),
+  kind: z.enum(GARMENT_KINDS).optional(),
+  deel: deelInputSchema.optional(),
   measurements: measurementsSchema.extend({ length: z.number() }),
   style: styleSchema,
   pointMoves: pointMovesSchema.optional(),

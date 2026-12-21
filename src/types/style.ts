@@ -15,5 +15,6 @@ export type StyleOptions = {
   /** Tees only: a collar in place of the neckband, and its opening's closure (absent: buttons). */ collar?: import("./collar").Collar; closure?: import("./collar").Closure;
   /** Tees only: the hem's shape (level when missing), and side seams left open above it (D-54). */ hem?: import("./teeHem").HemShape; hasSideSlits?: boolean;
   /** Tees only: a patch pocket on the left chest (D-55). */ hasPocket?: boolean;
+  /** Deels only: the цомбон (pointed) cuff of DT11 p.99 sewn on each sleeve end; a plain sleeve end when missing (D-66). */ deelCuff?: "pointed";
   /** Tees and dresses: a zip at centre back, so a woven neck smaller than the head opens over it (P2.2). Set from the fabric by `withHeadOpening`. */ backZip?: boolean;
 };

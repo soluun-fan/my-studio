@@ -62,6 +62,6 @@ async function readPicture(picture: Blob, signal: AbortSignal): Promise<PhotoToS
   const guides = found && scan && measures ? photoGuides(found, hemY, measures.sleeveAt) : null;
   if (signal.aborted) return { ok: false, code: "cancelled" };
   keepStudioReview(photoReview({ ...reading, garment: kind }, kind, measures, guides));
-  const href = studioSpecHref(spec, readingToLook(reading, colours), isKept, undraftedDetailsOf(kind, reading.details), measures);
+  const href = studioSpecHref(spec, readingToLook(reading, colours), isKept, undraftedDetailsOf(kind, kind === "deel" && reading.deelSleeveEnd.value === "hoof_cuff" ? [...reading.details, "cuffs"] : reading.details), measures);
   return { ok: true, href, isDrafted: reading.garment !== "other" };
 }

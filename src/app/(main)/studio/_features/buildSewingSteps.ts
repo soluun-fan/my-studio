@@ -13,6 +13,8 @@ export function buildSewingSteps(spec: GarmentSpec, text: Dictionary["sewing"], 
   const withSa = (step: SewingStep): SewingStep => ({ title: step.title, detail: fillTemplate(step.detail, { sa, fold: text.folds[layout].step }) });
   const kind = garmentKind(spec);
   if (kind === "dress") return dressSewingSteps(style, text.dressSteps).map(withSa);
+  // The deel's source has no sewing order (docs/drafting/deel.md §3): no steps rather than made-up ones.
+  if (kind === "deel") return [];
   if (kind !== "tee") return text.kindSteps[kind].map(withSa);
 
   const steps = text.steps, sleeve = sleeveStyleOf(spec);

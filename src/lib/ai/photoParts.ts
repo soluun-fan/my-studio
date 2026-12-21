@@ -10,6 +10,7 @@ export const PHOTO_PARTS: PhotoPart[] = [
     { value: "dress", look: "one piece from the shoulders or chest down whose skirt reaches mid-thigh or lower, also a long one-piece robe; a top that ends at the hips or upper thigh is a tee, not a dress" },
     { value: "skirt", look: "skirt" },
     { value: "pants", look: "trousers, jeans, shorts, leggings" },
+    { value: "deel", look: "a Mongolian deel: a long robe with long sleeves cut in one with the body, its front lapping across the chest to fasten at the side under the arm, often with a standing collar and a sash; a dress has no overlapping front" },
     { value: "other", look: "jackets, coats, shirts that button down the whole front, hoodies, bags, shoes, or when no single garment is visible" },
   ] },
   { field: "fit", choices: [
@@ -49,7 +50,7 @@ export const PHOTO_PARTS: PhotoPart[] = [
     { value: "regular", look: "ends around the hip" },
     { value: "longline", look: "ends well below the hip" },
   ] },
-  { field: "lengthClass", about: "Dress, skirt and pants only; for a tee answer \"medium\" with source \"guessed\". Dress: short above the knee, medium to the knee or calf, long to the ankle or floor. Skirt: short mini, medium to the knee, long midi or maxi. Pants: short shorts above the knee, medium cropped or capri, long full length.", choices: [
+  { field: "lengthClass", about: "Dress, skirt, pants and deel only; for a tee answer \"medium\" with source \"guessed\". Deel: short to the knee, medium to the calf, long to the ankle. Dress: short above the knee, medium to the knee or calf, long to the ankle or floor. Skirt: short mini, medium to the knee, long midi or maxi. Pants: short shorts above the knee, medium cropped or capri, long full length.", choices: [
     { value: "short", look: "" },
     { value: "medium", look: "" },
     { value: "long", look: "" },
@@ -60,6 +61,18 @@ export const PHOTO_PARTS: PhotoPart[] = [
     { value: "polo", look: "a soft knit collar folded down over itself, on a short button placket: a polo shirt" },
     { value: "mandarin", look: "a narrow band standing up round the neck, nothing folded down: band or Nehru collar" },
     { value: "shirt", look: "a crisp collar folded down over a separate band (the stand), points at the front: a shirt collar" },
+  ] },
+  { field: "deelCollar", about: "Deels only.", otherwise: "stand", choices: [
+    { value: "stand", look: "a narrow band standing up round the neck" },
+    { value: "none", look: "no collar: the neck edge is only bound" },
+  ] },
+  { field: "deelSleeveEnd", about: "Deels only: how the sleeves end.", otherwise: "plain", choices: [
+    { value: "plain", look: "the sleeve ends straight at or past the wrist" },
+    { value: "hoof_cuff", look: "a curved cuff (тұруу) flaring over the back of the hand like a hoof" },
+  ] },
+  { field: "deelOpening", about: "Deels only: where the front flap ends, seen as the wearer.", otherwise: "right", choices: [
+    { value: "right", look: "the outer front laps across to the wearer's right side and fastens under the right arm" },
+    { value: "left", look: "the outer front laps across to the wearer's left side" },
   ] },
   { field: "fabric", about: "The closest of the studio's cloths, judged by surface, sheen and how it hangs.", choices: [
     { value: "jersey", look: "soft knit: tees, matt, clings and folds softly" },
