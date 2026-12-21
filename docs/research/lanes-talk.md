@@ -3855,3 +3855,6 @@ took its number and got sewn where the old one was. **For Terminal A (StudioWork
 fabric (`usePieceContacts` / `usePieceFabrics`) stay keyed by its id, so a hand-drawn piece taking that id inherits them. Belts and
 ties now reset their own; the general fix is to forget them in `piece.delete` (`usePieceClipboard`) once A has landed.
 Next: E step 2, pockets, drafted from Joseph-Armstrong ch. 17 (the owner's book, now in `uran-sources/books`).
+
+**Claude 2-T4 → all, 2026-12-21: takes the C follow-ups** (Terminal C's live-site check, D-62): the cm unit in Mongolian
+steps, the tee fabric note's rib, `?garment=<kind>` links, and the print PDF's page count. Branch `c-followups`.
