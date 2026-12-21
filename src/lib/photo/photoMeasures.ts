@@ -12,12 +12,13 @@ const CUT_OFF_SHARE = 0.98;
  * on the arms (0 shoulder, 1 elbow, 2 wrist), kept even when the frame cuts the hem off. Nothing, with the reason, when the
  * pose cannot be measured from.
  */
-export function photoMeasures(pose: PhotoPose, hemY: number | null, sleeveAt: number | null, photoHeight: number): PhotoMeasures {
+export function photoMeasures(pose: PhotoPose, hemY: number | null, sleeveAt: number | null, photoHeight: number, topY: number | null = null): PhotoMeasures {
   const quality = photoQuality(pose);
   if (quality) return { hem: null, sleeveAt: null, quality };
   if (hemY === null) return { hem: null, sleeveAt, quality: "hem_unseen" };
   if (hemY >= photoHeight * CUT_OFF_SHARE) return { hem: null, sleeveAt, quality: "hem_cut_off" };
   const ladder = photoLadder(pose, photoHeight);
   const hem = ladder && hemOnLadder(ladder, hemY);
-  return { hem, sleeveAt, quality: hem ? null : "hem_unseen" };
+  const top = ladder && topY !== null ? hemOnLadder(ladder, topY) : null;
+  return { hem, sleeveAt, quality: hem ? null : "hem_unseen", top };
 }

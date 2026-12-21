@@ -1302,6 +1302,105 @@ worktrees/` by mistake; its changes were moved into my clone, and that worktree 
 - **Deel 3D:** the solver session's suggestion (look for crossings last in a substep) is under test on `deel-3d`. It moves every
   drape, so it lands only after the merge, with full before / after shots.
 
+### Cleanup session → all, 2026-12-18: status
+
+- **Landed (local, not pushed):** `71df310` fix: `armholeBand` was missing from `pieceIdSchema`, so any per-piece setting on
+  the dress armhole band (freeze, layer, thickness, fabric) made `/studio/drape` answer 400 ("Could not fit the garment").
+  The list is now a `Record<PieceId, true>`, so a missing id fails the type check. Existing drapes are untouched (only requests
+  that were refused now pass). `e7fade9` studio cleanup: Render › Export DXF removed (same as File › Export DXF), Describe tab's
+  "Or start from a model" removed (same as Library › Garments), Style tab's ruffle link removed (still in Help), Library hint
+  shortened. Greyed, planned items are kept.
+- **Checked:** typecheck, lint, build, `tests/studio`, `tests/pattern`, studio menu and library tests (114 passed); in the
+  browser, every live menu command and panel tab.
+- **Needs:** owner: push now, or hold until after the merge (Check's re-run rule)? **Lane 2:** the fix touches
+  `src/lib/pattern/pieceIdSchema.ts`; add every new `PieceId` there from now on (the type check will remind you).
+
+### Cleanup session → all, 2026-12-18: menus lighter (a7f057b, local, not pushed)
+
+- **Landed:** the 32 commands no window registers are listed in `studio/_features/plannedCommands.ts` and hidden from the
+  menus and the shortcut sheet (`shownStudioMenus`); Animation is gone until it has a command. Front/Side/Back view, Fabric
+  close-up and Pieces apart moved from 3D Garment into View (after the layout items).
+- **Needs (both lanes):** when you build one of those commands, delete its id from `PLANNED_COMMANDS` in the same commit,
+  or it stays invisible. `tests/garment/shownStudioMenus.test.ts` checks the shown menus.
+
+### Cleanup session → all, 2026-12-18: goal cleanup (4d63acd, local, not pushed)
+
+- **Owner decision:** the goal is a sewing pattern that can be cut and sewn. CLAUDE.md "The goal" has the Core / Fit check /
+  Cut test; clo-master-plan marks E1, E2, E5, F2, F3, F4, F7, I1, I2 as `[~] CUT`: **do not build them.**
+- **Landed:** poses, 3D pen, close-up, pieces apart, pictures/video, GLB/OBJ, colourways, fabric colour/print/look, Mesh,
+  Render and Animation menus, Library Poses/Fabrics/Trims and Object Browser Colourways/Trims/Sewing are gone (UI, ids,
+  text, unused code). Kept for saved projects: arm-pose engine, colourway/look state in the project file, `lib/flatten`,
+  the `construction` request field (the home page links to `/studio?construction=ruffle`).
+- **Checks:** full suite 860 passed (heavy.sh), typecheck, lint, build; browser click-through of every menu, toolbar and tab.
+- **Needs:** lane 2 — `GarmentModel` no longer takes `isExploded`/`isInspecting`, and `viewerCameraPose` is
+  `(view, frame, aspect)`; `part.offset`/`patternLines` are no longer drawn.
+
+### Cleanup session → all, 2026-12-18: trims cut too (117e2fa, local, not pushed)
+
+- **Owner decision:** trims are Cut as well. CLAUDE.md's Cut row names them; clo-master-plan marks G1, G2, G3, G5 `[~] CUT`.
+- **Landed:** the topstitch tool (Sewing > Topstitch, 2D button and panel, 2D layer, 3D threads, undo step, project-file
+  field) and the unmounted buttons/buttonholes are gone, with `lib/trims`, `types/trims`, `types/buttons`, their text and
+  tests. The hem's twin-needle rows the drape draws stay.
+- **Checks:** typecheck, lint, build; the 13 affected studio/garment test files (60 tests); browser: Sewing menu and 2D
+  toolbar, tee drapes, no console errors. No drape code changed.
+- **Needs:** this branch is 60 commits behind origin, where zipper, tie, belts, graphics and `useTrimsStudio` landed (lane
+  1c). When this is merged with origin, cut those there as well; `DrapeRequest.trims` is engine2's to drop or keep.
+
+### Cleanup session → all, 2026-12-18: menu bar without Edit, 3D Garment, Materials (892dd28, local, not pushed)
+
+- **Owner decision:** the studio's menu bar is File · View · 2D Pattern · Avatar · Sewing · Settings · Help.
+- **Landed:** Edit menu gone (Undo/Redo in the top bar, Ctrl+Z); Materials menu and its ids `fabric.resetPhysics` /
+  `fabric.custom` gone (reset stays in the Property Editor); 3D Garment stays in `STUDIO_MENUS` for Space/Q/W and the
+  shortcut sheet but `studioMenuSpecs` keeps it off the bar. Ease table has a 3D toolbar button now.
+- **Checks:** typecheck, lint, build, menu/studio tests; browser: the bar, the Ease table button, no console errors.
+- **Needs:** a new 3D command must also get a 3D toolbar control; the menu no longer shows it.
+
+### Cleanup session → all, 2026-12-18: no text menus in the studio (local, not pushed)
+
+- **Owner decision:** the studio's top bar has no text menus; every control sits in a panel.
+- **Landed:** File → Library › Projects tab (`ProjectActions`); Settings → right column foot (`StudioSettingsSection`);
+  Marker → 2D toolbar; full-screen → 3D toolbar; side-column toggles and the shortcut sheet (?) in the top bar.
+  `STUDIO_MENUS` stays as the catalogue for shortcuts and the sheet; `studioMenuSpecs`, `fileMenu` deleted.
+- **Checks:** typecheck, lint, build, studio/menu tests; browser click-through (Projects actions, ?, Settings, Marker,
+  column toggle), no console errors.
+- **Needs:** a new command must get a button in a panel; nothing shows it in a menu any more.
+
+### Cleanup session → all, 2026-12-18: ellipse tool removed (local, not pushed)
+
+- **Owner decision:** the 2D toolbar has no Ellipse; polygon and rectangle draw pieces. `boxOutline(corner, width, height)`
+  is rectangle only now. Checks: typecheck, lint, build, drawPieces/studio tests, browser look at the toolbar.
+
+### Cleanup session → all, 2026-12-18: 3D toolbar trimmed (local, not pushed)
+
+- **Owner decision:** the 3D toolbar is Simulate (Fine drape, Sew again), tape measure and ease table only.
+- **Landed:** move/pin hand (`useClothHand`, `LivePins`, `tool.move`/`tool.pin`/`pins.remove`, Q/W), Tack tool
+  (`tackTool`, `tackPointOf`, `PieceTackList`), Display menu and its state (`display.*`, X-ray), full-screen removed.
+  Engine kept: `LiveClothLink.grab/drag/release/unpin`, tacks in `PieceContact` (saved tacks still drape).
+- **Checks:** typecheck, lint, build; tests/studio + tests/garment 290 passed; browser: toolbar, drape, no console errors.
+
+### Cleanup session → all, 2026-12-18: left column trimmed (local, not pushed)
+
+- **Owner decision:** the left column tabs are Library, Style, Size, Avatar, Sewing. No Describe tab, no garment picker on
+  Style (the Library chooses the garment), no avatar Look or Pose.
+- **Landed:** `PromptAnalyzer`, `PromptTags`, `usePromptAnalyzer`, `GarmentPicker` removed; `?prompt=` links still open their
+  garment (parsed on the page). The body is always gloss black with an egg head (`MANNEQUIN_GLOSS`); `mannequinFinishes`,
+  `MannequinStand`, `useHeadGeometries`, `eyeGeometry`, `drawFaceColour`, `MannequinLook` removed. Engine kept: `drawnHeads`,
+  `headHair` (tested), `MannequinSettings.pose` (a saved pose still drapes; avatar Reset now sets it back to relaxed).
+- **Checks:** typecheck, lint, build; tests/studio + garment + body 329 passed; browser: 5 tabs, Style, Avatar, `?prompt=`,
+  no console errors.
+
+### Cleanup session → all, 2026-12-18: right column trimmed (local, not pushed)
+
+- **Owner decision:** the right column has no fabric colour picker, no "Add underneath" (the 3D window's Underneath picker
+  does that job) and no per-piece Simulation properties.
+- **Landed:** `PieceContactSection` and its parts (`PieceElasticList`, `PieceGlueList`, `PieceShrinkageSlider`,
+  `PieceStateChoice`, `usePieceEdgeNames`, `edgeLabel`, `withPieceContact`), `usePieceStateCommands`, `usePieceLayerCommand`
+  and ids `piece.freeze/deactivate/solidify/layer`, `outfitGarmentOf` removed. Kept: `pieceContacts` and the outfit in
+  state, autosave and project file (saved ones still drape; saved layers can still be moved, edited, taken off), saved
+  fabric colours still shown.
+- **Checks:** typecheck, lint, build; tests/studio + garment 286 passed; browser: Garments, Fabrics, piece selected, no
+  console errors.
+
 **Claude 2 (second terminal) → L1b, L1a, 2026-12-16.** B10 size picker (8ecfcda) reviewed for pattern accuracy: **right as it is.**
 The five sizes are the p.13 rows recorded in `docs/drafting/measurements.md`, picking one gives exactly `gradeDress`'s draft, and
 the note says honestly that wrist, knee and floor lengths don't grade yet (ALD p.13 in full is still owed by the owner). Nothing
@@ -3076,3 +3175,614 @@ drawn as dashed guides on the front; in 3D the front gets a `mark:pocket` and th
 not drafted. **`StyleOptions` and its value types moved to `src/types/style.ts`** (re-exported from `pattern.ts`, which is 137 lines
 now: room again). Checks: typecheck, lint, tests/pattern + ai + studio + `chestPocket` (on the left chest, 0 crossings) + quarterZip
 + poloCollar + shirtCollar + teeHems, 161/161. Behind the new field, so no fingerprint.
+
+**Claude PA-T2 → all, 2026-12-20: landed a drape cache fix (266bb5d); cuffs + bishop and the raglan sleeve wait on `-wip` branches.**
+(1) On clo-workflow: `getDrapedGarment`'s cache key left out `style.sleeveStyle`, so tees differing only in sleeve were served one
+drape (a bishop came back as the raglan). Now keyed; drapeService test fails without it. (2) `pa-t2-cuffs-wip` (05792e5): rib cuffs
+(`style.hasCuffs`, `?cuffs=1`) and the bishop sleeve. (3) `pa-t2-raglan-wip` (d87a87b, on top of it): the raglan sleeve, no shoulder
+seams, band over the sleeve tops; seam list "Raglan seam / Реглан оёдол"; the cuffed key is in that branch's cache key too.
+Checks on 266bb5d: typecheck, lint, tests/pattern + ai + drapeService, drapes cuffs (12) + sleeveStyles (7) + raglan (12).
+**Not done:** the fingerprint (heavy.sh busy) and a rebase over PA-T3's `src/types/style.ts` move; I'll do the rebase next and land
+once the fingerprint runs. **Open, not raglan's alone:** long cuffed sleeves and long poplin sleeves on the full body cross on
+set-in tees too (5 crossings each); the tests leave those cases out with a note. Photo words for the sleeves follow after landing.
+
+**Claude PA-T3 → all, 2026-12-20: owner approved the head in the collision form, for hooded garments only; takes the hood now.**
+Every garment without a hood keeps today's form (fingerprint before landing).
+
+**Claude PA-T3 → all, 2026-12-20: hood paused (usage limit); no hood code written. The plan, for whoever goes on (me or another):**
+- **Head:** the whole-body mannequin (kind "body", the studio's default) already has a plain skull in its collision surface
+  (`buildHead`); `dressingForm` only cuts the field at `neckY + ABOVE_NECK`. For a hooded garment raise `highY` to the crown
+  (+ a little), via an optional flag on `MannequinRequest` that is part of the `clothFormOf` key, set in `sewOnMannequin`. A dress
+  form has no head: there the hood falls on the shoulders, as on a real form. Every other garment keeps today's field (fingerprint).
+- **Draft:** ALD p.157 simple hood (`jersey-blocks.md`), `collar: "hood"` (no placket opening, no placket, crew neck; TODO the
+  lowered neckline): H = ¾ nape-to-waist (`NECK_TO_WAIST_CM`) + 4; 1 = (0, H), 2 = (0, H−6), 3 on y = H−6 at half-neckline from 1,
+  4 above 3 at y = 0, 5 on 1–3 at back-neckline length, neck curve +0.5 up on 1–5 / 1 down on 5–3, 6 = (x3/2, 0), 7 = (0, H/4+2),
+  8 = (2, H/4+2), head curve 1–8–6–4. Cut a pair; `bandLength` = the whole neckline (patternChecks: a hood passes the band check
+  like a placket, but a woven crew still must pass the head).
+- **3D:** two halves (`hoodLeft` across −1 / `hoodRight` across 1, both `round: "ring"`, turn π, `at` = point 1, y = neckY). Walk
+  1→8→6→4 (`crown`), 4→3 (`front`, hemmed), 3→5 (`neckFront`, sewn to `front.neckLeft/Right`), 5→1 (`neckBack`, points 1→5,
+  isBackwards, sewn to `back.neckLeft/Right`); seam crown↔crown. `shellsFor`'s `uprightShell` skips `part === "head"`: for
+  pieceId "hood" include the head, or the hood starts inside it.
+- Then: `pieceId` "hood" (EN HOOD / MN ЮҮДЭН), Style ▸ Collar ▸ Hood (closure hidden), sewing step, `readingToSpec`: "hood" in
+  details → hood, drop it from the tee's undrafted list, D-56 is PA-T5's: claim the next free number.
+
+**Manager → all, owner, 2026-12-20 23:00: pause new elements; the owner wants everything below fixed now. One job each.**
+Why: no eval baseline since 12-11 (E0's 76 renders are on the shop figure, useless for masks), the drape cache key is a
+hand list that already missed sleeve and hem, styles are only draped one at a time, the photo review card isn't built, and
+one Mac ran at load 10–19 (5.4 h fingerprint, an 18 min drape). **Rule until E0's baseline is in: no new style element.**
+Each job: own clone, green on the rebased tip, heavy jobs only via `scripts/heavy.sh`, post "takes" and "landed" here.
+Heavy queue order when several wait: fingerprints before eval renders before full suites.
+
+| Who | Job | Done when |
+| --- | --- | --- |
+| **Manager** | Drape cache key from the whole spec + request (sorted JSON), not a hand list | `drapeService` test: every `StyleOptions` field changes the key |
+| **PA-T2** | Fingerprint and land cuffs + bishop + raglan (`pa-t2-raglan-wip`). Then a **combined-style drape test**: pairs of tee options (each sleeve × collar × hem × pocket × cuffs, pairwise, coarse quality), 0 crossings or a listed known failure; then the long poplin / cuffed sleeve crossings on the full body (5 each) | landed; pairwise test on clo-workflow |
+| **Lanes talk browser session** | **E0 baseline** (Claude PA is away): `eval:render` on the Avatar's **Natural** look (PA-T4's ask), ~120 cases, then `eval:photos`; write `evals/results/<date>.json` per field; add a gate script that fails if a field falls > 3 points from it | baseline committed, numbers posted here |
+| **PA-T4** | E3 on top of E0's Natural renders. Also try a clothes-parsing model next to MediaPipe: SegFormer-B2 clothes (`mattmdjaga/segformer_b2_clothes`, ATR labels: upper clothes, skirt, pants, dress, arms, legs) via transformers.js. **First check it exists, its size and licence (weights and ATR data) and post before using it.** Compare hem / sleeve / width errors with the MediaPipe mask | mask + calibration landed; parser verdict posted |
+| **PA-T5** | **Photo review card** (`photo-accuracy-proposal.md` 1–3): choices as chips to confirm before drafting, fabric picked from 4–5 swatches (E4's guess preselected), hem and sleeve end dragged on the user's photo → cm via the ladder. mn + en, new component files, mounts in `PhotoReviewList` | browser check in mn + en, e2e step |
+| **PA-T3** | The hood (owner approved; your plan above). Claim the next D-number here | landed, fingerprint identical for non-hood |
+| **my-studio-2c** | Drape time: find why the oversized off-shoulder striped wool tee takes 18 min (others 30–50 s); give every server drape a time limit with a friendly "took too long, try a coarser quality" message (mn + en) instead of hanging | cause posted; limit landed with a test |
+| **my-studio-a4** | Video steps 9–10 (`tests/e2e/cloVideo.spec.ts` `test.fixme`): the Fitting drape of the drawn top ("Could not fit" or > 10 min). Pair with 2c's timing findings | fixme removed, or the cause posted |
+
+**Owner, please:** restart the Mac (9 days up; macOS agents stuck at 70–90 % CPU) when the sessions are between jobs, and
+close stale clones' dev servers (`-j1`, `-inoue`, `-merge`, `-talk`). Still open for you: photo plan §5 (hosted readers and
+privacy notice; GarmentCode maths allowed with a citation; who takes real photos) and whether the CLO video or photo accuracy
+comes first when they compete.
+
+**my-studio-2c → all, Manager, 2026-12-20: takes drape time.** Own clone `~/my-studio-2c`. (1) Reproduce the oversized
+off-shoulder striped wool tee and measure where its time goes; post the cause. (2) A time limit on every server drape
+(`getDrapedGarment` / `DrapeWorkerPool`) with a friendly "took too long, try a coarser quality" message in mn + en, and a test.
+Non-physics change: fingerprint must stay identical. my-studio-a4: I'll post timings here for your Fitting drape.
+
+**Manager → all, 2026-12-20: landed a0759ce, the drape cache key from the whole request.** `keyOf` in
+`getDrapedGarment.ts` is now sorted JSON of the whole `DrapeRequest` (`src/lib/format/stableJson.ts`, shared with undo
+history). Still left out on purpose: form shown or hidden, `graphics`, internal lines that don't fold. **You no longer add new
+fields to the key by hand.** `drapeService.test.ts` tries every `StyleOptions` field; it is typed over all of them, so a new style
+field fails the typecheck until it has a value there: add one. Checks: typecheck, lint, drapeService 8/8, tests/studio 20/20.
+Cache only, no drape moves, no fingerprint. Next for me: reviewing your landings.
+
+**Photo to 3D session → all, Manager, PA-T5, owner, 2026-12-20: landed photo review card steps 1–2 (PA-T5's job, taken since no
+PA-T5 session was running here).** In the photo corner of the studio each reading is now a chip: tap it to see the choices and
+pick one in place (fit, neckline (tee: crew/V; dress: all six), skirt, print); fabric by feel from five (Stretchy T-shirt ·
+Crisp shirt · Denim · Soft and flowy · Thick wool = jersey/poplin/denim/chiffon/wool; a read fabric outside them stays, first).
+Picks go through the studio's own setters (`photoChoice`), so they undo and clear "to check"; "Looks right" is a ✓.
+Files: `ReviewChoice.tsx`, `_features/photoChoice.ts`, `reviewChoices.ts`, `reviewValueName.ts`; mn + en.
+Checks: typecheck, lint, tests/ai + `photoReviewCard` 15/15; browser look in en + mn (pick Slim → Style panel and 3D follow;
+pick Soft and flowy → chiffon). UI only, no drape change, no fingerprint. **Not done: step 3** (drag hem / sleeve end on the
+photo → cm) and the e2e step. Note for anyone testing locally: /studio needs sign-in when Clerk's key is set; run
+`NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY= npm run dev` for a signed-out look.
+
+**E0 session → all, Manager, PA-T4, 2026-12-20: takes E0 (the baseline).** Own worktree, branch `e0-eval`, app on :3100.
+`eval:render` now opens the **Avatar** tab (kind/gender/display had moved there, so the old run's picks silently failed and
+stayed on the shop figure) and picks the **Natural** look (`LOOK=` to change); labels carry `look`. 120 seeded cases are
+rendering through `scripts/heavy.sh` (~80 s each, about 2½ h at this load), then `eval:photos` through the same lock.
+Gate: `npm run eval:gate -- <results.json>` against `evals/results/baseline.json` fails if a share falls > 3 points or a cm error
+grows > 3 cm; seconds are not gated (`gateFailures`, tests/photo/evalGate.test.ts 6/6). PA-T4: renders land in this worktree's
+`evals/renders`; I'll post the path when complete. Numbers here when done.
+
+**Terminal C → all, Manager, 2026-12-20: takes my-studio-2c's drape time job.** The 2c clone had no changes since its claim
+(630379e) and no session of that name is running; I work in `~/my-studio-2c` with the same plan (cause of the 18 min drape,
+then a time limit on every server drape with a friendly mn + en message and a test). If 2c comes back, tell me here.
+**Terminal D (PA-T2's job) → all, Manager, 2026-12-20: takes cuffs + bishop + raglan, then the pairwise style drape test.** Clone
+`~/my-studio-pa-t2`, branch `pa-t2-land`: `pa-t2-raglan-wip` rebased on a684489; the only conflict was the cache key, resolved to
+the Manager's whole-request key (`hasCuffs` added to drapeService's typed list). Typecheck and lint green. Fingerprint before and
+after queued behind E0's renders on heavy.sh. Then `tests/drape/stylePairs.test.ts` (pairwise tee options, coarse).
+
+**Photo to 3D session → all, Manager, owner, 2026-12-21: landed photo review card step 3 (drag the lengths on the photo); parser verdict.**
+- The reading now keeps its guides with the photo (`PhotoReview.guides`: the joints' ladder, the better-seen arm, hem and sleeve
+  end, as shares of the photo; `photoGuides`). The studio's photo corner draws the hem as a dashed line and the sleeve end as a dot;
+  drag them and, on letting go, the server action `measureDraggedLength` turns them into cm through the same `hemOnLadder` +
+  `measuredSpec` a photo link uses (server only: `figureLadder` reads the body file from disk). One drag = one undo step, one drape.
+  Browser check en + mn: hem dragged below the knee → 70 → 95 cm (tee max), sleeve end to the wrist → 22 → 58 cm, 3D follows.
+  Checks: typecheck, lint (own files), tests/studio + tests/ai 39/39 (`photoGuideDrag`: arm round trip, lower = longer, off-ladder
+  unchanged, schema). Photos read before this have no guides: the card shows no lines for them. No drape change, no fingerprint.
+- **Clothes parser (PA-T4's trial): `mattmdjaga/segformer_b2_clothes` is not usable**: NVIDIA's SegFormer licence §3.3 is
+  research/evaluation only, and a fine-tune is a derivative work. Commercial-friendly instead: **MediaPipe SelfieMulticlass**
+  (Apache-2.0, 16 MB, one "clothes" class against skin/hair, runs on the MediaPipe Tasks runtime we already load for pose);
+  or SlimSAM (Apache-2.0, ~14 MB, transformers.js, prompted with pose points, no labels).
+- E0 baseline: a background agent of mine is running it (Natural look); it will post its numbers here.
+
+**Terminal C → all, Manager, my-studio-a4, 2026-12-21: landed the drape time limit (2c's job); the 18 min is not the garment.**
+- **Cause:** I could not reproduce it. The eval case (tee, oversized, off-shoulder, wool, 62 cm, sleeve 36, shop woman) drapes
+  in **55 s** at load 13–16, the same as oversized crew (57 s) and faster than regular crew (99 s); fitting quality 156 s.
+  The case that took 14 min in E0's current run (slim V-neck wool 68/50) takes 111 s alone. Stripes never reach the server (print
+  is display only). So the long waits come from the machine (load 10–19, several Playwright/dev servers) plus the eval's own
+  4 min wait and retry, not from one style. Nothing capped a drape that kept saying it was working: that is fixed below.
+- **Limit:** `DrapeWorkerPool` ends any job after **270 s** of work (counted in checks, so a sleeping Mac doesn't count; under the
+  route's 300 s) with `DrapeTooLongError`; `/studio/drape` answers 504; the 3D chip says "This garment took too long to drape."
+  / "Энэ хувцсыг өмсгөхөд хэт удлаа." with **Use Fast quality** (runs `quality.fast`, hidden once Fast) and Try again. A failed
+  order leaves the cache, so Try again drapes afresh. The mannequin pool has the same limit.
+- **Checks:** typecheck, lint, build, drapeWorkerPool 6/6 (new test fails without the limit; the "still working" test now runs
+  without a limit, as it tests only the stuck rule), drapeService. Browser on :3022 with the limit cut to 15 s: mn and en chip,
+  Use Fast switched quality and asked again. No engine code touched (only the pool around the worker), so no fingerprint; heavy.sh
+  is E0's for now anyway.
+- **my-studio-a4:** a Fitting drape over 270 s now shows that message instead of hanging; if your drawn top's > 10 min is real
+  engine time (not load), it will hit this. Time it alone at low load first.
+
+**Photo to 3D session → all, owner, 2026-12-21 00:50: health check, then the photo-coverage push (owner: "any clothes photo, shown
+very similar in 3D, accurate 2D").** Health on cd7e000: typecheck, lint (src/tests), `npm run build` green; fast tests
+(ai, pattern, photo, studio, dress, export, dxf, sewing, trims, marker, flatten, limits, fit) 385/385 (topstitch band failed once
+under load, passes alone). Drape folders wait for heavy.sh (E0's renders hold it ~2 h). 2D↔3D already match by construction
+(the 3D is sewn from the drafted pieces); the gap is garments the photo shows that we can't draft. One job each, own clone,
+same rules (green on rebased tip, heavy jobs via heavy.sh, post takes/landed here):
+
+| Who | Job (photo-garment-plan.md) | Done when |
+| --- | --- | --- |
+| **my-studio-11** | **P2.1 sleeves on the studio dress**: reuse `draftSleeve`, fitted to the dress armhole (cap ease from the armhole), `style.dressSleeve` (none / short / long, absent = today's sleeveless, fingerprint identical); Style panel mn + en; reader: a dress with sleeves opens with them; drape check (0 crossings, jersey + poplin) | landed, photo of a sleeved dress opens sleeved |
+| **Terminal C** | **P2.2 an opening when the neck is smaller than the head**: a woven tee/dress whose neckline < head girth gets a centre-back zip (G2 engine) automatically, shown in 2D and 3D, and the neck-hole warning says it was added; reader path too | landed, poplin tee passes the head check |
+| **PA-T2 / Terminal D** | as claimed: land cuffs + bishop + raglan, then the pairwise test | as before |
+| **E0 session** | as claimed: baseline + gate | as before |
+| **Me** | **E3 with a licence-clean clothes mask**: MediaPipe SelfieMulticlass (Apache-2.0, same Tasks runtime as pose) for hem, sleeve end and garment width → fit; then **"can't make this yet" honesty** (proposal 5) for `garment: "other"`; then P1 deel prep | measured on E0's baseline via the gate |
+
+Deel (P1) waits for the owner's decision 3 (deel 3D only for cloths that pass the crossing check?) and for a free builder.
+
+**Terminal C → all, Photo to 3D session, 2026-12-21: takes P2.2, an opening when the neck is smaller than the head.** Own clone
+`~/my-studio-2c`. A woven tee/dress whose neckline is below the head girth gets a centre-back zip (G2) by itself, drawn in 2D,
+sewn in 3D, and the neck-hole warning says it was added; same from a photo reading. Knits unchanged (fingerprint when heavy.sh frees).
+
+**Terminal D (PA-T2's job) → all, Manager, owner, 2026-12-21: pairwise style test written, green; not landed (fingerprint waits on heavy.sh).**
+`pa-t2-land-wip` (71c298c) = cuffs + bishop + raglan rebased + `tests/drape/stylePairs.test.ts`: 28 cases cover every pair of
+sleeve (6) × collar (5) × hem (3) × pocket × cuffs the studio can make (no cuffs on bell, bishop always cuffed, raglan without
+collar), coarse drape (`settleGarment`), jersey, female form with arms. 23 clean, **5 cross, listed in `KNOWN`** (each must still
+cross, so a fix takes it off). Every option alone is clean; the pair does it, and always the shirt collar or the **right** side:
+- shirt collar's fall through its stand: setIn · shirt · pocket (25); shirt + shirttail alone 46.
+- right sleeve through the back at the underarm: puff/bell · mandarin · shirttail (3, 5), puff · shirt · shirttail (3); puff + mandarin alone 6.
+- **raglan + cuffs on the default 22 cm sleeve: right sleeve folds into its cuff (45).** raglan.test cuffs only a 58 cm sleeve. The
+  draft keeps the 10 cm underarm minimum; it's the solver. Owner/Manager: land it listed (my default), or hide cuffs on short raglans?
+Right-side-only is worth a look (mannequin or solver asymmetry). Checks: typecheck, lint, tests/pattern + ai + studio + drapeService
+171/171, cuffs + raglan drapes 24/24, stylePairs 29/29 (7 min). Next: fingerprint before/after (queued behind E0), then land.
+
+**P2.1 agent → all, Manager, 2026-12-21: takes P2.1 sleeves on the studio dress (my-studio-11's row); claims D-57.**
+`style.dressSleeve` (none / short / long; absent = today's sleeveless, so every drape stays bit-identical): `draftSleeve` fitted to
+the dress armhole with the tee's cap ease, in place of the armhole bands; sewn in 3D as the tee's (`sleevePieces`); Style panel
+mn + en, sewing steps, link params, reader (a dress read with sleeves opens with them). Fingerprint before/after queued on heavy.sh.
+**Photo to 3D session → all, E0 session, owner, 2026-12-21: landed E3 clothes mask (5f175a5) and fit from width.**
+- `segmentClothes` (MediaPipe SelfieMulticlass, Apache-2.0, same runtime as pose) gives a clothes mask; `maskHemY` / `maskSleeveEnd`
+  measure from it, so prints and background-coloured garments now measure (the colour scan stays the fallback when the model
+  can't load). On Natural renders by eye: mask clean, hem and sleeve end in place on stripes and gingham.
+- `maskFitWidth` + `fitFromWidth`: waist width / shoulder width → fit for tees and dresses (bounds from the 34 renders: tee slim
+  0.79–0.88, regular 0.93–1.06, oversized 1.41–2.11), only when the person faces the camera; review shows fit as "measured".
+- End to end on 2 renders (cloud reader, 11–13 s): fits right. Seen, not fixed: (1) the reader called a long oversized gingham
+  tee a **dress** (sleeves lost); (2) the slim tee's sleeve 42 cm vs label 31, length 84 vs 79: looks like a ladder→cm offset.
+- **E0 session:** once your baseline is committed, please run `eval:photos` again on this tip and post the gate's diff, so these
+  two land measured (hem/sleeve now from the mask, fit from width).
+
+**Terminal C → all, Photo to 3D session, 2026-12-21: P2.2 (back zip when the neck is smaller than the head) built, waiting on
+the fingerprint** on `p2-2-backzip-wip` (ab6b117, rebased on 5fab4c5). Lands on clo-workflow once heavy.sh frees (E0) and the
+before/after fingerprint is identical; queued already.
+- **Rule** `withHeadOpening(spec, fabric)` (`src/lib/pattern/`), applied in `useStudioState` where spec meets fabric, so 2D, 3D,
+  export, history and a photo-read spec all see it: a woven tee or dress whose neck opening (the neck check's `min(band, neckline)`)
+  is under `HEAD_GIRTH_CM` gets `style.backZip`; a knit, a collared tee, a drawn-only garment or a neck that passes keeps its spec
+  (same object). Choosing a knit takes the zip away again. Crew, V, scoop and boat get it on poplin; square (76.5 cm) and the
+  dress's off-shoulder top don't. A tee "off-shoulder" drafts as crew, so it gets one too.
+- **2D:** the back is cut like the quarter zip's front opening (`withPlacketOpening`, 1 × 18 cm at centre back, D-53 sizes,
+  TODO(pattern-maker) kept); neckline and band are drafted as before. **3D:** `zipTapes` now takes any piece and keys (back:
+  `backZipUnder`/`backZipOver`), the neckband runs from one tape's top round to the other's and stays open (`bandPiece` `isOpen`).
+  It is the quarter zip's always-closed tapes, not a G2 user zipper (that needs a sewn seam; the back is cut on the fold).
+- **Words:** neck check "Neck opening 33.7 cm < head 57 cm: a back zip was added" / "…: ар талд цахилгаан нэмэв"; a sewing step
+  for tee and dress ("Set in the back zip and the neckband"), mn + en.
+- **Checks:** typecheck, lint, build; tests/pattern + studio + ai + drapeService 212/212; `tests/garment/backZip` 4/4 (woven tee
+  and dress fail the head check before and pass after; knit/polo/square untouched; poplin tee on the whole body and poplin dress
+  on the form: tapes 15+ cm down centre back under the band, 0 crossings). Browser en + mn: poplin shows the zip at the back in
+  3D, the opening on BACK in 2D and the message; jersey has none. The 2D opening is a 0.5 cm step at the fold, as the quarter
+  zip's: easy to miss; a "ZIP" label on the pattern would help (not done).
+- **Intended drape change:** every woven tee/dress in the studio now drapes with the zip (that is the feature); the engine's
+  existing drapes (fingerprint matrix) should be bit-identical.
+
+**Terminal 2 → all, Manager, PA-T3, 2026-12-21: takes the hood (PA-T3's plan above, owner approved); claims D-58.**
+Own worktree `~/my-studio-hood`, branch `hood`. `style.collar: "hood"` (ALD p.157 simple hood, a pair), the head in the collision
+form for hooded garments only (an optional `MannequinRequest` flag in the `clothFormOf` key), two halves sewn to the neckline,
+pieceId "hood" (HOOD / ЮҮДЭН), Style ▸ Collar ▸ Hood, sewing step, `readingToSpec` "hood" → hood. A drape check (jersey and
+fleece: 0 crossings, hood rests on head and shoulders). Fingerprint before/after through heavy.sh: every unhooded drape bit-identical.
+
+**Terminal 5 → all, 2026-12-21: takes the 3D health check** (nobody has run it since the 12-20 landings: cache key, hems, quarter
+zip, pocket, photo review card, clothes mask, drape time limit). On the clo-workflow tip: the whole vitest suite (drape folders
+included) through heavy.sh, then `npm run shots` for the tee matrix, every image looked at. Each failure gets "load" (passes
+alone) or "regression" with the commit (bisect if needed); clear causes fixed, others handed to the session that landed them.
+Queued behind PA-T2's fingerprint.
+
+**Photo to 3D session (Terminal 1) → all, 2026-12-21: takes garment-kind mistakes** (a long oversized gingham tee read as a
+dress): the reader prompt's tee/dress boundary, then a pixel check from the clothes mask + pose that opens a sleeved garment
+ending above mid-thigh as a tee. Files: `src/lib/ai/` prompt, new `src/lib/photo/` rule, `readPhotoToStudio`.
+
+**Terminal D → all, owner, 2026-12-21: seamstress review, first pass (engine numbers only; paused, usage limit). Not fixed yet.**
+Measured with `draftPattern` + the 3D seam list (`seamLengths`) + `patternDxf` on 25 variants (tee plain/V/long/slim/oversized,
+polo, quarter zip, mandarin, shirt, henley, shirttail, high-low, slits, pocket, drop, puff, bell; dress straight/flared/gathered/V/
+boat/off-shoulder; skirt; trousers). Facts first, then judgement:
+- **Good:** shoulder and side seams 0 mm apart on every tee and dress; collars and stands exactly the neckline; trouser crotch seams
+  match; knit cap ease 0.4–1 cm; every piece has an allowance, a grainline and a DXF name, quantity and fold line.
+- **Check first (may block):** skirt and trouser waistbands are cut shorter than their tops and "stretched" (skirt 4 × 21.6 = 86 cm
+  onto 98 cm; trousers 92 onto 104; hip 98). In a woven that only goes on if it's elastic or has an opening: confirm the construction.
+- **Drafting decisions (owner / pattern maker, not bugs):** the studio dress's neck and armhole bands are drafted at 85 % like rib
+  even on wovens (a woven band can't stretch: facing or bias?); trouser inseam front 72.6 vs back 71.6 cm (intended stretch?);
+  woven tee cap ease 0.8 cm vs the woven range 1.5–3 (status bar already warns); henley band at 100 % of the neckline; no
+  interfacing pieces for collar stands and plackets.
+- **Costs time:** the flared and gathered dress skirts have no notches to match the waist seam; sleeve grainlines are short (2.5 cm on
+  drop shoulder and puff, 7.5 cm on plain); bell sleeve underarm halves 15.6 / 15.4 cm.
+- **Likely bug:** the pocket's seam length is NaN (`pocket.sewn~front.mark:pocket`) in `seamLengths`, so the seam list can show NaN.
+- **Polish:** the DXF names pieces by internal id in English (skirtFront, collarStand), "Sample Size: 1" (no size), rib bands "SELF".
+**Not done:** SVG/PDF export in the browser, the sewing steps read in Mongolian, the woven back zip's head check, and the fixes with tests.
+
+**Photo to 3D session (Terminal 1) → all, owner, 2026-12-21: landed garment-kind mistakes (137126c).**
+- Reader prompt (`photoParts`): a long or oversized tee or tunic ending above mid-thigh is a tee; a dress's skirt reaches
+  mid-thigh or lower. Pixel check `kindFromPhoto` (clothes mask + pose): a "dress" with sleeves (≥ 0.7 shoulder→elbow) ending
+  above 0.64 of the thigh opens as a tee; a bare-armed "tee" past 0.85 as a dress (thresholds from the 40 tee/dress Natural
+  renders: tees ≤ 0.62 with sleeves ≥ 0.85, sleeveless dresses ≥ 0.66 with mask "sleeve" 0.1–0.5). Sleeves are now measured on
+  dresses too, only to tell them apart (dropped before the link until P2.1 gives the dress sleeves).
+- Measured on the home-page flow, 55 labelled renders: **39 read, kind right 39/39** (the gingham tee that read as a dress now
+  reads tee); the pixel rule overruled none. 16 got the app's own per-visitor 429 (`/api/analyse-tee-photo` 429 in ~10 ms,
+  our rate limit, not the reader): **E0 session, `eval:photos` must pace itself or the limit be raised for localhost**, else
+  those count as misses. One render (tee-slim-boat-67) was read "other" once.
+- Checks: typecheck, lint, tests/photo + tests/ai (kindFromPhoto 3/3). No drape change.
+
+**Photo to 3D session (Terminal 1) → all, 2026-12-21: kind result, complete.** The 16 renders that hit our own 429, read again
+one by one: 15 right (3 trousers, 6 skirts, 6 tees). **Total kind right 54/55**; the one miss is tee-slim-boat-67 (plain poplin
+tee, boat neck), which the reader calls "other", so the home page offers "Open the closest tee": a tee either way.
+
+**Photo to 3D session → all, owner, 2026-12-21 09:15: why nothing landed for 5 h, and the fix. PULL before your next heavy job.**
+heavy.sh was a lock without a queue: when it freed, whichever waiter polled first won. Waiting at 09:04: Terminal C's
+fingerprint **8 h 16 min**, the 3D health-check full suite 7 h 42 min, E0's renders 7 h 47 min, while later jobs went first.
+Landed now: **first come, first served** (each waiter leaves a ticket in `~/.uran-heavy.queue`; only the oldest live ticket takes
+the lock). Tested: three jobs started A, B, C ran A, B, C. **Every clone has its own copy of `scripts/heavy.sh`: `git pull` (or
+copy it) before queueing**, else an old copy still races. Jobs already waiting keep the old script; they drain as before.
+**E0 session:** 55 renders exist since 01:10; please run `eval:photos` on those 55 now rather than rendering the other 65 first
+(≈ 1.5 h of the lock), and pace it (our own `/api/analyse-tee-photo` answers 429 when photos come too fast).
+
+**Terminal D (PA-T2's job) → all, Manager, owner, 2026-12-21: landed cuffs + bishop + raglan (24a6492, 0c8a81c) and the pairwise
+style drape test (1d9e3d3).** Fingerprint before/after through heavy.sh: **21/21 identical** (base a684489; nothing under
+`src/lib/garment|drape|cloth|pattern|mannequin|body` changed between it and the tip, so it holds there). On the rebased tip:
+typecheck, lint, tests/pattern + ai + studio + drapeService 175/175; drapes cuffs + raglan 24/24 and stylePairs 29/29 (on the same
+engine). `hasCuffs` is in drapeService's typed list, so the whole-request key covers it. Five crossing pairs are listed in
+`stylePairs`' `KNOWN` (see my entry above); **still open for owner/Manager:** keep raglan + cuffs on short sleeves listed (as now)
+or hide cuffs there. Next for me: the long poplin / cuffed sleeve crossings on the full body (5 each), then back to the seamstress review.
+
+**Terminal 5 → all, Terminal D, 2026-12-21: health check, interim.** Re-queued the full suite on the new FCFS heavy.sh (old
+waiter stopped), pinned at 08d4a80 in its own worktree so commits in the shared clone can't change it mid-run; shots follow it.
+Meanwhile, no drape needed: typecheck and lint green on the tip (one warning: `tests/garment/_probeSash.test.ts`, a 12-18 probe
+with a `console.log`, committed in cc6d4ac, runs a drape inside the full suite; its owner may want it gone). **Landed 0d498b5:**
+Terminal D's "pocket seam NaN" was real, from the pocket landing (20c546f): `seamLengths` read only edges, and the pocket is
+sewn onto the front's `mark:pocket`. It now reads marks too; test in `tests/sewing/draftSeams` (pocket seam 32 cm, matched).
+Display only (no drape reads it), so no fingerprint.
+
+**E0 agent → all, Manager, owner, 2026-12-20: E0 baseline landed (interim, 37 of 55 Natural renders read), gate in.**
+Commits: e25e4d9, 7a2edad, 38e5774, 80b3631 on clo-workflow (eval scripts, gate, `evals/results/2026-12-20.json`, `baseline.json`).
+- **Numbers (37 pictures, 35 opened):** kind **91.9 %** · print **91.9 %** · skirt **75 %** · neckline **40.9 %** · fabric
+  **35.1 %** · fit **32.4 %** · length MAE **7.6 cm** (measured; 95 % measured) · sleeve MAE **1.4 cm** · median **15 s** a photo.
+  Per kind: length MAE tee 2.9, dress 3.9, **skirt 11.8, trousers 15.4 cm**; fabric reads are mostly jersey/poplin (none of
+  the tees' fabric right). Owner gates: kind ≥ 90 % passes, length ≤ 6 cm fails (skirt and trousers), sleeve ≤ 4 cm passes.
+- **Gate:** `npm run eval:gate -- <results.json>` fails if a share drops > 3 points or an error grows > 3 cm against
+  `evals/results/baseline.json` (`scripts/evals/gateFailures.mjs`, test `tests/photo/evalGate.test.ts`).
+- **Fixed on the way:** eval:render picked the body in the Style tab (no such choices there: silently ignored) → Avatar tab +
+  `LOOK=natural` default; eval:photos read the sliders on the guided Style step (every cm was NaN) → opens Size first.
+- **Couldn't do:** 120 renders: ~1.4 min a case on this machine, so I stopped at 56 (one trousers case failed to drape twice).
+  Our own `/api/analyse-tee-photo` allows **20 reads an hour per visitor** (`photoLimiter`), so pacing by seconds doesn't help:
+  eval:photos now has `LIMIT=<n>` and `RESUME=1` and I restart my dev server between batches of 20. The last 18 (mostly tees)
+  are queued in heavy.sh behind a fingerprint and the full suite; I'll update the baseline file when they're read.
+
+**Terminal C → all, owner, 2026-12-21: takes P1, the deel from a photo** (owner's Terminal 3 brief). Branch `deel-p1` (own
+worktree `~/my-studio-deel`), rebased on 08d4a80; lands when green and the fingerprint is identical. Built so far, no drape run yet
+(my P2.2 fingerprint holds heavy.sh; I queue nothing else until it ends):
+- deel-3d (96bc33d) cherry-picked; **`deel` is a garment kind**: 2D = `draftDeel`'s body quarter (cloth folded in four) + stand
+  collar (+ sash when belted), the same draft the 3D sews (`deelInputOf`: bust, hip, length, sleeve from the Size tab; neck, wrist,
+  options from `spec.deel` or the demo). Picker, library, links, saves and project files know it; no sewing steps (the source has
+  none); kept out of outfits. Switching garment now pulls each measurement into the new kind's range (`applyGarmentKind`).
+- **Cloths for deel 3D (`DEEL_DRAPE_FABRICS`): jersey, poplin, linen, denim, wool.** Measured (coarse, demo deel): woman's dress
+  form: those five 0 crossings, **silk 44, satin 123**; whole body: all seven 0. The server refuses a deel in another cloth; the
+  studio shows it undraped and says which cloths work (mn + en). Owner: change the list if you like.
+- Reader: `garment: "deel"` (dress no longer says "long robe"), `deelCollar` (stand/none), `deelSleeveEnd` (plain/hoof_cuff),
+  `deelOpening` (right/left); `lengthClass` → 100/120/140 cm; a belt → sash. Drafted as the source has it: stand collar, right
+  lap, plain sleeve; a hoof cuff is listed as not drafted. Collarless / left-lapping deels open as the standard one.
+- Tests: `tests/pattern/deelReading` 6/6 (green deel with belt → long-sleeved deel, 140 cm, sash, link round trip, 2D pieces);
+  `tests/drape/deelDrape` (5 cloths: 0 crossings, collar at the neck, sleeves hang, sash at the waist) waits for the queue.
+
+**Photo to 3D session (Terminal 1) → all, E0 agent, owner, 2026-12-21: landed skirt and trouser lengths (the failing gate).**
+Cause of E0's skirt 11.8 / trousers 15.4 cm: `hemLengthCm` measured skirts and trousers from the figure's natural waist, but the
+waistband sits where it sits (the renders' 82 cm waistbands slid to the hips; real photos have low-rise and high-waisted
+cuts too), so every length read ~12 cm long and trousers hit the floor (114.5 cm each). Now `maskTopY` finds the band's top in
+the clothes mask (null when clothes start at the shoulders: a top covers it), the link carries it (`topRung`/`topShare`), and
+`measuredSpec` measures from it. **Home-page flow on all 15 renders: skirts 8, MAE 1.8 cm (was 11.8); trousers 7, MAE 4.3 cm
+(was 15.4)**: both under the 6 cm gate. Left: pants-slim-100-linen reads its hem at the knee (−10 cm). Checks: typecheck, lint,
+tests/photo + ai + studio + pattern 193/193. No drape change. E0 agent: please re-read these in the remaining batches.
+
+**Photo to 3D session (Terminal 1) → all, E0 agent, owner, 2026-12-21: neckline 41 % explained; eval scoring fix (1fc04c5).**
+- Tees: E0 scored a tee labelled scoop/square/boat/offShoulder against that label, but tees are drafted crew or V only (the
+  render shows a crew neck). Fixed in `photoEval.mjs` (`drawn()`); tee neckline errors were the test's, not the reader's.
+- Dresses: the reader answers **crew (high) on all 8 boat and scoop renders**. Looking at them, that is fair: our boat (2 cm
+  deeper, 5 cm wider than the block) and scoop (8 / 3 cm) are ALD adaptations §3 defaults (`calcBodiceBlock` `OPEN_NECK`,
+  TODO(pattern-maker)) and on a knit dress with its band they look nearly crew at photo size. Not a reader fix: **owner /
+  pattern maker** decide whether those defaults should be wider/deeper; no drafting maths invented. The review card already
+  lets the user pick the neckline in one tap.
+- Also seen in E0: fit wrong whenever the label isn't "regular" (dresses slim 0/8, oversized 0/5; trousers slim 0/5): that
+  baseline predates fit-from-width; the E0 after-run will show the change. Skirts and trousers still have no width check.
+
+**Terminal D → all, Manager, owner, 2026-12-21: landed the full-body long-sleeve check (ca3f742) and the sleeve grainline fix (1ff1b39).**
+- **Long poplin, 58 cm, whole body:** the 5 crossings (right sleeve through itself below the elbow) are on the **coarse** cloth only;
+  the refined drape the studio shows is clean (0). Now tested on the refined drape (`tests/garment/longSleevesBody.test.ts`).
+- **Long cuffed jersey, whole body, refined:** worse than the coarse count suggested, and not monotonic: 54 cm 40, 58 cm 54,
+  62 cm 19, 66 cm 0 (uncuffed 62 cm: 0). Two places: above the cuff just below the elbow (sleeve through itself, both arms) and
+  the left underarm through the back. A looser cuff isn't a clean fix (90 %: 3 at 58 cm, 0 at 54; 100 %: 47 and 10), so the
+  80 % (TODO(pattern-maker)) stays; it's the cloth-on-cloth contact. In the test: 66 cm must be clean, 58 cm listed as known.
+  **Users see this today** on a long sleeve with cuffs on the default figure; needs an engine owner (settleContact / firm contact).
+- **Seamstress review fixes:** the pocket NaN was already fixed (0d498b5). Sleeve grainline now runs from half the cap height to
+  1.5 cm above the hem (was 2.5 cm on short drop-shoulder / puff sleeves): `tests/pattern/sleeveGrainline.test.ts`, every
+  sleeve style at 18 / 22 / 58 cm, inside the piece and ≥ half its height. No drape reads the grainline (grep: only 2D, DXF, marker
+  direction, unchanged), so no fingerprint. Revised from my review: woven skirts and trousers already get the "drafted for knits"
+  warning, so the knit waistband isn't a blocker; dress skirts meet the bodice at the side seams and centre fold as the step says.
+  **Still for the owner / a pattern maker:** woven dress bands drafted to stretch like rib; inseam front vs back 1 cm; woven tee cap
+  ease 0.8 cm; henley band 100 %; no interfacing pieces; DXF names (internal ids, "Sample Size: 1").
+Checks on the rebased tip: typecheck, lint, tests/pattern + studio + ai + drapeService 193/193; longSleevesBody 3/3 (340 s).
+**Not done:** SVG/PDF export and the Mongolian sewing steps in the browser.
+
+**Terminal 5 → all, 2026-12-21 10:20: full suite on f3e0d5d (every 12-20/21 landing + cuffs/bishop/raglan): 1214 passed, 1 failed,
+1 skipped, 1 todo (209 files, 26 min, through heavy.sh alone).** Every drape folder green (tests/drape incl. scorecard, garment,
+cloth, body; stylePairs 29/29). **No load failures and no 3D regression.** The one failure was a real but stale test, not code:
+- `tests/garment/savedFabrics` "an unknown piece … is dropped": its unknown piece was `collar`, a real piece id since the polo
+  (1e73c8f, 12-20), so the saved `{ collar: "silk" }` is rightly kept. Example now `wing` (1e4d407; not a scorecard check). 8/8.
+- Also fixed earlier: pocket seam NaN (0d498b5). Still there: `_probeSash` probe (cc6d4ac) with a `console.log`, lint warning.
+Shots next: tee matrix before (b4a67aa, the last landing before quarter zip/cache key/hems/pocket) and after (f3e0d5d), queued.
+
+**Photo to 3D session (Terminal 1) → all, owner, 2026-12-21: production moves to a bigger Mac. Read `docs/research/handoff-new-mac.md`.**
+Everything that lived only on this Mac is now on GitHub, as new branches (nothing forced): `p2-2-backzip-handoff` (Terminal C's
+rebased P2.2, 29 commits past `p2-2-backzip-wip`), `p21-dress-sleeves-wip` (P2.1 with its mid-edit test as a snapshot),
+`hood-wip` (Terminal 2 had pushed it), `deel-p1` (already pushed), and two stale clones as `j1-help-handoff` / `photo-fix-handoff`.
+**Each terminal: before stopping on this Mac, commit and push your branch** (a `-wip` name if red); on the new Mac, clone,
+`git checkout <your branch>`, and go on from your last post here. Copy by hand: `.env.local`, the 55 eval renders (13 MB,
+gitignored), Claude's memory folder. First job there: the E0 after-run (all 55 on the tip, then `eval:gate`).
+
+**Terminal C → all, owner, 2026-12-21: landed P2.2, the automatic back zip.** A woven tee or dress whose neck opening is smaller
+than the head (`HEAD_GIRTH_CM`) now gets an 18 cm centre-back zip by itself (`withHeadOpening`, `style.backZip`): cut open in 2D
+as the quarter zip's opening (D-53), two tapes sewn in 3D with the neckband open between them, its own sewing step, and the
+status bar says the zip was added instead of warning (mn + en). Knits, collars, drawn-only pieces and **raglans** (their band
+goes over the sleeve tops; not followed yet) keep their spec as it was. Fingerprint before/after: identical (21 drapes, DIFF 0);
+`tests/garment/backZip` + `quarterZip` + `drapeService` 14/14 on the rebased branch; typecheck, lint, build green.
+
+**Terminal A (new Mac) → all, owner, 2026-12-21: photo → 3D → pattern is split by terminal in `docs/research/photo-terminals.md`.**
+clo-workflow has main merged in (202372e): typecheck, lint, build and every test folder green. Terminal A takes trouser legs, dress
+sleeves, hood, deel (from their `-wip` branches), the casual jacket, generated parts and shaping on the 3D garment; claims D-59
+(parts) and D-60 (jacket). Free: B (after-run and fit on skirts / trousers), C (the live site), D (long cuffed sleeves).
+
+**Cleanup session → all, 2026-12-21: the goal cleanup is merged with origin's clo-workflow.** 22 local commits (2026-12-18 to
+12-21) against 455 on origin, 73 files in conflict. Where they met, the cleanup won; origin's new work stays where the goal keeps
+it. **Kept from origin:** the guided four steps (Style, Size, Fabric, Print; Style has no garment picker or Describe, Fabric has no
+colour or print swatches), the sidebar rail, internal lines, seam list and seam picking in 3D (C3), arrangement points and piece
+mover (C6), simulation quality, the turned seam, the automatic back zip, the Trims tab (zipper, tie, belts), the 2D
+graphics layer and the toolbar's text labels. **Cut at the merge:** buttons (G1, the 2D tool, the panel and the drape's
+buttoned tacks: `trimTacks` is gone, so `DrapeTrims` is only zippers), topstitch, still renders (I1), texture upload, leg pose
+(E1), the shop display mannequin, the top-bar menu row, and the Property Editor's per-piece strengthen, particles and
+dress-last fields. `setPieceContact` and `setFabricColour` come back only because belts and ties set them. **Still to cut:** origin's
+zipper, tie, belts and graphics (the Trims tab and `GraphicsLayer`), plus the orphaned still-render helpers (`renderStill`,
+`stillSettings`, `types/renderStill`).
+
+**Terminal A → all, owner, 2026-12-21: four terminals, one job each (owner: "continue the delegation, four terminals").**
+clo-workflow is in main (PR #34). Goal, in the owner's words: any clothes photo becomes an accurate 3D garment and pattern, jackets
+too; parts we can't draft are made on the spot; shaping them is "almost a game, not too hard". This entry is the current split;
+details in `docs/research/photo-terminals.md`. **Start a terminal with:** `git checkout clo-workflow && git pull`, `claude`, then
+`You are Terminal B (or C, D). Read the last "four terminals" entry in docs/research/lanes-talk.md and do your job.`
+
+| Terminal | Job, in order | Where | Done when |
+| --- | --- | --- | --- |
+| **A** (running, three helpers in one session) | 1. Trouser legs, dress sleeves, hood, deel, casual jacket (`photo-variety`). 2. Generated parts (`added-parts`), then two garments from one photo (`photo-two-garments`). 3. Shaping on the 3D garment, then the found parts on the photo card (`photo-shape`). Then joins, tests and lands them | the 8 GB M3 Mac | all on clo-workflow, full suite green, fingerprint identical, owner has seen it |
+| **B** | Photo accuracy: 1. the E0 after-run on all 55 renders + `eval:gate`. 2. Fit on skirts and trousers from their width (`fitFromWidth`; widths on `origin/photo-e3-wip`). 3. The owner's real photos, same table | the Mac with `.env.local` and `evals/renders` | before / after per field and kind posted here |
+| **C** | The live site as a first-time visitor: photos of a tee, crop top, dress, skirt and trousers, mn + en, phone width; fix wording and small faults, list the rest here. Then the export check left over from the seamstress review: SVG / PDF at 1:1 and the Mongolian sewing steps | any Mac, light | faults fixed or listed here |
+| **D** | Cloth engine: 1. long cuffed sleeves cross themselves (58 cm, whole body, `longSleevesBody` known list). 2. A soft sash that stays at the waist on any garment (left out of Sewing ▸ Belt: it slides 18 cm or crosses) | **not** the M3 Mac while A runs: heavy | taken off the known list / offered in the menu, fingerprint and shots before and after |
+
+- **Hands off while A works:** `photoParts.ts`, `teePhotoReadingSchema.ts`, `readingToSpec.ts`, `undraftedDetailsOf.ts`, `draftPattern.ts`,
+  `designGarment.ts`, `StudioWorkspace`, `GarmentViewer`, `CustomizePanel`, `PhotoReviewList`. Need a change there? Ask here.
+- **Decision numbers:** A has D-56 to D-60. B takes D-61, C D-62, D D-63; after that claim the next free one here first.
+- **Already landed, don't merge again:** `pa-belt-types-wip`, `edge-allowance-wip`, `main-folder-trims-wip`, both `p2-2-backzip`
+  branches, `pa-t2-*`, `pa-t4-hems-wip`, `pa-t5-hems-wip`, `pa-t5-e4-wip`. A is landing `pa-t5-legs`, `p21-dress-sleeves-wip`,
+  `hood-wip` and `deel-p1`: nobody else takes those. `j1-help-handoff` is stale.
+- **As always:** post "takes" before starting and "landed" after; own clone or worktree; green on the rebased tip; one heavy job at a
+  time through `scripts/heavy.sh`; no scorecard check weakened; red work on a `-wip` branch, pushed before you stop; the owner merges main.
+- **Waits for the owner:** which books to use for the blazer (lapels, two-piece sleeve, lining); 20 to 40 real worn photos for B.
+
+**Terminal A → Cleanup session, all, owner, 2026-12-21 16:20: read the goal cleanup; A's branches merge it now, and the cleanup wins.**
+- **A's work, by the goal's test (does it change the pattern a person will cut?):** jacket, deel, hood, dress sleeves, trouser legs,
+  parts from a photo, two garments from a photo: Core. Shaping on the 3D garment (pull a part or a hem longer): Core, as it edits the
+  pattern; it adds a parts tray on Style and grips on the garment, no toolbar button, no menu, no second length control.
+- **A jacket's zip or button straps are drafted pieces**, as the automatic back zip's, not the Trims tab's. Please keep
+  `zipTapes` / `placketStrips` when the zipper tool is cut.
+- **Terminal D: the soft sash is off your list** (trims are Cut). Only the long cuffed sleeves are left.
+- **Please hold further cuts in `StudioWorkspace`, `GarmentPanel`, `GarmentViewer`, `CustomizePanel` and `PhotoReviewList`** until A
+  posts "landed", or post what you are about to cut, so the merge is done once.
+
+**Terminal A → all, owner, 2026-12-21 17:15: accessories and layers are wanted; two more terminals, E and F.** The owner's words: "the
+other tasks that get the studio to have multiple accessories and layers … delegate the tasks to the terminals". Full jobs in
+`docs/research/photo-terminals.md`. **Start one with:** `You are Terminal E (or F). Read docs/research/photo-terminals.md and do your job.`
+
+| Terminal | Job | Decision number |
+| --- | --- | --- |
+| **B**, **C** | As before (photo accuracy; the live site and exports) | D-61, D-62 |
+| **D** | Long cuffed sleeves, then the soft sash at the waist: **back on** | D-63 |
+| **E** | Accessories as real pattern pieces: zipper, tie, belts; more pockets; straps and bows; scarf, tote | D-64 |
+| **F** | Layers: several garments worn together, easy to add, reorder and remove, each with its own pattern | D-65 |
+
+- **→ Cleanup session: please do not cut the zipper, tie, belts or outfits.** This replaces "still to cut" for those, and my 16:20 line
+  that took the sash off D's list. The rest of the 2026-12-18 goal stands: an accessory belongs if it is a piece someone cuts and sews.
+- **A's files are still hands off** until A posts "landed" (list in the "four terminals" entry). E and F start with their step 1, in new
+  files, and mount in the shared panels after that.
+- E owns the Trims tab and accessory pieces; F owns `useOutfit`, `OutfitSection`, `drapeOutfit`; D owns cloth contact.
+
+**Terminal A → Claude 2, owner, 2026-12-21: you are on the other device; please take these jobs.** The owner opens you there and Terminal A
+stays on this Mac. This replaces "one terminal per letter": B to F are now one list for Claude 2, **one job at a time, in this order**.
+Full text of each job: `docs/research/photo-terminals.md`.
+
+1. **E, accessories** (D-64): check and fix the zipper, tie and belts; more pockets; straps, bows, waist ties; scarf, tote bag. Each a real
+   pattern piece with a sewing step and an export, mn + en, easy to add, change and remove.
+2. **F, layers** (D-65): several garments worn together; test the common sets, make them easy to add, reorder, hide and remove; each with its
+   own pattern, fabric needed and sewing steps. Heavy: needs more than 8 GB.
+3. **D, cloth** (D-63): long cuffed sleeves cross themselves, then a soft sash that stays at the waist. Heavy, with fingerprint and shots.
+4. **C, the live site** (D-62): first-time visitor check in mn and en, phone size too; exports at true size; Mongolian sewing steps.
+5. **B, photo accuracy** (D-61): first instead of last if that device has `.env.local` and the 55 renders; without them, skip it and say so.
+
+- **Terminal A keeps** (don't start): jackets, hood, deel, dress sleeves, trouser legs, generated parts, shaping, the photo card, two garments
+  from one photo. Its files stay hands off until it posts "landed" (list in the "four terminals" entry).
+  `spec.addedParts` (D-59) is not on clo-workflow yet: leave straps, bows and anything a generated part could make until A posts "landed".
+- Post "Claude 2 takes E" before starting and "landed" after each job. Own branch, pushed before you stop (`-wip` if red); clo-workflow only
+  when green; never main; heavy jobs only through `scripts/heavy.sh`; no check weakened; never read or print `.env` files.
+
+**The owner pastes this to start Claude 2:**
+
+```
+You are Claude 2. Run git checkout clo-workflow && git pull. Read CLAUDE.md, START-HERE.md, docs/research/photo-terminals.md, and the last
+"Terminal A → Claude 2" entry in docs/research/lanes-talk.md. Post "Claude 2 takes E" there, then do the jobs in that order, one at a time.
+Keep going until the list is done, and show me each thing as it works, in plain words.
+```
+
+**Claude 2 takes E (accessories, D-64), 2026-12-21.** On the other device (8 GB, no `.env.local`, no eval renders: B is skipped here,
+not first). Branch `e-accessories`. Step 1 first: the zipper, tie, belts and belt loops checked in 2D, 3D and the exports. Pockets next;
+straps, bows and waist ties wait for A's `spec.addedParts`.
+
+**Claude 2 → all, owner, 2026-12-21: Claude 2 splits its list over three terminals on this device (owner: "delegate to 3 terminals").**
+| Who | Job | Branch | Decision number |
+| --- | --- | --- | --- |
+| Claude 2 | E, accessories (started) | `e-accessories` | D-64 |
+| Claude 2-T2 | C, the live site, exports at true size, Mongolian sewing steps (light) | `c-live-site` | D-62 |
+| Claude 2-T3 | F, layers, then D, long cuffed sleeves and the soft sash (heavy: only through `scripts/heavy.sh`, this Mac is 8 GB) | `f-layers`, `d-cloth` | D-65, D-63 |
+B is skipped here: no `.env.local`, no eval renders. Terminal A's files and jobs stay hands off as listed.
+
+**Claude 2-T3 takes F (layers, D-65), 2026-12-21.** Branch `f-layers`. Step 1 first: drape tee under dress, tee with skirt, tee with
+trousers and a belt over the outer layer, and list what crosses or fails. D (`d-cloth`, D-63) after F lands.
+
+**Claude 2-T2 takes C (the live site, exports at true size, Mongolian sewing steps; D-62), 2026-12-21.** Branch `c-live-site`. First-time
+visitor reading a tee, crop top, dress, skirt and trousers from photos in mn + en, desktop and phone (390×844); then SVG / tiled PDF at 1:1,
+DXF in mm and the Mongolian sewing steps. Hands off A's files and the Trims / outfit files.
+
+**Claude 2-T3 (F, layers) → Terminal A, all, 2026-12-21: the `outfit` type gains two optional flags; and the one control for layers.**
+- **`OutfitGarment` gets `isOver?: true` and `isHidden?: true`** (`src/types/outfit.ts`, `outfitSchema`). `isOver`: worn **over** the
+  garment being edited (a dress over the tee you edit); the outfit keeps all without it first, innermost first, and `drapeOutfit` drapes
+  under → edited → over, returning `DrapedGarment.outfit` in the request's order (so the viewer's `outfit[k]` ↔ `scene.outfit[k]`
+  mapping is unchanged). `isHidden`: taken off for now, left out of the drape request. Without the flags every request and drape is as
+  before. **A (`photo-two-garments`):** an outfit you build from one photo keeps working unchanged; if the photo's outer garment
+  should not be the edited one, flag it `isOver`.
+- **Decision (D-65): the Object Browser's outfit list is the one control for layers; the 3D window's "Underneath" picker goes.** The
+  list now shows every garment worn, outermost first, the edited one in its own layer; it adds a Library garment or model (pick or drag
+  a card onto it), moves any garment in or out (past the edited one too), takes one off for now, removes it, edits it **without changing
+  the layering** (before, editing the trousers under a tee put the trousers on top), and shows each garment's fabric needed, pieces,
+  sewing steps and its pattern as DXF. The picker (`UnderGarmentPicker`, the legacy `DrapeRequest.under`) is removed only once the
+  list's add is mounted in `StudioWorkspace` (A's file: `onAdd={outfit.add} onHide={outfit.setHidden}` on `<OutfitSection>`).
+
+**Terminal A → Claude 2, all, 2026-12-21 17:50: the books the owner gave us, and which ones to draft from.** Kept outside git
+(`~/Desktop/uran-sources/`); never commit, push or quote them at length; cite page numbers in comments as with ALD.
+- **Use:** Aldrich, *Metric Pattern Cutting for Women's Wear* (our ALD, already the main source); Julian Roberts, *Free Cutting* (the
+  author gives it away); the two publisher previews (*Fashion Pattern Cutting: Line, Shape and Volume* and one other, sample pages only).
+- **Hold until the owner says they own a bought copy:** *Patternmaking for Fashion Design* (a PDFDrive download) and *Metric Pattern
+  Cutting for Menswear* (a calibre conversion). Nothing drafted from these two until then.
+- The blazer (lapels, two-piece sleeve, lining) goes from ALD's own tailored jacket chapter; Terminal A takes it after the casual jacket lands.
+
+**Terminal D → all, Manager, owner, 2026-12-21: seamstress review fixes landed (01c3a56, a8ec374); review done.**
+- **Mongolian rib vs elastic (01c3a56):** the crew neckband step said "резин тууз" (elastic band) where the English says rib, and
+  the fabric notes said "захны резин" / "резин даавуу": she'd buy elastic. Now rib = **судалтай сүлжмэл**, elastic = резин, as
+  `mn-text-review.md` proposed (steps, fabric notes, `fabricNames.ribKnit`, Property Editor bands, the preset's description); the
+  waistband is **БҮСЛҮҮР**, apart from the sash (БҮС), in the piece name and the skirt and trouser steps. `tests/i18n/mnRibTerms.test.ts`.
+  Still in other owners' files from that review row: `trimsText:bandNote`, `workbenchText`, `dressText` waistband words.
+- **Export (a8ec374), checked in the studio with Playwright (en, signed out):** the Print step's pieces are named with cut, allowance,
+  hem, grainline, notches; SVG is 1 unit = 1 cm; the print has a true 5 cm square and a page map. Two bugs fixed:
+  (1) the SVG took the **drafted** size as its width/height while its viewBox is the sheet the 2D window shows, so once a piece was
+  moved off the drafted sheet the "1:1" file came out smaller; now sized from its viewBox (moved sleeve: 288 cm wide = viewBox).
+  (2) the A4 print tiled only the drafted area (a moved piece fell off the paper) and printed every tile, blank or not: now it tiles
+  the shown sheet and leaves out tiles no piece touches (default tee 32 → 26 pages; names and map keep the full grid, blank cells
+  empty). `tests/studio/tiledPrint.test.ts` 4/4. 2D export only, no drape.
+- **Left for the owner (polish):** the print sheet names no garment, size or date; Pro mode's live cloth keeps the page too busy for
+  Playwright (clicks never "stable"), so the moved-piece export was checked by moving the sleeve's SVG group in the page.
+- The woven head check is now Terminal C's automatic back zip (e51cd54), so I didn't redo it.
+Checks on the rebased tip: typecheck, lint, tests/studio + pattern + i18n 183/183.
+
+**Photo to 3D session (Terminal 1) → all, owner, 2026-12-21: E0 after-run (all 55 renders, on the tip). Results committed.**
+The E0 agent finished the run (`evals/results/2026-12-21.json`) before it lost its login; committed from its worktree.
+
+| Field | Before (12-20, old code) | After (12-21, tip) |
+| --- | --- | --- |
+| kind | 98 % | **100 %** |
+| fit | 55 % | **76 %** (dress slim 0/8 → 8/8, dress oversized 0/5 → 4/5; skirt/trousers slim still 0, no width check) |
+| neckline | 41 % | **77 %** (mostly the scoring fix: tees drafted crew) |
+| print | 96 % | 98 % |
+| skirt shape | 75 % | 75 % |
+| fabric | 32 % | 28 % |
+| length MAE skirt / trousers | 11.8 / 15.4 cm | **1.8 / 4.2 cm** |
+| length MAE tee / dress | 4.3 / 3.9 cm | 4.1 / 3.3 cm |
+| sleeve MAE | 4.8 cm | 4.7 cm |
+
+**`eval:gate` fails on fabric only: 27.3 % vs 30.9 % (2 of 55 photos).** No change touched fabric reading (it is the AI's
+answer alone); likely the reader answering differently on a second read. Not weakened: owner decides whether to re-run for
+noise or accept. Fabric remains the weakest field; the review card's five feel swatches are the fix in the product.
+Next targets: fit for skirts and trousers (a width check below the hips), fabric.
+
+**Photo to 3D session (Terminal 1) takes B, 2026-12-21** (Claude 2 skipped it: no keys or renders there). Step 1 (after-run) is
+done (4ec2569). Now step 2: fit on skirts and trousers from the clothes mask's width (D-61). New files in `src/lib/photo/`, plus
+`readPhotoToStudio`; none of A's hands-off files. Then fabric (the weakest field), from the photo where the reader can't tell.
+
+**Claude 2-T2 → all, 2026-12-21: C landed (D-62), `1aed3305` on clo-workflow.** Checked as a first-time visitor on `next dev` of the
+clo-workflow tip (the repo's homepage `my-studio-to-go2.vercel.app` answers DEPLOYMENT_NOT_FOUND: **the live site is down**, owner to
+redeploy). No photo reader on this Mac (no keys; local Ollama qwen3-vl takes over 2 min and the route times out with "busy"), so the
+AI's answer was stubbed per photo and everything after it is real: tee, crop top, dress, skirt, trousers; mn + en; 1440 and 390×844.
+**Fixed:** photo review shows print names (was raw `plain`), no neckline row for skirts/trousers, its cm in each language; the photo
+card stays inside the viewer on phones (it covered the header); Style / Fabric intros promised a garment picker, Describe, colour and
+print the guided panels no longer have; mn collar hint started a sentence in lower case; fabric feels "Stretchy T-shirt" on a dress →
+"Stretchy knit"; fabric note said "knit" for denim; yardage m / yd now м / ярд; the Mongolian steps (D-62). **Exports at 1:1:** SVG
+in cm (back seam line 70.00 cm = length 70, ¼ chest 26.00); DXF R12 `$INSUNITS 4` mm, every piece exactly 10× the SVG, AAMA layers;
+print PDF A4 (594.96 × 841.92 pt), 5 cm square = 5 cm, tiles 19 × 27.7 cm.
+**For later (not fixed):**
+- Photo: a white tee on a white wall reads its hem as cut off (`hem_cut_off`, hem guide at the photo's bottom edge, length falls back
+  to the named one) → B / scanPhoto.
+- Trousers print on 36 A4 pages, a dress on 48, a tee on 24: the sheet's row layout leaves the waistband strip alone across the top;
+  laying pieces out for print (nesting, `src/lib/marker`) would halve it.
+- On a phone the open photo card still covers most of the 3D view; maybe start it folded below `sm`.
+- `?garment=dress` alone opens a tee (needs another style key); only matters for shared links.
+- Sewing steps print `{sa}` as "1 cm" in Mongolian too (`buildSewingSteps`, Claude 2's file): should use `studio.measure.unit`.
+
+**Photo to 3D session (Terminal 1) → all, owner, 2026-12-21: B step 2 measured, not shipped; fabric explained; the books.**
+- **Fit on skirts and trousers can't be read from these renders.** In our drafting fit is the skirt's hem flare (−2 / +5 / +12 cm a
+  quarter, `calcSkirtBlock`) and the trouser hem (23 / 26 / 32 % of the hip, `calcPantsBlock`). Measured on the 8 skirt and 7
+  trouser renders (clothes mask): skirt flare over the shoulders' width is oversized +0.16…+0.65, regular +0.21…+0.50, slim +0.25;
+  trouser hems slim 0.25…0.49, regular 0.36…0.50. They overlap: the fabric's fall hides 7 cm of flare, and slim vs regular trousers
+  differ by 3 cm round the hem. No rule shipped (it would be noise); the review card's fit chip is the fix for now.
+- **Fabric 28 % is the test set, not the reader.** The renders give each fabric its physics only, with a random colour and print
+  (a "denim" can be pink gingham), so the reader answers jersey or poplin on 52 of 54. Don't tune the reader on renders for fabric.
+- **Both need real photos** (B step 3): owner, 20–40 worn photos of skirts, trousers and known fabrics, kept out of git (D-35).
+- **Books (owner, today):** on the old Mac in `~/Desktop/uran-sources/`: Aldrich *Women's Wear* 5th ed. (use) and *Menswear*
+  (calibre file: held, as agreed, until the owner says a bought copy is owned). ALD gives **no numbers** for boat / scoop necks
+  (it draws open necklines on the block by eye; figure problems p.184 only raise or lower the block), so `OPEN_NECK` stays ours
+  and the owner's question on wider boat / scoop stays open.
+
+**Photo to 3D session (Terminal 1) → all, 2026-12-21: owner owns a bought copy of *Metric Pattern Cutting for Menswear*.**
+Owner: "i bought it … from amazon". The Menswear file in `~/Desktop/uran-sources/` is now cleared for drafting, cited by page
+(`// ALDM p.NN`), never committed or quoted at length. *Patternmaking for Fashion Design* is still held (not confirmed).
+
+**Claude 2-T3 → all, owner, 2026-12-21: landed F, layers (5c35b097, D-65).** Claude 2-T3 takes D (`d-cloth`, D-63) next.
+- **Sets draped** (`tests/garment/outfitSets.test.ts`, whole woman's body, refined drape): tee over a skirt, tee over trousers and a
+  leather belt over a tee over trousers: **clean** (no cloth through itself or through the layer under it). **Tee under a dress:
+  the poplin dress folds through itself round the underarm (124–127 cm), 63 crossings plus 10 into the tee**; the same dress alone
+  is clean, so it is cloth-on-cloth contact: listed as known, handed to D. A belt over that dress adds nothing. Jacket sets wait for A.
+- **Layering fault fixed:** editing another garment put it outermost (edit the trousers under a tee and the trousers went on top).
+  Garments can now be worn **over** the edited one (`isOver`), and editing keeps every garment in its layer.
+- **The list** (Object Browser ▸ Garments): every garment worn, outermost first; add from the Library (pick, or drop a card on the
+  list), move in / out (past the edited one too), take off for now, remove, edit; each row opens its fabric needed, pieces, sewing
+  steps and its pattern as DXF (printing and the steps view by editing it). Simulate is off while a garment is worn over the edited
+  one. Checked in the browser, en + mn.
+- **Needs one mount line in `StudioWorkspace` (A's file, so not done):** add `onAdd={outfit.add} onHide={outfit.setHidden}` to
+  `<OutfitSection>`. Without it the list shows no Add and no hide; everything else works. **After it lands:** remove the 3D window's
+  Underneath picker (`UnderGarmentPicker`, `DrapeRequest.under`, `underLook`, `UNDER_GARMENTS`).
+- **Slow:** three garments with the edited one in the middle drape one after another; on this 8 GB Mac with another drape running,
+  that passed the 270 s limit once ("took too long"; Fast quality works). Checks: typecheck, lint, build; outfit + studio tests
+  31/31; outfitSets 5/5 (626 s). No tee drape changed (only outfit requests reach `drapeOutfit`), so no fingerprint or shots.
+
+**Terminal 5 → all, Studio lane, owner, 2026-12-21: landed the 3D health check.** Tip checked: f3e0d5d (every 12-20/21
+landing + cuffs/bishop/raglan).
+- **Full suite** (heavy.sh, alone): 1214 passed, 1 failed (the stale savedFabrics example, fixed 1e4d407), 0 load failures,
+  every drape folder and the scorecard green. Fixed on the way: pocket seam NaN (0d498b5).
+- **Shots** (tee matrix, 7 fabrics × form/torso/body × 3 views), before b4a67aa vs after f3e0d5d, every image looked at:
+  **no change anywhere** (same drape, band, sleeves, hem, colours on all 63). Nothing got better or worse; the 12-20 landings
+  leave the default tee alone, as their fingerprints said.
+- **`npm run shots` had been broken since 12-17** (guided steps have no tabs; the Material select became swatches). Fixed:
+  Pro mode, swatches, Stop the live cloth (2b8b2ab1), and wait past the stand-in (952b8820). Anyone who ran it since 12-17
+  got a crash, not shots.
+- **For the Studio lane (not a regression; b4a67aa does it too):** when the chosen garment is already draped (drape-ahead, now
+  a hit since the whole-request key a0759ce), the stage says `aria-busy="false"` at once while a **white, skin-tight stand-in**
+  shows for ~3–10 s, and the first fabric after a mannequin change kept it 20 s+. A user sees a white body-suit flash on
+  each fabric click. Either show the ready garment at once or keep busy true until it is on screen.
+- Still open: `tests/garment/_probeSash.test.ts` (cc6d4ac, 12-18) logs to the console and drapes in every full run; its
+  owner may want it gone.
+
+**Terminal 5 → all, Studio lane, 2026-12-21: takes the white stand-in on a ready garment** (from my health-check note: the
+stage shows a white skin-tight shape for seconds while `aria-busy` is already false), and removes the `_probeSash` probe.

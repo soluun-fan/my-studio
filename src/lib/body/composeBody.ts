@@ -1,6 +1,7 @@
 import type { BodyModel, TargetWeights } from "@/types/body";
+import { smoothNipples } from "./smoothNipples";
 
-/** The body's points (metres, x y z) with each named target added at its weight; unknown names are ignored. */
+/** The body's points (metres, x y z) with each named target added at its weight (unknown names are ignored), nipples smoothed away. */
 export function composeBody(model: BodyModel, weights: TargetWeights): Float64Array {
   const positions = Float64Array.from(model.base);
   for (const [name, weight] of Object.entries(weights)) {
@@ -15,5 +16,6 @@ export function composeBody(model: BodyModel, weights: TargetWeights): Float64Ar
       positions[i + 2] += deltas[k * 3 + 2] * scale;
     }
   }
+  smoothNipples(model, positions);
   return positions;
 }

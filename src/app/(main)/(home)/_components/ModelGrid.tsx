@@ -19,7 +19,7 @@ export default function ModelGrid({ text, studioText }: ModelGridProps) {
   });
   const ruffle: ModelCardProps = { slug: "ruffle", href: study.href, image: study.image, imageAlt: study.imageAlt, title: study.title, tag: study.tag, startLabel: text.open };
   return (
-    <section id="models" data-section="models" className="scroll-mt-0 overflow-hidden bg-stone py-16 text-ink-black sm:py-24">
+    <section id="models" data-section="models" className="scroll-mt-0 overflow-hidden bg-paper py-20 text-ink-black sm:py-28">
       <ModelRow title={text.title} text={text} cards={[...presets, ruffle]} />
     </section>
   );

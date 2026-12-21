@@ -9,7 +9,7 @@ export default function StickyCta({ label }: { label: string }) {
   return (
     <div
       inert={!isShown}
-      className={`fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-black/85 px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] backdrop-blur transition duration-300 motion-reduce:transition-none md:hidden ${
+      className={`fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-charcoal/90 px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] backdrop-blur transition duration-300 motion-reduce:transition-none md:hidden ${
         isShown ? "translate-y-0" : "translate-y-full"
       }`}
     >

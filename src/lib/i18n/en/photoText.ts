@@ -27,6 +27,15 @@ export const photoText = {
   },
   review: {
     title: "Photo reading",
+    tapToChange: "Tap a choice to change it.",
+    dragHint: "Drag the hem and sleeve end on the photo to set the lengths.",
+    dragHem: "Drag to where the hem is",
+    dragSleeve: "Drag to where the sleeve ends",
+    hem: "hem",
+    /** The fabrics the card offers, named by how they feel. */
+    feels: { jersey: "Stretchy knit", poplin: "Crisp cotton", denim: "Denim", chiffon: "Soft and flowy", wool: "Thick wool" },
+    /** The prints a cloth can be read in (`FABRIC_PRINTS`). */
+    prints: { plain: "Plain", stripes: "Stripes", pinstripe: "Pinstripe", gingham: "Gingham", tartan: "Tartan", dots: "Dots", meander: "Meander" },
     toCheck: "{count} to check",
     confirm: "Looks right",
     noPerson: "Nobody is wearing it, so lengths are estimated",

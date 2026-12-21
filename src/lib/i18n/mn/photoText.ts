@@ -28,6 +28,15 @@ export const photoText: Dictionary["photo"] = {
   },
   review: {
     title: "Зургаас уншсан нь",
+    tapToChange: "Сонголтыг дарж солино.",
+    dragHint: "Зурган дээрх хормой, ханцуйн төгсгөлийг чирж уртыг тохируулна.",
+    dragHem: "Хормойн шугамыг байранд нь чирнэ",
+    dragSleeve: "Ханцуйн төгсгөлийг байранд нь чирнэ",
+    hem: "хормой",
+    /** The fabrics the card offers, named by how they feel. */
+    feels: { jersey: "Сунадаг сүлжмэл", poplin: "Хатуувтар хөвөн", denim: "Жийнс", chiffon: "Зөөлөн, урсдаг", wool: "Зузаан ноос" },
+    /** The prints a cloth can be read in (`FABRIC_PRINTS`). */
+    prints: { plain: "Нэг өнгө", stripes: "Судалтай", pinstripe: "Нарийн судалтай", gingham: "Жижиг дөрвөлжин", tartan: "Шотланд дөрвөлжин", dots: "Толботой", meander: "Алхан хээ" },
     toCheck: "Шалгах {count}",
     confirm: "Зөв байна",
     noPerson: "Хүн өмсөөгүй тул уртыг тооцоолж гаргалаа",

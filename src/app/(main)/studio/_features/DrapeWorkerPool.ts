@@ -1,5 +1,6 @@
 import { availableParallelism } from "node:os";
 import type { Worker } from "node:worker_threads";
+import { DrapeTooLongError } from "./DrapeTooLongError";
 
 /** Workers at most, leaving the machine a couple of cores for everything else. */
 const MOST_WORKERS = 4;
@@ -11,6 +12,12 @@ const IDLE_MS = 60_000;
  */
 const STUCK_MS = 120_000;
 const CHECK_MS = 2_000;
+/**
+ * The longest (ms) a drape may work, however often it says it is still working: past it the worker is ended and the visitor told
+ * to try a coarser quality, never left waiting (2026-12-20: one tee waited 18 min). Under the route's 300 s, so the answer arrives
+ * before the host cuts it off. Counted in checks too.
+ */
+const LONGEST_MS = 270_000;
 
 /** A few server threads that drape garments (or make mannequins), started when needed and closed after a minute without work. */
 export class DrapeWorkerPool<Request> {
@@ -18,7 +25,7 @@ export class DrapeWorkerPool<Request> {
   private readonly idle: { worker: Worker; timer: NodeJS.Timeout }[] = [];
   private busy = 0;
 
-  constructor(private readonly startWorker: () => Worker) {}
+  constructor(private readonly startWorker: () => Worker, private readonly longestMs = LONGEST_MS) {}
 
   get free() {
     return this.size - this.busy;
@@ -33,8 +40,13 @@ export class DrapeWorkerPool<Request> {
     try {
       const answer = await new Promise<string>((resolve, reject) => {
         const onExit = () => reject(new Error("The drape worker stopped"));
-        let silent = 0;
-        const timer = setInterval(() => { silent += CHECK_MS; if (silent >= STUCK_MS) reject(new Error("The drape worker is stuck")); }, CHECK_MS);
+        let silent = 0, working = 0;
+        const timer = setInterval(() => {
+          silent += CHECK_MS;
+          working += CHECK_MS;
+          if (silent >= STUCK_MS) reject(new Error("The drape worker is stuck"));
+          else if (working >= this.longestMs) reject(new DrapeTooLongError());
+        }, CHECK_MS);
         const onMessage = (message: unknown) => { if (typeof message === "string") resolve(message); else silent = 0; };
         const onAbort = () => reject(new Error("No longer wanted"));
         worker.on("message", onMessage).once("error", reject).once("exit", onExit);
