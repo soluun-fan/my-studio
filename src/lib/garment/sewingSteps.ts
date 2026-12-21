@@ -1,4 +1,5 @@
 import { stepDrape } from "@/lib/drape/stepDrape";
+import { placeParts } from "@/lib/parts/placeParts";
 import type { BodyPart } from "@/types/garment";
 import { armLimbs } from "./armLimbs";
 import type { layOutGarment } from "./layOutGarment";
@@ -20,8 +21,10 @@ const SEWING_SUBSTEP = 1 / 360;
  */
 export function* sewingSteps({ design, cut, arranged, spread, trunk, worn, mannequin: { floorY } }: ReturnType<typeof layOutGarment>): Generator<{ positions: Float64Array; elapsed: number }, Float64Array> {
   let loose = arranged, sewnFor = 0;
-  const stages = design.sewing ?? SEWING_STEPS.filter(({ adds }) => design.pieces.some((piece) => adds.includes(piece.placement.round)))
-    .map(({ uses, seconds }) => ({ pieces: design.pieces.filter((piece) => uses.includes(piece.placement.round)).map((piece) => piece.key), seconds }));
+  // Generated parts wait: they are laid out from the finished seams they hang from (`placeParts`), once the rest is sewn.
+  const own = design.pieces.filter((piece) => !piece.part);
+  const stages = design.sewing ?? SEWING_STEPS.filter(({ adds }) => own.some((piece) => adds.includes(piece.placement.round)))
+    .map(({ uses, seconds }) => ({ pieces: own.filter((piece) => uses.includes(piece.placement.round)).map((piece) => piece.key), seconds }));
   for (const { pieces, seconds } of stages) {
     const isArmless = !design.pieces.some((piece) => pieces.includes(piece.key) && piece.placement.round.startsWith("arm"));
     const sewing = sewGarment(design, cut, loose, "jersey", seconds, (piece) => pieces.includes(piece.key), worn);
@@ -33,5 +36,5 @@ export function* sewingSteps({ design, cut, arranged, spread, trunk, worn, manne
     loose = sewing.positions;
     sewnFor += sewing.elapsed;
   }
-  return loose;
+  return placeParts(design, cut, loose, spread);
 }

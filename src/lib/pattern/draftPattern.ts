@@ -1,3 +1,4 @@
+import { withPartPieces } from "@/lib/parts/withPartPieces";
 import type { FreePiece } from "@/types/freePiece";
 import type { DraftedPattern, GarmentSpec } from "@/types/pattern";
 import { draftKindPattern } from "./draftKindPattern";
@@ -9,7 +10,7 @@ import { mirroredOutline } from "./mirroredOutline";
 
 /**
  * Drafts and lays out every piece of the spec's garment (cm), adds the pieces drawn by hand where they were drawn, then applies
- * what was moved, added, bent and scaled by hand to drafted and drawn pieces alike.
+ * what was moved, added, bent and scaled by hand to drafted and drawn pieces alike, and cuts the generated parts to fit.
  */
 export function draftPattern(spec: GarmentSpec): DraftedPattern {
   const kindDraft = draftKindPattern(spec);
@@ -17,7 +18,9 @@ export function draftPattern(spec: GarmentSpec): DraftedPattern {
   const drafted = freePieces ? withFreePieces(kindDraft, freePieces) : kindDraft;
   const edited = spec.pointMoves || spec.pieceScales || spec.outlineEdits ? editedPattern(drafted, spec.pointMoves ?? {}, spec.pieceScales, spec.outlineEdits) : drafted;
   const linked = freePieces?.some(({ mirror }) => mirror) && edited !== drafted ? withMirrorsFollowing(edited, freePieces) : edited;
-  return withEdgeAllowances(linked, spec.allowances);
+  // Generated parts are cut to the edges as edited, and shaped by their own numbers only.
+  const whole = spec.addedParts?.length ? withPartPieces(linked, spec) : linked;
+  return withEdgeAllowances(whole, spec.allowances);
 }
 
 /** The drafted pattern with the drawn pieces after its own; the sheet grows to take them in. */

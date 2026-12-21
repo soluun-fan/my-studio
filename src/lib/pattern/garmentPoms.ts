@@ -29,7 +29,7 @@ export function garmentPoms(pattern: DraftedPattern, kind: GarmentKind): PomRow[
   const rows: PomRow[] = [];
   const add = (key: PomKey, cm: number, isRound = false) => { if (cm > 0) rows.push({ key, cm, isRound }); };
   const fold = (p: PatternPiece) => lengthWhere(p, (i) => Boolean(p.outline[i].onFold));
-  const hem = (p: PatternPiece) => lengthWhere(p, (i) => Boolean(p.outline[i].isHem));
+  const hem = (p: PatternPiece) => lengthWhere(p, (i) => Boolean(p.outline[i].isHem) || p.outline[i].edge === "hem");
   const hemRound = pattern.pieces.filter((p) => BODY.includes(p.id)).reduce((sum, p) => sum + hem(p) * (p.cut === "single" ? 1 : 2), 0);
 
   if (kind === "tee" || kind === "dress") {

@@ -38,7 +38,8 @@ function uprightShell({ surface: { positions, parts } }: Mannequin, lowY: number
  * just clear of the body at its own height; a sleeve's runs down the upper arm, its front the arm's outside. A piece on a
  * higher layer gets its shell widened, so overlapping pieces start one outside the other.
  */
-export function shellsFor({ pieces }: GarmentDesign, mannequin: Mannequin): Shell[] {
+export function shellsFor({ pieces: all }: GarmentDesign, mannequin: Mannequin): Shell[] {
+  const pieces = all.filter((piece) => !piece.part);
   const trunk = pieces.filter((piece) => piece.placement.round === "trunk").map((piece) => ({ y: piece.placement.y, turn: piece.placement.turn, layer: piece.placement.layer ?? 0, ...boundsOf(piece) }));
   // Pieces side by side need room for all of them. Overlapping pieces (layers) share their side: each side (front, back)
   // needs the room of its widest piece, whatever lies over or under it.
@@ -62,8 +63,11 @@ export function shellsFor({ pieces }: GarmentDesign, mannequin: Mannequin): Shel
     return { centre: arm.joint.clone(), down, left: ahead, front: outside, radius: Math.max(arm.radii.deltoid + AIR.arm, aroundArm / (2 * Math.PI)), straight: 0 };
   });
   // A higher layer, or a piece moved out by hand (D9), starts on a wider shell.
-  return shells.map((shell, k) => {
+  const widened = shells.map((shell, k) => {
     const { layer, out } = pieces[k].placement;
     return layer || out ? { ...shell, radius: shell.radius + (layer ?? 0) * LAYER_GAP + (out ?? 0) } : shell;
   });
+  // A generated part is laid out from the seam it hangs from (`placeParts`): its shell only stands in, and widens no other's.
+  let k = 0;
+  return all.map((piece) => (piece.part ? widened[0] : widened[k++]));
 }
