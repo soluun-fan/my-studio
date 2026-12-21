@@ -8,6 +8,6 @@ describe("pieceIdSchema", () => {
     expect(pieceContactsSchema.safeParse({ armholeBand: { state: "frozen", layer: 1 } }).success).toBe(true);
   });
   it("still refuses an unknown piece", () => {
-    expect(pieceIdSchema.safeParse("pocket").success).toBe(false);
+    expect(pieceIdSchema.safeParse("wing").success).toBe(false);
   });
 });
