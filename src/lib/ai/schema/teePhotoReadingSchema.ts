@@ -2,6 +2,7 @@ import { z } from "zod";
 import { CLOTH_VALUES } from "@/lib/cloth/clothValues";
 import { EVERYDAY_FABRICS } from "@/lib/cloth/everydayFabrics";
 import { FABRIC_PRINTS } from "@/lib/cloth/fabricPrints";
+import { SLEEVE_STYLES } from "@/lib/pattern/sleeveStyles";
 import { UNDRAFTED_DETAILS } from "../undraftedDetails";
 import { readingField } from "./readingField";
 
@@ -14,17 +15,23 @@ const share = z.number().min(0).max(1000);
  * photo's pixels instead (`photoColours`). The studio turns the named lengths into centimetres; the AI never returns measurements or geometry.
  */
 export const teePhotoReadingSchema = z.object({
-  garment: z.enum(["tee", "dress", "skirt", "pants", "other"]),
+  garment: z.enum(["tee", "dress", "skirt", "pants", "deel", "other"]),
   fit: readingField(z.enum(["slim", "regular", "oversized"])),
   neckline: readingField(z.enum(["crew", "vneck", "scoop", "square", "boat", "off_shoulder"])),
   skirtShape: readingField(z.enum(["straight", "flared", "gathered"])),
   sleeve: readingField(z.enum(["short", "three_quarter", "long"])),
+  /** How a tee's sleeve is cut: every style the studio drafts (E1). */
+  sleeveStyle: readingField(z.enum(SLEEVE_STYLES)),
   bodyLength: readingField(z.enum(["cropped", "regular", "longline"])),
   hemShape: readingField(z.enum(["straight", "shirttail", "high_low"])),
   sideSlits: readingField(z.enum(["none", "slits"])),
   lengthClass: readingField(z.enum(["short", "medium", "long"])),
   /** A tee's collar (plan E1, D-49–D-52); "none" for a rib neckband or no collar at all. */
   collar: readingField(z.enum(["none", "polo", "mandarin", "shirt", "henley"])),
+  /** A deel's own parts (plan P1): its collar, how its sleeves end and which side its front laps to. */
+  deelCollar: readingField(z.enum(["stand", "none"])),
+  deelSleeveEnd: readingField(z.enum(["plain", "hoof_cuff"])),
+  deelOpening: readingField(z.enum(["right", "left"])),
   /** The cloth as the reader names it outright; the studio picks the fabric from the properties below (`fabricFromCloth`, plan E4). */
   fabric: readingField(z.enum(EVERYDAY_FABRICS)),
   clothKind: readingField(z.enum(CLOTH_VALUES.clothKind)),

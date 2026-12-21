@@ -4,6 +4,7 @@ import { graphicsSchema } from "@/lib/graphics/graphicsSchema";
 import { FABRIC_PRINTS } from "@/lib/cloth/fabricPrints";
 import { COLOURWAYS_MAX, GARMENT_KINDS } from "@/lib/constants";
 import { styleSchema } from "@/lib/pattern/styleSchema";
+import { deelInputSchema } from "@/lib/deel/deelInputSchema";
 import { KIND_MEASUREMENT_FIELDS } from "@/lib/pattern/kindMeasurementFields";
 import { pieceParticlesSchema } from "@/lib/pattern/pieceParticlesSchema";
 import { pieceScalesSchema } from "@/lib/pattern/pieceScalesSchema";
@@ -31,8 +32,9 @@ const dye = { fabricHex: color, print: z.enum(FABRIC_PRINTS).default("plain"), p
  */
 export const savedDesignSchema = z.object({
   spec: z.object({
-    // A garment the studio no longer drafts (a deel saved earlier) opens as a tee.
+    // A garment the studio no longer drafts opens as a tee.
     kind: z.enum(GARMENT_KINDS).optional().catch(undefined),
+    deel: deelInputSchema.optional().catch(undefined),
     measurements: z.object({
       chest: measurement("chest"),
       waist: measurement("waist"),

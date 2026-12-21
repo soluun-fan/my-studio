@@ -24,8 +24,11 @@ export type PhotoMeasures = { hem: HemPosition | null; sleeveAt: number | null; 
 /** A picture's pixels (RGBA rows), as a canvas gives them. */
 export type Pixels = { data: Uint8ClampedArray; width: number; height: number };
 
-/** Which pixels of a (sampled) photo are clothes, by MediaPipe's multiclass selfie segmenter: 1 clothes, 0 anything else. */
-export type ClothesMask = { isClothes: Uint8Array; width: number; height: number };
+/**
+ * Which pixels of a (sampled) photo are clothes, by MediaPipe's multiclass selfie segmenter: 1 clothes, 0 anything else.
+ * `isFigure`: 1 for anything that is not background (clothes, skin, hair, things worn or held).
+ */
+export type ClothesMask = { isClothes: Uint8Array; isFigure?: Uint8Array; width: number; height: number };
 
 /** A colour without its brightness (chromaticity: shares of red and green) and its brightness (sum of the channels). */
 export type Chroma = { red: number; green: number; sum: number };
@@ -37,7 +40,10 @@ export type Swatch = { reference: Chroma; tolerance: number };
  * What a photo's pixels show, in its pixels: the hem's height and where the sleeve ends on the arm (0 shoulder, 1 elbow, 2 wrist);
  * with the clothes mask also `fitWidth`, the garment's width across the waist over the shoulders' (`maskFitWidth`).
  */
-export type PhotoScan = { hemY: number | null; sleeveAt: number | null; fitWidth?: number | null; topY?: number | null };
+export type PhotoScan = { hemY: number | null; sleeveAt: number | null; fitWidth?: FitWidth | null; topY?: number | null };
+
+/** A garment's width round the body over the shoulders'. `isAtLeast`: its sleeves hang against it on both sides, so it may be wider. */
+export type FitWidth = { ratio: number; isAtLeast: boolean };
 
 /** A point on a photo as shares (0–1) of its width and height, so it holds at any size the photo is shown. */
 export type PhotoShare = { x: number; y: number };

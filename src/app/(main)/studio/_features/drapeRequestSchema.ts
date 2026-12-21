@@ -1,3 +1,4 @@
+import { DEEL_DRAPE_FABRICS } from "@/lib/deel/deelDrapeFabrics";
 import { z } from "zod";
 import { fabricIdSchema } from "@/lib/cloth/fabricIdSchema";
 import { fabricTuningSchema } from "@/lib/cloth/fabricTuningSchema";
@@ -24,4 +25,6 @@ export const drapeRequestSchema: z.ZodType<DrapeRequest> = z.object({
   quality: z.enum(["fast", "normal", "fitting"]).optional(),
   // Trims that hold the cloth: zippers zipped up (G2).
   trims: z.object({ zippers: z.array(zipperSchema).max(12).optional() }).optional(),
-});
+})
+  // A deel is draped only in the cloths that pass its crossing check (P1), whole or piece by piece.
+  .refine(({ spec, fabric, pieceFabrics }) => spec.kind !== "deel" || [fabric, ...Object.values(pieceFabrics ?? {})].every((each) => !each || DEEL_DRAPE_FABRICS.includes(each)));
