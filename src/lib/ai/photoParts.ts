@@ -6,11 +6,11 @@ import type { PhotoPart } from "@/types/photoParts";
  */
 export const PHOTO_PARTS: PhotoPart[] = [
   { field: "garment", choices: [
-    { value: "tee", look: "any top, knit or woven, that does not button down its whole front: T-shirt, long-sleeve tee, polo, blouse, crop top, tank or camisole, peasant or off-shoulder top, also a long or oversized tee or tunic that ends above mid-thigh" },
+    { value: "tee", look: "any top, knit or woven, that does not button down its whole front: T-shirt, long-sleeve tee, polo, blouse, crop top, tank or camisole, peasant or off-shoulder top, a pullover hoodie (a knit top with a hood and no zip down the front), also a long or oversized tee or tunic that ends above mid-thigh" },
     { value: "dress", look: "one piece from the shoulders or chest down whose skirt reaches mid-thigh or lower, also a long one-piece robe; a top that ends at the hips or upper thigh is a tee, not a dress" },
     { value: "skirt", look: "skirt" },
     { value: "pants", look: "trousers, jeans, shorts, leggings" },
-    { value: "other", look: "jackets, coats, shirts that button down the whole front, hoodies, bags, shoes, or when no single garment is visible" },
+    { value: "other", look: "jackets, coats, shirts that button down the whole front, hoodies that zip all the way down the front, bags, shoes, or when no single garment is visible" },
   ] },
   { field: "fit", choices: [
     { value: "slim", look: "close to the body" },

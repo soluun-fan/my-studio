@@ -11,5 +11,7 @@ export function outfitWearer({ spec, mannequin, outfit = [] }: DrapeRequest): Ma
   const settings = specs.reduce((settled, each) => wearerOf(each, settled).mannequin, mannequin);
   const own = wearerOf(spec, settings);
   const length = Math.max(...specs.map((each) => wearerOf(each, settings).measurements.length));
-  return { ...own, measurements: { ...own.measurements, length } };
+  // A hood on any of them needs the head (D-58).
+  const hood = specs.some((each) => wearerOf(each, settings).hasHood) ? { hasHood: true as const } : {};
+  return { ...own, measurements: { ...own.measurements, length }, ...hood };
 }

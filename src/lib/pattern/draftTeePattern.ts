@@ -6,8 +6,10 @@ import { draftNeckband } from "./draftNeckband";
 import { draftPlacket } from "./draftPlacket";
 import { draftPocket } from "./draftPocket";
 import { draftCollar } from "./draftCollar";
+import { draftHood } from "./draftHood";
 import { finishPiece } from "./finishPiece";
 import { isCuffed } from "./isCuffed";
+import { necklineSeamLength } from "./necklineSeamLength";
 import { plainSleeveTaper } from "./plainSleeveTaper";
 import { PUFF_SLEEVE } from "./puffSleeve";
 import { seamMismatch } from "./seamMismatch";
@@ -18,7 +20,7 @@ import { withPocketGuide } from "./withPocketGuide";
 
 /**
  * Drafts all pieces and lays them out on the canvas (cm): front, back and sleeve in a row, the neckband (or a collar and its
- * placket, a chest pocket and any cuffs) under the sleeve. A collar sits on the crew neckline.
+ * placket, or a hood, a chest pocket and any cuffs) under the sleeve. A collar or hood sits on the crew neckline.
  */
 export function draftTeePattern(spec: GarmentSpec): DraftedPattern {
   const block = calcBodiceBlock(spec);
@@ -28,10 +30,12 @@ export function draftTeePattern(spec: GarmentSpec): DraftedPattern {
   const { front, back: drafted, sleeve, necklineLength, armholeLength, sleeveCapLength } = teeTopPieces(block, spec, neckline);
   // P2.2: a woven neck smaller than the head opens down a zip at centre back, cut as the quarter zip's opening (D-53).
   const back = spec.style.backZip && !collar ? withPlacketOpening(drafted, "zip") : drafted;
-  const [neckband, ...extras] = (collar ? [...draftCollar(collar, necklineLength), ...(closure === "zip" ? [] : [draftPlacket()])] : [draftNeckband(necklineLength)])
-    .concat(hasPocket ? [draftPocket(front)] : [])
-    .map((draft) => finishPiece(draft, allowance));
-  const opened = collar ? withPlacketOpening(front, closure) : front;
+  // A hood (D-58) is sewn to the whole neckline, so it takes the neckband's place and needs no opening.
+  const isHood = collar === "hood";
+  const neckFinish = isHood ? [draftHood(necklineLength / 2, necklineSeamLength(drafted))]
+    : collar ? [...draftCollar(collar, necklineLength), ...(closure === "zip" ? [] : [draftPlacket()])] : [draftNeckband(necklineLength)];
+  const [neckband, ...extras] = neckFinish.concat(hasPocket ? [draftPocket(front)] : []).map((draft) => finishPiece(draft, allowance));
+  const opened = collar && !isHood ? withPlacketOpening(front, closure) : front;
 
   // Cuffs (E1) as wide round as the sleeve's hem (its last segment but one, from the front underarm seam's end to the back's).
   const [frontHem, backHem] = [sleeve.outline.at(-3)!.to, sleeve.outline.at(-2)!.to];
@@ -71,7 +75,7 @@ export function draftTeePattern(spec: GarmentSpec): DraftedPattern {
     sleeveCapLength,
     ...(sleeveStyleOf(spec) === "puff" && { capGather: PUFF_SLEEVE.gather }),
     necklineLength,
-    neckbandLength: neckband.dimensions.find((dimension) => dimension.kind === "bandLength")?.value ?? 0,
+    neckbandLength: isHood ? necklineLength : neckband.dimensions.find((dimension) => dimension.kind === "bandLength")?.value ?? 0,
     seamMismatch: seamMismatch(front, drafted),
   };
 }

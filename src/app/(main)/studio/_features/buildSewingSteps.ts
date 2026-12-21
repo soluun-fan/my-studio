@@ -18,12 +18,12 @@ export function buildSewingSteps(spec: GarmentSpec, text: Dictionary["sewing"], 
   const steps = text.steps, sleeve = sleeveStyleOf(spec);
   // A raglan has no shoulder seam: its sleeves go on first, and the neckline is finished over their tops.
   const joins = sleeve === "raglan" ? [steps.sleevesRaglan] : [steps.shoulders];
-  const neck = style.collar
+  const neck = style.collar === "hood" ? [steps.hood] : style.collar
     ? [style.closure === "zip" ? steps.zip : steps.placket, { polo: steps.poloCollar, mandarin: steps.mandarinCollar, shirt: steps.shirtCollar, henley: steps.henleyBand }[style.collar]]
     : [style.backZip ? steps.backZip : style.neckline === "vneck" ? steps.vneck : steps.crew];
   const setIn = { setIn: steps.sleeves, bell: steps.sleeves, puff: steps.sleevesPuff, dropShoulder: steps.sleevesDropped, bishop: steps.sleeves, raglan: null }[sleeve];
   return [
-    style.collar ? (style.closure === "zip" ? steps.prepareZip : steps.preparePolo) : steps.prepare,
+    style.collar === "hood" ? steps.prepareHood : style.collar ? (style.closure === "zip" ? steps.prepareZip : steps.preparePolo) : steps.prepare,
     ...(style.hasPocket ? [steps.pocket] : []),
     ...joins,
     ...neck,

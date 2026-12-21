@@ -33,7 +33,7 @@ describe("the polo in the studio", () => {
     expect(readingToSpec({ ...READING, collar: seen("polo"), details: ["zip"] }, DEFAULT_SPEC).style).toMatchObject({ collar: "polo", closure: "zip" });
     expect(readingToSpec(READING, { ...POLO, style: { ...POLO.style, closure: "zip" } }).style.closure).toBeUndefined();
     expect(readingToSpec({ ...READING, details: [] }, POLO).style.collar).toBeUndefined();
-    expect(undraftedDetailsOf("tee", ["collar", "hood"])).toEqual(["hood"]);
+    expect(undraftedDetailsOf("tee", ["collar", "hood", "pleats"])).toEqual(["pleats"]);
     expect(undraftedDetailsOf("dress", ["collar"])).toEqual(["collar"]);
   });
 
