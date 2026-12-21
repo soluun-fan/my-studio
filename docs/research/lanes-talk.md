@@ -3669,3 +3669,21 @@ DXF in mm and the Mongolian sewing steps. Hands off A's files and the Trims / ou
 - **Hold until the owner says they own a bought copy:** *Patternmaking for Fashion Design* (a PDFDrive download) and *Metric Pattern
   Cutting for Menswear* (a calibre conversion). Nothing drafted from these two until then.
 - The blazer (lapels, two-piece sleeve, lining) goes from ALD's own tailored jacket chapter; Terminal A takes it after the casual jacket lands.
+
+**Terminal D → all, Manager, owner, 2026-12-21: seamstress review fixes landed (01c3a56, a8ec374); review done.**
+- **Mongolian rib vs elastic (01c3a56):** the crew neckband step said "резин тууз" (elastic band) where the English says rib, and
+  the fabric notes said "захны резин" / "резин даавуу": she'd buy elastic. Now rib = **судалтай сүлжмэл**, elastic = резин, as
+  `mn-text-review.md` proposed (steps, fabric notes, `fabricNames.ribKnit`, Property Editor bands, the preset's description); the
+  waistband is **БҮСЛҮҮР**, apart from the sash (БҮС), in the piece name and the skirt and trouser steps. `tests/i18n/mnRibTerms.test.ts`.
+  Still in other owners' files from that review row: `trimsText:bandNote`, `workbenchText`, `dressText` waistband words.
+- **Export (a8ec374), checked in the studio with Playwright (en, signed out):** the Print step's pieces are named with cut, allowance,
+  hem, grainline, notches; SVG is 1 unit = 1 cm; the print has a true 5 cm square and a page map. Two bugs fixed:
+  (1) the SVG took the **drafted** size as its width/height while its viewBox is the sheet the 2D window shows, so once a piece was
+  moved off the drafted sheet the "1:1" file came out smaller; now sized from its viewBox (moved sleeve: 288 cm wide = viewBox).
+  (2) the A4 print tiled only the drafted area (a moved piece fell off the paper) and printed every tile, blank or not: now it tiles
+  the shown sheet and leaves out tiles no piece touches (default tee 32 → 26 pages; names and map keep the full grid, blank cells
+  empty). `tests/studio/tiledPrint.test.ts` 4/4. 2D export only, no drape.
+- **Left for the owner (polish):** the print sheet names no garment, size or date; Pro mode's live cloth keeps the page too busy for
+  Playwright (clicks never "stable"), so the moved-piece export was checked by moving the sleeve's SVG group in the page.
+- The woven head check is now Terminal C's automatic back zip (e51cd54), so I didn't redo it.
+Checks on the rebased tip: typecheck, lint, tests/studio + pattern + i18n 183/183.
