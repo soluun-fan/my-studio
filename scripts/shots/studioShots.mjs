@@ -39,6 +39,20 @@ const settled = async () => {
   await page.locator('section[aria-label="3D preview"][aria-busy="false"]').waitFor({ timeout: LONGEST_DRAPE });
 };
 
+// The fabric: a Material select in the Style tab before the Property Editor's swatches (a "Material" radiogroup) replaced it.
+const FABRIC_NAMES = { jersey: "Cotton jersey", poplin: "Cotton poplin", linen: "Linen", denim: "Denim", wool: "Wool", silk: "Silk", satin: "Polyester satin" };
+const pickFabric = async (fabric) => {
+  const select = page.getByRole("combobox", { name: "Material", exact: true });
+  if ((await select.count()) > 0) return select.selectOption(fabric);
+  await page.getByRole("radiogroup", { name: "Material" }).getByRole("radio", { name: FABRIC_NAMES[fabric], exact: true }).click();
+};
+// Pro mode starts the browser's live cloth; the shots judge the server's drape, which shows once it is stopped.
+const stopLiveCloth = async () => {
+  await page.waitForTimeout(300);
+  const stop = page.getByRole("button", { name: /^Stop/ });
+  if ((await stop.count()) > 0 && (await stop.first().isVisible())) await stop.first().click();
+};
+
 // The mannequin is picked in the Avatar tab where there is one (2026-12-14), in the Style tab before.
 const avatarTab = page.getByRole("tab", { name: "Avatar", exact: true });
 const hasAvatarTab = (await avatarTab.count()) > 0;
@@ -50,7 +64,8 @@ for (const { name, kind, gender, display } of MANNEQUINS) {
   if (hasAvatarTab) await page.getByRole("tab", { name: "Style", exact: true }).click();
   const files = [];
   for (const fabric of FABRICS) {
-    await page.getByRole("combobox", { name: "Material", exact: true }).selectOption(fabric);
+    await pickFabric(fabric);
+    await stopLiveCloth();
     await settled();
     for (const view of VIEWS) {
       await stage.getByRole("button", { name: view, exact: true }).click();
