@@ -2,6 +2,7 @@ import { z } from "zod";
 import { CLOTH_VALUES } from "@/lib/cloth/clothValues";
 import { EVERYDAY_FABRICS } from "@/lib/cloth/everydayFabrics";
 import { FABRIC_PRINTS } from "@/lib/cloth/fabricPrints";
+import { SLEEVE_STYLES } from "@/lib/pattern/sleeveStyles";
 import { UNDRAFTED_DETAILS } from "../undraftedDetails";
 import { readingField } from "./readingField";
 
@@ -19,6 +20,8 @@ export const teePhotoReadingSchema = z.object({
   neckline: readingField(z.enum(["crew", "vneck", "scoop", "square", "boat", "off_shoulder"])),
   skirtShape: readingField(z.enum(["straight", "flared", "gathered"])),
   sleeve: readingField(z.enum(["short", "three_quarter", "long"])),
+  /** How a tee's sleeve is cut: every style the studio drafts (E1). */
+  sleeveStyle: readingField(z.enum(SLEEVE_STYLES)),
   bodyLength: readingField(z.enum(["cropped", "regular", "longline"])),
   hemShape: readingField(z.enum(["straight", "shirttail", "high_low"])),
   sideSlits: readingField(z.enum(["none", "slits"])),

@@ -13,7 +13,7 @@ import type { TeePhotoReading } from "@/types/ai";
 // Photo plan P1: the green deel with a belt (the owner's screenshot) opens as a deel with its collar, wrapped front and sash.
 const seen = <Value>(value: Value) => ({ value, confidence: "high" as const, source: "detected" as const });
 const GREEN_DEEL: TeePhotoReading = {
-  garment: "deel", fit: seen("regular"), neckline: seen("crew"), skirtShape: seen("straight"), sleeve: seen("long"), bodyLength: seen("regular"),
+  garment: "deel", fit: seen("regular"), neckline: seen("crew"), skirtShape: seen("straight"), sleeveStyle: seen("setIn"), sleeve: seen("long"), bodyLength: seen("regular"),
   collar: seen("none"), deelCollar: seen("stand"), deelSleeveEnd: seen("plain"), deelOpening: seen("right"), lengthClass: seen("long"),
   fabric: seen("poplin"), hemShape: seen("straight"), sideSlits: seen("none"), clothKind: seen("woven"), clothWeight: seen("medium"), clothDrape: seen("stiff"),
   clothSheen: seen("matt"), clothStretch: seen("none"), clothSurface: seen("smooth"), print: seen("plain"),
