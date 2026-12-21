@@ -1,6 +1,5 @@
 /** The studio's File menu: project files (new, open, save) and what happened to them. */
 export const projectText = {
-  file: "File",
   untitled: "Untitled",
   new: "New project",
   open: "Open project…",

@@ -2,7 +2,6 @@ import type { Dictionary } from "@/types/i18n";
 
 /** «Засах» цэсний буцаах, дахин хийх ба тэдгээрийн алхам болох засварын нэрс. */
 export const historyText: Dictionary["history"] = {
-  edit: "Засах",
   undo: "Буцаах",
   redo: "Дахин хийх",
   undoWhat: "Буцаах: {part}",
@@ -21,8 +20,6 @@ export const historyText: Dictionary["history"] = {
     layer: "хэсгийн симуляцийн тохиргоо",
     outfit: "хувцасны иж бүрдэл",
     pieceFlags: "хэсгийг нуух, түгжих",
-    topstitch: "дээд оёдол",
-    buttons: "товч",
     lines: "дотоод шугам",
     seams: "оёдол",
     look: "даавууны харагдац",

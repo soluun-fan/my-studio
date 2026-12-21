@@ -53,8 +53,6 @@ export function useWorkspaceLayout() {
     toggleProperties: () => change({ showProperties: !layout.showProperties }),
     setSplit: (split: number) => change({ split: Math.min(SPLIT.max, Math.max(SPLIT.min, split)) }),
     reset: () => setLayout(FIRST),
-    /** The 3D window alone, filling the screen (Esc leaves). */
-    fullScreen3d: () => void document.querySelector(".studio-stage")?.requestFullscreen?.().catch(() => undefined),
   };
 }
 

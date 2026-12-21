@@ -7,7 +7,7 @@ import type { DrawnPoint } from "@/lib/pattern/drawnOutline";
 import type { OutlineSegment, Point } from "@/types/pattern";
 import { sheetPointOf } from "./sheetPointOf";
 
-export type DrawTool = "polygon" | "rectangle" | "ellipse";
+export type DrawTool = "polygon" | "rectangle";
 type Shape = { start: Point; outline: OutlineSegment[] };
 
 /** Pixels on screen: a click this near the first (or last) point closes the polygon; a drag shorter than this is a click. */
@@ -15,9 +15,9 @@ const CLOSE_PX = 8, CLICK_PX = 4;
 const distance = (a: Point, b: Point) => Math.hypot(a.x - b.x, a.y - b.y);
 
 /**
- * Drawing a new piece on the 2D sheet (CLO's polygon, rectangle and ellipse tools). Polygon: each click a corner, Ctrl / Cmd +
+ * Drawing a new piece on the 2D sheet (CLO's polygon and rectangle tools). Polygon: each click a corner, Ctrl / Cmd +
  * click a curve point; clicking the first point, the last one again (so a double-click) or Enter closes it; Backspace takes the
- * last point back, Escape drops it all. Rectangle and ellipse: drag the box; a plain click asks for an exact size there
+ * last point back, Escape drops it all. Rectangle: drag the box; a plain click asks for an exact size there
  * (`sizeAt`). `onDone` gets the closed outline in sheet cm.
  */
 export function useShapeDraw(tool: DrawTool | null, scale: number, onDone: (shape: Shape) => void) {
@@ -53,7 +53,7 @@ export function useShapeDraw(tool: DrawTool | null, scale: number, onDone: (shap
     points, box, pointer, sizeAt,
     closeSize: () => setSizeAt(null),
     placeSized: (width: number, height: number) => {
-      if (sizeAt && tool && tool !== "polygon") onDone(boxOutline(tool, sizeAt, width, height));
+      if (sizeAt && tool && tool !== "polygon") onDone(boxOutline(sizeAt, width, height));
       setSizeAt(null);
     },
     handlers: {
@@ -86,7 +86,7 @@ export function useShapeDraw(tool: DrawTool | null, scale: number, onDone: (shap
         setBox(null);
         if (Math.max(width, height) * scale < CLICK_PX) return setSizeAt(box.from);
         const corner = { x: Math.min(box.from.x, box.to.x), y: Math.min(box.from.y, box.to.y) };
-        if (width > 0.5 && height > 0.5) onDone(boxOutline(tool, corner, width, height));
+        if (width > 0.5 && height > 0.5) onDone(boxOutline(corner, width, height));
       },
       onPointerLeave: () => setPointer(null),
     },

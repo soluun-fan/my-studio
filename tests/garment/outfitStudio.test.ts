@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
 import { editPartOf, type StudioSnapshot } from "@/app/(main)/studio/_features/editPartOf";
-import { outfitGarmentOf } from "@/app/(main)/studio/_features/outfitGarmentOf";
 import { outfitSchema } from "@/app/(main)/studio/_features/outfitSchema";
 import { projectFileOf } from "@/app/(main)/studio/_features/projectFileOf";
 import { readProjectFile } from "@/app/(main)/studio/_features/readProjectFile";
@@ -8,21 +7,20 @@ import { sceneWearer } from "@/app/(main)/studio/_features/sceneWearer";
 import { snapshotOfProject } from "@/app/(main)/studio/_features/snapshotOfProject";
 import { wornAsEdited } from "@/app/(main)/studio/_features/wornAsEdited";
 import { DEFAULT_SPEC } from "@/lib/constants";
+import { applyGarmentKind } from "@/lib/pattern/applyGarmentKind";
 import { garmentKind } from "@/lib/pattern/garmentKind";
+import type { OutfitGarment } from "@/types/outfit";
 
 const tee = { ...DEFAULT_SPEC, pointMoves: { front: { hem: { x: 2, y: 1 } } } };
-const trousers = outfitGarmentOf("pants", tee);
+// A saved layer underneath (the studio no longer adds one: owner, 2026-12-18).
+const trousers: OutfitGarment = { spec: applyGarmentKind({ ...tee, pointMoves: undefined }, "pants"), fabric: "denim" };
 const base: StudioSnapshot = {
   spec: tee, picked: { fabricHex: null, print: "plain", printHex: null, colourways: [], colourway: 0 }, material: "jersey", colours: {}, looks: {},
   mannequin: { kind: "form", gender: "female", display: "torso", pose: "relaxed" },
 };
 
 describe("outfits in the studio (D12)", () => {
-  it("a garment added underneath is drafted fresh in the wearer's size, in its kind's first fabric", () => {
-    expect(garmentKind(trousers.spec)).toBe("pants");
-    expect(trousers.fabric).toBe("denim");
-    expect(trousers.spec.pointMoves).toBeUndefined();
-    expect(trousers.spec.measurements.waist).toBe(tee.measurements.waist);
+  it("a saved outfit holds at most three garments underneath", () => {
     expect(outfitSchema.safeParse([trousers]).success).toBe(true);
     expect(outfitSchema.safeParse([trousers, trousers, trousers, trousers]).success).toBe(false);
   });
