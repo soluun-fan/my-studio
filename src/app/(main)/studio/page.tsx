@@ -8,6 +8,7 @@ import { findPreset } from "./_features/findPreset";
 import { parsePrompt } from "./_features/parsePrompt";
 import { measuredSpec } from "./_features/measuredSpec";
 import { readDetailsParam } from "./_features/readDetailsParam";
+import { readKindParam } from "./_features/readKindParam";
 import { readHemParams } from "./_features/readHemParams";
 import { readSleeveParam } from "./_features/readSleeveParam";
 import { readLookParams } from "./_features/readLookParams";
@@ -21,7 +22,7 @@ export const metadata: Metadata = {
 type StudioPageProps = { searchParams: Promise<{ [key: string]: string | string[] | undefined }> };
 
 /**
- * `?model=` opens a preset; `?fit=…` (photo reading) or `?prompt=…` (description) opens that garment
+ * `?model=` opens a preset; `?garment=<kind>`, `?fit=…` (photo reading) or `?prompt=…` (description) opens that garment
  * instead of the saved one. A photo reading or a preset's link may also name its fabric and colours (`?fabric=…`), `?photo=1` shows the photo beside it
  * and `?details=` lists what the photo showed that Uran does not draft.
  */
@@ -35,7 +36,8 @@ export default async function StudioPage({ searchParams }: StudioPageProps) {
   const linkSpec = readSpecParams(params), hem = readHemParams(params), sleeveAt = readSleeveParam(params);
   // Where a photo showed the hem and sleeve end gives the lengths on the wearer's own figure; otherwise its named ones stay.
   const photoSpec = linkSpec && measuredSpec(linkSpec, hem, sleeveAt, readHemParams(params, "top"));
-  const linkedSpec = photoSpec ?? (prompt ? parsePrompt(prompt, DEFAULT_SPEC).spec : undefined);
+  // `?garment=<kind>` alone opens that garment, not the saved one.
+  const linkedSpec = photoSpec ?? readKindParam(params) ?? (prompt ? parsePrompt(prompt, DEFAULT_SPEC).spec : undefined);
   const isPhotoLink = !preset && Boolean(photoSpec);
   const linkLook = isPhotoLink || preset ? readLookParams(params) : undefined;
 
