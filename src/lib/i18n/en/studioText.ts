@@ -97,7 +97,7 @@ export const studioText = {
     wornUnder: "Underneath", wornNothing: "Nothing",
     liveRefining: "Live preview. The finer drape replaces it when ready.", liveFree: "Free mode: draped in this browser. Fine drape asks the server for a finer one.", liveStarting: "Laying out the pieces…", liveSewing: "The threads are pulling the pieces together", liveHint: "Drag the cloth to pull it. Drag beside it to rotate.",
     liveFailed: "Could not simulate the cloth. Try again.",
-    fitting: "Fitting the garment…", fittingFailed: "Could not fit the garment.", fittingTooLong: "This garment took too long to drape.", useFast: "Use Fast quality", retry: "Try again",
+    fitting: "Fitting the garment…", fittingFailed: "Could not fit the garment.", fittingTooLong: "This garment took too long to drape.", useFast: "Use Fast quality", deelCloths: "A deel drapes in 3D in cotton jersey, poplin, linen, denim or wool for now: pick one of those.", retry: "Try again",
     front: "Front", side: "Side", back: "Back", reset: "Reset view",
     pinHint: "Drag the cloth and let go: it stays pinned there." },
   save: {

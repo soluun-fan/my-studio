@@ -59,7 +59,7 @@ export default function OutfitSection({ edited, outfit, canAdd, onAdd, onFabric,
       <div className="mt-2 flex items-center gap-1.5 px-2">
         <select aria-label={o.add} value={adding} onChange={(event) => setAdding(event.target.value as GarmentKind)} disabled={!canAdd}
           className="min-w-0 flex-1 rounded border border-line bg-surface-2 px-1 py-1 text-[12px]">
-          {GARMENT_KINDS.map((kind) => <option key={kind} value={kind}>{kinds[kind]}</option>)}
+          {GARMENT_KINDS.filter((kind) => kind !== "deel").map((kind) => <option key={kind} value={kind}>{kinds[kind]}</option>)}
         </select>
         <button type="button" disabled={!canAdd} onClick={() => onAdd(adding)} title={o.slow} className="rounded-md border border-line bg-surface-2 px-2 py-1 text-[12px] font-medium hover:bg-surface-3 disabled:opacity-40">{o.add}</button>
       </div>

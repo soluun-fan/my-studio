@@ -7,6 +7,7 @@ import type { GarmentSpec } from "@/types/pattern";
 import { deelBodies } from "./deelBodies";
 import { deelCollarPiece } from "./deelCollarPiece";
 import { deelQuarter } from "./deelQuarter";
+import { deelSash } from "./deelSash";
 import { deelSleeves } from "./deelSleeves";
 
 const seam = (a: [string, string], b: [string, string], isFold?: true): GarmentSeam => (isFold ? { a, b, isFold } : { a, b });
@@ -47,5 +48,8 @@ export function deelDesign(spec: GarmentSpec, mannequin: Mannequin): GarmentDesi
     // The underarm button is where the opening meets the side seam (C2). DECISION(D-32).
     ...collar.seams,
   ];
-  return { pieces: [back, outer, inner, ...sleeves, collar.piece], seams, underarmY: VIEWER.neckY - Math.max(...q.underarm.map(({ y }) => y)), coversHands: true };
+  // A belted deel (P1) wears its sash round the waist line, over the outer front.
+  const sash = spec.style.hasSash ? [deelSash(q.side, draft.waistY / 1000, spec.measurements.waist, VIEWER.neckY)] : [];
+  if (sash.length) seams.push({ a: ["sash", "start"], b: ["sash", "end"] });
+  return { pieces: [back, outer, inner, ...sleeves, collar.piece, ...sash], seams, underarmY: VIEWER.neckY - Math.max(...q.underarm.map(({ y }) => y)), coversHands: true };
 }
