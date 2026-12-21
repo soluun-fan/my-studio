@@ -12,10 +12,10 @@ type ShapeChoicesProps = { id: AddedPartId; shape: ShapeStudio; onDone: () => vo
 /** What a part can become, on the edge it is on, and where else it can be sewn. A patch put on the other side turns the camera there. */
 export default function ShapeChoices({ id, shape, onDone }: ShapeChoicesProps) {
   const t = useDictionary().shaping, store = useCommandStore();
-  const part = shape.spec.addedParts?.find((one) => one.id === id), swaps = partSwapsOf(shape.spec, id), places = partPlacesOf(shape.spec, id);
+  const part = shape.spec.addedParts?.find((one) => one.id === id), swaps = partSwapsOf(shape.spec, id).filter((recipe) => t.recipes[recipe.id] !== part?.name), places = partPlacesOf(shape.spec, id);
   if (!part) return null;
   return (
-    <div className="space-y-2.5 border-t border-line pt-2">
+    <div className="max-h-52 space-y-2.5 overflow-y-auto border-t border-line pt-2">
       {swaps.length > 0 && (
         <div>
           <p className="mb-1.5 text-[12px] text-ink-3">{t.changeTo}</p>

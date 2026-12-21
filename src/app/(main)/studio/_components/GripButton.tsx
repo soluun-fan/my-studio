@@ -31,9 +31,9 @@ export default function GripButton({ kind, text, label, value, range, drag, onSt
     <button
       type="button" role="slider" aria-label={label} aria-valuemin={range.min} aria-valuemax={range.max} aria-valuenow={range.value} aria-valuetext={value}
       onKeyDown={press} {...drag.handlers}
-      className={`group relative flex size-11 touch-none items-center justify-center font-sans outline-none select-none ${drag.isHeld ? "cursor-grabbing" : "cursor-grab"}`}
+      className={`group relative flex size-11 touch-none items-center justify-center rounded-full font-sans select-none ${drag.isHeld ? "cursor-grabbing" : "cursor-grab"}`}
     >
-      <span className={`flex size-9 items-center justify-center rounded-full border-2 border-surface bg-accent text-accent-ink shadow-lg transition group-hover:scale-110 group-focus-visible:ring-3 group-focus-visible:ring-ink ${drag.isHeld ? "scale-115" : ""}`}>
+      <span className={`flex size-9 items-center justify-center rounded-full border-2 border-surface bg-accent text-accent-ink shadow-lg transition group-hover:scale-110 ${drag.isHeld ? "scale-115" : ""}`}>
         <Icon className="size-4.5" aria-hidden />
       </span>
       {drag.isHeld

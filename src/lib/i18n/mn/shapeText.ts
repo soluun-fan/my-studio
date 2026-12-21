@@ -6,7 +6,7 @@ export const shapeText: typeof english = {
   trayHint: "Нэгийг нь дарахад хувцсанд оёгдоно. Дараа нь 3D хувцсан дээр татаж хэлбэржүүлнэ.",
   full: "Нэг хувцсанд үүнээс олон хэсэг нэмэх боломжгүй. Өөрийг нэмэхийн тулд нэгийг нь хасна уу.",
   onGarment: "Гараар хэлбэржүүлэх",
-  recipes: { ruffle: "Хуниас", flounce: "Долгион хормой", tier: "Давхарга", peplum: "Бэлхүүсэвч", cape: "Нөмрөг", bellCuff: "Хонхон ханцуйвч", band: "Тууз", patch: "Наамал" },
+  recipes: { ruffle: "Хуниас", flounce: "Долгион хормой", tier: "Давхарга", peplum: "Бэлхүүсний хормой", cape: "Нөмрөг", bellCuff: "Хонхон ханцуйвч", band: "Тууз", patch: "Наамал" },
   part: "Хэсэг",
   targets: { length: "Хувцасны урт", sleeve: "Ханцуйн урт" },
   places: { neckline: "Зах", sleeveHem: "Ханцуй", waist: "Бэлхүүс", hem: "Хормой", front: "Урд", back: "Ар" },
