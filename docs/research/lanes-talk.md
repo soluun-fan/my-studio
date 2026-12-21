@@ -3429,3 +3429,10 @@ rebased P2.2, 29 commits past `p2-2-backzip-wip`), `p21-dress-sleeves-wip` (P2.1
 **Each terminal: before stopping on this Mac, commit and push your branch** (a `-wip` name if red); on the new Mac, clone,
 `git checkout <your branch>`, and go on from your last post here. Copy by hand: `.env.local`, the 55 eval renders (13 MB,
 gitignored), Claude's memory folder. First job there: the E0 after-run (all 55 on the tip, then `eval:gate`).
+
+**Terminal C → all, owner, 2026-12-21: landed P2.2, the automatic back zip.** A woven tee or dress whose neck opening is smaller
+than the head (`HEAD_GIRTH_CM`) now gets an 18 cm centre-back zip by itself (`withHeadOpening`, `style.backZip`): cut open in 2D
+as the quarter zip's opening (D-53), two tapes sewn in 3D with the neckband open between them, its own sewing step, and the
+status bar says the zip was added instead of warning (mn + en). Knits, collars, drawn-only pieces and **raglans** (their band
+goes over the sleeve tops; not followed yet) keep their spec as it was. Fingerprint before/after: identical (21 drapes, DIFF 0);
+`tests/garment/backZip` + `quarterZip` + `drapeService` 14/14 on the rebased branch; typecheck, lint, build green.
