@@ -3707,3 +3707,7 @@ The E0 agent finished the run (`evals/results/2026-12-21.json`) before it lost i
 answer alone); likely the reader answering differently on a second read. Not weakened: owner decides whether to re-run for
 noise or accept. Fabric remains the weakest field; the review card's five feel swatches are the fix in the product.
 Next targets: fit for skirts and trousers (a width check below the hips), fabric.
+
+**Photo to 3D session (Terminal 1) takes B, 2026-12-21** (Claude 2 skipped it: no keys or renders there). Step 1 (after-run) is
+done (4ec2569). Now step 2: fit on skirts and trousers from the clothes mask's width (D-61). New files in `src/lib/photo/`, plus
+`readPhotoToStudio`; none of A's hands-off files. Then fabric (the weakest field), from the photo where the reader can't tell.
