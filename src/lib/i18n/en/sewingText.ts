@@ -2,7 +2,7 @@ import { jacketStepsText } from "./jacketStepsText";
 import { partText } from "./partText";
 
 export const sewingText = {
-  units: { metres: "m", yards: "yd" },
+  units: { metres: "m", yards: "yd", cm: "cm" },
   fabricTitle: "Fabric needed",
   guideTitle: "Sewing steps · {count}",
   folds: {

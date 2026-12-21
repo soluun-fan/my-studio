@@ -11,7 +11,7 @@ import type { GarmentSpec, SewingStep, YardageEstimate } from "@/types/pattern";
 /** Step-by-step instructions for the current garment and style, in the chosen language, folding the fabric as `layout` says. */
 export function buildSewingSteps(spec: GarmentSpec, text: Dictionary["sewing"], layout: YardageEstimate["layout"]): SewingStep[] {
   const { measurements, style } = spec;
-  const sa = `${style.seamAllowance} cm`;
+  const sa = `${style.seamAllowance} ${text.units.cm}`;
   const withSa = (step: SewingStep): SewingStep => ({ title: step.title, detail: fillTemplate(step.detail, { sa, fold: text.folds[layout].step }) });
   const kind = garmentKind(spec);
   const withParts = (own: readonly SewingStep[], anchors: PartAnchors) => partSewingSteps(own, spec, text.parts, anchors).map(withSa);

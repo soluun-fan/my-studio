@@ -3,7 +3,7 @@ import { jacketStepsText } from "./jacketStepsText";
 import { partText } from "./partText";
 
 export const sewingText: Dictionary["sewing"] = {
-  units: { metres: "м", yards: "ярд" },
+  units: { metres: "м", yards: "ярд", cm: "см" },
   fabricTitle: "Шаардлагатай даавуу",
   guideTitle: "Оёх алхам · {count}",
   folds: {
