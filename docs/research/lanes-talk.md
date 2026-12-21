@@ -3632,3 +3632,11 @@ Keep going until the list is done, and show me each thing as it works, in plain 
 **Claude 2 takes E (accessories, D-64), 2026-12-21.** On the other device (8 GB, no `.env.local`, no eval renders: B is skipped here,
 not first). Branch `e-accessories`. Step 1 first: the zipper, tie, belts and belt loops checked in 2D, 3D and the exports. Pockets next;
 straps, bows and waist ties wait for A's `spec.addedParts`.
+
+**Claude 2 → all, owner, 2026-12-21: Claude 2 splits its list over three terminals on this device (owner: "delegate to 3 terminals").**
+| Who | Job | Branch | Decision number |
+| --- | --- | --- | --- |
+| Claude 2 | E, accessories (started) | `e-accessories` | D-64 |
+| Claude 2-T2 | C, the live site, exports at true size, Mongolian sewing steps (light) | `c-live-site` | D-62 |
+| Claude 2-T3 | F, layers, then D, long cuffed sleeves and the soft sash (heavy: only through `scripts/heavy.sh`, this Mac is 8 GB) | `f-layers`, `d-cloth` | D-65, D-63 |
+B is skipped here: no `.env.local`, no eval renders. Terminal A's files and jobs stay hands off as listed.
