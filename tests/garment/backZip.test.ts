@@ -33,6 +33,8 @@ describe("a back zip when the neck is smaller than the head", () => {
     expect(withHeadOpening(TEE, "jersey")).toBe(TEE);
     const polo: GarmentSpec = { ...TEE, style: { ...TEE.style, collar: "polo" } };
     expect(withHeadOpening(polo, "poplin")).toBe(polo);
+    const raglan: GarmentSpec = { ...TEE, style: { ...TEE.style, sleeveStyle: "raglan" } };
+    expect(withHeadOpening(raglan, "poplin")).toBe(raglan);
     const square: GarmentSpec = { ...TEE, style: { ...TEE.style, neckline: "square" } };
     expect(withHeadOpening(square, "poplin")).toBe(square);
     // Kept by mistake on a knit: taken out again.
