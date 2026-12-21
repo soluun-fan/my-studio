@@ -28,6 +28,11 @@ await context.addInitScript(() => window.localStorage.setItem("uran.studio.body.
 const results = path.resolve("evals", "results");
 const file = path.join(results, `${new Date().toISOString().slice(0, 10)}.json`);
 const kept = process.env.RESUME ? await readFile(file, "utf8").then((text) => JSON.parse(text).rows.filter((row) => row.opened), () => []) : [];
+/**
+ * The value the render really shows: a tee is drafted with a crew or V neck only, so a case labelled with another neckline
+ * (evalCases picks from every neckline) was drawn with a crew neck (seen on tee-slim-offShoulder-79, 2026-12-21).
+ */
+const drawn = (key, label) => (key === "neckline" && label.garment === "tee" && label.neckline !== "vneck" ? "crew" : label[key]);
 const rows = [...kept];
 const toRead = pictures.filter(({ id }) => !kept.some((row) => row.id === id)).slice(0, Number(process.env.LIMIT ?? Infinity));
 for (const { file, id, label } of toRead) {
@@ -54,7 +59,7 @@ for (const { file, id, label } of toRead) {
     isSleeveMeasured: Boolean(link.sleeveAt), fabric: link.fabric ?? null, isFabricRight: link.fabric === label.fabric,
     // Style fields, scored only where the label has them and the garment uses them (a skirt has no neckline).
     ...Object.fromEntries(["fit", "neckline", "skirt", "print"].map((key) => [`is${key[0].toUpperCase()}${key.slice(1)}Right`,
-      label[key] === undefined || label[key] === null || (key === "neckline" && !["tee", "dress"].includes(label.garment)) ? null : link[key] === label[key]])),
+      label[key] === undefined || label[key] === null || (key === "neckline" && !["tee", "dress"].includes(label.garment)) ? null : link[key] === drawn(key, label)])),
   });
   process.stdout.write(`${JSON.stringify(rows.at(-1))}\n`);
   await page.close();
