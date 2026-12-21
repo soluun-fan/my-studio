@@ -31,7 +31,7 @@ export function usePatternExport(pattern: DraftedPattern, kind: GarmentKind, nam
   const saveSvg = () => {
     if (!svgRef.current) return;
     try {
-      downloadSvg(svgRef.current, pattern, garmentFileName(name, "svg"));
+      downloadSvg(svgRef.current, garmentFileName(name, "svg"));
       setMessage("svgDone");
       countDownload();
     } catch {
@@ -41,7 +41,7 @@ export function usePatternExport(pattern: DraftedPattern, kind: GarmentKind, nam
 
   const savePdf = () => {
     if (!svgRef.current) return;
-    const isOpened = exportTiledPdf(svgRef.current, pattern, printText);
+    const isOpened = exportTiledPdf(svgRef.current, printText);
     setMessage(isOpened ? "printOpened" : "printBlocked");
     if (isOpened) countDownload();
   };

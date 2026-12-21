@@ -34,7 +34,7 @@ export default async function StudioPage({ searchParams }: StudioPageProps) {
   const prompt = typeof params.prompt === "string" ? params.prompt.trim().slice(0, STUDIO_PROMPT_MAX_CHARS) : "";
   const linkSpec = readSpecParams(params), hem = readHemParams(params), sleeveAt = readSleeveParam(params);
   // Where a photo showed the hem and sleeve end gives the lengths on the wearer's own figure; otherwise its named ones stay.
-  const photoSpec = linkSpec && measuredSpec(linkSpec, hem, sleeveAt);
+  const photoSpec = linkSpec && measuredSpec(linkSpec, hem, sleeveAt, readHemParams(params, "top"));
   const linkedSpec = photoSpec ?? (prompt ? parsePrompt(prompt, DEFAULT_SPEC).spec : undefined);
   const isPhotoLink = !preset && Boolean(photoSpec);
   const linkLook = isPhotoLink || preset ? readLookParams(params) : undefined;

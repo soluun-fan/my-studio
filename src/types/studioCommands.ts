@@ -27,6 +27,8 @@ export type StudioCommandId =
   | "anim.timeline" | "anim.record" | "anim.play"
   // settings
   | "settings.dark" | "settings.lang.mn" | "settings.lang.en" | "settings.units" | "settings.grid" | "settings.snap" | "settings.free"
+  // workspace panels
+  | "panel.trims"
   // help
   | "help.shortcuts" | "help.construction";
 

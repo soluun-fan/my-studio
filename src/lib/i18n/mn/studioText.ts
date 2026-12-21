@@ -16,7 +16,7 @@ export const studioText: Dictionary["studio"] = {
     exportDxf: "DXF гаргах (мм, CAD-д)",
     printPdf: "Хуудаслан PDF хэвлэх",
   },
-  status: { pieces: "{count} хэсэг", capEase: "Ханцуйн толгойн чөлөө {ease} {unit}", capEaseWoven: "Ханцуйн толгойн чөлөө {ease} {unit} (нэхмэлд {min}–{max} {unit})", neckTooSmall: "Хүзүүний нүх {opening} {unit} < толгой {head} {unit}: товчтой энгэр эсвэл цахилгаан хэрэгтэй", neckFits: "Хүзүүний нүх {opening} {unit} ≥ толгой {head} {unit}", bandShare: "Зах {length} {unit} = хүзүүний {share}%", seamsMatch: "Урд, арын оёдол тэнцүү", seamsDiffer: "Урд, арын оёдол {gap} {unit} зөрүүтэй", fabric: "Даавуу {length} {unit} × {width} {unit}", units: "см", inches: "инч" },
+  status: { pieces: "{count} хэсэг", capEase: "Ханцуйн толгойн чөлөө {ease} {unit}", capEaseWoven: "Ханцуйн толгойн чөлөө {ease} {unit} (нэхмэлд {min}–{max} {unit})", neckTooSmall: "Хүзүүний нүх {opening} {unit} < толгой {head} {unit}: товчтой энгэр эсвэл цахилгаан хэрэгтэй", neckFits: "Хүзүүний нүх {opening} {unit} ≥ толгой {head} {unit}", neckZipped: "Хүзүүний нүх {opening} {unit} < толгой {head} {unit}: ар талд цахилгаан нэмэв", bandShare: "Зах {length} {unit} = хүзүүний {share}%", seamsMatch: "Урд, арын оёдол тэнцүү", seamsDiffer: "Урд, арын оёдол {gap} {unit} зөрүүтэй", fabric: "Даавуу {length} {unit} × {width} {unit}", units: "см", inches: "инч" },
   tabs: { describe: "Тайлбар", customize: "Загвар", measure: "Хэмжээ", avatar: "Аватар", sewing: "Оёх" },
   describe: {
     title: "Хувцсаа тайлбарлах",
@@ -97,7 +97,7 @@ export const studioText: Dictionary["studio"] = {
     wornUnder: "Доор нь", wornNothing: "Юу ч үгүй",
     liveRefining: "Шууд урьдчилан харах. Нарийн хувилбар бэлэн болмогц солигдоно.", liveFree: "Үнэгүй горим: энэ хөтөч дээр унжуулсан. «Нарийн унжуулалт» серверээс илүү нарийныг гаргана.", liveStarting: "Хэсгүүдийг байрлуулж байна…", liveSewing: "Утаснууд хэсгүүдийг татаж нийлүүлж байна", liveHint: "Даавууг чирж татна. Хажууд нь чирж эргүүлнэ.",
     liveFailed: "Даавууг хөдөлгөж чадсангүй. Дахин оролдоно уу.",
-    fitting: "Хувцсыг өмсгөж байна…", fittingFailed: "Хувцсыг өмсгөж чадсангүй.", retry: "Дахин оролдох",
+    fitting: "Хувцсыг өмсгөж байна…", fittingFailed: "Хувцсыг өмсгөж чадсангүй.", fittingTooLong: "Энэ хувцсыг өмсгөхөд хэт удлаа.", useFast: "Хурдан чанараар", retry: "Дахин оролдох",
     front: "Урд", side: "Хажуу", back: "Ар", reset: "Анхны харагдац",
     pinHint: "Даавууг чирээд тавь: тэр газраа зүүгээр тогтоно." },
   save: {
@@ -127,7 +127,7 @@ export const studioText: Dictionary["studio"] = {
   presets: {
     "relaxed-crew-tee": {
       label: "Сул дугуй захтай",
-      description: "Өдөр тутмын богино ханцуйтай, резин дугуй захтай подволк.",
+      description: "Өдөр тутмын богино ханцуйтай, судалтай сүлжмэл дугуй захтай подволк.",
       prompt: "Сул, дугуй захтай, богино ханцуйтай подволк",
     },
     "slim-v-neck": {

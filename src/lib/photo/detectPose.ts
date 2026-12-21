@@ -8,7 +8,7 @@ const INDEX: Record<PhotoPoseName, number> = {
   hipL: 23, hipR: 24, kneeL: 25, kneeR: 26, ankleL: 27, ankleR: 28,
 };
 
-export type FoundPose = { pose: PhotoPose; height: number };
+export type FoundPose = { pose: PhotoPose; width: number; height: number };
 
 /** The person wearing the garment in a photo, in the photo's pixels; null when nobody is found or the pose model cannot load. */
 export async function detectPose(photo: Blob): Promise<FoundPose | null> {
@@ -24,7 +24,7 @@ async function findPose(photo: Blob): Promise<FoundPose | null> {
     bitmap.close();
     if (!found) return null;
     const entries = Object.entries(INDEX).map(([name, at]) => [name, { x: found[at].x * width, y: found[at].y * height, visibility: found[at].visibility ?? 0 }]);
-    return { pose: Object.fromEntries(entries) as PhotoPose, height };
+    return { pose: Object.fromEntries(entries) as PhotoPose, width, height };
   } catch {
     return null;
   }

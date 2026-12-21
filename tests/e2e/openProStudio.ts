@@ -15,6 +15,7 @@ export async function openProStudio(page: Page, baseURL: string) {
     }
   });
   await page.goto("/studio", { waitUntil: "load" });
-  const skip = page.getByRole("button", { name: "Skip" });
-  await skip.click({ timeout: 20_000 }).catch(() => undefined);
+  // The dialog's Close button also skips setup and stays clear of Next's mobile dev indicator.
+  const close = page.getByRole("dialog").getByRole("button", { name: "Close", exact: true });
+  await close.click({ timeout: 20_000 }).catch(() => undefined);
 }

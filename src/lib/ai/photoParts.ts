@@ -1,0 +1,120 @@
+import type { PhotoPart } from "@/types/photoParts";
+
+/**
+ * What a garment photo is read for, part by part (E2). Each new element drafted by the studio adds its choice here with a
+ * look that tells it from its neighbours; `teePhotoReadingSchema` must list the same values (checked by tests/ai/photoParts).
+ */
+export const PHOTO_PARTS: PhotoPart[] = [
+  { field: "garment", choices: [
+    { value: "tee", look: "any top, knit or woven, that does not button down its whole front: T-shirt, long-sleeve tee, polo, blouse, crop top, tank or camisole, peasant or off-shoulder top, also a long or oversized tee or tunic that ends above mid-thigh" },
+    { value: "dress", look: "one piece from the shoulders or chest down whose skirt reaches mid-thigh or lower, also a long one-piece robe; a top that ends at the hips or upper thigh is a tee, not a dress" },
+    { value: "skirt", look: "skirt" },
+    { value: "pants", look: "trousers, jeans, shorts, leggings" },
+    { value: "other", look: "jackets, coats, shirts that button down the whole front, hoodies, bags, shoes, or when no single garment is visible" },
+  ] },
+  { field: "fit", choices: [
+    { value: "slim", look: "close to the body" },
+    { value: "regular", look: "straight with a little room" },
+    { value: "oversized", look: "boxy, wide, baggy" },
+  ] },
+  { field: "neckline", about: "Only tees and dresses have one.", otherwise: "crew", choices: [
+    { value: "crew", look: "round, close to the neck" },
+    { value: "vneck", look: "a V" },
+    { value: "scoop", look: "a deep wide round neck" },
+    { value: "square", look: "square" },
+    { value: "boat", look: "wide and shallow, almost straight from shoulder to shoulder" },
+    { value: "off_shoulder", look: "the top edge runs across the chest or upper arms with the shoulders bare" },
+  ] },
+  { field: "skirtShape", about: "Dresses only.", otherwise: "straight", choices: [
+    { value: "straight", look: "one piece from shoulder to hem, no seam at the waist: shift, sheath, A-line" },
+    { value: "flared", look: "fitted top and a smooth skirt flaring out from a waist seam, no gathers" },
+    { value: "gathered", look: "fitted top and a full skirt gathered or tiered from a waist seam" },
+  ] },
+  { field: "sleeve", about: "Only tees have sleeves.", otherwise: "short", choices: [
+    { value: "short", look: "upper arm" },
+    { value: "three_quarter", look: "below the elbow" },
+    { value: "long", look: "to the wrist" },
+  ] },
+  { field: "hemShape", about: "Tees only: the line of the hem.", otherwise: "straight", choices: [
+    { value: "straight", look: "level all round, or dipping only a little at centre front" },
+    { value: "shirttail", look: "curves up at both sides and rounds down at the centre, front and back alike, like a shirt's tails" },
+    { value: "high_low", look: "level at the sides but clearly shorter in front than at the back" },
+  ] },
+  { field: "sideSlits", about: "Tees only: the side seams open for a few centimetres above the hem.", otherwise: "none", choices: [
+    { value: "none", look: "the side seams are closed down to the hem" },
+    { value: "slits", look: "a short split at each side of the hem" },
+  ] },
+  { field: "bodyLength", about: "Tees only.", otherwise: "regular", choices: [
+    { value: "cropped", look: "ends at or above the waist, a crop top" },
+    { value: "regular", look: "ends around the hip" },
+    { value: "longline", look: "ends well below the hip" },
+  ] },
+  { field: "lengthClass", about: "Dress, skirt and pants only; for a tee answer \"medium\" with source \"guessed\". Dress: short above the knee, medium to the knee or calf, long to the ankle or floor. Skirt: short mini, medium to the knee, long midi or maxi. Pants: short shorts above the knee, medium cropped or capri, long full length.", choices: [
+    { value: "short", look: "" },
+    { value: "medium", look: "" },
+    { value: "long", look: "" },
+  ] },
+  { field: "collar", about: "Tees only: what is sewn round the neckline.", otherwise: "none", choices: [
+    { value: "none", look: "no collar: a plain rib band or bound edge all round the neck, no opening at the front" },
+    { value: "henley", look: "no collar: a rib band round the neck that opens at the front on a short button placket" },
+    { value: "polo", look: "a soft knit collar folded down over itself, on a short button placket: a polo shirt" },
+    { value: "mandarin", look: "a narrow band standing up round the neck, nothing folded down: band or Nehru collar" },
+    { value: "shirt", look: "a crisp collar folded down over a separate band (the stand), points at the front: a shirt collar" },
+  ] },
+  { field: "fabric", about: "The closest of the studio's cloths, judged by surface, sheen and how it hangs.", choices: [
+    { value: "jersey", look: "soft knit: tees, matt, clings and folds softly" },
+    { value: "poplin", look: "crisp, smooth, light woven: shirts, summer dresses" },
+    { value: "linen", look: "woven with slubs, dry look, crumpled creases" },
+    { value: "denim", look: "sturdy twill, diagonal weave, often indigo, stiff folds" },
+    { value: "wool", look: "thick, soft, matt, fuzzy: flannel trousers, winter skirts" },
+    { value: "silk", look: "thin, fluid, soft shine, falls in many small folds" },
+    { value: "satin", look: "smooth with a strong glossy sheen, heavier liquid drape" },
+  ] },
+  { field: "clothKind", about: "How the cloth is made, close up.", choices: [
+    { value: "knit", look: "looped, stretches, rolls at cut edges: tees, sweatshirts, rib tops, leggings" },
+    { value: "woven", look: "threads cross at right angles, edges fray, holds a crease: shirts, jeans, suits, most dresses" },
+    { value: "net", look: "an open mesh of fine threads you see through: tulle, net skirts and veils" },
+    { value: "leather", look: "leather or suede, real or faux: no threads at all, a skin-like surface" },
+  ] },
+  { field: "clothWeight", about: "How heavy the cloth looks.", choices: [
+    { value: "sheer", look: "see-through: chiffon, organza, voile, tulle" },
+    { value: "light", look: "thin but not see-through: shirts, summer tops, blouses, silk" },
+    { value: "medium", look: "everyday tees, chinos, light jeans, dresses that hold their shape" },
+    { value: "heavy", look: "thick: jeans, sweatshirts, fleece, coats, corduroy, winter wool" },
+  ] },
+  { field: "clothDrape", about: "How the cloth hangs.", choices: [
+    { value: "stiff", look: "stands away from the body, holds broad folds and sharp creases" },
+    { value: "soft", look: "follows the body in rounded folds" },
+    { value: "fluid", look: "pours and swings, many small folds, clings where it touches" },
+  ] },
+  { field: "clothSheen", about: "How the cloth takes the light.", choices: [
+    { value: "matt", look: "no shine" },
+    { value: "soft", look: "a soft glow where the light catches the folds" },
+    { value: "glossy", look: "a bright mirror-like highlight running along the folds" },
+  ] },
+  { field: "clothStretch", about: "How far the cloth seems to stretch on the body.", choices: [
+    { value: "none", look: "loose or eased, no pull lines" },
+    { value: "some", look: "a little give, smooth where it is close" },
+    { value: "high", look: "skin-tight without pulling: rib, leggings, bodycon" },
+  ] },
+  { field: "clothSurface", about: "What the eye catches on the surface close up.", choices: [
+    { value: "smooth", look: "even and flat, no visible texture" },
+    { value: "ribbed", look: "fine raised lines running down a knit" },
+    { value: "twill", look: "fine diagonal lines: denim, gabardine, chino" },
+    { value: "slubby", look: "uneven thicker threads here and there, dry and crumpled: linen" },
+    { value: "fuzzy", look: "brushed, soft hairy surface: flannel, fleece, felted wool, suede" },
+    { value: "pile", look: "dense short pile that changes shade with direction: velvet" },
+    { value: "corded", look: "raised soft ridges in rows: corduroy" },
+    { value: "crepe", look: "a fine pebbly, grainy crinkle: georgette, crepe" },
+    { value: "open", look: "holes you can see through: mesh, net, lace" },
+  ] },
+  { field: "print", about: "A logo or graphic on the chest alone is \"plain\".", choices: [
+    { value: "plain", look: "one colour" },
+    { value: "stripes", look: "bold stripes" },
+    { value: "pinstripe", look: "fine stripes" },
+    { value: "gingham", look: "small even checks" },
+    { value: "tartan", look: "plaid" },
+    { value: "dots", look: "dots" },
+    { value: "meander", look: "any other all-over pattern, florals included" },
+  ] },
+];

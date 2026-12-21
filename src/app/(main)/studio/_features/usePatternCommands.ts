@@ -30,6 +30,8 @@ export function usePatternCommands({ tool, setTool, hasMovedPoints, resetPoints,
     "sew.topstitch": on(() => setTool("topstitch"), true, tool === "topstitch"),
     "sew.button": on(() => setTool("button"), true, tool === "button"),
     "tool.internalLine": on(() => setTool("internalLine"), true, tool === "internalLine"),
+    // Seam allowance per edge (B6): pick an edge with the edit tool; the Property Editor sets its width and corner.
+    "pattern.seamAllowance": on(() => setTool("edit")),
     "points.reset": on(resetPoints, hasMovedPoints),
     "pattern.dimensions": on(view.toggleDimensions, true, view.showDimensions),
     "pattern.zoomIn": on(view.zoomIn, view.canZoomIn),

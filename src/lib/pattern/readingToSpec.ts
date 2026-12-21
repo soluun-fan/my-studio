@@ -1,6 +1,7 @@
 import { KIND_PHOTO_LENGTHS_CM } from "@/lib/pattern/kindPhotoLengths";
 import { TEE_PHOTO_LENGTHS_CM } from "@/lib/pattern/teePhotoLengths";
 import type { TeePhotoReading } from "@/types/ai";
+import type { Collar } from "@/types/collar";
 import type { GarmentSpec, StyleOptions } from "@/types/pattern";
 
 /** A dress's neckline and skirt as read, with a sash when a belt was seen (D-38). */
@@ -11,8 +12,17 @@ const dressStyle = ({ neckline, skirtShape, details }: TeePhotoReading): Partial
 });
 
 /**
- * Applies a photo reading to a spec. A tee takes fit, neckline, a named sleeve length and a body length (hip length
- * keeps the spec's own); a dress, skirt or pair of trousers takes its fit and a named length, a dress also its neckline,
+ * The collar read (plan E1); a collar named only among the details opens as the polo (D-49). A zip seen on a tee is a quarter zip
+ * (D-53), on a mandarin collar when no collar was read.
+ */
+const collarOf = ({ collar, details }: TeePhotoReading): Pick<StyleOptions, "collar" | "closure"> => {
+  const read: Collar | undefined = collar.value !== "none" ? collar.value : details.includes("collar") ? "polo" : undefined;
+  return details.includes("zip") ? { collar: read ?? "mandarin", closure: "zip" } : { collar: read, closure: undefined };
+};
+
+/**
+ * Applies a photo reading to a spec. A tee takes fit, neckline, its hem style and slits (D-54), a chest pocket (D-55), a named sleeve length and a
+ * body length (hip length keeps the spec's own); a dress, skirt or pair of trousers takes its fit and a named length, a dress also its neckline,
  * skirt and sash. Chest, waist and hip are
  * never touched. A garment the studio cannot draft
  * ("other") opens as the closest tee.
@@ -32,9 +42,19 @@ export function readingToSpec(reading: TeePhotoReading, spec: GarmentSpec): Garm
 
   // A tee keeps a crew or V neck; the open necklines are a dress's (the closest tee neck is the round one).
   const neck = reading.neckline.value, bodyLength = reading.bodyLength.value;
+  // The hem as read replaces any set before: a level, closed hem leaves neither field.
+  const unhemmed: StyleOptions = { ...style };
+  delete unhemmed.hem;
+  delete unhemmed.hasSideSlits;
   return {
     kind: "tee",
-    style: { ...style, neckline: neck === "vneck" ? "vneck" : "crew" },
+    style: {
+      ...unhemmed, neckline: neck === "vneck" ? "vneck" : "crew", ...collarOf(reading),
+      ...(reading.hemShape.value !== "straight" && { hem: reading.hemShape.value === "high_low" ? "highLow" : "shirttail" }),
+      ...(reading.sideSlits.value === "slits" && { hasSideSlits: true }),
+      // Pockets seen on a tee open as the chest pocket, the one a tee is drafted with (D-55).
+      hasPocket: reading.details.includes("pockets") || undefined,
+    },
     measurements: {
       ...spec.measurements,
       sleeve: TEE_PHOTO_LENGTHS_CM.sleeve[reading.sleeve.value],

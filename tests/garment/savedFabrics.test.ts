@@ -27,8 +27,9 @@ describe("saved fabric choices", () => {
     expect(read.pieceFabrics).toEqual(saved.pieceFabrics);
   });
 
+  // "wing" is no piece the studio drafts (collar was the example until the polo made it a piece, 1e73c8f).
   it("an unknown piece or a colour that is not #rrggbb is dropped on its own", () => {
-    const read = savedFabricsSchema.parse({ ...saved, pieceFabrics: { collar: "silk" }, colours: { denim: "navy" } });
+    const read = savedFabricsSchema.parse({ ...saved, pieceFabrics: { wing: "silk" }, colours: { denim: "navy" } });
     expect(read).toEqual({ material: "linen", tuning: saved.tuning, pieceFabrics: {}, colours: {}, looks: saved.looks });
   });
 

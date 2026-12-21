@@ -3,10 +3,10 @@ import type { PieceId } from "@/types/pattern";
 
 /** An edge the band is sewn to, in order round the body from centre back over the left side. `isAgainst`: it runs the other way. */
 export type BandedEdge = { piece: string; edge: string; length: number; isAgainst: boolean };
-type BandOptions = { id: PieceId; length: number; height: number; y: number; elasticLength?: number; /** Another key than the id (two bands of one piece). */ key?: string; /** Round another body part than the trunk. */ placement?: Placement };
+type BandOptions = { id: PieceId; length: number; height: number; y: number; elasticLength?: number; /** Another key than the id (two bands of one piece). */ key?: string; /** Round another body part than the trunk. */ placement?: Placement; /** Left open at centre back (a back zip's band, P2.2): its ends are not sewn together. */ isOpen?: boolean };
 
-/** A straight band (neckband, waistband) closed into a ring at centre back and sewn to the garment's open edge below it. */
-export function bandPiece({ id, length, height, y, elasticLength, key = id, placement }: BandOptions, banded: BandedEdge[]): { piece: GarmentPiece; seams: GarmentSeam[] } {
+/** A straight band (neckband, waistband) closed into a ring at centre back (unless `isOpen`) and sewn to the garment's open edge below it. */
+export function bandPiece({ id, length, height, y, elasticLength, key = id, placement, isOpen = false }: BandOptions, banded: BandedEdge[]): { piece: GarmentPiece; seams: GarmentSeam[] } {
   const total = banded.reduce((sum, edge) => sum + edge.length, 0);
   let walked = 0;
   const parts = banded.map((edge, k) => {
@@ -29,6 +29,6 @@ export function bandPiece({ id, length, height, y, elasticLength, key = id, plac
   };
   return {
     piece,
-    seams: [...banded.map((edge, k): GarmentSeam => ({ a: [key, `part${k}`], b: [edge.piece, edge.edge] })), { a: [key, "start"], b: [key, "end"] }],
+    seams: [...banded.map((edge, k): GarmentSeam => ({ a: [key, `part${k}`], b: [edge.piece, edge.edge] })), ...(isOpen ? [] : [{ a: [key, "start"], b: [key, "end"] } as GarmentSeam])],
   };
 }
