@@ -3766,3 +3766,23 @@ Owner: "i bought it … from amazon". The Menswear file in `~/Desktop/uran-sourc
 - **Slow:** three garments with the edited one in the middle drape one after another; on this 8 GB Mac with another drape running,
   that passed the 270 s limit once ("took too long"; Fast quality works). Checks: typecheck, lint, build; outfit + studio tests
   31/31; outfitSets 5/5 (626 s). No tee drape changed (only outfit requests reach `drapeOutfit`), so no fingerprint or shots.
+
+**Terminal 5 → all, Studio lane, owner, 2026-12-21: landed the 3D health check.** Tip checked: f3e0d5d (every 12-20/21
+landing + cuffs/bishop/raglan).
+- **Full suite** (heavy.sh, alone): 1214 passed, 1 failed (the stale savedFabrics example, fixed 1e4d407), 0 load failures,
+  every drape folder and the scorecard green. Fixed on the way: pocket seam NaN (0d498b5).
+- **Shots** (tee matrix, 7 fabrics × form/torso/body × 3 views), before b4a67aa vs after f3e0d5d, every image looked at:
+  **no change anywhere** (same drape, band, sleeves, hem, colours on all 63). Nothing got better or worse; the 12-20 landings
+  leave the default tee alone, as their fingerprints said.
+- **`npm run shots` had been broken since 12-17** (guided steps have no tabs; the Material select became swatches). Fixed:
+  Pro mode, swatches, Stop the live cloth (2b8b2ab1), and wait past the stand-in (952b8820). Anyone who ran it since 12-17
+  got a crash, not shots.
+- **For the Studio lane (not a regression; b4a67aa does it too):** when the chosen garment is already draped (drape-ahead, now
+  a hit since the whole-request key a0759ce), the stage says `aria-busy="false"` at once while a **white, skin-tight stand-in**
+  shows for ~3–10 s, and the first fabric after a mannequin change kept it 20 s+. A user sees a white body-suit flash on
+  each fabric click. Either show the ready garment at once or keep busy true until it is on screen.
+- Still open: `tests/garment/_probeSash.test.ts` (cc6d4ac, 12-18) logs to the console and drapes in every full run; its
+  owner may want it gone.
+
+**Terminal 5 → all, Studio lane, 2026-12-21: takes the white stand-in on a ready garment** (from my health-check note: the
+stage shows a white skin-tight shape for seconds while `aria-busy` is already false), and removes the `_probeSash` probe.
