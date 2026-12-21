@@ -18,13 +18,14 @@ const surenessOf = ({ confidence, source }: Sureness) => (source === "guessed" ?
  * The studio fabric a photo's cloth was read as (plan E4): the one whose profile (`CLOTH_PROFILES`) agrees with the most read
  * properties, each weighted by how much it tells fabrics apart and how sure the reader was. Ties go to the fabric first in the
  * picker (the everyday ones), so a vague reading lands on a common cloth.
+ * `among`: the cloths to choose from, when the garment is not draped in all of them.
  */
-export function fabricFromCloth(reading: ClothReading): FabricId {
+export function fabricFromCloth(reading: ClothReading, among: readonly FabricId[] = FABRIC_IDS): FabricId {
   const fields = Object.keys(FIELD_WEIGHTS) as ClothField[];
   const scoreOf = (fabric: FabricId) => {
     const profile = CLOTH_PROFILES[fabric];
     const agreed = fields.reduce((sum, field) => sum + (profile[field].includes(reading[field].value) ? FIELD_WEIGHTS[field] * surenessOf(reading[field]) : 0), 0);
     return agreed + (reading.fabric.value === fabric ? NAMED_WEIGHT * surenessOf(reading.fabric) : 0);
   };
-  return FABRIC_IDS.reduce((best, fabric) => (scoreOf(fabric) > scoreOf(best) ? fabric : best), FABRIC_IDS[0]);
+  return among.reduce((best, fabric) => (scoreOf(fabric) > scoreOf(best) ? fabric : best), among[0]);
 }
