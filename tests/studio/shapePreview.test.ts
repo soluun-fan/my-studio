@@ -6,7 +6,7 @@ import { fullnessPerCm } from "@/app/(main)/studio/_features/fullnessPerCm";
 import { gripTravel } from "@/app/(main)/studio/_features/gripTravel";
 import { hemDrop } from "@/app/(main)/studio/_features/hemDrop";
 import { PART_RECIPES } from "@/app/(main)/studio/_features/partRecipes";
-import { pieceBox } from "@/app/(main)/studio/_features/pieceBox";
+import { patchPanel } from "@/app/(main)/studio/_features/patchPanel";
 import { ringPointToward } from "@/app/(main)/studio/_features/ringPointToward";
 import { shapeGhosts } from "@/app/(main)/studio/_features/shapeGhosts";
 import { withRecipe } from "@/app/(main)/studio/_features/withRecipe";
@@ -71,8 +71,17 @@ describe("previewing what is not draped yet", () => {
     expect(middle[0]).toBeCloseTo(0, 2);
     expect(middle[1]).toBeCloseTo(1.4 - 0.6 * 0.35, 1);
     expect(middle[2]).toBeGreaterThan(0.4 / Math.PI);
-    const box = pieceBox(PIECES[0]), { u, v } = box.pointAt(0.3, 0.7), share = box.shareAt(u, v);
-    expect([share.x, share.y]).toEqual([expect.closeTo(0.3), expect.closeTo(0.7)]);
+  });
+  it("reads a patch's place from the wearer's right to left, on the back and on either leg too", () => {
+    // Seen from outside, a back's pattern runs the other way across the room than a front's.
+    for (const piece of [...PIECES, { ...PIECES[0], pieceId: "pantsFront" as const, position: Array.from(PIECES[0].position, (value, i) => value + (i % 3 ? 0 : 0.2)) }]) {
+      const { uvAt, shareAt } = patchPanel(piece), { u, v } = uvAt({ x: 0.8, y: 0.7 }), share = shareAt(u, v);
+      expect([share.x, share.y]).toEqual([expect.closeTo(0.8), expect.closeTo(0.7)]);
+      expect(u * (piece.pieceId === "back" ? -1 : 1)).toBeGreaterThan(0);
+    }
+    const sheet = (x: number) => ghostsOf({ ...DEFAULT_SPEC, addedParts: [{ id: "part-1", kind: "patch", source: "user", on: "back", at: { x, y: 0.5 }, width: 6, depth: 6 }] }).sheets[0].sheet.rows[4][4][0];
+    expect(sheet(0.7)).toBeGreaterThan(0.02);
+    expect(sheet(0.3)).toBeLessThan(-0.02);
   });
 });
 

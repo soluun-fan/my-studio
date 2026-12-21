@@ -2,12 +2,13 @@
 export const shapeText = {
   tray: "Add a part",
   trayHint: "Tap one to sew it on. Then pull it into shape on the 3D garment.",
-  full: "That is the most parts one garment can have. Remove one to add another.",
+  full: "This garment has as many parts as it can take. Remove one to add another.",
+  noRoom: "No room or cloth left for one more",
   onGarment: "Shape by hand",
-  recipes: { ruffle: "Ruffle", flounce: "Flounce", tier: "Tier", peplum: "Peplum", cape: "Cape", bellCuff: "Bell cuff", band: "Band", patch: "Patch" },
-  part: "Part",
+  recipes: { ruffle: "Ruffle", flounce: "Flounce", tier: "Tier", peplum: "Peplum", capeCollar: "Cape collar", bellCuff: "Bell cuff", band: "Band", patch: "Patch" },
   targets: { length: "Garment length", sleeve: "Sleeve length" },
   places: { neckline: "Neck", sleeveHem: "Sleeves", waist: "Waist", hem: "Hem", front: "Front", back: "Back" },
+  noPlace: "This garment has no place for it now",
   under: "under {name}",
   add: "Add: {name}",
   remove: "Remove",
@@ -32,5 +33,4 @@ export const shapeText = {
     move: "{name}: drag to move it, or use the arrow keys",
     size: "{name}: pull the corner to resize, or use the arrow keys",
   },
-  hint: "Pull a pink grip to shape it",
 };

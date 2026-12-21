@@ -5,6 +5,7 @@ import type { EdgeRing, GhostSheet, ShownPiece } from "@/types/shaping";
 import { clothReach } from "./clothReach";
 import type { EdgeRings } from "./edgeRings";
 import { hangRows } from "./hangRows";
+import { partsInPlace } from "./partsInPlace";
 import { patchSheet } from "./patchSheet";
 
 const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
@@ -40,7 +41,7 @@ export function shapeGhosts(now: GarmentSpec, shown: GarmentSpec, pieces: ShownP
     }
   }
   const overAll = new Set<string>(["neckline"]), alongArm = new Set<string>(["sleeveHem"]);
-  for (const part of now.addedParts ?? []) {
+  for (const part of partsInPlace(now)) {
     const isSewn = same(part, shown.addedParts?.find(({ id }) => id === part.id)) && pieces.some(({ pieceId }) => (pieceId as string) === part.id);
     if (part.kind === "patch") {
       const sheet = isSewn ? null : patchSheet(part, own);

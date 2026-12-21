@@ -1,12 +1,10 @@
-import type { AddedPartId, EdgePart, PartEdge, PatchPart } from "./addedPart";
+import type { AddedPartId, EdgePart, PartEdge, PartLook, PatchPart } from "./addedPart";
 import type { ClothPieceId } from "./freePiece";
 
-/** The ready-made parts of the Parts tray. */
-export type PartRecipeId = "ruffle" | "flounce" | "tier" | "peplum" | "cape" | "bellCuff" | "band" | "patch";
 /** One ready-made part: the edges it looks good on, best first (a patch goes on the front), and the numbers it starts with. */
 export type PartRecipe =
-  | { id: PartRecipeId; kind: "edge"; edges: readonly PartEdge[]; shape: Pick<EdgePart, "depth" | "gather" | "flare"> }
-  | { id: PartRecipeId; kind: "patch"; shape: Pick<PatchPart, "at" | "width" | "depth"> };
+  | { id: PartLook; kind: "edge"; edges: readonly PartEdge[]; shape: Pick<EdgePart, "depth" | "gather" | "flare"> }
+  | { id: PartLook; kind: "patch"; shape: Pick<PatchPart, "at" | "width" | "depth"> };
 
 /** What is being shaped: a generated part, the garment's own length, or its sleeves' length. */
 export type ShapeTarget = { kind: "part"; id: AddedPartId } | { kind: "length" } | { kind: "sleeve" };

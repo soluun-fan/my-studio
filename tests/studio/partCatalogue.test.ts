@@ -4,6 +4,7 @@ import { PART_PICTURES } from "@/app/(main)/studio/_features/partPictures";
 import { partPlacesOf } from "@/app/(main)/studio/_features/partPlacesOf";
 import { PART_RECIPES } from "@/app/(main)/studio/_features/partRecipes";
 import { partRecipesFor } from "@/app/(main)/studio/_features/partRecipesFor";
+import { partsInPlace } from "@/app/(main)/studio/_features/partsInPlace";
 import { partSwapsOf } from "@/app/(main)/studio/_features/partSwapsOf";
 import { projectFileOf } from "@/app/(main)/studio/_features/projectFileOf";
 import { projectFileSchema } from "@/app/(main)/studio/_features/projectFileSchema";
@@ -34,14 +35,15 @@ describe("the Parts tray", () => {
     for (const spec of KINDS) {
       const recipes = partRecipesFor(spec);
       expect(recipes.length).toBeGreaterThan(2);
-      for (const one of recipes) {
+      for (const { recipe: one, canAdd } of recipes) {
+        expect(canAdd, `${spec.kind} ${one.id}`).toBe(true);
         const next = withRecipe(spec, one, one.id);
         expect(next.addedParts).toHaveLength(1);
         expect(specSchema.safeParse(next).success, `${spec.kind} ${one.id}`).toBe(true);
         expect(PART_PICTURES[one.id].part && en.recipes[one.id] && mn.recipes[one.id]).toBeTruthy();
       }
     }
-    expect(partRecipesFor(KINDS[2]).map(({ id }) => id)).not.toContain("bellCuff");
+    expect(partRecipesFor(KINDS[2]).map(({ recipe: { id } }) => id)).not.toContain("bellCuff");
     expect(partRecipesFor({ ...DEFAULT_SPEC, isDrawnOnly: true })).toEqual([]);
   });
   it("sews a part on the first free edge, then hangs the next below as a tier, up to the most a garment may have", () => {
@@ -51,10 +53,18 @@ describe("the Parts tray", () => {
     expect(full.addedParts).toHaveLength(ADDED_PART_LIMITS.most);
     expect(specSchema.safeParse(full).success).toBe(true);
   });
+  it("knows the parts that wait off the garment, and offers none that would", () => {
+    const spec = added(DEFAULT_SPEC, "capeCollar", "band");
+    expect(partsInPlace(spec)).toHaveLength(2);
+    expect(partsInPlace({ ...spec, style: { ...spec.style, collar: "polo" } }).map(({ id }) => id)).toEqual(["part-2"]);
+    const heavy = added(DEFAULT_SPEC, ...Array<string>(7).fill("tier")), started = performance.now();
+    for (const { recipe: one, canAdd } of partRecipesFor(heavy)) expect(partsInPlace(withRecipe(heavy, one, "x")).length > partsInPlace(heavy).length).toBe(canAdd);
+    expect(performance.now() - started).toBeLessThan(2000);
+  });
   it("swaps a part for another of its edge and moves it to a free one, keeping its id", () => {
     const spec = added(DEFAULT_SPEC, "ruffle", "tier");
     expect(partSwapsOf(spec, "part-2").map(({ id }) => id)).toContain("flounce");
-    expect(partSwapsOf(spec, "part-2").map(({ id }) => id)).not.toContain("cape");
+    expect(partSwapsOf(spec, "part-2").map(({ id }) => id)).not.toContain("capeCollar");
     expect(withPartSwapped(spec, "part-1", recipe("flounce"), "Flounce").addedParts?.[0]).toMatchObject({ id: "part-1", on: "hem", name: "Flounce", flare: 1.7 });
     expect(partPlacesOf(spec, "part-1")).toEqual(["neckline", "sleeveHem", "hem"]);
     expect(withPartMoved(spec, "part-1", "neckline").addedParts?.map(({ on }) => on)).toEqual(["neckline", "part-1"]);
