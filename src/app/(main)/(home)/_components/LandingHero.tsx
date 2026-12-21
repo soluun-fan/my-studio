@@ -18,10 +18,11 @@ export default function LandingHero({ text, cta }: LandingHeroProps) {
         <div aria-hidden className="pointer-events-none absolute inset-0 hidden bg-[radial-gradient(58%_78%_at_0%_100%,var(--color-mist)_45%,transparent_100%)] md:block" />
       </div>
       <div className="relative px-5 pt-6 pb-8 sm:px-8 md:absolute md:inset-x-0 md:bottom-0 md:mx-auto md:max-w-[1440px] md:pr-28">
-        <h1 className="max-w-xl text-[clamp(32px,9vw,40px)] leading-[1.04] font-semibold tracking-[-0.035em] text-balance md:text-[clamp(36px,3.8vw,60px)]">{text.title}</h1>
+        <span aria-hidden className="block h-px w-12 bg-burgundy" />
+        <h1 className="mt-5 max-w-xl font-serif text-[clamp(38px,10vw,48px)] leading-[1.02] font-normal text-balance md:text-[clamp(44px,4.6vw,76px)]">{text.title}</h1>
         <div className="mt-4 flex flex-col gap-6 md:mt-5 md:items-start">
           <PrimaryCta label={cta} place="hero" tone="dark" className="order-last max-md:h-[52px] max-md:w-full" />
-          <p className="text-[15.5px] leading-relaxed text-ink-black/75">{text.lead}</p>
+          <p className="max-w-md text-[15px] leading-relaxed text-ink-black/70">{text.lead}</p>
         </div>
       </div>
     </section>

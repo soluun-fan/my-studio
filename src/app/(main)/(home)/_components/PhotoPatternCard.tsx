@@ -11,7 +11,7 @@ import PhotoTabs from "./PhotoTabs";
 
 type PhotoPatternCardProps = { text: Dictionary["photo"]; examples: { href: string; label: string }[] };
 
-const FIELD = "w-full rounded-xl border border-line-strong bg-surface px-4 text-[14px] text-ink outline-none placeholder:text-ink-3 focus:border-accent";
+const FIELD = "w-full rounded-none border border-line-strong bg-surface px-4 text-[14px] text-ink outline-none placeholder:text-ink-3 focus:border-accent";
 
 /** Hero card: drop a tee photo or describe it, then open the studio with the drafted pattern. */
 export default function PhotoPatternCard({ text, examples }: PhotoPatternCardProps) {
@@ -26,7 +26,7 @@ export default function PhotoPatternCard({ text, examples }: PhotoPatternCardPro
         event.preventDefault();
         void card.submit();
       }}
-      className="space-y-4 glass rounded-3xl p-4 shadow-float sm:p-5"
+      className="space-y-4 border border-ink-black/15 bg-white p-4 shadow-float sm:p-6"
     >
       <PhotoTabs tab={card.tab} onChange={card.switchTab} text={text.tabs} />
 
@@ -49,7 +49,7 @@ export default function PhotoPatternCard({ text, examples }: PhotoPatternCardPro
       <button
         type="submit"
         disabled={isBusy}
-        className="flex h-13 w-full items-center justify-center gap-2 rounded-full bg-accent text-[16px] font-semibold text-accent-ink shadow-[0_12px_28px_-12px_var(--accent)] transition hover:brightness-110 disabled:opacity-70"
+        className="flex h-13 w-full items-center justify-center gap-2 bg-ink-black text-[12.5px] font-semibold tracking-[0.2em] text-ivory uppercase transition hover:bg-accent disabled:opacity-70"
       >
         {isBusy && <LoaderCircle aria-hidden className="size-5 animate-spin" />}
         {card.status === "reading" ? text.reading : card.status === "opening" ? text.opening : text.submit}
