@@ -1,5 +1,6 @@
 import type { FreePiece } from "@/types/freePiece";
 import type { DraftedPattern, GarmentSpec } from "@/types/pattern";
+import { draftDeelPattern } from "./draftDeelPattern";
 import { draftDressPattern } from "./draftDressPattern";
 import { draftPantsPattern } from "./draftPantsPattern";
 import { draftSkirtPattern } from "./draftSkirtPattern";
@@ -34,6 +35,8 @@ function draftKind(spec: GarmentSpec): DraftedPattern {
       return draftSkirtPattern(spec);
     case "pants":
       return draftPantsPattern(spec);
+    case "deel":
+      return draftDeelPattern(spec);
     default:
       return draftTeePattern(spec);
   }

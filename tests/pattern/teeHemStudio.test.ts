@@ -13,7 +13,7 @@ import type { GarmentSpec, StyleOptions } from "@/types/pattern";
 const seen = <Value>(value: Value) => ({ value, confidence: "high" as const, source: "detected" as const });
 const READING: TeePhotoReading = {
   garment: "tee", fit: seen("regular"), neckline: seen("crew"), skirtShape: seen("straight"), sleeve: seen("short"), bodyLength: seen("regular"),
-  collar: seen("none"), hemShape: seen("straight"), sideSlits: seen("none"), legShape: seen("straight"), lengthClass: seen("medium"), fabric: seen("jersey"), clothKind: seen("knit"), clothWeight: seen("medium"), clothDrape: seen("soft"), clothSheen: seen("matt"), clothStretch: seen("some"), clothSurface: seen("smooth"),
+  collar: seen("none"), deelCollar: seen("stand"), deelSleeveEnd: seen("plain"), deelOpening: seen("right"), hemShape: seen("straight"), sideSlits: seen("none"), legShape: seen("straight"), lengthClass: seen("medium"), fabric: seen("jersey"), clothKind: seen("knit"), clothWeight: seen("medium"), clothDrape: seen("soft"), clothSheen: seen("matt"), clothStretch: seen("some"), clothSurface: seen("smooth"),
   print: seen("plain"), garmentBox: { left: 200, top: 150, right: 800, bottom: 950 }, details: [],
 };
 const styled = (style: Partial<StyleOptions>, kind: GarmentSpec["kind"] = "tee"): GarmentSpec => ({ ...DEFAULT_SPEC, kind, style: { ...DEFAULT_SPEC.style, ...style } });

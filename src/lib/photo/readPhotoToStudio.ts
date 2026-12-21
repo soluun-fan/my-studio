@@ -50,6 +50,6 @@ export async function readPhotoToStudio(picture: Blob, signal: AbortSignal): Pro
   const measures = measured && { ...measured, fit };
   const guides = found && scan && measures ? photoGuides(found, hemY, measures.sleeveAt) : null;
   keepStudioReview(photoReview({ ...reading, garment: kind }, kind, measures, guides));
-  const href = studioSpecHref(spec, readingToLook(reading, colours), isKept, undraftedDetailsOf(kind, reading.details), measures);
+  const href = studioSpecHref(spec, readingToLook(reading, colours), isKept, undraftedDetailsOf(kind, kind === "deel" && reading.deelSleeveEnd.value === "hoof_cuff" ? [...reading.details, "cuffs"] : reading.details), measures);
   return { ok: true, href, isDrafted: reading.garment !== "other" };
 }

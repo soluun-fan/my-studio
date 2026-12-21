@@ -1,3 +1,4 @@
+import { DEEL_DEMO_INPUT } from "@/lib/deel/deelDemoInput";
 import { KIND_PHOTO_LENGTHS_CM } from "@/lib/pattern/kindPhotoLengths";
 import { TEE_PHOTO_LENGTHS_CM } from "@/lib/pattern/teePhotoLengths";
 import type { TeePhotoReading } from "@/types/ai";
@@ -40,13 +41,26 @@ function legStyle(style: StyleOptions, { legShape }: TeePhotoReading): StyleOpti
 /**
  * Applies a photo reading to a spec. A tee takes fit, neckline, its hem style and slits (D-54), a chest pocket (D-55), a named sleeve length and a
  * body length (hip length keeps the spec's own); a dress, skirt or pair of trousers takes its fit and a named length, a dress also its neckline,
- * skirt, sash and sleeves. Chest, waist and hip are
+ * skirt, sash and sleeves; a deel its length, long sleeve and sash. Chest, waist and hip are
  * never touched. A garment the studio cannot draft
  * ("other") opens as the closest tee.
  */
 export function readingToSpec(reading: TeePhotoReading, spec: GarmentSpec): GarmentSpec {
   const kind = reading.garment === "other" ? "tee" : reading.garment;
   const style = { ...spec.style, fit: reading.fit.value };
+
+  // A deel (plan P1): its named length, its long sleeve (centre back to the wrist) and a sash when a belt is seen. Its collar, front
+  // lapping to the right and plain sleeve end are how it is drafted; a collarless deel, a left opening or a hoof cuff are not yet.
+  if (kind === "deel") {
+    const sash = reading.details.includes("belt") ? { hasSash: true } : {};
+    const plain: StyleOptions = { ...style };
+    delete plain.hasSash;
+    return {
+      kind, deel: spec.deel,
+      style: { ...plain, ...sash },
+      measurements: { ...spec.measurements, length: KIND_PHOTO_LENGTHS_CM.deel[reading.lengthClass.value], sleeve: DEEL_DEMO_INPUT.measurements.sleeve },
+    };
+  }
 
   if (kind !== "tee") {
     const length = KIND_PHOTO_LENGTHS_CM[kind][reading.lengthClass.value];

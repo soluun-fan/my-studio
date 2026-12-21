@@ -1,8 +1,8 @@
 import type { UndraftedDetail } from "@/types/ai";
 import type { GarmentKind } from "@/types/pattern";
 
-/** A dress is drafted sleeveless or with set-in sleeves (D-57) and can wear a sash, a tee a collar, a quarter zip, a pocket and a hood (D-58), so none of these is left out of one. */
-const DRAFTED_ON: Partial<Record<GarmentKind, readonly UndraftedDetail[]>> = { dress: ["sleeveless", "belt"], tee: ["collar", "zip", "pockets", "hood"] };
+/** A dress is drafted sleeveless or with set-in sleeves (D-57) and can wear a sash, a tee a collar, a quarter zip, a pocket and a hood (D-58), a deel its collar, wrapped front and sash, so none of these is left out of one. */
+const DRAFTED_ON: Partial<Record<GarmentKind, readonly UndraftedDetail[]>> = { dress: ["sleeveless", "belt"], tee: ["collar", "zip", "pockets", "hood"], deel: ["belt", "collar", "wrap"] };
 /** What a hooded tee still leaves out: the hood takes the place of any collar and zip, and a hoodie's front pocket is not the chest pocket. */
 const LEFT_OUT_BY_HOOD: readonly UndraftedDetail[] = ["zip", "pockets"];
 

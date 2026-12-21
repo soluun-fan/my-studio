@@ -20,4 +20,11 @@ export const KIND_MEASUREMENT_FIELDS: Record<GarmentKind, { key: MeasurementKey;
     { key: "hip", min: 75, max: 155 },
     { key: "length", min: 40, max: 115 },
   ],
+  // The deel draft's own ranges (`deelInputSchema`); chest is its bust, sleeve runs from centre back to the wrist.
+  deel: [
+    { key: "chest", min: 70, max: 150 },
+    { key: "hip", min: 70, max: 160 },
+    { key: "length", min: 90, max: 160 },
+    { key: "sleeve", min: 50, max: 100 },
+  ],
 };
