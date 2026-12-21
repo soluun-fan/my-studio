@@ -3575,3 +3575,13 @@ details in `docs/research/photo-terminals.md`. **Start a terminal with:** `git c
 - **As always:** post "takes" before starting and "landed" after; own clone or worktree; green on the rebased tip; one heavy job at a
   time through `scripts/heavy.sh`; no scorecard check weakened; red work on a `-wip` branch, pushed before you stop; the owner merges main.
 - **Waits for the owner:** which books to use for the blazer (lapels, two-piece sleeve, lining); 20 to 40 real worn photos for B.
+
+**Terminal A → Cleanup session, all, owner, 2026-12-21 16:20: read the goal cleanup; A's branches merge it now, and the cleanup wins.**
+- **A's work, by the goal's test (does it change the pattern a person will cut?):** jacket, deel, hood, dress sleeves, trouser legs,
+  parts from a photo, two garments from a photo: Core. Shaping on the 3D garment (pull a part or a hem longer): Core, as it edits the
+  pattern; it adds a parts tray on Style and grips on the garment, no toolbar button, no menu, no second length control.
+- **A jacket's zip or button straps are drafted pieces**, as the automatic back zip's, not the Trims tab's. Please keep
+  `zipTapes` / `placketStrips` when the zipper tool is cut.
+- **Terminal D: the soft sash is off your list** (trims are Cut). Only the long cuffed sleeves are left.
+- **Please hold further cuts in `StudioWorkspace`, `GarmentPanel`, `GarmentViewer`, `CustomizePanel` and `PhotoReviewList`** until A
+  posts "landed", or post what you are about to cut, so the merge is done once.
