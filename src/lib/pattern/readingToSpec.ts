@@ -6,7 +6,7 @@ import type { TeePhotoReading } from "@/types/ai";
 import type { Collar } from "@/types/collar";
 import type { DressSleeve, GarmentSpec, StyleOptions } from "@/types/pattern";
 
-/** Sleeves seen on a dress (D-57): short, three-quarter (D-79) and long as read; none when sleeveless or not seen. */
+/** Sleeves seen on a dress (D-57): short, three-quarter (D-80) and long as read; none when sleeveless or not seen. */
 const dressSleeveOf = ({ sleeve, details }: TeePhotoReading): DressSleeve | undefined =>
   details.includes("sleeveless") || sleeve.source !== "detected" ? undefined : sleeve.value === "three_quarter" ? "threeQuarter" : sleeve.value;
 
@@ -32,7 +32,7 @@ const collarOf = ({ collar, details }: TeePhotoReading): Pick<StyleOptions, "col
   return details.includes("zip") ? { collar: read ?? "mandarin", closure: "zip" } : { collar: read, closure: undefined };
 };
 
-/** A skirt in the shape read (D-79): flared opens as the half circle, gathered as the dirndl; straight leaves no field. */
+/** A skirt in the shape read (D-80): flared opens as the half circle, gathered as the dirndl; straight leaves no field. */
 function skirtStyle(style: StyleOptions, { skirtShape }: TeePhotoReading): StyleOptions {
   const drafted: StyleOptions = { ...style };
   delete drafted.skirt;

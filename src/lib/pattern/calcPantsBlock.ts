@@ -9,7 +9,7 @@ const LEG_HEM_RATIO: Record<Fit, number> = { slim: 0.23, regular: 0.26, oversize
  * TODO(pattern-maker): our choice, no drafting source.
  */
 const LEG_SHAPE_SCALE: Record<LegShape, number> = { straight: 1, wide: 1.6, tapered: 0.75, flared: 1 };
-/** A flared leg (D-79), ALD p.108 ref. 7 (hipster jeans): shaped in 0.5 at the knee each side, straight on 5 below, 4 flare each side at the hem. */
+/** A flared leg (D-80), ALD p.108 ref. 7 (hipster jeans): shaped in 0.5 at the knee each side, straight on 5 below, 4 flare each side at the hem. */
 const FLARE = { kneeIn: 0.5, below: 5, hem: 4 } as const;
 /** The narrowest half leg opening (cm): 30 cm round, the least a foot passes through in a knit. */
 const LEAST_LEG_HEM_CM = 15;

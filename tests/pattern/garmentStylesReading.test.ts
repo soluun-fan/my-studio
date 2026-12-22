@@ -3,7 +3,7 @@ import { DEFAULT_SPEC } from "@/lib/constants";
 import { readingToSpec } from "@/lib/pattern/readingToSpec";
 import type { TeePhotoReading } from "@/types/ai";
 
-// D-79: a photo's skirt shape opens on a skirt, flares open flared, a three-quarter sleeve stays three-quarter on a dress.
+// D-80: a photo's skirt shape opens on a skirt, flares open flared, a three-quarter sleeve stays three-quarter on a dress.
 const seen = <Value>(value: Value) => ({ value, confidence: "high" as const, source: "detected" as const });
 const READING: TeePhotoReading = {
   garment: "skirt", fit: seen("regular"), neckline: seen("crew"), skirtShape: seen("straight"), sleeveStyle: seen("setIn"), sleeve: seen("short"), bodyLength: seen("regular"),
@@ -11,7 +11,7 @@ const READING: TeePhotoReading = {
   print: seen("plain"), garmentBox: { left: 200, top: 150, right: 800, bottom: 950 }, details: [],
 };
 
-describe("styles read from a photo (D-79)", () => {
+describe("styles read from a photo (D-80)", () => {
   it("a skirt opens flared as the half circle, gathered as the dirndl, straight as drafted", () => {
     expect(readingToSpec({ ...READING, skirtShape: seen("flared") }, DEFAULT_SPEC).style.skirt).toBe("flared");
     expect(readingToSpec({ ...READING, skirtShape: seen("gathered") }, DEFAULT_SPEC).style.skirt).toBe("gathered");

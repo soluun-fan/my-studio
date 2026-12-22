@@ -8,7 +8,7 @@ import { layoutPieces } from "./layoutPieces";
 
 /**
  * Front and back panels and the waistband of an elastic-waist knit skirt. As drafted (no `skirt`, or straight) the fit sets the
- * hem; a half circle, full circle or gathered skirt (D-79) takes the dress's skirt pieces (GEO, skirt-and-dress.md §6–7) cut to
+ * hem; a half circle, full circle or gathered skirt (D-80) takes the dress's skirt pieces (GEO, skirt-and-dress.md §6–7) cut to
  * the band's edge, which must still pass over the hips.
  */
 export function draftSkirtPattern(spec: GarmentSpec): DraftedPattern {

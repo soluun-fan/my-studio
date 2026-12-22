@@ -9,7 +9,7 @@ import type { KheeId } from "@/types/prints";
 
 type EmbroideryPickerProps = { spec: GarmentSpec; setSpec: Dispatch<SetStateAction<GarmentSpec>>; piece: PatternPiece; hex: string };
 
-const KHEE: KheeId[] = ["olzii", "khas", "alkhan", "oroolt", "tumenNaslan"];
+const KHEE: KheeId[] = ["olzii", "khas", "alkhan", "oroolt", "tumenNaslan", "roundel"];
 
 /** Embroider an хээ on the selected piece (D-72), and the piece's embroideries with a way to take one off; each is one undo step. */
 export default function EmbroideryPicker({ spec, setSpec, piece, hex }: EmbroideryPickerProps) {

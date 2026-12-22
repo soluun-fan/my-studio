@@ -4,7 +4,7 @@ import type { PantsBlock } from "./calcPantsBlock";
 const atY = (from: Point, to: Point, y: number): number => from.x + ((to.x - from.x) * (y - from.y)) / (to.y - from.y);
 
 /**
- * A flared leg's side seam and inseam (D-79), ALD p.108 ref. 7 (hipster jeans, `docs/drafting/jeans-block.md`): on the straight
+ * A flared leg's side seam and inseam (D-80), ALD p.108 ref. 7 (hipster jeans, `docs/drafting/jeans-block.md`): on the straight
  * leg, shape in `kneeIn` at the knee on both seams (6, 7), go straight down `below` from there (8, 9) and add `hem` flare each side
  * at the hem, joining 8 and 9 to the new hem points. `side` lists the side seam's points from the waist down before the new hem,
  * `inseam` the inseam's from the hem up (9 then 7) before the crotch.

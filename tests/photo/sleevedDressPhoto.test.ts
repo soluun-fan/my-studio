@@ -63,7 +63,7 @@ describe("a photo of a dress with sleeves (D-57)", () => {
     expect((await opened({ ...READING, neckline: seen("off_shoulder") }, 1.9)).measuredAt).toBeNull();
   });
 
-  it("asks on the review card whether the dress has no, short, three-quarter (D-79) or long sleeves, and applies the answer", () => {
+  it("asks on the review card whether the dress has no, short, three-quarter (D-80) or long sleeves, and applies the answer", () => {
     expect(reviewChoices("sleeve", "dress", "long")).toEqual(["none", "short", "threeQuarter", "long"]);
     expect(reviewChoices("sleeve", "tee", 22)).toBeNull();
     let spec: GarmentSpec = { ...DEFAULT_SPEC, kind: "dress" };

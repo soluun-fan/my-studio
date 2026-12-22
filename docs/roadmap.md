@@ -51,7 +51,7 @@ with a diff preview, eval set and CI gate (≥ 85 % per-field accuracy; ≥ 90 %
 Studio (tee, dress, skirt, trousers): photo → measured spec → pattern + 3D is specified step by step in
 `docs/photo-to-3d.md` (phases P0–P5, owner decisions in its §15).
 
-Studio styles (D-79, 2026-12-23): skirt half/full circle and gathered, flared trouser leg, three-quarter dress sleeve and the
+Studio styles (D-80, 2026-12-23): skirt half/full circle and gathered, flared trouser leg, three-quarter dress sleeve and the
 dress's full circle are done. Next by photo count: pleated skirts (transcribe ALD's pleat pages first), puff/cap dress sleeves
 (ALD p.54), empire waist (ALD p.120 ref. 8), wrap dress/skirt, jeans with fly and pockets (ALD p.107).
 
