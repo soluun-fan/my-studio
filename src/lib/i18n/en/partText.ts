@@ -7,7 +7,7 @@ export const partText = {
   smooth: "Join its panels end to end into a ring with {sa}. Quarter-mark the ring and the edge it goes on, and snip into a curved seam allowance so it lies flat. Edge: {edge}. Sew right sides together with {sa}.",
   inSeam: "It is caught in the same seam as the next step: baste it in place first.",
   finish: "Turn the free edge under twice, narrowly, and stitch it.",
-  // D-71: ornaments, our own workroom steps (no drafting source).
+  // D-73: ornaments, our own workroom steps (no drafting source).
   ornaments: {
     binding: "Trim the allowance off the {edge}: the binding wraps its sewing line. Join the bias strips end to end with narrow seams on the straight grain and press them open. Press the strip in half along its middle dashed line, then its two edges in to the middle. Open one edge, lay it right sides together along the {edge} and stitch {width} cm in; wrap it over the edge to the inside and stitch it down, {width} cm showing on each face. Turn the ends in where it starts and stops.",
     knots: "Fold each bias strip right sides together along its dashed line, stitch 0.5 cm from the fold and turn it through into a tube. Cut {count} lengths of {knot} cm and tie each into a knot button; cut {count} lengths of {loop} cm and fold each into a loop. Mark {count} places down the front opening, {spacing} cm apart from just below the collar to the underarm. Sew each loop into the opening's edge at its mark, before the edge is finished or bound, and each knot button on the inner front opposite it.",

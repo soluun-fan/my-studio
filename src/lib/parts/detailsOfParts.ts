@@ -8,7 +8,7 @@ export function detailsOfParts(parts: readonly AddedPart[] = []): UndraftedDetai
     ...(isFull ? ["ruffles" as const] : []),
     ...(parts.some((part) => part.kind === "edge" && part.on === "sleeveHem") ? ["cuffs" as const] : []),
     ...(parts.some((part) => part.kind === "patch" && !part.look) ? ["pockets" as const] : []),
-    // D-71: a deel's knot buttons are its buttons.
+    // D-73: a deel's knot buttons are its buttons.
     ...(parts.some(({ kind }) => kind === "knots") ? ["buttons" as const] : []),
   ];
 }

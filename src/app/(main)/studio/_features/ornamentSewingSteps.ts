@@ -6,7 +6,7 @@ import type { Dictionary } from "@/types/i18n";
 import type { SewingStep } from "@/types/pattern";
 
 /**
- * The steps for a garment's ornaments that go on once it is sewn (D-71), in the order they are made: knot buttons with their loops
+ * The steps for a garment's ornaments that go on once it is sewn (D-73), in the order they are made: knot buttons with their loops
  * (caught in the opening's edge before it is bound), then each binding, then bows and ribbon ties tacked on last. `pieces`: the
  * drafted pattern's, to read how each is cut; parts the pattern left out get no step.
  */

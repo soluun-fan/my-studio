@@ -30,7 +30,7 @@ export function partSewingSteps(steps: readonly SewingStep[], spec: GarmentSpec,
   };
   const chain = (on: string): SewingStep[] => drafted.filter((part) => part.on === on).flatMap((part) => [stepOf(part, on === "neckline" || on === "armhole" || on === "waist"), ...chain(part.id)]);
   const [prepare, ...rest] = steps;
-  // Ornaments that go on the finished garment (D-71) come last; a garment with no steps of its own (the deel) has only theirs.
+  // Ornaments that go on the finished garment (D-73) come last; a garment with no steps of its own (the deel) has only theirs.
   const last = ornamentSewingSteps(all, pieces, text);
   if (!prepare) return last;
   const patches = drafted.filter(({ kind }) => kind === "patch").map((part) => stepOf(part, false));

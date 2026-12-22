@@ -8,10 +8,10 @@ import { trimRun } from "./trimRun";
 type Sewn = { pieces: GarmentPiece[]; seams: GarmentSeam[] };
 
 /**
- * A binding (D-71) on the 3D garment: along each piece of the edge it wraps, a strip as wide as the binding shows, lying on in the piece's
+ * A binding (D-73) on the 3D garment: along each piece of the edge it wraps, a strip as wide as the binding shows, lying on in the piece's
  * own plane just past its edge and sewn to it, so it reads as the contrast edge and can be cut from another fabric (its pieces carry the
  * part's id). The edge is no longer hemmed. On the real garment the binding covers that width of the edge instead of adding to it: a
- * 3D simplification of at most 3 cm, noted in D-71.
+ * 3D simplification of at most 3 cm, noted in D-73.
  */
 export function sewBindingOn({ pieces, seams }: Sewn, id: AddedPartId, cut: BindingCut): Sewn {
   const added: GarmentPiece[] = [], joined: GarmentSeam[] = [], bound = new Map<string, readonly string[]>();

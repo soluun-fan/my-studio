@@ -34,7 +34,7 @@ export function sewPartsOn(design: GarmentDesign, pattern: DraftedPattern): Garm
   for (const { id, part: cut, look } of pattern.pieces) {
     if (!isAddedPartId(id) || !cut) continue;
     if (cut.kind === "patch") { ({ pieces, seams } = sewPatchOn({ pieces, seams }, id, cut, look === "patch" ? undefined : PATCH_LOOKS.find((one) => one === look))); continue; }
-    // Ornaments (D-71): a binding along an edge, knot buttons down an opening.
+    // Ornaments (D-73): a binding along an edge, knot buttons down an opening.
     if (cut.kind === "binding") { ({ pieces, seams } = sewBindingOn({ pieces, seams }, id, cut)); continue; }
     if (cut.kind === "knots") { ({ pieces, seams } = sewKnotsOn({ pieces, seams }, id, cut)); continue; }
     const isTier = cut.on.startsWith("part-"), own: PartRing[] = [];

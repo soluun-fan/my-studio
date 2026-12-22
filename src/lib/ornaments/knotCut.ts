@@ -3,7 +3,7 @@ import { biasStrips } from "./biasStrips";
 import { ORNAMENT_SIZES } from "./ornamentSizes";
 
 /**
- * How `count` fabric knot buttons and their loops are cut (D-71): one run of bias tubing, sewn, turned, then cut into a knot's and a
+ * How `count` fabric knot buttons and their loops are cut (D-73): one run of bias tubing, sewn, turned, then cut into a knot's and a
  * loop's length for each button. They sit at even spacing down the opening (`opening` cm long), the first and last a little in from its ends.
  */
 export function knotCut({ count }: Pick<KnotPart, "count">, opening: number): KnotCut {

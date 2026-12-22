@@ -25,7 +25,7 @@ export function partShapes(spec: GarmentSpec, pattern: Pick<DraftedPattern, "pie
       continue;
     }
     if (part.kind === "binding" || part.kind === "knots") {
-      // One binding to an edge, one row of knot buttons (D-71).
+      // One binding to an edge, one row of knot buttons (D-73).
       const trim = [...shapes.values()].some((shape) => shape.kind === part.kind && shape.on === part.on) ? undefined : trimShapeOf(spec, part);
       if (trim) shapes.set(part.id, trim);
       continue;

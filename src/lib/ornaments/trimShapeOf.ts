@@ -5,7 +5,7 @@ import { deelTrimLengths } from "./deelTrimLengths";
 import { knotCut } from "./knotCut";
 import { trimEdgesOf } from "./trimEdgesOf";
 
-/** How a binding or a row of knot buttons is cut on this garment (D-71); undefined when the garment has no such edge. */
+/** How a binding or a row of knot buttons is cut on this garment (D-73); undefined when the garment has no such edge. */
 export function trimShapeOf(spec: GarmentSpec, part: BindingPart | KnotPart): BindingCut | KnotCut | undefined {
   if (!trimEdgesOf(spec).includes(part.on)) return undefined;
   const lengths = deelTrimLengths(spec);

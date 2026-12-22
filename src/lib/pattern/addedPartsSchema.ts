@@ -17,7 +17,7 @@ const part: z.ZodType<AddedPart> = z.discriminatedUnion("kind", [
     look: z.enum(KEPT_LOOKS).optional() }),
   z.object({ ...base, kind: z.literal("patch"), on: z.enum(["front", "back"]), at: z.object({ x: share, y: share }), width: within(patch.width), depth: within(patch.depth),
     look: z.enum(PATCH_LOOKS).optional() }),
-  // D-71: a binding round an edge, knot buttons down an opening.
+  // D-73: a binding round an edge, knot buttons down an opening.
   z.object({ ...base, kind: z.literal("binding"), on: z.enum(["opening", "collarEdge", "sleeveHem", "hem"]), width: within(binding.width) }),
   z.object({ ...base, kind: z.literal("knots"), on: z.literal("opening"), count: z.number().int().min(knots.count.min).max(knots.count.max) }),
 ]);

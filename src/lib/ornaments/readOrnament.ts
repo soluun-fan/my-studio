@@ -15,7 +15,7 @@ const HEIGHT: Partial<Record<ReadPart["on"], number>> = { neckline: 0.15, waist:
 const BOX: Record<PatchLook, [number, number]> = { bow: [1, 0.75], ribbonTie: [0.55, 1], circle: [1, 1], diamond: [1, 1.1] };
 
 /**
- * An ornament a photo reader or the describe-it box named (D-71), in words, as a part this garment can take: a binding round a deel edge
+ * An ornament a photo reader or the describe-it box named (D-73), in words, as a part this garment can take: a binding round a deel edge
  * it has, knot buttons down its opening, a bow, ribbon tie or appliqué on the front or back (high up when read at the neckline). Its
  * size comes from our table (`READ_PART_SIZES`). Undefined when the garment has no place for it.
  */

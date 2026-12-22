@@ -2,7 +2,7 @@ import type { AddedPartId, BindingCut, KnotCut, PartLook } from "@/types/addedPa
 import type { PieceDraft } from "@/types/pattern";
 
 /**
- * A bias strip of an ornament as a pattern piece (D-71): `length` × `cut.cutWidth` cm, its cut line its outline (the width already holds
+ * A bias strip of an ornament as a pattern piece (D-73): `length` × `cut.cutWidth` cm, its cut line its outline (the width already holds
  * every turn, so it takes no seam allowance), the straight grain at 45° across it, cut `cut.strips` times. Its fold lines are dashed:
  * a binding's at each quarter of its width, a tube's down its middle.
  */

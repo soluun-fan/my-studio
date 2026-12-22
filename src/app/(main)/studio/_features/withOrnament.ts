@@ -5,7 +5,7 @@ import type { PartRecipe } from "@/types/shaping";
 
 /**
  * The spec with a ready-made binding round the first edge it suits that has none yet, or a row of knot buttons down an opening
- * without (D-71); the same spec when there is no such edge left.
+ * without (D-73); the same spec when there is no such edge left.
  */
 export function withOrnament(spec: GarmentSpec, recipe: PartRecipe & { kind: "binding" | "knots" }, name: string): GarmentSpec {
   const trims = trimEdgesOf(spec), parts = spec.addedParts ?? [];

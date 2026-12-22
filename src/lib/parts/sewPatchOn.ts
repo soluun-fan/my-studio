@@ -5,7 +5,7 @@ import type { GarmentPiece, GarmentSeam } from "@/types/garment";
 
 /**
  * A patch laid over its place on the front or back, one layer out: sewn along its sides and bottom to a mark there, its hemmed top left
- * open, as the chest pocket (`chestPocket`). A shaped one (D-71: an appliqué, a tied bow) is cut to its shape and stitched round.
+ * open, as the chest pocket (`chestPocket`). A shaped one (D-73: an appliqué, a tied bow) is cut to its shape and stitched round.
  */
 export function sewPatchOn({ pieces, seams }: { pieces: GarmentPiece[]; seams: GarmentSeam[] }, id: AddedPartId, place: PatchPlace, look?: PatchLook): { pieces: GarmentPiece[]; seams: GarmentSeam[] } {
   const key = `${place.piece}${place.leg ?? ""}`, base = pieces.find((piece) => piece.key === key);

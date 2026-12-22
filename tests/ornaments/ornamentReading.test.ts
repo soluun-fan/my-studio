@@ -8,7 +8,7 @@ import { ornamentGarment } from "./ornamentGarment";
 type ReadPart = NonNullable<TeePhotoReading["parts"]>[number];
 const read = (name: ReadPart["name"], on: ReadPart["on"], depth: ReadPart["depth"] = "medium"): ReadPart => ({ name, on, depth, gather: "none", flare: "none", tiers: "one" });
 
-describe("ornaments read from words (D-71)", () => {
+describe("ornaments read from words (D-73)", () => {
   it("reads a deel's binding and knot buttons, one to a place", () => {
     const parts = readingToParts([read("binding", "opening", "narrow"), read("binding", "opening"), read("binding", "hem", "deep"), read("knot_buttons", "opening", "deep")], ornamentGarment("deel", []));
     expect(parts).toMatchObject([{ kind: "binding", on: "opening", width: 0.5 }, { kind: "binding", on: "hem", width: 2 }, { kind: "knots", on: "opening", count: 7 }]);

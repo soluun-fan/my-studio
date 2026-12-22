@@ -28,7 +28,7 @@ export function readingToParts(parts: readonly ReadPart[], spec: GarmentSpec): A
   const { depth, patch, gather, flare, tiers } = READ_PART_SIZES;
   for (const part of parts) {
     if (isOrnamentName(part.name)) {
-      // D-71: an ornament once to its place (one binding to an edge, one row of knot buttons).
+      // D-73: an ornament once to its place (one binding to an edge, one row of knot buttons).
       const one = readOrnament(part, spec, id());
       if (one && !made.some((other) => other.kind === one.kind && other.kind !== "patch" && other.on === one.on)) made.push(one);
       continue;

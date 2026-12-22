@@ -18,7 +18,7 @@ const recipe = (id: string) => PART_RECIPES.find((one) => one.id === id)!;
 const DEEL = ornamentGarment("deel", []);
 const designOf = (spec: typeof DEEL) => designGarment(spec, draftPattern(spec), buildMannequin(wearerOf(spec, FORM)));
 
-describe("ornaments on the garment (D-71)", () => {
+describe("ornaments on the garment (D-73)", () => {
   it("offers a deel its binding and knot buttons, a tee its bows and appliqués", () => {
     const ids = (spec: typeof DEEL) => partRecipesFor(spec).filter(({ canAdd }) => canAdd).map(({ recipe: one }) => one.id);
     expect(ids(DEEL)).toEqual(["binding", "knots"]);

@@ -6,7 +6,7 @@ import { garmentCrossings } from "../garment/garmentCrossings";
 import { drapedWithParts } from "../parts/drapedWithParts";
 import { ornamentGarment, type DrawnPart } from "./ornamentGarment";
 
-// As the deel drape tests: the woman's dress form (D-71).
+// As the deel drape tests: the woman's dress form (D-73).
 const FORM: MannequinSettings = { kind: "form", gender: "female", display: "shoulders", pose: "relaxed" };
 const ALL_EDGES: DrawnPart[] = (["opening", "collarEdge", "sleeveHem", "hem"] as const).map((on) => ({ kind: "binding", on, width: 1 }));
 const KNOTS: DrawnPart = { kind: "knots", on: "opening", count: 5 };

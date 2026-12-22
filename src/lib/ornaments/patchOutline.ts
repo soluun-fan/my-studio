@@ -8,7 +8,7 @@ const ROUND = 24;
  * A shaped patch's outline in its box (`width` × `depth`, y down from its top), walked from its top round over its right side: a
  * circle (an ellipse in a box not square), a diamond, a tied bow (two loops either side of a knot, its tails below) or a ribbon tie (a
  * knot and two tails). The first two points are the patch's top, the short stretch left unsewn on the 3D garment as a plain patch's
- * top is; everything else is stitched down. D-71; the shapes are ours.
+ * top is; everything else is stitched down. D-73; the shapes are ours.
  */
 export function patchOutline(look: PatchLook, width: number, depth: number): Point[] {
   const at = (x: number, y: number): Point => ({ x: x * width, y: y * depth });

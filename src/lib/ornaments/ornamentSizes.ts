@@ -1,5 +1,5 @@
 /**
- * The ornaments' sizes (D-71, cm): our own workroom numbers, not from a drafting source. TODO(pattern-maker): every one.
+ * The ornaments' sizes (D-73, cm): our own workroom numbers, not from a drafting source. TODO(pattern-maker): every one.
  * A binding is cut four times as wide as it shows (seam, front, back, turned under); bias strips are cut at most `biasStrip`
  * long (a 45° line across 150 cm cloth gives about 200 cm, less the ends), joined with `join` of cloth per seam, with `ends` to
  * overlap where a binding closes on itself or turns in at an end. Knot buttons are tied from bias tubing `tubeCut` wide: `knot`

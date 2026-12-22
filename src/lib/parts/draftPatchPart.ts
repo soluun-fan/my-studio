@@ -4,7 +4,7 @@ import { patchOutline } from "@/lib/ornaments/patchOutline";
 
 /**
  * A patch as a pattern piece, the size of its place on the garment: its top hemmed and left open, its sides and bottom sewn on flat, as
- * the chest pocket (D-55). A round or diamond appliqué (D-71) is cut to its shape, its allowance turned under and stitched down all round.
+ * the chest pocket (D-55). A round or diamond appliqué (D-73) is cut to its shape, its allowance turned under and stitched down all round.
  */
 export function draftPatchPart({ id, name, look }: Pick<PatchPart, "id" | "name" | "look">, place: PatchPlace): PieceDraft {
   const width = place.right - place.left, depth = place.bottom - place.top;

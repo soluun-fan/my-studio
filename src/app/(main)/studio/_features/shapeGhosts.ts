@@ -49,7 +49,7 @@ export function shapeGhosts(now: GarmentSpec, shown: GarmentSpec, pieces: ShownP
       if (sheet) sheets.push({ key: part.id, id: part.id, sheet });
       continue;
     }
-    // A binding or knot buttons (D-71) change no edge's place: nothing to preview.
+    // A binding or knot buttons (D-73) change no edge's place: nothing to preview.
     if (part.kind !== "edge") continue;
     if (overAll.has(part.on)) overAll.add(part.id);
     if (alongArm.has(part.on)) alongArm.add(part.id);

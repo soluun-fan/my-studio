@@ -5,13 +5,13 @@ import type { ClothPieceId } from "./freePiece";
 export type PartRecipe =
   | { id: PartLook; kind: "edge"; edges: readonly PartEdge[]; shape: Pick<EdgePart, "depth" | "gather" | "flare"> }
   | { id: PartLook; kind: "patch"; shape: Pick<PatchPart, "at" | "width" | "depth">; look?: PatchLook }
-  /** D-71: a binding round the first free edge it suits, knot buttons down the opening. */
+  /** D-73: a binding round the first free edge it suits, knot buttons down the opening. */
   | { id: PartLook; kind: "binding"; edges: readonly TrimEdge[]; shape: Pick<BindingPart, "width"> }
   | { id: PartLook; kind: "knots"; shape: Pick<KnotPart, "count"> };
 
 /** What is being shaped: a generated part, the garment's own length, or its sleeves' length. */
 export type ShapeTarget = { kind: "part"; id: AddedPartId } | { kind: "length" } | { kind: "sleeve" };
-/** The ways a target can be shaped: longer (cm), fuller (a ratio: gathered or flared), for a patch or binding wider (cm), and how many knot buttons (D-71). */
+/** The ways a target can be shaped: longer (cm), fuller (a ratio: gathered or flared), for a patch or binding wider (cm), and how many knot buttons (D-73). */
 export type ShapeKey = "long" | "full" | "wide" | "count";
 export type ShapeRange = { value: number; min: number; max: number; step: number };
 

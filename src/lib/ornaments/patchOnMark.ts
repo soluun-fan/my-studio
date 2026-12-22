@@ -7,7 +7,7 @@ const areaOf = (points: readonly Point[]) => points.reduce((sum, p, k) => { cons
 /**
  * A small piece laid over `base` one layer out, in its frame (m), stitched to a mark of its own shape there all round but its first
  * stretch (`outline[0]` → `outline[1]`, left open as a plain patch's top is, so the mark is an open line): an appliqué, a tied bow, a
- * knot button (D-71). The base comes back with the mark; the seam sews the piece's `sewn` edge to it.
+ * knot button (D-73). The base comes back with the mark; the seam sews the piece's `sewn` edge to it.
  */
 export function patchOnMark(base: GarmentPiece, key: string, pieceId: GarmentPiece["pieceId"], outline: readonly Point[]): { base: GarmentPiece; piece: GarmentPiece; seam: GarmentSeam } {
   const turn = trimRun(base, [base.edges[0].name])!.turn;

@@ -12,7 +12,7 @@ const DEEL_ALL = ornamentGarment("deel", [
 ]);
 const piece = (spec: typeof DEEL_ALL, id: string) => draftPattern(spec).pieces.find((one) => one.id === id)!;
 
-describe("ornaments drafted (D-71)", () => {
+describe("ornaments drafted (D-73)", () => {
   it("cuts a binding as bias strips four times its width, long enough for its edge and each ring's ends", () => {
     const lengths = deelTrimLengths(DEEL_ALL);
     (["part-1", "part-2", "part-3", "part-4"] as const).forEach((id, k) => {

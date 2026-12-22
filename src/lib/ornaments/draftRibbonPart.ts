@@ -3,7 +3,7 @@ import type { PieceDraft } from "@/types/pattern";
 import { ORNAMENT_SIZES } from "./ornamentSizes";
 
 /**
- * The strip a bow or ribbon tie is made from (D-71), as big as it is tied on the garment (`place`): folded in half lengthwise, stitched
+ * The strip a bow or ribbon tie is made from (D-73), as big as it is tied on the garment (`place`): folded in half lengthwise, stitched
  * into a tube, turned and tied. A bow takes its two loops (each the bow's width), two tails (its depth less the ribbon) and the knot;
  * a ribbon tie a knot and two tails. The ribbon is a fifth of the tied depth wide. Straight grain along it. TODO(pattern-maker): sizes.
  */

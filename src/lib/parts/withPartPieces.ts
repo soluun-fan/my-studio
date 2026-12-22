@@ -10,7 +10,7 @@ import { partShapes } from "./partShapes";
 import { draftOrnamentStrip } from "@/lib/ornaments/draftOrnamentStrip";
 import { draftRibbonPart } from "@/lib/ornaments/draftRibbonPart";
 
-/** A part's piece; ornaments' bias strips (D-71) already hold their turns, so take no seam allowance. */
+/** A part's piece; ornaments' bias strips (D-73) already hold their turns, so take no seam allowance. */
 function draftOf(part: AddedPart, shape: PartShape, allowance: number): PatternPiece {
   if (shape.kind === "edge") return finishPiece(draftEdgePart(part, shape, partLookOf(part)), allowance);
   if (shape.kind === "binding" || shape.kind === "knots") return finishPiece(draftOrnamentStrip(part.id, part.name, shape, partLookOf(part)), 0);

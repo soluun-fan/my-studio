@@ -18,7 +18,7 @@ function along(points: readonly Point[], share: number): { at: Point; way: Point
 }
 
 /**
- * Knot buttons with their loops (D-71) on the 3D deel: one small diamond for each, just inside the outer front's opening at its place,
+ * Knot buttons with their loops (D-73) on the 3D deel: one small diamond for each, just inside the outer front's opening at its place,
  * held at its mark like a patch (`patchOnMark`), its points along and across the opening. The outline walks the opening up from C2 to the
  * neck; the places are counted down from the neck.
  */

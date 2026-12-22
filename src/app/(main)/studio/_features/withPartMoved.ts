@@ -4,7 +4,7 @@ import { trimEdgesOf } from "@/lib/ornaments/trimEdgesOf";
 
 /**
  * The spec with one part sewn onto another edge of the garment, or a patch onto its other side; what hangs from the part goes with it.
- * A binding (D-71) moves only to another edge it can wrap; knot buttons stay down the opening.
+ * A binding (D-73) moves only to another edge it can wrap; knot buttons stay down the opening.
  */
 export function withPartMoved(spec: GarmentSpec, id: AddedPartId, to: PartPlace): GarmentSpec {
   return { ...spec, addedParts: spec.addedParts?.map((part) => {

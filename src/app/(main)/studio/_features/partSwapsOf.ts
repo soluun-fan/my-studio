@@ -6,7 +6,7 @@ import { PART_RECIPES } from "./partRecipes";
 /** The other ready-made parts that can take this one's place, on the edge it is on (a tier counts as on the edge its chain starts from), or where a patch lies. */
 export function partSwapsOf(spec: GarmentSpec, id: AddedPartId): PartRecipe[] {
   const parts = spec.addedParts ?? [], part = parts.find((one) => one.id === id);
-  // A patch becomes another patch look where it lies (D-71: a bow, a ribbon tie, an appliqué, a plain patch).
+  // A patch becomes another patch look where it lies (D-73: a bow, a ribbon tie, an appliqué, a plain patch).
   if (part?.kind === "patch") return PART_RECIPES.filter((recipe) => recipe.kind === "patch" && recipe.look !== part.look);
   if (part?.kind !== "edge") return [];
   let edge: EdgePart["on"] = part.on;

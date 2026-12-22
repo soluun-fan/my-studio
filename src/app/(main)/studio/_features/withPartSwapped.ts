@@ -8,7 +8,7 @@ export function withPartSwapped(spec: GarmentSpec, id: AddedPartId, recipe: Part
   const look = KEPT_LOOKS.find((kept) => kept === recipe.id);
   return { ...spec, addedParts: spec.addedParts?.map((part) => {
     if (part.id === id && part.kind === "patch" && recipe.kind === "patch") {
-      // A patch keeps its place and size; only what it is changes (D-71).
+      // A patch keeps its place and size; only what it is changes (D-73).
       const swapped = { ...part, name, look: recipe.look };
       if (!recipe.look) delete swapped.look;
       return swapped;

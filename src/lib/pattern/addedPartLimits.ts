@@ -19,7 +19,7 @@ export const ADDED_PART_LIMITS = {
     hem: { depth: { min: 2, max: 60 }, gather: { min: 1, max: 3 }, flare: { min: 1, max: 3 } },
   },
   patch: { width: { min: 3, max: 40 }, depth: { min: 3, max: 40 } },
-  /** D-71: how much of a binding shows on each face (cm), and how many knot buttons go down an opening. */
+  /** D-73: how much of a binding shows on each face (cm), and how many knot buttons go down an opening. */
   binding: { width: { min: 0.5, max: 3 } },
   knots: { count: { min: 1, max: 9 } },
 } as const;

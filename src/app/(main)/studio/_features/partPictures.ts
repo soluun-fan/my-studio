@@ -18,7 +18,7 @@ export const PART_PICTURES: Record<PartLook, { garment: string; part: string; li
   flutterSleeve: { garment: "M16 6Q24 11 32 6L33 12Q34 18 37 20V44H11V20Q14 18 15 12Z", part: "M33 10Q38 12 37 20L45 28Q41 32 37 28Q34 32 31 27ZM15 10Q10 12 11 20L3 28Q7 32 11 28Q14 32 17 27Z", lines: "M36 16L41 29M12 16L7 29" },
   capSleeve: { garment: "M16 6Q24 11 32 6L33 12Q34 18 37 20V44H11V20Q14 18 15 12Z", part: "M32 7Q39 9 40 18L36 21Q35 15 32 13ZM16 7Q9 9 8 18L12 21Q13 15 16 13Z", lines: "M36 11L38 19M12 11L10 19" },
   patch: { garment: "M15 5Q24 11 33 5L43 13L38 20L35 18V44H13V18L10 20L5 13Z", part: "M18 20H30V33L24 37L18 33Z", lines: "M20 22.5H28" },
-  // D-71: ornaments. A deel's binding along its opening and hem, its knot buttons; a bow, a ribbon tie and appliqués on a top.
+  // D-73: ornaments. A deel's binding along its opening and hem, its knot buttons; a bow, a ribbon tie and appliqués on a top.
   binding: { garment: "M13 7L20 4Q24 8 28 4L35 7L40 44H8Z", part: "M20 4Q24 8 28 4L28.6 6Q24 10.5 19.4 6ZM23 8.6Q28 17 37.6 19.4L37.8 22Q27 19.8 21 9.4ZM8 41H40L40.4 45H7.6Z", lines: "" },
   knots: { garment: "M13 7L20 4Q24 8 28 4L35 7L40 44H8Z", part: "M24.0 12a1.5 1.5 0 1 0 3.0 0a1.5 1.5 0 1 0 -3.0 0M28.5 16.5a1.5 1.5 0 1 0 3.0 0a1.5 1.5 0 1 0 -3.0 0M33.5 19.5a1.5 1.5 0 1 0 3.0 0a1.5 1.5 0 1 0 -3.0 0", lines: "M24 9Q28 17 37 20" },
   bow: { garment: "M15 5Q24 11 33 5L43 13L38 20L35 18V44H13V18L10 20L5 13Z", part: "M24 15L15 10L15 20ZM24 15L33 10L33 20ZM23 16L19 25L21 25.6L24 17ZM25 16L29 25L27 25.6L24 17Z", lines: "M22.5 15a1.5 1.5 0 1 0 3.0 0a1.5 1.5 0 1 0 -3.0 0" },
