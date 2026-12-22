@@ -15,6 +15,8 @@ export type PieceGraphic = {
   width: number;
   aspect: number;
   angle: number;
+  /** An embroidery mark of an хээ (D-72): drawn from its construction, its outline marked on the pattern for the embroiderer. */
+  motif?: { khee: import("./prints").KheeId };
 };
 
 /** What a drag on the sheet can change. */

@@ -14,6 +14,7 @@ const graphic = z.object({
   width: z.number().min(GRAPHIC.smallestCm).max(GRAPHIC.widestCm),
   aspect: z.number().min(0.01).max(100),
   angle: z.number().min(-360).max(360),
+  motif: z.object({ khee: z.enum(["olzii", "khas", "alkhan", "oroolt", "tumenNaslan"]) }).optional().catch(undefined),
 });
 
 /** A design's graphics (F4), checked wherever a saved design comes in: ids unique, a few at most. */
