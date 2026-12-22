@@ -2,6 +2,7 @@ import { fillTemplate } from "@/lib/i18n/fillTemplate";
 import { garmentKind } from "@/lib/pattern/garmentKind";
 import { isCuffed } from "@/lib/pattern/isCuffed";
 import { sleeveStyleOf } from "@/lib/pattern/sleeveStyleOf";
+import { deelSewingSteps } from "./deelSewingSteps";
 import { dressSewingSteps } from "./dressSewingSteps";
 import { jacketSewingSteps } from "./jacketSewingSteps";
 import { skirtSewingSteps } from "./skirtSewingSteps";
@@ -22,9 +23,8 @@ export function buildSewingSteps(spec: GarmentSpec, text: Dictionary["sewing"], 
     const own = dressSewingSteps(spec, text);
     return withParts(own, { neckline: style.neckline === "offShoulder" ? topBand : neckband, armhole: armholes, waist, hem: own.at(-1) ?? hem, sleeveHem: style.dressSleeve && style.dressSleeve !== "short" ? sleeveHemLong : sleeveHemShort });
   }
-  // The deel's source has no sewing order (docs/drafting/deel.md §3): no steps rather than made-up ones.
-  // Its ornaments (D-73) and its бүс (D-91) have steps of their own, ours, not the source's.
-  if (kind === "deel") return withParts(style.hasSash ? [text.deelSash] : [], {});
+  // The deel's order is DT11 p.112's (D-94); its ornaments (D-73) come after it and its бүс (D-91) last of its own.
+  if (kind === "deel") return withParts(deelSewingSteps(spec, text), {});
   if (kind === "jacket") return (style.jacketCut === "blazer" ? text.blazerSteps : jacketSewingSteps(style, text)).map(withSa);
   // The waistband's own step is the third or fourth; the hem's the last.
   if (kind !== "tee") {

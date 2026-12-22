@@ -1,5 +1,6 @@
 import type { Dictionary } from "@/types/i18n";
 import { blazerStepsText } from "./blazerStepsText";
+import { deelStepsText } from "./deelStepsText";
 import { jacketStepsText } from "./jacketStepsText";
 import { partText } from "./partText";
 import { kindStepsText } from "./kindStepsText";
@@ -131,6 +132,7 @@ export const sewingText: Dictionary["sewing"] = {
   },
   jacketSteps: jacketStepsText,
   blazerSteps: blazerStepsText,
+  deelSteps: deelStepsText,
   kindSteps: kindStepsText,
   skirtShapeSteps: skirtShapeStepsText,
   parts: partText,

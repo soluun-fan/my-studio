@@ -80,6 +80,7 @@ Waist and hip lines (guides only), the hip check (block ≥ hip ÷ 4 + 1 cm at t
 - **Knot buttons, DT11 p.112 Fig. 2.1.27 Б:** drawn (not measured): two on the энгэр by the collar, one at the underarm end of the
   энгэр, two down the side seam about the waist. Uran's marks (D-74) follow that layout.
 - DT11 p.101–107 «дан дээл» is drafted from the shoulder-seamed bodice block («мөртэй хувцасны суурь үлгэр»): another garment.
+- **Sewing order, DT11 p.110–112 and DT9 p.26–31:** transcribed in `deel-sewing.md`, built as the studio's steps (D-94).
 - DT11 p.112 Fig. 2.1.25 lists a deel cut in eleven pieces (back 2, sleeves 2, separate энгэр pieces): another cutting method.
 
 The infant баривч (DT9 p.22, p.30) is a fixed cm pattern, not this block. The Aldrich books in the folder (women's 5th ed.,
