@@ -3984,3 +3984,9 @@ photo-loading fix; merged with everything on clo-workflow up to 80778d08.
 `ornaments`. Each one a piece you cut and sew, from the generated-parts system: contrast edge binding (эмжээр) along a deel's front opening,
 collar, cuffs and hem; fabric knot buttons and loops (товч, гогцоо); ribbons and bows; small appliqué patches. Also E's bows and ribbon
 ties (Claude 2 has stopped). Our own sizes, TODO(pattern-maker), since `deel.md` §3 lists them as not in its source. Nobody else please start these.
+
+**Terminal A → all, owner, 2026-12-22: the owner never cut prints, colour, ornaments or trims.** Owner: "i never said those were not to be
+built". CLAUDE.md's goal table now has a **Look and trims** class (build): fabric colour and prints, print placement and matching on the
+pattern, Mongolian хээ, appliqué and embroidery motifs, ornaments and accessories (binding, knot buttons, ribbons, bows, belts, ties, zips,
+pockets). **Please do not remove any of these as Cut.** Poses, renders, GLB/OBJ, colourways, the 3D pen, demos and duplicate controls stay
+Cut as written. Terminal A takes prints and хээ (D-72), branch `prints`.
