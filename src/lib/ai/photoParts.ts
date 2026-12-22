@@ -81,8 +81,8 @@ export const PHOTO_PARTS: PhotoPart[] = [
     { value: "none", look: "no collar: the neck edge is only bound" },
   ] },
   { field: "deelSleeveEnd", about: "Deels only: how the sleeves end.", otherwise: "plain", choices: [
-    { value: "plain", look: "the sleeve ends straight at or past the wrist" },
-    { value: "hoof_cuff", look: "a curved cuff (тұруу) flaring over the back of the hand like a hoof" },
+    { value: "plain", look: "the sleeve ends in a straight edge all round, even with a contrast band, binding, trim or a turned-back cuff on it, and even when it is long or wide" },
+    { value: "hoof_cuff", look: "the edge itself is shaped: longer over the back of the hand than on the palm side, curving up into a rounded tongue or point like a horse's hoof (туурай ханцуй). Answer it only when you can see that shape" },
   ] },
   { field: "deelOpening", about: "Deels only: where the front flap ends, seen as the wearer.", otherwise: "right", choices: [
     { value: "right", look: "the outer front laps across to the wearer's right side and fastens under the right arm" },
@@ -135,7 +135,7 @@ export const PHOTO_PARTS: PhotoPart[] = [
     { value: "crepe", look: "a fine pebbly, grainy crinkle: georgette, crepe" },
     { value: "open", look: "holes you can see through: mesh, net, lace" },
   ] },
-  { field: "print", about: "A logo or graphic on the chest alone is \"plain\".", choices: [
+  { field: "print", about: "Only a pattern repeated over the whole cloth counts. A logo, graphic, badge or embroidered panel in one place, a border or trim along the edges, and the weave's own texture (tweed, bouclé, a sheen) are all \"plain\".", choices: [
     { value: "plain", look: "one colour" },
     { value: "stripes", look: "bold stripes" },
     { value: "pinstripe", look: "fine stripes" },
