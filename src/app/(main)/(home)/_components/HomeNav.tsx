@@ -9,7 +9,6 @@ type HomeNavProps = { text: Dictionary["home"]["nav"]; locale: Locale; signIn: s
 
 export default function HomeNav({ text, locale, signIn }: HomeNavProps) {
   const links = [
-    { href: "#showcase", label: text.showcase },
     { href: "#how", label: text.how },
     { href: "#models", label: text.models },
   ];

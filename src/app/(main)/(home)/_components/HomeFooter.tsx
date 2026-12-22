@@ -20,7 +20,6 @@ export default function HomeFooter({ text }: { text: Dictionary["home"]["footer"
     {
       title: text.learnTitle,
       links: [
-        { href: "#showcase", label: text.showcase },
         { href: "#how", label: text.how },
       ],
     },

@@ -9,7 +9,6 @@ import HomeNav from "./_components/HomeNav";
 import HowItWorks from "./_components/HowItWorks";
 import LandingHero from "./_components/LandingHero";
 import ModelGrid from "./_components/ModelGrid";
-import ShowcaseSection from "./_components/ShowcaseSection";
 import DressWaitlist from "./_components/DressWaitlist";
 import HomeFaq from "./_components/HomeFaq";
 import HomeTracking from "./_components/HomeTracking";
@@ -46,7 +45,6 @@ export default async function HomePage() {
         <ModelGrid text={t.home.models} studioText={t.studio} />
         <HowItWorks text={t.home.how} cta={t.home.primaryCta} photoText={t.photo} presetText={t.studio.presets} patternText={t.pattern} />
         <UranMadeGallery text={t.home.made} />
-        <ShowcaseSection text={t.home.landing.showcase} />
         <HomeCta text={t.home.cta} cta={t.home.primaryCta} />
         <DressWaitlist text={t.home.waitlist} />
         <HomeFaq text={t.home.faq} />

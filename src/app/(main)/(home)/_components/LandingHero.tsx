@@ -52,7 +52,7 @@ export default function LandingHero({ text, cta }: LandingHeroProps) {
           </p>
           <div className="hero-rise mt-9 flex flex-wrap items-center gap-x-6 gap-y-3 max-md:mt-6" style={at(1150)}>
             <PrimaryCta label={cta} place="hero" className="h-14 px-8 text-[15px] shadow-[0_18px_50px_-14px_rgba(247,245,240,0.45)] max-md:h-[52px] max-md:w-full" />
-            <a href="#showcase" className="group flex min-h-11 items-center gap-3 text-[14px] font-medium text-white/80 transition hover:text-white max-md:hidden">
+            <a href="#models" className="group flex min-h-11 items-center gap-3 text-[14px] font-medium text-white/80 transition hover:text-white max-md:hidden">
               <span className="flex size-10 items-center justify-center rounded-full border border-white/25 transition group-hover:border-white group-hover:bg-white/10">
                 <Play className="size-3.5 fill-current" aria-hidden />
               </span>
