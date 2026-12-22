@@ -5,6 +5,7 @@ import { detailsOfParts } from "@/lib/parts/detailsOfParts";
 import { readPartsReview } from "@/lib/parts/readPartsReview";
 import { withReadParts } from "@/lib/parts/withReadParts";
 import { garmentKind } from "@/lib/pattern/garmentKind";
+import { withPlacedMotif } from "@/lib/prints/withPlacedMotif";
 import { readingToSpec } from "@/lib/pattern/readingToSpec";
 import { studioSpecHref } from "@/lib/pattern/studioSpecHref";
 import { undraftedDetailsOf } from "@/lib/pattern/undraftedDetailsOf";
@@ -13,10 +14,12 @@ import { detectPose } from "./detectPose";
 import { fitFromWidth } from "./fitFromWidth";
 import { kindFromPhoto } from "./kindFromPhoto";
 import { hemOfReading } from "./hemOfReading";
+import { keepStudioCrops } from "./keepStudioCrops";
 import { keepStudioPhoto } from "./keepStudioPhoto";
 import { keepStudioReview } from "./keepStudioReview";
 import { loadClothesSegmenter } from "./loadClothesSegmenter";
 import { photoColours } from "./photoColours";
+import { photoCrops } from "./photoCrops";
 import { photoGuides } from "./photoGuides";
 import { photoMeasures } from "./photoMeasures";
 import { photoReview } from "./photoReview";
@@ -78,7 +81,12 @@ async function readPicture(picture: Blob, signal: AbortSignal): Promise<PhotoToS
   const guides = found && scan && measures ? photoGuides(found, hemY, measures.sleeveAt) : null;
   if (signal.aborted) return { ok: false, code: "cancelled" };
   // The server read the photo twice: a choice the two readings disagree on is asked in the studio, not guessed (`splitReview`).
-  const look = readingToLook(reading, colours), other = second && { ...second, garment: reading.garment };
+  const read3d = readingToLook(reading, colours), placed = reading.placedMotif?.value ?? "none";
+  // A tile of the printed cloth and a badge cut from the photo itself, and a placed ornament's colour (D-79); "photo" needs its tile.
+  const cut = found ? await photoCrops(picture, found.pose, { placed, wantsTile: read3d.print !== "plain", hemY }) : { crops: {}, motifHex: null };
+  keepStudioCrops(cut.crops);
+  const placedSpec = withPlacedMotif(spec, placed, cut.motifHex ?? read3d.printHex);
+  const look = read3d.print === "photo" && !cut.crops.tile ? { ...read3d, print: "meander" as const } : read3d, other = second && { ...second, garment: reading.garment };
   const split = other && { spec: withPhotoTrims(readingToSpec({ ...other, garment: kind }, DEFAULT_SPEC), other, scan || null), look: readingToLook(other, colours) };
   // An edging the reader saw but whose colour the pixels could not find opens in the deel's own colour: it is asked about.
   const isTrimUnseen = reading.trimColour.value === "contrast" && !spec.prints?.pieces?.deelCollarEdging;
@@ -92,6 +100,6 @@ async function readPicture(picture: Blob, signal: AbortSignal): Promise<PhotoToS
   keepStudioReview({ ...withLowerReview(splitReview(photoReview(reviewed, kind, measures, guides), { spec, look }, split), lower, reading), ...readPartsReview(reading.parts ?? [], spec.addedParts ?? []) });
   // A deel's cuffs seen in another colour are made (its sleeve facings turned out); a hoof cuff stays named as before.
   const details = kind === "deel" && cuffDye ? reading.details.filter((detail) => detail !== "cuffs") : reading.details;
-  const href = withLowerHref(studioSpecHref(spec, look, isKept, undraftedDetailsOf(kind, kind === "deel" && reading.deelSleeveEnd.value === "hoof_cuff" ? [...details, "cuffs"] : details, detailsOfParts(spec.addedParts)), measures), lower);
+  const href = withLowerHref(studioSpecHref(placedSpec, look, isKept, undraftedDetailsOf(kind, kind === "deel" && reading.deelSleeveEnd.value === "hoof_cuff" ? [...details, "cuffs"] : details, detailsOfParts(spec.addedParts)), measures), lower);
   return { ok: true, href, isDrafted: reading.garment !== "other" };
 }

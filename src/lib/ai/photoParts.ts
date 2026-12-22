@@ -1,5 +1,6 @@
 import type { PhotoPart } from "@/types/photoParts";
 import { CLOTH_PHOTO_PARTS } from "./clothPhotoParts";
+import { PRINT_PHOTO_PARTS } from "./printPhotoParts";
 import { TRIM_PHOTO_PARTS } from "./trimPhotoParts";
 import { LOWER_PHOTO_PARTS } from "./lowerPhotoParts";
 
@@ -121,14 +122,5 @@ export const PHOTO_PARTS: PhotoPart[] = [
   ] },
   ...CLOTH_PHOTO_PARTS,
   ...LOWER_PHOTO_PARTS,
-  { field: "print", about: "Only a pattern repeated over the whole cloth counts. A logo, graphic, badge or embroidered panel in one place, a border or trim along the edges, and the weave's own plain texture (tweed, bouclé, an even sheen) are all \"plain\". Figures (flowers, clouds, medallions) woven in the cloth's own colour and seen only where the sheen changes are \"brocade\", never a printed pattern.", choices: [
-    { value: "plain", look: "one colour" },
-    { value: "stripes", look: "bold stripes" },
-    { value: "pinstripe", look: "fine stripes" },
-    { value: "gingham", look: "small even checks" },
-    { value: "tartan", look: "plaid" },
-    { value: "dots", look: "dots" },
-    { value: "brocade", look: "tone-on-tone: a pattern woven into the cloth in the same or nearly the same colour as the ground, seen by its sheen rather than by a second colour: brocade, jacquard, damask, Mongolian торго with woven flowers, clouds, ölzii knots or round medallions. Very common on festive deels" },
-    { value: "meander", look: "any other all-over pattern in a clearly different second colour, printed florals included; never a figure in the ground's own colour" },
-  ] },
+  ...PRINT_PHOTO_PARTS,
 ];

@@ -58,7 +58,7 @@ export type PhotoShare = { x: number; y: number };
 export type PhotoGuides = { ladder: Ladder; arm: PhotoShare[]; hemY: number | null; sleeveAt: number | null };
 
 /** What the studio's photo review lists: the style and length choices a photo reading made. */
-export type ReviewField = "fit" | "neckline" | "skirt" | "sleeve" | "length" | "fabric" | "print" | "belt" | "trim" | "buttons" | "cuff" | "trimWidth" | "sashPattern" | "beltKind" | "lower";
+export type ReviewField = "fit" | "neckline" | "skirt" | "sleeve" | "length" | "fabric" | "print" | "belt" | "trim" | "buttons" | "cuff" | "trimWidth" | "sashPattern" | "beltKind" | "lower" | "motif";
 /** Where a choice came from: measured on the body in the photo, seen by the AI, estimated from the garment type, guessed (not visible), or split (two readings disagreed). */
 export type ReviewNote = "measured" | "detected" | "estimated" | "guessed" | "split";
 /** `other`: what the second reading chose where the two disagreed, asked as "this or that?" (`photoDoubts`). */

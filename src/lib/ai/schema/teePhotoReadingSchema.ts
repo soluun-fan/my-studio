@@ -6,6 +6,7 @@ import { SLEEVE_STYLES } from "@/lib/pattern/sleeveStyles";
 import { UNDRAFTED_DETAILS } from "../undraftedDetails";
 import { addedPartsReadingSchema } from "./addedPartsReadingSchema";
 import { readingField } from "./readingField";
+import type { PlacedMotif } from "@/types/prints";
 
 /** Thousandths of the photo's width or height: Qwen-VL's own grid for locating things, which it also used when asked for percent (2026-12-11). */
 const share = z.number().min(0).max(1000);
@@ -59,6 +60,8 @@ export const teePhotoReadingSchema = z.object({
   lowerGarment: readingField(z.enum(["none", "jeans", "trousers", "shorts", "skirt"])).catch(NOT_SEEN),
   lowerFit: readingField(z.enum(["slim", "regular", "wide"])).catch({ value: "regular", confidence: "low", source: "guessed" }),
   lowerLength: readingField(z.enum(["short", "medium", "long"])).catch({ value: "long", confidence: "low", source: "guessed" }),
+  /** One ornament placed on the garment (D-79); left out (an older reader, or one that did not answer it) reads as none. */
+  placedMotif: readingField(z.enum(["none", "chest_roundel", "back_roundel", "hem_border", "sleeve_bands", "badge"] as const satisfies readonly PlacedMotif[])).optional().catch(undefined),
   /** Where the garment lies in the photo, in thousandths of its width (left, right) and height (top, bottom). */
   garmentBox: z.object({ left: share, top: share, right: share, bottom: share }),
   /** Seen but not drafted (a hood, pockets): only named in the studio, never drafted or guessed at. */

@@ -9,7 +9,7 @@ export type FabricId =
 export type FabricConstruction = "knit" | "woven" | "net" | "nonwoven";
 
 /** A cloth's pattern in its second colour. "brocade" is woven tone-on-tone (торго with flowers), seen by its sheen; "meander" is the Mongolian alkhan khee (hammer ornament); the last four are хээ too (D-72). */
-export type FabricPrint = "plain" | "stripes" | "pinstripe" | "gingham" | "tartan" | "dots" | "brocade" | "meander" | "olzii" | "khas" | "oroolt" | "tumenNaslan";
+export type FabricPrint = "plain" | "stripes" | "pinstripe" | "gingham" | "tartan" | "dots" | "brocade" | "floral" | "paisley" | "roundel" | "cloud" | "photo" | "meander" | "olzii" | "khas" | "oroolt" | "tumenNaslan";
 
 /** A cloth's colours: its dye, its pattern and the pattern's colour (#rrggbb). */
 export type FabricDye = { hex: string; print: FabricPrint; printHex: string };

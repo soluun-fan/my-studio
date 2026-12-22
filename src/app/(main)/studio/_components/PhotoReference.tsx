@@ -12,6 +12,7 @@ import { applyDraggedLength } from "../_features/applyDraggedLength";
 import { photoLeftOut } from "../_features/photoLeftOut";
 import { usePhotoParts } from "../_features/usePhotoParts";
 import { useShape } from "../_features/useShape";
+import { placedMotifOf } from "@/lib/prints/placedMotifOf";
 import { photoChoice } from "../_features/photoChoice";
 import { sashChoiceOf } from "../_features/sashChoiceOf";
 import { useStudioReview } from "../_features/useStudioReview";
@@ -41,7 +42,7 @@ export default function PhotoReference({ photo, details, look: { spec, fabric, p
   const current = { fit: spec.style.fit, neckline: spec.style.neckline, skirt: spec.style.skirt ?? "straight", sleeve: garmentKind(spec) === "dress" ? (spec.style.dressSleeve ?? "none") : spec.measurements.sleeve, length: spec.measurements.length, fabric, print, belt: sashChoiceOf(spec.style),
     trim: spec.prints?.pieces?.deelCollarEdging ? "contrast" : "none", buttons: spec.style.deelButtons ?? "knots",
     cuff: spec.prints?.pieces?.deelSleeveFacing || spec.prints?.pieces?.deelCuff ? "contrast" : "plain",
-    trimWidth: spec.style.deelTrimWidth ?? "line", beltKind: spec.style.beltKind ?? "sash", sashPattern: sashPatternOf(spec), lower: review?.lower ?? "none" };
+    trimWidth: spec.style.deelTrimWidth ?? "line", beltKind: spec.style.beltKind ?? "sash", sashPattern: sashPatternOf(spec), lower: review?.lower ?? "none", motif: placedMotifOf(spec.prints) };
 
   const folded = (
     <button

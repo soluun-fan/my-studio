@@ -35,7 +35,7 @@ export const photoText = {
     /** The fabrics the card offers, named by how they feel. */
     feels: { jersey: "Stretchy knit", poplin: "Crisp cotton", denim: "Denim", chiffon: "Soft and flowy", wool: "Thick wool" },
     /** The prints a cloth can be read in (`FABRIC_PRINTS`). */
-    prints: { plain: "Plain", stripes: "Stripes", pinstripe: "Pinstripe", gingham: "Gingham", tartan: "Tartan", dots: "Dots", brocade: "Brocade", meander: "Meander" },
+    prints: { plain: "Plain", stripes: "Stripes", pinstripe: "Pinstripe", gingham: "Gingham", tartan: "Tartan", dots: "Dots", brocade: "Brocade", floral: "Florals", paisley: "Paisley", roundel: "Roundels", cloud: "Cloud scrolls", photo: "From the photo", meander: "Geometric" },
     parts: "Parts found",
     partsHint: "Tap one to pull it into shape on the 3D garment.",
     toCheck: "{count} to check",
@@ -47,6 +47,7 @@ export const photoText = {
       trim: "Is the edging round the collar and hem another colour?", buttons: "Does it fasten with knot buttons?", cuff: "Are the sleeve ends finished in a cuff of another colour?",
       trimWidth: "How wide is the edging?", sashPattern: "What is on the sash?", beltKind: "What is worn at the waist?",
       lower: "Is this what is worn below it? Change it with Underneath on the 3D window.",
+      motif: "Is there one ornament placed on it?",
     },
     /** Two readings of the photo disagreed: the two answers, and "not sure", which keeps the first. */
     eitherOr: "We can’t tell from the photo. Is it {a} or {b}?",
@@ -57,12 +58,13 @@ export const photoText = {
     noPerson: "Nobody is wearing it, so lengths are estimated",
     poorPose: "Stand straight, facing the camera, for measured lengths",
     confidence: { high: "Sure", medium: "Fairly sure", low: "Not sure" },
-    fields: { fit: "Fit", neckline: "Neckline", skirt: "Skirt", sleeve: "Sleeve", length: "Length", fabric: "Fabric", print: "Print", belt: "Belt", trim: "Edging", buttons: "Buttons", cuff: "Cuffs", trimWidth: "Edging width", sashPattern: "Sash", beltKind: "Belt kind", lower: "Bottoms" },
+    fields: { fit: "Fit", neckline: "Neckline", skirt: "Skirt", sleeve: "Sleeve", length: "Length", fabric: "Fabric", print: "Print", belt: "Belt", trim: "Edging", buttons: "Buttons", cuff: "Cuffs", trimWidth: "Edging width", sashPattern: "Sash", beltKind: "Belt kind", lower: "Bottoms", motif: "Ornament" },
     /** A deel's edging and knot buttons as the review names them. */
     trims: { none: "Same colour", contrast: "Another colour" },
     knots: { knots: "Knot buttons", none: "None" },
     cuffs: { plain: "Same colour", contrast: "Another colour" },
     trimWidths: { line: "Thin line", band: "Wide band", double: "Two lines" },
+    motifs: { none: "None", chest_roundel: "Roundel on the chest", back_roundel: "Roundel on the back", hem_border: "Border along the hem", sleeve_bands: "Bands on the sleeves", badge: "Badge from the photo" },
     beltKinds: { sash: "Tied sash", leather: "Leather, buckle", cord: "Cord, tassels", corset: "Corset belt" },
     sashPatterns: { plain: "Plain", brocade: "Brocade", embroidered: "Embroidered", striped: "Striped" },
     /** What a photo showed worn below the top, put on under it in 3D (changed with the 3D Underneath picker). */

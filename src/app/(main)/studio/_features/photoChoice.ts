@@ -6,6 +6,8 @@ import type { DressSkirt, DressSleeve, Fit, Neckline } from "@/types/style";
 import type { SashChoice } from "./sashChoices";
 import { withSashLook } from "@/lib/pattern/withSashLook";
 import { withTrimDyes } from "@/lib/pattern/withTrimDyes";
+import { withChosenMotif } from "@/lib/prints/withChosenMotif";
+import type { PlacedMotif } from "@/types/prints";
 import type { BeltKind, SashPattern } from "@/types/style";
 import { contrastingHex } from "./contrastingHex";
 import { sashStyleOf } from "./sashStyleOf";
@@ -25,6 +27,7 @@ export function photoChoice({ setSpec, setMaterial, changeDye, dyeHex }: PhotoCh
     if (field === "print") return changeDye({ print: value as FabricPrint });
     if (field === "trim") return setSpec((spec) => withTrimDyes(spec, { trimHex: value === "contrast" ? (spec.prints?.pieces?.deelCollarEdging?.hex ?? contrastingHex(dyeHex)) : null }));
     if (field === "cuff") return setSpec((spec) => withTrimDyes(spec, { cuffHex: value === "contrast" ? (spec.prints?.pieces?.deelSleeveFacing?.hex ?? spec.prints?.pieces?.deelCuff?.hex ?? contrastingHex(dyeHex)) : null }));
+    if (field === "motif") return setSpec((spec) => withChosenMotif(spec, value as PlacedMotif));
     if (field === "buttons") return setSpec((spec) => ({ ...spec, style: { ...spec.style, deelButtons: value === "none" ? "none" : undefined } }));
     if (field === "trimWidth") return setSpec((spec) => ({ ...spec, style: { ...spec.style, deelTrimWidth: value === "band" || value === "double" ? value : undefined } }));
     if (field === "beltKind") return setSpec((spec) => withSashLook(spec, { kind: value === "sash" ? null : (value as BeltKind) }));
