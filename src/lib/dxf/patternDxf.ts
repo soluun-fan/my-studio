@@ -1,3 +1,4 @@
+import { pieceCount } from "@/lib/pattern/pieceCount";
 import type { DraftedPattern, Notch, PatternPiece, Point } from "@/types/pattern";
 import { flattenOutline } from "@/lib/pattern/flattenOutline";
 
@@ -66,8 +67,10 @@ function pieceBlock(piece: PatternPiece, style: string): string {
     ...(piece.guides ?? []).map((guide) => line(8, guide.from, guide.to)),
     ...(piece.marks ?? []).map((mark) => polyline(8, mark.points, false)),
     text(1, piece.labelAt, `Piece Name: ${piece.id}`),
-    text(1, { x: piece.labelAt.x, y: piece.labelAt.y + 1 }, `Quantity: ${piece.copies ?? (piece.cut === "pair" ? 2 : 1)}`),
+    text(1, { x: piece.labelAt.x, y: piece.labelAt.y + 1 }, `Quantity: ${pieceCount(piece)}`),
     text(1, { x: piece.labelAt.x, y: piece.labelAt.y + 2 }, `Material: SELF`),
+    // Interfacing cut to the same shape (the deel's outer collar, D-95): a second material line, not a second self piece.
+    ...(piece.interfacing ? [text(1, { x: piece.labelAt.x, y: piece.labelAt.y + 3 }, `Interfacing Quantity: ${piece.interfacing}`)] : []),
   ];
   // A piece cut on the fold carries its fold as the mirror line (layer 6), so the CAD can open it out.
   let at = piece.start;

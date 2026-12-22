@@ -20,6 +20,9 @@ import { SASH_WINDS } from "./sashWinds";
 import { SASH_WIDTHS_CM } from "./sashWidths";
 
 
+/** Outer and inner collar, the outer interfaced (DT9 p.26, p.30; D-94's steps; `deelGarmentPieces` cuts the same): D-95. */
+const COLLAR_CUT = { copies: 2, interfacing: 1 };
+
 const cm = ({ x, y }: Point): Point => ({ x: x / 10, y: y / 10 });
 const isOnLine = (p: Point, [a, b]: [Point, Point]) => Math.abs((b.x - a.x) * (p.y - a.y) - (b.y - a.y) * (p.x - a.x)) / Math.max(1e-9, Math.hypot(b.x - a.x, b.y - a.y)) < 0.01;
 
@@ -55,7 +58,7 @@ export function draftDeelPattern(spec: GarmentSpec): DraftedPattern {
   const hasKnots = spec.style.deelButtons !== "none", marks = hasKnots ? deelButtonMarks(draft) : { body: [], collar: [] };
   // DT9 p.25, DT11 p.97: the энгэр is drawn on the block; the neck template's back half is 1 cm shallower than the front the outline is cut to.
   const bodyMarks: PieceMark[] = [{ points: draft.enger.map(cm), label: "enger" }, { points: draft.backNeck.map(({ x, y }) => cm({ x, y: -y })), label: "backNeck" }];
-  const pieces = [{ ...studioPiece(deelBodyPiece(draft, allowances), "deelBody"), guides: marks.body, marks: bodyMarks, hemAllowance: allowances.hem / 10 }, { ...studioPiece(deelCollarPiece(draft.collar, allowances), "deelCollar"), guides: marks.collar }, ...cuff, ...deelFinishPieces(draft, cuff.length > 0), ...(hasKnots ? deelButtonStrips() : []), ...sash];
+  const pieces = [{ ...studioPiece(deelBodyPiece(draft, allowances), "deelBody"), guides: marks.body, marks: bodyMarks, hemAllowance: allowances.hem / 10 }, { ...studioPiece(deelCollarPiece(draft.collar, allowances), "deelCollar"), guides: marks.collar, ...COLLAR_CUT }, ...cuff, ...deelFinishPieces(draft, cuff.length > 0), ...(hasKnots ? deelButtonStrips() : []), ...sash];
   // The deel opens down its front and under the arm: no neck check, no set-in sleeve, no front and back to match.
   return { pieces, ...layoutPieces(pieces), armholeLength: 0, sleeveCapLength: 0, necklineLength: 0, neckbandLength: 0, seamMismatch: 0 };
 }

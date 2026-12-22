@@ -73,7 +73,7 @@ export type PieceDraft = {
   /** A piece drawn by hand carries the name the user gave it (drafted pieces are named by `id`). */ name?: string;
   /** A generated part (`addedParts`): how it is cut, and what it looks like (its name when it was given none). */ part?: import("./addedPart").PartShape; look?: import("./addedPart").PartLook;
   /** Allowances (cm) the drafting book sets per edge name (a blazer's 4 cm hem, D-68), over the garment's seam and hem allowance; edges set by hand still win. */ bookAllowances?: Record<string, number>;
-  /** How many are cut, when `cut` ("single") does not say: a ruffle's panels, a sleeve flounce's two rings. */ copies?: number;
+  /** How many are cut, when `cut` ("single") does not say: a ruffle's panels, a sleeve flounce's two rings; with `cut` "fold", each opened on its fold(s). */ copies?: number; /** Pieces cut again from interfacing (the deel's outer collar, D-95): printed on the piece, kept out of the self-cloth marker and estimate. */ interfacing?: number;
   /** Hem allowance (cm) the draft states when its outline marks no hem (the deel's body, DEEL_PATTERN_SETTINGS); printed on the piece only. */ hemAllowance?: number;
 };
 export type Bounds = { minX: number; minY: number; maxX: number; maxY: number };

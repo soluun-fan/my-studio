@@ -69,7 +69,6 @@ first, since the block's lines are the deel's finished edges (Уд, Ух). VERIF
 
 ## 3. Found while transcribing (pattern, not changed here)
 
-- The stand collar prints «CUT 1 ON FOLD» but is outer + inner collar (`deelGarmentPieces` cuts it twice with an interfacing), and
-  the sleeve edging prints «CUT 1» though its length is one sleeve end round. The steps say outer and inner collar and «each sleeve
-  end»; the labels need fixing in the pattern lane.
+- Fixed (D-95): the stand collar now prints «CUT 2 ON FOLD + INTERFACING 1» (outer + inner collar, the outer interfaced, as
+  `deelGarmentPieces` cuts it) and the sleeve edging «CUT 2» (one sleeve end round each).
 - The body's hem (3 cm) and sleeve ends (2 cm) carry allowances although they are bound: see §2's trimming note.

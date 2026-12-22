@@ -5,7 +5,7 @@ export const patternText = {
     ruffle: "RUFFLE", tier: "TIER", peplum: "PEPLUM", flounce: "FLOUNCE", capeCollar: "CAPE COLLAR", bellCuff: "BELL CUFF", band: "BAND", patch: "PATCH",
     frill: "FRILL", peterPanCollar: "PETER PAN COLLAR", sailorCollar: "SAILOR COLLAR", flutterSleeve: "FLUTTER SLEEVE", capSleeve: "CAP SLEEVE",
     binding: "BINDING · CUT ON THE BIAS", knots: "KNOT BUTTON TUBING · BIAS", bow: "BOW", ribbonTie: "RIBBON TIE", circle: "ROUND APPLIQUÉ", diamond: "DIAMOND APPLIQUÉ" },
-  cut: { fold: "CUT 1 ON FOLD", pair: "CUT 2 (MIRRORED)", single: "CUT 1", rib: "CUT 1 · RIB", many: "CUT {n}" },
+  cut: { fold: "CUT 1 ON FOLD", pair: "CUT 2 (MIRRORED)", single: "CUT 1", rib: "CUT 1 · RIB", many: "CUT {n}", foldMany: "CUT {n} ON FOLD", interfacing: "+ INTERFACING {n}" },
   allowance: "Seam {sa} cm included",
   allowanceHem: "Seam {sa} cm included · Hem {hem} cm",
   placeOnFold: "PLACE ON FOLD",

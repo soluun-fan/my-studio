@@ -7,7 +7,7 @@ export const patternText: Dictionary["pattern"] = {
     ruffle: "СЭРВЭН ХУНИАС", tier: "ДАВХАР ҮЕ", peplum: "БЭЛХҮҮСНИЙ ХОРМОЙ", flounce: "ДЭЛГЭР ХОРМОЙ", capeCollar: "НӨМРӨГ ЗАХ", bellCuff: "ДЭЛГЭР ХАНЦУЙВЧ", band: "ЭМЖЭЭР", patch: "НӨХӨӨС",
     frill: "НАРИЙН ХУНИАС", peterPanCollar: "ДУГУЙ ХАВТГАЙ ЗАХ", sailorCollar: "ДАЛАЙЧИН ЗАХ", flutterSleeve: "ДЭРВЭГЭР ХАНЦУЙ", capSleeve: "МӨРӨВЧ ХАНЦУЙ",
     binding: "ЭМЖЭЭР · ХАЗГАЙ ЭСГЭНЭ", knots: "ТОВЧ, ГОГЦООНЫ УТАС · ХАЗГАЙ", bow: "ЭРВЭЭХЭЙ ЗАНГИЛАА", ribbonTie: "ТУУЗАН УЯА", circle: "ДУГУЙ НААМАЛ", diamond: "РОМБО НААМАЛ" },
-  cut: { fold: "НУГАЛААН ДЭЭР 1", pair: "2 ШИРХЭГ (ТОЛИЙН)", single: "1 ШИРХЭГ", rib: "1 ШИРХЭГ · РЕЗИН", many: "{n} ШИРХЭГ" },
+  cut: { fold: "НУГАЛААН ДЭЭР 1", pair: "2 ШИРХЭГ (ТОЛИЙН)", single: "1 ШИРХЭГ", rib: "1 ШИРХЭГ · РЕЗИН", many: "{n} ШИРХЭГ", foldMany: "НУГАЛААН ДЭЭР {n}", interfacing: "+ ЖИЙРГЭВЧ {n}" },
   allowance: "Оёдол {sa} см орсон",
   allowanceHem: "Оёдол {sa} см орсон · Доод зах {hem} см",
   placeOnFold: "НУГАЛААН ДЭЭР ТАВЬ",
