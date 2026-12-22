@@ -83,7 +83,8 @@ The engine has automated tests in `tests/drape`, `tests/garment` and `tests/clot
   the drawn normals at the bust (the padded chest squeezes the model's nipple into a knot that shades as a point); the
   surface cloth meets is unchanged. Never smooth the chest in `softenChest` for looks: it broke five drape checks.
 - **Server simulation:** `getDrapedGarment` → `DrapeWorkerPool` → `drapeWorker`; the browser receives finished and flat geometry.
-  There is no separate-pieces view.
+  There is no separate-pieces view. Finished drapes: memory → disk (`storedDrapes`, `DRAPE_DISK_CACHE_DIR`) → drape; a new server warms up
+  a fresh visit's garments ahead of visitors (`warmDrapes` from `src/instrumentation.ts`). See `docs/handoff-3d.md`.
 - **Live cloth (Simulate button):** the same solver in a browser worker, coarser: `useLiveCloth` → `LiveClothLink` → `liveClothWorker` →
   `LiveCloth`. Server and browser share `layOutGarment`, `sewingSteps` and `prepareFall`: change those, never one side only. The
   3D toolbar has only Simulate, the tape measure and the ease table (owner, 2026-12-18: no move/pin hand, tack, Display
