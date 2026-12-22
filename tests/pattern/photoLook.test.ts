@@ -12,7 +12,7 @@ import type { TeePhotoReading } from "@/types/ai";
 const seen = <Value>(value: Value) => ({ value, confidence: "high" as const, source: "detected" as const });
 const READING: TeePhotoReading = {
   garment: "dress", fit: seen("regular"), neckline: seen("vneck"), skirtShape: seen("straight"), sleeveStyle: seen("setIn"), sleeve: seen("short"), bodyLength: seen("regular"),
-  collar: seen("none"), deelCollar: seen("stand"), deelSleeveEnd: seen("plain"), deelOpening: seen("right"), lengthClass: seen("medium"), fabric: seen("silk"), hemShape: seen("straight"), beltWidth: seen("narrow"), trimColour: seen("none"), knotButtons: seen("none"), cuff: seen("plain"), sideSlits: seen("none"), legShape: seen("straight"), clothKind: seen("woven"), clothWeight: seen("light"), clothDrape: seen("fluid"), clothSheen: seen("soft"), clothStretch: seen("none"), clothSurface: seen("smooth"), print: seen("dots"), garmentBox: { left: 200, top: 150, right: 800, bottom: 950 }, details: [],
+  collar: seen("none"), deelCollar: seen("stand"), deelSleeveEnd: seen("plain"), deelOpening: seen("right"), lengthClass: seen("medium"), fabric: seen("silk"), hemShape: seen("straight"), beltWidth: seen("narrow"), trimColour: seen("none"), knotButtons: seen("none"), cuff: seen("plain"), trimWidth: seen("line"), sashPattern: seen("plain"), beltKind: seen("sash"), sideSlits: seen("none"), legShape: seen("straight"), clothKind: seen("woven"), clothWeight: seen("light"), clothDrape: seen("fluid"), clothSheen: seen("soft"), clothStretch: seen("none"), clothSurface: seen("smooth"), print: seen("dots"), garmentBox: { left: 200, top: 150, right: 800, bottom: 950 }, details: [],
 };
 
 /** RGBA pixels: `count` of each colour, every one a little lighter or darker as folds make it. */

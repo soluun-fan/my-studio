@@ -5,22 +5,27 @@ import type { BufferAttribute, BufferGeometry, Group } from "three";
 import type { FabricPreset, FabricTextures } from "@/types/fabric";
 import type { SashFolds } from "@/types/sashFolds";
 import { sashEndGeometry } from "../_features/sashEndGeometry";
+import { tasselEndGeometry } from "../_features/tasselEndGeometry";
 import { sashKnotGeometry } from "../_features/sashKnotGeometry";
 import { sashKnotPlace } from "../_features/sashKnotPlace";
 import ClothMaterial from "./ClothMaterial";
 
-type SashKnotProps = { geometry: BufferGeometry; folds: SashFolds; fabric: FabricPreset; textures: FabricTextures; textureScale: number };
+/** `ends`: two flat cloth ends (a sash), or two cords with tassels (a cord belt, D-77). */
+type SashKnotProps = { geometry: BufferGeometry; folds: SashFolds; fabric: FabricPreset; textures: FabricTextures; textureScale: number; ends?: "strips" | "tassels" };
 
-/** The two ends' lengths (m): the second hangs a little shorter, as a tied sash's do. */
-const END_LENGTHS = [0.22, 0.17];
+/** The two ends' lengths (m): the second hangs a little shorter, as a tied sash's do; a cord's hang longer. */
+const END_LENGTHS = [0.22, 0.17], CORD_LENGTHS = [0.3, 0.24];
 
 /**
- * A tied sash's knot and its two short hanging ends, in the sash's own cloth, where it is tied on the draped garment (render only:
+ * A tied sash's knot and its two short hanging ends (a cord's: two cords with tassels), in the sash's own cloth, where it is tied on the draped garment (render only:
  * the sash's ends are tucked in for the drape, D-71; these are never simulated).
  */
-export default function SashKnot({ geometry, folds, fabric, textures, textureScale }: SashKnotProps) {
+export default function SashKnot({ geometry, folds, fabric, textures, textureScale, ends = "strips" }: SashKnotProps) {
   const width = folds.to - folds.from, group = useRef<Group>(null), placed = useRef<{ geometry: BufferGeometry; version: number } | null>(null);
-  const shape = useMemo(() => ({ knot: sashKnotGeometry(width), ends: END_LENGTHS.map((length, k) => sashEndGeometry(width, length, k === 0 ? -1 : 1)) }), [width]);
+  const shape = useMemo(() => ({
+    knot: sashKnotGeometry(width),
+    ends: ends === "tassels" ? CORD_LENGTHS.map((length, k) => tasselEndGeometry(length, k === 0 ? -1 : 1)) : END_LENGTHS.map((length, k) => sashEndGeometry(width, length, k === 0 ? -1 : 1)),
+  }), [width, ends]);
   useEffect(() => () => { shape.knot.dispose(); shape.ends.forEach((end) => end.dispose()); }, [shape]);
   // Placed again whenever the sash moves (the live cloth moves it every frame), on the cloth as it is now.
   useFrame(() => {

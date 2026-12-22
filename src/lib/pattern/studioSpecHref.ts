@@ -3,6 +3,7 @@ import type { GarmentSpec } from "@/types/pattern";
 import type { UndraftedDetail } from "@/types/ai";
 import type { PhotoMeasures } from "@/types/photo";
 import { garmentKind } from "./garmentKind";
+import { sashPatternOf } from "./sashPatternOf";
 
 /**
  * Studio link that opens with this garment's kind, style and length (read back by the studio's `readSpecParams`), and with a
@@ -30,6 +31,12 @@ export function studioSpecHref(
   if (garment === "deel" && deelCollarEdging?.hex) params.set("trimHex", deelCollarEdging.hex);
   const cuffHex = deelSleeveFacing?.hex ?? deelCuff?.hex;
   if (garment === "deel" && cuffHex) params.set("cuffHex", cuffHex);
+  if (garment === "deel" && deelCollarEdging?.hex && spec.style.deelTrimWidth) params.set("trimWidth", spec.style.deelTrimWidth);
+  // The sash's own surface (its piece's print) and what is worn at the waist (D-77).
+  const sashPattern = sashPatternOf(spec);
+  if (spec.style.hasSash && spec.style.beltKind) params.set("belt", spec.style.beltKind);
+  if (spec.style.hasSash && sashPattern !== "plain") params.set("beltPrint", sashPattern);
+  if (spec.style.hasSash && sashPattern !== "plain" && sash?.printHex && sashPattern !== "brocade") params.set("beltAccent", sash.printHex);
   if (garment === "dress" && spec.style.dressSleeve && spec.style.dressSleeve !== "none") params.set("dressSleeve", spec.style.dressSleeve);
   if (garment === "tee" && spec.style.sleeveStyle && spec.style.sleeveStyle !== "setIn") params.set("sleeveStyle", spec.style.sleeveStyle);
   if (spec.style.collar) params.set("collar", spec.style.collar);
