@@ -9,7 +9,7 @@ import { clayCorners } from "./clayCorners";
 const TRUNK: Partial<Record<string, ClothPieceId[]>> = {
   front: ["front", "back"], back: ["front", "back"], skirtFront: ["skirtFront", "skirtBack"], skirtBack: ["skirtFront", "skirtBack"],
   pantsFront: [], pantsBack: [], waistband: [], placket: [], facing: [], hemBand: [], topBand: [], sash: [],
-  deelBody: [], deelBack: [], deelOuterFront: [], deelInnerFront: [],
+  deelBody: [], deelInnerEnger: [], deelBack: [], deelOuterFront: [], deelInnerFront: [],
 };
 const SLEEVES = new Set(["sleeve", "cuff", "deelSleeve"]);
 /** The lowest share of the garment's height where a drag out widens the hem rather than a girth. */

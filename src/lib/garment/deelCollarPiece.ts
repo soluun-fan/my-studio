@@ -1,4 +1,5 @@
 import { VIEWER } from "@/lib/constants";
+import { collarEndsOf } from "@/lib/deel/collarEndsOf";
 import { polylineLength } from "@/lib/pattern/polylineLength";
 import type { DeelCollar } from "@/types/deel";
 import type { GarmentPiece, GarmentSeam } from "@/types/garment";
@@ -24,7 +25,7 @@ export function deelCollarPiece(collar: DeelCollar, backNeckTop: number, neck: N
   const base = metres(collar.base), front = metres(collar.front);
   const topFront = front.at(-1)!, topBack = metres(collar.outline).at(-1)!;
   // The front end: straight up from the base to where the top corner's rounding starts, then the rounding.
-  const [end, corner] = [front.slice(0, 2), front.slice(1)];
+  const { joined: end, corner } = collarEndsOf(front);
   // From the right front end round the back to the left front end; x > 0 is the wearer's left, as on the body panels.
   const wholeBase = [...reversed(mirrored(base)), ...base.slice(1)];
   const [inner, back, outer] = cutPolyline(wholeBase, [polylineLength(neck.inner), polylineLength(neck.back), polylineLength(neck.outer)]);

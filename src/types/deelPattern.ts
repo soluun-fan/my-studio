@@ -11,7 +11,7 @@ export type DeelPieceLine = { kind: "cut" | "mark"; label: "backNeck" | "innerNe
 
 /** One pattern piece, mm, in its own coordinates (the draft's: A = (0, 0), x to the side, y down). */
 export type DeelPatternPiece = {
-  id: "body" | "collar" | "cuff";
+  id: "body" | "collar" | "cuff" | "innerEnger";
   /** Sewing line. */
   net: Point[];
   /** Cutting line: net plus allowances; fold edges get none. */
