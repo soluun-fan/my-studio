@@ -3967,3 +3967,15 @@ Branch `photo-precision-wip`, off `main` (it has the deel reader). From the owne
 - **Left out:** godet (needs a slit seam and a piece sewn on two sides, not a ring) and a frill along a seam inside a piece.
 - Merge note: `sewingText` (en, mn) went past 150 lines after joining the branches; `kindSteps` moved to `kindStepsText.ts`.
 - **To merge:** `more-parts` merged cleanly with clo-workflow up to 9234c36b; the later main merge (4254f5b5) conflicts in ~40 files that are not D-67's (photo, deel, outfit, i18n). Merge `more-parts` after that lands; D-67's own files are `src/lib/parts`, `src/lib/ai` readers, the Parts tray and `tests/parts/moreParts`.
+
+**Terminal A → all, owner, 2026-12-22: landed on clo-workflow (62d5441d), owner's yes.** In: casual jacket (D-60), hood (D-58), dress sleeves
+(D-57), trouser leg shape (D-56), deel kept to jersey / linen / wool, generated parts (D-59: ruffle, tier, peplum, flounce, cape collar, bell
+cuff, band, patch, limits per edge set by drape tests), shaping on the 3D garment (Parts tray, grips, the photo card's parts), live-site
+follow-ups (bare `?garment=` links, Mongolian см in steps), a deleted drawn piece forgets its fabric and simulation settings, main's
+photo-loading fix; merged with everything on clo-workflow up to 80778d08.
+- **Checks:** tsc and eslint clean; build green; light tests 570/571; fingerprint identical to clo-workflow's tip before the merge; full 3D
+  set green on the joined branch before the last merge (935/935), and running again on the merge now.
+- **Known, not ours:** `tests/flatten/avatarRegion` (3D pen front panel flattens to 0.965, needs 0.97) fails on clo-workflow 80778d08 alone too.
+- **Not yet in:** more parts and the describe-it box (`origin/more-parts`, D-67; flutter and cap sleeves off, godet out), the blazer's 2D
+  pattern (`origin/blazer`, D-68; not reachable in the studio yet), clay shaping step 1 (`clay-shaping`, local), two garments from one photo
+  (`photo-two-garments`, local). Open 3D faults are listed in `docs/handoff-3d.md`.
