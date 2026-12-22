@@ -16,9 +16,13 @@ keeping any menu item, toolbar button, tab or panel section, classify it:
 | --- | --- | --- |
 | **Core** | Makes, edits or exports the pattern: drafting, 2D tools, size, style, seam allowance, marker, SVG/DXF/PDF export, project files, photo/describe input, sewing steps, fabric needed | Keep and polish |
 | **Fit check** | Shows whether the pattern fits before cutting: simulate, sewing, avatar and its size, tape measure, ease table, fit map, basic fabrics and their physics (Property Editor) | Keep, lean |
-| **Cut** | Poses, rendered pictures/video, 3D file export (GLB/OBJ), colourways, fabric colour/print/look, graphics, trims (topstitch, buttons, zips, 3D trim objects), 3D pen, demos, decorative extras, duplicate controls | Do not build; remove if found |
+| **Look and trims** (owner, 2026-12-22) | Fabric colour and prints (stripes, checks, Mongolian хээ), print placement and matching on the pattern, motifs (appliqué, embroidery marks), ornaments and accessories (binding, knot buttons and loops, ribbons, bows, belts, ties, zips, pockets) | Build: each shown on the pattern where it is cut or placed |
+| **Cut** | Poses, rendered pictures/video, 3D file export (GLB/OBJ), colourways, 3D pen, demos, duplicate controls | Do not build; remove if found |
 
-Test for anything new: *does it change, check or export the pattern a person will cut?* If not, it is Cut. One control per
+Owner, 2026-12-22: "i never said those were not to be built". Prints, colour, ornaments and trims were listed as Cut on 2026-12-18
+without the owner's say; they are wanted, and moved to "Look and trims". Never remove them as Cut.
+
+Test for anything new: *does it change, check or export the pattern a person will cut, or how the made garment looks?* If not, it is Cut. One control per
 job: a second control doing the same job is Cut, except a command offered both as a toolbar button and by its shortcut.
 The studio has no text menus (owner, 2026-12-18): every control sits in the left column, the 3D and 2D windows' toolbars
 or the right column. The cut on 2026-12-18 kept the engine code that only rendering or
@@ -67,6 +71,8 @@ The engine has automated tests in `tests/drape`, `tests/garment` and `tests/clot
   and given sewing steps. Edges a garment offers: `partEdgesOf` (none on a jacket or deel yet). How far each may go: `ADDED_PART_LIMITS.on`,
   set by drape tests (`tests/parts/partLimitsDrape`): raise one only with that test green. A photo reader names parts in words only.
   **Shaping**: the Parts tray on Style, tap a part on the 3D garment and pull it (`useShapeStudio`); the photo card lists the parts it found.
+  **Clay** (D-69): press the finished 3D garment and drag: down for longer, out for wider (the nearest girth, the hem, a sleeve end);
+  `useClayDrag` → `clayControlAt`/`clayRange`/`withClay`, the cloth previewed by `clayPreview`, one undo step and one drape on letting go.
 - **Mannequin:** `buildMannequin` and `clothFormOf` use the same fitted body surface for display and collision. A body's
   head is drawn only, as a gloss-black showroom egg (`MANNEQUIN_GLOSS`; the face and hair in `drawnHeads`/`headHair` are no
   longer shown): cloth never meets it. The Avatar tab has no look or pose choice (owner, 2026-12-18); a saved pose still drapes

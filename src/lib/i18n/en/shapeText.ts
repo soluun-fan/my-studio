@@ -6,7 +6,7 @@ export const shapeText = {
   noRoom: "No room or cloth left for one more",
   workingShort: "Sewing the real cloth. Keep shaping.",
   working: "Sewing the real cloth, up to a minute. You can keep shaping.",
-  tapHint: "Tap the body, a sleeve or a part, then pull. Drag beside it to turn.",
+  tapHint: "Press the garment and drag: down for longer, out for wider. Tap a part for its grips. Drag beside it to turn.",
   onGarment: "Added parts",
   describe: {
     label: "Or describe one",
@@ -50,5 +50,12 @@ export const shapeText = {
     wide: "{name}: pull for width, or use the arrow keys",
     move: "{name}: drag to move it, or use the arrow keys",
     size: "{name}: pull the corner to resize, or use the arrow keys",
+  },
+  /** Pressing and dragging the garment itself, like clay (D-69). */
+  clay: {
+    controls: { length: "Length", sleeve: "Sleeve length", hemWidth: "Hem width", sleeveWidth: "Sleeve width" },
+    girths: { chest: "Chest", waist: "Waist", hip: "Hip" },
+    cm: "cm",
+    limits: { range: "As far as this size goes", body: "No smaller than the body", seams: "The seams would no longer match" },
   },
 };
