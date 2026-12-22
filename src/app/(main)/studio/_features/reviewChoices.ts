@@ -9,6 +9,8 @@ import { SASH_CHOICES } from "./sashChoices";
 const FEELS = ["jersey", "poplin", "denim", "chiffon", "wool"] as const satisfies readonly FabricId[];
 const FITS = ["slim", "regular", "oversized"] as const satisfies readonly Fit[];
 const SKIRTS = ["straight", "flared", "circle", "gathered"] as const satisfies readonly DressSkirt[];
+// A separate skirt cut as a full circle still pushes cloth through cloth in the drape (221–291 crossings, tests/garment/garmentStyles): offered on a dress only.
+const SKIRT_SHAPES = ["straight", "flared", "gathered"] as const satisfies readonly DressSkirt[];
 const DRESS_SLEEVES = ["none", "short", "threeQuarter", "long"] as const satisfies readonly DressSleeve[];
 const PRINTS = ["plain", "stripes", "pinstripe", "gingham", "tartan", "dots", "brocade", "floral", "paisley", "roundel", "cloud"] as const satisfies readonly FabricPrint[];
 /** One ornament placed on it (D-79); a badge comes only from the photo, so it is offered only when it is the current one. */
@@ -25,7 +27,7 @@ const DRESS_NECKS = ["crew", "vneck", "scoop", "square", "boat", "offShoulder"] 
  * which are numbers (they change in the Size step); a dress's sleeve is a choice (D-57). A current value outside the list stays offered, first.
  */
 export function reviewChoices(field: ReviewField, kind: GarmentKind, current: string | number): readonly string[] | null {
-  const choices = field === "fit" ? FITS : field === "skirt" ? SKIRTS : field === "print" ? PRINTS : field === "fabric" ? FEELS : field === "belt" ? SASH_CHOICES
+  const choices = field === "fit" ? FITS : field === "skirt" ? (kind === "skirt" ? SKIRT_SHAPES : SKIRTS) : field === "print" ? PRINTS : field === "fabric" ? FEELS : field === "belt" ? SASH_CHOICES
     : field === "motif" ? MOTIFS : field === "trim" ? TRIMS : field === "buttons" ? KNOTS : field === "cuff" ? CUFFS
     : field === "trimWidth" ? TRIM_WIDTHS : field === "beltKind" ? BELT_KINDS : field === "sashPattern" ? SASH_PATTERNS
     : field === "sleeve" && kind === "dress" ? DRESS_SLEEVES

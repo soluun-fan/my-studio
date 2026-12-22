@@ -8,7 +8,7 @@ type SkirtShapeSectionProps = {
   onChange: <K extends keyof StyleOptions>(key: K, value: StyleOptions[K]) => void;
 };
 
-/** A skirt's shape under its band (D-81): as drafted (the fit sets pencil or A-line), half circle, full circle or gathered. */
+/** A skirt's shape under its band (D-81): as drafted (the fit sets pencil or A-line), half circle or gathered (the full circle is offered on a dress only: as a separate skirt it still drapes through itself). */
 export default function SkirtShapeSection({ style, onChange }: SkirtShapeSectionProps) {
   const t = useDictionary().studio.customize;
   return (
@@ -16,7 +16,7 @@ export default function SkirtShapeSection({ style, onChange }: SkirtShapeSection
       <PillGroup
         value={style.skirt ?? "straight"}
         onChange={(value) => onChange("skirt", value === "straight" ? undefined : value)}
-        options={(["straight", "flared", "circle", "gathered"] as const).map((skirt) => ({ value: skirt, label: t.skirts[skirt] }))}
+        options={(["straight", "flared", "gathered"] as const).map((skirt) => ({ value: skirt, label: t.skirts[skirt] }))}
       />
       <p className="mt-2 text-[13px] text-ink-3">{t.skirtHint}</p>
     </PanelSection>
