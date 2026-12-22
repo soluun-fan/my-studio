@@ -13,6 +13,7 @@ import { sewingText as en } from "@/lib/i18n/en/sewingText";
 import { sewingText as mn } from "@/lib/i18n/mn/sewingText";
 import { detailsOfParts } from "@/lib/parts/detailsOfParts";
 import { withReadParts } from "@/lib/parts/withReadParts";
+import { ADDED_PART_LIMITS } from "@/lib/pattern/addedPartLimits";
 import { addedPartsSchema } from "@/lib/pattern/addedPartsSchema";
 import { draftPattern } from "@/lib/pattern/draftPattern";
 import { studioSpecHref } from "@/lib/pattern/studioSpecHref";
@@ -55,7 +56,9 @@ describe("parts read from a photo", () => {
     const tee = withReadParts(DEFAULT_SPEC, { parts: [read("peplum", "waist"), read("ruffle", "neckline"), read("patch", "front"), read("patch", "hem"), read("band", "front")] });
     expect(tee.addedParts?.map(({ on }) => on)).toEqual(["hem", "neckline", "front"]);
     expect(tee.addedParts?.[0]).toMatchObject({ flare: 1.4, gather: 1 });
-    expect(tee.addedParts?.[1]).toMatchObject({ gather: 1.4 });
+    // "Some" fullness (1.4), held to what a neckline takes (D-59 limits per edge).
+    expect(tee.addedParts?.[1]).toMatchObject({ gather: Math.min(1.4, ADDED_PART_LIMITS.on.neckline.gather.max) });
+    expect(tee.addedParts?.[1]?.kind === "edge" && tee.addedParts[1].gather).toBeGreaterThan(1);
     const pants = withReadParts(garment("pants", 95), { parts: [read("ruffle", "neckline"), read("bell_cuff", "sleeve_hem")] });
     expect(pants).toEqual(garment("pants", 95));
   });
