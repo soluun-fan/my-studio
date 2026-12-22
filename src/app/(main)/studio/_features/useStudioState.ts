@@ -1,5 +1,6 @@
 "use client";
 
+import { sashNotions } from "@/lib/trims/sashNotions";
 import { useMemo, useState } from "react";
 import { applyGarmentKind } from "@/lib/pattern/applyGarmentKind";
 import { useDrawnOnlyCommand } from "./useDrawnOnlyCommand";
@@ -13,7 +14,7 @@ import { useSeams } from "./useSeams";
 import { useGraphicStudio } from "./useGraphicStudio";
 import { useInternalLineStudio } from "./useInternalLineStudio";
 import { withSeamsFollowed } from "./withSeamsFollowed";
-import { estimateYardage } from "@/lib/pattern/estimateYardage";
+import { estimateFabrics } from "@/lib/colourParts/estimateFabrics";
 import { trimNotions } from "@/lib/trims/trimNotions";
 import { trimSteps } from "@/lib/trims/trimSteps";
 import { withoutBoughtTrims } from "@/lib/trims/withoutBoughtTrims";
@@ -31,12 +32,14 @@ export function useStudioState(initialSpec: GarmentSpec, stepText: Dictionary["s
   const spec = useMemo(() => withHeadOpening(edited, material), [edited, material]);
 
   const pattern = useMemo(() => draftPattern(spec), [spec]);
-  // Trims (D-64): bought belts leave the fabric needed and are listed beside it; every trim gets its own sewing step.
+  // Trims (D-64): bought belts leave the fabric needed and are listed beside it; every trim gets its own sewing step. Pieces cut
+  // in another colour (D-80) are counted in their own cloth (D-90).
   const notions = useMemo(() => trimNotions(spec, pattern), [spec, pattern]);
   const yardage = useMemo(() => {
-    const bought = notions.filter((notion) => notion.kind === "zipper" || notion.isBought);
-    return { ...withPrintRepeat(estimateYardage(withoutBoughtTrims(pattern, spec)), pattern, print, spec.prints), ...(bought.length ? { alsoNeeded: bought } : {}) };
-  }, [pattern, spec, notions, print]);
+    // A leather or silver-plated belt worn over a sash is bought too (D-91).
+    const bought = [...notions.filter((notion) => notion.kind === "zipper" || notion.isBought), ...sashNotions(spec, stepText.trims.boughtBelts)];
+    return { ...withPrintRepeat(estimateFabrics(withoutBoughtTrims(pattern, spec), spec.prints?.pieces), pattern, print, spec.prints), ...(bought.length ? { alsoNeeded: bought } : {}) };
+  }, [pattern, spec, notions, print, stepText.trims.boughtBelts]);
   const steps = useMemo(() => [...buildSewingSteps(spec, stepText, yardage.layout), ...trimSteps(notions, stepText.trims)], [spec, stepText, yardage.layout, notions]);
 
   const setMeasurement = (key: MeasurementKey, value: number) =>

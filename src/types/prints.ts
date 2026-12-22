@@ -33,6 +33,9 @@ export type PrintPlan = {
 /** Where a badge cut from a photo sits: on the wearer's left chest, the centre front or the centre back. */
 export type BadgePlace = "leftChest" | "centreFront" | "centreBack";
 
+/** A second cloth (D-80, D-90): the colour and print some pieces are cut in, those pieces, and about how much of it they take (same width). */
+export type ContrastCloth = { dye: PieceDye; pieces: { id: ClothPieceId; name?: string; look?: import("./addedPart").PartLook }[]; lengthCm: number; meters: number };
+
 /** What a photo reader names as placed on the garment, not repeated over the cloth (D-79). */
 export type PlacedMotif = "none" | "chest_roundel" | "back_roundel" | "hem_border" | "sleeve_bands" | "badge";
 

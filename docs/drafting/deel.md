@@ -1,70 +1,87 @@
-# Уламжлалт эмэгтэй дээл (мөргүй), traditional women's deel
+# Дээлний суурь эсгүүр, traditional deel base block
 
-**Source (OYU):** Oyunjargal Dash, «Уламжлалт эмэгтэй дээлний эсгүүр хийх арга / Traditional Mongolian Women's Deel
-Pattern Making Method», YouTube, 12:51, https://www.youtube.com/watch?v=JrWvaJYjxq8 (watermark «URAN fashion studio by
-Oyunjargal»). Transcribed 2026-12-08 from the video's on-screen tables and drawings plus its auto-generated Mongolian
-captions. Code cites it as `// OYU m:ss` (time in the video). The captions are noisy: every number below was read from the
-screen or said clearly; readings that are not certain carry `VERIFY(OYU m:ss)`.
+**Sources (the method in code):**
 
-Why this garment first (owner, 2026-12-08): of the deel types it is the easiest to draft without errors: no shoulder seam,
-the sleeve is cut in one with the body (no armhole or sleeve-cap to match), few measurements, loose fit.
+- **DT9:** Г.Чулуунаа, Д.Сэрээтэрдорж нар, «Дизайн технологи IX», 9-р ангийн сурах бичиг, 5-р хэвлэл, УБ 2022.
+  Measurements table 2.3 and Fig. 2.2 «Дээлийн эсгүүр байгуулах», p.25; edging and facings p.26–27; knot buttons p.28; sewing
+  rules p.30–31. Owner's copy: `~/Desktop/uran-sources/09_design_technology.pdf` (outside git; PDF page = book page − 1).
+- **DT11:** Д.Сэрээтэрдорж, Г.Чулуунаа нар, «Дизайн зураг зүй, технологи XI», 11-р ангийн сурах бичиг, 3-р хэвлэл, УБ 2023.
+  Fig. 2.1.1 (the same block, redrawn in vector art; p.97), Fig. 2.1.2 (энгэр and sleeve variants, neck templates; p.98), cuffs
+  p.99 (`deel-cuffs.md`), cutting p.108–109, edging p.110–111, pieces and sewing order p.112.
+  Owner's copy: `~/Desktop/uran-sources/11_design_zurag_zui.pdf`.
 
-## 1. Measurements (OYU 0:05–0:20)
+Code cites them as `// DT9 p.25`, `// DT11 p.97`. DT11 repeats the DT9 block and widens three ranges (C–C3, the first энгэр
+offset, the hem flare); where the books differ, the value used lies inside both. The earlier source, Oyunjargal Dash's video
+(OYU), is transcribed in `deel-oyu.md`; only the hip check and the fitted-waist option still come from it (§4).
 
-| # | Measurement | How it is taken |
+**Cross-checks (owner, 2026-12-11 and 2026-12-21):** the Цахим Бурда «Монгол дээл» chart and a slide redrawing DT9 Fig. 2.2 agree
+step for step. The owner's screenshots of the Medle lesson «Баривчийн эсгүүр» (2026-12-21) show an older printing of Fig. 2.2:
+Тц/4 + 5, A–З 8–12 cm, энгэр offsets 4 / 7 / 5 cm, hem 8–10 cm out; the current printing's values lie in or next to those ranges.
+Its worked example (36 × 42 cm, collar 23 cm, R = 3) is the infant's баривч, not this block.
+
+**Owner's chart (2026-12-11), used:** a hand-drawn chart adds room С3 = 3–5 cm to the wrist: sleeve end A2–D = Тбуг + С3 and
+underarm A1–C = Тбуг + С3 + 5 cm. It is the option `sleeveEase` (0–5 cm, default 4; 0 gives the textbooks exactly).
+
+## 1. Measurements (DT9 table 2.3, p.25)
+
+| Code | Measurement | How it is taken |
 |---|---|---|
-| 1 | Дээлийн урт (length) | From the back neck point down to the wanted length |
-| 2 | Ханцуйн урт (sleeve length) | From the neck–shoulder point, along the shoulder, down the hanging arm to the wrist. VERIFY(OYU 2:03): the draft lays it off from A (centre), see step 3 |
-| 3 | Цээжний тойрог (bust) | Fullest part of the bust |
-| 4 | Өгзөгний тойрог (hip) | Fullest part of the seat |
-| 5 | Хүзүүний тойрог (neck) | Round the base of the neck |
-| 6 | Бугуйн тойрог (wrist) | Taken, but not used in this video (cuff / нударга is another lesson) |
+| Тх | Хүзүүний тойрог (neck) | Round the neck through the collarbone points and the base-of-neck point |
+| Тц (Тч) | Цээжний тойрог (bust) | Over the bust points and shoulder blades, under the arms |
+| Тбуг | Бугуйн тойрог (wrist) | Round the wrist through the wrist point |
+| Уд | Дээлийн урт (length) | From the nape (хүзүү сээрний уулзвар цэг) down to the deel's length |
+| Ух | Ханцуйн урт (sleeve) | From the nape, over the shoulder point, to the base of the thumb |
 
-## 2. The block
+Because Ух starts at the nape, A–A2 is laid off from A on the centre line. Hip is not used by the books; it is kept for the
+hip check (§4).
 
-One quarter of the garment is drawn. A–B is the centre (fold), A–A2 the shoulder fold: front and back are one piece folded
-over the shoulder, and the back is the same block with the back neck (step 9) and no opening (энгэр).
-Coordinates in this repo: A = (0, 0), x towards the side and sleeve, y down.
+## 2. The block (DT9 Fig. 2.2, DT11 Fig. 2.1.1)
 
-1. **A–B (centre line).** Length + 3 cm (women: bust allowance, «хөхний үрэлт 3 см»). OYU 0:20–0:44.
-2. **Shoulder fold.** Square out from A. OYU 0:44–0:53.
-3. **A–A2 = sleeve length.** OYU 2:03.
-4. **A–A1 = bust ÷ 4 + 5 cm.** Square down from A1 (side line). OYU 1:19–1:35, 2:10.
-5. **Hem line.** Square out from B. OYU 1:35–1:51.
-6. **A1–C (underarm depth), by bust (table on screen, OYU 2:46):**
+One quarter: A–B the centre, A–A2 the shoulder fold (front and back one piece folded over the shoulder). The books draw it with
+the centre on the right; code coordinates: A = (0, 0), x towards the side and sleeve, y down.
 
-   | Bust | 88 | 92 | 96 | 100 | 104 | 108 | 112 | 116 | 120 |
-   |---|---|---|---|---|---|---|---|---|---|
-   | A1–C (cm) | 21.7 | 22.2 | 22.7 | 23.2 | 24.0 | 24.8 | 25.6 | 26.4 | 27.2 |
+1. **A–B = Уд.** 2. **A–A2 = Ух** along the shoulder fold.
+3. **A–A1 = Тц/4 + 3–6 cm**, square down from A1 to the hem (side line). Maker's choice; demo 5 cm.
+4. **A1–C = Тбуг + 5 cm** down the side line; + С3 with the owner's chart.
+5. **A2–D = Тбуг**, square down from A2 (sleeve end, on the folded sleeve: the opening is twice it); + С3. Join D–C.
+6. **Underarm curve.** C–C1 = 7 cm along C–D; C–C2 = 6 cm down the side line; C–C3 = 2 cm (DT9), 2–3 cm (DT11) towards the
+   middle of C1–C2. Curve C1–C3–C2.
+7. **Hem.** The side seam ends 6–10 cm (DT9), 6–12 cm (DT11) out from the side line, 1.5 cm above the hem line (H). Join C2–H
+   straight. The hem runs straight from B to the middle of its width, then curves up to H (DT11's two dashed halves).
+8. **Энгэр start.** A–З = Тх/4 + 1 cm down the centre (DT11 prints Тх; DT9's raster prints a letter that reads as Тч).
+9. **Энгэр width.** З–З1 = Тх/4 + 2 cm, square out from З (the outline steps out horizontally here).
+10. **Энгэр curve.** Divide the chord З1–C2 in four; square off it towards the centre and hem: 4.5 cm (DT9), 4.5–5.5 cm (DT11);
+    7 cm; 5 cm (from З1 towards C2). It leaves З1 at 90° to З–З1 and meets C2 at 90° to the side line (both marked 90° in DT11).
+11. **Neck template (захны ухлаадасны хэв).** A circle of radius Тх/8 on the crossing of the centre line and the shoulder fold;
+    its front quarter swung 1 cm deeper at the centre. The back takes the circle, the fronts the deeper quarter.
+12. **Collar (босоо зах), half, cut on the back fold.** Тх/2 long, Тх/10 + 1 cm high at the back. The base rises from the middle
+    of its length to 1 cm at the front end; the top front corner is rounded 1.5 cm each way.
 
-7. **A2–D (sleeve width at the wrist end), square down from A2.** 15 cm at bust 88, +0.3 cm per 4 cm of bust
-   (on screen: «Ц/тойрог размер хооронд 4 см өөрчлөгдөнө. 88см − 15см, 92см − 15+0.3=15.3, 96см − … +0.3»). The speaker
-   gives the range 15–17 cm. OYU 2:53–3:33. Join D–C (sleeve underarm line).
-8. **Underarm curve.** C–C1 on the line C–D and C–C2 down the side line, both 5.5 cm (5.5–6). Join C1–C2, find its middle,
-   draw C towards it; C–C3 = 2 cm on that line. Curve C1–C3–C2. OYU 3:48–4:27.
-9. **Waist and hip lines.** Waist about 40–43 cm below A (speaker uses 42); hip line 23–24 cm below the waist (uses 23;
-   «суулын өндөр», can be measured). OYU 4:35–4:56.
-10. **Side seam.** At the hem, 7 cm out from the A1 line (women). Join C2 to it. OYU 5:03–5:12.
-11. **Hip check.** At the hip line the block (centre to side seam) must be at least hip ÷ 4 + 1 cm, or the deel catches on the seat.
-    OYU 5:20–5:39.
-12. **Hem corner.** 90° at B and at the side seam. OYU 5:39–5:54. VERIFY: the drawing shows the hem rising slightly to the side.
-13. **Fitted waist (option, «бүсэлхий бариу»).** 1 cm in from the side line at the waist, curve back out to the side line
-    at the hip line. For slim waists it stops folds above the sash. OYU 6:05–6:43.
-14. **Front neck.** A–З = neck ÷ π − 2 cm (on screen: «А.З = ХҮЗ.ТОЙР : П − 2см»; speaker: 1.8–2 cm, because the curve
-    stretches on the bias and the back is scooped). OYU 7:30–8:12, 9:08–9:22.
-15. **Back neck.** 0.5 cm above the shoulder fold (0.8–1 cm also used; speaker uses 0.5). OYU 10:59–11:02, screen 12:45.
-16. **Neck shape.** Halve the total neck height (back scoop + A–З): that is the horizontal axis. The width each side is
-    0.25 cm less than half the height (the neck hole is 0.5 cm narrower than it is tall). Draw the round. OYU 11:12–11:44.
-17. **Inner front neck (дотоод энгэр).** The front of the round is cut 1 cm lower on the inner front panel. OYU 11:50–12:40.
-18. **Энгэр (front opening of the outer front panel).** З–З1 = 11–14.5 cm square out from З (depends on the bust; speaker
-    uses 11). Square down from З1 to the level of C2 and draw a line from C2 parallel to the shoulder fold to meet it.
-    Halve the 90° corner; 5 cm along the bisector. Curve З1 – (5 cm point) – C2. OYU 8:12–9:00.
-    VERIFY(OYU 9:08): a 0.5 cm hollow is mentioned right after; where it goes is unclear.
-19. **Collar (босоо зах).** Rectangle: half the neck × 4–4.5 cm. Divide the base in thirds; from the third nearest the front
-    end, curve the base up to 1 cm at the front end. Take 1 cm in at the top front and join; round the front corner.
-    OYU 9:22–10:56. VERIFY(OYU 9:47–10:06): which corners get the 1 cm is read from the drawing.
+Ours where the books are silent (decisions): the curves' exact shapes (D-26…D-28), the template taken as the neck's cutting line
+and sewn 1 cm in, and the collar made exactly as long as that sewing line, within 0–3 mm of Тх/2 for necks 34–36 cm (§3).
 
-## 3. Not in this source
+## 3. Seam allowance
 
-Seam allowances (a viewer asks for them in the comments; not given), the cuff (нударга), buttons and loops (товч, гогцоо),
-side slits, the sash. `TODO(pattern-maker)` until a source covers them.
+The books sew 1 cm from the edge (DT9 p.30–31; DT11 p.109 «by the баривч method») but do not say whether the block's lines
+include it. The neck points that way: a cut circle of radius Тх/8 is only about Тх round when sewn 1 cm in. Edged edges are bound
+with a bias strip sewn 0.5 cm onto the cloth (DT11 p.110), backed by a facing (DT9 p.27). VERIFY(pattern-maker).
+
+## 4. Kept from OYU (not in the textbooks)
+
+Waist and hip lines (guides only), the hip check (block ≥ hip ÷ 4 + 1 cm at the hip line) and the fitted-waist option
+(1 cm in at the waist). See `deel-oyu.md`.
+
+## 5. In the books, not drafted (2026-12-23 check)
+
+- **Side slits (оноо), DT11 p.98 Fig. 2.1.2:** 30–40 cm up the side seam from the hem, drawn on the энгэр/sleeve variants figure.
+- **Энгэр and sleeve variants, DT11 p.98:** мөөрөлжин, дөрвөлжин, догол, ташуу энгэр (5–6 cm «амьсгал», 6–8 cm, 2 cm, 1 cm marks);
+  бачуу sleeve, sleeve narrowed to Тбуг/2 + 1 at the end; round, square and lay-down collars with their own neck templates
+  (R = Тх/8 + 1 with 6–8 cm; R = collar length / 8).
+- **Knot buttons, DT11 p.112 Fig. 2.1.27 Б:** drawn (not measured): two on the энгэр by the collar, one at the underarm end of the
+  энгэр, two down the side seam about the waist. Uran's marks (D-74) follow that layout.
+- DT11 p.101–107 «дан дээл» is drafted from the shoulder-seamed bodice block («мөртэй хувцасны суурь үлгэр»): another garment.
+- **Sewing order, DT11 p.110–112 and DT9 p.26–31:** transcribed in `deel-sewing.md`, built as the studio's steps (D-94).
+- DT11 p.112 Fig. 2.1.25 lists a deel cut in eleven pieces (back 2, sleeves 2, separate энгэр pieces): another cutting method.
+
+The infant баривч (DT9 p.22, p.30) is a fixed cm pattern, not this block. The Aldrich books in the folder (women's 5th ed.,
+menswear) have no deel; «Patternmaking for Fashion Design» is not used (licence).

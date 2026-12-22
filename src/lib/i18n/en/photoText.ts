@@ -11,8 +11,7 @@ export const photoText = {
   reading: "Reading your garment…",
   opening: "Opening your pattern…",
   examples: "Try an example:",
-  notTee:
-    "This doesn’t look like a garment Uran drafts yet (T-shirt, dress, skirt or trousers), so the pattern will be the closest tee.",
+  notTee: "We couldn’t find a garment in this photo. Try a photo where one garment is clearly visible, or open the closest tee.",
   openAnyway: "Open the closest tee",
   reference: {
     title: "Your photo",
@@ -24,7 +23,7 @@ export const photoText = {
       start: "Copy a decoration",
       cancel: "Stop copying",
       hint: "Drag a box round a decoration on the photo: it is cut out and put on the garment at the same place. Move, size or remove it on the pattern.",
-      none: "Couldn’t place it: this garment has no piece there, or it already has 6 pictures.",
+      none: "Couldn’t place it: this garment has no piece there, or the design already holds as many pictures as it can (40).",
     },
     /** Decorations copied from the photo (D-82), named on the pattern and the graphic panel. */
     decorations: { applique: "Appliqué", embroidery: "Embroidery", beading: "Beading", lace: "Lace motif", badge: "Badge", flower: "Fabric flower", bow: "Bow", brooch: "Brooch", panel: "Print panel", other: "Decoration" },
@@ -76,8 +75,8 @@ export const photoText = {
     cuffs: { plain: "Same colour", contrast: "Another colour" },
     trimWidths: { line: "Thin line", band: "Wide band", double: "Two lines" },
     motifs: { none: "None", chest_roundel: "Roundel on the chest", back_roundel: "Roundel on the back", hem_border: "Border along the hem", sleeve_bands: "Bands on the sleeves", badge: "Badge from the photo" },
-    beltKinds: { sash: "Tied sash", leather: "Leather, buckle", cord: "Cord, tassels", corset: "Corset belt" },
-    sashPatterns: { plain: "Plain", brocade: "Brocade", embroidered: "Embroidered", striped: "Striped" },
+    beltKinds: { sash: "Tied sash", leather: "Leather, buckle", plates: "Silver plates (мөнгөн бүс)", cord: "Cord, tassels", corset: "Corset belt" },
+    sashPatterns: { plain: "Plain", brocade: "Brocade", embroidered: "Embroidered", striped: "Striped", khee: "Хээ (meander)" },
     /** What a photo showed worn below the top, put on under it in 3D (changed with the 3D Underneath picker). */
     lowers: { trousers: "Trousers", jeans: "Jeans", skirt: "Skirt", shorts: "Shorts", none: "None" },
     notes: { measured: "measured from the photo", detected: "seen in the photo", estimated: "estimated from the garment type", guessed: "not visible, guessed", split: "two readings of the photo disagreed" },

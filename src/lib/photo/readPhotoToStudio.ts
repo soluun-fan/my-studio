@@ -6,6 +6,7 @@ import { readPartsReview } from "@/lib/parts/readPartsReview";
 import { withReadParts } from "@/lib/parts/withReadParts";
 import { garmentKind } from "@/lib/pattern/garmentKind";
 import { withPlacedMotif } from "@/lib/prints/withPlacedMotif";
+import { readingOfType } from "@/lib/pattern/readingOfType";
 import { readingToSpec } from "@/lib/pattern/readingToSpec";
 import { studioSpecHref } from "@/lib/pattern/studioSpecHref";
 import { undraftedDetailsOf } from "@/lib/pattern/undraftedDetailsOf";
@@ -60,7 +61,8 @@ async function readPicture(picture: Blob, signal: AbortSignal): Promise<PhotoToS
   const run = currentPhotoRun();
   const result = await postAiRequest<{ reading: TeePhotoReading; second?: TeePhotoReading | null }>(`/api/analyse-tee-photo${run ? `?run=${run}` : ""}`, form, signal);
   if (!result.ok) return result;
-  const { reading, second = null } = result.data;
+  // Every garment type opens as the nearest drafted garment (D-93): a shirt as the jacket with a shirt collar, a hoodie as the hooded tee.
+  const read0 = result.data.reading, type = read0.garmentType, reading = readingOfType(read0), second = result.data.second ? readingOfType(result.data.second) : null;
   const [colours, isKept, found] = await Promise.all([photoColours(picture, reading.garmentBox), keepStudioPhoto(picture), posing]);
   const readKind = garmentKind(readingToSpec(reading, DEFAULT_SPEC));
   // The hem is followed from a clothes mask or the garment's colour; the AI's box, whose edges a small model places loosely, is the fallback.
@@ -102,9 +104,10 @@ async function readPicture(picture: Blob, signal: AbortSignal): Promise<PhotoToS
   };
   // What is worn below a top, put on under it in 3D in its measured colour (coverage audit item 1).
   const lower = lowerOfReading(reading, kind, scan ? scan.lowerHex : null);
-  keepStudioReview({ ...(body && { body }), ...withLowerReview(splitReview(photoReview(reviewed, kind, measures, guides), { spec, look }, split), lower, reading), ...readPartsReview(reading.parts ?? [], spec.addedParts ?? []) });
+  keepStudioReview({ ...(body && { body }), ...(type && { garmentType: type }), ...withLowerReview(splitReview(photoReview(reviewed, kind, measures, guides), { spec, look }, split), lower, reading), ...readPartsReview(reading.parts ?? [], spec.addedParts ?? []) });
   // A deel's cuffs seen in another colour are made (its sleeve facings turned out); a hoof cuff stays named as before.
   const details = kind === "deel" && cuffDye ? reading.details.filter((detail) => detail !== "cuffs") : reading.details;
   const href = withLowerHref(studioSpecHref(placedSpec, look, isKept, undraftedDetailsOf(kind, kind === "deel" && reading.deelSleeveEnd.value === "hoof_cuff" ? [...details, "cuffs"] : details, detailsOfParts(spec.addedParts)), measures), lower);
-  return { ok: true, href, isDrafted: reading.garment !== "other" };
+  // Only a photo of no garment, or one an older reader could not name, asks first: any clothing opens (D-93).
+  return { ok: true, href, isDrafted: type ? type !== "not_clothing" : read0.garment !== "other" };
 }

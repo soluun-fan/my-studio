@@ -1,8 +1,12 @@
 import { describe, expect, it, vi } from "vitest";
 import { AiError } from "@/lib/ai/AiError";
-import { photoReaders } from "@/lib/ai/photoReaders";
-import { readWithFallback } from "@/lib/ai/readWithFallback";
-import type { PhotoReader, TeePhotoReading } from "@/types/ai";
+import { askChunks } from "@/lib/ai/askChunks";
+import { photoAsk } from "@/lib/ai/photoAsk";
+import { readChunks } from "@/lib/ai/readChunks";
+import { readerChain } from "@/lib/ai/readerChain";
+import { readingOf } from "@/lib/ai/readingOf";
+import { coreAskSchema } from "@/lib/ai/schema/coreAskSchema";
+import type { AskReader, TeePhotoReading } from "@/types/ai";
 
 vi.mock("server-only", () => ({}));
 
@@ -22,37 +26,44 @@ const READING: TeePhotoReading = {
   details: [],
 };
 
-const answers = (name: PhotoReader["name"], answer: () => Promise<unknown>): PhotoReader => ({ name, read: vi.fn(answer) });
-const failing = (name: PhotoReader["name"], code: AiError["code"]) => answers(name, () => Promise.reject(new AiError(code, 503)));
+/** What the core reading asks of `READING`; the extras take their defaults there. */
+const CORE_OF_READING = Object.fromEntries(Object.keys(coreAskSchema.shape).map((key) => [key, READING[key as keyof TeePhotoReading]]));
+const answers = (name: AskReader["name"], answer: () => Promise<unknown>) => ({ name, ask: vi.fn(answer) }) satisfies AskReader;
+const failing = (name: AskReader["name"], code: AiError["code"]) => answers(name, () => Promise.reject(new AiError(code, 503)));
 
 describe("photo reader order", () => {
   it("lists Claude, Gemini, Groq and Ollama, each only with its key, Ollama always last", () => {
-    expect(photoReaders({}).map((reader) => reader.name)).toEqual(["ollama"]);
-    expect(photoReaders({ GROQ_API_KEY: "g", GEMINI_API_KEY: "m" }).map((reader) => reader.name)).toEqual(["gemini", "groq", "ollama"]);
+    expect(readerChain({}).map((reader) => reader.name)).toEqual(["ollama"]);
+    expect(readerChain({ GROQ_API_KEY: "g", GEMINI_API_KEY: "m" }).map((reader) => reader.name)).toEqual(["gemini", "groq", "ollama"]);
     const all = { ANTHROPIC_API_KEY: "a", GEMINI_API_KEY: "m", GROQ_API_KEY: "g" };
-    expect(photoReaders(all).map((reader) => reader.name)).toEqual(["claude", "gemini", "groq", "ollama"]);
-    expect(photoReaders({ GEMINI_API_KEY: "  " }).map((reader) => reader.name)).toEqual(["ollama"]);
+    expect(readerChain(all).map((reader) => reader.name)).toEqual(["claude", "gemini", "groq", "ollama"]);
+    expect(readerChain({ GEMINI_API_KEY: "  " }).map((reader) => reader.name)).toEqual(["ollama"]);
   });
 });
 
-describe("readWithFallback", () => {
+/** The core reading as the photo route reads it (D-88): its chunks asked at once down the chain, joined into one reading. */
+const readWithFallback = (readers: AskReader[], photo: typeof PHOTO, signal?: AbortSignal) => readChunks(readers, askChunks(photoAsk(photo)), true, signal).then(readingOf);
+/** How many chunks the core reading is asked in: each reader that is asked is asked once per chunk. */
+const CHUNKS = askChunks(photoAsk(PHOTO)).length;
+
+describe("the core reading down the reader chain, in chunks (D-88)", () => {
   it("returns the first reader's valid answer without asking the others", async () => {
     const later = answers("groq", () => Promise.resolve(READING));
-    await expect(readWithFallback([answers("gemini", () => Promise.resolve(READING)), later], PHOTO)).resolves.toEqual(READING);
-    expect(later.read).not.toHaveBeenCalled();
+    await expect(readWithFallback([answers("gemini", () => Promise.resolve(READING)), later], PHOTO)).resolves.toMatchObject(CORE_OF_READING);
+    expect(later.ask).not.toHaveBeenCalled();
   });
 
   it("passes on a failure or a used-up limit to the next reader", async () => {
     const readers = [failing("claude", "not_configured"), failing("gemini", "busy"), answers("groq", () => Promise.resolve(READING))];
-    await expect(readWithFallback(readers, PHOTO)).resolves.toEqual(READING);
-    for (const reader of readers) expect(reader.read).toHaveBeenCalledTimes(1);
+    await expect(readWithFallback(readers, PHOTO)).resolves.toMatchObject(CORE_OF_READING);
+    for (const reader of readers) expect(reader.ask).toHaveBeenCalledTimes(CHUNKS);
   });
 
   it("rejects an answer the schema does not allow and asks the next reader", async () => {
     const bad = answers("gemini", () => Promise.resolve({ ...READING, fabric: field("cardboard") }));
     const next = answers("ollama", () => Promise.resolve(READING));
-    await expect(readWithFallback([bad, next], PHOTO)).resolves.toEqual(READING);
-    expect(next.read).toHaveBeenCalled();
+    await expect(readWithFallback([bad, next], PHOTO)).resolves.toMatchObject(CORE_OF_READING);
+    expect(next.ask).toHaveBeenCalled();
   });
 
   it("reports the most useful reason when every reader fails", async () => {
@@ -70,6 +81,6 @@ describe("readWithFallback", () => {
     });
     const next = answers("ollama", () => Promise.resolve(READING));
     await expect(readWithFallback([first, next], PHOTO, stop.signal)).rejects.toThrow("aborted");
-    expect(next.read).not.toHaveBeenCalled();
+    expect(next.ask).not.toHaveBeenCalled();
   });
 });

@@ -1,3 +1,4 @@
+import { allowanceLabelOf } from "@/lib/pattern/allowanceLabelOf";
 import { cutLabelOf } from "@/lib/pattern/cutLabelOf";
 import { pieceLabel } from "@/lib/pattern/pieceLabel";
 import { X } from "lucide-react";
@@ -54,7 +55,7 @@ export default function PieceDetailPanel({ details, onClose, isDocked = false }:
           </div>
         ))}
       </dl>}
-      <p className={`${isDocked ? "" : "border-t"}} border-line px-3 py-2 text-[11.5px] text-ink-2`}>{fillTemplate(labels.allowance, { sa: piece.allowance })}</p>
+      <p className={`${isDocked ? "" : "border-t"}} border-line px-3 py-2 text-[11.5px] text-ink-2`}>{allowanceLabelOf(piece, labels)}</p>
       <section className="border-t border-line px-3 py-2.5">
         <h3 className="mb-1.5 text-[11px] font-semibold text-ink-3 uppercase">{t.measurements}</h3>
         <ul className="space-y-1">

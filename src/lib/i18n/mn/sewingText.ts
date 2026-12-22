@@ -1,5 +1,6 @@
 import type { Dictionary } from "@/types/i18n";
 import { blazerStepsText } from "./blazerStepsText";
+import { deelStepsText } from "./deelStepsText";
 import { jacketStepsText } from "./jacketStepsText";
 import { partText } from "./partText";
 import { kindStepsText } from "./kindStepsText";
@@ -9,6 +10,7 @@ import { trimStepsText } from "./trimStepsText";
 export const sewingText: Dictionary["sewing"] = {
   units: { metres: "м", yards: "ярд", cm: "см" },
   fabricTitle: "Шаардлагатай даавуу",
+  contrastCloth: "Мөн өөр өнгийн даавуу {metres} м (ижил өргөнтэй): {pieces}. Дээрх тоонд ороогүй.",
   guideTitle: "Оёх алхам · {count}",
   folds: {
     halfFold: { note: "хоёр нугалсан", step: "Уртааш нь хоёр нугална" },
@@ -109,6 +111,7 @@ export const sewingText: Dictionary["sewing"] = {
     bodyHemCurved: { title: "Хормой", detail: "2.5 см нугалж, муруй хэсгийг уураар зөөлөн суулгаж тэгшилээд хос зүүгээр оёно. Задгайтай бол хормой, задгайн ирмэгийг хамт нугалж булангаар нь эргүүлж оёно." },
   },
   yardageWaistband: "{width} см өргөн даавуу, {fold}. Агшилтын 10%-тай нийт {length} см орчим. Бүслүүрт ~0.1 м судалтай сүлжмэл, 2.5 см өргөн резин нэмнэ.",
+  deelSash: { title: "Бүс хийх", detail: "БҮСИЙГ уртааш нь нүүрээр нь нугалж, урт зах, хоёр үзүүрийг {sa} оёдлоор оёж 10 см нүх үлдээнэ; эргүүлж индүүдээд нүхийг далд оёно. Товчилсон дээлийн гадуур бэлхүүсээр гурав ороож хажуу талд зангидаж, хоёр үзүүрийг унжуулна (Уран-ы өөрийн дараалал, хэв загварчин шалгаагүй)." },
   trims: trimStepsText,
   dressSteps: {
     prepare: { title: "Бэлтгэж, зүсэх", detail: "Даавуугаа эхлээд угаана. {fold}. НУГАЛААН ДЭЭР гэсэн хэсгүүдийг нугалаан дээр тавина; туузнуудыг 1 ширхэг, суганы туузыг 2 ширхэг зүснэ. Тэмдгүүдийг {sa}-ээс гүнзгий биш хайчилна." },
@@ -129,6 +132,7 @@ export const sewingText: Dictionary["sewing"] = {
   },
   jacketSteps: jacketStepsText,
   blazerSteps: blazerStepsText,
+  deelSteps: deelStepsText,
   kindSteps: kindStepsText,
   skirtShapeSteps: skirtShapeStepsText,
   parts: partText,

@@ -25,7 +25,7 @@ describe("the deel's knot buttons and loops (D-74)", () => {
   });
 
   it("marks four buttons on the body: at the neck end of the энгэр, under the arm (C2) and two down the side 10 cm apart", () => {
-    const marks = centres(piece("deelBody").guides!);
+    const marks = centres(piece("deelBody").guides!.filter(({ mark }) => mark === "button"));
     expect(marks).toHaveLength(4);
     const C2 = { x: draft.points.C2.x / 10, y: draft.points.C2.y / 10 };
     expect(Math.hypot(marks[1].x - C2.x, marks[1].y - C2.y)).toBeLessThan(1e-6);

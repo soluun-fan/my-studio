@@ -45,6 +45,8 @@ export type OutlineSegment =
   | { kind: "cubic"; c1: Point; c2: Point; to: Point; onFold?: boolean; isHem?: boolean; edge?: string; continues?: boolean };
 
 export type Notch = { at: Point; angle: number; count: 1 | 2 };
+/** What a guide line marks when not a fold: a knot button's place, a pocket's or patch's place. */
+export type GuideMark = "button" | "place"; export type PieceGuide = { from: Point; to: Point; mark?: GuideMark };
 export type DimensionKind = "quarterChest" | "length" | "shoulder" | "bicep" | "cap" | "bandLength" | "bandWidth" | "quarterHip" | "legWidth";
 export type Dimension = { from: Point; to: Point; kind: DimensionKind; value: number; offset: number };
 
@@ -60,21 +62,19 @@ export type PieceId =
 export type PieceDraft = {
   id: ClothPieceId;
   cut: "fold" | "pair" | "single";
-  /** Extra dashed guide lines inside the piece, e.g. the neckband fold line. */
-  guides?: { from: Point; to: Point }[];
+  /** Dashed guide lines inside the piece: a fold line (the neckband's) unless `mark` says what else (`GuideMark`). */ guides?: PieceGuide[]; /** Drafted lines inside the piece, captioned (the deel's энгэр and back neck). */ marks?: import("./pieceMark").PieceMark[];
   start: Point;
   outline: OutlineSegment[];
   notches: Notch[];
   grainline: { from: Point; to: Point };
   labelAt: Point;
   dimensions: Dimension[];
-  /** Set by outline edits: each corner's name (drafted, or `<segment key>+<n>` added) and each segment's part key. */
-  pointNames?: string[]; partKeys?: string[];
-  /** A piece drawn by hand carries the name the user gave it (drafted pieces are named by `id`). */
-  name?: string;
+  /** Set by outline edits: each corner's name (drafted, or `<segment key>+<n>` added) and each segment's part key. */ pointNames?: string[]; partKeys?: string[];
+  /** A piece drawn by hand carries the name the user gave it (drafted pieces are named by `id`). */ name?: string;
   /** A generated part (`addedParts`): how it is cut, and what it looks like (its name when it was given none). */ part?: import("./addedPart").PartShape; look?: import("./addedPart").PartLook;
   /** Allowances (cm) the drafting book sets per edge name (a blazer's 4 cm hem, D-68), over the garment's seam and hem allowance; edges set by hand still win. */ bookAllowances?: Record<string, number>;
   /** How many are cut, when `cut` ("single") does not say: a ruffle's panels, a sleeve flounce's two rings. */ copies?: number;
+  /** Hem allowance (cm) the draft states when its outline marks no hem (the deel's body, DEEL_PATTERN_SETTINGS); printed on the piece only. */ hemAllowance?: number;
 };
 export type Bounds = { minX: number; minY: number; maxX: number; maxY: number };
 
@@ -130,8 +130,8 @@ export type YardageEstimate = {
   meters: number;
   /** Length (cm) added so a matched print can be laid on every piece (D-72), included in `lengthCm`; absent = none. */
   printExtraCm?: number;
-  /** What else to buy for the trims added (D-64): straps, elastic, zips; absent = nothing. */
-  alsoNeeded?: import("./trimNotion").TrimNotion[];
+  /** What else to buy for the trims added (D-64): straps, elastic, zips; absent = nothing. */ alsoNeeded?: import("./trimNotion").TrimNotion[];
+  /** Pieces cut in another colour (D-80) and the cloth each needs, left out of `lengthCm`; absent = every piece from the one cloth. */ contrast?: import("./prints").ContrastCloth[];
 };
 
 export type PresetSlug = "relaxed-crew-tee" | "slim-v-neck" | "oversized-long-sleeve";

@@ -1,17 +1,14 @@
 import "server-only";
 import type { ReaderAsk } from "@/types/ai";
 import type { EncodedPhoto } from "./readImageField";
-import { teePhotoReadingSchema } from "./schema/teePhotoReadingSchema";
+import { coreAskSchema } from "./schema/coreAskSchema";
 import { TEE_PHOTO_PROMPT } from "./teePhotoPrompt";
 
 /**
- * The answer a reader is held to: the reading without the decorations list (D-82). With six boxed decorations the structured
- * answer's grammar grew past what Claude accepts ("The compiled grammar is too large", 400), and every photo failed as
- * unreadable; decorations come from "Copy a decoration" until they are asked in a request of their own.
+ * What a reader is asked about a garment photo: the core style choices of `teePhotoReadingSchema` (`coreAskSchema`), never geometry.
+ * The whole reading in one answer was over Claude's grammar limit (400, 2026-12-23): the extras (`extrasAsk`, D-87) and the
+ * decorations (`decorationsAsk`, D-86) are asked beside it. `tests/ai/askedGrammar` keeps each from growing.
  */
-const ASKED_SCHEMA = teePhotoReadingSchema.omit({ decorations: true });
-
-/** What a reader is asked about a garment photo: the style choices of `teePhotoReadingSchema`, never geometry. */
 export function photoAsk(photo: EncodedPhoto): ReaderAsk {
-  return { system: TEE_PHOTO_PROMPT, text: "Read this garment.", schema: ASKED_SCHEMA, photo };
+  return { system: TEE_PHOTO_PROMPT, text: "Read this garment.", schema: coreAskSchema, photo };
 }

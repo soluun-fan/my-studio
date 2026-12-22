@@ -35,6 +35,7 @@ export function studioSpecHref(
   // The sash's own surface (its piece's print) and what is worn at the waist (D-77).
   const sashPattern = sashPatternOf(spec);
   if (spec.style.hasSash && spec.style.beltKind) params.set("belt", spec.style.beltKind);
+  if (spec.style.hasSash && spec.style.beltTie) params.set("tie", spec.style.beltTie);
   if (spec.style.hasSash && sashPattern !== "plain") params.set("beltPrint", sashPattern);
   if (spec.style.hasSash && sashPattern !== "plain" && sash?.printHex && sashPattern !== "brocade") params.set("beltAccent", sash.printHex);
   if (garment === "dress" && spec.style.dressSleeve && spec.style.dressSleeve !== "none") params.set("dressSleeve", spec.style.dressSleeve);
@@ -43,6 +44,7 @@ export function studioSpecHref(
   if ((spec.style.collar || garment === "jacket") && spec.style.closure) params.set("closure", spec.style.closure);
   if (garment === "tee" && spec.style.hem && spec.style.hem !== "straight") params.set("hem", spec.style.hem);
   if (garment === "tee" && spec.style.hasSideSlits) params.set("slits", "1");
+  if (garment === "jacket" && spec.style.jacketCut === "blazer") params.set("cut", "blazer");
   if (isTop && spec.style.hasPocket) params.set("pocket", "1");
   if (isTop && spec.style.hasCuffs) params.set("cuffs", "1");
   if (garment === "pants" && spec.style.legShape && spec.style.legShape !== "straight") params.set("leg", spec.style.legShape);

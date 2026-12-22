@@ -29,7 +29,7 @@ describe("decorations named by the photo reader (D-82)", () => {
     for (const word of [...DECORATION_VALUES.kind, ...DECORATION_VALUES.on]) expect(DECORATIONS_PROMPT).toContain(`"${word}"`);
   });
 
-  it("keep only those in the agreed words, boxes turned the right way, at most six; none named is none", () => {
+  it("keep only those in the agreed words, boxes put on the grid and turned the right way, no ceiling of six; none named is none", () => {
     const answer = withReadableDecorations({
       garment: "tee",
       decorations: [
@@ -37,10 +37,12 @@ describe("decorations named by the photo reader (D-82)", () => {
         { kind: "sequins", on: "front", box },
         { kind: "badge", on: "back", box: { left: 600, top: 400, right: 500, bottom: 300 } },
         { kind: "bow", on: "front", box: { left: 500, top: 300, right: 501, bottom: 302 } },
+        { kind: "lace", on: "hem", box: { left: -20, top: 900.4, right: 80, bottom: 1040 } },
         ...Array.from({ length: 8 }, () => ({ kind: "flower", on: "collar", box })),
       ],
     }) as { decorations: { kind: string; box: typeof box }[] };
-    expect(answer.decorations).toHaveLength(6);
+    expect(answer.decorations).toHaveLength(11);
+    expect(answer.decorations[2].box).toEqual({ left: 0, top: 900, right: 80, bottom: 1000 });
     expect(answer.decorations[0].kind).toBe("applique");
     expect(answer.decorations[1]).toEqual({ kind: "badge", on: "back", box: { left: 500, top: 300, right: 600, bottom: 400 } });
     expect(withReadableDecorations({ garment: "tee" })).toEqual({ garment: "tee" });

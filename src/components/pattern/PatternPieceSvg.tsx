@@ -1,3 +1,4 @@
+import { allowanceLabelOf } from "@/lib/pattern/allowanceLabelOf";
 import { cutLabelOf } from "@/lib/pattern/cutLabelOf";
 import { pieceLabel } from "@/lib/pattern/pieceLabel";
 import { fillTemplate } from "@/lib/i18n/fillTemplate";
@@ -8,6 +9,7 @@ import FoldMarker from "./FoldMarker";
 import GrainlineArrow from "./GrainlineArrow";
 import NotchMark from "./NotchMark";
 import PieceGuides from "./PieceGuides";
+import PieceMarks from "./PieceMarks";
 
 type PatternPieceSvgProps = {
   piece: PatternPiece;
@@ -54,7 +56,8 @@ export default function PatternPieceSvg({ piece, showDimensions, labels, isSelec
         <path data-ui="true" d={piece.cutPath} style={{ fill: "var(--accent)", fillOpacity: 0.16, stroke: "var(--accent)" }} strokeWidth={0.35} strokeLinejoin="round" />
       )}
       <path d={piece.seamPath} fill="none" style={{ stroke: "var(--seam, #64748b)" }} strokeWidth={0.05} strokeDasharray="0.4 0.25" />
-      {piece.guides && <PieceGuides guides={piece.guides} label={labels.foldLine} />}
+      {piece.guides && <PieceGuides guides={piece.guides} labels={labels} />}
+      {piece.marks && <PieceMarks marks={piece.marks} labels={labels.marks} />}
       {piece.notches.map((notch, index) => (
         <NotchMark key={index} notch={notch} length={piece.allowance} />
       ))}
@@ -71,7 +74,7 @@ export default function PatternPieceSvg({ piece, showDimensions, labels, isSelec
           {cutLabelOf(piece, labels.cut)}
         </text>
         <text x={labelAt.x} y={labelAt.y + 2.6} fontSize={0.7} opacity={0.75}>
-          {fillTemplate(labels.allowance, { sa: piece.allowance })}
+          {allowanceLabelOf(piece, labels)}
         </text>
       </g>
 

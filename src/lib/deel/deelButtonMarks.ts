@@ -1,5 +1,5 @@
 import type { DeelDraft } from "@/types/deel";
-import type { Point } from "@/types/pattern";
+import type { PieceGuide, Point } from "@/types/pattern";
 
 /** Half the arms of a button's cross mark, cm. */
 const ARM_CM = 0.6;
@@ -9,7 +9,7 @@ const SIDE_APART_CM = 10;
 const CHEST_SHARE = 0.12;
 
 const cm = ({ x, y }: Point): Point => ({ x: x / 10, y: y / 10 });
-const cross = ({ x, y }: Point) => [{ from: { x: x - ARM_CM, y }, to: { x: x + ARM_CM, y } }, { from: { x, y: y - ARM_CM }, to: { x, y: y + ARM_CM } }];
+const cross = ({ x, y }: Point): PieceGuide[] => [{ from: { x: x - ARM_CM, y }, to: { x: x + ARM_CM, y }, mark: "button" }, { from: { x, y: y - ARM_CM }, to: { x, y: y + ARM_CM }, mark: "button" }];
 
 /** The point `share` of the way along a polyline, by length. */
 function along(points: Point[], share: number): Point {
@@ -36,7 +36,7 @@ function sideAt({ outline, points: { C2, H } }: DeelDraft, y: number): Point {
  * side seam (C2, as D-32's underarm button) and two down the side from the waist line, 10 cm apart. Not in the books (DT9 p.28 gives
  * only how they are made). `body` on the quarter block, `collar` on the collar half. TODO(pattern-maker): the exact places.
  */
-export function deelButtonMarks(draft: DeelDraft): { body: { from: Point; to: Point }[]; collar: { from: Point; to: Point }[] } {
+export function deelButtonMarks(draft: DeelDraft): { body: PieceGuide[]; collar: PieceGuide[] } {
   const { C2 } = draft.points;
   const front = Math.max(...draft.collar.outline.map(({ x }) => x)), height = -Math.min(...draft.collar.outline.map(({ y }) => y));
   const body = [along(draft.enger, CHEST_SHARE), C2, sideAt(draft, draft.waistY), sideAt(draft, draft.waistY + SIDE_APART_CM * 10)];

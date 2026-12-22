@@ -24,7 +24,7 @@ function withGuide(piece: PatternPiece, shape: PartShape): PatternPiece {
   const isMirrored = piece.cut === "fold" && shape.right <= 0;
   const [left, right] = isMirrored ? [-shape.right, -shape.left] : [Math.max(shape.left, piece.cut === "fold" ? 0 : shape.left), shape.right];
   const corners = [{ x: left, y: shape.top }, { x: right, y: shape.top }, { x: right, y: shape.bottom }, { x: left, y: shape.bottom }];
-  return { ...piece, guides: [...(piece.guides ?? []), ...corners.map((from, k) => ({ from, to: corners[(k + 1) % 4] }))] };
+  return { ...piece, guides: [...(piece.guides ?? []), ...corners.map((from, k) => ({ from, to: corners[(k + 1) % 4], mark: "place" as const }))] };
 }
 
 /** The pattern with its generated parts (`GarmentSpec.addedParts`) drafted under it on the sheet. A hem a part is sewn to is a seam then: cut with the seam allowance, not turned up. */

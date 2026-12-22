@@ -1,4 +1,5 @@
 import { blazerStepsText } from "./blazerStepsText";
+import { deelStepsText } from "./deelStepsText";
 import { jacketStepsText } from "./jacketStepsText";
 import { partText } from "./partText";
 import { kindStepsText } from "./kindStepsText";
@@ -8,6 +9,7 @@ import { trimStepsText } from "./trimStepsText";
 export const sewingText = {
   units: { metres: "m", yards: "yd", cm: "cm" },
   fabricTitle: "Fabric needed",
+  contrastCloth: "Also {metres} m of the second cloth (same width) for: {pieces}. Not counted above.",
   guideTitle: "Sewing steps · {count}",
   folds: {
     halfFold: { note: "folded in half lengthwise", step: "Fold it in half lengthwise" },
@@ -108,6 +110,7 @@ export const sewingText = {
     bodyHemCurved: { title: "Hem the body", detail: "Press up the 2.5 cm hem, easing it round the curves with steam so it lies flat, then twin-needle. With slits, turn the hem and the slit edges together and stitch round the corner." },
   },
   yardageWaistband: "{width} cm wide fabric, {fold}. About {length} cm incl. 10% for shrinkage. Add ~0.1 m rib and a 2.5 cm elastic for the waistband.",
+  deelSash: { title: "Make the бүс", detail: "Fold the SASH right sides together lengthwise, sew the long edge and both ends with {sa}, leaving a 10 cm gap; turn it out, press it and slipstitch the gap. It is worn wound three times round the waist over the closed deel and tied at the side, its two ends hanging (Uran's own order, not yet checked by a pattern maker)." },
   trims: trimStepsText,
   dressSteps: {
     prepare: { title: "Prepare and cut", detail: "Wash the fabric first. {fold}. Put every piece marked ON FOLD on the fold; cut the bands once, the armhole bands twice. Snip the notches, no deeper than {sa}." },
@@ -128,6 +131,7 @@ export const sewingText = {
   },
   jacketSteps: jacketStepsText,
   blazerSteps: blazerStepsText,
+  deelSteps: deelStepsText,
   kindSteps: kindStepsText,
   skirtShapeSteps: skirtShapeStepsText,
   parts: partText,

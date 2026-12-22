@@ -1,3 +1,4 @@
+import { GRAPHIC } from "@/lib/graphics/graphicSettings";
 import { describe, expect, it, vi } from "vitest";
 import { DEFAULT_SPEC } from "@/lib/constants";
 import { graphicsSchema } from "@/lib/graphics/graphicsSchema";
@@ -53,14 +54,17 @@ describe("decorations from a photo, placed on the pattern pieces (D-82)", () => 
     expect(decorationGraphic(patternOf("deel"), decoration(chest(1)), "A")?.piece).toBe("deelBody");
   });
 
-  it("joins the design's graphics with fresh ids, never twice, at most six, and is kept by the saved design's check", () => {
+  it("joins the design's graphics with fresh ids, never twice, no ceiling of six (only the design's safety bound), and is kept by the saved design's check", () => {
     const spec = applyGarmentKind(DEFAULT_SPEC, "tee"), pattern = draftPattern(spec);
     const once = withPhotoDecorations(spec, pattern, [decoration(chest(1)), decoration(sleeve, `${PNG}A`)], (kind) => `${kind}!`);
     expect(once.graphics?.map(({ id }) => id)).toEqual(["graphic-1", "graphic-2"]);
     expect(once.graphics?.[0].name).toBe("applique!");
     expect(withPhotoDecorations(once, pattern, [decoration(chest(1))], String)).toBe(once);
     const many = withPhotoDecorations(spec, pattern, Array.from({ length: 9 }, (_, k) => decoration(chest(1), `${PNG}${"A".repeat(k)}`)), String);
-    expect(many.graphics).toHaveLength(6);
+    expect(many.graphics).toHaveLength(9);
+    const runaway = withPhotoDecorations(spec, pattern, Array.from({ length: GRAPHIC.most + 3 }, (_, k) => decoration(chest(1), `${PNG}${"A".repeat(k)}`)), String);
+    expect(runaway.graphics).toHaveLength(GRAPHIC.most);
+    expect(graphicsSchema.safeParse(JSON.parse(JSON.stringify(runaway.graphics))).success).toBe(true);
     const saved = graphicsSchema.parse(JSON.parse(JSON.stringify(once.graphics)));
     expect(saved[1].side).toBe("left");
     expect(saved[0].decoration).toEqual({ kind: "applique" });
