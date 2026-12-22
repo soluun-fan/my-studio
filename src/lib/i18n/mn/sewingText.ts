@@ -1,4 +1,5 @@
 import type { Dictionary } from "@/types/i18n";
+import { blazerStepsText } from "./blazerStepsText";
 import { jacketStepsText } from "./jacketStepsText";
 import { partText } from "./partText";
 
@@ -123,6 +124,7 @@ export const sewingText: Dictionary["sewing"] = {
     hem: { title: "Хормой", detail: "2.5 см нугалж индүүдээд хос зүүгээр оёно. Долгионтохгүй байх үүднээс уураар зөөлөн индүүднэ." },
   },
   jacketSteps: jacketStepsText,
+  blazerSteps: blazerStepsText,
   kindSteps: {
     skirt: [
       { title: "Бэлтгэж, зүсэх", detail: "Даавуугаа эхлээд угаана. {fold}. ЮБКА УРД, ЮБКА АР хэсгийг нугалаан дээр тавина. БҮСЛҮҮРИЙГ 1 ширхэг зүснэ. Тэмдгүүдийг {sa}-ээс гүнзгий биш хайчилна." },

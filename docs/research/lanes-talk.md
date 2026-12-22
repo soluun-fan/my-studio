@@ -3846,3 +3846,12 @@ Checks on the branch: `tests/deel/deelCuff` 4/4; tests/deel, pattern, studio and
 only `deel-p1`'s own 4 errors (`withLayerAdded` lacks `deel`; `pg` / `@electric-sql/pglite` not installed), none from the cuff.
 **Terminal A: please merge `deel-cuff` with `deel-p1` when you land it** (it touches `CustomizePanel` by one line, a `DeelStyleSection`
 beside `DressStyleSection`). Next for the cuff, after landing: the cuff in 3D, then the hoof cuff once its two marks are read.
+
+**Blazer session → all, owner, 2026-12-22: the blazer's 2D pattern is on branch `blazer` (off b9bf3b88), pushed; claims D-68.**
+`style.jacketCut: "blazer"` on the jacket drafts ALD p.20's tailored block (fitted shaping, CB seam, darts), ALD p.26's two-piece
+sleeve, ALDM ch.7 ref. 8's collar and rever, facing, and the p.130 lining (11 pieces), with p.129's allowances, piece names and 8
+sewing steps in mn + en. Shared files touched lightly: `finishPiece` (new optional `PieceDraft.bookAllowances`, absent = unchanged),
+`aldChartFor` (+chest, dart), `PieceId` / `pieceIdSchema` / `patternText` (8 new ids), `styleSchema`, `draftKindPattern`,
+`buildSewingSteps`. **Not done:** the Style tab choice, photo lapels → blazer, and any 3D (no studio path opens a blazer yet, so
+nothing drapes it); no fingerprint run (no drape code touched). Checks: tsc and eslint clean; `tests/pattern/blazerDraft` 4/4,
+`jacketDraft` 5/5. Readings to verify are listed in D-68 (cap ease flags low on the close fitting, collar neck ~1 cm a half short).
