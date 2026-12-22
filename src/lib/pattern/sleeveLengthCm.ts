@@ -1,10 +1,11 @@
 import type { FigureLadder } from "@/lib/mannequin/figureLadder";
 
 /**
- * A sleeve seen reaching the wrist (`sleeveAt` 2) may go on over the hand, which a photo does not measure: it is the studio's
- * long sleeve (the long-sleeve tee's 58 cm), never shorter than the arm to the wrist.
+ * A sleeve seen reaching the wrist (`sleeveAt` 2) is 50 cm, never shorter than the arm to the wrist. Owner, 2026-12-22: 50, not the
+ * long-sleeve tee's 58 cm (which may go on over the hand): on the studio's renders, sleeves of 48 to 56 cm all reach the wrist, and
+ * 58 read them 2 to 10 cm long.
  */
-const LONG_SLEEVE_CM = 58;
+const LONG_SLEEVE_CM = 50;
 const AT_WRIST = 1.95;
 
 /**
