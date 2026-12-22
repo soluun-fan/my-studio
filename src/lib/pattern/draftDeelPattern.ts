@@ -14,6 +14,7 @@ import { finishPiece } from "./finishPiece";
 import { layoutPieces } from "./layoutPieces";
 import { pointsToPath } from "./pointsToPath";
 import { SASH_TAIL_CM } from "./sashTailCm";
+import { SASH_WINDS } from "./sashWinds";
 import { SASH_WIDTHS_CM } from "./sashWidths";
 
 
@@ -45,7 +46,7 @@ function studioPiece(piece: DeelPatternPiece, id: PieceId, cut: PatternPiece["cu
 export function draftDeelPattern(spec: GarmentSpec): DraftedPattern {
   const draft = draftDeel(deelInputOf(spec));
   const { allowances } = DEEL_PATTERN_SETTINGS;
-  const sash = spec.style.hasSash ? [finishPiece(draftStrip("sash", spec.measurements.waist + 2 * SASH_TAIL_CM, SASH_WIDTHS_CM[spec.style.sashWidth ?? "narrow"], false), spec.style.seamAllowance)] : [];
+  const sash = spec.style.hasSash ? [finishPiece(draftStrip("sash", SASH_WINDS * spec.measurements.waist + 2 * SASH_TAIL_CM, SASH_WIDTHS_CM[spec.style.sashWidth ?? "narrow"], false), spec.style.seamAllowance)] : [];
   // The sleeve end A2–D is drafted on the folded sleeve, so the opening the cuff is sewn round is twice it.
   const cuff = spec.style.deelCuff === "pointed" ? [studioPiece(deelCuffPiece(2 * (draft.points.D.y - draft.points.A2.y), allowances), "deelCuff", "pair")] : [];
   // A deel the photo showed without knot buttons has none drafted; their places stay the poster's (D-74).

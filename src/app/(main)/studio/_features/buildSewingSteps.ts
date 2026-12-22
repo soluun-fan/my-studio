@@ -22,8 +22,8 @@ export function buildSewingSteps(spec: GarmentSpec, text: Dictionary["sewing"], 
     return withParts(dressSewingSteps(spec, text.dressSteps, text.steps), { neckline: style.neckline === "offShoulder" ? topBand : neckband, armhole: armholes, waist, hem, sleeveHem: style.dressSleeve && style.dressSleeve !== "short" ? sleeveHemLong : sleeveHemShort });
   }
   // The deel's source has no sewing order (docs/drafting/deel.md §3): no steps rather than made-up ones.
-  // Its ornaments (D-73) have steps of their own, ours, not the source's.
-  if (kind === "deel") return withParts([], {});
+  // Its ornaments (D-73) and its бүс (D-87) have steps of their own, ours, not the source's.
+  if (kind === "deel") return withParts(style.hasSash ? [text.deelSash] : [], {});
   if (kind === "jacket") return (style.jacketCut === "blazer" ? text.blazerSteps : jacketSewingSteps(style, text)).map(withSa);
   // The waistband's own step is the third or fourth; the hem's the last.
   if (kind !== "tee") {
