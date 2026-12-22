@@ -66,7 +66,7 @@ export function wrapBelt(p: Float64Array, belt: TautBelt): void {
     const t = (far - walked[turn]) / (walked[turn + 1] - walked[turn]), at = Math.min(rows - 1, Math.max(0, (up[k] + half) / step)), row = Math.min(rows - 2, Math.floor(at)), s = at - row;
     const [a, b, c, d] = [spot(row, turn), spot(row, turn + 1), spot(row + 1, turn), spot(row + 1, turn + 1)];
     const mix = (axis: number) => (a[axis] * (1 - t) + b[axis] * t) * (1 - s) + (c[axis] * (1 - t) + d[axis] * t) * s;
-    const [x, z] = [mix(0), mix(1)], further = out ? out[k] / (Math.hypot(x, z) || 1) : 0;
+    const [x, z] = [mix(0), mix(1)], further = ((out ? out[k] : 0) + (belt.loose ?? 0)) / (Math.hypot(x, z) || 1);
     p[v * 3] = cx + x * (1 + further); p[v * 3 + 1] = y + up[k]; p[v * 3 + 2] = cz + z * (1 + further);
   });
 }

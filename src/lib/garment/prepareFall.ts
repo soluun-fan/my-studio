@@ -10,6 +10,7 @@ import { moveArm } from "./moveArm";
 import { pieceDrapeState } from "./pieceDrapeState";
 import { pinnedLooseStart } from "./pinnedLooseStart";
 import { pieceSlots } from "./pieceSlots";
+import { putSashOnLast } from "./putSashOnLast";
 import { sleeveSupport } from "./sleeveSupport";
 
 /** How long (simulated s) the dressed arms take to move into their pose. */
@@ -31,6 +32,7 @@ export function prepareFall({ mannequin, field, trunk, stride, spread, pattern, 
   if (kind === "body" && legPose) state.crossingsAtEnd = true;
   const isBareTorso = kind === "form" && display === "torso";
   const limbs = armLimbs(mannequin.arms, design.underarmY, kind === "body" ? "full" : display === "none" ? "shoulders" : display, design.coversHands);
+  const sashAt = putSashOnLast(design, cut, mesh, state, limbs);
   const { floorY } = mannequin;
   const friction = wearer.mannequin.friction;
   const form: ClothForm = { field, limbs, holdsSleeves: isBareTorso, floorY, friction };
@@ -41,6 +43,7 @@ export function prepareFall({ mannequin, field, trunk, stride, spread, pattern, 
     return share === 1 ? mannequin.arms : mannequin.arms.map((arm, k) => moveArm(spread[k], arm, share));
   };
   const formAt = (elapsed: number): ClothForm => {
+    sashAt?.(elapsed);
     if (elapsed < POSING_SECONDS) posing.limbs = armLimbs(armsAt(elapsed), design.underarmY, "full", design.coversHands);
     // A stride is taken with the arms, the legs a step at a time.
     if (elapsed < POSING_SECONDS && stride) posing.field = shareAt(elapsed) === 0 ? trunk : stride[Math.ceil(shareAt(elapsed) * stride.length) - 1];

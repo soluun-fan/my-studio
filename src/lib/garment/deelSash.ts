@@ -1,6 +1,7 @@
 import type { GarmentDesign, GarmentPiece } from "@/types/garment";
 import type { Mannequin } from "@/types/mannequin";
 import type { Point } from "@/types/pattern";
+import { VIEWER } from "@/lib/constants";
 import { drawnInUnder } from "./drawnInUnder";
 import { LAYER_GAP } from "./layerGap";
 import { trunkGirthAt } from "./trunkGirthAt";
@@ -22,15 +23,15 @@ function halfWidthAt(side: Point[], y: number): number {
 }
 
 /**
- * A deel's sash (P1) as worn: a ring tied round the deel at the wearer's own waist waist, as long as the deel is round
- * at its waist line `waistY` (four quarters), closed at the back and held by its own snugness. Its ends hang from it apart (`sashEnds`). `height`: its finished width (m).
- * Not at the draft's waist line: the form's waist lies 2 to 7 cm above that, so a sash put on there started on the hips' slope and slid.
+ * A deel's sash (P1) as worn: a ring tied round the deel at its waist line `waistY` (m down from the neck), as long as the deel is
+ * round there (four quarters), closed at the back. Its ends hang from it apart (`sashEnds`). `height`: its finished width (m).
+ * It is held taut where it is tied (`wrapBelt`), so it no longer slides off the hips' slope as the elastic ring did at this line.
  */
 export function deelSash(side: Point[], waistY: number, mannequin: Mannequin, height: number): { piece: GarmentPiece; drawnIn: GarmentDesign["drawnIn"] } {
   // Long enough to be laid right round the deel, whose panels start one layer after another inside it.
   const girth = 4 * halfWidthAt(side, waistY), length = girth + 2 * Math.PI * LAYER * LAYER_GAP;
   const corners = [{ x: 0, y: 0 }, { x: length, y: 0 }, { x: length, y: -height }, { x: 0, y: -height }];
-  const y = mannequin.landmarks.waistY - height / 2, body = trunkGirthAt(mannequin, y, y + height);
+  const y = VIEWER.neckY - waistY - height / 2, body = trunkGirthAt(mannequin, y, y + height);
   const piece: GarmentPiece = {
     key: "sash", pieceId: "sash", finish: "band", hems: [], elasticLength: Math.min(length, body + OVER_CLOTH_M),
     edges: [
