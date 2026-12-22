@@ -1,4 +1,5 @@
 import type { GarmentKind } from "@/types/pattern";
+import type { FitWidth } from "@/types/photo";
 import type { Fit } from "@/types/style";
 
 /**
@@ -12,15 +13,20 @@ const BOUNDS: Partial<Record<GarmentKind, { slim: number; middle: number; oversi
   dress: { slim: 0.94, middle: 0.98, oversized: 1.05 },
 };
 
+const ORDER: Fit[] = ["slim", "regular", "oversized"];
+
 /**
  * The fit a measured width means for a top or dress; between two fits the reader's own answer (`read`) decides, if it is one of
- * them. Null for a skirt or trousers (the torso is not theirs) or no width.
+ * them, and also when the width is only a least one and the reader saw a looser garment. Null for a skirt or trousers (the torso
+ * is not theirs) or no width.
  */
-export function fitFromWidth(kind: GarmentKind, ratio: number | null, read?: Fit): Fit | null {
+export function fitFromWidth(kind: GarmentKind, width: FitWidth | null, read?: Fit): Fit | null {
   const bounds = BOUNDS[kind];
-  if (!bounds || ratio === null) return null;
-  if (ratio < bounds.slim) return "slim";
-  if (ratio >= bounds.oversized) return "oversized";
-  if (ratio < bounds.middle) return read === "slim" ? "slim" : "regular";
-  return read === "oversized" ? "oversized" : "regular";
+  if (!bounds || width === null) return null;
+  const { ratio, isAtLeast } = width;
+  const between = ratio < bounds.middle ? (read === "slim" ? "slim" : "regular") : read === "oversized" ? "oversized" : "regular";
+  const fit = ratio < bounds.slim ? "slim" : ratio >= bounds.oversized ? "oversized" : between;
+  if (!isAtLeast) return fit;
+  if (!read) return fit === "oversized" ? fit : null;
+  return ORDER[Math.max(ORDER.indexOf(fit), ORDER.indexOf(read))];
 }

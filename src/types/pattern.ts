@@ -3,7 +3,7 @@ import type { StyleOptions } from "./style";
 
 /** What the studio drafts. A spec without `kind` is a tee. */
 export type GarmentKind = "tee" | "dress" | "skirt" | "pants" | "deel";
-export type { DressSkirt, Fit, Neckline, SeamAllowance, SleeveStyle, StyleOptions } from "./style";
+export type { DressSkirt, DressSleeve, Fit, Neckline, SeamAllowance, SleeveStyle, StyleOptions } from "./style";
 export type MeasurementKey = "chest" | "waist" | "hip" | "length" | "sleeve"; export type Measurements = Record<MeasurementKey, number>;
 
 export type GarmentSpec = {
@@ -121,6 +121,8 @@ export type YardageEstimate = {
   lengthCm: number;
   yards: number;
   meters: number;
+  /** What else to buy for the trims added (D-64): straps, elastic, zips; absent = nothing. */
+  alsoNeeded?: import("./trimNotion").TrimNotion[];
 };
 
 export type PresetSlug = "relaxed-crew-tee" | "slim-v-neck" | "oversized-long-sleeve";

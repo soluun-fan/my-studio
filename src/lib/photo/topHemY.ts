@@ -13,15 +13,18 @@ const MIN_CHANGE = 26;
 const OVER_OWN = 1.25;
 /** The first line this near the strongest change is the hem. */
 const FIRST = 0.9;
+/** How near (shoulder-to-hip spans) the reader's box must end: hosted readers place a top's hem within 0.1 of it (2026-12-22). */
+const NEAR_BOX = 0.25;
 /** A strip's rows need this many clothes pixels to have a colour. */
 const MIN_PIXELS = 12;
 
 /**
  * Where a top ends over the trousers or skirt worn with it (pixels down the sampled picture): the clothes mask runs on into them,
  * so it is the line where the clothes' colour changes most and stays changed below. Null when it does not change (a long tee, a
- * dress, bare legs): the mask's own end is then the hem. `pose` in the picture's pixels.
+ * dress, bare legs): the mask's own end is then the hem. With the reader's box (`boxBottom`) only a line near its bottom counts: a
+ * chest print's edge is as sharp as a hem. `pose` and `boxBottom` in the picture's pixels.
  */
-export function topHemY({ data, width, height }: Pixels, { isClothes }: ClothesMask, pose: PhotoPose): number | null {
+export function topHemY({ data, width, height }: Pixels, { isClothes }: ClothesMask, pose: PhotoPose, boxBottom?: number): number | null {
   const shoulderY = (pose.shoulderL.y + pose.shoulderR.y) / 2, hipY = (pose.hipL.y + pose.hipR.y) / 2, torso = hipY - shoulderY;
   if (torso <= 0) return null;
   const middle = (pose.hipL.x + pose.hipR.x) / 2, half = Math.max(3, Math.abs(pose.hipL.x - pose.hipR.x) * HALF);
@@ -49,8 +52,9 @@ export function topHemY({ data, width, height }: Pixels, { isClothes }: ClothesM
   const first = shoulderY + torso * REACH.from;
   const own = Math.max(0, ...rows(shoulderY + torso * NEAR * 2, first - torso * NEAR).map(changeAt));
   const found = rows(first, Math.min(height - NEAR * torso, shoulderY + torso * REACH.to)).map((y) => ({ y, change: changeAt(y) }));
-  const most = Math.max(0, ...found.map(({ change }) => change));
-  if (most < MIN_CHANGE || most < own * OVER_OWN) return null;
+  const near = boxBottom === undefined ? found : found.filter(({ y }) => Math.abs(y - boxBottom) <= torso * NEAR_BOX);
+  const most = Math.max(0, ...near.map(({ change }) => change));
+  if (most < MIN_CHANGE || (boxBottom === undefined && most < own * OVER_OWN)) return null;
   // The first peak: the change grows until the line is reached, then falls.
-  return found.find(({ change }, k) => change >= most * FIRST && change >= (found[k + 1]?.change ?? 0))?.y ?? null;
+  return near.find(({ change }, k) => change >= most * FIRST && change >= (near[k + 1]?.change ?? 0))?.y ?? null;
 }

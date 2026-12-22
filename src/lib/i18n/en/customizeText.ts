@@ -9,6 +9,8 @@ export const customizeText = {
   cuffChoices: { none: "None", rib: "Rib cuffs" },
   skirt: "Skirt",
   skirts: { straight: "Straight", flared: "Flared", gathered: "Gathered" },
+  dressSleeve: "Sleeves",
+  dressSleeves: { none: "None", short: "Short", long: "Long" },
   sash: "Sash",
   sashes: { none: "None", narrow: "Narrow (4 cm)", medium: "Medium (8 cm)", wide: "Wide (14 cm)" },
   sashHint: "Belt widths are Uran's own, not yet checked by a pattern maker.",

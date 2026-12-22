@@ -3,7 +3,7 @@ import type { StyleOptions } from "@/types/pattern";
 import { SLEEVE_STYLES } from "./sleeveStyles";
 
 /**
- * A garment's style choices as the studio saves and sends them. `skirt` and `hasSash` only shape a dress (a dress without
+ * A garment's style choices as the studio saves and sends them. `skirt`, `hasSash` and `dressSleeve` only shape a dress (a dress without
  * them keeps its one-piece cut), `sleeveStyle` a tee (set in without it), and `hem` and `hasSideSlits` a tee (level and closed
  * without them), so designs saved before they existed still load.
  */
@@ -15,6 +15,7 @@ export const styleSchema = z.object({
   hasSash: z.boolean().optional(),
   sashWidth: z.enum(["narrow", "medium", "wide"]).optional(),
   deelCuff: z.enum(["pointed"]).optional(),
+  dressSleeve: z.enum(["none", "short", "long"]).optional(),
   sleeveStyle: z.enum(SLEEVE_STYLES).optional(),
   collar: z.enum(["polo", "mandarin", "shirt", "henley"]).optional(),
   closure: z.enum(["zip"]).optional(),

@@ -3,14 +3,22 @@ import { KIND_PHOTO_LENGTHS_CM } from "@/lib/pattern/kindPhotoLengths";
 import { TEE_PHOTO_LENGTHS_CM } from "@/lib/pattern/teePhotoLengths";
 import type { TeePhotoReading } from "@/types/ai";
 import type { Collar } from "@/types/collar";
-import type { GarmentSpec, StyleOptions } from "@/types/pattern";
+import type { DressSleeve, GarmentSpec, StyleOptions } from "@/types/pattern";
 
-/** A dress's neckline and skirt as read, with a sash when a belt was seen (D-38). */
-const dressStyle = ({ neckline, skirtShape, details, beltWidth }: TeePhotoReading): Partial<StyleOptions> => ({
-  neckline: neckline.value === "off_shoulder" ? "offShoulder" : neckline.value,
-  ...(skirtShape.value !== "straight" && { skirt: skirtShape.value }),
-  ...(details.includes("belt") && { hasSash: true, sashWidth: beltWidth.value }),
-});
+/** Sleeves seen on a dress (D-57): short stay short, three-quarter and long open long; none when sleeveless or not seen. */
+const dressSleeveOf = ({ sleeve, details }: TeePhotoReading): DressSleeve | undefined =>
+  details.includes("sleeveless") || sleeve.source !== "detected" ? undefined : sleeve.value === "short" ? "short" : "long";
+
+/** A dress's neckline, skirt and sleeves as read, with a sash when a belt was seen (D-38). */
+const dressStyle = (reading: TeePhotoReading): Partial<StyleOptions> => {
+  const { neckline, skirtShape, details, beltWidth } = reading, dressSleeve = dressSleeveOf(reading);
+  return {
+    neckline: neckline.value === "off_shoulder" ? "offShoulder" : neckline.value,
+    ...(skirtShape.value !== "straight" && { skirt: skirtShape.value }),
+    ...(details.includes("belt") && { hasSash: true, sashWidth: beltWidth.value }),
+    dressSleeve,
+  };
+};
 
 /**
  * The collar read (plan E1); a collar named only among the details opens as the polo (D-49). A zip seen on a tee is a quarter zip
@@ -28,7 +36,7 @@ const sleeveStyleRead = ({ sleeveStyle }: TeePhotoReading): StyleOptions["sleeve
 /**
  * Applies a photo reading to a spec. A tee takes fit, neckline, its hem style and slits (D-54), a chest pocket (D-55), a named sleeve length and a
  * body length (hip length keeps the spec's own); a dress, skirt or pair of trousers takes its fit and a named length, a dress also its neckline,
- * skirt and sash; a deel its length, long sleeve and sash. Chest, waist and hip are
+ * skirt, sash and sleeves; a deel its length, long sleeve and sash. Chest, waist and hip are
  * never touched. A garment the studio cannot draft
  * ("other") opens as the closest tee.
  */
