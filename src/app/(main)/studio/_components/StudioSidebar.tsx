@@ -7,6 +7,7 @@ import type { Colourways } from "@/types/colourways";
 import type { AvatarGirths, MannequinSettings } from "@/types/garment3d";
 import { useState } from "react";
 import { garmentKind } from "@/lib/pattern/garmentKind";
+import { DEEL_DRAPE_FABRICS } from "@/lib/deel/deelDrapeFabrics";
 import { useDictionary } from "@/lib/i18n/useDictionary";
 import type { LibraryItem } from "../_features/libraryItemSchema";
 import type { ProjectFile } from "../_features/projectFileSchema";
@@ -81,7 +82,7 @@ export default function StudioSidebar(props: StudioSidebarProps) {
     <StepPanel guide={guide} garment={{ name: kindNames[kind], onChange: () => { setTab("library"); if (!props.isOpen) props.onToggle(); guide.toggleGuided(); } }}>
       {guide.step === "style" && customize}
       {guide.step === "size" && measure}
-      {guide.step === "fabric" && <><div className="space-y-4 p-4"><FabricLibrary value={props.material} dye={props.dye} onChange={props.onMaterial} hasNames /><FabricDyeSection dye={props.dye} onDye={props.onDye} /></div>{props.piecePrint}<div className="p-4"><PrintLayoutSection /></div></>}
+      {guide.step === "fabric" && <><div className="space-y-4 p-4"><FabricLibrary value={props.material} dye={props.dye} onChange={props.onMaterial} hasNames deelIn3d={kind === "deel" ? DEEL_DRAPE_FABRICS : undefined} /><FabricDyeSection dye={props.dye} onDye={props.onDye} /></div>{props.piecePrint}<div className="p-4"><PrintLayoutSection /></div></>}
       {guide.step === "print" && <PrintStep savers={props.savers} kind={kind} steps={props.steps} yardage={props.yardage} />}
     </StepPanel>
   );

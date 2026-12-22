@@ -24,6 +24,7 @@ export const studioText: Dictionary["studio"] = {
     wovenWarning: "Нэхмэл даавуу сунадаггүй: энэ эсгүүрээр оёвол хүзүүний нүхээр толгой, бүсээр ташаа гарахгүй. 3D нь зөвхөн унжилтыг харуулна. Нэхмэлээр оёх бол цахилгаан эсвэл ангархай нэмнэ.",
     names: fabricNames,
     descriptions: fabricDescriptions,
+    deelNot3d: "Бүдэг даавуугаар дээлийг 3D-д хараахан өмсгөхгүй; эсгүүр нь хэвлэгдэнэ.",
   },
   mannequin: {
     label: "Манекен",
