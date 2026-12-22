@@ -1,6 +1,5 @@
 import type { PhotoPart } from "@/types/photoParts";
 import { ADDED_PARTS_PROMPT } from "./addedPartsPrompt";
-import { DECORATIONS_PROMPT } from "./decorationsPrompt";
 import { PHOTO_PARTS } from "./photoParts";
 
 /** One part as a line of the prompt: what it is about, each value with how it looks, and the answer when it does not apply. */
@@ -21,7 +20,6 @@ Read one garment. When the person wears several, read the one that covers the up
 ${PHOTO_PARTS.map(lineOf).join("\n")}
 - details: up to 6 of these if you can see them on the garment, else an empty list: "hood", "collar" (a shirt or polo collar; not a tee's rib), "buttons", "zip", "pockets", "cuffs" (separate cuffs or a rib band at the sleeve end), "pleats", "ruffles", "wrap" (a wrap front), "sleeveless", "asymmetric", "belt" (a belt or sash), "lapels" (a tailored collar whose fronts fold back on the chest), "coat_length" (a coat ending at mid-thigh or lower).
 ${ADDED_PARTS_PROMPT}
-${DECORATIONS_PROMPT}
 - garmentBox: the box round the garment you read, on a 0–1000 grid over the photo: left and right edges across its width, top and bottom down its height. Only that garment, not the person, the background or other clothes: a top's bottom edge is its own hem, above the trousers or skirt worn with it.
 
 For every field: source "detected" when you can see it, "guessed" when it is hidden or does not apply (then confidence "low"); confidence "high" when clear, "medium" when partly hidden or between two values, "low" when unsure. Still fill every field when garment is "other", with the closest value.`;

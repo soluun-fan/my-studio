@@ -1,4 +1,5 @@
 import { readFileSync, readdirSync, existsSync } from "node:fs";
+import { DECORATIONS_PROMPT } from "@/lib/ai/decorationsPrompt";
 import { describe, expect, it, vi } from "vitest";
 import { teePhotoReadingSchema } from "@/lib/ai/schema/teePhotoReadingSchema";
 import { TEE_PHOTO_PROMPT } from "@/lib/ai/teePhotoPrompt";
@@ -22,9 +23,10 @@ const BASE = {
 };
 
 describe("decorations named by the photo reader (D-82)", () => {
-  it("are asked for in the prompt with every kind and place", () => {
-    expect(TEE_PHOTO_PROMPT).toContain("- decorations:");
-    for (const word of [...DECORATION_VALUES.kind, ...DECORATION_VALUES.on]) expect(TEE_PHOTO_PROMPT).toContain(`"${word}"`);
+  // Asked in the main reading, the six boxed decorations grew Claude's answer grammar past its limit and every photo failed (400).
+  it("are left out of the main reading's prompt; their own prompt names every kind and place", () => {
+    expect(TEE_PHOTO_PROMPT).not.toContain("- decorations:");
+    for (const word of [...DECORATION_VALUES.kind, ...DECORATION_VALUES.on]) expect(DECORATIONS_PROMPT).toContain(`"${word}"`);
   });
 
   it("keep only those in the agreed words, boxes turned the right way, at most six; none named is none", () => {
