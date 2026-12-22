@@ -8,7 +8,7 @@ type FitMapPickerProps = { map: FitMap | null; reading: FitReading | null; isLiv
 
 const MAPS: FitMap[] = ["stretch", "strain", "limit", "stress", "pressure"];
 
-/** A small thermometer button (its name in the tooltip) that turns the fit maps on and off, picks one, shows the key to its colours and what was read where the cloth was clicked. */
+/** A thermometer button, named beside it from md up (on phones in the tooltip), that turns the fit maps on and off, picks one, shows the key to its colours and what was read where the cloth was clicked. */
 export default function FitMapPicker({ map, reading, isLive, onChange }: FitMapPickerProps) {
   const t = useDictionary().studio3d.fitMap;
   const button = (isOn: boolean) => `flex h-9 items-center gap-2 rounded-md border px-3 text-[12px] font-semibold backdrop-blur transition ${
@@ -19,9 +19,9 @@ export default function FitMapPicker({ map, reading, isLive, onChange }: FitMapP
   };
   return (
     <div className="absolute top-16 left-3 z-10 flex flex-col items-start gap-2 max-md:top-auto max-md:right-2 max-md:bottom-[3.75rem] max-md:left-auto max-md:flex-col-reverse max-md:items-end">
-      <button type="button" onClick={() => onChange(map ? null : "stretch")} aria-pressed={map !== null} title={t.title} className={`${button(map !== null)} size-9 justify-center px-0 max-md:size-11`}>
+      <button type="button" onClick={() => onChange(map ? null : "stretch")} aria-pressed={map !== null} title={t.title} className={`${button(map !== null)} max-md:size-11 max-md:justify-center max-md:px-0`}>
         <Thermometer className="size-4" aria-hidden />
-        <span className="sr-only">{t.title}</span>
+        <span className="max-md:sr-only">{t.title}</span>
       </button>
       {map && (
         <div className="w-72 rounded-md max-md:w-56 border border-line bg-surface/90 p-2.5 text-[12px] text-ink-2 backdrop-blur">
