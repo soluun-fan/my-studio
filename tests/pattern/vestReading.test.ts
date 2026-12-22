@@ -18,7 +18,7 @@ const seen = <Value>(value: Value, source: "detected" | "guessed" = "detected") 
 const read = (lengthSource: "detected" | "guessed", lengthClass: "short" | "medium" | "long" = "short"): TeePhotoReading => ({
   garment: "vest", fit: seen("regular"), neckline: seen("crew"), skirtShape: seen("straight"), sleeveStyle: seen("setIn"), sleeve: seen("short"), bodyLength: seen("regular"),
   collar: seen("none"), deelCollar: seen("stand"), deelSleeveEnd: seen("plain"), deelOpening: seen("right"), lengthClass: seen(lengthClass, lengthSource),
-  fabric: seen("satin"), hemShape: seen("straight"), beltWidth: seen("narrow"), sideSlits: seen("none"), legShape: seen("straight"), clothKind: seen("woven"), clothWeight: seen("medium"), clothDrape: seen("stiff"),
+  fabric: seen("satin"), hemShape: seen("straight"), beltWidth: seen("narrow"), trimColour: seen("none"), knotButtons: seen("none"), sideSlits: seen("none"), legShape: seen("straight"), clothKind: seen("woven"), clothWeight: seen("medium"), clothDrape: seen("stiff"),
   clothSheen: seen("glossy"), clothStretch: seen("none"), clothSurface: seen("smooth"), print: seen("meander"), garmentBox: { left: 200, top: 250, right: 800, bottom: 780 }, details: ["sleeveless", "buttons", "asymmetric"],
 });
 
