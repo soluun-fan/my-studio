@@ -37,4 +37,6 @@ export type KheeDrawing = { tileMm: number; strokes: KheeStroke[]; rects?: { x: 
 export type ClothLook = {
   spec: import("./pattern").GarmentSpec; pattern: import("./pattern").DraftedPattern; dye: import("./fabric").FabricDye;
   setSpec: import("react").Dispatch<import("react").SetStateAction<import("./pattern").GarmentSpec>>;
+  /** The garment's fabric: one woven from pictures (D-77) shows them on the 2D pieces too. */
+  fabric?: import("./fabric").FabricId;
 };

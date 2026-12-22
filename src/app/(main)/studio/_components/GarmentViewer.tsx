@@ -4,7 +4,7 @@ import type { ClothPieceId } from "@/types/freePiece"; import type { PieceFlags 
 import type { FabricDye, FabricId, FabricLooks } from "@/types/fabric";
 import { ContactShadows, OrbitControls } from "@react-three/drei";
 import { Canvas } from "@react-three/fiber";
-import { type ComponentRef, useContext, useMemo, useRef } from "react";
+import { type ComponentRef, Suspense, useContext, useMemo, useRef } from "react";
 import { NeutralToneMapping } from "three";
 import { FABRIC_PRESETS } from "@/lib/cloth/fabricPresets";
 import { VIEWER } from "@/lib/constants";
@@ -27,7 +27,7 @@ import { outfitColour } from "../_features/outfitColour";
 import { sceneWearer } from "../_features/sceneWearer";
 import { underLook } from "../_features/underLook";
 import ClayGarment from "./ClayGarment"; import StudioFloor from "./StudioFloor"; import ShapeLayer3D from "./ShapeLayer3D"; import { useShape } from "../_features/useShape"; import { useShownFlags } from "../_features/useShownFlags";
-import StudioLights from "./StudioLights";
+import StudioLights from "./StudioLights"; import VestTrims from "./VestTrims"; import { garmentKind } from "@/lib/pattern/garmentKind";
 import TapeTool from "./TapeTool"; import ArrangementPoints from "./ArrangementPoints"; import type { ArrangeTool } from "@/types/arrangement";
 
 type GarmentViewerProps = {
@@ -95,6 +95,7 @@ export default function GarmentViewer(props: GarmentViewerProps) {
             fitMap={props.fitMap} onRead={props.onRead} selectedPieces={props.selectedPieces} flags={pieceFlags} onPick={props.onPick} seamPick={props.seamPick} />
         </ClayGarment>
       )}
+      {!live && garment && garmentKind(scene.spec) === "vest" && <Suspense fallback={null}><VestTrims parts={garment.parts} spec={scene.spec} /></Suspense>}
       {props.isShaping && body && <ShapeLayer3D spec={scene.spec} garment={garment} live={live} waistY={body.landmarks.waistY} />}
       <TapeTool tape={props.tape} />
       {props.arrange.isOn && body && <ArrangementPoints arrange={props.arrange} body={body} />}

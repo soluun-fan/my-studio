@@ -88,7 +88,7 @@ export default function StudioWorkspace({ initialSpec, initialLook, showPhoto, p
   }), project = useProjectFile(history, t.project);
   useWorkspaceCommands({ avatar: { mannequin, change: changeMannequin, reset: resetAvatar } });
   const library = useLibraryLoader({ setKind: studio.setKind, applyPreset: studio.setSpec, wear: (on, dye) => { setMaterial(on); fabric.changeDye(dye); }, changeMannequin, recent: project.recent, openRecent: project.openRecent });
-  const details = pieceDetails(studio.pattern, selection.selectedPiece), clothLook = useMemo(() => ({ spec: studio.spec, setSpec, pattern: studio.pattern, dye: { hex: fabric.dye.hex, print: fabric.dye.print, printHex: fabric.dye.printHex } }), [studio.spec, setSpec, studio.pattern, fabric.dye.hex, fabric.dye.print, fabric.dye.printHex]);
+  const details = pieceDetails(studio.pattern, selection.selectedPiece), clothLook = useMemo(() => ({ spec: studio.spec, setSpec, pattern: studio.pattern, fabric: material, dye: { hex: fabric.dye.hex, print: fabric.dye.print, printHex: fabric.dye.printHex } }), [studio.spec, setSpec, studio.pattern, material, fabric.dye.hex, fabric.dye.print, fabric.dye.printHex]);
   const body = useBodyProfile();
   const piecePrint = <PiecePrintSection spec={studio.spec} setSpec={setSpec} piece={selection.selectedPiece} name={selection.selectedPiece ? pieceLabel(studio.pattern.pieces.find((piece) => piece.id === selection.selectedPiece) ?? { id: selection.selectedPiece }, t.pattern.pieces) : ""} garment={fabric.dye} />;
   // The Property Editor and Object Browser: their own column from md up (View menu), under the Library tab on phones (3D first, sticky).
