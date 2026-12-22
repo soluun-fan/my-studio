@@ -21,7 +21,7 @@ type PartPrintDecalsProps = { geometry: BufferGeometry; pieceId: ClothPieceId; f
 const NO_BORDER = /sleeve|collar|band|cuff|pocket|placket|hood|sash|strap|tie/i;
 /** How far (m) below the neckline at the centre a placed motif's top sits, as on the 2D piece (`motifPlacement`). */
 const BELOW_NECK_M = 0.06;
-/** A badge from a photo (D-77): its top this far (m) below the neck, and on the left chest this far off the centre line. */
+/** A badge from a photo (D-78): its top this far (m) below the neck, and on the left chest this far off the centre line. */
 const BADGE = { belowNeck: 0.07, offCentre: 0.09 };
 /** Sleeve bands go round tee, dress and jacket sleeves, whose end is the foot of their layout (not yet the deel's: its 3D sleeve lies another way). */
 const BANDED_SLEEVE = /^(?!deel).*sleeve/i;
@@ -37,7 +37,7 @@ export default function PartPrintDecals({ geometry, pieceId, finish }: PartPrint
   const plan = look?.spec.prints;
   if (!look || !box || finish === "band") return null;
   const dye = pieceDyeOf(look.dye, plan, pieceId), ink = dye.printHex;
-  // A figured print or a photo's tile at its own size over the yarns (D-77).
+  // A figured print or a photo's tile at its own size over the yarns (D-78).
   const photoTile = dye.print === "photo" ? plan?.photoTile : undefined;
   const overlay = !isOverlayPrint(dye.print) ? null : photoTile ? { src: photoTile.src, tileMm: photoTile.widthCm * 10 }
     : dye.print === "photo" ? null : { src: printPictureUrl({ overlay: dye }), tileMm: PRINT_REPEATS[dye.print].u };

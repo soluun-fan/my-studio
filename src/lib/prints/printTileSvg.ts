@@ -34,7 +34,7 @@ function wovenMarkup(print: FabricDye["print"]): string {
 
 /**
  * One repeat of a cloth's print as an SVG document (mm), in its ground and print colours: the woven prints as `printShareAt` draws
- * them, FABRIC_TILE_MM square, the хээ (D-72) from their own construction, and the figured prints (D-77) on their own larger tile.
+ * them, FABRIC_TILE_MM square, the хээ (D-72) from their own construction, and the figured prints (D-78) on their own larger tile.
  * Every repeat divides its tile, so it tiles seamlessly. `hasGround` false leaves the ground clear (the 3D cloth's print picture).
  */
 export function printTileSvg({ hex, print, printHex }: FabricDye, hasGround = true): string {

@@ -5,7 +5,7 @@ import { paisleyTileMarkup } from "./paisleyTileMarkup";
 import { roundelTileMarkup } from "./roundelTileMarkup";
 
 /**
- * A figured print's repeat (D-77) as SVG markup and its tile (mm): floral, paisley, roundel and cloud are drawn at their real size,
+ * A figured print's repeat (D-78) as SVG markup and its tile (mm): floral, paisley, roundel and cloud are drawn at their real size,
  * larger than the fabric texture's tile, so the 3D cloth wears them as a picture over the yarns (`PrintRepeatDecal`). Null for
  * every other print, which the yarn texture draws itself.
  */

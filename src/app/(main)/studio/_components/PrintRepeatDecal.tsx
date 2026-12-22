@@ -13,7 +13,7 @@ type PrintRepeatDecalProps = {
 };
 
 /**
- * A figured print (floral, paisley, roundel, cloud) or a photo's tile over a piece's cloth at the print's real size (D-77), apart
+ * A figured print (floral, paisley, roundel, cloud) or a photo's tile over a piece's cloth at the print's real size (D-78), apart
  * from the yarn texture's own 64 mm tile: the piece's cloth again, draped or live, wearing the repeat across its texture layout
  * (m of fabric), drawn just in front of the fabric. Display only: the drape never sees it.
  */

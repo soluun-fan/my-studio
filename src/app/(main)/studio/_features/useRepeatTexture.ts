@@ -7,7 +7,7 @@ import { CanvasTexture, RepeatWrapping, SRGBColorSpace } from "three";
 const SIDE_PX = 1024;
 
 /**
- * A print's repeat (a vector tile or a tile cut from a photo, D-77) as a texture that repeats both ways, with smaller copies for
+ * A print's repeat (a vector tile or a tile cut from a photo, D-78) as a texture that repeats both ways, with smaller copies for
  * the distance. Its transform is set by whoever draws it (`matrixAutoUpdate` off). Null until the picture is read, or if it cannot be.
  */
 export function useRepeatTexture(src: string | null): CanvasTexture | null {

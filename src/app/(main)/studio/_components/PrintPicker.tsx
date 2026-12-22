@@ -10,7 +10,7 @@ type PrintPickerProps = { dye: FabricDye; onPick: (print: FabricPrint) => void }
 
 /**
  * The prints a cloth comes in, each a swatch of one repeat in the chosen colours: the woven and figured ones, then the Mongolian хээ
- * (D-72); "From the photo" only when a tile was cut from the photo (D-77), shown as that tile.
+ * (D-72); "From the photo" only when a tile was cut from the photo (D-78), shown as that tile.
  */
 export default function PrintPicker({ dye, onPick }: PrintPickerProps) {
   const t = useDictionary().prints;

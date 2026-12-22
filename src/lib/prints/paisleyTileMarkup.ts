@@ -21,7 +21,7 @@ function drop({ x, y, turn }: (typeof DROPS)[number], figure: string, ground: st
 const filler = (x: number, y: number, figure: string) =>
   `<g fill="${figure}">${[0, 1, 2, 3].map((k) => `<circle cx="${x + Math.cos((k * Math.PI) / 2) * 3}" cy="${y + Math.sin((k * Math.PI) / 2) * 3}" r="1.8"/>`).join("")}</g>`;
 
-/** Our own paisley print (D-77): teardrops with an inner outline, a row of dots and an eye, in the print colour over the ground. */
+/** Our own paisley print (D-78): teardrops with an inner outline, a row of dots and an eye, in the print colour over the ground. */
 export function paisleyTileMarkup(ground: string, figure: string): { tile: number; markup: string } {
   const one = DROPS.map((each) => drop(each, figure, ground)).join("") + filler(90, 30, figure) + filler(30, 96, figure);
   return { tile: TILE, markup: wrappedMarkup(one, TILE) };

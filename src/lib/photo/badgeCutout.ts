@@ -5,7 +5,7 @@ import type { PhotoSquare } from "@/types/prints";
 const CLEAR = { below: 38, over: 78 };
 
 /**
- * A badge cut from a photo (D-77) as a small PNG data URL: the square drawn at `PHOTO_CROP.badgePx`, the garment's own colour
+ * A badge cut from a photo (D-78) as a small PNG data URL: the square drawn at `PHOTO_CROP.badgePx`, the garment's own colour
  * (`main`) made clear round the badge so only the badge itself lands on the 3D cloth and the pattern. Null when it cannot be drawn.
  */
 export function badgeCutout(photo: CanvasImageSource, { x, y, side }: PhotoSquare, main: readonly number[]): string | null {

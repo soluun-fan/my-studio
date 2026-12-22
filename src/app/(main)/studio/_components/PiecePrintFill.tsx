@@ -13,7 +13,7 @@ import type { PrintLayout } from "../_features/usePrintLayout";
 type PiecePrintFillProps = { piece: PatternPiece; layout: PrintLayout };
 
 const TILE_CM = FABRIC_TILE_MM / 10;
-/** Pieces that take sleeve bands (D-77): a sleeve's own piece, its end at the foot. */
+/** Pieces that take sleeve bands (D-78): a sleeve's own piece, its end at the foot. */
 const SLEEVE = /sleeve/i;
 
 /**
@@ -32,7 +32,7 @@ export default function PiecePrintFill({ piece, layout }: PiecePrintFillProps) {
   if (dye.print === "plain" && dye.hex === look.dye.hex && !(hem && border) && !motif && !badgeHere) return null;
   const { minX, minY, maxX, maxY } = piece.bounds, centre = layout.anchors[piece.id]?.foldX ?? 0;
   const depth = border?.depthCm ?? 0, repeat = depth / BORDER_STRIP.heightOverWidth;
-  // A figured print repeats at its own size, a photo's tile at the size it was cut (D-77).
+  // A figured print repeats at its own size, a photo's tile at the size it was cut (D-78).
   const photoTile = dye.print === "photo" ? plan?.photoTile : undefined;
   const tileCm = photoTile ? photoTile.widthCm : isOverlayPrint(dye.print) && PRINT_REPEATS[dye.print].u ? PRINT_REPEATS[dye.print].u / 10 : TILE_CM;
   const tileSrc = photoTile ? photoTile.src : printPictureUrl({ tile: dye });

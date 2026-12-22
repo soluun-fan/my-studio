@@ -17,7 +17,7 @@ function readCrops(): { photoTile?: NonNullable<GarmentSpec["prints"]>["photoTil
 }
 
 /**
- * Puts what was cut from the photo (D-77: the cloth's tile, offered as the print "From the photo", and a badge placed on the chest)
+ * Puts what was cut from the photo (D-78: the cloth's tile, offered as the print "From the photo", and a badge placed on the chest)
  * into the design once, when the studio opens on a photo (`isPhotoLink`); storage is not readable while the page is drawn on the server.
  */
 export function usePhotoCrops(isPhotoLink: boolean, setSpec: Dispatch<SetStateAction<GarmentSpec>>): void {

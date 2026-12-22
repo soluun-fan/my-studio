@@ -6,6 +6,7 @@ import { useDictionary } from "@/lib/i18n/useDictionary";
 import type { UndraftedDetail } from "@/types/ai";
 import type { GarmentSpec } from "@/types/pattern";
 import { garmentKind } from "@/lib/pattern/garmentKind";
+import { sashPatternOf } from "@/lib/pattern/sashPatternOf";
 import type { FabricId, FabricPrint } from "@/types/fabric";
 import { applyDraggedLength } from "../_features/applyDraggedLength";
 import { photoLeftOut } from "../_features/photoLeftOut";
@@ -40,7 +41,8 @@ export default function PhotoReference({ photo, details, look: { spec, fabric, p
   const shape = useShape(), found = usePhotoParts(review, spec.addedParts), missing = photoLeftOut(details, review?.leftOut, dictionary);
   const current = { fit: spec.style.fit, neckline: spec.style.neckline, skirt: spec.style.skirt ?? "straight", sleeve: garmentKind(spec) === "dress" ? (spec.style.dressSleeve ?? "none") : spec.measurements.sleeve, length: spec.measurements.length, fabric, print, belt: sashChoiceOf(spec.style),
     trim: spec.prints?.pieces?.deelCollarEdging ? "contrast" : "none", buttons: spec.style.deelButtons ?? "knots",
-    cuff: spec.prints?.pieces?.deelSleeveFacing || spec.prints?.pieces?.deelCuff ? "contrast" : "plain", motif: placedMotifOf(spec.prints) };
+    cuff: spec.prints?.pieces?.deelSleeveFacing || spec.prints?.pieces?.deelCuff ? "contrast" : "plain",
+    trimWidth: spec.style.deelTrimWidth ?? "line", beltKind: spec.style.beltKind ?? "sash", sashPattern: sashPatternOf(spec), motif: placedMotifOf(spec.prints) };
 
   const folded = (
     <button

@@ -33,7 +33,7 @@ export type PrintPlan = {
 /** Where a badge cut from a photo sits: on the wearer's left chest, the centre front or the centre back. */
 export type BadgePlace = "leftChest" | "centreFront" | "centreBack";
 
-/** What a photo reader names as placed on the garment, not repeated over the cloth (D-77). */
+/** What a photo reader names as placed on the garment, not repeated over the cloth (D-78). */
 export type PlacedMotif = "none" | "chest_roundel" | "back_roundel" | "hem_border" | "sleeve_bands" | "badge";
 
 /** How a print repeats (mm along the cloth's width `u` and length `v`; 0: it does not repeat that way), where a mirror line can sit on it (upright, `mirrorU`, and across, `mirrorV`), and whether it has an up and a down. */
@@ -51,7 +51,7 @@ export type ClothLook = {
   setSpec: import("react").Dispatch<import("react").SetStateAction<import("./pattern").GarmentSpec>>;
 };
 
-/** What was cut from a photo for the studio (D-77): a tile of the garment's cloth to repeat as its print, and a badge or graphic placed on it. */
+/** What was cut from a photo for the studio (D-78): a tile of the garment's cloth to repeat as its print, and a badge or graphic placed on it. */
 export type PhotoCrops = { tile?: { src: string; widthCm: number }; badge?: { src: string; at: BadgePlace; widthCm: number } };
 
 /** A square on a photo (its pixels): its top-left corner and side. */

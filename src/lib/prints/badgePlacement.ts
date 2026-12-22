@@ -7,7 +7,7 @@ import { motifPlacement } from "./motifPlacement";
 const LEFT_CHEST = { offCentre: 9, higher: 1 };
 
 /**
- * Where a badge cut from a photo lies on the pattern (D-77), frame cm of its piece: as a placed motif of its width on the centre
+ * Where a badge cut from a photo lies on the pattern (D-78), frame cm of its piece: as a placed motif of its width on the centre
  * line of the front or back (`motifPlacement`), or on the left chest, 9 cm towards the piece's body from its centre line (a
  * half piece cut on the fold has its body on one side only). Null without a piece for it.
  */

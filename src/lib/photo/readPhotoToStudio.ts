@@ -79,7 +79,7 @@ async function readPicture(picture: Blob, signal: AbortSignal): Promise<PhotoToS
   if (signal.aborted) return { ok: false, code: "cancelled" };
   // The server read the photo twice: a choice the two readings disagree on is asked in the studio, not guessed (`splitReview`).
   const read3d = readingToLook(reading, colours), placed = reading.placedMotif?.value ?? "none";
-  // A tile of the printed cloth and a badge cut from the photo itself, and a placed ornament's colour (D-77); "photo" needs its tile.
+  // A tile of the printed cloth and a badge cut from the photo itself, and a placed ornament's colour (D-78); "photo" needs its tile.
   const cut = found ? await photoCrops(picture, found.pose, { placed, wantsTile: read3d.print !== "plain", hemY }) : { crops: {}, motifHex: null };
   keepStudioCrops(cut.crops);
   const placedSpec = withPlacedMotif(spec, placed, cut.motifHex ?? read3d.printHex);

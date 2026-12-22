@@ -18,7 +18,7 @@ const HALF_SHOULDERS_CM = 19;
 type CropWish = { placed: PlacedMotif; wantsTile: boolean; hemY: number | null };
 
 /**
- * What a garment photo gives the studio to wear as it is (D-77), cut in this browser: a tile of the cloth from the torso to repeat
+ * What a garment photo gives the studio to wear as it is (D-78), cut in this browser: a tile of the cloth from the torso to repeat
  * as the print (`wantsTile`), a badge or graphic placed on the chest, and the colour of a placed ornament (a roundel, a hem border,
  * sleeve bands) from the clothes pixels where it lies. `pose` and `hemY` in the photo's pixels. Empty when it cannot be measured.
  */

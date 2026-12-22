@@ -36,7 +36,7 @@ function bud({ x, y, radius }: (typeof BUDS)[number], figure: string, ground: st
 }
 
 /**
- * Our own floral print (D-77): two open peonies (the brocade's petal construction, `brocadePetalRadius`) with their leaves and two
+ * Our own floral print (D-78): two open peonies (the brocade's petal construction, `brocadePetalRadius`) with their leaves and two
  * small five-petal flowers, in the print colour over the ground, drawn as printed rather than woven (full strength). `TILE` mm square.
  */
 export function floralTileMarkup(ground: string, figure: string): { tile: number; markup: string } {

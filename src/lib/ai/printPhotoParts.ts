@@ -1,6 +1,6 @@
 import type { PhotoPart } from "@/types/photoParts";
 
-/** What the cloth's pattern is read for (D-72, D-77): the print repeated over the whole cloth, and one ornament placed on it; part of `PHOTO_PARTS`. */
+/** What the cloth's pattern is read for (D-72, D-78): the print repeated over the whole cloth, and one ornament placed on it; part of `PHOTO_PARTS`. */
 export const PRINT_PHOTO_PARTS: PhotoPart[] = [
   { field: "print", about: "Only a pattern repeated over the whole cloth counts. A logo, graphic, badge or embroidered panel in one place, a border or trim along the edges, and the weave's own plain texture (tweed, bouclé, an even sheen) are all \"plain\" here (placedMotif names them). Figures (flowers, clouds, medallions) woven in the cloth's own colour and seen only where the sheen changes are \"brocade\", never a printed pattern.", choices: [
     { value: "plain", look: "one colour" },

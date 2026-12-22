@@ -9,7 +9,7 @@ const RING = { outer: 29, outerWidth: 2.4, inner: 24.2, innerWidth: 1, beads: 26
 const circle = (r: number, width: number, cx = MIDDLE, cy = MIDDLE): KheeStroke => ({ points: arcPoints(cx, cy, r, 0, 2 * Math.PI, 72), isClosed: true, width });
 
 /**
- * A roundel (медальон, D-77): our own construction, not copied art: a broad outer ring, a ring of beads between it and a thin
+ * A roundel (медальон, D-78): our own construction, not copied art: a broad outer ring, a ring of beads between it and a thin
  * inner ring, and the өлзий knot (`olziiDrawing`) shrunk to sit inside, as the round medallions woven or embroidered on festive deels.
  */
 export function roundelDrawing(): KheeDrawing {

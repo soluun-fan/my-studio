@@ -6,7 +6,7 @@ import { clothTuning } from "./clothTuning";
 import { fabricFromCloth } from "./fabricFromCloth";
 import { isToneOnTone } from "./isToneOnTone";
 
-/** Prints of figures in a second colour (D-77): seen only by their sheen, or in a shade of the ground's own hue, they are brocade. */
+/** Prints of figures in a second colour (D-78): seen only by their sheen, or in a shade of the ground's own hue, they are brocade. */
 const FIGURED = new Set<FabricPrint>(["meander", "floral", "paisley", "roundel", "cloud"]);
 
 /**

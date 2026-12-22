@@ -2,7 +2,7 @@ import { PHOTO_CROP } from "@/lib/photo/photoCropSettings";
 import type { PhotoSquare } from "@/types/prints";
 
 /**
- * A square cut from a photo made into a tile that repeats without a seam (D-77), as a small JPEG data URL: the cut moved by half
+ * A square cut from a photo made into a tile that repeats without a seam (D-78), as a small JPEG data URL: the cut moved by half
  * its side (wrapped round) lies underneath, so the tile's edges are the cut's middle, and the cut itself lies over it, fading out
  * towards its edges. Null when the browser cannot draw it.
  */

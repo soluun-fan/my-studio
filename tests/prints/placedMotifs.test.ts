@@ -24,7 +24,7 @@ const TINY_JPEG = `data:image/jpeg;base64,${"A".repeat(400)}`;
 const choicesOf = (field: string) => PHOTO_PARTS.find((part) => part.field === field)?.choices.map(({ value }) => value) ?? [];
 const paramsOf = (href: string) => Object.fromEntries(new URL(href, "http://x").searchParams);
 
-describe("ornaments placed on a garment, read from a photo (D-77)", () => {
+describe("ornaments placed on a garment, read from a photo (D-78)", () => {
   it("puts each in the print plan in the colour measured where it lies, and reads it back as the same answer", () => {
     for (const placed of PLACED) {
       const spec = withPlacedMotif(DEFAULT_SPEC, placed, "#d4a017");
@@ -80,7 +80,7 @@ describe("ornaments placed on a garment, read from a photo (D-77)", () => {
   });
 });
 
-describe("the reader's prompt for prints and placed ornaments (D-77)", () => {
+describe("the reader's prompt for prints and placed ornaments (D-78)", () => {
   it("offers every new choice, each told from its neighbours, and a reader that leaves placedMotif out still reads", () => {
     for (const value of ["floral", "paisley", "roundel", "cloud", "photo"]) expect(TEE_PHOTO_PROMPT).toContain(`"${value}"`);
     expect(TEE_PHOTO_PROMPT).toContain("- placedMotif:");
@@ -99,7 +99,7 @@ describe("the reader's prompt for prints and placed ornaments (D-77)", () => {
       for (const value of print.split("|")) expect(prints.has(value), value).toBe(true);
       for (const value of motif.split("|")) expect(placed.has(value), value).toBe(true);
     }
-    // Before D-77 every figured photo (florals, roundels, clouds, dragons) could only be read as "meander" or "brocade".
+    // Before D-78 every figured photo (florals, roundels, clouds, dragons) could only be read as "meander" or "brocade".
     const figured = rows.filter(([, , print]) => /floral|paisley|roundel|cloud|photo/.test(print));
     expect(figured.length).toBeGreaterThanOrEqual(8);
     expect(rows.filter(([, , , motif]) => motif !== "none").length).toBeGreaterThanOrEqual(10);
@@ -110,7 +110,7 @@ const seen = (value: string) => ({ value, confidence: "high", source: "detected"
 const SAMPLE = {
   garment: "deel", fit: seen("regular"), neckline: seen("crew"), skirtShape: seen("straight"), sleeveStyle: seen("setIn"), sleeve: seen("long"), bodyLength: seen("regular"),
   collar: seen("none"), deelCollar: seen("stand"), deelSleeveEnd: seen("plain"), deelOpening: seen("right"), lengthClass: seen("long"), fabric: seen("satin"), hemShape: seen("straight"),
-  beltWidth: seen("wide"), trimColour: seen("none"), knotButtons: seen("none"), cuff: seen("plain"), sideSlits: seen("none"), legShape: seen("straight"), clothKind: seen("woven"),
+  beltWidth: seen("wide"), trimColour: seen("none"), knotButtons: seen("none"), cuff: seen("plain"), trimWidth: seen("line"), sashPattern: seen("plain"), beltKind: seen("sash"), sideSlits: seen("none"), legShape: seen("straight"), clothKind: seen("woven"),
   clothWeight: seen("medium"), clothDrape: seen("fluid"), clothSheen: seen("glossy"), clothStretch: seen("none"), clothSurface: seen("smooth"), print: seen("roundel"),
   garmentBox: { left: 200, top: 150, right: 800, bottom: 950 }, details: [],
 };

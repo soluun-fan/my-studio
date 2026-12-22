@@ -7,7 +7,7 @@ import type { TorsoFrame } from "./torsoFrame";
 const LEAST_SHARE = 0.015;
 
 /**
- * Where a badge, logo or graphic lies on the chest (D-77): the pixels on the chest whose colour is another cloth's than the
+ * Where a badge, logo or graphic lies on the chest (D-78): the pixels on the chest whose colour is another cloth's than the
  * garment's own (`main`, `clothGap`), a square round their middle as wide as they spread, centred or on one side; null when the
  * chest shows too little of another colour. `rgb`: their mean colour.
  */

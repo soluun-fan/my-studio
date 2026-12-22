@@ -7,7 +7,7 @@ const TILE = 200;
 const ACROSS = 112;
 const ROUNDELS = [{ x: 50, y: 50 }, { x: 150, y: 150 }];
 
-/** Our own roundel print (D-77): the roundel drawing (`roundelDrawing`) laid half-drop, in the print colour over the ground. */
+/** Our own roundel print (D-78): the roundel drawing (`roundelDrawing`) laid half-drop, in the print colour over the ground. */
 export function roundelTileMarkup(figure: string): { tile: number; markup: string } {
   const drawing = KHEE_DRAWINGS.roundel, size = drawing.tileMm, inner = kheeSvgMarkup(drawing, figure, size, size, "roundel");
   const roundels = ROUNDELS.map(({ x, y }) =>

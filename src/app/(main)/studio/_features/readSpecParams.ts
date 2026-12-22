@@ -2,6 +2,7 @@ import { z } from "zod";
 import { DEFAULT_SPEC, GARMENT_KINDS } from "@/lib/constants";
 import { addedPartsSchema } from "@/lib/pattern/addedPartsSchema";
 import { styleSchema } from "@/lib/pattern/styleSchema";
+import { withSashLook } from "@/lib/pattern/withSashLook";
 import { withTrimDyes } from "@/lib/pattern/withTrimDyes";
 import { KIND_MEASUREMENT_FIELDS } from "@/lib/pattern/kindMeasurementFields";
 import { printPlanSchema } from "@/lib/prints/printPlanSchema";
@@ -17,6 +18,10 @@ const specParamsSchema = z.object({
   sash: z.enum(["1", "narrow", "medium", "wide"]).optional(),
   deelCuff: z.literal("pointed").optional(),
   knots: styleSchema.shape.deelButtons,
+  trimWidth: styleSchema.shape.deelTrimWidth.catch(undefined),
+  belt: styleSchema.shape.beltKind.catch(undefined),
+  beltPrint: z.enum(["plain", "brocade", "embroidered", "striped"]).optional().catch(undefined),
+  beltAccent: colour.optional().catch(undefined),
   beltHex: colour.optional().catch(undefined),
   trimHex: colour.optional().catch(undefined),
   cuffHex: colour.optional().catch(undefined),
@@ -35,7 +40,7 @@ const specParamsSchema = z.object({
   ornaments: z.string().max(600).optional(),
 });
 
-/** An ornament placed on the garment in a link (`&ornaments=`, D-77: a roundel, a hem border, sleeve bands); none when it does not read. */
+/** An ornament placed on the garment in a link (`&ornaments=`, D-78: a roundel, a hem border, sleeve bands); none when it does not read. */
 function ornamentsOf(text: string | undefined): Pick<GarmentSpec, "prints"> {
   try {
     const parsed = printPlanSchema.safeParse(JSON.parse(text ?? "{}"));
@@ -59,14 +64,14 @@ function partsOf(text: string | undefined): Pick<GarmentSpec, "addedParts"> {
 }
 
 /**
- * The garment from a `?garment=&fit=&neckline=&sleeve=&length=` link (a dress also `&skirt=&sash=wide&dressSleeve=&beltHex=`, a deel `&sash=wide&deelCuff=pointed&knots=none&beltHex=&trimHex=&cuffHex=`, a jacket `&collar=&closure=&pocket=1&cuffs=1`, a tee `&sleeveStyle=&collar=&closure=&hem=&slits=1&pocket=1&cuffs=1`, trousers `&leg=`, any `&parts=`) (made by `studioSpecHref`, e.g. after a photo
+ * The garment from a `?garment=&fit=&neckline=&sleeve=&length=` link (a dress also `&skirt=&sash=wide&dressSleeve=&beltHex=`, a deel `&sash=wide&deelCuff=pointed&knots=none&beltHex=&trimHex=&cuffHex=&trimWidth=band`, either `&belt=leather&beltPrint=striped&beltAccent=`, a jacket `&collar=&closure=&pocket=1&cuffs=1`, a tee `&sleeveStyle=&collar=&closure=&hem=&slits=1&pocket=1&cuffs=1`, trousers `&leg=`, any `&parts=`) (made by `studioSpecHref`, e.g. after a photo
  * reading), on top of the default measurements. A link without `garment` is a tee. Undefined when any value is
  * missing or outside the range its garment allows.
  */
 export function readSpecParams(params: Record<string, string | string[] | undefined>): GarmentSpec | undefined {
   const parsed = specParamsSchema.safeParse(params);
   if (!parsed.success) return undefined;
-  const { garment, fit, neckline, skirt, sash, dressSleeve, deelCuff, knots, beltHex, trimHex, cuffHex, sleeveStyle, collar, closure, hem, slits, pocket, cuffs, leg, sleeve, length, parts, ornaments } = parsed.data;
+  const { garment, fit, neckline, skirt, sash, dressSleeve, deelCuff, knots, trimWidth, belt, beltPrint, beltAccent, beltHex, trimHex, cuffHex, sleeveStyle, collar, closure, hem, slits, pocket, cuffs, leg, sleeve, length, parts, ornaments } = parsed.data;
   const isInRange = (key: MeasurementKey, value: number) => {
     const field = KIND_MEASUREMENT_FIELDS[garment].find((candidate) => candidate.key === key);
     return !field || (value >= field.min && value <= field.max);
@@ -82,6 +87,7 @@ export function readSpecParams(params: Record<string, string | string[] | undefi
       ...((garment === "dress" || garment === "deel") && sash && { hasSash: true, ...(sash !== "1" && { sashWidth: sash }) }),
       ...(garment === "deel" && deelCuff && { deelCuff }),
       ...(garment === "deel" && knots && { deelButtons: knots }),
+      ...(garment === "deel" && trimHex && trimWidth && { deelTrimWidth: trimWidth }),
       ...(garment === "dress" && dressSleeve && dressSleeve !== "none" && { dressSleeve }),
       ...(garment === "tee" && sleeveStyle && { sleeveStyle }),
       ...(isTop && collar && { collar }),
@@ -97,5 +103,7 @@ export function readSpecParams(params: Record<string, string | string[] | undefi
     ...ornamentsOf(ornaments),
   };
   // The sash, a deel's edgings and its cuffs in the colours a photo showed (`&beltHex=&trimHex=&cuffHex=`).
-  return beltHex || trimHex || cuffHex ? withTrimDyes(spec, { ...(spec.style.hasSash && beltHex && { beltHex }), ...(trimHex && { trimHex }), ...(cuffHex && { cuffHex }) }) : spec;
+  const dyed = beltHex || trimHex || cuffHex ? withTrimDyes(spec, { ...(spec.style.hasSash && beltHex && { beltHex }), ...(trimHex && { trimHex }), ...(cuffHex && { cuffHex }) }) : spec;
+  // The sash's own surface and what is worn at the waist (`&beltPrint=&beltAccent=&belt=`, D-77).
+  return dyed.style.hasSash && (belt || beltPrint) ? withSashLook(dyed, { ...(beltPrint && { pattern: beltPrint }), ...(belt && { kind: belt }), accentHex: beltAccent ?? null }) : dyed;
 }

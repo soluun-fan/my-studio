@@ -23,7 +23,7 @@ function cloud({ x, y, flip, size }: (typeof CLOUDS)[number], figure: string): s
   return `<g transform="translate(${x} ${y}) scale(${flip * size} ${size})"><path d="${path}" fill="none" stroke="${figure}" stroke-width="${LINE}" stroke-linecap="round" stroke-linejoin="round"/></g>`;
 }
 
-/** Our own cloud-scroll print (D-77): Mongolian cloud scrolls in the print colour over the ground. */
+/** Our own cloud-scroll print (D-78): Mongolian cloud scrolls in the print colour over the ground. */
 export function cloudTileMarkup(figure: string): { tile: number; markup: string } {
   return { tile: TILE, markup: wrappedMarkup(CLOUDS.map((each) => cloud(each, figure)).join(""), TILE) };
 }

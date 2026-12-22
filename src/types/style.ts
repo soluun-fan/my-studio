@@ -6,6 +6,8 @@ export type Neckline = "crew" | "vneck" | "scoop" | "square" | "boat" | "offShou
 /** A dress's sleeves (P2.1, D-57): none (bound armholes), short or long; the tee's set-in sleeve. */ export type DressSleeve = "none" | "short" | "long";
 /** A tee's sleeve (E1): set in at the shoulder, dropped past it, puffed (gathered cap), belled (flared hem) bishop (full, gathered into a cuff) or raglan (to the neck). */ export type SleeveStyle = "setIn" | "dropShoulder" | "puff" | "bell" | "bishop" | "raglan";
 /** A sash's finished width by name (`SASH_WIDTHS_CM`, D-70). */ export type SashWidth = "narrow" | "medium" | "wide";
+/** A sash's own surface (D-77): drawn as its piece's print (`withSashLook`). */ export type SashPattern = "plain" | "brocade" | "embroidered" | "striped";
+/** What is worn at the waist in place of a tied cloth sash (D-77, display). */ export type BeltKind = "leather" | "cord" | "corset";
 export type SeamAllowance = 1 | 1.5;
 export type StyleOptions = {
   fit: Fit;
@@ -19,6 +21,8 @@ export type StyleOptions = {
   /** Tees only: the hem's shape (level when missing), and side seams left open above it (D-54). */ hem?: import("./teeHem").HemShape; hasSideSlits?: boolean;
   /** Tees only: a patch pocket on the left chest (D-55). */ hasPocket?: boolean;
   /** Deels only: no knot buttons and loops (a photo showed none); the drafted set (D-74) when missing. */ deelButtons?: "none";
+  /** Deels only: how its contrast edging shows (display, D-77): a wide band (the facing turned out, DT9 p.27) or two lines; a thin line when missing. */ deelTrimWidth?: "band" | "double";
+  /** Dresses and deels: what is worn at the waist instead of a tied cloth sash (display, D-77); a tied sash when missing. */ beltKind?: BeltKind;
   /** Deels only: the цомбон (pointed) cuff of DT11 p.99 sewn on each sleeve end; a plain sleeve end when missing (D-66). */ deelCuff?: "pointed";
   /** Tees and dresses: a zip at centre back, so a woven neck smaller than the head opens over it (P2.2). Set from the fabric by `withHeadOpening`. */ backZip?: boolean;
   /** Jackets only: the casual jacket (D-60) when missing, or the tailored blazer (D-68). */ jacketCut?: "casual" | "blazer";

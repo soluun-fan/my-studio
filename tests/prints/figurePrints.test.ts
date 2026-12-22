@@ -19,14 +19,14 @@ const seen = <Value>(value: Value, confidence: "high" | "low" = "high") => ({ va
 const reading = (print: TeePhotoReading["print"]["value"], confidence: "high" | "low" = "high"): TeePhotoReading => ({
   garment: "dress", fit: seen("regular"), neckline: seen("crew"), skirtShape: seen("flared"), sleeveStyle: seen("setIn"), sleeve: seen("short"), bodyLength: seen("regular"),
   collar: seen("none"), deelCollar: seen("stand"), deelSleeveEnd: seen("plain"), deelOpening: seen("right"), lengthClass: seen("medium"), fabric: seen("poplin"), hemShape: seen("straight"),
-  beltWidth: seen("narrow"), trimColour: seen("none"), knotButtons: seen("none"), cuff: seen("plain"), sideSlits: seen("none"), legShape: seen("straight"), clothKind: seen("woven"),
+  beltWidth: seen("narrow"), trimColour: seen("none"), knotButtons: seen("none"), cuff: seen("plain"), trimWidth: seen("line"), sashPattern: seen("plain"), beltKind: seen("sash"), sideSlits: seen("none"), legShape: seen("straight"), clothKind: seen("woven"),
   clothWeight: seen("light"), clothDrape: seen("soft"), clothSheen: seen("matt"), clothStretch: seen("none"), clothSurface: seen("smooth"), print: seen(print, confidence),
   garmentBox: { left: 200, top: 150, right: 800, bottom: 950 }, details: [],
 });
 const PRINTED = { plain: "#f2efe6", ground: "#f2efe6", figure: "#1c1c1c", isPrinted: true, accent: null };
 const TONE_ON_TONE = { plain: "#c8606e", ground: "#c8606e", figure: "#d27884", isPrinted: true, accent: null };
 
-describe("figured prints at their real size (D-77)", () => {
+describe("figured prints at their real size (D-78)", () => {
   it("draws each on its own repeat, larger than the yarn texture's tile, in the print colour", () => {
     for (const print of FIGURED) {
       const svg = printTileSvg({ hex: "#ffffff", print, printHex: "#aa0000" }), tile = PRINT_REPEATS[print].u;
@@ -74,7 +74,7 @@ describe("figured prints at their real size (D-77)", () => {
   });
 });
 
-describe("a photo's figured print read for the 3D cloth (D-77)", () => {
+describe("a photo's figured print read for the 3D cloth (D-78)", () => {
   it("keeps the reader's floral, paisley, roundels and clouds when the pixels show a second colour", () => {
     for (const print of FIGURED) expect(readingToLook(reading(print), PRINTED)).toMatchObject({ print, fabricHex: PRINTED.ground, printHex: PRINTED.figure });
   });

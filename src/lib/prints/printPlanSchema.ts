@@ -5,7 +5,7 @@ import type { KheeId, PrintPlan } from "@/types/prints";
 
 const hex = z.string().regex(/^#[0-9a-f]{6}$/i).transform((value) => value.toLowerCase());
 const khee = z.enum(["olzii", "khas", "alkhan", "oroolt", "tumenNaslan", "roundel"] as const satisfies readonly KheeId[]);
-/** A small picture cut from a photo (D-77): a data URL, kept small (`PHOTO_CROP.mostChars`) so a design still fits in browser storage. */
+/** A small picture cut from a photo (D-78): a data URL, kept small (`PHOTO_CROP.mostChars`) so a design still fits in browser storage. */
 const picture = z.string().max(PHOTO_CROP.mostChars).regex(/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/);
 const pieceDye = z.object({ hex: hex.optional(), print: z.enum(FABRIC_PRINTS).optional(), printHex: hex.optional() });
 

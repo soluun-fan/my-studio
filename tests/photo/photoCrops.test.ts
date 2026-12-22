@@ -18,7 +18,7 @@ function photo(paint: (x: number, y: number) => number[] | null = () => null): {
 }
 const FRAME: TorsoFrame = { middle: 100, shoulderY: 30, hipY: 150, halfShoulders: 40, halfHips: 32 };
 
-describe("pictures cut from a garment photo (D-77)", () => {
+describe("pictures cut from a garment photo (D-78)", () => {
   it("cuts the print's tile where the cloth is evenly lit, not across a shadow", () => {
     // A shadow falling over the photo's left half.
     const { pixels, mask } = photo((x) => (x < 100 ? NAVY.map((c) => c * (0.4 + (0.6 * x) / 100)) : null));

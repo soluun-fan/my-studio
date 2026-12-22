@@ -23,7 +23,7 @@ function scoreOf({ data, width }: Pixels, mask: ClothesMask | null, { x, y, side
 }
 
 /**
- * Where to cut a tile of the garment's cloth from a photo (D-77): of a few squares on the torso (either side of the centre front,
+ * Where to cut a tile of the garment's cloth from a photo (D-78): of a few squares on the torso (either side of the centre front,
  * where a placket or an opening runs, and lower down), the evenest lit one that is all clothes. Null when none is (pixels).
  */
 export function tileSpot(pixels: Pixels, mask: ClothesMask | null, frame: TorsoFrame): PhotoSquare | null {

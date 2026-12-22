@@ -2,7 +2,7 @@ import type { PhotoCrops } from "@/types/prints";
 import { STUDIO_CROPS_KEY } from "./studioCropsKey";
 
 /**
- * Leaves the pictures cut from a photo (D-77) in this tab's storage for the studio, which puts them in the design, or clears older
+ * Leaves the pictures cut from a photo (D-78) in this tab's storage for the studio, which puts them in the design, or clears older
  * ones when there are none. Nothing happens when the browser will not keep them: they are a help, not needed to open the studio.
  */
 export function keepStudioCrops(crops: PhotoCrops): void {

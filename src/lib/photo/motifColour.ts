@@ -8,7 +8,7 @@ import { rgbHex } from "./rgbHex";
 const LEAST_SHARE = 0.06;
 
 /**
- * The colour of an ornament placed on the garment (D-77: a roundel, a hem border, sleeve bands) from the clothes pixels in the
+ * The colour of an ornament placed on the garment (D-78: a roundel, a hem border, sleeve bands) from the clothes pixels in the
  * boxes where it lies: the largest of a few colour groups that is another cloth's than the garment's own (`main`). Null when unsure.
  */
 export function motifColour(pixels: Pixels, mask: ClothesMask, boxes: { left: number; top: number; right: number; bottom: number }[], main: readonly number[]): string | null {
