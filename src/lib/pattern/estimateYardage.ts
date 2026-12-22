@@ -16,7 +16,8 @@ const EXTRA_CM = 10;
  */
 export function estimateYardage(pattern: DraftedPattern): YardageEstimate {
   // On folded cloth one laying cuts two.
-  const layings = (piece: PatternPiece) => piece.copies ? Math.ceil(piece.copies / 2) : piece.cut === "fold" ? 2 ** foldLinesOf(piece).filter((fold) => fold.isAcrossGrain).length : 1;
+  // A piece on the fold is cut whole from one laying (twice over a fold across the grain), once per copy (the deel's collar, D-95).
+  const layings = (piece: PatternPiece) => piece.cut === "fold" ? (piece.copies ?? 1) * 2 ** foldLinesOf(piece).filter((fold) => fold.isAcrossGrain).length : piece.copies ? Math.ceil(piece.copies / 2) : 1;
   const pieces = withoutRibBands(pattern.pieces).flatMap((piece) => Array.from({ length: layings(piece) }, () => piece));
   const half = packOnFoldedFabric(pieces), centre = packOnCentreFolds(pieces);
   const lengthCm = pieces.length ? Math.min(half, centre) * SHRINK_AND_SQUARING + EXTRA_CM : 0;

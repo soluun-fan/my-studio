@@ -39,7 +39,8 @@ export function deelFinishPieces(draft: DeelDraft, hasCuff: boolean): PatternPie
   const hemLength = polylineLength(hem);
   const halfHem = [...[...hem].reverse().map(mirror), ...hem.slice(1)]; // a back or outer front's hem, both its halves
   const facing = (id: PieceId, edge: Point[], cut: PatternPiece["cut"]) => finishPiece(draftFacing(id, edge, FACING_CM, cut), FACING_ALLOWANCE_CM);
-  const sleeves = hasCuff ? [] : [strip("deelSleeveEdging", 2 * end.low), facing("deelSleeveFacing", sleeveEnd, "pair")];
+  // One strip is one sleeve end round: one per sleeve (D-95).
+  const sleeves = hasCuff ? [] : [{ ...strip("deelSleeveEdging", 2 * end.low), copies: 2 }, facing("deelSleeveFacing", sleeveEnd, "pair")];
   return [
     strip("deelCollarEdging", collarEdge),
     strip("deelOpeningEdging", polylineLength(opening)),
