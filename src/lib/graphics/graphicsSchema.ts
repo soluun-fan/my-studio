@@ -18,6 +18,7 @@ const graphic = z.object({
   motif: z.object({ khee: z.enum(["olzii", "khas", "alkhan", "oroolt", "tumenNaslan", "roundel"]) }).optional().catch(undefined),
   decoration: z.object({ kind: z.enum(DECORATION_VALUES.kind) }).optional().catch(undefined),
   side: z.enum(["left", "right"]).optional().catch(undefined),
+  face: z.enum(["front", "back"]).optional().catch(undefined),
 });
 
 /** A design's graphics (F4), checked wherever a saved design comes in: ids unique, a few at most. */

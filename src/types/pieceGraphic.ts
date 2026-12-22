@@ -21,6 +21,8 @@ export type PieceGraphic = {
   decoration?: { kind: import("./photoDecoration").DecorationKind };
   /** On one of a pair of pieces (a sleeve, a jacket's front, a trouser leg), only the wearer's left or right one carries it; absent: both. */
   side?: "left" | "right";
+  /** On a piece cut in one over the shoulder (the deel's body, D-83), the layer that carries it: its front or its back; absent: the front. */
+  face?: "front" | "back";
 };
 
 /** What a drag on the sheet can change. */
