@@ -1,4 +1,4 @@
-import { BoxGeometry, type BufferGeometry, CatmullRomCurve3, TorusGeometry, TubeGeometry, Vector3 } from "three";
+import { BoxGeometry, type BufferGeometry, CatmullRomCurve3, CylinderGeometry, TorusGeometry, TubeGeometry, Vector3 } from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import type { BeltKind } from "@/types/style";
 import { plainClothAttributes } from "./plainClothAttributes";
@@ -13,17 +13,28 @@ const CROSSINGS = 4, EYELETS_APART = 0.045, CORD_R = 0.0018;
 
 const box = (w: number, h: number, d: number, x: number, y: number, z: number) => new BoxGeometry(w, h, d).translate(x, y, z);
 
-/** A leather belt's buckle: a metal frame with its prong, and the belt's end coming through it, lying round the belt to its left. */
+/**
+ * A leather belt's buckle (D-77, D-91): a metal frame with its centre bar and prong, the belt's end coming through it and on round
+ * the belt through a leather keeper loop, its tip rounded off, with three punched holes past the prong (drawn dark as the cord).
+ */
 function buckle(width: number): BeltFrontParts {
   const h = width * TALLER, w = h * WIDE, z = DEPTH + 0.004;
   const metal = mergeGeometries([
     box(w, BAR, DEPTH, 0, (h - BAR) / 2, z), box(w, BAR, DEPTH, 0, -(h - BAR) / 2, z),
     box(BAR, h, DEPTH, -(w - BAR) / 2, 0, z), box(BAR, h, DEPTH, (w - BAR) / 2, 0, z),
-    box(w * 0.55, BAR * 0.5, DEPTH * 0.8, -w * 0.18, 0, z + DEPTH * 0.6),
+    // The centre bar the prong turns on, and the prong lying across to the frame's far side.
+    box(BAR * 0.8, h - BAR, DEPTH * 0.8, -w * 0.05, 0, z - DEPTH * 0.2),
+    box(w * 0.55, BAR * 0.55, DEPTH * 0.7, w * 0.2, 0, z + DEPTH * 0.65),
   ]);
-  // The end: through the frame and on round the belt, its tip cut to a point.
-  const strap = plainClothAttributes(box(0.09, width * 0.98, 0.003, 0.045 + w * 0.1, 0, 0.004));
-  return { metal, strap, cord: null };
+  // The end: through the frame and on round the belt, then the keeper loop round both layers just past the frame.
+  const tail = 0.1, keeperAt = w / 2 + 0.016;
+  const strap = plainClothAttributes(mergeGeometries([
+    box(tail, width * 0.98, 0.003, tail / 2 + w * 0.1, 0, 0.004),
+    new CylinderGeometry(width * 0.49, width * 0.49, 0.003, 16, 1, false, 0, Math.PI).rotateX(Math.PI / 2).translate(tail + w * 0.1, 0, 0.004),
+    box(0.012, width * 1.12, 0.008, keeperAt, 0, 0.005),
+  ].map((part) => part.toNonIndexed())));
+  const holes = mergeGeometries([0, 1, 2].map((k) => new CylinderGeometry(0.0022, 0.0022, 0.0034, 10).rotateX(Math.PI / 2).translate(keeperAt + 0.022 + k * 0.02, 0, 0.0045)));
+  return { metal, strap, cord: holes };
 }
 
 /** A corset belt's front: two rows of eyelets and a cord laced across between them, crossing up the belt. */

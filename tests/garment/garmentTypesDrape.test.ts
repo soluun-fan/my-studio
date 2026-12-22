@@ -8,7 +8,7 @@ import type { FabricId } from "@/types/fabric";
 import type { GarmentType } from "@/types/garmentType";
 import { garmentCrossings } from "./garmentCrossings";
 
-// D-88: the garment types that open the casual jacket in a cloth or length jacketDrape does not cover: a shirt in shirting, a cardigan
+// D-93: the garment types that open the casual jacket in a cloth or length jacketDrape does not cover: a shirt in shirting, a cardigan
 // in knit, a trench coat at the jacket's longest. Each is the spec the photo reading makes.
 const FORM = { kind: "form", gender: "female", display: "shoulders", pose: "relaxed" } as const;
 const seen = <Value,>(value: Value) => ({ value, confidence: "high" as const, source: "detected" as const });

@@ -1,5 +1,6 @@
 "use client";
 
+import { sashNotions } from "@/lib/trims/sashNotions";
 import { useMemo, useState } from "react";
 import { applyGarmentKind } from "@/lib/pattern/applyGarmentKind";
 import { useDrawnOnlyCommand } from "./useDrawnOnlyCommand";
@@ -34,9 +35,10 @@ export function useStudioState(initialSpec: GarmentSpec, stepText: Dictionary["s
   // Trims (D-64): bought belts leave the fabric needed and are listed beside it; every trim gets its own sewing step.
   const notions = useMemo(() => trimNotions(spec, pattern), [spec, pattern]);
   const yardage = useMemo(() => {
-    const bought = notions.filter((notion) => notion.kind === "zipper" || notion.isBought);
+    // A leather or silver-plated belt worn over a sash is bought too (D-91).
+    const bought = [...notions.filter((notion) => notion.kind === "zipper" || notion.isBought), ...sashNotions(spec, stepText.trims.boughtBelts)];
     return { ...withPrintRepeat(estimateYardage(withoutBoughtTrims(pattern, spec)), pattern, print, spec.prints), ...(bought.length ? { alsoNeeded: bought } : {}) };
-  }, [pattern, spec, notions, print]);
+  }, [pattern, spec, notions, print, stepText.trims.boughtBelts]);
   const steps = useMemo(() => [...buildSewingSteps(spec, stepText, yardage.layout), ...trimSteps(notions, stepText.trims)], [spec, stepText, yardage.layout, notions]);
 
   const setMeasurement = (key: MeasurementKey, value: number) =>

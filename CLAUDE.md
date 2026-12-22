@@ -111,7 +111,7 @@ The engine has automated tests in `tests/drape`, `tests/garment` and `tests/clot
   `PLANNED_COMMANDS` (left out of the sheet, `shownStudioMenus`). Single-key shortcuts run only through the catalogue
   (`useMenuShortcuts`): a new tool adds its id, entry and labels, registers itself, **and gets a button in a panel**.
 - **Photo reading** (`docs/photo-to-3d.md`): `/api/analyse-tee-photo` (`src/lib/ai/`) asks the first reader that answers (Claude →
-  Gemini free tier → Groq free plan → local Ollama, each only with its key; `photoReaders`, `readWithFallback`) for style choices only, never geometry. Colours, plain or printed and a second colour with where it sits
+  Gemini free tier → Groq free plan → local Ollama, each only with its key; `readerChain`, each ask cut into chunks of ≤ 10 fields, `askChunks`/`readChunks`, D-88) for style choices only, never geometry. Colours, plain or printed and a second colour with where it sits
   (`photoColours`, `photoPalette`) and lengths come from pixels in the browser
   (`src/lib/photo/`): MediaPipe pose, then the hem and sleeve end followed from the garment's colour, sent as body positions
   (`hemRung`/`hemShare`/`sleeveAt`) that the studio turns into cm on the wearer's figure. `npm run eval:render` +

@@ -11,6 +11,7 @@ export const patternText: Dictionary["pattern"] = {
   allowance: "Оёдол {sa} см орсон · Доод зах 2.5 см",
   placeOnFold: "НУГАЛААН ДЭЭР ТАВЬ",
   foldLine: "нугалах шугам",
+  marks: { enger: "энгэр", backNeck: "арын захны ухлаадас: арыг энэ шугамаар эсгэнэ" },
   grainline: "УТАСНЫ ЧИГЛЭЛ",
   units: { cm: "см", in: "инч" },
   dims: {

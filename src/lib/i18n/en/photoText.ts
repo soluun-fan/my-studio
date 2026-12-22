@@ -75,8 +75,8 @@ export const photoText = {
     cuffs: { plain: "Same colour", contrast: "Another colour" },
     trimWidths: { line: "Thin line", band: "Wide band", double: "Two lines" },
     motifs: { none: "None", chest_roundel: "Roundel on the chest", back_roundel: "Roundel on the back", hem_border: "Border along the hem", sleeve_bands: "Bands on the sleeves", badge: "Badge from the photo" },
-    beltKinds: { sash: "Tied sash", leather: "Leather, buckle", cord: "Cord, tassels", corset: "Corset belt" },
-    sashPatterns: { plain: "Plain", brocade: "Brocade", embroidered: "Embroidered", striped: "Striped" },
+    beltKinds: { sash: "Tied sash", leather: "Leather, buckle", plates: "Silver plates (мөнгөн бүс)", cord: "Cord, tassels", corset: "Corset belt" },
+    sashPatterns: { plain: "Plain", brocade: "Brocade", embroidered: "Embroidered", striped: "Striped", khee: "Хээ (meander)" },
     /** What a photo showed worn below the top, put on under it in 3D (changed with the 3D Underneath picker). */
     lowers: { trousers: "Trousers", jeans: "Jeans", skirt: "Skirt", shorts: "Shorts", none: "None" },
     notes: { measured: "measured from the photo", detected: "seen in the photo", estimated: "estimated from the garment type", guessed: "not visible, guessed", split: "two readings of the photo disagreed" },

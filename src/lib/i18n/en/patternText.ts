@@ -9,6 +9,7 @@ export const patternText = {
   allowance: "Seam {sa} cm included · Hem 2.5 cm",
   placeOnFold: "PLACE ON FOLD",
   foldLine: "fold line",
+  marks: { enger: "opening (энгэр)", backNeck: "back neck: cut the back on this line" },
   grainline: "GRAINLINE",
   units: { cm: "cm", in: "in" },
   dims: {

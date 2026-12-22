@@ -55,7 +55,7 @@ Studio styles (D-81, 2026-12-23): skirt half/full circle and gathered, flared tr
 dress's full circle are done. Next by photo count: pleated skirts (transcribe ALD's pleat pages first), puff/cap dress sleeves
 (ALD p.54), empire waist (ALD p.120 ref. 8), wrap dress/skirt, jeans with fly and pockets (ALD p.107).
 
-Every garment type a photo shows (D-88, 2026-12-23) opens as the nearest drafted garment. Drafts that would make them as
+Every garment type a photo shows (D-93, 2026-12-23) opens as the nearest drafted garment. Drafts that would make them as
 themselves, each from a book page already transcribed: a woven button-down **shirt** (ALD p.140–141 block, sleeve and cuff,
 p.72–73 shirt collar: `docs/drafting/shirt-block.md`; now made as the casual jacket with a shirt collar); a **sleeveless** tee
 and jacket for tank tops and vests (the dress's bound armhole, D-57/D-67, on the tee and the overgarment block; needs its own
@@ -139,6 +139,18 @@ Drafted from the OYU video (`docs/drafting/deel.md`, `src/lib/deel/`), shown in 
   (`Placement.layer`), crosswise placement round an arm (`isCrosswise`), marks a seam can sew to (`GarmentPiece.marks`).
   Assembly choices D-29…D-32 wait for a pattern-maker. Not yet: sash (бүс), cuffs, slits, seam allowance (none in the source),
   sewing steps, a coarser particle spacing if the drape is too slow.
+
+## Deel accuracy against its sources (D-92, 2026-12-23)
+
+The draft matches DT9 p.25 and DT11 p.97 line by line (`docs/drafting/deel.md`); the studio pattern now marks the энгэр and back neck.
+Open, each needing the owner or a pattern maker:
+- Side slits (оноо) 30–40 cm from the hem (DT11 p.98 Fig. 2.1.2): an option on the side seam, its facing and sewing step, drape-tested.
+- The inner front (дотоод энгэр) as its own cut piece and a cutting layout for the body cut in four (DT11 p.108–109): today the
+  sheet shows one quarter with the opening marked, not which layer is cut where.
+- Allowances on bound edges: hem 3 cm and sleeve end 2 cm are added, yet those edges are bound (DT11 p.110) and faced (DT9 p.27).
+- The knot places' crosses are drawn as guides captioned "fold line"; give them their own caption.
+- С3 sleeve room (owner's chart) defaults to 4 cm: confirm it should stay on by default.
+- No sewing steps for the deel yet (DT9 p.30–31, DT11 p.112 give the order).
 
 ## Other ideas kept for later
 

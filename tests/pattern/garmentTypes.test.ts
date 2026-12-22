@@ -18,7 +18,7 @@ import { lowerOfReading } from "@/lib/photo/lowerOfReading";
 import type { TeePhotoReading } from "@/types/ai";
 import type { GarmentType } from "@/types/garmentType";
 
-// D-88: every garment type a photo can show opens as the nearest drafted garment.
+// D-93: every garment type a photo can show opens as the nearest drafted garment.
 const seen = <Value,>(value: Value) => ({ value, confidence: "high" as const, source: "detected" as const });
 const READ: TeePhotoReading = {
   garment: "other", fit: seen("regular"), neckline: seen("crew"), skirtShape: seen("straight"), sleeveStyle: seen("setIn"), sleeve: seen("short"), bodyLength: seen("regular"),
@@ -34,7 +34,7 @@ const specOf = (type: GarmentType, read: Partial<TeePhotoReading> = {}) => {
   return { reading, spec: withReadParts(readingToSpec(reading, DEFAULT_SPEC), reading) };
 };
 
-describe("garment types from a photo (D-88)", () => {
+describe("garment types from a photo (D-93)", () => {
   it("names every type in the reader's catalogue and in both languages", () => {
     expect(GARMENT_TYPE_PHOTO_PART.choices.map(({ value }) => value)).toEqual([...GARMENT_TYPES]);
     expect(Object.keys(mn.names).sort()).toEqual(Object.keys(en.names).sort());

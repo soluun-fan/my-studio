@@ -11,6 +11,8 @@ import { useContext, useMemo } from "react";
 import { ClothLookContext } from "../_features/ClothLookContext";
 import { sashFoldsOf } from "../_features/sashFoldsOf";
 import SashFinish from "./SashFinish";
+import BeltLeatherMaterial from "./BeltLeatherMaterial";
+import { leatherBeltOf } from "../_features/leatherBeltOf";
 import DeelCuffFlap from "./DeelCuffFlap";
 import TrimEdgeDecal from "./TrimEdgeDecal";
 import DeelKnots from "./DeelKnots";
@@ -30,11 +32,11 @@ type LivePartMeshProps = {
 export default function LivePartMesh({ link, part, fabric, textures, textureScale, isTightnessShown, onTap }: LivePartMeshProps) {
   const geometry = useLiveGeometry(link, part), printShift = usePartPrintShift(part.pieceId);
   const folds = useMemo(() => (part.pieceId === "sash" ? sashFoldsOf(geometry) : null), [geometry, part.pieceId]);
-  const plied = useContext(ClothLookContext)?.spec.style.beltKind ? null : folds;
+  const beltStyle = useContext(ClothLookContext)?.spec.style, plied = beltStyle?.beltKind ? null : folds, leather = leatherBeltOf(part.pieceId, beltStyle);
   return (
     <>
       <mesh geometry={geometry} frustumCulled={false} castShadow receiveShadow onClick={onTap}>
-        {isTightnessShown ? <TightnessMaterial /> : <ClothMaterial fabric={fabric} textures={textures} textureScale={textureScale} isBand={part.finish === "band"} printShift={printShift} folds={plied} />}
+        {isTightnessShown ? <TightnessMaterial /> : leather ? <BeltLeatherMaterial kind={leather} /> : <ClothMaterial fabric={fabric} textures={textures} textureScale={textureScale} isBand={part.finish === "band"} printShift={printShift} folds={plied} />}
       </mesh>
       {!isTightnessShown && folds && <SashFinish geometry={geometry} folds={folds} fabric={fabric} textures={textures} textureScale={textureScale} />}
       {!isTightnessShown && <PartPrintDecals geometry={geometry} pieceId={part.pieceId} finish={part.finish} partKey={part.key} />}

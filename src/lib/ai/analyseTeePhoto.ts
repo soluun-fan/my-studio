@@ -1,35 +1,34 @@
 import "server-only";
-import type { PhotoReadings } from "@/types/ai";
+import type { PhotoReadings, TeePhotoReading } from "@/types/ai";
 import { AI_SETTINGS } from "./aiSettings";
+import { askChunks } from "./askChunks";
 import { decorationReaders } from "./decorationReaders";
-import { extrasReaders } from "./extrasReaders";
-import { garmentTypeReaders } from "./garmentTypeReaders";
-import { photoReaders } from "./photoReaders";
+import { extrasAsk } from "./extrasAsk";
+import { photoAsk } from "./photoAsk";
+import { readChunks } from "./readChunks";
 import { readDecorations } from "./readDecorations";
-import { readExtras } from "./readExtras";
-import { readGarmentType } from "./readGarmentType";
+import { readerChain } from "./readerChain";
+import { readingOf } from "./readingOf";
 import type { EncodedPhoto } from "./readImageField";
 import { readTwice } from "./readTwice";
-import { readWithFallback } from "./readWithFallback";
 import { settledWithin } from "./settledWithin";
 import { withPhotoDecorationsRead } from "./withPhotoDecorationsRead";
 
 /**
- * Reads garment style from a photo with the first reader that answers (Claude → Gemini → Groq → local Ollama). The core reading
- * is asked twice at once: a reader's answer wobbles between runs on hard photos (wool or poplin, satin or silk), so the studio asks
- * about each choice the two readings disagree on instead of guessing (`splitReview`). The extras (D-87) and the decorations (D-86)
- * are each asked once beside it, as one answer with everything is over Claude's grammar limit; their failing never fails the photo:
- * the extras' fields keep their defaults and the decorations are left out. The garment in everyday words (D-88) is a third small ask,
- * waited for as the extras. The extras and the type are laid over both readings.
+ * Reads garment style from a photo with the first reader that answers (Claude → Gemini → Groq → local Ollama), each ask cut into
+ * chunks of at most `readerChunkFields` fields asked at once (D-88), as Claude refuses a larger answer grammar. The core reading is
+ * asked twice at once: a reader's answer wobbles between runs on hard photos, so the studio asks about each choice the two readings
+ * disagree on (`splitReview`); a core chunk no reader answers fails the photo. The extras (D-87) and the decorations (D-86) are asked
+ * once beside it; their failing never fails the photo: their fields keep their defaults. The extras are laid over both readings.
  */
 export async function analyseTeePhoto(photo: EncodedPhoto, signal?: AbortSignal): Promise<PhotoReadings> {
-  const readers = photoReaders(), late = new AbortController(), stop = signal ? AbortSignal.any([signal, late.signal]) : late.signal;
-  const decorations = readDecorations(decorationReaders(), photo, stop), extras = readExtras(extrasReaders(), photo, stop);
-  const named = readGarmentType(garmentTypeReaders(), photo, stop);
+  const chain = readerChain(), late = new AbortController(), stop = signal ? AbortSignal.any([signal, late.signal]) : late.signal;
+  const core = askChunks(photoAsk(photo));
+  const decorations = readDecorations(decorationReaders(), photo, stop);
+  const extras = readChunks(chain, askChunks(extrasAsk(photo)), false, stop) as Promise<Partial<TeePhotoReading>>;
   try {
-    const { first, second } = await readTwice((cut) => readWithFallback(readers, photo, cut), signal);
-    const [read, type, decorated] = await Promise.all([settledWithin(extras, AI_SETTINGS.extrasGraceMs, {}), settledWithin(named, AI_SETTINGS.extrasGraceMs, {}), withPhotoDecorationsRead(first, decorations, () => {})]);
-    const extra = { ...read, ...type };
+    const { first, second } = await readTwice((cut) => readChunks(chain, core, true, cut).then(readingOf), signal);
+    const [extra, decorated] = await Promise.all([settledWithin(extras, AI_SETTINGS.extrasGraceMs, {}), withPhotoDecorationsRead(first, decorations, () => {})]);
     return { reading: { ...decorated, ...extra }, second: second && { ...second, ...extra } };
   } finally {
     late.abort();

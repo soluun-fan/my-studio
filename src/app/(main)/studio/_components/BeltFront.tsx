@@ -7,9 +7,10 @@ import type { SashFolds } from "@/types/sashFolds";
 import type { BeltKind } from "@/types/style";
 import { beltFrontGeometry } from "../_features/beltFrontGeometry";
 import { sashKnotPlace } from "../_features/sashKnotPlace";
+import BeltLeatherMaterial from "./BeltLeatherMaterial";
 import ClothMaterial from "./ClothMaterial";
 
-type BeltFrontProps = { kind: BeltKind; geometry: BufferGeometry; folds: SashFolds; fabric: FabricPreset; textures: FabricTextures; textureScale: number };
+type BeltFrontProps = { kind: Extract<BeltKind, "leather" | "corset">; geometry: BufferGeometry; folds: SashFolds; fabric: FabricPreset; textures: FabricTextures; textureScale: number };
 
 /** The centre front (rad round from the wearer's left), where a buckle or a corset's lacing sits. */
 const FRONT = Math.PI / 2;
@@ -42,7 +43,11 @@ export default function BeltFront({ kind, geometry, folds, fabric, textures, tex
           <meshStandardMaterial color={DEEL_KNOT_DISPLAY.brassHex} metalness={0.85} roughness={0.3} />
         </mesh>
       )}
-      {parts.strap && <mesh geometry={parts.strap} castShadow receiveShadow raycast={noPick}><ClothMaterial fabric={fabric} textures={textures} textureScale={textureScale} isBand /></mesh>}
+      {parts.strap && (
+        <mesh geometry={parts.strap} castShadow receiveShadow raycast={noPick}>
+          {kind === "leather" ? <BeltLeatherMaterial kind="leather" /> : <ClothMaterial fabric={fabric} textures={textures} textureScale={textureScale} isBand />}
+        </mesh>
+      )}
       {parts.cord && (
         <mesh geometry={parts.cord} castShadow raycast={noPick}>
           <meshStandardMaterial color={CORD_HEX} roughness={0.8} />

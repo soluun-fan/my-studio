@@ -1,6 +1,6 @@
 import type { GarmentType } from "@/types/garmentType";
 
-/** A photo's garment named in everyday words and how the studio makes it (D-88), shown on the photo card. */
+/** A photo's garment named in everyday words and how the studio makes it (D-93), shown on the photo card. */
 export const garmentTypeText = {
   /** {type}: the garment's name, {how}: what it was made as. */
   line: "Read as {type}: made as {how}.",

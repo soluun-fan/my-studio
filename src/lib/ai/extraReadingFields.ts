@@ -6,4 +6,6 @@
 export const EXTRA_READING_FIELDS = [
   "hemShape", "sideSlits", "legShape", "beltWidth", "trimColour", "knotButtons", "deelCollar", "deelSleeveEnd", "cuff", "trimWidth", "sashPattern", "beltKind", "deelOpening",
   "lowerGarment", "lowerFit", "lowerLength", "placedMotif", "parts",
+  // The garment in everyday words (D-93).
+  "garmentType",
 ] as const;

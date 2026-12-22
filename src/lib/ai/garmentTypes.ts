@@ -1,5 +1,5 @@
 /**
- * The everyday words for a garment a photo reader may answer in `garmentType` (D-88), wider than the six garments Uran drafts
+ * The everyday words for a garment a photo reader may answer in `garmentType` (D-93), wider than the six garments Uran drafts
  * (`garment`): each is made as the nearest drafted garment by `GARMENT_TYPE_MAKES`. "other_clothing": a garment none of these names;
  * "not_clothing": no garment at all (a bag, shoes, a room), the only answer that does not open the studio.
  */

@@ -61,7 +61,7 @@ export type PieceDraft = {
   id: ClothPieceId;
   cut: "fold" | "pair" | "single";
   /** Extra dashed guide lines inside the piece, e.g. the neckband fold line. */
-  guides?: { from: Point; to: Point }[];
+  guides?: { from: Point; to: Point }[]; /** Drafted lines inside the piece, captioned (the deel's энгэр and back neck). */ marks?: import("./pieceMark").PieceMark[];
   start: Point;
   outline: OutlineSegment[];
   notches: Notch[];

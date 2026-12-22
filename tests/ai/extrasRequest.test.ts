@@ -2,10 +2,14 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { AiError } from "@/lib/ai/AiError";
 import { analyseTeePhoto } from "@/lib/ai/analyseTeePhoto";
 import { EXTRA_READING_FIELDS } from "@/lib/ai/extraReadingFields";
-import { readExtras } from "@/lib/ai/readExtras";
+import { askChunks } from "@/lib/ai/askChunks";
+import { extrasAsk } from "@/lib/ai/extrasAsk";
+import { photoAsk } from "@/lib/ai/photoAsk";
+import { readChunks } from "@/lib/ai/readChunks";
 import { coreAskSchema } from "@/lib/ai/schema/coreAskSchema";
 import { extrasAskSchema } from "@/lib/ai/schema/extrasAskSchema";
-import type { AskReader, PhotoReader } from "@/types/ai";
+import { z } from "zod";
+import type { AskReader } from "@/types/ai";
 
 vi.mock("server-only", () => ({}));
 const chain = vi.hoisted(() => ({ readers: [] as AskReader[] }));
@@ -22,7 +26,7 @@ const EXTRAS = {
   hemShape: field("straight"), sideSlits: field("none"), legShape: field("straight"), beltWidth: field("wide"), trimColour: field("contrast"), knotButtons: field("several"),
   deelCollar: field("stand"), deelSleeveEnd: field("hoof_cuff"), cuff: field("contrast"), trimWidth: field("band"), sashPattern: field("brocade"), beltKind: field("sash"),
   deelOpening: field("right"), lowerGarment: field("none"), lowerFit: field("regular"), lowerLength: field("long"), placedMotif: field("none"),
-  parts: [{ name: "binding", on: "opening", depth: "narrow", gather: "none", flare: "none", tiers: "one" }],
+  parts: [{ name: "binding", on: "opening", depth: "narrow", gather: "none", flare: "none", tiers: "one" }], garmentType: "deel",
 };
 
 /** A reader answering the core reading with `CORE`, the extras with `extras` and no decorations; it counts what it was asked. */
@@ -31,8 +35,9 @@ function readerOf(name: AskReader["name"], extras: () => Promise<unknown>) {
   const reader: AskReader = {
     name,
     ask: ({ schema }) => {
-      if (schema === coreAskSchema) return (asked.core++, Promise.resolve(CORE));
-      if (schema === extrasAskSchema) return (asked.extras++, extras());
+      const keys = schema instanceof z.ZodObject ? Object.keys(schema.shape) : [];
+      if (keys.length && keys.every((key) => key in coreAskSchema.shape)) return (asked.core++, Promise.resolve(CORE));
+      if (keys.length && keys.every((key) => key in extrasAskSchema.shape)) return (asked.extras++, extras());
       return Promise.resolve({ decorations: [] });
     },
   };
@@ -51,7 +56,9 @@ describe("the reading's extras asked in a request of their own (D-87)", () => {
     const { reader, asked } = readerOf("claude", () => Promise.resolve(EXTRAS));
     chain.readers = [reader];
     const { reading, second } = await analyseTeePhoto(PHOTO);
-    expect(asked).toEqual({ core: 2, extras: 1 });
+    // Each ask in chunks of ten fields (D-88): the core's chunks twice, the extras' once.
+    expect(asked).toEqual({ core: 2 * askChunks(photoAsk(PHOTO)).length, extras: askChunks(extrasAsk(PHOTO)).length });
+    expect(asked).toEqual({ core: 4, extras: 2 });
     for (const one of [reading, second]) {
       expect(one?.garment).toBe("deel");
       expect(one?.deelSleeveEnd.value).toBe("hoof_cuff");
@@ -73,8 +80,9 @@ describe("the reading's extras asked in a request of their own (D-87)", () => {
     expect(reading.parts).toBeUndefined();
   });
 
-  it("readExtras never throws, turns down a partial answer and drops only an odd part", async () => {
-    const answering = (answer: () => Promise<unknown>): PhotoReader => ({ name: "groq", read: answer });
+  it("the extras' chunks never throw, a partial answer is turned down and only an odd part dropped", async () => {
+    const answering = (answer: () => Promise<unknown>): AskReader => ({ name: "groq", ask: answer });
+    const readExtras = (readers: AskReader[], photo: typeof PHOTO) => readChunks(readers, askChunks(extrasAsk(photo)), false);
     await expect(readExtras([answering(() => Promise.reject(new Error("down")))], PHOTO)).resolves.toEqual({});
     await expect(readExtras([answering(() => Promise.resolve({ trimColour: field("contrast") }))], PHOTO)).resolves.toEqual({});
     const odd = await readExtras([answering(() => Promise.resolve({ ...EXTRAS, parts: [...EXTRAS.parts, { name: "cape" }] }))], PHOTO);

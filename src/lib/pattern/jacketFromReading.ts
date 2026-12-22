@@ -16,7 +16,7 @@ function jacketCollarOf({ collar, details }: TeePhotoReading): Collar | undefine
 /**
  * A jacket read from a photo (D-60): its fit, collar, buttons if they were seen (else a zip), a chest pocket (not on a hoodie, whose
  * front pocket is another one), ribs for cuffs seen on a jacket without a folded collar (a bomber; a denim jacket's cuffs are cloth),
- * its named length and sleeve. A coat opens as the closest of these; a photo read as a blazer (`garmentType`, D-88) as the blazer (D-68).
+ * its named length and sleeve. A coat opens as the closest of these; a photo read as a blazer (`garmentType`, D-93) as the blazer (D-68).
  */
 export function jacketFromReading(reading: TeePhotoReading, spec: GarmentSpec): GarmentSpec {
   const { details, sleeve, lengthClass, fit } = reading, collar = jacketCollarOf(reading);

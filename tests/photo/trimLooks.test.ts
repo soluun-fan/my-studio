@@ -95,7 +95,7 @@ describe("trim looks read into the studio (D-77)", () => {
     const review = photoReview(reading as unknown as TeePhotoReading, "deel", null);
     expect(review.items.map(({ field }) => field)).toEqual(expect.arrayContaining(["trimWidth", "beltKind", "sashPattern", "cuff"]));
     expect(photoReviewSchema.safeParse(review).success).toBe(true);
-    expect(reviewChoices("beltKind", "deel", "sash")).toEqual(["sash", "leather", "cord", "corset"]);
+    expect(reviewChoices("beltKind", "deel", "sash")).toEqual(["sash", "leather", "plates", "cord", "corset"]);
   });
 });
 

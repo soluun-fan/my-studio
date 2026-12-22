@@ -1,8 +1,8 @@
 import type { PhotoPart } from "@/types/photoParts";
 
 /**
- * The garment named in everyday words (D-88), alongside `garment`, so a shirt, hoodie or jumpsuit is made as the nearest garment Uran
- * drafts instead of turned away. Same values as `GARMENT_TYPES`. Asked in a request of its own (`garmentTypeAsk`): neither the core nor the extras ask had room under Claude's grammar limit.
+ * The garment named in everyday words (D-93), alongside `garment`, so a shirt, hoodie or jumpsuit is made as the nearest garment Uran
+ * drafts instead of turned away. Same values as `GARMENT_TYPES`. Asked with the extras (`EXTRA_READING_FIELDS`), never in the core reading.
  */
 export const GARMENT_TYPE_PHOTO_PART: PhotoPart = {
   field: "garmentType",
