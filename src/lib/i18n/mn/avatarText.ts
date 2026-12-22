@@ -19,5 +19,5 @@ export const avatarText: Dictionary["avatar"] = {
   reads: "Аватар дээр: {value} см, энэ биеийн хүрэх хамгийн ойр хэмжээ",
   usual: "Ердийн",
   reset: "Аватарыг анхны байдалд",
-  sizeGarment: "Хувцсыг аватарын хэмжээнд тааруулах",
+  sizeGarment: "Хувцсыг манекены хэмжээнд тааруулах",
 };

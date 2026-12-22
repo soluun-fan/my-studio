@@ -24,6 +24,7 @@ export const studioText: Dictionary["studio"] = {
     wovenWarning: "Нэхмэл даавуу сунадаггүй: энэ эсгүүрээр оёвол хүзүүний нүхээр толгой, бүсээр ташаа гарахгүй. 3D нь зөвхөн унжилтыг харуулна. Нэхмэлээр оёх бол цахилгаан эсвэл ангархай нэмнэ.",
     names: fabricNames,
     descriptions: fabricDescriptions,
+    deelNot3d: "Бүдэг даавуугаар дээлийг 3D-д хараахан өмсгөхгүй; эсгүүр нь хэвлэгдэнэ.",
   },
   mannequin: {
     label: "Манекен",
@@ -102,6 +103,7 @@ export const studioText: Dictionary["studio"] = {
     svgError: "SVG үүсгэж чадсангүй. Дахин оролдоно уу.",
     printOpened: "Хэвлэх хуудас нээгдлээ. 100% хэмжээгээр «Save as PDF» сонгоно уу.",
     printBlocked: "Хөтөч шинэ цонхыг хаасан байна. Pop-up зөвшөөрөөд дахин оролдоно уу.",
+    dxfDone: "DXF бодит хэмжээгээр (мм) татагдлаа: CAD программ, зүсэгч машинд.",
   },
   presets: {
     "relaxed-crew-tee": {

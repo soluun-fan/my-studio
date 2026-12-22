@@ -4,7 +4,7 @@ import type { partColourText as english } from "../en/partColourText";
 export const partColourText: typeof english = {
   title: "Хэсэг ба өнгө",
   hint: "Хэсгийг энд эсвэл 3D хувцас дээр дарж, доороос өөр өнгө, хээ өгнө.",
-  regions: { body: "Бие", collar: "Зах", hood: "Малгай", sleeves: "Ханцуй", cuffs: "Нударга", bands: "Тууз", edging: "Эмжээр", sash: "Бүс", knots: "Сампин товч", pockets: "Халаас" },
+  regions: { body: "Бие", collar: "Зах", hood: "Юүдэн", sleeves: "Ханцуй", cuffs: "Нударга", bands: "Тууз", edging: "Эмжээр", sash: "Бүс", knots: "Сампин товч", pockets: "Халаас" },
   sameAsBody: "Биетэй адил",
   sameAsEdging: "Эмжээртэй адил",
   own: "Өөр өнгө",

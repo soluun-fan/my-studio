@@ -29,19 +29,20 @@ type SelectionSectionProps = {
  */
 export default function SelectionSection({ spec, material, details, edge, onSpec }: SelectionSectionProps) {
   const t = useDictionary(), s = t.selection, { units } = useStudioSettings();
+  const length = (cm: number, digits?: number) => lengthIn(cm, units, digits, t.pattern.units);
   const piece = details?.piece;
   const at = piece && edge?.piece === piece.id ? outlineSegments(piece)[edge.index] : undefined;
   const rows: [string, string][] = at && edge && piece
     ? [[s.onPiece, pieceLabel(piece, t.pattern.pieces)], [s.edge, segmentName(outlineSegments(piece).map(({ segment }) => segment), edge.index, t.segments)],
-        [s.length, lengthIn(segmentLength(at.from, at.segment), units)], [s.shape, at.segment.kind === "line" ? s.straight : s.curve]]
+        [s.length, length(segmentLength(at.from, at.segment))], [s.shape, at.segment.kind === "line" ? s.straight : s.curve]]
     : details && piece
       ? [[s.piece, pieceLabel(piece, t.pattern.pieces)], [s.cut, cutLabelOf(piece, t.pattern.cut)],
-          [s.size, `${lengthIn(details.widthCm, units)} × ${lengthIn(details.heightCm, units)}`], [s.area, fillTemplate(s.areaValue, { area: details.fabricM2.toFixed(2) })]]
+          [s.size, `${length(details.widthCm)} × ${length(details.heightCm)}`], [s.area, fillTemplate(s.areaValue, { area: details.fabricM2.toFixed(2) })]]
       : spec.isDrawnOnly
         // Started from nothing: no garment is drafted, so its measurements say nothing.
         ? [[s.kind, s.drawnPieces], [s.fabric, t.studio.material.names[material]], [s.pieceCount, String(spec.freePieces?.length ?? 0)]]
         : [[s.kind, t.studio.customize.kinds[garmentKind(spec)]], [s.fabric, t.studio.material.names[material]],
-            [t.studio.measurements.chest, lengthIn(spec.measurements.chest, units, 0)], [t.studio.measurements.length, lengthIn(spec.measurements.length, units, 0)]];
+            [t.studio.measurements.chest, length(spec.measurements.chest, 0)], [t.studio.measurements.length, length(spec.measurements.length, 0)]];
   const allowance = at && piece ? edgeAllowanceOf(spec, piece, at.index) : null;
   return (
     <>

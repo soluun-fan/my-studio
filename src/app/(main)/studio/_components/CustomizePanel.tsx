@@ -25,7 +25,6 @@ export default function CustomizePanel({ kind, style, onChange }: CustomizePanel
 
   return (
     <>
-      <PartsTray />
       <PanelSection title={t.fit}>
         <PillGroup
           value={style.fit}
@@ -94,6 +93,8 @@ export default function CustomizePanel({ kind, style, onChange }: CustomizePanel
           ]}
         />
       </PanelSection>
+      {/* Added parts after the garment's own choices: a newcomer picks the fit and details first. */}
+      <PartsTray />
     </>
   );
 }

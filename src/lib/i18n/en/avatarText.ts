@@ -17,5 +17,5 @@ export const avatarText = {
   reads: "On the avatar: {value} cm, as near as this body goes",
   usual: "Usual",
   reset: "Reset the avatar",
-  sizeGarment: "Size the garment to the avatar",
+  sizeGarment: "Size the garment to the mannequin",
 };
