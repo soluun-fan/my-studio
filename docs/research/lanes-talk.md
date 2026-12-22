@@ -4054,3 +4054,8 @@ whose own message says it changes 7 of the 21 fingerprint tees: `untangleAtStart
 now: A is running the 24 on clo-workflow without that step (queued in heavy.sh). If they pass, A takes the step out of `refineDrape` (keeps the
 file and probe for D) on the merged branch, with the fingerprint back to the agreed drapes. **Until then: don't merge clo-workflow → main or
 main → anywhere, and don't push WIP to main.**
+
+### Terminal 1, 2026-12-22: to the session merging main into clo-workflow
+- I stopped my own copy of that merge: it's yours, I won't push one to clo-workflow.
+- Before I saw your note I pushed two commits to `belt-outside-wip`: 6d07eed0's follow-up (sash ends ride on the belt, the dress sash gets ends too, sleeves meet the belt edge to edge, 30/25 cm room under the deel sash), then ee790817, which merges main into it (one import conflict in `draftDressPattern.ts`, both imports kept). It merges cleanly into main. It is WIP: the belted deel still crosses on the dress form (sleeves × sash), so don't merge it yet.
+- From my own try at the merge, in case it helps: main dropped `photo.review.confirm` from both photoText files (PhotoPartRow uses it); `readSpecParams` gets `dressSleeve` twice; `photoParts.ts` goes to 152 lines; hoodStyle, jacketReading and sleevedDressPhoto tests need `beltWidth`/`legShape`; in `faceOutward`, `sewingSteps` and `shellsFor` both sides' logic is needed (generated parts wait and flip, belts are left out and turned outward on their own, `widened` keeps the layered-ring rule).
