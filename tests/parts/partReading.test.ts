@@ -6,7 +6,7 @@ import { readSpecParams } from "@/app/(main)/studio/_features/readSpecParams";
 import { ADDED_PART_VALUES } from "@/lib/ai/addedPartValues";
 import { addedPartsReadingSchema } from "@/lib/ai/schema/addedPartsReadingSchema";
 import { teePhotoReadingSchema } from "@/lib/ai/schema/teePhotoReadingSchema";
-import { TEE_PHOTO_PROMPT } from "@/lib/ai/teePhotoPrompt";
+import { EXTRAS_PHOTO_PROMPT } from "@/lib/ai/extrasPhotoPrompt";
 import { withReadableParts } from "@/lib/ai/withReadableParts";
 import { DEFAULT_SPEC } from "@/lib/constants";
 import { sewingText as en } from "@/lib/i18n/en/sewingText";
@@ -35,7 +35,7 @@ describe("parts read from a photo", () => {
     expect(addedPartsReadingSchema.safeParse(Array(5).fill(read("band", "hem"))).success).toBe(false);
     const json = JSON.stringify((z.toJSONSchema(teePhotoReadingSchema) as { properties: Record<string, unknown> }).properties.parts);
     expect(json).not.toMatch(/"type":"(number|integer)"/);
-    for (const values of Object.values(ADDED_PART_VALUES)) for (const value of values) expect(TEE_PHOTO_PROMPT).toContain(`"${value}"`);
+    for (const values of Object.values(ADDED_PART_VALUES)) for (const value of values) expect(EXTRAS_PHOTO_PROMPT).toContain(`"${value}"`);
   });
 
   it("an odd part is dropped, not the whole reading", () => {
