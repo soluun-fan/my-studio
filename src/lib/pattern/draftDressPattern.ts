@@ -11,6 +11,7 @@ import { draftStrip } from "./draftStrip";
 import { finishPiece } from "./finishPiece";
 import { layoutPieces } from "./layoutPieces";
 import { necklineSeamLength } from "./necklineSeamLength";
+import { SASH_TAIL_CM } from "./sashTailCm";
 import { SASH_WIDTHS_CM } from "./sashWidths";
 import { seamMismatch } from "./seamMismatch";
 import { withPlacketOpening } from "./withPlacketOpening";
@@ -20,8 +21,6 @@ const HEM_FLARE_CM: Record<Fit, number> = { slim: 1, regular: 8, oversized: 16 }
 /** The off-the-shoulder top band (D-37): finished width (cm) and its length against the edge it is sewn to, like rib. */
 const TOP_BAND_CM = 2.5;
 const TOP_BAND_RATIO = 0.85;
-/** The tie sash (D-38): each tail past the waist (cm). TODO(pattern-maker). */
-const SASH_TAIL_CM = 45;
 
 /**
  * A sleeveless knit dress: the tee bodice carried down to the hem and widened (straight skirt), or stopped at a waist seam

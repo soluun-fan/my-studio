@@ -15,6 +15,7 @@ function tied(longest: number) {
   const up = Array.from({ length: ALONG * 3 }, (_, k) => (Math.floor(k / ALONG) - 1) * 0.02);
   const p = Float64Array.from([...cloth, ...new Array(ALONG * 9).fill(0)]), under = Uint32Array.from({ length: count }, (_, v) => v);
   const belt: TautBelt = {
+    key: "belt",
     points: Uint32Array.from(up, (_, k) => count + k), along: Float64Array.from(up, (_, k) => (k % ALONG) / (ALONG - 1)), up: Float64Array.from(up),
     under, tied: under, half: 0.02, longest, reach: new Float64Array(0),
   };

@@ -25,7 +25,7 @@ export function collidePoints({ positions: p, previous: q, inverseMass: w, conta
     // A lower layer's point under a higher layer's triangle is left to the higher layer's points: which way that triangle faces is
     // not known for a piece that is not sewn, and holding the point on its old side would fight the layers. A belt's way is known: held in.
     const belt = layers?.belt, isBelt = belt !== undefined && belt[ia] === 1 && belt[ib] === 1 && belt[ic] === 1;
-    // A sleeve hangs beside a belt, in front of or behind it: held on the side it is on, like cloth of one layer.
+    // A sleeve meets a belt as cloth of one layer, on the side it is on: it may hang outside it on an arm, or lie under it against the body.
     const isSleeve = belt !== undefined && (belt[v] === 2 ? isBelt : belt[v] === 1 && (belt[ia] === 2 || belt[ib] === 2 || belt[ic] === 2));
     const isUnderBelt = isBelt && !isSleeve && layers !== undefined && layers.layer[v] < triangleLayer;
     if (layers && !isSleeve && !isUnderBelt && layers.layer[v] < triangleLayer) continue;

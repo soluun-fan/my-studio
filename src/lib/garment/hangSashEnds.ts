@@ -1,7 +1,6 @@
 import type { DrapeState } from "@/types/drape";
 import type { GarmentDesign } from "@/types/garment";
-import type { TackChain } from "@/types/layers";
-import { joinTackChains } from "@/lib/drape/joinTackChains";
+import { wrapBelt } from "@/lib/drape/wrapBelt";
 import type { CutGarment } from "./cutGarment";
 
 /** An end hangs this far (m) out from the belt's face, over the cloth below it. */
@@ -16,12 +15,11 @@ const IN_PLACE_M = 0.03;
 type Vector = [number, number, number];
 
 /**
- * The ends of a sash (`Placement.hangsFrom`) tacked by their top edge to the lower edge of the belt at its knot, which the belt carries
- * (`wrapBelt`): laid hanging straight down from there, their face outwards, unless they already hang there. The tacks join the state's own.
+ * The ends of a sash (`Placement.hangsFrom`), their top edge carried on the lower edge of the belt at its knot (`wrapBelt`): laid hanging
+ * straight down from there, their face outwards, unless they already hang there.
  */
 export function hangSashEnds(design: GarmentDesign, { panels }: CutGarment, state: DrapeState): void {
   const p = state.positions, at = (v: number): Vector => [p[v * 3], p[v * 3 + 1], p[v * 3 + 2]];
-  const tacked: [number, number][] = [];
   design.pieces.forEach(({ placement: { hangsFrom } }, k) => {
     if (!hangsFrom) return;
     const b = design.pieces.findIndex(({ key }) => key === hangsFrom.piece);
@@ -44,19 +42,25 @@ export function hangSashEnds(design: GarmentDesign, { panels }: CutGarment, stat
     // Its triangles face outwards (contact keeps an outer piece on its face's side): a triangle's face is its pattern winding × (right × down).
     const [a, c] = [end.triangles[0], end.triangles[1]], [pa, pc] = [end.points[a], end.points[c]], second = end.points[end.triangles[2]];
     const facing = (pc.x - pa.x) * (second.y - pa.y) - (pc.y - pa.y) * (second.x - pa.x), mirror = (facing > 0 ? 1 : -1) * flip;
+    const riders: { v: number; along: number }[] = [];
     end.points.forEach(({ x, y }, local) => {
       const v = end.particleOf[local];
-      if (Math.abs(y - top) < 1e-6) tacked.push([v, nearest(start + x / length)]);
+      if (Math.abs(y - top) < 1e-6) riders.push({ v, along: start + (mirror * x) / length });
       if (isInPlace) return;
       for (let axis = 0; axis < 3; axis++) p[v * 3 + axis] = from[axis] + right[axis] * x * mirror + out[axis] * (OUT_M + (y - top) * FLARE) - (axis === 1 ? y - top : 0);
       state.previous.set(p.subarray(v * 3, v * 3 + 3), v * 3);
     });
+    // Its top edge rides on the belt, just outside its lower edge, moved with it and with no mass of its own: tacked to it, contact
+    // pushed the tacked points off as fast as the tacks drew them back, and the end folded through itself there.
+    const carrier = state.belts?.find((one) => one.key === hangsFrom.piece);
+    if (!carrier) return;
+    for (const { v } of riders) state.inverseMass[v] = 0;
+    Object.assign(carrier, {
+      points: Uint32Array.from([...carrier.points, ...riders.map(({ v }) => v)]), along: Float64Array.from([...carrier.along, ...riders.map(({ along }) => along)]),
+      up: Float64Array.from([...carrier.up, ...riders.map(() => -carrier.half)]), out: Float64Array.from([...(carrier.out ?? carrier.points.map(() => 0)), ...riders.map(() => OUT_M)]),
+    });
+    wrapBelt(p, carrier);
+    for (const { v } of riders) state.previous.set(p.subarray(v * 3, v * 3 + 3), v * 3);
   });
-  if (!tacked.length) return;
-  const knots: TackChain = {
-    a: Uint32Array.from(tacked, ([v]) => v), b: Int32Array.from(tacked, ([, u]) => u), target: new Float64Array(tacked.length * 3),
-    isAvatar: new Uint8Array(tacked.length), isSet: new Uint8Array(tacked.length).fill(1), strength: new Float32Array(tacked.length).fill(1),
-  };
-  state.tacks = joinTackChains(state.tacks, knots);
 }
 

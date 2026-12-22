@@ -4,7 +4,7 @@ import type { CutGarment } from "./cutGarment";
 
 /** The belts tied over a sewn garment (`Placement.isOver`) as the solver holds them, or none. */
 export function tautBelts(design: GarmentDesign, { panels }: CutGarment): TautBelt[] | undefined {
-  const belts = design.pieces.flatMap(({ placement, elasticLength }, k): TautBelt[] => {
+  const belts = design.pieces.flatMap(({ key, placement, elasticLength }, k): TautBelt[] => {
     if (!placement.isOver) return [];
     const { points, particleOf } = panels[k], xs = points.map(({ x }) => x), ys = points.map(({ y }) => y);
     const [left, right, top, bottom] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
@@ -20,6 +20,7 @@ export function tautBelts(design: GarmentDesign, { panels }: CutGarment): TautBe
     });
     if (!tied.length) return [];
     return [{
+      key,
       points: particleOf, along: Float64Array.from(xs, (x) => (x - left) / (right - left)), up: Float64Array.from(ys, (y) => (bottom + top) / 2 - y),
       under: Uint32Array.from(new Set(under)), tied: Uint32Array.from(new Set(tied)), half, longest: elasticLength ?? right - left, reach: new Float64Array(0),
     }];

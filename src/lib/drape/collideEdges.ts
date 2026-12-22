@@ -17,7 +17,9 @@ export function collideEdges({ positions: p, previous: q, inverseMass: w, contac
     const ia = edges.a[near.edges[pair]], ib = edges.b[near.edges[pair]], ic = edges.a[near.edges[pair + 1]], id = edges.b[near.edges[pair + 1]];
     if (tangled[ia] || tangled[ib] || tangled[ic] || tangled[id]) continue;
     // Edges of two layers are kept apart by the outer layer's points (`collidePoints`), which know the right side.
-    if (layers && Math.max(layers.layer[ia], layers.layer[ib]) !== Math.max(layers.layer[ic], layers.layer[id])) continue;
+    // A sleeve and a belt meet as one layer: the sleeve hangs beside the belt, not under it (`ClothLayers.belt`).
+    const belt = layers?.belt, isSleeveOnBelt = belt !== undefined && belt[ia] + belt[ib] + belt[ic] + belt[id] === 6 && belt[ia] === belt[ib] && belt[ic] === belt[id];
+    if (layers && !isSleeveOnBelt && Math.max(layers.layer[ia], layers.layer[ib]) !== Math.max(layers.layer[ic], layers.layer[id])) continue;
     const a = ia * 3, b = ib * 3, c = ic * 3, d = id * 3;
     const ux = p[b] - p[a], uy = p[b + 1] - p[a + 1], uz = p[b + 2] - p[a + 2];
     const vx = p[d] - p[c], vy = p[d + 1] - p[c + 1], vz = p[d + 2] - p[c + 2];

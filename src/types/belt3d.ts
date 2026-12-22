@@ -4,7 +4,9 @@
  */
 export type TautBelt = {
   /** Its particles; how far along it each lies (0 … 1, from the back round by the body's left and front); and its height (m) over the belt's middle. */
-  points: Uint32Array; along: Float64Array; up: Float64Array;
+  points: Uint32Array; along: Float64Array; up: Float64Array; /** How far (m) out from its face each lies: 0 on the belt, more on what it carries (a sash's ends). */ out?: Float64Array;
+  /** The belt piece's key. */
+  key: string;
   /** The garment's body cloth, and the part of it tied by the belt. */
   under: Uint32Array; tied: Uint32Array;
   /** Half its width (m), and the longest it goes round (m): tied to this, cloth sticking out farther is pressed in. */
