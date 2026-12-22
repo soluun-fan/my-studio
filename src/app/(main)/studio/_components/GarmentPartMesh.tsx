@@ -11,6 +11,7 @@ import { nearestCorner } from "../_features/nearestCorner";
 import { useTightnessColors } from "../_features/useTightnessColors";
 import ClothMaterial from "./ClothMaterial";
 import PartPrintDecals from "./PartPrintDecals";
+import DeelKnots from "./DeelKnots";
 import { usePartPrintShift } from "../_features/usePartPrintShift";
 import TightnessMaterial from "./TightnessMaterial";
 
@@ -77,6 +78,7 @@ export default function GarmentPartMesh({ part, fabric, textures, textureScale, 
         {outline && <Outlines angle={0} thickness={outline.metres} color={outline.color} />}
       </mesh>
       {!fitMap && <PartPrintDecals geometry={part.geometry} pieceId={part.pieceId} finish={part.finish} />}
+      {!fitMap && part.pieceId === "deelOuterFront" && <DeelKnots geometry={part.geometry} />}
       <group userData={{ showWhen: "sewn" }}>
         {part.stitches.map((points, index) => (
           <Line key={index} points={points} color={thread} lineWidth={0.8} dashed dashSize={0.003} gapSize={0.0012} polygonOffset polygonOffsetUnits={THREAD_OFFSET} />
