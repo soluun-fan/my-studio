@@ -29,10 +29,12 @@ describe.each([["narrow", "deel", { length: 140, sleeve: 76 }], ["narrow", "dres
     const { mesh, state, formAt } = prepareFall(sewn, sewn.loose, wearer, { main: tunedFabric("satin", undefined) });
     while (state.elapsed < SECONDS) stepDrape(state, formAt(state.elapsed), DRAPE_SUBSTEP);
     const p = state.positions, ring = row.map((local) => panel.particleOf[local] * 3);
-    // Seen all round: no part of the garment's body lies over it (sleeves may hang before it).
+    // Seen all round: no part of the garment's body lies over it (sleeves may hang before it), save where the cloth above blouses over its top edge, as a belted deel's does.
     const trunk = new Set(sewn.design.pieces.flatMap((piece, i) => (piece.placement.round === "trunk" ? [...sewn.cut.panels[i].particleOf] : [])));
     const cloth = Array.from({ length: mesh.triangles.length / 3 }, (_, t) => [...mesh.triangles.slice(t * 3, t * 3 + 3)]).filter((corners) => corners.every((corner) => trunk.has(corner))).flat();
-    expect(coveredShare(p, panel.particleOf, cloth), "hidden under the garment").toBeLessThan(0.05);
+    const lowest3 = Array.from(panel.particleOf).filter((_, local) => panel.points[local].y > -0.75 * SASH_WIDTHS_CM[sashWidth] / 100);
+    expect(coveredShare(p, lowest3, cloth), "its lower three quarters hidden under the garment").toBeLessThan(0.05);
+    expect(coveredShare(p, panel.particleOf, cloth), "hidden under the garment").toBeLessThan(0.1);
     // Goes round the body: some of it in front of, behind and to each side of the body's middle.
     const angles = ring.map((v) => Math.atan2(p[v + 2] - mean(ring.map((u) => p[u + 2])), p[v]));
     const turned = angles.reduce((sum, angle, i) => { const d = angles[(i + 1) % angles.length] - angle; return sum + Math.atan2(Math.sin(d), Math.cos(d)); }, 0);

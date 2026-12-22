@@ -13,7 +13,7 @@ const THICKEST_MM = 5;
 export function pieceContactSlots(design: GarmentDesign, cut: CutGarment, contacts?: PieceContacts, isSewn = true): ClothLayers | undefined {
   const used = design.pieces.some((piece) => {
     const own = contacts?.[piece.pieceId];
-    return Boolean(piece.placement.isOver) || Boolean(own?.layer) || Boolean(own?.thicknessMm);
+    return Boolean(piece.placement.isOver) || Boolean(piece.placement.hangsFrom) || Boolean(own?.layer) || Boolean(own?.thicknessMm);
   });
   if (!used) return undefined;
   const count = isSewn ? cut.sewnCount : cut.looseCount;
@@ -21,8 +21,8 @@ export function pieceContactSlots(design: GarmentDesign, cut: CutGarment, contac
   const hasBelt = design.pieces.some(({ placement }) => placement.isOver);
   design.pieces.forEach((piece, k) => {
     const own = contacts?.[piece.pieceId];
-    // A belt tied over the garment (`isOver`) is a layer out from it unless its own setting says otherwise.
-    const isArm = hasBelt && piece.placement.round.startsWith("arm"), level = Math.round(own?.layer ?? (piece.placement.isOver ? 1 : 0)), thickness = Math.min(THICKEST_MM, Math.max(0, own?.thicknessMm ?? 0)) / 1000;
+    // A belt tied over the garment (`isOver`) is a layer out from it unless its own setting says otherwise, and its ends with it.
+    const isArm = hasBelt && piece.placement.round.startsWith("arm"), level = Math.round(own?.layer ?? (piece.placement.isOver ? 1 : piece.placement.hangsFrom ? 1 : 0)), thickness = Math.min(THICKEST_MM, Math.max(0, own?.thicknessMm ?? 0)) / 1000;
     if (!level && !thickness && !isArm) return;
     const { particleOf } = cut.panels[k];
     for (let local = 0; local < particleOf.length; local++) {

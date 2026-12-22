@@ -22,6 +22,8 @@ export type Placement = {
   /** Pieces that overlap when worn (a wrap front over its under front) start this many layers out, outer ones higher. */
   /** A belt: laid outside every other piece, whatever their size. */ isOver?: boolean;
   layer?: number;
+  /** Hangs from a belt (`piece`, by key) at `along` its length (0 … 1), `beside` other ends there (0, 1 …): a sash's ends (`sashEnds`). */
+  hangsFrom?: { piece: string; along: number; beside: number };
   /** The piece lies crosswise on its body part: pattern x runs down it and y round it (a sleeve cut in one with the body). */
   isCrosswise?: true;
   /** Moved by hand in 3D (D9): this much further out from the body (m), and turned this much in its own plane (radians). */
