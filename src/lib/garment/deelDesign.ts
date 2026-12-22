@@ -8,8 +8,6 @@ import type { GarmentSpec } from "@/types/pattern";
 import { deelBodies } from "./deelBodies";
 import { deelCollarPiece } from "./deelCollarPiece";
 import { deelQuarter } from "./deelQuarter";
-import { SASH_TAIL_CM } from "@/lib/pattern/sashTailCm";
-import { sashEnds } from "./sashEnds";
 import { deelSash } from "./deelSash";
 import { deelSleeves } from "./deelSleeves";
 
@@ -51,8 +49,9 @@ export function deelDesign(spec: GarmentSpec, mannequin: Mannequin): GarmentDesi
     // The underarm button is where the opening meets the side seam (C2). DECISION(D-32).
     ...collar.seams,
   ];
-  // A belted deel (P1) wears its sash round the waist line, over the outer front.
+  // A belted deel (P1) wears its sash round the waist line, over the outer front: a band, its ends wound in and tucked, with no ends
+  // hanging (owner, 2026-12-22: the full-width ends looked like a second belt; D-71 amended).
   const sash = spec.style.hasSash ? deelSash(q.side, draft.waistY / 1000, mannequin, SASH_WIDTHS_CM[spec.style.sashWidth ?? "narrow"] / 100) : undefined;
   if (sash) seams.push({ a: ["sash", "start"], b: ["sash", "end"] });
-  return { pieces: [back, outer, inner, ...sleeves, collar.piece, ...(sash ? [sash.piece, ...sashEnds(sash.piece, SASH_TAIL_CM / 100)] : [])], seams, ...(sash?.drawnIn && { drawnIn: sash.drawnIn }), underarmY: VIEWER.neckY - Math.max(...q.underarm.map(({ y }) => y)), coversHands: true };
+  return { pieces: [back, outer, inner, ...sleeves, collar.piece, ...(sash ? [sash.piece] : [])], seams, ...(sash?.drawnIn && { drawnIn: sash.drawnIn }), underarmY: VIEWER.neckY - Math.max(...q.underarm.map(({ y }) => y)), coversHands: true };
 }

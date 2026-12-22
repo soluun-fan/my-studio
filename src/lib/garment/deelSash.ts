@@ -23,7 +23,7 @@ function halfWidthAt(side: Point[], y: number): number {
 
 /**
  * A deel's sash (P1) as worn: a ring tied round the deel at the wearer's own waist waist, as long as the deel is round
- * at its waist line `waistY` (four quarters), closed at the back and held by its own snugness. Its ends hang from it apart (`sashEnds`). `height`: its finished width (m).
+ * at its waist line `waistY` (four quarters), closed at the back and held by its own snugness. Its ends are tucked in: none hang from it (D-71 amended). `height`: its finished width (m).
  * Not at the draft's waist line: the form's waist lies 2 to 7 cm above that, so a sash put on there started on the hips' slope and slid.
  */
 export function deelSash(side: Point[], waistY: number, mannequin: Mannequin, height: number): { piece: GarmentPiece; drawnIn: GarmentDesign["drawnIn"] } {
