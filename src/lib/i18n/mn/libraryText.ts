@@ -5,7 +5,7 @@ export const libraryText: Dictionary["library"] = {
   title: "Сан",
   label: "Номын сан",
   tabs: { garments: "Хувцас", avatars: "Аватар", projects: "Төсөл" },
-  hint: "Картыг давхар товшиж эсвэл цонх руу чирж ачаална.",
+  hint: "Картыг товшиж эсвэл цонх руу чирж ачаална.",
   current: "Хэрэглэж буй",
   making: "Өмсгөж байна…",
   failed: "Зураг алга",

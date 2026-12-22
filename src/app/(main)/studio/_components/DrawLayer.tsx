@@ -2,6 +2,7 @@ import type { DrawnPoint } from "@/lib/pattern/drawnOutline";
 import { drawnOutline } from "@/lib/pattern/drawnOutline";
 import { outlineToPath } from "@/lib/pattern/outlineToPath";
 import type { Point } from "@/types/pattern";
+import { useDictionary } from "@/lib/i18n/useDictionary";
 import type { DrawTool } from "../_features/useShapeDraw";
 
 type DrawLayerProps = {
@@ -23,6 +24,7 @@ const DOT_PX = 4, LINE_PX = 1.5;
  * so far with a line to the pointer (corners square, curve points round), or the box being dragged.
  */
 export default function DrawLayer({ tool, sheet, scale, points, box, pointer, handlers }: DrawLayerProps) {
+  const unit = useDictionary().pattern.units.cm;
   const [dot, line] = [DOT_PX / scale, LINE_PX / scale];
   const ink = { stroke: "var(--accent-strong)", fill: "none" };
   const preview = points.length >= 2 ? outlineToPath(drawnOutline(points).start, drawnOutline(points).outline.slice(0, -1)) : null;
@@ -39,7 +41,7 @@ export default function DrawLayer({ tool, sheet, scale, points, box, pointer, ha
           ? <circle key={k} cx={at.x} cy={at.y} r={dot} strokeWidth={line} style={{ ...ink, fill: "var(--surface)" }} />
           : <rect key={k} x={at.x - dot} y={at.y - dot} width={dot * 2} height={dot * 2} strokeWidth={line} style={{ ...ink, fill: k === 0 ? "var(--accent)" : "var(--surface)" }} />))}
         {box && tool === "rectangle" && <rect x={left} y={top} width={width} height={height} strokeWidth={line} style={ink} />}
-        {box && <text x={left + width} y={top + height + dot * 4} fontSize={dot * 3} textAnchor="end" style={{ fill: "var(--ink)" }}>{`${width.toFixed(1)} × ${height.toFixed(1)} cm`}</text>}
+        {box && <text x={left + width} y={top + height + dot * 4} fontSize={dot * 3} textAnchor="end" style={{ fill: "var(--ink)" }}>{`${width.toFixed(1)} × ${height.toFixed(1)} ${unit}`}</text>}
       </g>
     </g>
   );

@@ -16,9 +16,9 @@ export const homeText = {
       marks: [{ label: "Gathers", note: "Sewn by one solver" }, { label: "Flared sleeve", note: "Real drape" }],
       fit: "To your measurements",
       sheet: { title: "Pattern ready", caption: "A4 · true scale" },
-      lead: "Get a T-shirt pattern that fits your measurements in minutes. Pick a style, fit it in 3D, print on A4.",
+      lead: "Get a pattern for a T-shirt, dress, skirt, trousers, jacket or deel that fits your measurements, in minutes. Pick a style, fit it in 3D, print on A4.",
       /** Phones: the lead and trust line, short enough for the first screen. */
-      leadShort: "A T-shirt pattern that fits you, in minutes.",
+      leadShort: "A pattern that fits you, in minutes.",
       trust: ["Free", "No sign-up", "Prints on A4"],
       trustShort: ["Free", "No sign-up", "A4"],
       explore: "See it in 3D",
