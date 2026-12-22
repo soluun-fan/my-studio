@@ -1,6 +1,7 @@
 import { deelBodyPiece } from "@/lib/deel/deelBodyPiece";
 import { deelCollarPiece } from "@/lib/deel/deelCollarPiece";
 import { deelCuffPiece } from "@/lib/deel/deelCuffPiece";
+import { deelFinishPieces } from "@/lib/deel/deelFinishPieces";
 import { deelInputOf } from "@/lib/deel/deelInputOf";
 import { DEEL_PATTERN_SETTINGS } from "@/lib/deel/deelPatternSettings";
 import { draftDeel } from "@/lib/deel/draftDeel";
@@ -37,7 +38,7 @@ function studioPiece(piece: DeelPatternPiece, id: PieceId, cut: PatternPiece["cu
 /**
  * The traditional women's deel (docs/drafting/deel.md, `draftDeel`, D-43) on the studio's sheet: its body quarter (cut on the
  * cloth folded in four: centre and shoulder are folds) and its stand collar, as the 3D drapes them (`deelDesign`), with a sash
- * when the deel is belted and the цомбон cuff when chosen (D-66: cut as a pair, its base as long as the sleeve end round). Drafted from `spec.deel`, or the demo wearer's entries until there are any.
+ * when the deel is belted, the цомбон cuff when chosen, and its edgings and facings (D-74) (D-66: cut as a pair, its base as long as the sleeve end round). Drafted from `spec.deel`, or the demo wearer's entries until there are any.
  */
 export function draftDeelPattern(spec: GarmentSpec): DraftedPattern {
   const draft = draftDeel(deelInputOf(spec));
@@ -45,7 +46,7 @@ export function draftDeelPattern(spec: GarmentSpec): DraftedPattern {
   const sash = spec.style.hasSash ? [finishPiece(draftStrip("sash", spec.measurements.waist + 2 * SASH_TAIL_CM, SASH_WIDTHS_CM[spec.style.sashWidth ?? "narrow"], false), spec.style.seamAllowance)] : [];
   // The sleeve end A2–D is drafted on the folded sleeve, so the opening the cuff is sewn round is twice it.
   const cuff = spec.style.deelCuff === "pointed" ? [studioPiece(deelCuffPiece(2 * (draft.points.D.y - draft.points.A2.y), allowances), "deelCuff", "pair")] : [];
-  const pieces = [studioPiece(deelBodyPiece(draft, allowances), "deelBody"), studioPiece(deelCollarPiece(draft.collar, allowances), "deelCollar"), ...cuff, ...sash];
+  const pieces = [studioPiece(deelBodyPiece(draft, allowances), "deelBody"), studioPiece(deelCollarPiece(draft.collar, allowances), "deelCollar"), ...cuff, ...deelFinishPieces(draft, cuff.length > 0), ...sash];
   // The deel opens down its front and under the arm: no neck check, no set-in sleeve, no front and back to match.
   return { pieces, ...layoutPieces(pieces), armholeLength: 0, sleeveCapLength: 0, necklineLength: 0, neckbandLength: 0, seamMismatch: 0 };
 }

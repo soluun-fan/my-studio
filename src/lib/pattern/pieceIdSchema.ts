@@ -6,6 +6,7 @@ const PIECE_ID_SET: Record<PieceId, true> = {
   front: true, back: true, sleeve: true, neckband: true, skirtFront: true, skirtBack: true, pantsFront: true, pantsBack: true,
   waistband: true, sash: true, topBand: true, armholeBand: true, collar: true, collarStand: true, placket: true, pocket: true, cuff: true,
   deelBody: true, deelBack: true, deelOuterFront: true, deelInnerFront: true, deelSleeve: true, deelCollar: true, deelCuff: true,
+  deelCollarEdging: true, deelOpeningEdging: true, deelHemEdging: true, deelSleeveEdging: true, deelOpeningFacing: true, deelHemFacing: true, deelInnerHemFacing: true, deelSleeveFacing: true,
 };
 const PIECE_IDS = Object.keys(PIECE_ID_SET) as [PieceId, ...PieceId[]];
 

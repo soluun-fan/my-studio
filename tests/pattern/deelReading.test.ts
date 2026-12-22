@@ -39,7 +39,7 @@ describe("a deel read from a photo", () => {
 
   it("drafts its body quarter, stand collar and sash in 2D", () => {
     const pattern = draftPattern(readingToSpec(GREEN_DEEL, DEFAULT_SPEC));
-    expect(pattern.pieces.map(({ id }) => id)).toEqual(["deelBody", "deelCollar", "sash"]);
+    expect(pattern.pieces.map(({ id }) => id)).toEqual(["deelBody", "deelCollar", "deelCollarEdging", "deelOpeningEdging", "deelHemEdging", "deelSleeveEdging", "deelOpeningFacing", "deelHemFacing", "deelInnerHemFacing", "deelSleeveFacing", "sash"]);
     const body = pattern.pieces[0];
     // Centre and shoulder are folds; the body is about the deel's length long (cm) from the neck.
     expect(body.outline.filter(({ onFold }) => onFold).length).toBeGreaterThanOrEqual(2);
