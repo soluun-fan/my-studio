@@ -2,7 +2,7 @@ import type { Dictionary } from "@/types/i18n";
 
 export const customizeText: Dictionary["studio"]["customize"] = {
   garmentName: "Сүлжмэл подволк",
-  kinds: { tee: "Подволк", dress: "Даашинз", skirt: "Юбка", pants: "Өмд", deel: "Дээл", jacket: "Хүрэм" },
+  kinds: { tee: "Подволк", dress: "Даашинз", skirt: "Юбка", pants: "Өмд", deel: "Дээл", jacket: "Хүрэм", vest: "Хантааз" },
   fit: "Тохирц",
   neckline: "Зах",
   sleeveStyle: "Ханцуй",

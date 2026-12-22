@@ -4,12 +4,13 @@ import { useEffect, useRef, useState } from "react";
 import { startPhotoRun } from "@/lib/journey/startPhotoRun";
 import { downscaleImage } from "@/lib/photo/downscaleImage";
 import { readPhotoToStudio } from "@/lib/photo/readPhotoToStudio";
+import { VEST_FALLBACK_HREF } from "@/lib/photo/vestFallbackHref";
 import type { AiErrorCode } from "@/types/ai";
 
 /** What the studio is doing with a photo: nothing, reading it, a photo held over the window, or why it stopped. */
 export type PhotoImportState =
   | { step: "idle" } | { step: "reading" } | { step: "dropping" }
-  | { step: "failed"; code: AiErrorCode | "decode" } | { step: "notDrafted"; href: string };
+  | { step: "failed"; code: AiErrorCode | "decode" } | { step: "notDrafted"; href: string; vestHref: string };
 
 const isImageDrag = (event: DragEvent) => Array.from(event.dataTransfer?.items ?? []).some((item) => item.kind === "file" && item.type.startsWith("image/"));
 
@@ -34,7 +35,7 @@ export function usePhotoImport() {
     const result = await readPhotoToStudio(picture, controller.signal);
     if (request.current !== controller) return;
     if (!result.ok) return setState(result.code === "cancelled" ? { step: "idle" } : { step: "failed", code: result.code });
-    if (!result.isDrafted) return setState({ step: "notDrafted", href: result.href });
+    if (!result.isDrafted) return setState({ step: "notDrafted", href: result.href, vestHref: result.vestHref ?? VEST_FALLBACK_HREF });
     window.location.assign(result.href);
   };
 
@@ -67,5 +68,7 @@ export function usePhotoImport() {
 
   const cancel = () => { request.current?.abort(); request.current = null; setState({ step: "idle" }); };
   const openClosest = () => { if (state.step === "notDrafted") window.location.assign(state.href); };
-  return { state, choose, cancel, openClosest };
+  // A photo not read as a хантааз (or not read at all) opens as one in a click (D-75), in its colours when it was read.
+  const openVest = () => window.location.assign(state.step === "notDrafted" ? state.vestHref : VEST_FALLBACK_HREF);
+  return { state, choose, cancel, openClosest, openVest };
 }

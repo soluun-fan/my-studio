@@ -5,6 +5,7 @@ import { useRef, useState } from "react";
 import { startPhotoRun } from "@/lib/journey/startPhotoRun";
 import { readPhotoToStudio } from "@/lib/photo/readPhotoToStudio";
 import { usePhotoFile } from "@/lib/photo/usePhotoFile";
+import { VEST_FALLBACK_HREF } from "@/lib/photo/vestFallbackHref";
 import { track } from "@/lib/track";
 import type { AiErrorCode } from "@/types/ai";
 
@@ -24,11 +25,13 @@ export function usePhotoToPattern() {
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState<AiErrorCode | "decode" | null>(null);
   const [closestTeeHref, setClosestTeeHref] = useState<string | null>(null);
+  const [vestHref, setVestHref] = useState<string | null>(null);
   const request = useRef<AbortController | null>(null);
 
   const reset = () => {
     setError(null);
     setClosestTeeHref(null);
+    setVestHref(null);
   };
 
   const choose = async (file: File) => {
@@ -54,11 +57,14 @@ export function usePhotoToPattern() {
     if (!result.ok) {
       setStatus("idle");
       if (result.code !== "cancelled") setError(result.code);
+      // Not read at all: a хантааз can still be opened in one click (D-75).
+      if (result.code !== "cancelled") setVestHref(VEST_FALLBACK_HREF);
       return;
     }
     if (result.isDrafted) return open(result.href);
     setStatus("idle");
     setClosestTeeHref(result.href);
+    setVestHref(result.vestHref ?? VEST_FALLBACK_HREF);
   };
 
   const submit = async () => {
@@ -85,6 +91,6 @@ export function usePhotoToPattern() {
 
   return {
     tab, switchTab, previewUrl: photo.photo?.previewUrl ?? null, choose, removePhoto,
-    description, setDescription, status, error, closestTeeHref, submit,
+    description, setDescription, status, error, closestTeeHref, vestHref, submit,
   };
 }

@@ -7,4 +7,6 @@ export const KIND_PHOTO_LENGTHS_CM = {
   // A jacket's from the neck point: to the waist, the hip (the block's own, about 65) and past it. TODO(pattern-maker).
   jacket: { short: 55, medium: 65, long: 80 },
   deel: { short: 100, medium: 120, long: 140 },
+  // A хантааз's from the neck point (D-75): to the waist, the hip (the owner's 58) and past it. TODO(pattern-maker).
+  vest: { short: 48, medium: 58, long: 68 },
 } as const;

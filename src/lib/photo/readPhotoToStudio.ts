@@ -24,8 +24,11 @@ import { postAiRequest } from "./postAiRequest";
 import { scanPhoto } from "./scanPhoto";
 import { splitReview } from "./splitReview";
 
-/** The studio link a photo opens, and whether the photo shows a garment Uran drafts (else the link is the closest tee). */
-export type PhotoToStudio = { ok: true; href: string; isDrafted: boolean } | { ok: false; code: AiErrorCode | "cancelled" };
+/**
+ * The studio link a photo opens, and whether the photo shows a garment Uran drafts (else the link is the closest tee, and
+ * `vestHref` the same photo opened as a хантааз, offered in one click, D-75).
+ */
+export type PhotoToStudio = { ok: true; href: string; isDrafted: boolean; vestHref?: string } | { ok: false; code: AiErrorCode | "cancelled" };
 
 /**
  * A garment photo read for the studio (home card and the studio's Open photo, plan P3): the server's reader names the style,
@@ -77,5 +80,6 @@ async function readPicture(picture: Blob, signal: AbortSignal): Promise<PhotoToS
   const split = other && { spec: readingToSpec({ ...other, garment: kind }, DEFAULT_SPEC), look: readingToLook(other, colours) };
   keepStudioReview({ ...splitReview(photoReview({ ...reading, garment: kind }, kind, measures, guides), { spec, look }, split), ...readPartsReview(reading.parts ?? [], spec.addedParts ?? []) });
   const href = studioSpecHref(spec, look, isKept, undraftedDetailsOf(kind, kind === "deel" && reading.deelSleeveEnd.value === "hoof_cuff" ? [...reading.details, "cuffs"] : reading.details, detailsOfParts(spec.addedParts)), measures);
-  return { ok: true, href, isDrafted: reading.garment !== "other" };
+  if (reading.garment !== "other") return { ok: true, href, isDrafted: true };
+  return { ok: true, href, isDrafted: false, vestHref: studioSpecHref(readingToSpec({ ...reading, garment: "vest" }, DEFAULT_SPEC), look, isKept, []) };
 }

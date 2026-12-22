@@ -12,8 +12,9 @@ export const photoText = {
   opening: "Opening your pattern…",
   examples: "Try an example:",
   notTee:
-    "This doesn’t look like a garment Uran drafts yet (T-shirt, dress, skirt or trousers), so the pattern will be the closest tee.",
+    "This doesn’t look like a garment Uran drafts yet (T-shirt, dress, skirt, trousers, deel, jacket or vest). Open the closest tee, or the vest if it is one.",
   openAnyway: "Open the closest tee",
+  openAsVest: "Open as a vest (khantaaz)",
   reference: {
     title: "Your photo",
     alt: "The photo the garment was read from",

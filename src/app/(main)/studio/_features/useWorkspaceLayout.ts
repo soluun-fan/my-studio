@@ -24,9 +24,10 @@ const FIRST: WorkspaceLayout = { viewMode: "split", showLibrary: true, showPrope
 /**
  * The studio's layout (plan A7, CLO's window layouts): 3D only, 2D only or both side by side with a divider dragged between
  * them, the Library (left) and Object Browser (right) panels shown or folded away. Kept in this browser; Reset brings the
- * first layout back. The full-screen 3D view is the browser's own full screen, so it is not kept.
+ * first layout back. The full-screen 3D view is the browser's own full screen, so it is not kept. `isFromPhoto`: the studio was
+ * opened from a photo, so it starts on the 2D pattern made from it (owner, 2026-12-22: photo → pattern → 3D); the 3D drapes meanwhile.
  */
-export function useWorkspaceLayout() {
+export function useWorkspaceLayout(isFromPhoto = false) {
   const [layout, setLayout] = useState<WorkspaceLayout>(FIRST);
   const hasRestored = useRef(false);
   useEffect(() => {
@@ -34,13 +35,13 @@ export function useWorkspaceLayout() {
     hasRestored.current = true;
     try {
       const saved = layoutSchema.safeParse(JSON.parse(window.localStorage.getItem(SAVED_DESIGN.layoutKey) ?? "null"));
-      if (saved.success) { const found = saved.data; window.setTimeout(() => setLayout(found)); }
+      if (saved.success) { const found = saved.data; window.setTimeout(() => setLayout(isFromPhoto ? { ...found, viewMode: "pattern" } : found)); }
       // A first visit on a narrower screen starts with the Library folded (its rail stays), so the windows have the room.
-      else if (window.innerWidth < ROOMY_WIDTH) window.setTimeout(() => setLayout((now) => ({ ...now, showLibrary: false })));
+      else if (window.innerWidth < ROOMY_WIDTH || isFromPhoto) window.setTimeout(() => setLayout((now) => ({ ...now, ...(window.innerWidth < ROOMY_WIDTH && { showLibrary: false }), ...(isFromPhoto && { viewMode: "pattern" as const }) })));
     } catch {
       // Unreadable storage: the first layout.
     }
-  }, []);
+  }, [isFromPhoto]);
   useEffect(() => {
     try { window.localStorage.setItem(SAVED_DESIGN.layoutKey, JSON.stringify(layout)); } catch { /* storage full or blocked */ }
   }, [layout]);

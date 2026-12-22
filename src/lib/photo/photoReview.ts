@@ -16,7 +16,7 @@ const MEASURED = { confidence: "high", note: "measured" } as const;
  * a dress's sleeve is short or long, with no length to drag to (D-57), and an off-the-shoulder one has none.
  */
 export function photoReview(reading: TeePhotoReading, kind: GarmentKind, measures: PhotoMeasures | null, guides: PhotoGuides | null = null): PhotoReview {
-  const hasSleeve = kind !== "skirt" && kind !== "pants";
+  const hasSleeve = kind !== "skirt" && kind !== "pants" && kind !== "vest";
   const isOffShoulder = kind === "dress" && reading.neckline.value === "off_shoulder";
   const sleeve: PhotoReviewItem[] = !hasSleeve || isOffShoulder ? [] : typeof measures?.sleeveAt === "number" ? [{ field: "sleeve", ...MEASURED }] : [seen("sleeve", reading.sleeve)];
   const neckline = kind === "tee" || kind === "dress" ? [seen("neckline", reading.neckline)] : [];

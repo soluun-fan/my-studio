@@ -65,7 +65,7 @@ export default function StudioWorkspace({ initialSpec, initialLook, showPhoto, p
   const fabric = useFabricChoice(initialLook);
   const studio = useStudioState(initialSpec, t.sewing, fabric.material, fabric.dye.print);
   const exporter = usePatternExport(studio.pattern, garmentKind(studio.spec), t.studio.customize.kinds[garmentKind(studio.spec)], t.pattern.print);
-  const theme = useTheme(), layout = useWorkspaceLayout(), guide = useStudioStep(layout.setViewMode), settings = useSettingsState();
+  const theme = useTheme(), layout = useWorkspaceLayout(showPhoto), guide = useStudioStep(layout.setViewMode), settings = useSettingsState();
   const viewMode = guide.isGuided && layout.viewMode === "split" ? "3d" : layout.viewMode, showProperties = layout.showProperties && !guide.isGuided; usePhotoStep("pattern_generated", viewMode !== "3d");
   const photo = useStudioPhoto(showPhoto), { material, setMaterial } = fabric, photoImport = usePhotoImport();
   const physics = useFabricTuning(material, initialLook);

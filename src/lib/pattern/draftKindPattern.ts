@@ -6,6 +6,7 @@ import { draftJacketPattern } from "./draftJacketPattern";
 import { draftPantsPattern } from "./draftPantsPattern";
 import { draftSkirtPattern } from "./draftSkirtPattern";
 import { draftTeePattern } from "./draftTeePattern";
+import { draftVestPattern } from "./draftVestPattern";
 import { garmentKind } from "./garmentKind";
 
 /** The pieces the spec's kind of garment is drafted with, before drawn and generated pieces and edits by hand (`draftPattern`). */
@@ -21,6 +22,8 @@ export function draftKindPattern(spec: GarmentSpec): DraftedPattern {
       return draftPantsPattern(spec);
     case "deel":
       return draftDeelPattern(spec);
+    case "vest":
+      return draftVestPattern(spec);
     case "jacket":
       return spec.style.jacketCut === "blazer" ? draftBlazerPattern(spec) : draftJacketPattern(spec);
     default:

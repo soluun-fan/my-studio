@@ -143,8 +143,8 @@ export const DRAPE_SEWING_SECONDS = 0.4;
 /** Longest tee description a `/studio?prompt=` link may carry. */
 export const STUDIO_PROMPT_MAX_CHARS = 500;
 /** Garments the studio can draft, in the order of the picker. */
-export const GARMENT_KINDS = ["tee", "dress", "skirt", "pants", "deel", "jacket"] as const satisfies readonly GarmentKind[];
+export const GARMENT_KINDS = ["tee", "dress", "skirt", "pants", "deel", "jacket", "vest"] as const satisfies readonly GarmentKind[];
 /** Length (cm) a garment starts with when picked. */
-export const KIND_DEFAULT_LENGTH_CM: Record<GarmentKind, number> = { tee: 70, dress: 100, skirt: 60, pants: 100, deel: 120, jacket: 65 };
+export const KIND_DEFAULT_LENGTH_CM: Record<GarmentKind, number> = { tee: 70, dress: 100, skirt: 60, pants: 100, deel: 120, jacket: 65, vest: 58 };
 /** Finished waistband height (cm) of the skirt and pants; the cut band is twice this, folded. */
 export const WAISTBAND_FINISHED_CM = 4;

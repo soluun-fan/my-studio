@@ -31,10 +31,11 @@ export async function readWithOllama({ system, text, schema, photo }: ReaderAsk,
         model,
         stream: false,
         format: z.toJSONSchema(schema),
-        options: { temperature: 0, num_predict: 1024, repeat_penalty: 1.3 },
+        options: { temperature: 0, num_ctx: 8192, num_predict: 2048, repeat_penalty: 1.3 },
         messages: [
           { role: "system", content: system },
-          { role: "user", content: text, ...(photo && { images: [photo.data] }) },
+          // Indented JSON is about twice the tokens, and a small local model writes each one slowly (2026-12-22: 609 tokens instead of 1100+).
+          { role: "user", content: `${text} Answer in compact JSON on one line, with no spaces or line breaks.`, ...(photo && { images: [photo.data] }) },
         ],
       }),
     });

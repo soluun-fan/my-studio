@@ -1,6 +1,7 @@
 import type { Dictionary } from "@/types/i18n";
 import { blazerStepsText } from "./blazerStepsText";
 import { jacketStepsText } from "./jacketStepsText";
+import { vestStepsText } from "./vestStepsText";
 import { partText } from "./partText";
 import { kindStepsText } from "./kindStepsText";
 import { trimStepsText } from "./trimStepsText";
@@ -127,6 +128,7 @@ export const sewingText: Dictionary["sewing"] = {
     hem: { title: "Хормой", detail: "2.5 см нугалж индүүдээд хос зүүгээр оёно. Долгионтохгүй байх үүднээс уураар зөөлөн индүүднэ." },
   },
   jacketSteps: jacketStepsText,
+  vestSteps: vestStepsText,
   blazerSteps: blazerStepsText,
   kindSteps: kindStepsText,
   parts: partText,

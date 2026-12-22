@@ -13,6 +13,7 @@ export const PHOTO_PARTS: PhotoPart[] = [
     { value: "pants", look: "trousers, jeans, shorts, leggings" },
     { value: "deel", look: "a Mongolian deel: a long robe with long sleeves cut in one with the body, its front lapping across the chest to fasten at the side under the arm, often with a standing collar and a sash; a dress has no overlapping front" },
     { value: "jacket", look: "outerwear with sleeves that opens all the way down centre front: bomber, denim or trucker jacket, zip-up hoodie or track top, overshirt, windbreaker; also a blazer or a coat, with \"lapels\" or \"coat_length\" added to details" },
+    { value: "vest", look: "a sleeveless garment worn over a top, open at the armholes with no sleeves at all, that opens or laps at the front with buttons, knots, toggles or a flap crossing the chest: a vest, waistcoat, gilet or the Mongolian хантааз (a short sleeveless deel-like top, often brocade, its front flap lapping to one side); a knit tank top that pulls on is a tee" },
     { value: "other", look: "shirts that button down the whole front, bags, shoes, or when no single garment is visible" },
   ] },
   { field: "fit", choices: [
@@ -70,7 +71,7 @@ export const PHOTO_PARTS: PhotoPart[] = [
     { value: "regular", look: "ends around the hip" },
     { value: "longline", look: "ends well below the hip" },
   ] },
-  { field: "lengthClass", about: "Dress, skirt, pants, deel and jacket only; for a tee answer \"medium\" with source \"guessed\". Jacket: short to the waist, medium to the hip, long past the hip. Deel: short to the knee, medium to the calf, long to the ankle. Dress: short above the knee, medium to the knee or calf, long to the ankle or floor. Skirt: short mini, medium to the knee, long midi or maxi. Pants: short shorts above the knee, medium cropped or capri, long full length.", choices: [
+  { field: "lengthClass", about: "Dress, skirt, pants, deel, jacket and vest only; for a tee answer \"medium\" with source \"guessed\". Jacket and vest: short to the waist, medium to the hip, long past the hip. Deel: short to the knee, medium to the calf, long to the ankle. Dress: short above the knee, medium to the knee or calf, long to the ankle or floor. Skirt: short mini, medium to the knee, long midi or maxi. Pants: short shorts above the knee, medium cropped or capri, long full length.", choices: [
     { value: "short", look: "" },
     { value: "medium", look: "" },
     { value: "long", look: "" },

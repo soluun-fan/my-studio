@@ -34,4 +34,9 @@ export const KIND_MEASUREMENT_FIELDS: Record<GarmentKind, { key: MeasurementKey;
     { key: "length", min: 48, max: 95 },
     { key: "sleeve", min: 40, max: 72 },
   ],
+  // The хантааз (D-75) on the same block: bust and the finished length from the neck point; no sleeves.
+  vest: [
+    { key: "chest", min: 70, max: 150 },
+    { key: "length", min: 40, max: 90 },
+  ],
 };

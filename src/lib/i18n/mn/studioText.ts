@@ -53,7 +53,7 @@ export const studioText: Dictionary["studio"] = {
     fit: { slim: "Бариу", regular: "Сул", oversized: "Том" },
     neck: { crew: "дугуй захтай", vneck: "V захтай", scoop: "гүн дугуй захтай", square: "дөрвөлжин захтай", boat: "завин захтай", offShoulder: "мөр ил" },
     garment: { short: "подволк", long: "урт ханцуйтай подволк" },
-    kind: { dress: "даашинз", skirt: "юбка", pants: "өмд", deel: "дээл", jacket: "хүрэм" },
+    kind: { dress: "даашинз", skirt: "юбка", pants: "өмд", deel: "дээл", jacket: "хүрэм", vest: "хантааз" },
   },
   tags: { fit: "Тохирц", neckline: "Зах", sleeve: "Ханцуй", length: "Урт", knit: "Сүлжмэл даавуу" },
   canvas: {
