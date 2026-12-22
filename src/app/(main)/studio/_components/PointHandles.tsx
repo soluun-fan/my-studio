@@ -29,7 +29,7 @@ export default function PointHandles({ pattern, spec, scale, onPointMove, layout
     const offsets = pieceOffsetsOf(spec, piece.id);
     const segments = outlineSegments(piece);
     // The lengths of the two edges meeting at a point, read while it is dragged (CLO shows them beside the pointer).
-    const lengthAt = (index: number | null) => (index === null ? null : lengthIn(segmentLength(segments[index].from, segments[index].segment), units));
+    const lengthAt = (index: number | null) => (index === null ? null : lengthIn(segmentLength(segments[index].from, segments[index].segment), units, 1, t.pattern.units));
     return outlineVertices(piece).map((vertex, k) => {
       const offset = offsets[vertex.name];
       const lengths = [lengthAt(vertex.incoming), lengthAt(vertex.outgoing)].filter(Boolean).join(" · ");

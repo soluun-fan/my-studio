@@ -11,15 +11,15 @@ const cm = (metres: number) => (metres * 100).toFixed(1);
 
 /** A girth tape: round the garment and round the body at one height, with both lengths and the ease between them in cm. */
 export default function TapeRing({ tape, number }: { tape: GirthTape; number: number }) {
-  const t = useDictionary().toolbar;
+  const dictionary = useDictionary(), t = dictionary.toolbar, unit = dictionary.pattern.units.cm;
   const { garment, body, y } = tape;
   const lines = [
-    `${number}. ${t.tapeGarment} ${garment ? `${cm(garment.girth)} cm` : "—"}`,
-    `${t.tapeBody} ${body ? `${cm(body.girth)} cm` : "—"}`,
+    `${number}. ${t.tapeGarment} ${garment ? `${cm(garment.girth)} ${unit}` : "—"}`,
+    `${t.tapeBody} ${body ? `${cm(body.girth)} ${unit}` : "—"}`,
   ];
   if (garment && body) {
     const ease = garment.girth - body.girth;
-    lines.push(`${t.tapeEase} ${ease >= 0 ? "+" : "−"}${cm(Math.abs(ease))} cm`);
+    lines.push(`${t.tapeEase} ${ease >= 0 ? "+" : "−"}${cm(Math.abs(ease))} ${unit}`);
   }
   const outer = [...(garment?.points ?? []), ...(body?.points ?? [])].reduce((right, point) => (point[0] > right[0] ? point : right), [-Infinity, 0]);
   return (

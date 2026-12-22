@@ -22,7 +22,7 @@ const cm = (value: number) => value.toFixed(1);
  * (eased in, gathered …), in the warning colour once an edit puts it off; unpick one, or sew it again. Then the seams sewn by hand.
  */
 export default function SeamList({ spec, pattern, picked, onPick, seams }: SeamListProps) {
-  const t = useDictionary().seamList;
+  const dictionary = useDictionary(), t = dictionary.seamList;
   const { groups, hasFailed } = useSeamList(spec);
   const removed = new Set(spec.seams?.removed ?? []);
   const labelOf = ({ name, place }: SeamGroup) => {
@@ -33,7 +33,7 @@ export default function SeamList({ spec, pattern, picked, onPick, seams }: SeamL
   const byHand = userSeamLengths(spec.seams?.added ?? [], pattern);
   return (
     <div className="space-y-2 px-2 py-2">
-      <p className="px-2 text-[11px] leading-snug text-ink-3">{fillTemplate(t.intro, { tolerance: `${OFF_WARN_CM} cm` })}</p>
+      <p className="px-2 text-[11px] leading-snug text-ink-3">{fillTemplate(t.intro, { tolerance: `${OFF_WARN_CM} ${dictionary.pattern.units.cm}` })}</p>
       {!groups && <p role="status" className="px-2 text-[12px] text-ink-2">{hasFailed ? t.failed : t.measuring}</p>}
       <ul className="space-y-0.5">
         {groups?.map((group) => {
