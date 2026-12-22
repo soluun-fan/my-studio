@@ -25,6 +25,9 @@ import ViewerLoading from "./ViewerLoading";
 import ViewerToolStrip from "./ViewerToolStrip"; import PieceMovePanel from "./PieceMovePanel"; import { usePieceMover } from "../_features/usePieceMover";
 import UnderGarmentPicker from "./UnderGarmentPicker";
 import ViewerNotices from "./ViewerNotices";
+import ShapeBar from "./ShapeBar";
+import { usePickToShape } from "../_features/usePickToShape";
+import { viewerHint } from "../_features/viewerHint";
 import { useClothSpec } from "../_features/useClothSpec";
 import { useWornOutfit } from "../_features/useWornOutfit";
 
@@ -56,6 +59,7 @@ export default function GarmentPanel({ spec: design, dye, material, mannequin, s
   const isTop = garmentKind(spec) === "tee" && !construction && !outfit?.length;
   const under = useMemo(() => (isTop && underKind ? { spec: applyGarmentKind(spec, underKind), fabric: UNDER_GARMENTS[underKind].fabric } : undefined), [isTop, underKind, spec]);
   const { scene, isFitting, hasFailed, isTooLong, isDeelClothOut, retry, worn, live, free } = useStudioDrape({ spec, fabric: material, mannequin, construction, under, tuning, pieceFabrics, pieceContacts, outfit });
+  const picking = usePickToShape(selection.selectedPieces, selection.clickGarmentPiece);
   usePhotoStep("image_generated", Boolean(scene.garment)); usePhotoStep("generation_failed", hasFailed);
   const [fitMap, setFitMap] = useState<FitMap | null>(null);
   // A reading belongs to the garment it was taken on.
@@ -71,14 +75,14 @@ export default function GarmentPanel({ spec: design, dye, material, mannequin, s
     live: { isOn: live.isOn, start: simulate, stop: live.stop },
     camera: { view: camera.view, showView: camera.showView },
   });
-  const settledText = live.isManual ? t.studio.viewer.liveHint : free.isFinal ? t.studio.viewer.liveFree : t.studio.viewer.liveRefining;
-  const liveText = live.phase === null ? t.studio.viewer.liveStarting : live.phase === "sewing" ? t.studio.viewer.liveSewing : settledText;
-  const stillText = tape.isOn ? t.toolbar.tapeHint : arrange.isOn ? t.arrangement.hint : t.studio.viewer.hint;
+  // The server is sewing the finer cloth: a minute in which the live cloth and the previews go on taking changes.
+  const isSewing = isFitting && !live.isManual && picking.canShape;
+  const hint = viewerHint(t, { live, isFree: free.isFinal, isTaping: tape.isOn, isArranging: arrange.isOn, isSewing, isPicked: picking.isPicked, isTapToShape: picking.isTapToShape });
 
   return (
     <section aria-label={t.studio.viewer.stageLabel} aria-busy={isFitting || (live.isOn && !live.isManual && !free.isFinal)} className="studio-stage flex min-h-[60vh] min-w-0 flex-1 flex-col max-md:min-h-0 lg:min-h-0">
       <Garment3DToolbar isLive={free.isFinal ? live.isManual : live.isOn} isRunning={live.isManual} onSimulate={simulate} onStop={live.stop} onFine={free.isFinal ? free.askFine : undefined} tape={tape} />
-      <div className="relative min-h-0 flex-1">
+      <div className="@container relative min-h-0 flex-1">
       <div className="absolute inset-0">
         <GarmentViewer pieceFlags={pieceFlags}
           scene={scene}
@@ -91,11 +95,11 @@ export default function GarmentPanel({ spec: design, dye, material, mannequin, s
           viewRequest={camera.request}
           fitMap={fitMap}
           onRead={(taken) => setRead({ on: scene.garment, reading: taken })}
-          selectedPieces={selection.selectedPieces} seamPick={selection.pickSeam && selection.showSeams !== false ? { picked: selection.pickedSeam ?? null, onPick: selection.pickSeam } : undefined}
-          onPick={tape.isOn ? () => undefined : selection.clickGarmentPiece}
+          selectedPieces={picking.shown} isShaping={picking.canShape && !live.isManual && !tape.isOn && !arrange.isOn} seamPick={selection.pickSeam && selection.showSeams !== false ? { picked: selection.pickedSeam ?? null, onPick: selection.pickSeam } : undefined}
+          onPick={tape.isOn ? () => undefined : picking.pick}
         />
       </div>
-      <ViewerNotices hint={live.isOn ? liveText : stillText}>
+      <ViewerNotices hint={hint} isWorking={isSewing && live.isOn}>
         {selection.selectedPiece && <p className="rounded-full bg-accent px-3 py-1 text-[13px] font-semibold text-accent-ink">
           {t.studio.viewer.selected} {pieceLabel({ id: selection.selectedPiece, name: spec.freePieces?.find(({ id }) => id === selection.selectedPiece)?.name }, t.pattern.pieces)}</p>}
         {live.hasFailed && <p role="alert" className="rounded-full border border-line bg-surface/90 px-3 py-1 text-[13px] text-bad">{t.studio.viewer.liveFailed}</p>}
@@ -104,6 +108,7 @@ export default function GarmentPanel({ spec: design, dye, material, mannequin, s
       <ViewerToolStrip view={camera.view} onView={camera.showView} />
       {isTop && !live.isManual && <UnderGarmentPicker value={underKind} onChange={setUnderKind} />}
       {mover.isOn && <PieceMovePanel hasPiece={mover.hasPiece} isMoved={mover.isMoved} step={mover.step} onNudge={mover.nudge} onReset={mover.reset} />}
+      <ShapeBar isSewing={isSewing} />
       <FitMapPicker map={fitMap} reading={reading} isLive={live.isOn} onChange={setFitMap} />
       <EaseWindow spec={spec} mannequin={mannequin} garment={garment} body={scene.body} />
       </div>

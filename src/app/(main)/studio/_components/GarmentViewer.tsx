@@ -26,7 +26,7 @@ import MannequinModel from "./MannequinModel";
 import { outfitColour } from "../_features/outfitColour";
 import { sceneWearer } from "../_features/sceneWearer";
 import { underLook } from "../_features/underLook";
-import StudioFloor from "./StudioFloor";
+import ClayGarment from "./ClayGarment"; import StudioFloor from "./StudioFloor"; import ShapeLayer3D from "./ShapeLayer3D"; import { useShape } from "../_features/useShape"; import { useShownFlags } from "../_features/useShownFlags";
 import StudioLights from "./StudioLights";
 import TapeTool from "./TapeTool"; import ArrangementPoints from "./ArrangementPoints"; import type { ArrangeTool } from "@/types/arrangement";
 
@@ -45,7 +45,7 @@ type GarmentViewerProps = {
   /** The fit map shown, if any. Live cloth shows its stretch on any map. */
   fitMap: FitMap | null;
   onRead: (reading: FitReading) => void;
-  selectedPieces: ClothPieceId[];
+  selectedPieces: ClothPieceId[]; /** The grips and previews of shaping by hand are up (not while measuring or simulating by hand). */ isShaping?: boolean;
   onPick: (piece: ClothPieceId, isAdding: boolean) => void; /** The seam picked, drawn as threads in 3D (C3). */ seamPick?: { picked: string | null; onPick: (seam: string | null) => void };
   /** Pieces hidden in the Object Browser. */ pieceFlags?: PieceFlags;
   /** The tape measure (D10): while on, clicks place tapes (the panel stops them picking pieces). */ tape: TapeMeasure; /** Arrangement points (C6) while shown. */ arrange: ArrangeTool;
@@ -68,6 +68,7 @@ export default function GarmentViewer(props: GarmentViewerProps) {
   // Bands are knitted plain, in the cloth's colour.
   const rib = useFabricTextures("rib", { ...dye, print: "plain" });
   const pieceTextures = usePieceTextures(props.pieceFabrics, dye, props.pieceColours);
+  const shape = useShape(), pieceFlags = useShownFlags(props.pieceFlags, spec, Boolean(props.isShaping));
   const controls = useRef<ComponentRef<typeof OrbitControls>>(null);
   const centerY = (frame.topY + frame.bottomY) / 2;
   // A body mid-stride keeps its hips where they were, so its feet are lifted, and a body of its own height stands where its feet
@@ -80,18 +81,21 @@ export default function GarmentViewer(props: GarmentViewerProps) {
       dpr={[1, 2]}
       camera={{ position: cameraPosition("front", centerY), fov: VIEWER.fov, near: 0.008, far: 20 }}
       gl={{ antialias: true, preserveDrawingBuffer: false, toneMapping: NeutralToneMapping }}
-      events={handlesFirst}
+      events={handlesFirst} onPointerMissed={() => shape?.select(null)}
     >
         <StudioLights />
         {/* The tightness map must show its own colours only. */}
         {!props.fitMap && <DepthShading />}
 
       {body && display !== "none" && <MannequinModel key={live ? "live" : "still"} mesh={body} live={live} />}
-      {live && cloth && rib && <LiveGarment link={live} cloth={cloth} rib={rib} pieceTextures={pieceTextures} looks={props.fabricLooks} isTightnessShown={props.fitMap !== null} flags={props.pieceFlags} />}
+      {live && cloth && rib && <LiveGarment link={live} cloth={cloth} rib={rib} pieceTextures={pieceTextures} onTap={props.isShaping ? props.onPick : undefined} looks={props.fabricLooks} isTightnessShown={props.fitMap !== null} flags={pieceFlags} />}
       {!live && garment && cloth && rib && (
-        <GarmentModel garment={garment} cloth={cloth} rib={rib} pieceTextures={pieceTextures} looks={props.fabricLooks}
-          fitMap={props.fitMap} onRead={props.onRead} selectedPieces={props.selectedPieces} flags={props.pieceFlags} onPick={props.onPick} seamPick={props.seamPick} />
+        <ClayGarment body={body} isOn={Boolean(props.isShaping) && !props.fitMap}>
+          <GarmentModel garment={garment} cloth={cloth} rib={rib} pieceTextures={pieceTextures} looks={props.fabricLooks}
+            fitMap={props.fitMap} onRead={props.onRead} selectedPieces={props.selectedPieces} flags={pieceFlags} onPick={props.onPick} seamPick={props.seamPick} />
+        </ClayGarment>
       )}
+      {props.isShaping && body && <ShapeLayer3D spec={scene.spec} garment={garment} live={live} waistY={body.landmarks.waistY} />}
       <TapeTool tape={props.tape} />
       {props.arrange.isOn && body && <ArrangementPoints arrange={props.arrange} body={body} />}
       {!live && garment?.under && scene.under && <UnderGarmentModel parts={garment.under} {...underLook(scene.under.spec)} />}

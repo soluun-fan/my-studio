@@ -14,6 +14,7 @@ import type { CarriedCloth, LivePhase } from "@/types/live";
 import type { GarmentSpec } from "@/types/pattern";
 import type { SimulationQuality } from "@/types/quality";
 import type { DrapeTrims } from "@/types/drapeTrims";
+import { hasOnlyNewParts } from "./hasOnlyNewParts";
 import { fetchMannequin } from "./fetchMannequin";
 import { LiveClothLink } from "./LiveClothLink";
 
@@ -76,6 +77,8 @@ export function useLiveCloth(spec: GarmentSpec, fabric: FabricId, mannequin: Man
     isFresh.current = false;
     let current: LiveClothLink | null = null, isOver = false;
     const rest = (byUser: boolean) => setResting({ spec, mannequin, construction, byUser });
+    const show = (made: LiveClothLink) => { shown.current?.stop(); shown.current = made; setLink(made); };
+    const isPartBeingSewn = ({ frame, parts }: LiveClothLink) => carried !== undefined && frame?.phase === "sewing" && hasOnlyNewParts(carried.parts, parts);
     const fail = () => { if (!isOver) { setHasFailed(true); dropShown(); setIsManual(false); rest(true); } };
     const timer = setTimeout(async () => {
       if (!carried) dropShown();
@@ -85,8 +88,10 @@ export function useLiveCloth(spec: GarmentSpec, fabric: FabricId, mannequin: Man
         const [body, relaxed] = await Promise.all([fetchMannequin(wearer), fetchMannequin({ ...wearer, mannequin: { ...wearer.mannequin, pose: "relaxed", armPose: undefined, legPose: undefined } })]);
         if (isOver) return;
         const made = new LiveClothLink({ spec, ...newest.current, wearer, body, relaxed, construction, carried, worn: worn && wornOfParts(worn.parts, "outfit"), quality }, {
-          onReady: () => { shown.current?.stop(); shown.current = made; setLink(made); },
-          onPhase: (next) => { setPhase(next); if (next === "still") rest(false); },
+          // A part being sewn onto the same garment (the user shapes it): the garment and the part's preview stay on screen until its
+          // cloth hangs from the seam, instead of everything coming apart to be sewn again.
+          onReady: () => { if (!isPartBeingSewn(made)) show(made); },
+          onPhase: (next) => { if (shown.current !== made && !isPartBeingSewn(made)) show(made); setPhase(next); if (next === "still") rest(false); },
           onFail: fail,
         });
         current = made;

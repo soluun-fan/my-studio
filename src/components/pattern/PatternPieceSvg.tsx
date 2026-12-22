@@ -18,6 +18,9 @@ type PatternPieceSvgProps = {
   onSelect?: (isAdding: boolean) => void;
 };
 
+/** To a thousandth of a millimetre: the server and the browser differ in the last digits of a curve's sine, and the page must match. */
+const steady = (cm: number) => Math.round(cm * 1e4) / 1e4;
+
 export default function PatternPieceSvg({ piece, showDimensions, labels, isSelected = false, onSelect }: PatternPieceSvgProps) {
   const { origin, bounds, labelAt } = piece;
   const pieceHeight = bounds.maxY - bounds.minY;
@@ -36,7 +39,7 @@ export default function PatternPieceSvg({ piece, showDimensions, labels, isSelec
     : {};
 
   return (
-    <g transform={`translate(${origin.x - bounds.minX} ${origin.y - bounds.minY})`} data-piece={piece.id} {...interactive}>
+    <g transform={`translate(${steady(origin.x - bounds.minX)} ${steady(origin.y - bounds.minY)})`} data-piece={piece.id} {...interactive}>
       <path d={piece.cutPath} style={{ fill: "var(--piece-fill, #ffffff)" }} stroke="currentColor" strokeWidth={0.08} strokeLinejoin="round" />
       {isSelected && (
         // UI-only highlight; stripped from SVG/PDF exports (data-ui).

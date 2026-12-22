@@ -2,7 +2,7 @@ import type { ClothPieceId } from "./freePiece";
 import type { StyleOptions } from "./style";
 
 /** What the studio drafts. A spec without `kind` is a tee. */
-export type GarmentKind = "tee" | "dress" | "skirt" | "pants" | "deel";
+export type GarmentKind = "tee" | "dress" | "skirt" | "pants" | "deel" | "jacket";
 export type { DressSkirt, DressSleeve, Fit, Neckline, SeamAllowance, SleeveStyle, StyleOptions } from "./style";
 export type MeasurementKey = "chest" | "waist" | "hip" | "length" | "sleeve"; export type Measurements = Record<MeasurementKey, number>;
 
@@ -13,6 +13,7 @@ export type GarmentSpec = {
   /** A deel's own entries (plan L9, P1): neck, wrist and the maker's options; bust, hip, length and sleeve come from `measurements` (`deelInputOf`). */ deel?: import("./deel").DeelInput;
   /** Outline points moved by hand in the 2D pattern, kept over the draft. */ pointMoves?: PointMoves;
   /** Pieces drawn by hand (`FreePiece`, at most 24, checked by `freePiecesSchema`). */ freePieces?: import("./freePiece").FreePiece[];
+  /** Parts generated from a few numbers (ruffle, tier, peplum, patch …), checked by `addedPartsSchema`. */ addedParts?: import("./addedPart").AddedPart[];
   /** A garment of drawn pieces only (video step 2, "start from nothing"): nothing is drafted; absent = the kind's draft. */ isDrawnOnly?: boolean;
   /** Particle distance per piece (mm, plan D1, CLO's) in the finished drape; the coarse and live cloth keep the same share (`pieceFinenessOf`). */ pieceParticles?: Partial<Record<ClothPieceId, number>>;
   /** Pieces scaled by hand (CLO's Transform Pattern), 1 = as drafted, applied with the point moves. */ pieceScales?: Partial<Record<ClothPieceId, number>>;
@@ -48,9 +49,10 @@ export type Dimension = { from: Point; to: Point; kind: DimensionKind; value: nu
 
 /** Pattern pieces, shared by the 2D pattern and the 3D garment (both sleeves map to "sleeve"). */
 export type PieceId =
-  | "front" | "back" | "sleeve" | "neckband" | "skirtFront" | "skirtBack" | "pantsFront" | "pantsBack" | "waistband" | "sash" | "topBand" | "armholeBand" | "collar" | "collarStand" | "placket" | "pocket" | "cuff"
-  | "deelBack" | "deelOuterFront" | "deelInnerFront" | "deelSleeve" | "deelCollar"
-  | "deelBody" | "deelCuff";
+  | "front" | "back" | "sleeve" | "neckband" | "skirtFront" | "skirtBack" | "pantsFront" | "pantsBack" | "waistband" | "sash" | "topBand" | "armholeBand" | "collar" | "collarStand" | "placket" | "pocket" | "cuff" | "hood"
+  | "deelBody" | "deelBack" | "deelOuterFront" | "deelInnerFront" | "deelSleeve" | "deelCollar"
+  | "facing" | "hemBand" | "deelCuff"
+  | "topSleeve" | "underSleeve" | "underCollar" | "topCollar" | "liningBack" | "liningFront" | "liningTopSleeve" | "liningUnderSleeve";
 
 export type PieceDraft = {
   id: ClothPieceId;
@@ -67,6 +69,9 @@ export type PieceDraft = {
   pointNames?: string[]; partKeys?: string[];
   /** A piece drawn by hand carries the name the user gave it (drafted pieces are named by `id`). */
   name?: string;
+  /** A generated part (`addedParts`): how it is cut, and what it looks like (its name when it was given none). */ part?: import("./addedPart").PartShape; look?: import("./addedPart").PartLook;
+  /** Allowances (cm) the drafting book sets per edge name (a blazer's 4 cm hem, D-68), over the garment's seam and hem allowance; edges set by hand still win. */ bookAllowances?: Record<string, number>;
+  /** How many are cut, when `cut` ("single") does not say: a ruffle's panels, a sleeve flounce's two rings. */ copies?: number;
 };
 export type Bounds = { minX: number; minY: number; maxX: number; maxY: number };
 

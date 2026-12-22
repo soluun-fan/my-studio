@@ -1,3 +1,4 @@
+import type { AddedPartId } from "./addedPart";
 import type { OutlineSegment, PieceId, Point } from "./pattern";
 
 /** A piece drawn by hand in the 2D window (CLO's free pieces), not drafted; cut, sewn and simulated like drafted ones. */
@@ -32,5 +33,5 @@ export type FreePiece = {
 
 export type FreePieceId = FreePiece["id"];
 
-/** Any piece that becomes cloth: drafted (`PieceId`, a closed list) or drawn by hand (`FreePieceId`). */
-export type ClothPieceId = PieceId | FreePieceId;
+/** Any piece that becomes cloth: drafted (`PieceId`, a closed list), drawn by hand (`FreePieceId`) or a generated part (`AddedPartId`). */
+export type ClothPieceId = PieceId | FreePieceId | AddedPartId;

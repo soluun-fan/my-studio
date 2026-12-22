@@ -6,8 +6,8 @@ import type { OutfitGarment } from "@/types/outfit";
 import type { GarmentKind, GarmentSpec } from "@/types/pattern";
 import type { LibraryItem } from "./libraryItemSchema";
 
-/** The cloth a garment put on from the Library starts in, by kind (as the old Underneath pick's trousers and skirt). */
-const FABRIC_OF: Record<GarmentKind, FabricId> = { pants: "denim", skirt: "wool", tee: "jersey", dress: "poplin", deel: "poplin" };
+/** The cloth a garment put on from the Library starts in, by kind (as the old Underneath pick's trousers and skirt); a deel in wool, one of the cloths it drapes in. */
+const FABRIC_OF: Record<GarmentKind, FabricId> = { pants: "denim", skirt: "wool", tee: "jersey", dress: "poplin", jacket: "denim", deel: "wool" };
 
 /**
  * A Library garment or model as a garment of the outfit (D-65), to be worn with `edited`: a garment of a kind is drafted to the

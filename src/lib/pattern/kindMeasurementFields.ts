@@ -27,4 +27,11 @@ export const KIND_MEASUREMENT_FIELDS: Record<GarmentKind, { key: MeasurementKey;
     { key: "length", min: 90, max: 160 },
     { key: "sleeve", min: 50, max: 100 },
   ],
+  // The overgarment block's own inputs (D-60): bust, the finished length from the neck point, the sleeve from the shoulder.
+  jacket: [
+    { key: "chest", min: 70, max: 150 },
+    { key: "hip", min: 75, max: 155 },
+    { key: "length", min: 48, max: 95 },
+    { key: "sleeve", min: 40, max: 72 },
+  ],
 };

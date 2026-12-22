@@ -14,7 +14,7 @@ import { garmentKind } from "./garmentKind";
 export function studioSpecHref(
   spec: GarmentSpec, look?: PhotoLook, hasPhoto = false, details: readonly UndraftedDetail[] = [], measures: Pick<PhotoMeasures, "hem" | "sleeveAt" | "top"> | null = null,
 ): string {
-  const garment = garmentKind(spec);
+  const garment = garmentKind(spec), isTop = garment === "tee" || garment === "jacket";
   const params = new URLSearchParams({ garment });
   params.set("fit", spec.style.fit);
   params.set("neckline", spec.style.neckline);
@@ -26,11 +26,13 @@ export function studioSpecHref(
   if (garment === "dress" && spec.style.dressSleeve && spec.style.dressSleeve !== "none") params.set("dressSleeve", spec.style.dressSleeve);
   if (garment === "tee" && spec.style.sleeveStyle && spec.style.sleeveStyle !== "setIn") params.set("sleeveStyle", spec.style.sleeveStyle);
   if (spec.style.collar) params.set("collar", spec.style.collar);
-  if (spec.style.collar && spec.style.closure) params.set("closure", spec.style.closure);
+  if ((spec.style.collar || garment === "jacket") && spec.style.closure) params.set("closure", spec.style.closure);
   if (garment === "tee" && spec.style.hem && spec.style.hem !== "straight") params.set("hem", spec.style.hem);
   if (garment === "tee" && spec.style.hasSideSlits) params.set("slits", "1");
-  if (garment === "tee" && spec.style.hasPocket) params.set("pocket", "1");
-  if (garment === "tee" && spec.style.hasCuffs) params.set("cuffs", "1");
+  if (isTop && spec.style.hasPocket) params.set("pocket", "1");
+  if (isTop && spec.style.hasCuffs) params.set("cuffs", "1");
+  if (garment === "pants" && spec.style.legShape && spec.style.legShape !== "straight") params.set("leg", spec.style.legShape);
+  if (spec.addedParts?.length) params.set("parts", JSON.stringify(spec.addedParts));
   if (look) {
     params.set("fabric", look.fabric);
     params.set("print", look.print);

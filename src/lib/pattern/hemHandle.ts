@@ -3,7 +3,7 @@ import { cubicPoint } from "./cubicPoint";
 
 /** Which measurement a piece's hem sets: dragging the hem down lengthens it. */
 const hemSets = (kind: GarmentKind, piece: PatternPiece["id"]): MeasurementKey | null => {
-  if (piece === "sleeve" && kind === "tee") return "sleeve";
+  if (piece === "sleeve" && (kind === "tee" || kind === "jacket")) return "sleeve";
   if (piece === "front" || piece === "back" || piece === "skirtFront" || piece === "skirtBack" || piece === "pantsFront" || piece === "pantsBack") return "length";
   return null;
 };

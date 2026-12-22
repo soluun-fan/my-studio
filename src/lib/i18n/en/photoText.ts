@@ -19,10 +19,10 @@ export const photoText = {
     alt: "The photo the garment was read from",
     hide: "Hide photo",
     show: "Show photo",
-    undrafted: "Seen in the photo but not drafted yet:",
+    undrafted: "We saw this in the photo but can’t make it on this garment: {list}. It is left out of the pattern.",
     details: {
       hood: "hood", collar: "collar", buttons: "buttons", zip: "zip", pockets: "pockets", cuffs: "cuffs", pleats: "pleats",
-      ruffles: "ruffles", wrap: "wrap front", sleeveless: "no sleeves", asymmetric: "asymmetric cut", belt: "belt or sash",
+      ruffles: "ruffles", wrap: "wrap front", sleeveless: "no sleeves", asymmetric: "asymmetric cut", belt: "belt or sash", lapels: "tailored lapels (opened as a simplified jacket)", coat_length: "coat length (opened as a simplified jacket)",
     },
   },
   review: {
@@ -36,7 +36,10 @@ export const photoText = {
     feels: { jersey: "Stretchy knit", poplin: "Crisp cotton", denim: "Denim", chiffon: "Soft and flowy", wool: "Thick wool" },
     /** The prints a cloth can be read in (`FABRIC_PRINTS`). */
     prints: { plain: "Plain", stripes: "Stripes", pinstripe: "Pinstripe", gingham: "Gingham", tartan: "Tartan", dots: "Dots", meander: "Meander" },
+    parts: "Parts found",
+    partsHint: "Tap one to pull it into shape on the 3D garment.",
     toCheck: "{count} to check",
+    confirm: "Looks right",
     /** What the photo did not show clearly, asked one at a time (D-70). */
     questions: {
       fit: "How close to the body is it?", neckline: "What shape is the neckline?", skirt: "How is the skirt cut?", sleeve: "Is this the sleeve length?", length: "Is this the length?",

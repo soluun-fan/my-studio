@@ -13,7 +13,8 @@ const EXTRA_CM = 10;
  * garment started from nothing, before any is drawn): no fabric.
  */
 export function estimateYardage(pattern: DraftedPattern): YardageEstimate {
-  const pieces = withoutRibBands(pattern.pieces);
+  // On folded cloth one laying cuts two.
+  const pieces = withoutRibBands(pattern.pieces).flatMap((piece) => (piece.copies ? Array.from({ length: Math.ceil(piece.copies / 2) }, () => piece) : [piece]));
   const half = packOnFoldedFabric(pieces), centre = packOnCentreFolds(pieces);
   const lengthCm = pieces.length ? Math.min(half, centre) * SHRINK_AND_SQUARING + EXTRA_CM : 0;
   return {

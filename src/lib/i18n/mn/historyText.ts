@@ -7,6 +7,7 @@ export const historyText: Dictionary["history"] = {
   undoWhat: "Буцаах: {part}",
   redoWhat: "Дахин хийх: {part}",
   parts: {
+    addedPart: "нэмсэн хэсэг",
     pieces: "зурсан хэсэг",
     points: "цэг зөөсөн",
     curves: "муруй засварласан",

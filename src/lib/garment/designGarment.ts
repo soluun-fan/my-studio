@@ -1,4 +1,5 @@
 import { garmentKind } from "@/lib/pattern/garmentKind";
+import { sewPartsOn } from "@/lib/parts/sewPartsOn";
 import type { GarmentDesign } from "@/types/garment";
 import type { Mannequin } from "@/types/mannequin";
 import type { DraftedPattern, GarmentSpec } from "@/types/pattern";
@@ -8,6 +9,7 @@ import { linkedSeams } from "@/lib/sewing/linkedSeams";
 import { linkedFreePieces } from "@/lib/pattern/linkedFreePieces";
 import { freeGarmentPieces } from "./freeGarmentPieces";
 import { withLineFolds } from "./withLineFolds";
+import { jacketDesign } from "./jacketDesign";
 import { pantsDesign } from "./pantsDesign";
 import { skirtDesign } from "./skirtDesign";
 import { topDesign } from "./topDesign";
@@ -50,7 +52,9 @@ function sewnDesign(spec: GarmentSpec, pattern: DraftedPattern, mannequin: Manne
 }
 
 function cutDesign(spec: GarmentSpec, pattern: DraftedPattern, mannequin: Mannequin, construction?: "ruffle"): GarmentDesign {
-  const drafted = draftedDesign(spec, pattern, mannequin, construction);
+  const plain = draftedDesign(spec, pattern, mannequin, construction);
+  // Generated parts (ruffles, tiers, patches) are sewn on before anything drawn or sewn by hand.
+  const drafted = spec.addedParts?.length && !construction && !spec.isDrawnOnly ? sewPartsOn(plain, pattern) : plain;
   if (!spec.freePieces?.length) return drafted;
   // Cut from the outline as edited in 2D (points moved, added, bent; scaled), not as first drawn.
   const linked = linkedFreePieces(spec.freePieces);
@@ -71,6 +75,7 @@ function draftedDesign(spec: GarmentSpec, pattern: DraftedPattern, mannequin: Ma
   switch (garmentKind(spec)) {
     case "skirt": return skirtDesign(spec, pattern, mannequin);
     case "pants": return pantsDesign(spec, pattern, mannequin);
+    case "jacket": return jacketDesign(spec, pattern, mannequin);
     default: return topDesign(spec, pattern, mannequin);
   }
 }

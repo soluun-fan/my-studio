@@ -53,7 +53,7 @@ export const studioText: Dictionary["studio"] = {
     fit: { slim: "Бариу", regular: "Сул", oversized: "Том" },
     neck: { crew: "дугуй захтай", vneck: "V захтай", scoop: "гүн дугуй захтай", square: "дөрвөлжин захтай", boat: "завин захтай", offShoulder: "мөр ил" },
     garment: { short: "подволк", long: "урт ханцуйтай подволк" },
-    kind: { dress: "даашинз", skirt: "юбка", pants: "өмд", deel: "дээл" },
+    kind: { dress: "даашинз", skirt: "юбка", pants: "өмд", deel: "дээл", jacket: "хүрэм" },
   },
   tags: { fit: "Тохирц", neckline: "Зах", sleeve: "Ханцуй", length: "Урт", knit: "Сүлжмэл даавуу" },
   canvas: {
@@ -72,7 +72,7 @@ export const studioText: Dictionary["studio"] = {
   },
   viewer: {
     stageLabel: "3D харагдац",
-    hint: "Хэсэг дээр дарж сонгоно. Чирж эргүүлнэ.",
+    hint: "Хэсэг дээр дарж сонгоно. Хувцсыг чирж хэлбэржүүлнэ, хажууд нь чирж эргүүлнэ.",
     selected: "Сонгосон:",
     wornUnder: "Доор нь", wornNothing: "Юу ч үгүй",
     liveRefining: "Шууд урьдчилан харах. Нарийн хувилбар бэлэн болмогц солигдоно.", liveFree: "Үнэгүй горим: энэ хөтөч дээр унжуулсан. «Нарийн унжуулалт» серверээс илүү нарийныг гаргана.", liveStarting: "Хэсгүүдийг байрлуулж байна…", liveSewing: "Утаснууд хэсгүүдийг татаж нийлүүлж байна", liveHint: "Симуляц явж байна. Чирж эргүүлнэ.",

@@ -16,7 +16,7 @@ function reflect(p: Point, a: Point, b: Point): Point {
 
 /**
  * The copies of each piece a single-ply marker cuts (plan I5): a pair twice, the second mirrored; a piece cut on the fold
- * once, opened out (its cut line and its mirror image in the fold); a single piece once. Each is turned so its grain line
+ * once, opened out (its cut line and its mirror image in the fold); a single piece once, or `copies` times. Each is turned so its grain line
  * runs along the fabric and enlarged by the shrinkage: 1 / (1 − s) along the grain, the same across with the width's.
  */
 export function markerCopies(pieces: PatternPiece[], { shrinkLength = 0, shrinkWidth = 0 }: MarkerOptions): MarkerCopy[] {
@@ -37,6 +37,7 @@ export function markerCopies(pieces: PatternPiece[], { shrinkLength = 0, shrinkW
     const shaped = polygons.map((polygon) => polygon.map(place));
     const area = shaped.reduce((sum, polygon) => sum + areaOf(polygon), 0);
     const one: MarkerCopy = { pieceId: piece.id, copy: 1, mirrored: false, unfolded, polygons: shaped, area };
+    if (piece.copies) return Array.from({ length: piece.copies }, (_, k) => ({ ...one, copy: k + 1 }));
     if (piece.cut !== "pair") return [one];
     // The other of the pair is its mirror image: mirrored across the grain, so the grain still runs along the fabric.
     const mirror = shaped.map((polygon) => [...polygon].reverse().map((p) => ({ x: p.x, y: -p.y })));

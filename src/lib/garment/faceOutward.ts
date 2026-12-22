@@ -6,7 +6,8 @@ import type { CutGarment } from "./cutGarment";
 /**
  * Turns every piece's triangles to face away from the body, judged by the first piece, which lies round the trunk, and carried on
  * across the seams. A belt tied over the garment (`isOver`) is sewn to none of them, so it is judged by itself: left inside out,
- * contact held the cloth on its wrong side and it slipped under the garment.
+ * contact held the cloth on its wrong side and it slipped under the garment. A generated part folded down over the cloth it is sewn
+ * on top of (`hang: "over"`) then faces the other way: its seam rests folded, not standing up.
  */
 export function faceOutward({ panels, first }: CutGarment, arranged: Float64Array, pieces: GarmentDesign["pieces"]) {
   const isOutward = ({ triangles }: MeshedPanel, start: number) => {
@@ -21,4 +22,9 @@ export function faceOutward({ panels, first }: CutGarment, arranged: Float64Arra
   };
   orientPanels(panels, (panel) => isOutward(panel, first[0]));
   pieces.forEach(({ placement }, k) => { if (placement.isOver) orientPanels([panels[k]], (panel) => isOutward(panel, first[k])); });
+  pieces.forEach((piece, k) => {
+    if (piece.part?.hang !== "over") return;
+    const { triangles } = panels[k];
+    for (let t = 0; t < triangles.length; t += 3) [triangles[t + 1], triangles[t + 2]] = [triangles[t + 2], triangles[t + 1]];
+  });
 }
