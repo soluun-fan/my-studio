@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { photoAsk } from "@/lib/ai/photoAsk";
 import { readWithClaude } from "@/lib/ai/readWithClaude";
 import type { TeePhotoReading } from "@/types/ai";
 
@@ -43,7 +44,7 @@ afterEach(() => {
 describe("readWithClaude", () => {
   it("asks Claude Haiku 5.5 for the schema as structured output, at low effort, and returns the parsed reading", async () => {
     const sent = answerWith(200, message(JSON.stringify(READING)));
-    await expect(readWithClaude(PHOTO, "key")).resolves.toEqual(READING);
+    await expect(readWithClaude(photoAsk(PHOTO), "key")).resolves.toEqual(READING);
     const [request] = sent as { model: string; output_config: { effort: string; format: { type: string } }; messages: { content: { type: string }[] }[] }[];
     expect(request.model).toBe("claude-haiku-5-5");
     expect(request.output_config.effort).toBe("low");
@@ -54,22 +55,22 @@ describe("readWithClaude", () => {
   it("uses the model named in ANTHROPIC_VISION_MODEL", async () => {
     vi.stubEnv("ANTHROPIC_VISION_MODEL", "claude-sonnet-5-5");
     const sent = answerWith(200, message(JSON.stringify(READING)));
-    await readWithClaude(PHOTO, "key");
+    await readWithClaude(photoAsk(PHOTO), "key");
     expect(sent[0].model).toBe("claude-sonnet-5-5");
   });
 
   it("turns the API's failures into the codes the browser shows", async () => {
     const error = (type: string) => ({ type: "error", error: { type, message: "no" } });
     answerWith(401, error("authentication_error"));
-    await expect(readWithClaude(PHOTO, "bad")).rejects.toMatchObject({ code: "not_configured" });
+    await expect(readWithClaude(photoAsk(PHOTO), "bad")).rejects.toMatchObject({ code: "not_configured" });
     answerWith(429, error("rate_limit_error"));
-    await expect(readWithClaude(PHOTO, "key")).rejects.toMatchObject({ code: "busy" });
+    await expect(readWithClaude(photoAsk(PHOTO), "key")).rejects.toMatchObject({ code: "busy" });
     answerWith(400, error("invalid_request_error"));
-    await expect(readWithClaude(PHOTO, "key")).rejects.toMatchObject({ code: "bad_image" });
+    await expect(readWithClaude(photoAsk(PHOTO), "key")).rejects.toMatchObject({ code: "bad_image" });
   });
 
   it("reports a refusal as refused, so the next reader gets the photo", async () => {
     answerWith(200, message("", "refusal"));
-    await expect(readWithClaude(PHOTO, "key")).rejects.toMatchObject({ code: "refused" });
+    await expect(readWithClaude(photoAsk(PHOTO), "key")).rejects.toMatchObject({ code: "refused" });
   });
 });

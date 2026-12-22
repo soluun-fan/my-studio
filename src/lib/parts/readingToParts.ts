@@ -2,14 +2,18 @@ import { ADDED_PART_LIMITS } from "@/lib/pattern/addedPartLimits";
 import { heldPart } from "@/lib/pattern/heldPart";
 import { partEdgesOf } from "@/lib/pattern/partEdgesOf";
 import type { TeePhotoReading } from "@/types/ai";
-import type { AddedPart, AddedPartId, EdgePart, PartEdge } from "@/types/addedPart";
+import type { AddedPart, AddedPartId, EdgePart, KeptLook, PartEdge } from "@/types/addedPart";
 import type { GarmentSpec } from "@/types/pattern";
 import { READ_PART_SIZES } from "./readPartSizes";
 
 type ReadPart = NonNullable<TeePhotoReading["parts"]>[number];
-const EDGES: Partial<Record<ReadPart["on"], PartEdge>> = { neckline: "neckline", sleeve_hem: "sleeveHem", waist: "waist", hem: "hem" };
+const EDGES: Partial<Record<ReadPart["on"], PartEdge>> = { neckline: "neckline", armhole: "armhole", sleeve_hem: "sleeveHem", waist: "waist", hem: "hem" };
 /** Parts that are nothing without fullness: read as having none, they get some. */
-const GATHERED: ReadPart["name"][] = ["ruffle", "tier"], FLARED: ReadPart["name"][] = ["flounce", "peplum", "bell_cuff"];
+const GATHERED: ReadPart["name"][] = ["ruffle", "tier", "frill"], FLARED: ReadPart["name"][] = ["flounce", "peplum", "bell_cuff", "flutter_sleeve"];
+/** Parts kept as what they were named (D-67): their numbers alone would name them otherwise. */
+const KEPT: Partial<Record<ReadPart["name"], KeptLook>> = { frill: "frill", peter_pan_collar: "peterPanCollar", sailor_collar: "sailorCollar" };
+/** A frill is narrow, whatever depth was read; a sailor collar reaches down the back. Our own numbers (cm). TODO(pattern-maker) */
+const DEPTH_OF: Partial<Record<ReadPart["name"], (read: number) => number>> = { frill: (read) => Math.min(read, 5), sailor_collar: (read) => Math.max(read, 12) };
 
 /**
  * The parts a photo reader named, as parts this garment can take (`partEdgesOf`), their words turned into cm and ratios by
@@ -30,8 +34,9 @@ export function readingToParts(parts: readonly ReadPart[], spec: GarmentSpec): A
     if (part.name === "patch" || !edges.includes(on) || made.some((one) => one.on === on)) continue;
     const count = tiers[part.tiers];
     const isPlain = part.gather === "none" && part.flare === "none";
+    const look = KEPT[part.name], read = depth[seen][part.depth];
     const shape: Omit<EdgePart, "id" | "on"> = {
-      kind: "edge", source: "photo", depth: depth[seen][part.depth],
+      kind: "edge", source: "photo", depth: DEPTH_OF[part.name]?.(read) ?? read, ...(look && { look }),
       gather: gather[(isPlain && GATHERED.includes(part.name)) || (count > 1 && part.gather === "none" && part.flare === "none") ? "some" : part.gather],
       flare: flare[isPlain && FLARED.includes(part.name) ? "some" : part.flare],
     };

@@ -7,6 +7,7 @@ import { partRecipesFor } from "../_features/partRecipesFor";
 import { shapeName } from "../_features/shapeName";
 import { useCommandStore } from "../_features/useCommandStore";
 import { useShape } from "../_features/useShape";
+import DescribePartBox from "./DescribePartBox";
 import PanelSection from "./PanelSection";
 import PartPicture from "./PartPicture";
 
@@ -31,6 +32,7 @@ export default function PartsTray() {
             </button>
           ))}
         </div>
+        {!isFull && <DescribePartBox />}
       </PanelSection>
       {parts.length > 0 && (
         <PanelSection title={t.onGarment}>

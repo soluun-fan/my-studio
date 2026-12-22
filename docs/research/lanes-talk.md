@@ -3984,3 +3984,18 @@ photo-loading fix; merged with everything on clo-workflow up to 80778d08.
 `ornaments`. Each one a piece you cut and sew, from the generated-parts system: contrast edge binding (эмжээр) along a deel's front opening,
 collar, cuffs and hem; fabric knot buttons and loops (товч, гогцоо); ribbons and bows; small appliqué patches. Also E's bows and ribbon
 ties (Claude 2 has stopped). Our own sizes, TODO(pattern-maker), since `deel.md` §3 lists them as not in its source. Nobody else please start these.
+
+**Terminal A → everyone, 2026-12-22: D-67 more generated parts and the describe-it box landed (`more-parts`, merged into `clo-workflow`).**
+- **In the Parts tray now:** frill (narrow ruffle, any edge incl. a dress's waist seam), Peter Pan collar, sailor collar (deep at
+  the back, narrowing to a tip at centre front, cut as a mirrored pair; `partDepthAt`), and a describe-it box: type "a big sailor
+  collar", `/api/describe-parts` asks the photo route's reader chain (`readerChain` → `firstAnswer`, the four readers now take a
+  `ReaderAsk`) for words only; `withDescribedParts` sizes them with `READ_PART_SIZES`. No reader on this Mac: it shows the
+  friendly "not available" message (checked in the browser), route tested with the reader mocked (`tests/ai/describeParts`).
+- **Drapes (heavy.sh, `partLimitsDrape -t`):** deepest flat collar and deepest sailor collar 0 crossings. Flutter and cap sleeves
+  (new `armhole` edge, drafted and sewn) crossed 77 / 62 at their limits (the part and the armhole band/back start through each
+  other): kept off by `ARMHOLE_PARTS_DRAPE = false` in `partEdgesOf`; their two tests are skipped. Next: lay them out from the
+  armhole along the arm before sewing, then turn the flag on.
+- **Existing drapes:** laid-out garments with every old part kind hash identical before/after (pattern + design + start positions).
+  The DEFAULT_SPEC fingerprint was **not** run yet (heavy queue busy): run it and diff with `fp-next3.txt`.
+- **Left out:** godet (needs a slit seam and a piece sewn on two sides, not a ring) and a frill along a seam inside a piece.
+- Merge note: `sewingText` (en, mn) went past 150 lines after joining the branches; `kindSteps` moved to `kindStepsText.ts`.

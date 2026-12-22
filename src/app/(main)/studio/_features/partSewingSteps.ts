@@ -23,7 +23,7 @@ export function partSewingSteps(steps: readonly SewingStep[], spec: GarmentSpec,
     const joined = (part.gather > 1 ? text.gathered : text.smooth).replaceAll("{edge}", edge);
     return { title, detail: [joined, ...(isInSeam ? [text.inSeam] : []), ...(drafted.some(({ on }) => on === part.id) ? [] : [text.finish])].join(" ") };
   };
-  const chain = (on: string): SewingStep[] => drafted.filter((part) => part.on === on).flatMap((part) => [stepOf(part, on === "neckline" || on === "waist"), ...chain(part.id)]);
+  const chain = (on: string): SewingStep[] => drafted.filter((part) => part.on === on).flatMap((part) => [stepOf(part, on === "neckline" || on === "armhole" || on === "waist"), ...chain(part.id)]);
   const [prepare, ...rest] = steps;
   const patches = drafted.filter(({ kind }) => kind === "patch").map((part) => stepOf(part, false));
   // An edge with no step of its own here (a cuff's): its part goes on before the garment's last step.

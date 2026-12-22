@@ -41,7 +41,7 @@ export function shapeGhosts(now: GarmentSpec, shown: GarmentSpec, pieces: ShownP
       moved.add(edge);
     }
   }
-  const overAll = new Set<string>(["neckline"]), alongArm = new Set<string>(["sleeveHem"]);
+  const overAll = new Set<string>(["neckline"]), alongArm = new Set<string>(["sleeveHem", "armhole"]);
   for (const part of partsInPlace(now)) {
     const isSewn = same(part, shown.addedParts?.find(({ id }) => id === part.id)) && pieces.some(({ pieceId }) => (pieceId as string) === part.id);
     if (part.kind === "patch") {

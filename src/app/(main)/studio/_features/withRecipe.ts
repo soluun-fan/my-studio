@@ -3,6 +3,7 @@ import type { GarmentSpec } from "@/types/pattern";
 import type { PartRecipe } from "@/types/shaping";
 import { partEdgesOf } from "@/lib/pattern/partEdgesOf";
 import { withAddedPart } from "@/lib/pattern/withAddedPart";
+import { KEPT_LOOKS } from "@/lib/parts/keptLooks";
 
 const isEdgePart = (part: { kind: string }): part is EdgePart => part.kind === "edge";
 
@@ -23,5 +24,6 @@ export function withRecipe(spec: GarmentSpec, recipe: PartRecipe, name: string):
   const available = partEdgesOf(spec), edges = recipe.edges.filter((edge) => available.includes(edge));
   if (edges.length === 0) return spec;
   const free = edges.find((edge) => endOf(spec, edge) === edge);
-  return withAddedPart(spec, { kind: "edge", on: free ?? endOf(spec, edges[0]), source: "user", name, ...recipe.shape });
+  const look = KEPT_LOOKS.find((kept) => kept === recipe.id);
+  return withAddedPart(spec, { kind: "edge", on: free ?? endOf(spec, edges[0]), source: "user", name, ...recipe.shape, ...(look && { look }) });
 }

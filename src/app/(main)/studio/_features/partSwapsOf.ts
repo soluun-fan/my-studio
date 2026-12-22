@@ -9,7 +9,8 @@ export function partSwapsOf(spec: GarmentSpec, id: AddedPartId): PartRecipe[] {
   if (part?.kind !== "edge") return [];
   let edge: EdgePart["on"] = part.on;
   for (const one of parts.toReversed()) if (one.id === edge && one.kind === "edge") edge = one.on;
-  const { depth, gather, flare } = part;
-  return PART_RECIPES.filter((recipe) => recipe.kind === "edge" && recipe.edges.some((one) => one === edge)
-    && !(recipe.shape.depth === depth && recipe.shape.gather === gather && recipe.shape.flare === flare));
+  const { depth, gather, flare, look } = part;
+  // A kept look (D-67) is told by its name, not its numbers: a frill made fuller is still the frill.
+  const isSame = (recipe: PartRecipe & { kind: "edge" }) => (look ? recipe.id === look : recipe.shape.depth === depth && recipe.shape.gather === gather && recipe.shape.flare === flare);
+  return PART_RECIPES.filter((recipe) => recipe.kind === "edge" && recipe.edges.some((one) => one === edge) && !isSame(recipe));
 }

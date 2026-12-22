@@ -8,6 +8,8 @@ import { sleeveHang } from "./sleeveHang";
 export type EdgeRings = Partial<Record<PartEdge | AddedPartId, EdgeRing[]>>;
 
 const DOWN: Vec3 = [0, -1, 0];
+/** Down and out along a relaxed arm, on the body's left (x > 0) and right. */
+const OUT_LEFT: Vec3 = [0.45, -0.89, 0], OUT_RIGHT: Vec3 = [-0.45, -0.89, 0];
 const isRing = (ring: EdgeRing | null): ring is EdgeRing => ring !== null;
 /** Cloth this near (m) the waist's height is its edge, on a dress cut in one. */
 const WAIST_BAND = 0.015;
@@ -34,6 +36,8 @@ export function edgeRings(pieces: ShownPiece[], parts: AddedPart[], waistY: numb
     neckline: down(pointsOf(of("neckband", "topBand"))),
     hem: legs.length > 0 ? sides(pointsOf(legs)).flatMap((leg) => down(low(leg))) : down(low(pointsOf(skirt.length > 0 ? skirt : top))),
     sleeveHem: sleeveEnds.map(({ ring }) => ring).filter(isRing),
+    // A sleeveless armhole's binding, each seen along the arm it goes round (D-67).
+    armhole: sides(pointsOf(of("armholeBand"))).map((points, k) => ringAround(points, k === 0 ? OUT_LEFT : OUT_RIGHT)).filter(isRing),
     waist: band.length > 0 ? down(pointsOf(band)) : skirt.length > 0 ? down(low(pointsOf(top))) : down(top.flatMap(piecePoints).filter(([, y]) => Math.abs(y - waistY) < WAIST_BAND)),
   };
   for (const part of parts) {

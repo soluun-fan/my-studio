@@ -10,6 +10,8 @@ export const ADDED_PART_LIMITS = {
   on: {
     /** Deeper or fuller off the shoulders, it is caught between arm and body. */
     neckline: { depth: { min: 2, max: 14 }, gather: { min: 1, max: 1.3 }, flare: { min: 1, max: 3 } },
+    /** A flutter or cap sleeve on a sleeveless dress (D-67): TODO the drape test's numbers. */
+    armhole: { depth: { min: 2, max: 12 }, gather: { min: 1, max: 1.5 }, flare: { min: 1, max: 2 } },
     /** Fuller, gathered and flared at once, its folds tangle between the arm and the body as the arm comes down. */
     sleeveHem: { depth: { min: 2, max: 20 }, gather: { min: 1, max: 1.5 }, flare: { min: 1, max: 1.5 } },
     /** Deeper or fuller, its folds meet the hands and each other. */
