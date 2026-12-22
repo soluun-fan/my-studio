@@ -25,7 +25,7 @@ import ViewerLoading from "./ViewerLoading";
 import ViewerToolStrip from "./ViewerToolStrip"; import PieceMovePanel from "./PieceMovePanel"; import { usePieceMover } from "../_features/usePieceMover";
 import UnderGarmentPicker from "./UnderGarmentPicker";
 import ViewerNotices from "./ViewerNotices";
-import ShapeBar from "./ShapeBar";
+import ShapeBar from "./ShapeBar"; import GarmentSelectionBar from "./GarmentSelectionBar";
 import { usePickToShape } from "../_features/usePickToShape";
 import { viewerHint } from "../_features/viewerHint";
 import { useClothSpec } from "../_features/useClothSpec";
@@ -100,8 +100,7 @@ export default function GarmentPanel({ spec: design, dye, material, mannequin, s
         />
       </div>
       <ViewerNotices hint={hint} isWorking={isSewing && live.isOn}>
-        {selection.selectedPiece && <p className="rounded-full bg-accent px-3 py-1 text-[13px] font-semibold text-accent-ink">
-          {t.studio.viewer.selected} {pieceLabel({ id: selection.selectedPiece, name: spec.freePieces?.find(({ id }) => id === selection.selectedPiece)?.name }, t.pattern.pieces)}</p>}
+        <GarmentSelectionBar label={selection.selectedPiece && pieceLabel({ id: selection.selectedPiece, name: spec.freePieces?.find(({ id }) => id === selection.selectedPiece)?.name }, t.pattern.pieces)} />
         {live.hasFailed && <p role="alert" className="rounded-full border border-line bg-surface/90 px-3 py-1 text-[13px] text-bad">{t.studio.viewer.liveFailed}</p>}
         {!live.isOn && <FittingStatus isFitting={isFitting} hasFailed={hasFailed} isTooLong={isTooLong} isDeelClothOut={isDeelClothOut} onRetry={retry} />}
       </ViewerNotices>

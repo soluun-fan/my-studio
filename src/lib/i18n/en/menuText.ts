@@ -5,6 +5,7 @@ export const menuText = {
   },
   submenus: { quality: "Simulation quality", belt: "Belt" },
   commands: {
+    "edit.undo": "Undo",
     "panel.trims": "Belts, ties & zippers",
     "tool.select": "Select piece", "tool.edit": "Edit pattern (points)", "points.reset": "Put moved points back", "pattern.drawnOnly": "Start from nothing (drawn pieces only)",
     "pattern.dimensions": "Show dimensions", "pattern.zoomIn": "Zoom in", "pattern.zoomOut": "Zoom out", "pattern.zoomFit": "Fit to window",
