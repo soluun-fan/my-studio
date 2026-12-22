@@ -14,6 +14,7 @@ import FabricPropertySlider from "./FabricPropertySlider";
 import FabricContactSection from "./FabricContactSection";
 import FabricLibrary from "./FabricLibrary";
 import FabricSwatch from "./FabricSwatch";
+import FabricDyeSection from "./FabricDyeSection";
 import PieceFabricSection from "./PieceFabricSection";
 
 type PropertyEditorProps = {
@@ -22,6 +23,8 @@ type PropertyEditorProps = {
   /** What is selected and its properties (A6), at the top of the Property Editor. */
   selection?: ReactNode;
   material: FabricId; dye: FabricDye; tuning?: FabricTuning;
+  /** The garment's colour and print changed (D-72); the selected piece's own, as a section (`PiecePrintSection`). */
+  onDye: (change: Partial<FabricDye>) => void; piecePrint?: ReactNode;
   onMaterial: (material: FabricId) => void; onProperty: (key: keyof FabricTuning, value: number) => void; onReset: () => void;
   /** The selected piece (drafted or drawn), the pieces cut from other fabrics and their colours (shown, not picked here). */
   pieces: {
@@ -38,7 +41,7 @@ const PROPERTIES = Object.keys(FABRIC_TUNING_RANGES) as (keyof FabricPhysics)[];
  * The right-hand column, laid out as CLO's: the Object Browser lists what the garment is made of, the Property Editor below shows
  * the selected fabric, its preset and its physical properties, which the drape uses as soon as they change.
  */
-export default function PropertyEditor({ browser, selection, material, dye, tuning, onMaterial, onProperty, onReset, pieces }: PropertyEditorProps) {
+export default function PropertyEditor({ browser, selection, material, dye, onDye, piecePrint, tuning, onMaterial, onProperty, onReset, pieces }: PropertyEditorProps) {
   const t = useDictionary(), p = t.properties;
   const others = Object.entries(pieces.fabrics ?? {}).reduce<Partial<Record<FabricId, ClothPieceId[]>>>((used, [piece, id]) => (id ? { ...used, [id]: [...(used[id] ?? []), piece as ClothPieceId] } : used), {});
   const preset = FABRIC_PRESETS[material];
@@ -76,12 +79,14 @@ export default function PropertyEditor({ browser, selection, material, dye, tuni
       </PanelSection>
       {selection}
       {drafted && <PieceFabricSection label={pieces.nameOf(drafted)} material={material} fabric={pieces.fabrics?.[drafted]} onFabric={(fabric) => pieces.onFabric(drafted, fabric)} />}
+      {piecePrint}
       <PanelSection title={p.editor}>
         <div className="space-y-4">
           <div className="space-y-1">
             <p className="text-[11px] text-ink-3">{p.preset}</p>
             <FabricLibrary value={material} dye={dye} onChange={onMaterial} />
           </div>
+          <FabricDyeSection dye={dye} onDye={onDye} />
         </div>
       </PanelSection>
       {/* The fabric's physics, contact and render look: for those who tune cloth, folded away until asked for. */}

@@ -32,3 +32,6 @@ export type KheeStroke = { points: { x: number; y: number }[]; isClosed?: boolea
 
 /** An ornament drawn by our own construction: its tile (mm square, dividing the fabric tile), its lines in drawing order and filled squares drawn under them. */
 export type KheeDrawing = { tileMm: number; strokes: KheeStroke[]; rects?: { x: number; y: number; width: number; height: number }[] };
+
+/** What draws the print on the 2D pieces and the 3D cloth (D-72): the design, its drafted pattern and the garment's colours. */
+export type ClothLook = { spec: import("./pattern").GarmentSpec; pattern: import("./pattern").DraftedPattern; dye: import("./fabric").FabricDye };
