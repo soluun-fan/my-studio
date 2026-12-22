@@ -7,6 +7,7 @@ import type { Colourways } from "@/types/colourways";
 import type { AvatarGirths, MannequinSettings } from "@/types/garment3d";
 import { useState } from "react";
 import { garmentKind } from "@/lib/pattern/garmentKind";
+import { useDictionary } from "@/lib/i18n/useDictionary";
 import type { LibraryItem } from "../_features/libraryItemSchema";
 import type { ProjectFile } from "../_features/projectFileSchema";
 import type { GarmentSpec, MeasurementKey, SewingStep, StyleOptions, Wearer, YardageEstimate } from "@/types/pattern";
@@ -65,6 +66,7 @@ export default function StudioSidebar(props: StudioSidebarProps) {
   // Only the girths the garment is drafted from count: a skirt has no chest.
   const fitsAvatar = (kind === "skirt" || kind === "pants" || chest === girths.bust) && waist === girths.waist && hip === girths.hip;
   const [tab, setTab] = useState<SidebarTab>("library");
+  const kindNames = useDictionary().studio.customize.kinds;
   useRegisterCommands({ "panel.trims": { isEnabled: !props.guide.isGuided, run: () => { setTab("trims"); if (!props.isOpen) props.onToggle(); } } });
   const select = (next: SidebarTab) => {
     if (props.isOpen && next !== tab) return setTab(next);
@@ -76,7 +78,7 @@ export default function StudioSidebar(props: StudioSidebarProps) {
   const measure = <MeasurePanel kind={kind} measurements={spec.measurements} wearer={props.wearer} onChange={props.onMeasurement} onOpenDialog={props.onOpenMeasureDialog} onSizeToAvatar={fitsAvatar ? undefined : () => props.onSizeToAvatar(girths)} />;
   const { guide } = props;
   if (guide.isGuided) return (
-    <StepPanel guide={guide}>
+    <StepPanel guide={guide} garment={{ name: kindNames[kind], onChange: () => { setTab("library"); if (!props.isOpen) props.onToggle(); guide.toggleGuided(); } }}>
       {guide.step === "style" && customize}
       {guide.step === "size" && measure}
       {guide.step === "fabric" && <><div className="space-y-4 p-4"><FabricLibrary value={props.material} dye={props.dye} onChange={props.onMaterial} hasNames /><FabricDyeSection dye={props.dye} onDye={props.onDye} /></div>{props.piecePrint}<div className="p-4"><PrintLayoutSection /></div></>}
