@@ -93,7 +93,7 @@ describe("a deel's trims from a photo, in the studio", () => {
   it("asks about the edging and the buttons on a deel's review card, and a reader that left them out reads none", () => {
     const parsed = teePhotoReadingSchema.shape.trimColour.parse(undefined);
     expect(parsed).toEqual({ value: "none", confidence: "low", source: "guessed" });
-    const reading = { trimColour: seen("contrast"), knotButtons: seen("several") } as Partial<TeePhotoReading>;
+    const reading = { trimColour: seen("contrast"), knotButtons: seen("several"), cuff: seen("plain") } as Partial<TeePhotoReading>;
     const base = { garment: "deel", fit: seen("regular"), print: seen("plain"), fabric: seen("wool"), lengthClass: seen("long"), sleeve: seen("long"), beltWidth: seen("wide"), details: ["belt"] };
     const fields = photoReview({ ...base, ...reading } as TeePhotoReading, "deel", null).items.map(({ field }) => field);
     expect(fields).toEqual(expect.arrayContaining(["trim", "buttons"]));
