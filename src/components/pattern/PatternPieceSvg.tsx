@@ -8,6 +8,7 @@ import FoldMarker from "./FoldMarker";
 import GrainlineArrow from "./GrainlineArrow";
 import NotchMark from "./NotchMark";
 import PieceGuides from "./PieceGuides";
+import PieceMarks from "./PieceMarks";
 
 type PatternPieceSvgProps = {
   piece: PatternPiece;
@@ -55,6 +56,7 @@ export default function PatternPieceSvg({ piece, showDimensions, labels, isSelec
       )}
       <path d={piece.seamPath} fill="none" style={{ stroke: "var(--seam, #64748b)" }} strokeWidth={0.05} strokeDasharray="0.4 0.25" />
       {piece.guides && <PieceGuides guides={piece.guides} label={labels.foldLine} />}
+      {piece.marks && <PieceMarks marks={piece.marks} labels={labels.marks} />}
       {piece.notches.map((notch, index) => (
         <NotchMark key={index} notch={notch} length={piece.allowance} />
       ))}

@@ -62,6 +62,7 @@ function pieceBlock(piece: PatternPiece, style: string): string {
     polyline(14, seam, true),
     line(7, piece.grainline.from, piece.grainline.to),
     ...piece.notches.flatMap((notch) => notchLines(piece, notch)),
+    ...(piece.marks ?? []).map((mark) => polyline(8, mark.points, false)),
     text(1, piece.labelAt, `Piece Name: ${piece.id}`),
     text(1, { x: piece.labelAt.x, y: piece.labelAt.y + 1 }, `Quantity: ${piece.copies ?? (piece.cut === "pair" ? 2 : 1)}`),
     text(1, { x: piece.labelAt.x, y: piece.labelAt.y + 2 }, `Material: SELF`),
@@ -75,12 +76,12 @@ function pieceBlock(piece: PatternPiece, style: string): string {
   return [`0\nBLOCK\n8\n1\n2\n${name}\n70\n0\n10\n0.0\n20\n0.0\n30\n0.0\n3\n${name}`, ...entities, `0\nENDBLK\n8\n1`].join("\n");
 }
 
-const LAYERS = [1, 2, 3, 4, 6, 7, 14];
+const LAYERS = [1, 2, 3, 4, 6, 7, 8, 14];
 
 /**
  * The drafted pattern as an AAMA / ASTM D6673 DXF file (plan I3), ASCII, R12 entities, millimetres, y up: one BLOCK per piece
  * with its boundary (cut line, layer 1) and its turn / curve points (2, 3), sew line (14), grain line (7), slit notches (4),
- * fold as mirror line (6) and piece text ("Piece Name:", "Quantity:"); each block placed as on the 2D sheet. Pieces are as
+ * fold as mirror line (6), drafted internal lines (8: the deel's энгэр and back neck) and piece text ("Piece Name:", "Quantity:"); each block placed as on the 2D sheet. Pieces are as
  * drafted, sizes are not graded (made to measure: one size).
  */
 export function patternDxf(pattern: DraftedPattern, style: string, created = new Date()): string {

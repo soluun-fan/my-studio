@@ -8,6 +8,7 @@ import { deelInputOf } from "@/lib/deel/deelInputOf";
 import { DEEL_PATTERN_SETTINGS } from "@/lib/deel/deelPatternSettings";
 import { draftDeel } from "@/lib/deel/draftDeel";
 import type { DeelPatternPiece } from "@/types/deelPattern";
+import type { PieceMark } from "@/types/pieceMark";
 import type { DraftedPattern, GarmentSpec, OutlineSegment, PatternPiece, PieceId, Point } from "@/types/pattern";
 import { draftStrip } from "./draftStrip";
 import { finishPiece } from "./finishPiece";
@@ -51,7 +52,9 @@ export function draftDeelPattern(spec: GarmentSpec): DraftedPattern {
   const cuff = spec.style.deelCuff === "pointed" ? [studioPiece(deelCuffPiece(2 * (draft.points.D.y - draft.points.A2.y), allowances), "deelCuff", "pair")] : [];
   // A deel the photo showed without knot buttons has none drafted; their places stay the poster's (D-74).
   const hasKnots = spec.style.deelButtons !== "none", marks = hasKnots ? deelButtonMarks(draft) : { body: [], collar: [] };
-  const pieces = [{ ...studioPiece(deelBodyPiece(draft, allowances), "deelBody"), guides: marks.body }, { ...studioPiece(deelCollarPiece(draft.collar, allowances), "deelCollar"), guides: marks.collar }, ...cuff, ...deelFinishPieces(draft, cuff.length > 0), ...(hasKnots ? deelButtonStrips() : []), ...sash];
+  // DT9 p.25, DT11 p.97: the энгэр is drawn on the block; the neck template's back half is 1 cm shallower than the front the outline is cut to.
+  const bodyMarks: PieceMark[] = [{ points: draft.enger.map(cm), label: "enger" }, { points: draft.backNeck.map(({ x, y }) => cm({ x, y: -y })), label: "backNeck" }];
+  const pieces = [{ ...studioPiece(deelBodyPiece(draft, allowances), "deelBody"), guides: marks.body, marks: bodyMarks }, { ...studioPiece(deelCollarPiece(draft.collar, allowances), "deelCollar"), guides: marks.collar }, ...cuff, ...deelFinishPieces(draft, cuff.length > 0), ...(hasKnots ? deelButtonStrips() : []), ...sash];
   // The deel opens down its front and under the arm: no neck check, no set-in sleeve, no front and back to match.
   return { pieces, ...layoutPieces(pieces), armholeLength: 0, sleeveCapLength: 0, necklineLength: 0, neckbandLength: 0, seamMismatch: 0 };
 }

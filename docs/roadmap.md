@@ -131,6 +131,18 @@ Drafted from the OYU video (`docs/drafting/deel.md`, `src/lib/deel/`), shown in 
   Assembly choices D-29…D-32 wait for a pattern-maker. Not yet: sash (бүс), cuffs, slits, seam allowance (none in the source),
   sewing steps, a coarser particle spacing if the drape is too slow.
 
+## Deel accuracy against its sources (D-92, 2026-12-23)
+
+The draft matches DT9 p.25 and DT11 p.97 line by line (`docs/drafting/deel.md`); the studio pattern now marks the энгэр and back neck.
+Open, each needing the owner or a pattern maker:
+- Side slits (оноо) 30–40 cm from the hem (DT11 p.98 Fig. 2.1.2): an option on the side seam, its facing and sewing step, drape-tested.
+- The inner front (дотоод энгэр) as its own cut piece and a cutting layout for the body cut in four (DT11 p.108–109): today the
+  sheet shows one quarter with the opening marked, not which layer is cut where.
+- Allowances on bound edges: hem 3 cm and sleeve end 2 cm are added, yet those edges are bound (DT11 p.110) and faced (DT9 p.27).
+- The knot places' crosses are drawn as guides captioned "fold line"; give them their own caption.
+- С3 sleeve room (owner's chart) defaults to 4 cm: confirm it should stay on by default.
+- No sewing steps for the deel yet (DT9 p.30–31, DT11 p.112 give the order).
+
 ## Other ideas kept for later
 
 - Tee studio: adopt the dress studio's layer switches, piece colours and stats strip.
