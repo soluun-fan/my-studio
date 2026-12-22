@@ -6,7 +6,7 @@ import { drawUnevenDye } from "../_features/drawUnevenDye";
 import { useScaledTextures } from "../_features/useScaledTextures";
 
 /** `textureScale`: the texture drawn this many times its real size (render only). */
-type ClothMaterialProps = { fabric: FabricPreset; textures: FabricTextures; isBand: boolean; textureScale?: number };
+type ClothMaterialProps = { fabric: FabricPreset; textures: FabricTextures; isBand: boolean; textureScale?: number; /** The print moved on this piece (mm, D-72). */ printShift?: { dx: number; dy: number } };
 
 /**
  * How strongly the surface mirrors: smooth filament lying side by side (satin, silk) gleams more than one flat sheet of the same
@@ -19,8 +19,8 @@ const GLOSS = 0.35;
  * How a fabric looks in the light: its woven texture, the sheen of its fibres, and its seams and edges. A sheer fabric lets the
  * body show through (`SHEER_OPACITY`); a net's holes are in its colour map's alpha. See-through cloth does not hide what is behind it.
  */
-export default function ClothMaterial({ fabric, textures: shared, isBand, textureScale = 1 }: ClothMaterialProps) {
-  const textures = useScaledTextures(shared, textureScale);
+export default function ClothMaterial({ fabric, textures: shared, isBand, textureScale = 1, printShift }: ClothMaterialProps) {
+  const textures = useScaledTextures(shared, textureScale, printShift);
   // Fibres scatter a paler, softer version of the dye at grazing angles (the rim of a fold), not a mirror highlight.
   const sheenTint = new Color(textures.hex).lerp(new Color("#ffffff"), 0.3).getStyle();
   const sheer = textures.fabric ? (SHEER_OPACITY[textures.fabric] ?? 1) : 1;

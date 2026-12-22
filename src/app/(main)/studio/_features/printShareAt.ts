@@ -1,4 +1,6 @@
 import { FABRIC_TILE_MM } from "@/lib/constants";
+import { kheeShareAt } from "@/lib/prints/kheeShareAt";
+import { MEANDER_CELLS as MEANDER } from "@/lib/prints/meanderCells";
 import type { FabricPrint } from "@/types/fabric";
 
 const wrap = (x: number, period: number) => ((x % period) + period) % period;
@@ -8,15 +10,6 @@ const band = (x: number, period: number, from: number, to: number) => {
   return Math.min(1, Math.max(0, ((to - from) / 2 - away) / 0.12 + 0.5));
 };
 
-/** Two interlocked hooks of the hammer ornament (alkhan khee) on a grid of cells. */
-const MEANDER = [
-  "#######.#######.",
-  "#.....#.#.....#.",
-  "#.###.#.#.###.#.",
-  "#.#...#.#.#...#.",
-  "#.#####.#.#####.",
-  "#.......#.......",
-];
 const CELL = FABRIC_TILE_MM / MEANDER[0].length;
 /** One row of hooks to a tile, between two border lines (mm from the tile's top); plain cloth up to the next row. */
 const HOOKS_FROM = 16;
@@ -45,5 +38,6 @@ export function printShareAt(print: FabricPrint, u: number, v: number): number {
       return Math.min(1, Math.max(0, (2.6 - away) / 0.12 + 0.5));
     }
     case "meander": return meander(u, v);
+    case "olzii": case "khas": case "oroolt": case "tumenNaslan": return kheeShareAt(print, u, v);
   }
 }

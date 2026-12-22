@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { CLOTH_VALUES } from "@/lib/cloth/clothValues";
 import { EVERYDAY_FABRICS } from "@/lib/cloth/everydayFabrics";
-import { FABRIC_PRINTS } from "@/lib/cloth/fabricPrints";
+import { PHOTO_PRINTS } from "@/lib/cloth/photoPrints";
 import { SLEEVE_STYLES } from "@/lib/pattern/sleeveStyles";
 import { UNDRAFTED_DETAILS } from "../undraftedDetails";
 import { addedPartsReadingSchema } from "./addedPartsReadingSchema";
@@ -44,7 +44,7 @@ export const teePhotoReadingSchema = z.object({
   clothSheen: readingField(z.enum(CLOTH_VALUES.clothSheen)),
   clothStretch: readingField(z.enum(CLOTH_VALUES.clothStretch)),
   clothSurface: readingField(z.enum(CLOTH_VALUES.clothSurface)),
-  print: readingField(z.enum(FABRIC_PRINTS)),
+  print: readingField(z.enum(PHOTO_PRINTS)),
   /** Where the garment lies in the photo, in thousandths of its width (left, right) and height (top, bottom). */
   garmentBox: z.object({ left: share, top: share, right: share, bottom: share }),
   /** Seen but not drafted (a hood, pockets): only named in the studio, never drafted or guessed at. */

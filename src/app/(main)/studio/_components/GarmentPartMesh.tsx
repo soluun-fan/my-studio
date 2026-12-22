@@ -10,6 +10,8 @@ import { fitReadingOf } from "../_features/fitReadingOf";
 import { nearestCorner } from "../_features/nearestCorner";
 import { useTightnessColors } from "../_features/useTightnessColors";
 import ClothMaterial from "./ClothMaterial";
+import PartPrintDecals from "./PartPrintDecals";
+import { usePartPrintShift } from "../_features/usePartPrintShift";
 import TightnessMaterial from "./TightnessMaterial";
 
 type GarmentPartMeshProps = {
@@ -37,7 +39,7 @@ const DRAG_TOLERANCE_PX = 5;
 
 /** One clickable fabric part with a hover/selected outline and its stitching. */
 export default function GarmentPartMesh({ part, fabric, textures, textureScale, fitMap, isSelected, onPick, onRead }: GarmentPartMeshProps) {
-  const [isHovered, setIsHovered] = useState(false);
+  const [isHovered, setIsHovered] = useState(false), printShift = usePartPrintShift(part.pieceId);
   const shares = useMemo(() => (fitMap ? fitMapShares(part, fitMap) : part.tightness), [part, fitMap]);
   useTightnessColors(part.geometry, shares, fitMap !== null);
   const fabricHex = textures.hex;
@@ -68,12 +70,13 @@ export default function GarmentPartMesh({ part, fabric, textures, textureScale, 
   return (
     <group>
       <mesh geometry={part.geometry} onUpdate={(mesh) => mesh.updateMorphTargets()} castShadow receiveShadow userData={{ tape: "cloth", pieceId: part.pieceId }} onClick={pick} onPointerOver={hover(true)} onPointerOut={hover(false)}>
-        {fitMap ? <TightnessMaterial /> : <ClothMaterial fabric={fabric} textures={textures} textureScale={textureScale} isBand={part.finish === "band"} />}
+        {fitMap ? <TightnessMaterial /> : <ClothMaterial fabric={fabric} textures={textures} textureScale={textureScale} isBand={part.finish === "band"} printShift={printShift} />}
         {/* angle 0 shares the piece's own geometry. Thickness is along the surface normal
             (world space), so the shell lies behind the cloth's inside: a screen-space shell stays at the cloth's own depth
             and showed through the inside of the shirt (neck, sleeves, hem) as dark patches. */}
         {outline && <Outlines angle={0} thickness={outline.metres} color={outline.color} />}
       </mesh>
+      {!fitMap && <PartPrintDecals geometry={part.geometry} pieceId={part.pieceId} finish={part.finish} />}
       <group userData={{ showWhen: "sewn" }}>
         {part.stitches.map((points, index) => (
           <Line key={index} points={points} color={thread} lineWidth={0.8} dashed dashSize={0.003} gapSize={0.0012} polygonOffset polygonOffsetUnits={THREAD_OFFSET} />

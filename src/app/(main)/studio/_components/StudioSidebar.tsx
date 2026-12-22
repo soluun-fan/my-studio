@@ -17,6 +17,8 @@ import MeasurePanel from "./MeasurePanel";
 import SewingPanel from "./SewingPanel";
 import SidebarTabs, { type SidebarTab } from "./SidebarTabs";
 import FabricLibrary from "./FabricLibrary";
+import FabricDyeSection from "./FabricDyeSection";
+import PrintLayoutSection from "./PrintLayoutSection";
 import PrintStep, { type PatternSavers } from "./PrintStep";
 import StepPanel from "./StepPanel";
 import type { StudioGuide } from "../_features/useStudioStep";
@@ -34,6 +36,8 @@ type StudioSidebarProps = {
   onOpenMeasureDialog: () => void;
   onStyle: <K extends keyof StyleOptions>(key: K, value: StyleOptions[K]) => void;
   onDye: (change: Partial<FabricDye>) => void;
+  /** The selected piece's own colour and print (D-72), shown in the Fabric step. */
+  piecePrint?: React.ReactNode;
   onMaterial: (value: FabricId) => void;
   onMannequin: (change: Partial<MannequinSettings>) => void;
   onResetAvatar: () => void;
@@ -75,7 +79,7 @@ export default function StudioSidebar(props: StudioSidebarProps) {
     <StepPanel guide={guide}>
       {guide.step === "style" && customize}
       {guide.step === "size" && measure}
-      {guide.step === "fabric" && <><div className="p-4"><FabricLibrary value={props.material} dye={props.dye} onChange={props.onMaterial} hasNames /></div></>}
+      {guide.step === "fabric" && <><div className="space-y-4 p-4"><FabricLibrary value={props.material} dye={props.dye} onChange={props.onMaterial} hasNames /><FabricDyeSection dye={props.dye} onDye={props.onDye} /><PrintLayoutSection /></div>{props.piecePrint}</>}
       {guide.step === "print" && <PrintStep savers={props.savers} kind={kind} steps={props.steps} yardage={props.yardage} />}
     </StepPanel>
   );

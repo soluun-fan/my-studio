@@ -16,12 +16,14 @@ type PatternPieceSvgProps = {
   isSelected?: boolean;
   /** `isAdding`: shift was held, to add the piece to the selection or take it away. */
   onSelect?: (isAdding: boolean) => void;
+  /** Drawn on the piece's fill, under its lines (the studio's print, D-72), in the piece's own frame. */
+  underlay?: React.ReactNode;
 };
 
 /** To a thousandth of a millimetre: the server and the browser differ in the last digits of a curve's sine, and the page must match. */
 const steady = (cm: number) => Math.round(cm * 1e4) / 1e4;
 
-export default function PatternPieceSvg({ piece, showDimensions, labels, isSelected = false, onSelect }: PatternPieceSvgProps) {
+export default function PatternPieceSvg({ piece, showDimensions, labels, isSelected = false, onSelect, underlay }: PatternPieceSvgProps) {
   const { origin, bounds, labelAt } = piece;
   const pieceHeight = bounds.maxY - bounds.minY;
   const interactive = onSelect
@@ -41,6 +43,7 @@ export default function PatternPieceSvg({ piece, showDimensions, labels, isSelec
   return (
     <g transform={`translate(${steady(origin.x - bounds.minX)} ${steady(origin.y - bounds.minY)})`} data-piece={piece.id} {...interactive}>
       <path d={piece.cutPath} style={{ fill: "var(--piece-fill, #ffffff)" }} stroke="currentColor" strokeWidth={0.08} strokeLinejoin="round" />
+      {underlay}
       {isSelected && (
         // UI-only highlight; stripped from SVG/PDF exports (data-ui).
         <path data-ui="true" d={piece.cutPath} style={{ fill: "var(--accent)", fillOpacity: 0.16, stroke: "var(--accent)" }} strokeWidth={0.35} strokeLinejoin="round" />
