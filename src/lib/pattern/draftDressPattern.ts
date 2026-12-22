@@ -14,6 +14,7 @@ import { flattenOutline } from "./flattenOutline";
 import { finishPiece } from "./finishPiece";
 import { layoutPieces } from "./layoutPieces";
 import { necklineSeamLength } from "./necklineSeamLength";
+import { hasDressWaistSeam } from "./hasDressWaistSeam";
 import { polylineLength } from "./polylineLength";
 import { SASH_TAIL_CM } from "./sashTailCm";
 import { SASH_WIDTHS_CM } from "./sashWidths";
@@ -29,7 +30,8 @@ const TOP_BAND_RATIO = 0.85;
 /**
  * A sleeveless knit dress: the tee bodice carried down to the hem and widened (straight skirt), or stopped at a waist seam
  * with a flared or gathered skirt sewn on (D-39). The neck is finished with the rib neckband; an off-the-shoulder bodice
- * (D-37) with an elastic top band instead. A sash (D-38) puts a waist seam in for it to cover. Short or long sleeves (D-57) are
+ * (D-37) with an elastic top band instead. A sash (D-38) puts a waist seam in for it to cover, a part sewn at the waist
+ * one to be sewn into. Short or long sleeves (D-57) are
  * the tee's set-in sleeve, its cap fitted to this armhole with the tee's cap ease, in place of the armhole bands.
  */
 export function draftDressPattern(spec: GarmentSpec): DraftedPattern {
@@ -37,7 +39,7 @@ export function draftDressPattern(spec: GarmentSpec): DraftedPattern {
   const hipQuarter = (spec.measurements.hip + FIT_EASE[spec.style.fit] / 2) / 4;
   const block = { ...tee, hemHalf: Math.max(hipQuarter + HEM_FLARE_CM[spec.style.fit], tee.chestHalf) };
   const { neckline, skirt = "straight", hasSash = false, sashWidth = "narrow", seamAllowance: allowance } = spec.style;
-  const hasWaistSeam = skirt !== "straight" || hasSash, isOffShoulder = neckline === "offShoulder";
+  const hasWaistSeam = hasDressWaistSeam(spec), isOffShoulder = neckline === "offShoulder";
   const [front, drafted] = (["front", "back"] as const).map((side) =>
     isOffShoulder ? draftOffShoulderBodice(block, side, hasWaistSeam) : draftBodice(block, side, neckline, hasWaistSeam));
   // P2.2: a woven neck smaller than the head opens down a zip at centre back (the quarter zip's opening, D-53).

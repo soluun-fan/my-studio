@@ -2,6 +2,7 @@ import { draftPattern } from "@/lib/pattern/draftPattern";
 import { garmentKind } from "@/lib/pattern/garmentKind";
 import type { DressingForm } from "@/types/mannequin";
 import type { GarmentSpec } from "@/types/pattern";
+import { placeParts } from "@/lib/parts/placeParts";
 import { arrangePieces } from "./arrangePieces";
 import { cutGarment } from "./cutGarment";
 import { designGarment } from "./designGarment";
@@ -18,7 +19,7 @@ export function layOutGarment(spec: GarmentSpec, form: DressingForm, spacing: nu
   const design = designGarment(spec, pattern, held, construction);
   const fineness = pieceFinenessOf(spec);
   const cut = cutGarment(design, spacing, fineness);
-  const arranged = arrangePieces(design, cut, held);
+  const arranged = placeParts(design, cut, arrangePieces(design, cut, held), spread);
   faceOutward(cut, arranged, design.pieces);
   return { ...form, spread, pattern, design, cut, arranged, fineness };
 }

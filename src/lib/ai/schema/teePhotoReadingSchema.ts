@@ -4,6 +4,7 @@ import { EVERYDAY_FABRICS } from "@/lib/cloth/everydayFabrics";
 import { FABRIC_PRINTS } from "@/lib/cloth/fabricPrints";
 import { SLEEVE_STYLES } from "@/lib/pattern/sleeveStyles";
 import { UNDRAFTED_DETAILS } from "../undraftedDetails";
+import { addedPartsReadingSchema } from "./addedPartsReadingSchema";
 import { readingField } from "./readingField";
 
 /** Thousandths of the photo's width or height: Qwen-VL's own grid for locating things, which it also used when asked for percent (2026-12-11). */
@@ -15,7 +16,7 @@ const share = z.number().min(0).max(1000);
  * photo's pixels instead (`photoColours`). The studio turns the named lengths into centimetres; the AI never returns measurements or geometry.
  */
 export const teePhotoReadingSchema = z.object({
-  garment: z.enum(["tee", "dress", "skirt", "pants", "deel", "other"]),
+  garment: z.enum(["tee", "dress", "skirt", "pants", "deel", "jacket", "other"]),
   fit: readingField(z.enum(["slim", "regular", "oversized"])),
   neckline: readingField(z.enum(["crew", "vneck", "scoop", "square", "boat", "off_shoulder"])),
   skirtShape: readingField(z.enum(["straight", "flared", "gathered"])),
@@ -25,10 +26,11 @@ export const teePhotoReadingSchema = z.object({
   bodyLength: readingField(z.enum(["cropped", "regular", "longline"])),
   hemShape: readingField(z.enum(["straight", "shirttail", "high_low"])),
   sideSlits: readingField(z.enum(["none", "slits"])),
+  legShape: readingField(z.enum(["straight", "wide", "tapered"])),
   lengthClass: readingField(z.enum(["short", "medium", "long"])),
   /** How wide a dress's or deel's belt or sash looks (D-70); only used when `details` names one. */
   beltWidth: readingField(z.enum(["narrow", "medium", "wide"])),
-  /** A tee's collar (plan E1, D-49–D-52); "none" for a rib neckband or no collar at all. */
+  /** A tee's or jacket's collar (plan E1, D-49–D-52); "none" for a rib neckband or no collar at all. */
   collar: readingField(z.enum(["none", "polo", "mandarin", "shirt", "henley"])),
   /** A deel's own parts (plan P1): its collar, how its sleeves end and which side its front laps to. */
   deelCollar: readingField(z.enum(["stand", "none"])),
@@ -47,4 +49,6 @@ export const teePhotoReadingSchema = z.object({
   garmentBox: z.object({ left: share, top: share, right: share, bottom: share }),
   /** Seen but not drafted (a hood, pockets): only named in the studio, never drafted or guessed at. */
   details: z.array(z.enum(UNDRAFTED_DETAILS)).max(6),
+  /** Ruffles, tiers, bands and patches sewn on, which Uran generates (`withReadParts`). */
+  parts: addedPartsReadingSchema,
 });

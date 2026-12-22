@@ -1,22 +1,10 @@
-import type { DressSkirt, OutlineSegment, PieceDraft, Point } from "@/types/pattern";
+import type { DressSkirt, OutlineSegment, PieceDraft } from "@/types/pattern";
+import { arcSegment } from "./arcSegment";
 
 /** A gathered skirt's top is this many times the waist it is gathered into (D-39). TODO(pattern-maker): 1.5–2.5 is usual. */
 const GATHER_FULLNESS = 1.8;
 
 type SkirtSize = { waistHalf: number; hemHalf: number; length: number };
-
-/** A circular arc as one cubic (exact enough under 90°): centre, radius, from and to angles (0 = straight down, toward +x). */
-function arc(centre: Point, radius: number, from: number, to: number): OutlineSegment {
-  const at = (angle: number) => ({ x: centre.x + radius * Math.sin(angle), y: centre.y + radius * Math.cos(angle) });
-  const handle = (4 / 3) * Math.tan((to - from) / 4) * radius;
-  const [start, end] = [at(from), at(to)];
-  return {
-    kind: "cubic",
-    c1: { x: start.x + handle * Math.cos(from), y: start.y - handle * Math.sin(from) },
-    c2: { x: end.x - handle * Math.cos(to), y: end.y + handle * Math.sin(to) },
-    to: end,
-  };
-}
 
 /**
  * Half a dress skirt (front or back) cut on the fold, sewn to the bodice at a waist seam: centre fold on x = 0, waist at
@@ -33,9 +21,9 @@ export function draftDressSkirt({ waistHalf, hemHalf, length }: SkirtSize, skirt
     const radius = (4 * waistHalf) / Math.PI, angle = Math.PI / 4, centre = { x: 0, y: -radius };
     const hemCorner = { x: (radius + length) * Math.sin(angle), y: -radius + (radius + length) * Math.cos(angle) };
     outline = [
-      { ...arc(centre, radius, 0, angle), edge: "top" },
+      { ...arcSegment(centre, radius, 0, angle), edge: "top" },
       { kind: "line", to: hemCorner, edge: "side" },
-      { ...arc(centre, radius + length, angle, 0), isHem: true, edge: "hem" },
+      { ...arcSegment(centre, radius + length, angle, 0), isHem: true, edge: "hem" },
     ];
     hemX = hemCorner.x;
   } else {

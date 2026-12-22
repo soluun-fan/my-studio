@@ -30,6 +30,13 @@ export type Placement = {
   out?: number; spin?: number;
 };
 
+/**
+ * Where a panel of an edge part belongs: which closed ring (`ring`, the piece key without its panel), from which share of it to which, and
+ * how the ring is cut. `on`: the ring of the part it hangs from (a tier). `hang`: down from a free edge, out over the cloth
+ * below a waist, or over the cloth it is sewn on top of (a neckline ruffle folded down).
+ */
+export type PartPanel = { ring: string; on?: string; from: number; to: number; cut: import("./addedPart").PartCut; hang: "down" | "out" | "over" };
+
 /** One cut piece of cloth. Two sleeves are two pieces of the same pattern piece. */
 export type GarmentPiece = {
   key: string;
@@ -50,6 +57,7 @@ export type GarmentPiece = {
   strengthen?: number;
   /** Seam and cut line drawn on the piece when it lies flat (m). */
   lines: { points: Point[]; isCut: boolean }[];
+  /** One panel of a generated part sewn along an edge: laid out from the finished seam it is sewn into (`placeParts`), not sewn by threads. */ part?: PartPanel;
   /** Short lines inside the piece another piece is fastened to (a button's place); seams name them `mark:<name>`. */
   marks?: { name: string; points: Point[] }[];
 };

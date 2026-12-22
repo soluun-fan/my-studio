@@ -82,6 +82,9 @@ function drapeOtherFabrics(request: DrapeRequest) {
  * drape; `signal` (the visitor left or chose something else) drops it, and stops it if it has started. Null when too busy.
  */
 export async function getDrapedGarment(request: DrapeRequest, signal: AbortSignal): Promise<string | null> {
+  // Gone already (the visitor left while the body was read): an abort listener added now never runs, so the order would
+  // count a waiting visitor for ever, never be cancelled and never be forgotten.
+  if (signal.aborted) throw signal.reason;
   if (!orders.has(keyOf(request)) && queued().filter(([, order]) => order.waiting > 0).length >= LONGEST_QUEUE) return null;
   const order = placeOrder(request);
   order.waiting++;

@@ -17,12 +17,12 @@ const boundsOf = (piece: GarmentPiece) => {
   return { width: right - left, top, bottom };
 };
 
-/** An upright shell clear of the body between two heights and at least `around` metres round. */
-function uprightShell({ surface: { positions, parts } }: Mannequin, lowY: number, highY: number, around: number, air: number): Shell {
+/** An upright shell clear of the body between two heights and at least `around` metres round; clear of the head too with `withHead` (a hood, D-58). */
+function uprightShell({ surface: { positions, parts } }: Mannequin, lowY: number, highY: number, around: number, air: number, withHead = false): Shell {
   const xs: number[] = [], zs: number[] = [];
   parts.forEach((part, v) => {
     const y = positions[v * 3 + 1];
-    if (y < lowY || y > highY || part.startsWith("arm") || part === "head") return;
+    if (y < lowY || y > highY || part.startsWith("arm") || (part === "head" && !withHead)) return;
     xs.push(Math.abs(positions[v * 3]));
     zs.push(positions[v * 3 + 2]);
   });
@@ -37,7 +37,8 @@ function uprightShell({ surface: { positions, parts } }: Mannequin, lowY: number
  * just clear of the body at its own height; a sleeve's runs down the upper arm, its front the arm's outside. A piece on a
  * higher layer gets its shell widened, so overlapping pieces start one outside the other.
  */
-export function shellsFor({ pieces }: GarmentDesign, mannequin: Mannequin): Shell[] {
+export function shellsFor({ pieces: all }: GarmentDesign, mannequin: Mannequin): Shell[] {
+  const pieces = all.filter((piece) => !piece.part);
   const trunk = pieces.filter((piece) => piece.placement.round === "trunk").map((piece) => ({ y: piece.placement.y, turn: piece.placement.turn, layer: piece.placement.layer ?? 0, ...boundsOf(piece) }));
   // Pieces side by side need room for all of them. Overlapping pieces (layers) share their side: each side (front, back)
   // needs the room of its widest piece, whatever lies over or under it.
@@ -56,7 +57,7 @@ export function shellsFor({ pieces }: GarmentDesign, mannequin: Mannequin): Shel
       const radius = trunkShell.radius + (Math.max(...trunk.map(({ layer }) => layer)) + 1) * LAYER_GAP;
       return { ...trunkShell, radius, stretch: (4 * trunkShell.straight + 2 * Math.PI * radius - APART) / width };
     }
-    if (round === "ring") return uprightShell(mannequin, y - Math.max(bottom, top + 0.02), y - top, width + APART, AIR.ring);
+    if (round === "ring") return uprightShell(mannequin, y - Math.max(bottom, top + 0.02), y - top, width + APART, AIR.ring, piece.pieceId === "hood");
     const arm = mannequin.arms.find(({ side }) => side === (round === "armLeft" ? 1 : -1))!;
     // Pieces sharing an arm (front and back halves of a sleeve cut in one with the body) lie side by side round it.
     const aroundArm = pieces.filter((other) => other.placement.round === round).reduce((sum, other) => sum + boundsOf(other).width + APART, 0);
@@ -66,7 +67,7 @@ export function shellsFor({ pieces }: GarmentDesign, mannequin: Mannequin): Shel
     return { centre: arm.joint.clone(), down, left: ahead, front: outside, radius: Math.max(arm.radii.deltoid + AIR.arm, aroundArm / (2 * Math.PI)), straight: 0 };
   });
   // A higher layer, or a piece moved out by hand (D9), starts on a wider shell.
-  return shells.map((shell, k) => {
+  const widened = shells.map((shell, k) => {
     const { layer, out, round } = pieces[k].placement;
     if (!layer && !out) return shell;
     const wider = (layer ?? 0) * LAYER_GAP + (out ?? 0);
@@ -74,4 +75,7 @@ export function shellsFor({ pieces }: GarmentDesign, mannequin: Mannequin): Shel
     const straight = round === "ring" && layer ? Math.max(0, shell.straight - (Math.PI * wider) / 2) : shell.straight;
     return { ...shell, radius: shell.radius + wider, straight };
   });
+  // A generated part is laid out from the seam it hangs from (`placeParts`): its shell only stands in, and widens no other's.
+  let k = 0;
+  return all.map((piece) => (piece.part ? widened[0] : widened[k++]));
 }

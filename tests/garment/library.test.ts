@@ -23,6 +23,13 @@ describe("the Library (A4)", () => {
     expect(libraryEntries("avatars", state, t).find((entry) => entry.isCurrent)?.id).toBe("avatar-body-female");
   });
 
+  it("offers a deel and a jacket too (P1, D-60), their cards draped until they have a shipped picture", () => {
+    const entries = libraryEntries("garments", state, getDictionary("en"));
+    for (const kind of ["deel", "jacket"]) expect(entries.find(({ id }) => id === `garment-${kind}`)?.still).toBeUndefined();
+    expect(entries.map(({ id }) => id)).toEqual(expect.arrayContaining(["garment-deel", "garment-jacket"]));
+    expect(entries.find(({ id }) => id === "garment-tee")?.still).toBe("/library/garment-tee-female.png");
+  });
+
   it("drapes garment thumbnails the same way whatever the avatar's pose or kind, so they are drawn once", () => {
     const t = getDictionary("en");
     const first = libraryEntries("garments", state, t).map((entry) => entry.thumbnail?.request);

@@ -16,11 +16,21 @@ type CameraRigProps = {
 export default function CameraRig({ view, request, frame, controls }: CameraRigProps) {
   const aspect = useThree((state) => state.size.width / state.size.height);
   const goal = useRef<ReturnType<typeof viewerCameraPose> | null>(null);
+  const get = useThree((state) => state.get);
+  const asked = useRef<string | null>(null);
 
   // The view stays put when a new garment arrives.
   useEffect(() => {
-    goal.current = viewerCameraPose(view, frame, aspect);
-  }, [view, request, frame, aspect]);
+    const pose = viewerCameraPose(view, frame, aspect);
+    // A garment made longer while the user looks at it from their own side keeps that side: only the distance and height change.
+    const ask = JSON.stringify([view, request]), isSameView = asked.current === ask;
+    asked.current = ask;
+    if (isSameView && controls.current) {
+      const away = get().camera.position.clone().sub(controls.current.target);
+      if (away.length() > 0.01) pose.position.copy(away.setLength(pose.position.distanceTo(pose.target)).add(pose.target));
+    }
+    goal.current = pose;
+  }, [view, request, frame, aspect, controls, get]);
 
   useFrame((state, delta) => {
     const destination = goal.current;

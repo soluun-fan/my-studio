@@ -2,9 +2,12 @@ import { useDictionary } from "@/lib/i18n/useDictionary";
 import { SLEEVE_STYLES } from "@/lib/pattern/sleeveStyles";
 import type { GarmentKind, StyleOptions } from "@/types/pattern";
 import PanelSection from "./PanelSection";
+import PartsTray from "./PartsTray";
 import PillGroup from "./PillGroup";
 import DeelStyleSection from "./DeelStyleSection";
 import DressStyleSection from "./DressStyleSection";
+import JacketStyleSection from "./JacketStyleSection";
+import PantsLegSection from "./PantsLegSection";
 import TeeHemSection from "./TeeHemSection";
 import TeePocketSection from "./TeePocketSection";
 
@@ -22,6 +25,7 @@ export default function CustomizePanel({ kind, style, onChange }: CustomizePanel
 
   return (
     <>
+      <PartsTray />
       <PanelSection title={t.fit}>
         <PillGroup
           value={style.fit}
@@ -34,11 +38,11 @@ export default function CustomizePanel({ kind, style, onChange }: CustomizePanel
           <PillGroup
             value={style.collar ?? "none"}
             onChange={(value) => onChange("collar", value === "none" ? undefined : value)}
-            options={(["none", "henley", "polo", "mandarin", "shirt"] as const).map((collar) => ({ value: collar, label: t.collars[collar] }))}
+            options={(["none", "henley", "polo", "mandarin", "shirt", "hood"] as const).map((collar) => ({ value: collar, label: t.collars[collar] }))}
           />
         </PanelSection>
       )}
-      {kind === "tee" && style.collar && (
+      {kind === "tee" && style.collar && style.collar !== "hood" && (
         <PanelSection title={t.closure}>
           <PillGroup
             value={style.closure ?? "buttons"}
@@ -78,6 +82,8 @@ export default function CustomizePanel({ kind, style, onChange }: CustomizePanel
       {kind === "deel" && <DeelStyleSection style={style} onChange={onChange} />}
       {kind === "tee" && <TeeHemSection style={style} onChange={onChange} />}
       {kind === "tee" && <TeePocketSection style={style} onChange={onChange} />}
+      {kind === "jacket" && <JacketStyleSection style={style} onChange={onChange} />}
+      {kind === "pants" && <PantsLegSection style={style} onChange={onChange} />}
       <PanelSection title={t.seamAllowance}>
         <PillGroup
           value={style.seamAllowance}

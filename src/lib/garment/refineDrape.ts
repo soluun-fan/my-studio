@@ -1,6 +1,5 @@
 import { DRAPE_FINE_BEND_PASSES, DRAPE_FINE_GRAIN_PASSES, DRAPE_FINE_SECONDS, DRAPE_PARTICLE_DISTANCE, DRAPE_SECONDS, DRAPE_SUBSTEP } from "@/lib/constants";
 import { stepDrape } from "@/lib/drape/stepDrape";
-import { untangleAtStart } from "@/lib/drape/untangleAtStart";
 import type { GarmentFabrics } from "@/types/drape";
 import type { FabricId, FabricPreset } from "@/types/fabric";
 import type { MannequinRequest } from "@/types/mannequin";
@@ -10,6 +9,9 @@ import { faceOutward } from "./faceOutward";
 import { fineSpacing } from "./fineSpacing";
 import { prepareFall } from "./prepareFall";
 import type { sewOnMannequin } from "./sewOnMannequin";
+
+/** A garment with generated parts rests this long (s) once cloth is held off cloth, and settles this long at most: a full cuff frees itself late, and stopping then leaves the body mid-spring. */
+const PART_REST = { after: 0.35, most: 0.9 };
 
 /**
  * The draped garment cut again finer, from where it hangs, and let settle a little longer: what CLO does when it lowers the particle
@@ -30,11 +32,12 @@ export function refineDrape(
   const form = formAt(DRAPE_SECONDS);
   state.bendPasses = bendPasses;
   state.grainPasses = DRAPE_FINE_GRAIN_PASSES;
-  // Carried over into tight folds, the finer cloth can start through itself: freed first, and held firmly from the start (D-63).
-  untangleAtStart(state);
-  while (state.elapsed < DRAPE_FINE_SECONDS) {
+  const hasParts = sewn.design.pieces.some(({ part }) => part);
+  let until: number = DRAPE_FINE_SECONDS;
+  while (state.elapsed < until) {
     beat?.();
     stepDrape(state, form, DRAPE_SUBSTEP);
+    if (hasParts && !state.contact.isFirm) until = Math.min(PART_REST.most, Math.max(until, state.elapsed + PART_REST.after));
   }
   return { cut, state, mesh, form };
 }

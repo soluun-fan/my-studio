@@ -52,7 +52,7 @@ export const studioText = {
     fit: { slim: "Slim", regular: "Relaxed", oversized: "Oversized" },
     neck: { crew: "crew-neck", vneck: "V-neck", scoop: "scoop-neck", square: "square-neck", boat: "boat-neck", offShoulder: "off-shoulder" },
     garment: { short: "tee", long: "long-sleeve tee" },
-    kind: { dress: "dress", skirt: "skirt", pants: "trousers", deel: "deel" },
+    kind: { dress: "dress", skirt: "skirt", pants: "trousers", deel: "deel", jacket: "jacket" },
   },
   tags: { fit: "Fit", neckline: "Neckline", sleeve: "Sleeve", length: "Length", knit: "Knit jersey" },
   canvas: {
@@ -71,7 +71,7 @@ export const studioText = {
   },
   viewer: {
     stageLabel: "3D preview",
-    hint: "Click a piece to select it. Drag to rotate.",
+    hint: "Click a piece to select it. Drag the garment to shape it, beside it to rotate.",
     selected: "Selected:",
     wornUnder: "Underneath", wornNothing: "Nothing",
     liveRefining: "Live preview. The finer drape replaces it when ready.", liveFree: "Free mode: draped in this browser. Fine drape asks the server for a finer one.", liveStarting: "Laying out the pieces…", liveSewing: "The threads are pulling the pieces together", liveHint: "Simulating. Drag to rotate.",

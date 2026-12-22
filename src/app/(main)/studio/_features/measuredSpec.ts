@@ -1,9 +1,9 @@
 import { figureLadder } from "@/lib/mannequin/figureLadder";
+import { withWholeLength } from "@/lib/parts/withWholeLength";
 import { garmentKind } from "@/lib/pattern/garmentKind";
 import { hemLengthCm } from "@/lib/pattern/hemLengthCm";
-import { KIND_MEASUREMENT_FIELDS } from "@/lib/pattern/kindMeasurementFields";
 import { sleeveLengthCm } from "@/lib/pattern/sleeveLengthCm";
-import type { GarmentSpec, MeasurementKey, StyleOptions } from "@/types/pattern";
+import type { GarmentSpec, StyleOptions } from "@/types/pattern";
 import type { HemPosition } from "@/types/photo";
 
 /**
@@ -14,20 +14,16 @@ import type { HemPosition } from "@/types/photo";
 export function measuredSpec(spec: GarmentSpec, hem: HemPosition | null, sleeveAt: number | null, top: HemPosition | null = null): GarmentSpec {
   if (!hem && sleeveAt === null) return spec;
   const kind = garmentKind(spec);
-  const fields = KIND_MEASUREMENT_FIELDS[kind];
-  const fit = (key: MeasurementKey, cm: number) => {
-    const range = fields.find((field) => field.key === key);
-    return range ? { [key]: Math.min(range.max, Math.max(range.min, Math.round(cm * 2) / 2)) } : {};
-  };
   try {
     const ladder = figureLadder(spec.measurements, "female");
-    const length = hem ? fit("length", hemLengthCm(kind, hem, ladder, top)) : {};
-    const sleeve = sleeveAt === null ? {} : fit("sleeve", sleeveLengthCm(sleeveAt, ladder));
+    // What the photo shows is the whole garment, a hem ruffle or a bell cuff included.
+    const hemmed = hem ? withWholeLength(spec, "length", hemLengthCm(kind, hem, ladder, top)) : spec;
+    const measured = sleeveAt === null ? hemmed : withWholeLength(hemmed, "sleeve", sleeveLengthCm(sleeveAt, ladder));
     const { dressSleeve } = spec.style;
     // Past the elbow is a long sleeve, as a three-quarter one read by name is. A dress opened sleeveless stays so.
     const isSleevedDress = kind === "dress" && sleeveAt !== null && dressSleeve !== undefined && dressSleeve !== "none";
-    const style: StyleOptions = isSleevedDress ? { ...spec.style, dressSleeve: sleeveAt > 1 ? "long" : "short" } : spec.style;
-    return { ...spec, style, measurements: { ...spec.measurements, ...length, ...sleeve } };
+    const style: StyleOptions = isSleevedDress ? { ...measured.style, dressSleeve: sleeveAt > 1 ? "long" : "short" } : measured.style;
+    return { ...measured, style };
   } catch {
     return spec;
   }

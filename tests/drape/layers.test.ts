@@ -72,7 +72,7 @@ describe("layers (plan D3)", () => {
   });
 
   it("gives particles their piece's layer and thickness, the higher and thicker on a shared seam point", () => {
-    const design = { pieces: [{ pieceId: "front" }, { pieceId: "sleeve" }, { pieceId: "free-1" }] } as Parameters<typeof pieceContactSlots>[0];
+    const design = { pieces: [{ pieceId: "front", placement: {} }, { pieceId: "sleeve", placement: {} }, { pieceId: "free-1", placement: {} }] } as Parameters<typeof pieceContactSlots>[0];
     const cut = { sewnCount: 6, panels: [{ particleOf: [0, 1, 2] }, { particleOf: [2, 3] }, { particleOf: [4, 5] }] } as unknown as Parameters<typeof pieceContactSlots>[1];
     expect(pieceContactSlots(design, cut)).toBeUndefined();
     expect(pieceContactSlots(design, cut, { front: { layer: 0, thicknessMm: 0 } })).toBeUndefined();

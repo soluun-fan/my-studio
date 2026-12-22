@@ -32,13 +32,15 @@ function hangsFromLow(uv: number[], count: number, first: number, positions: Flo
 /**
  * Where an edited pattern's cloth starts: each point of a new piece is put where the same place of the old piece hangs (`places`), found in
  * the old piece's triangle round it, or carried on from the nearest one. The cloth then settles to its new size from there, the way a
- * pattern edit shows on the avatar at once instead of the garment being sewn again. Null when the pieces are not the same ones.
+ * pattern edit shows on the avatar at once instead of the garment being sewn again. Pieces taken off are simply left out. Null when a
+ * piece is new: it hangs nowhere yet.
  */
 export function carryCloth({ parts: old, positions }: CarriedCloth, parts: LivePart[], looseCount: number): Float64Array | null {
-  if (old.length !== parts.length || parts.some((part, k) => part.key !== old[k].key)) return null;
+  const before = parts.map(({ key }) => old.find((was) => was.key === key));
+  if (before.some((was) => !was)) return null;
   const loose = new Float64Array(looseCount * 3);
   parts.forEach((part, k) => {
-    const was = old[k], fromLow = hangsFromLow(was.uv, was.count, was.first, positions);
+    const was = before[k]!, fromLow = hangsFromLow(was.uv, was.count, was.first, positions);
     const from = places(was.uv, was.count, fromLow), to = places(part.uv, part.count, fromLow);
     for (let v = 0; v < part.count; v++) {
       const u = to[v * 2], w = to[v * 2 + 1];

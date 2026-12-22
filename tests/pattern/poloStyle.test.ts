@@ -16,7 +16,7 @@ import type { GarmentSpec } from "@/types/pattern";
 const seen = <Value>(value: Value) => ({ value, confidence: "high" as const, source: "detected" as const });
 const READING: TeePhotoReading = {
   garment: "tee", fit: seen("regular"), neckline: seen("crew"), skirtShape: seen("straight"), sleeveStyle: seen("setIn"), sleeve: seen("short"), bodyLength: seen("regular"),
-  collar: seen("none"), deelCollar: seen("stand"), deelSleeveEnd: seen("plain"), deelOpening: seen("right"), lengthClass: seen("medium"), fabric: seen("jersey"), hemShape: seen("straight"), beltWidth: seen("narrow"), sideSlits: seen("none"), clothKind: seen("knit"), clothWeight: seen("medium"), clothDrape: seen("soft"), clothSheen: seen("matt"), clothStretch: seen("some"), clothSurface: seen("smooth"),
+  collar: seen("none"), deelCollar: seen("stand"), deelSleeveEnd: seen("plain"), deelOpening: seen("right"), lengthClass: seen("medium"), fabric: seen("jersey"), hemShape: seen("straight"), beltWidth: seen("narrow"), sideSlits: seen("none"), legShape: seen("straight"), clothKind: seen("knit"), clothWeight: seen("medium"), clothDrape: seen("soft"), clothSheen: seen("matt"), clothStretch: seen("some"), clothSurface: seen("smooth"),
   print: seen("plain"), garmentBox: { left: 200, top: 150, right: 800, bottom: 950 }, details: ["collar"],
 };
 const POLO: GarmentSpec = { ...DEFAULT_SPEC, style: { ...DEFAULT_SPEC.style, collar: "polo" } };
@@ -50,7 +50,7 @@ describe("the polo in the studio", () => {
     expect(readingToSpec({ ...READING, collar: seen("polo"), details: ["zip"] }, DEFAULT_SPEC).style).toMatchObject({ collar: "polo", closure: "zip" });
     expect(readingToSpec(READING, { ...POLO, style: { ...POLO.style, closure: "zip" } }).style.closure).toBeUndefined();
     expect(readingToSpec({ ...READING, details: [] }, POLO).style.collar).toBeUndefined();
-    expect(undraftedDetailsOf("tee", ["collar", "hood"])).toEqual(["hood"]);
+    expect(undraftedDetailsOf("tee", ["collar", "hood", "pleats"])).toEqual(["pleats"]);
     expect(undraftedDetailsOf("dress", ["collar"])).toEqual(["collar"]);
   });
 
