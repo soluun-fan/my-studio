@@ -8,12 +8,13 @@ import { pointsToPath } from "./pointsToPath";
 
 /**
  * Adds the seam line, the cut line and bounds. Each edge's allowance is the garment's (`allowance`; hems 2.5 cm, fold edges
- * none) unless `edges` sets its own width and the style of the corner at its end (plan B6); fold edges never get one.
+ * none; or the book's, `bookAllowances`) unless `edges` sets its own width and the style of the corner at its end (plan B6); fold edges never get one.
  * Hem corners are turned back by default (D-47).
  */
 export function finishPiece(draft: PieceDraft, allowance: number, edges?: PieceAllowances): PatternPiece {
   const { points, edgeKinds, segmentOf } = flattenOutline(draft.start, draft.outline);
-  const offsets = edgeKinds.map((kind, i) => (kind === "fold" ? 0 : edges?.[segmentOf[i]]?.width ?? (kind === "hem" ? HEM_ALLOWANCE : allowance)));
+  const book = (i: number) => { const name = draft.outline[segmentOf[i]]?.edge; return name === undefined ? undefined : draft.bookAllowances?.[name]; };
+  const offsets = edgeKinds.map((kind, i) => (kind === "fold" ? 0 : edges?.[segmentOf[i]]?.width ?? book(i) ?? (kind === "hem" ? HEM_ALLOWANCE : allowance)));
   // A corner style belongs where a segment ends: at a polygon point where the segment changes. Where a hem meets a seam it is
   // turned back unless set by hand (D-47), so the turned-up hem lies on the seam allowance; other corners are mitred.
   const corners = points.map((_, i): CornerStyle => {

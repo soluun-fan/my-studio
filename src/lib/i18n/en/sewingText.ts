@@ -1,3 +1,4 @@
+import { blazerStepsText } from "./blazerStepsText";
 import { jacketStepsText } from "./jacketStepsText";
 import { partText } from "./partText";
 import { kindStepsText } from "./kindStepsText";
@@ -125,6 +126,7 @@ export const sewingText = {
     hem: { title: "Hem the dress", detail: "Press up the 2.5 cm hem and twin-needle. Steam lightly so it does not ripple." },
   },
   jacketSteps: jacketStepsText,
+  blazerSteps: blazerStepsText,
   kindSteps: kindStepsText,
   parts: partText,
 };

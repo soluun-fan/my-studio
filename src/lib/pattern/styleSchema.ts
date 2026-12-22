@@ -25,4 +25,5 @@ export const styleSchema = z.object({
   hasCuffs: z.boolean().optional(),
   backZip: z.boolean().optional(),
   legShape: z.enum(["straight", "wide", "tapered"]).optional(),
+  jacketCut: z.enum(["casual", "blazer"]).optional(),
 }) satisfies z.ZodType<StyleOptions>;
