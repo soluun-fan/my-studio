@@ -5,6 +5,7 @@ import { PHOTO_PRINTS } from "@/lib/cloth/photoPrints";
 import { SLEEVE_STYLES } from "@/lib/pattern/sleeveStyles";
 import { UNDRAFTED_DETAILS } from "../undraftedDetails";
 import { addedPartsReadingSchema } from "./addedPartsReadingSchema";
+import { decorationsReadingSchema } from "./decorationsReadingSchema";
 import { readingField } from "./readingField";
 import type { PlacedMotif } from "@/types/prints";
 
@@ -68,4 +69,6 @@ export const teePhotoReadingSchema = z.object({
   details: z.array(z.enum(UNDRAFTED_DETAILS)).max(6),
   /** Ruffles, tiers, bands and patches sewn on, which Uran generates (`withReadParts`). */
   parts: addedPartsReadingSchema,
+  /** Decorations placed on the garment and their boxes (D-82); a reader that leaves them out saw none. */
+  decorations: decorationsReadingSchema.catch(undefined),
 });

@@ -7,7 +7,7 @@ import { STUDIO_CROPS_KEY } from "./studioCropsKey";
  */
 export function keepStudioCrops(crops: PhotoCrops): void {
   try {
-    if (crops.tile || crops.badge) sessionStorage.setItem(STUDIO_CROPS_KEY, JSON.stringify(crops));
+    if (crops.tile || crops.badge || crops.decorations?.length) sessionStorage.setItem(STUDIO_CROPS_KEY, JSON.stringify(crops));
     else sessionStorage.removeItem(STUDIO_CROPS_KEY);
   } catch {
     // Storage full or blocked.

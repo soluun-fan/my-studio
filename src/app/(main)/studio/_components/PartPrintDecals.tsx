@@ -15,7 +15,7 @@ import GraphicDecal from "./GraphicDecal";
 import PieceGraphics from "./PieceGraphics";
 import PrintRepeatDecal from "./PrintRepeatDecal";
 
-type PartPrintDecalsProps = { geometry: BufferGeometry; pieceId: ClothPieceId; finish?: "fabric" | "band" };
+type PartPrintDecalsProps = { geometry: BufferGeometry; pieceId: ClothPieceId; finish?: "fabric" | "band"; partKey?: string };
 
 /** Pieces that carry no hem border: their hem is a sleeve's or band's end, not the garment's. */
 const NO_BORDER = /sleeve|collar|band|cuff|pocket|placket|hood|sash|strap|tie/i;
@@ -30,7 +30,7 @@ const BANDED_SLEEVE = /^(?!deel).*sleeve/i;
  * The border of хээ along a piece's hem and the motif placed on its centre line (D-72), on the cloth in 3D, draped or live: found
  * from the piece's texture layout (its flat cut shape), so they stay where the pattern puts them however the cloth hangs.
  */
-export default function PartPrintDecals({ geometry, pieceId, finish }: PartPrintDecalsProps) {
+export default function PartPrintDecals({ geometry, pieceId, finish, partKey }: PartPrintDecalsProps) {
   const look = useContext(ClothLookContext);
   const box = useMemo(() => partUvBox(geometry), [geometry]);
   const shift = usePartPrintShift(pieceId);
@@ -41,7 +41,7 @@ export default function PartPrintDecals({ geometry, pieceId, finish }: PartPrint
   const photoTile = dye.print === "photo" ? plan?.photoTile : undefined;
   const overlay = !isOverlayPrint(dye.print) ? null : photoTile ? { src: photoTile.src, tileMm: photoTile.widthCm * 10 }
     : dye.print === "photo" ? null : { src: printPictureUrl({ overlay: dye }), tileMm: PRINT_REPEATS[dye.print].u };
-  const graphics = <PieceGraphics geometry={geometry} pieceId={pieceId} finish={finish} />;
+  const graphics = <PieceGraphics geometry={geometry} pieceId={pieceId} finish={finish} partKey={partKey} />;
   const repeat = overlay && <PrintRepeatDecal geometry={geometry} src={overlay.src} tileMm={overlay.tileMm} shift={shift} />;
   if (!plan) return <>{repeat}{graphics}</>;
   const { border, motif, sleeveBands, badge } = plan;

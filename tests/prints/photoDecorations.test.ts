@@ -1,0 +1,69 @@
+import { describe, expect, it, vi } from "vitest";
+import { DEFAULT_SPEC } from "@/lib/constants";
+import { graphicsSchema } from "@/lib/graphics/graphicsSchema";
+import { applyGarmentKind } from "@/lib/pattern/applyGarmentKind";
+import { draftPattern } from "@/lib/pattern/draftPattern";
+import { decorationGraphic } from "@/lib/prints/decorationGraphic";
+import { withPhotoDecorations } from "@/lib/prints/withPhotoDecorations";
+import type { GarmentKind } from "@/types/pattern";
+import type { DecorationSpot, PhotoDecoration } from "@/types/photoDecoration";
+
+vi.mock("server-only", () => ({}));
+
+const PNG = `data:image/png;base64,${"iVBO".repeat(50)}`;
+const chest = (side: 1 | -1): DecorationSpot => ({ region: "front", side: side > 0 ? "left" : "right", acrossCm: side * 9, downShare: 0.25, downCm: 0, widthCm: 7, aspect: 1 });
+const sleeve: DecorationSpot = { region: "sleeve", side: "left", acrossCm: 0, downShare: 0, downCm: 10, widthCm: 5, aspect: 0.8 };
+const decoration = (spot: DecorationSpot, src = PNG): PhotoDecoration => ({ kind: "applique", spot, src });
+const patternOf = (kind: GarmentKind) => draftPattern(applyGarmentKind(DEFAULT_SPEC, kind));
+
+describe("decorations from a photo, placed on the pattern pieces (D-82)", () => {
+  it("a tee's chest decoration lies on the front cut on the fold, the wearer's left towards its body and the right past its fold", () => {
+    const pattern = patternOf("tee"), front = pattern.pieces.find(({ id }) => id === "front")!;
+    const left = decorationGraphic(pattern, decoration(chest(1)), "A")!, right = decorationGraphic(pattern, decoration(chest(-1)), "A")!;
+    expect(left.piece).toBe("front");
+    expect(left.x).toBeCloseTo(9, 5);
+    expect(right.x).toBeCloseTo(-9, 5);
+    expect(left.side).toBeUndefined();
+    expect(left.y).toBeCloseTo(front.bounds.minY + 0.25 * (front.bounds.maxY - front.bounds.minY), 5);
+    expect(left.width).toBe(7);
+    expect(left.decoration).toEqual({ kind: "applique" });
+  });
+
+  it("a sleeve's lies on the sleeve's front half, as far below the cap as down the arm, on the wearer's side only", () => {
+    const pattern = patternOf("tee"), piece = pattern.pieces.find(({ id }) => id === "sleeve")!;
+    const placed = decorationGraphic(pattern, decoration(sleeve), "A")!;
+    expect(placed.piece).toBe("sleeve");
+    expect(placed.side).toBe("left");
+    expect(placed.x).toBeGreaterThan((piece.bounds.minX + piece.bounds.maxX) / 2);
+    expect(placed.y).toBeGreaterThan(piece.bounds.minY);
+    expect(placed.y).toBeLessThanOrEqual(piece.bounds.maxY - (5 * 0.8) / 2 + 1e-9);
+  });
+
+  it("a jacket's front is one of a pair: the wearer's side is kept and the decoration lies off its centre front", () => {
+    const pattern = patternOf("jacket"), front = pattern.pieces.find(({ id }) => id === "front")!;
+    const right = decorationGraphic(pattern, decoration(chest(-1)), "A")!;
+    expect(right.piece).toBe("front");
+    expect(right.side).toBe("right");
+    expect(right.x).toBeCloseTo(front.bounds.minX + 9, 5);
+  });
+
+  it("a skirt's goes on its front; a sleeveless dress has no sleeve for one; a deel takes none yet", () => {
+    expect(decorationGraphic(patternOf("skirt"), decoration(chest(1)), "A")?.piece).toBe("skirtFront");
+    expect(decorationGraphic(patternOf("dress"), decoration(sleeve), "A")).toBeNull();
+    expect(decorationGraphic(patternOf("deel"), decoration(chest(1)), "A")).toBeNull();
+  });
+
+  it("joins the design's graphics with fresh ids, never twice, at most six, and is kept by the saved design's check", () => {
+    const spec = applyGarmentKind(DEFAULT_SPEC, "tee"), pattern = draftPattern(spec);
+    const once = withPhotoDecorations(spec, pattern, [decoration(chest(1)), decoration(sleeve, `${PNG}A`)], (kind) => `${kind}!`);
+    expect(once.graphics?.map(({ id }) => id)).toEqual(["graphic-1", "graphic-2"]);
+    expect(once.graphics?.[0].name).toBe("applique!");
+    expect(withPhotoDecorations(once, pattern, [decoration(chest(1))], String)).toBe(once);
+    const many = withPhotoDecorations(spec, pattern, Array.from({ length: 9 }, (_, k) => decoration(chest(1), `${PNG}${"A".repeat(k)}`)), String);
+    expect(many.graphics).toHaveLength(6);
+    const saved = graphicsSchema.parse(JSON.parse(JSON.stringify(once.graphics)));
+    expect(saved[1].side).toBe("left");
+    expect(saved[0].decoration).toEqual({ kind: "applique" });
+    expect(withPhotoDecorations(applyGarmentKind(DEFAULT_SPEC, "deel"), patternOf("deel"), [decoration(chest(1))], String).graphics).toBeUndefined();
+  });
+});

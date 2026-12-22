@@ -37,7 +37,7 @@ export default function LivePartMesh({ link, part, fabric, textures, textureScal
         {isTightnessShown ? <TightnessMaterial /> : <ClothMaterial fabric={fabric} textures={textures} textureScale={textureScale} isBand={part.finish === "band"} printShift={printShift} folds={plied} />}
       </mesh>
       {!isTightnessShown && folds && <SashFinish geometry={geometry} folds={folds} fabric={fabric} textures={textures} textureScale={textureScale} />}
-      {!isTightnessShown && <PartPrintDecals geometry={geometry} pieceId={part.pieceId} finish={part.finish} />}
+      {!isTightnessShown && <PartPrintDecals geometry={geometry} pieceId={part.pieceId} finish={part.finish} partKey={part.key} />}
       {!isTightnessShown && part.pieceId === "deelSleeve" && <DeelCuffFlap geometry={geometry} fabric={fabric} textures={textures} textureScale={textureScale} />}
       {!isTightnessShown && <TrimEdgeDecal geometry={geometry} pieceId={part.pieceId} />}
       {!isTightnessShown && part.pieceId === "deelOuterFront" && <DeelKnots geometry={geometry} isGlossy={fabric.weave === "satin" || fabric.weave === "silk"} />}

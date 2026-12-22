@@ -68,6 +68,7 @@ export type PhotoReview = { items: PhotoReviewItem[]; quality: QualityReason | n
   /** What was put on below the top (coverage audit item 1). */ lower?: import("./photoLower").LowerKind;
   /** The sewn-on parts made from the photo, and how sure the reader was of each. */ parts?: { id: AddedPartId; confidence: PhotoReviewItem["confidence"] }[];
   /** Parts the photo showed that this garment has no place for. */ leftOut?: (typeof ADDED_PART_VALUES.name)[number][];
+  /** The wearer's joints and the garment's top and hem, so a decoration boxed on the photo is found on the garment (D-82). */ body?: import("./photoDecoration").DecorationFrame;
 };
 
 /** Pixel columns a hem is followed in (x0–x1, from row `top` down). */

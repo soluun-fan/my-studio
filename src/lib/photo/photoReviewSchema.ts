@@ -2,6 +2,7 @@ import { z } from "zod";
 import { ADDED_PART_VALUES } from "@/lib/ai/addedPartValues";
 import { ADDED_PART_LIMITS } from "@/lib/pattern/addedPartLimits";
 import type { PhotoReview } from "@/types/photo";
+import { decorationFrameSchema } from "./decorationFrameSchema";
 
 const share = z.number().min(-0.5).max(1.5);
 
@@ -24,4 +25,5 @@ export const photoReviewSchema: z.ZodType<PhotoReview> = z.object({
   parts: z.array(z.object({ id: z.templateLiteral(["part-", z.number().int().positive()]), confidence: z.enum(ADDED_PART_VALUES.confidence) })).max(ADDED_PART_LIMITS.most).optional(),
   lower: z.enum(["trousers", "jeans", "skirt", "shorts"]).optional(),
   leftOut: z.array(z.enum(ADDED_PART_VALUES.name)).max(8).optional(),
+  body: decorationFrameSchema.optional().catch(undefined),
 });
