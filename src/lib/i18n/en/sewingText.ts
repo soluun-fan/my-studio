@@ -1,4 +1,5 @@
 import { blazerStepsText } from "./blazerStepsText";
+import { deelStepsText } from "./deelStepsText";
 import { jacketStepsText } from "./jacketStepsText";
 import { partText } from "./partText";
 import { kindStepsText } from "./kindStepsText";
@@ -130,6 +131,7 @@ export const sewingText = {
   },
   jacketSteps: jacketStepsText,
   blazerSteps: blazerStepsText,
+  deelSteps: deelStepsText,
   kindSteps: kindStepsText,
   skirtShapeSteps: skirtShapeStepsText,
   parts: partText,
