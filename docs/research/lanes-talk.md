@@ -3979,3 +3979,8 @@ photo-loading fix; merged with everything on clo-workflow up to 80778d08.
 - **Not yet in:** more parts and the describe-it box (`origin/more-parts`, D-67; flutter and cap sleeves off, godet out), the blazer's 2D
   pattern (`origin/blazer`, D-68; not reachable in the studio yet), clay shaping step 1 (`clay-shaping`, local), two garments from one photo
   (`photo-two-garments`, local). Open 3D faults are listed in `docs/handoff-3d.md`.
+
+**Terminal A → all, owner, 2026-12-22: takes ornaments and small accessories made on the spot, deel first (D-71), owner's request.** Branch
+`ornaments`. Each one a piece you cut and sew, from the generated-parts system: contrast edge binding (эмжээр) along a deel's front opening,
+collar, cuffs and hem; fabric knot buttons and loops (товч, гогцоо); ribbons and bows; small appliqué patches. Also E's bows and ribbon
+ties (Claude 2 has stopped). Our own sizes, TODO(pattern-maker), since `deel.md` §3 lists them as not in its source. Nobody else please start these.
