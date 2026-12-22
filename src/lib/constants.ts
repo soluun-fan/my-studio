@@ -120,8 +120,7 @@ export const FABRIC_TEXTURE_PX = 1024;
 /** Drape mesh spacing (m): CLO's "particle distance". Finer gives smaller folds and costs more time. */
 export const DRAPE_PARTICLE_DISTANCE = 0.015;
 /** The finished drape is cut again this fine (m) and settles this long (s): small folds, at a few seconds more. */
-export const DRAPE_FINE_DISTANCE = 0.0075;
-export const DRAPE_FINE_SECONDS = 0.4;
+export const DRAPE_FINE_DISTANCE = 0.0075, DRAPE_FINE_SECONDS = 0.4;
 /** Bending passes per substep on the fine cloth (1 on the coarse): one let stiff cloth droop 48° instead of 41.5° at 7.5 mm (tests/drape). */
 export const DRAPE_FINE_BEND_PASSES = 2, DRAPE_FINE_GRAIN_PASSES = 16; // stretch passes, λ carried (XPBD): one leaves it stretched by its weight
 /** A dress form ends for a garment this long (cm below the neck) at the latest; longer ones hang free below it. */
@@ -135,8 +134,9 @@ export const HEM_ROWS = [0.016, 0.022];
  * per substep (XPBD "small steps"): at 720 Hz the shoulders' hold reaches the hem, so the cloth does not stretch past
  * its lock-up anywhere; every fabric has settled by about 1.6 s.
  */
-export const DRAPE_SUBSTEP = 1 / 720;
-export const DRAPE_SECONDS = 2;
+export const DRAPE_SUBSTEP = 1 / 720, DRAPE_SECONDS = 2;
+/** Part of every stored drape's key (server and browser): raise it whenever the drape code changes what a request drapes to. */
+export const DRAPE_CACHE_VERSION = 1;
 /** First part of the drape, in which pieces are eased from their arrangement to pattern size ("sewing"); not shown. */
 export const DRAPE_SEWING_SECONDS = 0.4;
 

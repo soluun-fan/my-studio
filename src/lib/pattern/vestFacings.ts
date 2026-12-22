@@ -7,7 +7,7 @@ const FRONT_CM = 5;
 const ARMHOLE_CM = 4;
 
 /**
- * The хантааз's facings (өнгөлгөө, D-75), cut from the main pieces' own edges, so each matches the edge it is sewn to:
+ * The хантааз's facings (өнгөлгөө, D-76), cut from the main pieces' own edges, so each matches the edge it is sewn to:
  * - the back neck, on the fold,
  * - the outer front's neck and энгэр, from the left neck point round the corner to the right side seam,
  * - the inner front's neck and centre front, down to the hem,

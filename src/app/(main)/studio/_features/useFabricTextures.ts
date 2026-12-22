@@ -16,7 +16,7 @@ export function useFabricTextures(weave: FabricWeave, { hex, print, printHex }: 
   useEffect(() => {
     let isCurrent = true;
     const drawn = async (): Promise<FabricTextures> => {
-      // A fabric made from pictures (D-76) shows them; drawn as its weave if they cannot be loaded.
+      // A fabric made from pictures (D-77) shows them; drawn as its weave if they cannot be loaded.
       const pictured = await imageFabricTextures(fabric, weave, { hex, print, printHex }).catch(() => null);
       if (pictured) return pictured;
       const { color, height, roughness } = await requestFabric(weave, { hex, print, printHex });

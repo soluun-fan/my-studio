@@ -18,7 +18,7 @@ export function useScaledTextures(textures: FabricTextures, scale: number, shift
       const one = texture.clone();
       one.repeat.copy(texture.repeat).divideScalar(scale);
       // The texture's rows run up the cloth (it is flipped on upload), so a print moved down the piece moves the other way in t.
-      // A picture's tile is not square (D-76): its own repeat (tiles per metre) gives the shift.
+      // A picture's tile is not square (D-77): its own repeat (tiles per metre) gives the shift.
       if (textures.normal) one.offset.set((dx * one.repeat.x) / 1000, (-dy * one.repeat.y) / 1000);
       else one.offset.set(dx / tile, -dy / tile);
       return one;

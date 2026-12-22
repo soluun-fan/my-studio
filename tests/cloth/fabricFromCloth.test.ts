@@ -15,7 +15,7 @@ const read = <Value>(value: Value, confidence: Sure = "high") => ({ value, confi
 const FIELDS = Object.keys(CLOTH_VALUES) as ClothField[];
 /**
  * Fabrics no photo tells apart from an everyday one (a double knit from a single, same weight, stretch and face): the everyday one is
- * picked. The хантааз brocade is satin's lookalike on purpose (D-76): only a vest wears it, never a photo's cloth reading.
+ * picked. The хантааз brocade is satin's lookalike on purpose (D-77): only a vest wears it, never a photo's cloth reading.
  */
 const LOOKALIKES: Partial<Record<FabricId, FabricId>> = { interlock: "jersey", brocade: "satin" };
 

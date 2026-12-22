@@ -10,7 +10,7 @@ import type { ProjectFile } from "./projectFileSchema";
 
 type LibraryTargets = {
   setKind: (kind: GarmentKind) => void; applyPreset: (spec: GarmentSpec) => void;
-  /** Puts the garment in its own cloth (the хантааз's brocade, D-76). */
+  /** Puts the garment in its own cloth (the хантааз's brocade, D-77). */
   wear: (fabric: FabricId, dye: FabricDye) => void;
   changeMannequin: (change: Partial<MannequinSettings>) => void;
   recent: ProjectFile[]; openRecent: (project: ProjectFile) => void;

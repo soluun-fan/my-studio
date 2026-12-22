@@ -3,7 +3,7 @@ import type { VestShape } from "@/types/vest";
 import { vestHalf } from "./vestHalf";
 
 /**
- * The хантааз's back (D-75): half of it, cut once on the fold at centre back. Its side seams are notched where the outer front's
+ * The хантааз's back (D-76): half of it, cut once on the fold at centre back. Its side seams are notched where the outer front's
  * flap ends on the wearer's right, so both sides are sewn alike from the notch.
  */
 export function draftVestBack(shape: VestShape): PieceDraft {

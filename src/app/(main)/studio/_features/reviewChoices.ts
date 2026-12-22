@@ -11,6 +11,8 @@ const SKIRTS = ["straight", "flared", "gathered"] as const satisfies readonly Dr
 const DRESS_SLEEVES = ["none", "short", "long"] as const satisfies readonly DressSleeve[];
 const PRINTS = ["plain", "stripes", "pinstripe", "gingham", "tartan", "dots"] as const satisfies readonly FabricPrint[];
 const TEE_NECKS = ["crew", "vneck"] as const satisfies readonly Neckline[];
+/** A deel's edging and its knot buttons (the drafted set, or none). */
+const TRIMS = ["none", "contrast"] as const, KNOTS = ["knots", "none"] as const;
 const DRESS_NECKS = ["crew", "vneck", "scoop", "square", "boat", "offShoulder"] as const satisfies readonly Neckline[];
 
 /**
@@ -19,6 +21,7 @@ const DRESS_NECKS = ["crew", "vneck", "scoop", "square", "boat", "offShoulder"] 
  */
 export function reviewChoices(field: ReviewField, kind: GarmentKind, current: string | number): readonly string[] | null {
   const choices = field === "fit" ? FITS : field === "skirt" ? SKIRTS : field === "print" ? PRINTS : field === "fabric" ? FEELS : field === "belt" ? SASH_CHOICES
+    : field === "trim" ? TRIMS : field === "buttons" ? KNOTS
     : field === "sleeve" && kind === "dress" ? DRESS_SLEEVES
     : field === "neckline" ? (kind === "dress" ? DRESS_NECKS : TEE_NECKS) : null;
   if (!choices || typeof current !== "string") return choices;

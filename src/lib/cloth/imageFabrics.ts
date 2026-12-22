@@ -1,6 +1,6 @@
 import type { FabricId } from "@/types/fabric";
 
-/** A fabric drawn from pictures (D-76): its maps under /public, one tile's size on the cloth (mm), the picture's ground colour. */
+/** A fabric drawn from pictures (D-77): its maps under /public, one tile's size on the cloth (mm), the picture's ground colour. */
 export type ImageFabric = { folder: string; widthMm: number; heightMm: number; groundHex: string; normalScale: number };
 
 /**

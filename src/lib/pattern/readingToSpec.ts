@@ -72,7 +72,7 @@ export function readingToSpec(reading: TeePhotoReading, spec: GarmentSpec): Garm
   if (kind === "jacket") return jacketFromReading(reading, spec);
 
   if (kind !== "tee") {
-    // A хантааз on a hanger has no body to measure its length against: a guessed length keeps its usual one (D-75).
+    // A хантааз on a hanger has no body to measure its length against: a guessed length keeps its usual one (D-76).
     const isGuessedVest = kind === "vest" && reading.lengthClass.source === "guessed";
     const length = isGuessedVest ? KIND_DEFAULT_LENGTH_CM.vest : KIND_PHOTO_LENGTHS_CM[kind][reading.lengthClass.value];
     return {

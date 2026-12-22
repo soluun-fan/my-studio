@@ -55,7 +55,7 @@ describe("the sleeve end turned into centimetres on the wearer's arm", () => {
     expect(sleeveLengthCm(0, ladder)).toBe(0);
     expect(sleeveLengthCm(1, ladder)).toBeCloseTo(ladder.arm.upper * 100, 5);
     // Reaching the wrist, the sleeve may go on over the hand: the studio's long sleeve.
-    expect(sleeveLengthCm(2, ladder)).toBe(Math.max(58, (ladder.arm.upper + ladder.arm.fore) * 100));
+    expect(sleeveLengthCm(2, ladder)).toBe(Math.max(50, (ladder.arm.upper + ladder.arm.fore) * 100));
     const lengths = [0.2, 0.6, 1, 1.4, 1.8, 2].map((along) => sleeveLengthCm(along, ladder));
     expect(lengths).toEqual([...lengths].sort((a, b) => a - b));
     expect(ladder.arm.upper).toBeGreaterThan(0.2);

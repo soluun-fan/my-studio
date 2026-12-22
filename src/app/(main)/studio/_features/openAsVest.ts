@@ -3,7 +3,7 @@ import { applyGarmentKind } from "@/lib/pattern/applyGarmentKind";
 import type { photoChoice } from "./photoChoice";
 
 /**
- * The photo's garment opened as a хантааз in one click (D-75), in the хантааз's own cloth (D-76) and the colour already chosen:
+ * The photo's garment opened as a хантааз in one click (D-76), in the хантааз's own cloth (D-77) and the colour already chosen:
  * the brocade, plain.
  */
 export function openAsVest({ setSpec, setMaterial, changeDye }: Parameters<typeof photoChoice>[0]) {

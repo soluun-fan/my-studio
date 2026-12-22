@@ -52,6 +52,15 @@ export const PHOTO_PARTS: PhotoPart[] = [
     { value: "medium", look: "about a third of the head's height" },
     { value: "wide", look: "half the head's height or more: a broad sash, corset belt, obi or a deel's wound sash" },
   ] },
+  { field: "trimColour", about: "Deels and dresses: the narrow edging or piping along the collar, the front opening, the hem or the sleeve ends.", otherwise: "none", choices: [
+    { value: "none", look: "no edging, or edging in the garment's own colour" },
+    { value: "contrast", look: "edging or piping in another colour, as a thin line following those edges" },
+  ] },
+  { field: "knotButtons", about: "Deels only: knotted cord buttons with their loops, at the collar, the chest and down the side.", otherwise: "none", choices: [
+    { value: "none", look: "none visible" },
+    { value: "few", look: "one to three" },
+    { value: "several", look: "four or more" },
+  ] },
   { field: "hemShape", about: "Tees only: the line of the hem.", otherwise: "straight", choices: [
     { value: "straight", look: "level all round, or dipping only a little at centre front" },
     { value: "shirttail", look: "curves up at both sides and rounds down at the centre, front and back alike, like a shirt's tails" },

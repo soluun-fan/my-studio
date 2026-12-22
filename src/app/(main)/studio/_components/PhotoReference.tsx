@@ -39,7 +39,8 @@ export default function PhotoReference({ photo, details, look: { spec, fabric, p
   const [isOpen, setIsOpen] = useState<boolean | null>(null);
   const review = reviewForKind(useStudioReview(true), garmentKind(spec)), guides = review?.guides, dragHint = dictionary.photo.review.dragHint;
   const shape = useShape(), found = usePhotoParts(review, spec.addedParts), missing = photoLeftOut(details, review?.leftOut, dictionary);
-  const current = { fit: spec.style.fit, neckline: spec.style.neckline, skirt: spec.style.skirt ?? "straight", sleeve: garmentKind(spec) === "dress" ? (spec.style.dressSleeve ?? "none") : spec.measurements.sleeve, length: spec.measurements.length, fabric, print, belt: sashChoiceOf(spec.style) };
+  const current = { fit: spec.style.fit, neckline: spec.style.neckline, skirt: spec.style.skirt ?? "straight", sleeve: garmentKind(spec) === "dress" ? (spec.style.dressSleeve ?? "none") : spec.measurements.sleeve, length: spec.measurements.length, fabric, print, belt: sashChoiceOf(spec.style),
+    trim: spec.prints?.pieces?.deelCollarEdging ? "contrast" : "none", buttons: spec.style.deelButtons ?? "knots" };
 
   const folded = (
     <button
@@ -76,7 +77,7 @@ export default function PhotoReference({ photo, details, look: { spec, fabric, p
           {guides && <p className="px-2.5 pt-1 text-[10px] leading-snug text-ink-2">{dragHint}</p>}
           {shape && <PhotoPartsList found={found} shape={shape} onPick={() => { if (window.matchMedia("(max-width: 639px)").matches) setIsOpen(false); }} />}
           {review && <PhotoReviewList review={review} current={current} kind={garmentKind(spec)} onChoose={photoChoice(studio)} />}
-          {/* A хантааз read as something else is one click away (D-75): the photo, colours and fabric stay. */}
+          {/* A хантааз read as something else is one click away (D-76): the photo, colours and fabric stay. */}
           {garmentKind(spec) !== "vest" && (
             <button type="button" onClick={() => openAsVest(studio)} className="mx-2.5 my-1.5 rounded-md border border-line px-2 py-1 text-[11px] font-medium text-accent-strong hover:bg-surface-2">
               {dictionary.photo.openAsVest}

@@ -15,7 +15,7 @@ const HOLLOW = 0.55;
 const BUTTON_HOLD_CM = 2.5;
 
 /**
- * The хантааз's outer front (гадна энгэр, D-75), cut once, whole and not mirrored: the wearer's left half, and on the right the
+ * The хантааз's outer front (гадна энгэр, D-76), cut once, whole and not mirrored: the wearer's left half, and on the right the
  * энгэр flap. Its edge runs from the centre front neck across to the corner on the right chest (`engerTop`), then hollows down
  * to the right side seam (`engerCurve`), which it is sewn into from there to the hem (`sideLowRight`). Its first 2.5 cm from the
  * corner (`engerButton`) is where the knot button holds it to the inner front. x < 0 is the wearer's

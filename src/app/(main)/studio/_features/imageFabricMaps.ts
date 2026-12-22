@@ -10,7 +10,7 @@ const loaded = new Map<string, Promise<ImageMaps>>();
 const FILES = { color: "color.jpg", normal: "normal.jpg", roughness: "roughness.jpg", anisotropy: "anisotropy.png" } as const;
 
 /**
- * The maps of a fabric drawn from pictures (D-76), loaded once and shared: each repeats every tile of real cloth (UVs are metres),
+ * The maps of a fabric drawn from pictures (D-77), loaded once and shared: each repeats every tile of real cloth (UVs are metres),
  * the colour in sRGB and the rest as data. Rejects when a picture cannot be loaded.
  */
 export function imageFabricMaps(fabric: ImageFabric): Promise<ImageMaps> {

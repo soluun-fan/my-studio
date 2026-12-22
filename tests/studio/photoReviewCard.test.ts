@@ -20,7 +20,7 @@ describe("photo review card: choices changed in place", () => {
     let spec: GarmentSpec = DEFAULT_SPEC;
     const setSpec = vi.fn((change: GarmentSpec | ((current: GarmentSpec) => GarmentSpec)) => { spec = typeof change === "function" ? change(spec) : change; });
     const setMaterial = vi.fn(), changeDye = vi.fn();
-    const choose = photoChoice({ setSpec, setMaterial, changeDye });
+    const choose = photoChoice({ setSpec, setMaterial, changeDye, dyeHex: "#ffffff" });
     choose("fit", "slim");
     choose("neckline", "vneck");
     choose("fabric", "chiffon");

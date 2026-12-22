@@ -13,7 +13,7 @@ import { studioSpecHref } from "@/lib/pattern/studioSpecHref";
 import { undraftedDetailsOf } from "@/lib/pattern/undraftedDetailsOf";
 import type { TeePhotoReading } from "@/types/ai";
 
-// D-75: a photo of a хантааз (here, as the reader answered the owner's pink brocade one on a hanger) opens the vest.
+// D-76: a photo of a хантааз (here, as the reader answered the owner's pink brocade one on a hanger) opens the vest.
 const seen = <Value>(value: Value, source: "detected" | "guessed" = "detected") => ({ value, confidence: "medium" as const, source });
 const read = (lengthSource: "detected" | "guessed", lengthClass: "short" | "medium" | "long" = "short"): TeePhotoReading => ({
   garment: "vest", fit: seen("regular"), neckline: seen("crew"), skirtShape: seen("straight"), sleeveStyle: seen("setIn"), sleeve: seen("short"), bodyLength: seen("regular"),

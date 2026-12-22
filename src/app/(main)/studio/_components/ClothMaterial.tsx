@@ -27,7 +27,7 @@ export default function ClothMaterial({ fabric, textures: shared, isBand, textur
   const sheer = textures.fabric ? (SHEER_OPACITY[textures.fabric] ?? 1) : 1;
   const opacity = sheer;
   const isSeeThrough = opacity < 1 || textures.weave === "net" || textures.weave === "mesh";
-  // A fabric drawn from pictures (D-76) carries its own relief (normal map) and the run of its threads (anisotropy map).
+  // A fabric drawn from pictures (D-77) carries its own relief (normal map) and the run of its threads (anisotropy map).
   const pictured = textures.normal && textures.fabric ? IMAGE_FABRICS[textures.fabric] : undefined;
   const tint = textures.tint ? new Color(...textures.tint) : null;
   return (

@@ -1,4 +1,4 @@
-/** The хантааз's sewing steps (D-75), in the order a faced vest is made up; our order, the books give none. */
+/** The хантааз's sewing steps (D-76), in the order a faced vest is made up; our order, the books give none. */
 export const vestStepsText = [
   { title: "Prepare and cut", detail: "Wash the fabric first. {fold}. Put BACK and BACK NECK FACING on the fold; cut OUTER FRONT, INNER FRONT and their facings once each, face up, and each ARMHOLE FACING twice, mirrored. Interface the facings. Snip the notches, no deeper than {sa}, and mark the button places." },
   { title: "Sew the shoulders", detail: "Right sides together, sew the OUTER FRONT to the back's left shoulder and the INNER FRONT to its right shoulder with {sa}. Join the facings the same way: the neck facings at the shoulders, each front armhole facing to a back one. Press open." },

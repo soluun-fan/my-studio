@@ -6,7 +6,7 @@ import { vestHalf } from "./vestHalf";
 import { withEdgeSuffix } from "./withEdgeSuffix";
 
 /**
- * The хантааз's inner front (дотор энгэр, D-75), cut once: the wearer's right half front (x < 0), its centre front a plain edge
+ * The хантааз's inner front (дотор энгэр, D-76), cut once: the wearer's right half front (x < 0), its centre front a plain edge
  * that lies under the outer front's flap. The knot button's place is marked where the flap's corner meets it.
  */
 export function draftVestInnerFront(shape: VestShape): PieceDraft {

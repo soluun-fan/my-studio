@@ -17,7 +17,7 @@ const area = (shape: PatternPiece) => {
   return points.reduce((sum, p, i) => sum + (p.x * points[(i + 1) % points.length].y - points[(i + 1) % points.length].x * p.y), 0);
 };
 
-describe("хантааз pattern (D-75)", () => {
+describe("хантааз pattern (D-76)", () => {
   const { pieces, seamMismatch } = draftPattern(vest());
 
   it("has the back on the fold, both fronts once, and the neck, энгэр and armhole facings", () => {

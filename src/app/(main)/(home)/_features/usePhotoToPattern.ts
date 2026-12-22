@@ -57,7 +57,7 @@ export function usePhotoToPattern() {
     if (!result.ok) {
       setStatus("idle");
       if (result.code !== "cancelled") setError(result.code);
-      // Not read at all: a хантааз can still be opened in one click (D-75).
+      // Not read at all: a хантааз can still be opened in one click (D-76).
       if (result.code !== "cancelled") setVestHref(VEST_FALLBACK_HREF);
       return;
     }

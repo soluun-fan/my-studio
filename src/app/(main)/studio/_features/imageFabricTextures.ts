@@ -4,7 +4,7 @@ import { imageFabricMaps } from "./imageFabricMaps";
 import { tintOver } from "./tintOver";
 
 /**
- * A fabric's render set when it is drawn from pictures (D-76), else null: its own maps (the roughness map stands in as the unused
+ * A fabric's render set when it is drawn from pictures (D-77), else null: its own maps (the roughness map stands in as the unused
  * height map) with the dye laid over the picture's ground as a tint, so the colour picker still recolours it.
  */
 export async function imageFabricTextures(fabric: FabricId | null, weave: FabricWeave, dye: FabricDye): Promise<FabricTextures | null> {

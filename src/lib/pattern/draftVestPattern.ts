@@ -23,7 +23,7 @@ function mismatchOf(pieces: PieceDraft[]): number {
 }
 
 /**
- * The хантааз (Mongolian vest, D-75): no sleeves, no collar, a round neck, its outer front lapping across to the wearer's right
+ * The хантааз (Mongolian vest, D-76): no sleeves, no collar, a round neck, its outer front lapping across to the wearer's right
  * side seam as a deel's does. Back on the fold, outer and inner front cut once each, then the facings of neck, энгэр and
  * armholes. Drafted on the flat jacket block (ALD p.142) from the chest and the length (from the neck point).
  */

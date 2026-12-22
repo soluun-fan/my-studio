@@ -36,6 +36,6 @@ export const CLOTH_PROFILES: Record<FabricId, ClothProfile> = {
   velvet: profile("woven", ["medium", "heavy"], ["soft", "fluid"], ["soft"], ["none"], ["pile"]),
   suede: profile("leather", ["heavy"], ["soft", "stiff"], ["matt"], ["none"], ["fuzzy", "pile"]),
   fauxLeather: profile("leather", ["medium", "heavy"], ["stiff"], ["soft", "glossy"], ["none"], ["smooth"]),
-  // The хантааз cloth (D-76): satin's profile, so a photo never picks it over satin (ties go first in the picker); a vest wears it.
+  // The хантааз cloth (D-77): satin's profile, so a photo never picks it over satin (ties go first in the picker); a vest wears it.
   brocade: profile("woven", ["medium"], ["fluid"], ["glossy"], ["none"], ["smooth"]),
 };

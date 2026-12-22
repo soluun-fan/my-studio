@@ -6,7 +6,7 @@ import type { FabricId } from "@/types/fabric";
 import type { MannequinSettings } from "@/types/garment3d";
 import { garmentCrossings } from "./garmentCrossings";
 
-// D-75: the хантааз worn closed, its outer front lapped across to the right side seam, on the dress form and the body.
+// D-76: the хантааз worn closed, its outer front lapped across to the right side seam, on the dress form and the body.
 const FORM: MannequinSettings = { kind: "form", gender: "female", display: "shoulders", pose: "relaxed" };
 const BODY: MannequinSettings = { kind: "body", gender: "female", display: "full", pose: "relaxed" };
 const spec = applyGarmentKind(DEFAULT_SPEC, "vest");

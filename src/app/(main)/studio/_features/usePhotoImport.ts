@@ -68,7 +68,7 @@ export function usePhotoImport() {
 
   const cancel = () => { request.current?.abort(); request.current = null; setState({ step: "idle" }); };
   const openClosest = () => { if (state.step === "notDrafted") window.location.assign(state.href); };
-  // A photo not read as a хантааз (or not read at all) opens as one in a click (D-75), in its colours when it was read.
+  // A photo not read as a хантааз (or not read at all) opens as one in a click (D-76), in its colours when it was read.
   const openVest = () => window.location.assign(state.step === "notDrafted" ? state.vestHref : VEST_FALLBACK_HREF);
   return { state, choose, cancel, openClosest, openVest };
 }

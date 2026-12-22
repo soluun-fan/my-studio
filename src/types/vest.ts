@@ -2,7 +2,7 @@ import type { JacketBlock } from "./jacket";
 import type { OutlineSegment, Point } from "./pattern";
 
 /**
- * The хантааз (D-75), cm, on the flat jacket block: x from the centre front line, positive towards the wearer's left, y down from
+ * The хантааз (D-76), cm, on the flat jacket block: x from the centre front line, positive towards the wearer's left, y down from
  * the neck point's level.
  */
 export type VestShape = {

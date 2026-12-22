@@ -9,7 +9,7 @@ import type { PhotoLook } from "@/types/fabric";
 
 const read: PhotoLook = { fabric: "satin", fabricHex: "#e58eac", print: "dots", printHex: "#c36b84" };
 
-describe("the хантааз brocade (D-76)", () => {
+describe("the хантааз brocade (D-77)", () => {
   it("is drawn from its four pictures, one tile 20 × 29 cm of cloth", () => {
     const brocade = IMAGE_FABRICS.brocade;
     expect(brocade).toMatchObject({ widthMm: 200, heightMm: 290 });
