@@ -63,7 +63,7 @@ describe.each(CASES)("deel in %s on %s", (fabric, _, mannequin) => {
     expect(p[outer * 3 + 2]).toBeGreaterThan(p[inner * 3 + 2]);
   });
 
-  // D-81: the collar's knot button closes the neck at the centre front, and the outer front's edge lies over the inner front all
+  // D-83: the collar's knot button closes the neck at the centre front, and the outer front's edge lies over the inner front all
   // along the энгэр, so the opening reads as an edge (DT11 p.112 Fig. 2.1.27 Б).
   const draft = draftDeel(deelInputOf(spec));
   const metres = ({ x, y }: Point, side = -1) => ({ x: (side * x) / 1000, y: y / 1000 });
