@@ -21,7 +21,7 @@ const NOT_SEEN = { value: "none", confidence: "low", source: "guessed" } as cons
  */
 export const teePhotoReadingSchema = z.object({
   garment: z.enum(["tee", "dress", "skirt", "pants", "deel", "jacket", "other"]),
-  /** The garment in everyday words (D-87), made as the nearest drafted garment (`readingOfType`); one plain enum, so the answer's grammar stays small. Left out: `garment` alone. */
+  /** The garment in everyday words (D-87), made as the nearest drafted garment (`readingOfType`); parsed here, asked with the extras (never in the core ask, `photoAsk`). Left out or unreadable: `garment` alone, as before. */
   garmentType: z.enum(GARMENT_TYPES).optional().catch(undefined),
   fit: readingField(z.enum(["slim", "regular", "oversized"])),
   neckline: readingField(z.enum(["crew", "vneck", "scoop", "square", "boat", "off_shoulder"])),

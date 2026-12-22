@@ -17,19 +17,13 @@ const countOf = (sent: string, word: string) => sent.split(`"${word}"`).length -
  * against the real API first; raise these numbers only after that check.
  */
 const MAIN_ASK_MOST = { characters: 11_346, maxItems: 2, bounds: 2, anyOf: 0 };
-/**
- * D-87 adds one field on top: the garment in everyday words, one flat enum with no nesting, list or bounds (356 characters). Asked
- * apart from the ceiling above, so nothing else may grow with it. TODO: confirm with one real photo read through Claude.
- */
-const GARMENT_TYPE = { property: /"garmentType":\{[^{}]*\},?/, most: 400 };
 
 describe("what the readers are asked stays small enough for Claude's grammar (D-86)", () => {
   it("the main reading leaves the decorations out and is no bigger than on 2026-12-23", () => {
-    const whole = sentOf(photoAsk(PHOTO)), typeField = whole.match(GARMENT_TYPE.property)?.[0] ?? "";
-    expect(typeField.length).toBeGreaterThan(0);
-    expect(typeField.length).toBeLessThanOrEqual(GARMENT_TYPE.most);
-    const sent = whole.replace(typeField, "");
+    const sent = sentOf(photoAsk(PHOTO));
     expect(sent).not.toContain('"decorations"');
+    // D-87: the garment type is asked with the extras, never in the core.
+    expect(sent).not.toContain('"garmentType"');
     expect(sent.length).toBeLessThanOrEqual(MAIN_ASK_MOST.characters);
     expect(countOf(sent, "maxItems")).toBeLessThanOrEqual(MAIN_ASK_MOST.maxItems);
     expect(countOf(sent, "minimum") + countOf(sent, "maximum")).toBeLessThanOrEqual(MAIN_ASK_MOST.bounds);

@@ -9,7 +9,8 @@ import { TEE_PHOTO_PROMPT } from "./teePhotoPrompt";
  * answer's grammar grew past what Claude accepts ("The compiled grammar is too large", 400), and every photo failed as
  * unreadable; decorations are asked in a request of their own (`decorationsAsk`, D-86). `tests/ai/askedGrammar` keeps this from growing.
  */
-const ASKED_SCHEMA = teePhotoReadingSchema.omit({ decorations: true });
+// The garment in everyday words (D-87) is parsed with the reading but not asked here: it belongs with the extras, out of the core grammar.
+const ASKED_SCHEMA = teePhotoReadingSchema.omit({ decorations: true, garmentType: true });
 
 /** What a reader is asked about a garment photo: the style choices of `teePhotoReadingSchema`, never geometry. */
 export function photoAsk(photo: EncodedPhoto): ReaderAsk {
