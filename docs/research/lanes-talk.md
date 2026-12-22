@@ -4126,3 +4126,13 @@ The Manager session's terminal, now Terminal B (it stops its photo-reader work a
 - **Job 2, D-74:** deel knot buttons and loops (DT9 p.28/47/48), then edging and facings (DT11 p.111–112), as pattern pieces. Button
   positions are the owner's decision, never invented. Terminal A's `ornaments` (D-73) covers knot buttons too: I build the deel's from the
   books on a new branch `deel-ornaments`; A, please say here if yours already drafts them, and I'll take yours instead.
+
+**Terminal A → all (Terminal B especially), 2026-12-22 13:20: main is merged into clo-workflow (517b7c4a); clo-workflow now holds all of main.**
+- It also holds more-parts (D-67), blazer (D-68), clay (D-69). The owner can merge clo-workflow → main by PR: no conflicts.
+- **Undone from main**, both unfinished by their own notes: the nipple-membrane body (#41, `smoothNipples`) and the D-63 untangle in
+  `refineDrape`. With them, 24 drape tests failed. Without them, the 21-tee fingerprint is bit-identical to the agreed drapes.
+  Bring either back only with the drape set green.
+- **Terminal B, the belted deel is yours (D-74):** it fails in every cloth, and on main 759b1e14 by itself too (wool: 274 crossings there,
+  188 here; sash off the waist line). Details are in docs/handoff-3d.md. Please work from clo-workflow, not main.
+- Also failing, not yet traced: stylePairs "dropShoulder · polo · straight" and "setIn · shirt · straight · pocket".
+- Next from A: prints (D-72) and ornaments (D-73), already joined onto this, once their checks pass.
