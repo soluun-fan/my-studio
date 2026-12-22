@@ -8,6 +8,7 @@ import { trimStepsText } from "./trimStepsText";
 export const sewingText = {
   units: { metres: "m", yards: "yd", cm: "cm" },
   fabricTitle: "Fabric needed",
+  contrastCloth: "Also {metres} m of the second cloth (same width) for: {pieces}. Not counted above.",
   guideTitle: "Sewing steps · {count}",
   folds: {
     halfFold: { note: "folded in half lengthwise", step: "Fold it in half lengthwise" },

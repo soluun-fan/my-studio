@@ -130,8 +130,8 @@ export type YardageEstimate = {
   meters: number;
   /** Length (cm) added so a matched print can be laid on every piece (D-72), included in `lengthCm`; absent = none. */
   printExtraCm?: number;
-  /** What else to buy for the trims added (D-64): straps, elastic, zips; absent = nothing. */
-  alsoNeeded?: import("./trimNotion").TrimNotion[];
+  /** What else to buy for the trims added (D-64): straps, elastic, zips; absent = nothing. */ alsoNeeded?: import("./trimNotion").TrimNotion[];
+  /** Pieces cut in another colour (D-80) and the cloth each needs, left out of `lengthCm`; absent = every piece from the one cloth. */ contrast?: import("./prints").ContrastCloth[];
 };
 
 export type PresetSlug = "relaxed-crew-tee" | "slim-v-neck" | "oversized-long-sleeve";

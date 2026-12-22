@@ -9,6 +9,7 @@ import { trimStepsText } from "./trimStepsText";
 export const sewingText: Dictionary["sewing"] = {
   units: { metres: "м", yards: "ярд", cm: "см" },
   fabricTitle: "Шаардлагатай даавуу",
+  contrastCloth: "Мөн өөр өнгийн даавуу {metres} м (ижил өргөнтэй): {pieces}. Дээрх тоонд ороогүй.",
   guideTitle: "Оёх алхам · {count}",
   folds: {
     halfFold: { note: "хоёр нугалсан", step: "Уртааш нь хоёр нугална" },
