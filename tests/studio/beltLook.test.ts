@@ -101,7 +101,8 @@ describe("the belt in 3D (D-91)", () => {
     const knot = sashKnotGeometry(0.14);
     knot.computeBoundingBox();
     expect(knot.getAttribute("trim").count).toBe(knot.getAttribute("position").count);
-    expect(knot.boundingBox!.max.z).toBeGreaterThan(0.03);
+    // Owner, 2026-12-23: "do we really need this huge knot": a small flat knot, still standing clear of the sash (was over 3 cm).
+    expect(knot.boundingBox!.max.z).toBeGreaterThan(0.015);
     const size = (geometry: BufferGeometry) => { geometry.computeBoundingBox(); return geometry.boundingBox!.max.x - geometry.boundingBox!.min.x; };
     expect(size(beltPlateGeometry(0.14, false))).toBeLessThanOrEqual(0.05);
     expect(size(beltPlateGeometry(0.14, true))).toBeGreaterThan(size(beltPlateGeometry(0.14, false)));
