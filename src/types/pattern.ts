@@ -45,6 +45,8 @@ export type OutlineSegment =
   | { kind: "cubic"; c1: Point; c2: Point; to: Point; onFold?: boolean; isHem?: boolean; edge?: string; continues?: boolean };
 
 export type Notch = { at: Point; angle: number; count: 1 | 2 };
+/** What a guide line marks when not a fold: a knot button, the deel's back or inner-front neck cut and its энгэр, a pocket or patch place. */
+export type GuideMark = "button" | "backNeck" | "innerNeck" | "enger" | "place"; export type PieceGuide = { from: Point; to: Point; mark?: GuideMark };
 export type DimensionKind = "quarterChest" | "length" | "shoulder" | "bicep" | "cap" | "bandLength" | "bandWidth" | "quarterHip" | "legWidth";
 export type Dimension = { from: Point; to: Point; kind: DimensionKind; value: number; offset: number };
 
@@ -60,16 +62,14 @@ export type PieceId =
 export type PieceDraft = {
   id: ClothPieceId;
   cut: "fold" | "pair" | "single";
-  /** Extra dashed guide lines inside the piece, e.g. the neckband fold line. */
-  guides?: { from: Point; to: Point }[];
+  /** Dashed guide lines inside the piece: a fold line (the neckband's) unless `mark` says what else (`GuideMark`). */ guides?: PieceGuide[];
   start: Point;
   outline: OutlineSegment[];
   notches: Notch[];
   grainline: { from: Point; to: Point };
   labelAt: Point;
   dimensions: Dimension[];
-  /** Set by outline edits: each corner's name (drafted, or `<segment key>+<n>` added) and each segment's part key. */
-  pointNames?: string[]; partKeys?: string[];
+  /** Set by outline edits: each corner's name (drafted, or `<segment key>+<n>` added) and each segment's part key. */ pointNames?: string[]; partKeys?: string[];
   /** A piece drawn by hand carries the name the user gave it (drafted pieces are named by `id`). */ name?: string;
   /** A generated part (`addedParts`): how it is cut, and what it looks like (its name when it was given none). */ part?: import("./addedPart").PartShape; look?: import("./addedPart").PartLook;
   /** Allowances (cm) the drafting book sets per edge name (a blazer's 4 cm hem, D-68), over the garment's seam and hem allowance; edges set by hand still win. */ bookAllowances?: Record<string, number>;

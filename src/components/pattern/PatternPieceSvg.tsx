@@ -55,7 +55,7 @@ export default function PatternPieceSvg({ piece, showDimensions, labels, isSelec
         <path data-ui="true" d={piece.cutPath} style={{ fill: "var(--accent)", fillOpacity: 0.16, stroke: "var(--accent)" }} strokeWidth={0.35} strokeLinejoin="round" />
       )}
       <path d={piece.seamPath} fill="none" style={{ stroke: "var(--seam, #64748b)" }} strokeWidth={0.05} strokeDasharray="0.4 0.25" />
-      {piece.guides && <PieceGuides guides={piece.guides} label={labels.foldLine} />}
+      {piece.guides && <PieceGuides guides={piece.guides} labels={labels} />}
       {piece.notches.map((notch, index) => (
         <NotchMark key={index} notch={notch} length={piece.allowance} />
       ))}

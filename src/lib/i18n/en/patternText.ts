@@ -10,6 +10,7 @@ export const patternText = {
   allowanceHem: "Seam {sa} cm included · Hem {hem} cm",
   placeOnFold: "PLACE ON FOLD",
   foldLine: "fold line",
+  guideMarks: { button: "knot button / loop", backNeck: "back neck: cut the back layer here", innerNeck: "inner front neck: cut the inner front here", enger: "энгэр: outer front opening", place: "place here" },
   grainline: "GRAINLINE",
   units: { cm: "cm", in: "in" },
   dims: {
