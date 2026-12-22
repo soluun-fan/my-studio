@@ -9,6 +9,13 @@ export const AI_SETTINGS = {
   visionTimeoutMs: 120_000,
   /** A hosted reader (Gemini, Groq) slower than this passes the photo to the next reader. */
   hostedTimeoutMs: 40_000,
+  /** Longest description of parts the describe-it box sends (D-67): a sentence or two. */
+  describeMaxChars: 200,
   /** Pose finding is a bonus for the hem length; it never holds up the reading for longer than this. */
   poseTimeoutMs: 20_000,
+  /**
+   * The whole reading, every reader together, ends by this (ms): under the photo route's `maxDuration` (120 s), so the visitor
+   * hears "busy" instead of the host cutting the request off half way down the chain (Claude, Gemini and Groq can take 40 s each).
+   */
+  routeDeadlineMs: 110_000,
 } as const;

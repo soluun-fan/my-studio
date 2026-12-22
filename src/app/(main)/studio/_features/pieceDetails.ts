@@ -25,7 +25,7 @@ export function pieceDetails(pattern: DraftedPattern, pieceId: ClothPieceId | nu
   const piece = pattern.pieces.find((candidate) => candidate.id === pieceId);
   if (!piece) return null;
   const halfWidth = piece.bounds.maxX - piece.bounds.minX;
-  const copies = piece.cut === "single" ? 1 : 2;
+  const copies = piece.copies ?? (piece.cut === "single" ? 1 : 2);
   const seams: PieceDetails["seams"] =
     piece.id === "neckband"
       ? { kind: "neckline", length: pattern.necklineLength }

@@ -20,10 +20,10 @@ export const photoText: Dictionary["photo"] = {
     alt: "Хувцсыг уншсан зураг",
     hide: "Зургийг нуух",
     show: "Зургийг харах",
-    undrafted: "Зурган дээр харагдсан ч одоогоор зурагдахгүй:",
+    undrafted: "Зурган дээр харагдсан ч энэ хувцсанд хийж чадахгүй нь: {list}. Эсгүүрт ороогүй.",
     details: {
       hood: "малгай (капюшон)", collar: "эргэдэг зах", buttons: "товч", zip: "цахилгаан товч", pockets: "халаас", cuffs: "ханцуйн манжет",
-      pleats: "хуниас", ruffles: "сэрвэн хуниас", wrap: "ороодог энгэр", sleeveless: "ханцуйгүй", asymmetric: "тэгш бус эсгүүр", belt: "бүс",
+      pleats: "хуниас", ruffles: "сэрвэн хуниас", wrap: "ороодог энгэр", sleeveless: "ханцуйгүй", asymmetric: "тэгш бус эсгүүр", belt: "бүс", lapels: "энгэрийн эргэлт (хялбаршуулсан хүрэм болгон нээв)", coat_length: "пальтоны урт (хялбаршуулсан хүрэм болгон нээв)",
     },
   },
   review: {
@@ -37,7 +37,10 @@ export const photoText: Dictionary["photo"] = {
     feels: { jersey: "Сунадаг сүлжмэл", poplin: "Хатуувтар хөвөн", denim: "Жийнс", chiffon: "Зөөлөн, урсдаг", wool: "Зузаан ноос" },
     /** The prints a cloth can be read in (`FABRIC_PRINTS`). */
     prints: { plain: "Нэг өнгө", stripes: "Судалтай", pinstripe: "Нарийн судалтай", gingham: "Жижиг дөрвөлжин", tartan: "Шотланд дөрвөлжин", dots: "Толботой", meander: "Алхан хээ" },
+    parts: "Олдсон хэсгүүд",
+    partsHint: "Дараад 3D хувцсан дээр татаж хэлбэржүүлнэ.",
     toCheck: "Шалгах {count}",
+    confirm: "Зөв байна",
     /** What the photo did not show clearly, asked one at a time (D-70). */
     questions: {
       fit: "Биед хэр наалдсан бэ?", neckline: "Зах нь ямар хэлбэртэй вэ?", skirt: "Юбка нь ямар эсгүүртэй вэ?", sleeve: "Ханцуйн урт зөв үү?", length: "Урт нь зөв үү?",

@@ -422,3 +422,22 @@ The owner: folds, density and above all the look are not like real garments. Com
 - In use: the deel's stand collar is interfaced at 2.5× (`deelCollarPiece`); it stands closer to the neck instead of flaring at the front.
   4× and 8× pushed it through the neckline (14–24 crossings in `tests/garment/deel.test.ts`). No tee piece uses either yet.
 - Still failing before and after: "no cloth passes through cloth: in the tee, in the trousers, or between them" (scorecard is 23/23).
+
+## Open 3D defects after the photo work (2026-12-21, Terminal A)
+
+- A hood on the dress form (no head) folds in on itself: jersey 27 / 51 crossings (coarse / fine), fleece 34 / 109. Tests cover the whole body only.
+- A zip jacket with a hood in jersey on the body: 0 coarse, 9 fine crossings; fleece is clean.
+- Deel in poplin, denim, silk and satin crosses on the form (poplin 8, denim 98 since the goal-cleanup merge, cause not found), so
+  `DEEL_DRAPE_FABRICS` offers jersey, linen and wool only.
+- A jersey dress cut at the waist (a sash, a flared skirt or a waist part) crosses once in its armhole band at the underarm.
+- The shirt collar crosses itself in the live cloth on tee and jacket (the server drape is clean).
+- Long trousers heap on the floor (a plain 110 cm trouser: 472 crossings), so trousers take no hem part.
+- Jacket sleeve cap ease is 1.2–1.6 cm from ALD p.142's own points, under the woven 1.5–3.0 cm the status bar warns at: owner or pattern maker to set the jacket's range.
+
+## Landed with the 2026-12-22 merge of main into clo-workflow (Terminal A)
+- Undone from main, both unfinished by their own notes: the nipple-membrane body (#41, `smoothNipples`: "bust test misses by 0.4 mm;
+  satin deel 5 crossings") and the D-63 untangle in `refineDrape` ("Not landed"; `untangleAtStart.ts` and its probe kept for that work).
+  With them, 24 drape tests failed; without, the 21-tee fingerprint is bit-identical to the agreed drapes (photo-next cdf7aca9).
+- Still failing, and failing on main 759b1e14 by itself (worse there): **the belted deel** in every cloth (wool: 188 crossings here,
+  274 on main; sash off the waist line), from the `belt-outside-wip` merge (#58, 6af8d990 "WIP belt over the garment"). Needs its owner.
+- Also failing: stylePairs "dropShoulder · polo · straight" and "setIn · shirt · straight · pocket" (from main's side; not yet traced).

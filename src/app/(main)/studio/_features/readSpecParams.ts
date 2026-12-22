@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { DEFAULT_SPEC, GARMENT_KINDS } from "@/lib/constants";
+import { addedPartsSchema } from "@/lib/pattern/addedPartsSchema";
 import { styleSchema } from "@/lib/pattern/styleSchema";
 import { KIND_MEASUREMENT_FIELDS } from "@/lib/pattern/kindMeasurementFields";
 import type { GarmentSpec, MeasurementKey } from "@/types/pattern";
@@ -19,25 +20,37 @@ const specParamsSchema = z.object({
   slits: z.literal("1").optional(),
   pocket: z.literal("1").optional(),
   cuffs: z.literal("1").optional(),
+  leg: styleSchema.shape.legShape,
   sleeve: z.coerce.number(),
   length: z.coerce.number(),
+  parts: z.string().max(4000).optional(),
 });
 
+/** The generated parts in a link (`&parts=`, JSON); none when they do not read, so the garment still opens. */
+function partsOf(text: string | undefined): Pick<GarmentSpec, "addedParts"> {
+  try {
+    const parsed = addedPartsSchema.safeParse(JSON.parse(text ?? "[]"));
+    return parsed.success && parsed.data.length ? { addedParts: parsed.data } : {};
+  } catch {
+    return {};
+  }
+}
+
 /**
- * The garment from a `?garment=&fit=&neckline=&sleeve=&length=` link (a dress also `&skirt=&sash=wide&dressSleeve=`, a deel `&sash=wide&deelCuff=pointed`, a tee `&sleeveStyle=&collar=&closure=&hem=&slits=1&pocket=1&cuffs=1`) (made by `studioSpecHref`, e.g. after a photo
+ * The garment from a `?garment=&fit=&neckline=&sleeve=&length=` link (a dress also `&skirt=&sash=wide&dressSleeve=`, a deel `&sash=wide&deelCuff=pointed`, a jacket `&collar=&closure=&pocket=1&cuffs=1`, a tee `&sleeveStyle=&collar=&closure=&hem=&slits=1&pocket=1&cuffs=1`, trousers `&leg=`, any `&parts=`) (made by `studioSpecHref`, e.g. after a photo
  * reading), on top of the default measurements. A link without `garment` is a tee. Undefined when any value is
  * missing or outside the range its garment allows.
  */
 export function readSpecParams(params: Record<string, string | string[] | undefined>): GarmentSpec | undefined {
   const parsed = specParamsSchema.safeParse(params);
   if (!parsed.success) return undefined;
-  const { garment, fit, neckline, skirt, sash, deelCuff, dressSleeve, sleeveStyle, collar, closure, hem, slits, pocket, cuffs, sleeve, length } = parsed.data;
+  const { garment, fit, neckline, skirt, sash, dressSleeve, deelCuff, sleeveStyle, collar, closure, hem, slits, pocket, cuffs, leg, sleeve, length, parts } = parsed.data;
   const isInRange = (key: MeasurementKey, value: number) => {
     const field = KIND_MEASUREMENT_FIELDS[garment].find((candidate) => candidate.key === key);
     return !field || (value >= field.min && value <= field.max);
   };
-  // A tee and a deel take their sleeve from the link; the other garments have none.
-  const hasSleeve = garment === "tee" || garment === "deel";
+  // A tee, a deel and a jacket take their sleeve from the link; the other garments have none.
+  const hasSleeve = garment === "tee" || garment === "deel" || garment === "jacket", isTop = garment === "tee" || garment === "jacket";
   if (!isInRange("length", length) || (hasSleeve && !isInRange("sleeve", sleeve))) return undefined;
   return {
     kind: garment,
@@ -48,12 +61,15 @@ export function readSpecParams(params: Record<string, string | string[] | undefi
       ...(garment === "deel" && deelCuff && { deelCuff }),
       ...(garment === "dress" && dressSleeve && dressSleeve !== "none" && { dressSleeve }),
       ...(garment === "tee" && sleeveStyle && { sleeveStyle }),
-      ...(garment === "tee" && collar && { collar, ...(closure && { closure }) }),
+      ...(isTop && collar && { collar }),
+      ...(isTop && closure && (collar || garment === "jacket") && { closure }),
       ...(garment === "tee" && hem && hem !== "straight" && { hem }),
       ...(garment === "tee" && slits && { hasSideSlits: true }),
-      ...(garment === "tee" && pocket && { hasPocket: true }),
-      ...(garment === "tee" && cuffs && { hasCuffs: true }),
+      ...(isTop && pocket && { hasPocket: true }),
+      ...(isTop && cuffs && { hasCuffs: true }),
+      ...(garment === "pants" && leg && leg !== "straight" && { legShape: leg }),
     },
     measurements: { ...DEFAULT_SPEC.measurements, sleeve: hasSleeve ? sleeve : DEFAULT_SPEC.measurements.sleeve, length },
+    ...partsOf(parts),
   };
 }

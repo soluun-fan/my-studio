@@ -1,6 +1,9 @@
 import { readingToLook } from "@/lib/cloth/readingToLook";
 import { DEFAULT_SPEC } from "@/lib/constants";
 import { currentPhotoRun } from "@/lib/journey/currentPhotoRun";
+import { detailsOfParts } from "@/lib/parts/detailsOfParts";
+import { readPartsReview } from "@/lib/parts/readPartsReview";
+import { withReadParts } from "@/lib/parts/withReadParts";
 import { garmentKind } from "@/lib/pattern/garmentKind";
 import { readingToSpec } from "@/lib/pattern/readingToSpec";
 import { studioSpecHref } from "@/lib/pattern/studioSpecHref";
@@ -64,11 +67,11 @@ async function readPicture(picture: Blob, signal: AbortSignal): Promise<PhotoToS
   const measured = seen && (isSleeveless ? { ...seen, sleeveAt: null } : seen);
   // The garment's width on the body (clothes mask) settles the fit when the person faces the camera; else the AI's reading stays.
   const fit = measured && (!measured.quality || measured.quality.startsWith("hem_")) ? fitFromWidth(kind, scan.fitWidth ?? null, reading.fit.value) : null;
-  const spec = fit ? { ...read, style: { ...read.style, fit } } : read;
+  const spec = withReadParts(fit ? { ...read, style: { ...read.style, fit } } : read, reading);
   const measures = measured && { ...measured, fit };
   const guides = found && scan && measures ? photoGuides(found, hemY, measures.sleeveAt) : null;
   if (signal.aborted) return { ok: false, code: "cancelled" };
-  keepStudioReview(photoReview({ ...reading, garment: kind }, kind, measures, guides));
-  const href = studioSpecHref(spec, readingToLook(reading, colours), isKept, undraftedDetailsOf(kind, kind === "deel" && reading.deelSleeveEnd.value === "hoof_cuff" ? [...reading.details, "cuffs"] : reading.details), measures);
+  keepStudioReview({ ...photoReview({ ...reading, garment: kind }, kind, measures, guides), ...readPartsReview(reading.parts ?? [], spec.addedParts ?? []) });
+  const href = studioSpecHref(spec, readingToLook(reading, colours), isKept, undraftedDetailsOf(kind, kind === "deel" && reading.deelSleeveEnd.value === "hoof_cuff" ? [...reading.details, "cuffs"] : reading.details, detailsOfParts(spec.addedParts)), measures);
   return { ok: true, href, isDrafted: reading.garment !== "other" };
 }

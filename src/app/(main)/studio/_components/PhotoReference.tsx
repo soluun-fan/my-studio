@@ -8,10 +8,14 @@ import type { GarmentSpec } from "@/types/pattern";
 import { garmentKind } from "@/lib/pattern/garmentKind";
 import type { FabricId, FabricPrint } from "@/types/fabric";
 import { applyDraggedLength } from "../_features/applyDraggedLength";
+import { photoLeftOut } from "../_features/photoLeftOut";
+import { usePhotoParts } from "../_features/usePhotoParts";
+import { useShape } from "../_features/useShape";
 import { photoChoice } from "../_features/photoChoice";
 import { sashChoiceOf } from "../_features/sashChoiceOf";
 import { useStudioReview } from "../_features/useStudioReview";
 import PhotoGuideLines from "./PhotoGuideLines";
+import PhotoPartsList from "./PhotoPartsList";
 import PhotoReviewList from "./PhotoReviewList";
 
 /** `look`: the studio's current choices, so the review can tell which ones the user has changed since. */
@@ -29,46 +33,54 @@ type PhotoReferenceProps = {
  */
 export default function PhotoReference({ photo, details, look: { spec, fabric, print }, studio }: PhotoReferenceProps) {
   const dictionary = useDictionary(), t = dictionary.photo.reference;
-  const [isOpen, setIsOpen] = useState(true);
+  /** Until the user opens or folds it: open beside the garment, folded on a phone, where it would cover it. */
+  const [isOpen, setIsOpen] = useState<boolean | null>(null);
   const review = useStudioReview(true), guides = review?.guides, dragHint = dictionary.photo.review.dragHint;
+  const shape = useShape(), found = usePhotoParts(review, spec.addedParts), missing = photoLeftOut(details, review?.leftOut, dictionary);
   const current = { fit: spec.style.fit, neckline: spec.style.neckline, skirt: spec.style.skirt ?? "straight", sleeve: garmentKind(spec) === "dress" ? (spec.style.dressSleeve ?? "none") : spec.measurements.sleeve, length: spec.measurements.length, fabric, print, belt: sashChoiceOf(spec.style) };
 
-  if (!isOpen) {
-    return (
-      <button
-        type="button"
-        onClick={() => setIsOpen(true)}
-        className="absolute bottom-3 left-3 z-20 flex items-center gap-1.5 rounded-md border border-line bg-surface/95 px-2.5 py-1.5 text-[12px] text-ink-2 shadow-lg backdrop-blur hover:text-ink"
-      >
-        <ImageIcon className="size-3.5" aria-hidden />
-        {t.show}
-      </button>
-    );
-  }
+  const folded = (
+    <button
+      type="button"
+      onClick={() => setIsOpen(true)}
+      className={`${isOpen === null ? "sm:hidden" : ""} ${shape?.target ? "max-sm:hidden" : ""} absolute bottom-3 left-3 z-20 flex items-center gap-1.5 max-sm:top-2 max-sm:bottom-auto max-sm:left-14 max-sm:h-10 rounded-md border border-line bg-surface/95 px-2.5 py-1.5 text-[12px] text-ink-2 shadow-lg backdrop-blur hover:text-ink`}
+    >
+      <ImageIcon className="size-3.5" aria-hidden />
+      {t.show}
+      {found.toCheck > 0 && <span className="rounded bg-[var(--warn)]/15 px-1.5 text-[10px] text-ink">{dictionary.photo.review.toCheck.replace("{count}", String(found.toCheck))}</span>}
+    </button>
+  );
+  if (isOpen === false) return folded;
 
   return (
-    <figure className="absolute bottom-3 left-3 z-20 max-h-[calc(100%-1.5rem)] w-52 overflow-y-auto rounded-md border border-line bg-surface/95 text-[12px] text-ink shadow-lg backdrop-blur sm:w-60">
-      <figcaption className="flex items-center justify-between gap-2 border-b border-line px-2.5 py-1.5">
-        <span className="truncate font-medium">{t.title}</span>
-        <button type="button" onClick={() => setIsOpen(false)} aria-label={t.hide} title={t.hide} className="flex size-6 items-center justify-center rounded text-ink-2 hover:bg-surface-2 hover:text-ink">
-          <X className="size-3.5" aria-hidden />
-        </button>
-      </figcaption>
-      {/* A data URL from this tab's storage: next/image cannot optimise it. */}
-      <div className="flex justify-center bg-surface-2">
-        <div className="relative">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={photo} alt={t.alt} className="block max-h-32 max-w-full sm:max-h-56" />
-          {guides && <PhotoGuideLines guides={guides} onDrop={(drop) => applyDraggedLength(spec, guides, drop, studio.setSpec)} />}
+    <>
+      {isOpen === null && folded}
+      <figure className={`${isOpen === null ? "hidden sm:flex" : "flex"} absolute inset-x-3 bottom-3 z-20 max-h-[calc(100%-1.5rem)] flex-col overflow-hidden rounded-md border border-line bg-surface/95 text-[12px] text-ink shadow-lg backdrop-blur sm:right-auto sm:w-60`}>
+        <figcaption className="flex items-center justify-between gap-2 border-b border-line px-2.5 py-1.5">
+          <span className="truncate font-medium">{t.title}</span>
+          <button type="button" onClick={() => setIsOpen(false)} aria-label={t.hide} title={t.hide} className="flex size-6 items-center justify-center rounded text-ink-2 hover:bg-surface-2 hover:text-ink">
+            <X className="size-3.5" aria-hidden />
+          </button>
+        </figcaption>
+        <div className="min-h-0 overflow-y-auto">
+          {/* A data URL from this tab's storage: next/image cannot optimise it. */}
+          <div className="flex justify-center bg-surface-2">
+            <div className="relative">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={photo} alt={t.alt} className="block max-h-36 max-w-full sm:max-h-56" />
+              {guides && <PhotoGuideLines guides={guides} onDrop={(drop) => applyDraggedLength(spec, guides, drop, studio.setSpec)} />}
+            </div>
+          </div>
+          {guides && <p className="px-2.5 pt-1 text-[10px] leading-snug text-ink-2">{dragHint}</p>}
+          {shape && <PhotoPartsList found={found} shape={shape} onPick={() => { if (window.matchMedia("(max-width: 639px)").matches) setIsOpen(false); }} />}
+          {review && <PhotoReviewList review={review} current={current} kind={garmentKind(spec)} onChoose={photoChoice(studio)} />}
+          {missing.length > 0 && (
+            <p role="note" className="border-t border-line px-2.5 py-1.5 text-[11px] leading-snug text-ink-2">
+              {t.undrafted.replace("{list}", missing.join(", "))}
+            </p>
+          )}
         </div>
-      </div>
-      {guides && <p className="px-2.5 pt-1 text-[10px] leading-snug text-ink-2">{dragHint}</p>}
-      {review && <PhotoReviewList review={review} current={current} kind={garmentKind(spec)} onChoose={photoChoice(studio)} />}
-      {details.length > 0 && (
-        <p role="note" className="border-t border-line px-2.5 py-1.5 text-[11px] leading-snug text-ink-2">
-          {t.undrafted} {details.map((detail) => t.details[detail]).join(", ")}
-        </p>
-      )}
-    </figure>
+      </figure>
+    </>
   );
 }

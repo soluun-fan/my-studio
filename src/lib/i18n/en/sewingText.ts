@@ -1,5 +1,11 @@
+import { blazerStepsText } from "./blazerStepsText";
+import { jacketStepsText } from "./jacketStepsText";
+import { partText } from "./partText";
+import { kindStepsText } from "./kindStepsText";
+import { trimStepsText } from "./trimStepsText";
+
 export const sewingText = {
-  units: { metres: "m", yards: "yd" },
+  units: { metres: "m", yards: "yd", cm: "cm" },
   fabricTitle: "Fabric needed",
   guideTitle: "Sewing steps · {count}",
   folds: {
@@ -52,6 +58,14 @@ export const sewingText = {
       title: "Set in the quarter zip",
       detail: "Cut the 1 × 18 cm opening at centre front and stay its corners. Sew each zip tape to its side of the opening with {sa}, the teeth meeting at centre front, and stitch the zip's foot across the bottom of the opening.",
     },
+    prepareHood: {
+      title: "Prepare and cut",
+      detail: "Wash the fabric first. {fold}. Put FRONT and BACK on the fold, cut the SLEEVE twice and the HOOD twice, the second a mirror image of the first. Snip the notches, no deeper than {sa}.",
+    },
+    hood: {
+      title: "Attach the hood",
+      detail: "Right sides together, sew the two HOOD pieces along the curved head seam with {sa}. Turn the front edge under twice and stitch it. Pin the hood's neck edge round the neckline, the head seam at centre back and its notches at the shoulder seams, the front edges meeting at centre front, and sew with {sa}. Neaten the seam with tape.",
+    },
     henleyBand: {
       title: "Attach the henley band",
       detail: "Fold the rib NECKBAND lengthways, match its ends to the middle of each placket strip and sew it round the neckline with {sa}, easing it in without stretching. Sew the buttons and buttonholes on the placket.",
@@ -93,16 +107,7 @@ export const sewingText = {
     bodyHemCurved: { title: "Hem the body", detail: "Press up the 2.5 cm hem, easing it round the curves with steam so it lies flat, then twin-needle. With slits, turn the hem and the slit edges together and stitch round the corner." },
   },
   yardageWaistband: "{width} cm wide fabric, {fold}. About {length} cm incl. 10% for shrinkage. Add ~0.1 m rib and a 2.5 cm elastic for the waistband.",
-  trims: {
-    strap: { title: "Cut the {name}", detail: "Cut a strap {width} cm wide and {length} cm long: it closes round the waist over the garment. Add the length your buckle needs, then fit the buckle." },
-    elastic: { title: "Make the {name}", detail: "Cut {width} cm wide elastic {length} cm long (it is stretched a little to fit) plus 2 cm. Overlap the ends 2 cm and zigzag them into a ring." },
-    fabricBelt: { title: "Make the {name}", detail: "Cut it from the garment fabric, {width} × {length} cm{sa}. Press the allowances under, edgestitch round it and join the ends into a ring." },
-    tie: { title: "Make and attach the {name}", detail: "Cut a strip {width} × {length} cm{sa}. Press the long edges and the free end under, edgestitch them, then sew the top end into the edge it hangs from." },
-    withSa: " plus {sa} cm all round",
-    zipper: { title: "Sew in the zip", detail: "You need a {length} cm zip. Pin its tapes along both edges of the seam it closes, teeth on the seam line, and sew each side with a zipper foot." },
-    buyTitle: "Also needed",
-    buy: { strap: "{name}: strap {width} cm wide, {length} cm", elastic: "{name}: elastic {width} cm wide, {length} cm + 2 cm", zipper: "Zip, {length} cm" },
-  },
+  trims: trimStepsText,
   dressSteps: {
     prepare: { title: "Prepare and cut", detail: "Wash the fabric first. {fold}. Put every piece marked ON FOLD on the fold; cut the bands once, the armhole bands twice. Snip the notches, no deeper than {sa}." },
     shoulders: { title: "Sew the shoulders", detail: "Right sides together, sew front to back at the shoulders with {sa}. Add clear elastic so the seam does not stretch." },
@@ -120,22 +125,8 @@ export const sewingText = {
     sash: { title: "Make the sash", detail: "Fold the SASH right sides together, sew the long edge and the ends with {sa}, leave a gap, turn it out and press." },
     hem: { title: "Hem the dress", detail: "Press up the 2.5 cm hem and twin-needle. Steam lightly so it does not ripple." },
   },
-  kindSteps: {
-    skirt: [
-      { title: "Prepare and cut", detail: "Wash the fabric first. {fold}. Put SKIRT FRONT and SKIRT BACK on the fold and cut the WAISTBAND once. Snip the notches, no deeper than {sa}." },
-      { title: "Close the sides", detail: "Right sides together, sew front to back at both sides with {sa}, matching the hip notches." },
-      { title: "Make the waistband", detail: "Sew the band into a ring, fold it in half lengthways and quarter-mark it." },
-      { title: "Attach the waistband", detail: "Match the quarters to the side seams and centres and stretch the band evenly onto the skirt top. Sew with {sa}." },
-      { title: "Thread the elastic", detail: "Leave a small gap in the band, thread a 2.5 cm elastic about 90% of your waist and close the gap." },
-      { title: "Hem the skirt", detail: "Press up the 2.5 cm hem and twin-needle. Steam lightly so it does not ripple." },
-    ],
-    pants: [
-      { title: "Prepare and cut", detail: "Wash the fabric first. {fold}. Cut TROUSER FRONT and TROUSER BACK twice each (mirrored). Cut the WAISTBAND once. Snip the notches, no deeper than {sa}." },
-      { title: "Sew the side seams", detail: "Right sides together, sew each front leg to its back leg along the side seam with {sa}, matching the notches." },
-      { title: "Sew the inseams", detail: "Sew each inseam from the hem up to the crotch with {sa}, matching the knee notches. Above the knee front and back may differ a little in length: stretch the shorter one slightly to meet the other at the crotch." },
-      { title: "Join the legs", detail: "Turn one leg right side out and slide it inside the other. Sew the curved crotch seam in one go and sew it again within the seam allowance." },
-      { title: "Attach the waistband", detail: "Sew the band into a ring, quarter-mark it and stretch it evenly onto the top edge with {sa}. Thread a 2.5 cm elastic about 90% of your waist through it." },
-      { title: "Hem the legs", detail: "Press up the 2.5 cm hem on each leg and twin-needle." },
-    ],
-  },
+  jacketSteps: jacketStepsText,
+  blazerSteps: blazerStepsText,
+  kindSteps: kindStepsText,
+  parts: partText,
 };
