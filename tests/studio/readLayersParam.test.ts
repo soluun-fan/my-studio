@@ -18,6 +18,8 @@ describe("readLayersParam", () => {
   it("puts a skirt over the trousers opened, and trousers under a deel", () => {
     expect(kinds(readLayersParam("skirt", applyGarmentKind(tee, "pants")))).toEqual(["skirt^"]);
     expect(kinds(readLayersParam("pants", applyGarmentKind(tee, "deel")))).toEqual(["pants"]);
+    // Editing a skirt, trousers go under it.
+    expect(kinds(readLayersParam("pants", applyGarmentKind(tee, "skirt")))).toEqual(["pants"]);
   });
 
   it("wears a second tee over the one opened, and several garments in their layers", () => {
