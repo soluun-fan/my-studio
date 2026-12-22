@@ -49,6 +49,7 @@ export function usePatternExport(pattern: DraftedPattern, kind: GarmentKind, nam
   // The pattern as the canvas shows it (hand edits and drawn pieces included), in mm for CAD programs (plan I3).
   const saveDxf = () => {
     downloadFile(patternDxf(pattern, kind), garmentFileName(name, "dxf"), "application/dxf");
+    setMessage("dxfDone");
     countDownload();
   };
 

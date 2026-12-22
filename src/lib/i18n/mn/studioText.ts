@@ -102,6 +102,7 @@ export const studioText: Dictionary["studio"] = {
     svgError: "SVG үүсгэж чадсангүй. Дахин оролдоно уу.",
     printOpened: "Хэвлэх хуудас нээгдлээ. 100% хэмжээгээр «Save as PDF» сонгоно уу.",
     printBlocked: "Хөтөч шинэ цонхыг хаасан байна. Pop-up зөвшөөрөөд дахин оролдоно уу.",
+    dxfDone: "DXF бодит хэмжээгээр (мм) татагдлаа: CAD программ, зүсэгч машинд.",
   },
   presets: {
     "relaxed-crew-tee": {

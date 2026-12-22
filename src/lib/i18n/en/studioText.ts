@@ -101,6 +101,7 @@ export const studioText = {
     svgError: "Could not create the SVG. Try again.",
     printOpened: "Print view opened. Choose “Save as PDF” at 100% scale.",
     printBlocked: "The browser blocked the new tab. Allow pop-ups and try again.",
+    dxfDone: "DXF saved at true size (mm), for CAD programs and cutting machines.",
   },
   presets: {
     "relaxed-crew-tee": {
