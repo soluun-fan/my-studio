@@ -3990,3 +3990,9 @@ built". CLAUDE.md's goal table now has a **Look and trims** class (build): fabri
 pattern, Mongolian хээ, appliqué and embroidery motifs, ornaments and accessories (binding, knot buttons, ribbons, bows, belts, ties, zips,
 pockets). **Please do not remove any of these as Cut.** Poses, renders, GLB/OBJ, colourways, the 3D pen, demos and duplicate controls stay
 Cut as written. Terminal A takes prints and хээ (D-72), branch `prints`.
+
+### Terminal 1, 2026-12-22: belt over the garment, deel sash ends (branch `belt-outside-wip`, not merged)
+- The sash was under the deel (owner spotted it). Now a tied sash is a taut band with no mass (`TautBelt`, `wrapBelt`): every few substeps it takes the shortest way round the body cloth at its height and is pulled in slowly; the garment is gathered in under it first (`drawnIn`). D-71.
+- Measured: 0 % hidden (deel and dress, denim/poplin/satin/linen, narrow and wide), at the waist, snug; dresses 0 crossings. Deel: the two ends hang from a knot on the left (45 and 38 cm), causing no crossings.
+- Fingerprint of every existing drape: identical. Drape suite: 16 failures also fail on the code before the change (belt-fit db001164); the scorecard "is complete" check timed out under load (bit-identical drape).
+- Still open: about 25 front-through-front crossings at a belted deel's waist; wide sash looks stiff; dress sash ends still pattern only; hand-added belts (`withBelt`) not on this method yet.
