@@ -46,6 +46,8 @@ export const photoText: Dictionary["photo"] = {
       fit: "Биед хэр наалдсан бэ?", neckline: "Зах нь ямар хэлбэртэй вэ?", skirt: "Юбка нь ямар эсгүүртэй вэ?", sleeve: "Ханцуйн урт зөв үү?", length: "Урт нь зөв үү?",
       fabric: "Даавуу нь ямар мэдрэмжтэй вэ?", print: "Даавуу нь ямар хээтэй вэ?", belt: "Бүстэй юу, хэр өргөн бэ?",
     },
+    eitherOr: "Зургаас ялгаж чадсангүй. {a} эсвэл {b}, аль нь вэ?",
+    notSure: "Мэдэхгүй",
     questionsLeft: "{count} үлдсэн",
     ourGuess: "Эхнийх нь бидний таамаг. Зөв хариултыг дарна уу.",
     orDrag: "Зөв бол дарна, үгүй бол зурган дээрх шугамыг чирнэ.",
@@ -53,7 +55,7 @@ export const photoText: Dictionary["photo"] = {
     poorPose: "Уртыг хэмжүүлэхийн тулд камер луу эгц харж зогсоно уу",
     confidence: { high: "Итгэлтэй", medium: "Дунд зэрэг итгэлтэй", low: "Итгэл багатай" },
     fields: { fit: "Тохирц", neckline: "Зах", skirt: "Юбка", sleeve: "Ханцуй", length: "Урт", fabric: "Даавуу", print: "Хээ", belt: "Бүс" },
-    notes: { measured: "зургаас хэмжсэн", detected: "зурган дээр харагдсан", estimated: "хувцасны төрлөөр тооцоолсон", guessed: "харагдахгүй, таамагласан" },
+    notes: { measured: "зургаас хэмжсэн", detected: "зурган дээр харагдсан", estimated: "хувцасны төрлөөр тооцоолсон", guessed: "харагдахгүй, таамагласан", split: "зургийг хоёр уншихад зөрсөн" },
   },
   /** The studio's own photo opening (plan P3): File › Open photo…, or a photo dropped on the studio. */
   studioImport: {

@@ -110,6 +110,14 @@ sure the reading is.
 **Where:** server, `src/lib/ai/`. **Model:** Ollama, `OLLAMA_VISION_MODEL`, default `qwen3-vl:4b-instruct`. Keep
 `temperature: 0`, keep the schema passed as `format`, keep one retry at most (SPEC §9.1).
 
+**Read twice (2026-12-22):** a reader's answer wobbles between runs on hard photos (wool↔poplin, satin↔silk). The route reads each
+photo twice at once (`readTwice`, inside one request, so `photoLimiter` is unchanged; the second is waited for
+`AI_SETTINGS.secondReadGraceMs` at most) and returns `{ reading, second }`. In the browser `splitReview` compares the two as the studio
+would open them (fabric, print, fit, neckline, skirt, sleeve; sleeve lengths under 5 cm apart agree; measured items are left alone):
+a choice they disagree on is marked `note: "split"` with `other`, and the review card asks it first as "Is it A or B?" with
+"Not sure", which keeps the first (`PhotoQuestion`). Two reads double the reader cost per photo. Reading twice cannot catch an error
+both readings make (on 16 hard photos, 5 of 11–14 agreed fabrics were still wrong: poplin for wool, linen for satin).
+
 ### 5.1 Schema changes (`teePhotoReadingSchema.ts`)
 
 Keep every existing field. Change or add exactly these:

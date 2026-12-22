@@ -18,4 +18,9 @@ export const AI_SETTINGS = {
    * hears "busy" instead of the host cutting the request off half way down the chain (Claude, Gemini and Groq can take 40 s each).
    */
   routeDeadlineMs: 110_000,
+  /**
+   * A photo is read twice at once and the choices the two disagree on are asked in the studio (`readTwice`). Once one reading is
+   * in, the other is waited for this long (ms) at most; later, the first is used alone, so a slow second never holds the photo up.
+   */
+  secondReadGraceMs: 8_000,
 } as const;

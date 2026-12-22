@@ -58,9 +58,10 @@ export type PhotoGuides = { ladder: Ladder; arm: PhotoShare[]; hemY: number | nu
 
 /** What the studio's photo review lists: the style and length choices a photo reading made. */
 export type ReviewField = "fit" | "neckline" | "skirt" | "sleeve" | "length" | "fabric" | "print" | "belt";
-/** Where a choice came from: measured on the body in the photo, seen by the AI, estimated from the garment type, or guessed (not visible). */
-export type ReviewNote = "measured" | "detected" | "estimated" | "guessed";
-export type PhotoReviewItem = { field: ReviewField; confidence: "high" | "medium" | "low"; note: ReviewNote };
+/** Where a choice came from: measured on the body in the photo, seen by the AI, estimated from the garment type, guessed (not visible), or split (two readings disagreed). */
+export type ReviewNote = "measured" | "detected" | "estimated" | "guessed" | "split";
+/** `other`: what the second reading chose where the two disagreed, asked as "this or that?" (`photoDoubts`). */
+export type PhotoReviewItem = { field: ReviewField; confidence: "high" | "medium" | "low"; note: ReviewNote; other?: string | number };
 /** The reading behind a studio opened from a photo, kept in the tab beside the photo. `isPersonFound`: someone wears the garment. */
 export type PhotoReview = { items: PhotoReviewItem[]; quality: QualityReason | null; isPersonFound: boolean; guides?: PhotoGuides;
   /** The sewn-on parts made from the photo, and how sure the reader was of each. */ parts?: { id: AddedPartId; confidence: PhotoReviewItem["confidence"] }[];

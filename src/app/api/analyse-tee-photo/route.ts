@@ -15,7 +15,7 @@ import { requesterOf } from "@/lib/limits/requesterOf";
 export const maxDuration = 120;
 export const runtime = "nodejs";
 
-/** POST multipart: `photo` (file) → `{ reading }` for the tee studio. Members only; each photo received is one garment upload. `?run=` names the photo run the analytics follows. */
+/** POST multipart: `photo` (file) → `{ reading, second }` for the tee studio (the photo read twice at once, `readTwice`). Members only; each photo received is one garment upload. `?run=` names the photo run the analytics follows. */
 export async function POST(request: Request) {
   const record = await photoRunRecorder(request);
   const member = await memberOrRefusal();
@@ -48,9 +48,9 @@ export async function POST(request: Request) {
     if (!photo) throw new AiError("bad_request", 400);
     if (member.userId) await recordActivity(member.userId, "photo_upload", member.sessionId);
     record("generation_started");
-    const reading = await analyseTeePhoto(photo, AbortSignal.any([request.signal, deadline]));
+    const { reading, second } = await analyseTeePhoto(photo, AbortSignal.any([request.signal, deadline]));
     record("photo_read");
-    return Response.json({ reading });
+    return Response.json({ reading, second });
   } catch (thrown) {
     const error = deadline.aborted && !request.signal.aborted ? new AiError("busy", 503) : thrown;
     // Someone who left while it was reading did not see it fail: that run stays "started".

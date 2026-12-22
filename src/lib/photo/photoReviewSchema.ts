@@ -10,7 +10,8 @@ export const photoReviewSchema: z.ZodType<PhotoReview> = z.object({
   items: z.array(z.object({
     field: z.enum(["fit", "neckline", "skirt", "sleeve", "length", "fabric", "print", "belt"]),
     confidence: z.enum(["high", "medium", "low"]),
-    note: z.enum(["measured", "detected", "estimated", "guessed"]),
+    note: z.enum(["measured", "detected", "estimated", "guessed", "split"]),
+    other: z.union([z.string().max(40), z.number().finite()]).optional(),
   })).max(8),
   quality: z.enum(["not_worn", "not_front", "unseen_body", "leaning", "turned", "hem_cut_off", "hem_unseen"]).nullable(),
   isPersonFound: z.boolean(),
