@@ -7,6 +7,8 @@ import type { Shell } from "./shellRound";
 /** Air (m) left between the body and a piece laid round it, and between neighbouring pieces' edges. */
 const AIR = { trunk: 0.03, ring: 0.012, arm: 0.012 };
 const APART = 0.01;
+/** How far (m) a band's shell looks further down for body when none lies beside it, and the lowest it looks. */
+const BAND_STEP = 0.01, SURFACE_BOTTOM = -1;
 
 const range = (values: number[]) => [values.reduce((a, b) => Math.min(a, b), Infinity), values.reduce((a, b) => Math.max(a, b), -Infinity)];
 /** Width round the body part, and how far the piece reaches above and below its placement point along it. */
@@ -18,7 +20,8 @@ const boundsOf = (piece: GarmentPiece) => {
 };
 
 /** An upright shell clear of the body between two heights and at least `around` metres round; clear of the head too with `withHead` (a hood, D-58). */
-function uprightShell({ surface: { positions, parts } }: Mannequin, lowY: number, highY: number, around: number, air: number, withHead = false): Shell {
+function uprightShell(mannequin: Mannequin, lowY: number, highY: number, around: number, air: number, withHead = false): Shell {
+  const { positions, parts } = mannequin.surface;
   const xs: number[] = [], zs: number[] = [];
   parts.forEach((part, v) => {
     const y = positions[v * 3 + 1];
@@ -26,6 +29,9 @@ function uprightShell({ surface: { positions, parts } }: Mannequin, lowY: number
     xs.push(Math.abs(positions[v * 3]));
     zs.push(positions[v * 3 + 2]);
   });
+  // A band above the mannequin's top (a collar binding on a dress form cut at the neck) has nothing beside it: it takes the
+  // shell of the nearest body below it, else its points would start nowhere (NaN) and the drape fails.
+  if (xs.length === 0 && lowY > SURFACE_BOTTOM) return uprightShell(mannequin, lowY - BAND_STEP, highY, around, air, withHead);
   const [back, front] = range(zs);
   const radius = (front - back) / 2 + air;
   const straight = Math.max(0, range(xs)[1] + air - radius, (around - 2 * Math.PI * radius) / 4);
