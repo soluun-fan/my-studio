@@ -10,6 +10,7 @@ import type { menuText } from "@/lib/i18n/en/menuText";
 import type { projectText } from "@/lib/i18n/en/projectText";
 import type { propertiesText } from "@/lib/i18n/en/propertiesText";
 import type { photoText } from "@/lib/i18n/en/photoText";
+import type { garmentTypeText } from "@/lib/i18n/en/garmentTypeText";
 import type { patternText } from "@/lib/i18n/en/patternText";
 import type { sewingText } from "@/lib/i18n/en/sewingText";
 import type { studioText } from "@/lib/i18n/en/studioText";
@@ -76,4 +77,5 @@ export type Dictionary = {
   shaping: typeof shapeText;
   prints: typeof printText;
   partColours: typeof partColourText;
+  garmentTypes: typeof garmentTypeText;
 };

@@ -13,8 +13,8 @@ type Status = "idle" | "reading" | "opening";
 
 /**
  * Home "photo → pattern" card: a photo or a description goes in; the AI reads the garment and the studio opens with its
- * pattern, draped in the photo's fabric and colours, the photo beside it. A picture of a garment Uran does not draft stops with a
- * link to the closest tee.
+ * pattern, draped in the photo's fabric and colours, the photo beside it. Any clothing opens as the nearest drafted garment (D-87);
+ * only a picture with no garment in it stops, with a link to the closest tee.
  */
 export function usePhotoToPattern() {
   const router = useRouter();

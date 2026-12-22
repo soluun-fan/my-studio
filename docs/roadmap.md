@@ -55,6 +55,15 @@ Studio styles (D-81, 2026-12-23): skirt half/full circle and gathered, flared tr
 dress's full circle are done. Next by photo count: pleated skirts (transcribe ALD's pleat pages first), puff/cap dress sleeves
 (ALD p.54), empire waist (ALD p.120 ref. 8), wrap dress/skirt, jeans with fly and pockets (ALD p.107).
 
+Every garment type a photo shows (D-87, 2026-12-23) opens as the nearest drafted garment. Drafts that would make them as
+themselves, each from a book page already transcribed: a woven button-down **shirt** (ALD p.140–141 block, sleeve and cuff,
+p.72–73 shirt collar: `docs/drafting/shirt-block.md`; now made as the casual jacket with a shirt collar); a **sleeveless** tee
+and jacket for tank tops and vests (the dress's bound armhole, D-57/D-67, on the tee and the overgarment block; needs its own
+drape test); the **classic coat** block (ALD p.22, `jacket-coat-blocks.md`; now the casual jacket up to 95 cm); a **jumpsuit**
+cut and sewn in one (ALDM ch.4 ref. 5, `mens-casual.md`; on the women's blocks a recorded decision is needed; now a tee with
+trousers of its cloth under it) and **overalls'** bib and straps; a hoodie's **kangaroo pocket** (ALD p.154, `jersey-blocks.md`);
+a **poncho or cape** cut as one (not in the books we hold: TODO(pattern-maker); now a cape collar on a tee).
+
 ## M5 — Pro mode
 
 Construction lines and points, point/curve editing, dart rotation, slash-and-spread, overrides that survive

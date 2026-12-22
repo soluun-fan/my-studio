@@ -3,6 +3,7 @@ import { CLOTH_VALUES } from "@/lib/cloth/clothValues";
 import { EVERYDAY_FABRICS } from "@/lib/cloth/everydayFabrics";
 import { PHOTO_PRINTS } from "@/lib/cloth/photoPrints";
 import { SLEEVE_STYLES } from "@/lib/pattern/sleeveStyles";
+import { GARMENT_TYPES } from "../garmentTypes";
 import { UNDRAFTED_DETAILS } from "../undraftedDetails";
 import { addedPartsReadingSchema } from "./addedPartsReadingSchema";
 import { decorationsReadingSchema } from "./decorationsReadingSchema";
@@ -20,6 +21,8 @@ const NOT_SEEN = { value: "none", confidence: "low", source: "guessed" } as cons
  */
 export const teePhotoReadingSchema = z.object({
   garment: z.enum(["tee", "dress", "skirt", "pants", "deel", "jacket", "other"]),
+  /** The garment in everyday words (D-87), made as the nearest drafted garment (`readingOfType`); one plain enum, so the answer's grammar stays small. Left out: `garment` alone. */
+  garmentType: z.enum(GARMENT_TYPES).optional().catch(undefined),
   fit: readingField(z.enum(["slim", "regular", "oversized"])),
   neckline: readingField(z.enum(["crew", "vneck", "scoop", "square", "boat", "off_shoulder"])),
   skirtShape: readingField(z.enum(["straight", "flared", "gathered"])),

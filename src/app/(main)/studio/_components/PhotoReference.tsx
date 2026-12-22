@@ -12,6 +12,7 @@ import { applyDraggedLength } from "../_features/applyDraggedLength";
 import { photoLeftOut } from "../_features/photoLeftOut";
 import { stillLeftOut } from "../_features/stillLeftOut";
 import PhotoGarmentRow from "./PhotoGarmentRow";
+import PhotoTypeLine from "./PhotoTypeLine";
 import { usePhotoParts } from "../_features/usePhotoParts";
 import { useShape } from "../_features/useShape";
 import { placedMotifOf } from "@/lib/prints/placedMotifOf";
@@ -86,6 +87,7 @@ export default function PhotoReference({ photo, details, look: { spec, fabric, p
           {guides && !copy.isOn && <p className="px-2.5 pt-1 text-[10px] leading-snug text-ink-2">{dragHint}</p>}
           <DecorationCopyRow copy={copy} />
           {shape && <PhotoPartsList found={found} shape={shape} onPick={() => { if (window.matchMedia("(max-width: 639px)").matches) setIsOpen(false); }} />}
+          {review?.garmentType && <PhotoTypeLine type={review.garmentType} kind={garmentKind(spec)} />}
           <PhotoGarmentRow spec={spec} setSpec={studio.setSpec} hasSleeveRow={Boolean(review?.items.some(({ field }) => field === "sleeve"))} />
           {review && <PhotoReviewList review={review} current={current} kind={garmentKind(spec)} onChoose={photoChoice(studio)} />}
           {missing.length > 0 && (
