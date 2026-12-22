@@ -24,11 +24,16 @@ export function partShapes(spec: GarmentSpec, pattern: Pick<DraftedPattern, "pie
       continue;
     }
     const parent = part.on.startsWith("part-") ? shapes.get(part.on as AddedPartId) : undefined;
+    // A sailor collar's free edge is not one length all round: nothing hangs from it.
+    if (parent?.kind === "edge" && parent.sailor) continue;
     const edge = parent?.kind === "edge" ? { length: parent.free * parent.panels, rings: parent.rings, turn: turns.get(part.on) }
       : edges.includes(part.on as PartEdge) ? partEdgeLength(pattern, part.on as PartEdge) : undefined;
     // One edge takes one part: a second would lie in the same seam.
     if (!edge || [...shapes.values()].some((shape) => shape.kind === "edge" && shape.on === part.on)) continue;
-    const cut = partCut(part, edge.length, edge.rings, edge.turn);
+    const plain = partCut(part, edge.length, edge.rings, edge.turn);
+    // A sailor collar lies out over the shoulders, so it needs a neckline that turns there (D-67), and is cut in two halves.
+    const isSailor = part.look === "sailorCollar" && "front" in edge && edge.front && plain.panels === 2 && plain.rings === 1;
+    const cut = isSailor ? { ...plain, sailor: { front: edge.front! } } : plain;
     cloth += ((cut.sewn + cut.free) / 2) * cut.depth * cut.panels * cut.rings;
     if (cloth > PART_CUT_LIMITS.area) break;
     if (edge.turn) turns.set(part.id, edge.turn);

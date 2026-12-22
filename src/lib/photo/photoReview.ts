@@ -12,19 +12,25 @@ const MEASURED = { confidence: "high", note: "measured" } as const;
 /**
  * What the studio's review lists for a garment read from a photo: each style choice with how sure the AI was, and the length
  * and sleeve as measured on the body when the photo allowed it (`measures`), otherwise estimated from the AI's named lengths.
- * Skirts and trousers have no neckline or sleeve; only a dress has a skirt sewn on. `guides`: the lines the user may drag on the photo.
+ * Skirts and trousers have no neckline or sleeve, a deel only its own standing collar; only a dress has a skirt sewn on. `guides`: the lines the user may drag on the photo;
+ * a dress's sleeve is short or long, with no length to drag to (D-57), and an off-the-shoulder one has none.
  */
 export function photoReview(reading: TeePhotoReading, kind: GarmentKind, measures: PhotoMeasures | null, guides: PhotoGuides | null = null): PhotoReview {
   const hasSleeve = kind !== "skirt" && kind !== "pants";
-  const sleeve: PhotoReviewItem[] = !hasSleeve ? [] : typeof measures?.sleeveAt === "number" ? [{ field: "sleeve", ...MEASURED }] : [seen("sleeve", reading.sleeve)];
-  const neckline = hasSleeve ? [seen("neckline", reading.neckline)] : [];
+  const isOffShoulder = kind === "dress" && reading.neckline.value === "off_shoulder";
+  const sleeve: PhotoReviewItem[] = !hasSleeve || isOffShoulder ? [] : typeof measures?.sleeveAt === "number" ? [{ field: "sleeve", ...MEASURED }] : [seen("sleeve", reading.sleeve)];
+  const neckline = kind === "tee" || kind === "dress" ? [seen("neckline", reading.neckline)] : [];
   const skirt = kind === "dress" ? [seen("skirt", reading.skirtShape)] : [];
+  // A deel is nearly always worn with a sash, so one not seen is asked about; a dress only about a belt seen. A broad belt's
+  // width is always asked: the reader called two of three 8 cm sashes wide (2026-12-22).
+  const hasBelt = (kind === "dress" || kind === "deel") && reading.details.includes("belt");
+  const belt: PhotoReviewItem[] = hasBelt ? [reading.beltWidth.value === "narrow" ? seen("belt", reading.beltWidth) : { field: "belt", confidence: "low", note: "estimated" }] : kind === "deel" ? [{ field: "belt", confidence: "low", note: "guessed" }] : [];
   const length: PhotoReviewItem = measures?.hem ? { field: "length", ...MEASURED } : seen("length", reading.lengthClass, "estimated");
   const fit: PhotoReviewItem = measures?.fit ? { field: "fit", ...MEASURED } : seen("fit", reading.fit);
   return {
-    items: [fit, ...neckline, ...skirt, ...sleeve, length, seen("fabric", reading.fabric), seen("print", reading.print)],
+    items: [fit, ...neckline, ...skirt, ...belt, ...sleeve, length, seen("fabric", reading.fabric), seen("print", reading.print)],
     quality: measures?.quality ?? null,
     isPersonFound: measures !== null,
-    ...(guides ? { guides: hasSleeve ? guides : { ...guides, sleeveAt: null } } : {}),
+    ...(guides ? { guides: hasSleeve && kind !== "dress" ? guides : { ...guides, sleeveAt: null } } : {}),
   };
 }

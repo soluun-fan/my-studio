@@ -57,11 +57,7 @@ function bake(gender) {
   }
   for (const folder of ["torso", "breast", "hip", "stomach", "buttocks", "neck", "arms", "legs"]) {
     for (const file of readdirSync(join(data, "targets", folder)).sort()) {
-      // Of the nipple targets only one is kept, never blended in: the points it moves mark the nipple patch smoothNipples flattens.
-      const isNipplePatch = file === "nipple-point-decr.target.gz";
-      if (!file.endsWith(".target.gz") || /young|old|child|baby/.test(file) || (/nipple/.test(file) && !isNipplePatch)) continue;
-      // Neck, arms and legs: only their measurement targets (what fitBody fits to), as in the committed files.
-      if (["neck", "arms", "legs"].includes(folder) && !file.startsWith("measure-")) continue;
+      if (!file.endsWith(".target.gz") || /young|old|child|baby|nipple/.test(file)) continue;
       add(`${folder}/${file.replace(".target.gz", "")}`, `${folder}/${file}`);
     }
   }

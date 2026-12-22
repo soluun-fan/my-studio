@@ -32,13 +32,15 @@ export function sewPartsOn(design: GarmentDesign, pattern: DraftedPattern): Garm
     if (!isAddedPartId(id) || !cut) continue;
     if (cut.kind === "patch") { ({ pieces, seams } = sewPatchOn({ pieces, seams }, id, cut)); continue; }
     const isTier = cut.on.startsWith("part-"), own: PartRing[] = [];
-    const rings = isTier ? ringsOf.get(cut.on) ?? [] : partRingEdges(pieces, cut.on as PartEdge, cut);
+    const rings = isTier ? ringsOf.get(cut.on) ?? [] : partRingEdges(pieces, cut.on as PartEdge, cut).map((ring) => (cut.sailor ? fromCentreFront(ring) : ring));
     for (const { side, edges } of rings) {
       const ring = `${id}${side}`, on = isTier ? `${cut.on}${side}` : undefined;
       const shared = panelledRing({ pieces, seams }, edges, cut.panels);
       const bases = new Map(shared.pieces.map((piece) => [piece.key, piece])), first = bases.get(shared.groups[0][0].piece)!;
       const hang = first.part?.hang ?? (cut.on === "neckline" ? "over" : cut.on === "waist" ? (first.key === "front" ? "out" : "over") : "down");
-      const placement = first.part ? { ...first.placement, y: first.placement.y + (first.placement.round.startsWith("arm") ? 1 : -1) * (first.part.cut.depth / 100 + APART) } : placementOf(first, shared.groups[0][0].edge, hang, cut.on);
+      // Round an armhole it lies on the arm, where that armhole's binding starts.
+      const band = cut.on === "armhole" ? shared.pieces.find(({ key }) => key === `armholeBand${side}`) : undefined;
+      const placement = band ? { ...band.placement, y: band.placement.y + APART } : first.part ? { ...first.placement, y: first.placement.y + (first.placement.round.startsWith("arm") ? 1 : -1) * (first.part.cut.depth / 100 + APART) } : placementOf(first, shared.groups[0][0].edge, hang, cut.on);
       const made = shared.groups.map((group, k, { length }) => partPanelPiece(id, k ? `${ring}-${k + 1}` : ring, { ring, ...(on && { on }), from: k / length, to: (k + 1) / length, cut, hang },
         { ...placement, at: { x: ((length - 1) / 2 - k) * (cut.free / 100 + APART) + (cut.radius === null ? cut.sewn / 200 : 0), y: 0 } }, group));
       const sewn = new Set(shared.groups.flat().map(({ piece, edge }) => `${piece}/${edge}`));
@@ -49,4 +51,10 @@ export function sewPartsOn(design: GarmentDesign, pattern: DraftedPattern): Garm
     ringsOf.set(id, own);
   }
   return { ...design, pieces, seams };
+}
+
+/** A ring walked from centre front (where the front's left half starts): a sailor collar's halves meet there and at centre back. */
+function fromCentreFront(ring: PartRing): PartRing {
+  const start = ring.edges.findIndex(({ piece, edge }) => piece === "front" && edge.endsWith("Left"));
+  return start <= 0 ? ring : { ...ring, edges: [...ring.edges.slice(start), ...ring.edges.slice(0, start)] };
 }

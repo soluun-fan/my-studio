@@ -75,12 +75,12 @@ export function topDesign(spec: GarmentSpec, pattern: DraftedPattern, mannequin:
   const cuffs = cuffPieces(pattern, sleeves.pieces);
   const bindings = armholeBandPieces(pattern, mannequin, pieces);
   const skirt = dressSkirtPieces(pattern, pieces);
-  const sash = sashRing(pattern, spec.measurements.waist, pieces, VIEWER.neckY);
+  const sash = sashRing(pattern, mannequin, pieces, VIEWER.neckY);
   // The chest is measured across at the underarm.
   const underarm = patternPieceOf(pattern, "front").dimensions.find(({ kind }) => kind === "quarterChest")!.from.y / 100;
   return {
     pieces: [...pieces, ...(zip ? zip.pieces : []), ...sleeves.pieces, ...cuffs.pieces, ..."pieces" in band ? band.pieces : [band.piece], ...bindings.pieces, ...skirt.pieces, ...sash.pieces, ...(pocket ? [pocket.pocket] : [])],
     seams: [...seams, ...(zip ? zip.seams : []), ...sleeves.seams, ...cuffs.seams, ...band.seams, ...bindings.seams, ...skirt.seams, ...sash.seams, ...(pocket ? [pocket.seam] : [])],
-    underarmY: VIEWER.neckY - underarm,
+    underarmY: VIEWER.neckY - underarm, ...(sash.drawnIn && { drawnIn: sash.drawnIn }),
   };
 }

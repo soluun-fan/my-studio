@@ -1,12 +1,12 @@
 "use client";
 
-import { Check } from "lucide-react";
 import { useDictionary } from "@/lib/i18n/useDictionary";
 import type { GarmentKind } from "@/types/pattern";
 import type { PhotoReview, ReviewField } from "@/types/photo";
 import { reviewChoices } from "../_features/reviewChoices";
 import { reviewValueName } from "../_features/reviewValueName";
 import { usePhotoReview } from "../_features/usePhotoReview";
+import PhotoQuestion from "./PhotoQuestion";
 import ReviewChoice from "./ReviewChoice";
 
 type PhotoReviewListProps = {
@@ -21,11 +21,16 @@ const POOR_POSE = new Set(["unseen_body", "leaning", "turned"]);
 
 /**
  * The photo review card (photo plan 1–2): what the reading chose, how sure it was, each choice a chip to change in place
- * (fabric by feel), and which choices still want a look before the user trusts the pattern (SPEC photo-to-3d §8).
+ * (fabric by feel). What the photo did not show clearly is asked, one question at a time, before the user trusts the pattern (SPEC photo-to-3d §8).
  */
 export default function PhotoReviewList({ review, current, kind, onChoose }: PhotoReviewListProps) {
   const dictionary = useDictionary(), t = dictionary.photo.review;
   const { rows, toCheck, confirm } = usePhotoReview(review, current);
+  const asked = rows.find((row) => row.isToCheck);
+  const answer = (field: ReviewField, value: string | number) => {
+    confirm(field);
+    if (value !== current[field]) onChoose(field, String(value));
+  };
   const poseNote = !review.isPersonFound ? t.noPerson : review.quality && POOR_POSE.has(review.quality) ? t.poorPose : null;
 
   return (
@@ -34,6 +39,17 @@ export default function PhotoReviewList({ review, current, kind, onChoose }: Pho
         {t.title}
         {toCheck > 0 && <span className="rounded bg-[var(--warn)]/15 px-1.5 text-[10px] text-ink">{t.toCheck.replace("{count}", String(toCheck))}</span>}
       </p>
+      {asked && (
+        <PhotoQuestion
+          key={asked.field}
+          field={asked.field}
+          left={toCheck}
+          value={current[asked.field]}
+          choices={reviewChoices(asked.field, kind, current[asked.field])}
+          nameOf={(choice) => reviewValueName(dictionary, asked.field, choice)}
+          onAnswer={(choice) => answer(asked.field, choice)}
+        />
+      )}
       <p className="text-[10px] text-ink-2">{t.tapToChange}</p>
       <ul className="mt-1 space-y-0.5">
         {rows.map((row) => {
@@ -47,11 +63,6 @@ export default function PhotoReviewList({ review, current, kind, onChoose }: Pho
                 <ReviewChoice label={t.fields[row.field]} value={String(value)} choices={choices} nameOf={nameOf} onPick={(choice) => onChoose(row.field, choice)} />
               ) : (
                 <span title={t.notes[row.note]} className="min-w-0 flex-1 truncate text-ink">{nameOf(value)}</span>
-              )}
-              {row.isToCheck && (
-                <button type="button" onClick={() => confirm(row.field)} aria-label={t.confirm} title={t.confirm} className="flex size-4 shrink-0 items-center justify-center rounded border border-line text-ink hover:bg-surface-2">
-                  <Check className="size-3" aria-hidden />
-                </button>
               )}
             </li>
           );

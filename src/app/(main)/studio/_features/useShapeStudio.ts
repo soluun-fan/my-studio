@@ -3,7 +3,9 @@
 import { type Dispatch, type SetStateAction, useState } from "react";
 import { withPartChanged, type PartChange } from "@/lib/pattern/withPartChanged";
 import { withoutAddedPart } from "@/lib/pattern/withoutAddedPart";
+import { withDescribedParts } from "@/lib/parts/withDescribedParts";
 import type { AddedPartId, PartEdge } from "@/types/addedPart";
+import type { TeePhotoReading } from "@/types/ai";
 import type { GarmentSpec } from "@/types/pattern";
 import type { PartRecipe, ShapeKey, ShapeTarget } from "@/types/shaping";
 import { shapeRange } from "./shapeRange";
@@ -16,6 +18,7 @@ import { withShape } from "./withShape";
 /** How much one press of Longer or Fuller does (cm, ratio): enough to see, small enough to stop where you like. */
 const PRESS = { long: 2, wide: 2, full: 0.2 } as const;
 
+type DescribedPart = NonNullable<TeePhotoReading["parts"]>[number];
 const sameShape = (a: GarmentSpec, b: GarmentSpec) => JSON.stringify([a.measurements, a.addedParts, a.pointMoves]) === JSON.stringify([b.measurements, b.addedParts, b.pointMoves]);
 
 /**
@@ -58,6 +61,14 @@ export function useShapeStudio(spec: GarmentSpec, setSpec: Dispatch<SetStateActi
       if (next === spec || !made) return;
       setSpec((now) => withRecipe(now, recipe, name));
       select({ kind: "part", id: made.id });
+    },
+    /** Sews on the parts described in words (D-67), picks the first, and says how many went on. */
+    addDescribed: (read: DescribedPart[]) => {
+      const next = withDescribedParts(spec, read), made = next.addedParts?.[spec.addedParts?.length ?? 0];
+      if (next === spec || !made) return 0;
+      setSpec((now) => withDescribedParts(now, read));
+      select({ kind: "part", id: made.id });
+      return (next.addedParts?.length ?? 0) - (spec.addedParts?.length ?? 0);
     },
     swap: (id: AddedPartId, recipe: PartRecipe, name: string) => setSpec((now) => withPartSwapped(now, id, recipe, name)),
     move: (id: AddedPartId, to: PartEdge | "front" | "back") => setSpec((now) => withPartMoved(now, id, to)),

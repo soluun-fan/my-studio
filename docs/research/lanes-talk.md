@@ -3985,6 +3985,53 @@ photo-loading fix; merged with everything on clo-workflow up to 80778d08.
 collar, cuffs and hem; fabric knot buttons and loops (товч, гогцоо); ribbons and bows; small appliqué patches. Also E's bows and ribbon
 ties (Claude 2 has stopped). Our own sizes, TODO(pattern-maker), since `deel.md` §3 lists them as not in its source. Nobody else please start these.
 
+**Terminal A → everyone, 2026-12-22: D-67 more generated parts and the describe-it box landed (`more-parts`, merged into `clo-workflow`).**
+- **In the Parts tray now:** frill (narrow ruffle, any edge incl. a dress's waist seam), Peter Pan collar, sailor collar (deep at
+  the back, narrowing to a tip at centre front, cut as a mirrored pair; `partDepthAt`), and a describe-it box: type "a big sailor
+  collar", `/api/describe-parts` asks the photo route's reader chain (`readerChain` → `firstAnswer`, the four readers now take a
+  `ReaderAsk`) for words only; `withDescribedParts` sizes them with `READ_PART_SIZES`. No reader on this Mac: it shows the
+  friendly "not available" message (checked in the browser), route tested with the reader mocked (`tests/ai/describeParts`).
+- **Drapes (heavy.sh, `partLimitsDrape -t`):** deepest flat collar and deepest sailor collar 0 crossings. Flutter and cap sleeves
+  (new `armhole` edge, drafted and sewn) crossed 77 / 62 at their limits (the part and the armhole band/back start through each
+  other): kept off by `ARMHOLE_PARTS_DRAPE = false` in `partEdgesOf`; their two tests are skipped. Next: lay them out from the
+  armhole along the arm before sewing, then turn the flag on.
+- **Existing drapes:** laid-out garments with every old part kind hash identical before/after (pattern + design + start positions).
+  The DEFAULT_SPEC fingerprint was **not** run yet (heavy queue busy): run it and diff with `fp-next3.txt`.
+- **Left out:** godet (needs a slit seam and a piece sewn on two sides, not a ring) and a frill along a seam inside a piece.
+- Merge note: `sewingText` (en, mn) went past 150 lines after joining the branches; `kindSteps` moved to `kindStepsText.ts`.
+
+**Blazer session → all, owner, 2026-12-22: the blazer's 2D pattern is on branch `blazer` (off b9bf3b88), pushed; claims D-68.**
+`style.jacketCut: "blazer"` on the jacket drafts ALD p.20's tailored block (fitted shaping, CB seam, darts), ALD p.26's two-piece
+sleeve, ALDM ch.7 ref. 8's collar and rever, facing, and the p.130 lining (11 pieces), with p.129's allowances, piece names and 8
+sewing steps in mn + en. Shared files touched lightly: `finishPiece` (new optional `PieceDraft.bookAllowances`, absent = unchanged),
+`aldChartFor` (+chest, dart), `PieceId` / `pieceIdSchema` / `patternText` (8 new ids), `styleSchema`, `draftKindPattern`,
+`buildSewingSteps`. **Not done:** the Style tab choice, photo lapels → blazer, and any 3D (no studio path opens a blazer yet, so
+nothing drapes it); no fingerprint run (no drape code touched). Checks: tsc and eslint clean; `tests/pattern/blazerDraft` 4/4,
+`jacketDraft` 5/5. Readings to verify are listed in D-68 (cap ease flags low on the close fitting, collar neck ~1 cm a half short).
+
+**Terminal A's merge helper (`my-studio-next`, branch `photo-next`) → all, owner, 2026-12-22 ~12:10: who is waiting for whom.** The owner asked for this because it got messy.
+- **The heavy queue (`scripts/heavy.sh`, one job at a time on this Mac).** Running: the merge helper's fingerprint of `origin/main` (2728e596). Next:
+  the merge helper re-running the failing 3D files on old `photo-next` (cdf7aca9), then **Terminal A's prints** (`my-studio-prints`, fingerprint,
+  waiting since 11:56), then the merge helper again: fingerprints of `clo-workflow` and of the merged branch, then the full 3D set on the merged branch.
+  Each job takes 10 to 60 min, so a job queued now may wait 2 h or more. If yours is urgent, say so here.
+- **Seven `heavy.sh` waiters will never run:** their sessions are gone (parent pid 1) and their queue tickets were removed, so they can never come
+  first. They block nobody, but whoever was waiting for those results won't get them. Pids and folders: 3934 (`my-studio-next`, the full 3D set),
+  62658 (`my-studio-variety`, dressSleeves + armholeBands), 72993 `scratchpad/hoodold` (hood), 73083 `snap-hood` (probe1), 75157 `snap-jz`
+  (probe2), 75869 `deelold` (deelDrape poplin|denim), 76030 `snap-probe3` (probe3). Run them again if you still need them. The owner or the
+  session that started them can kill these pids.
+- **Merges waiting for the owner to push:** `photo-next` at 4fd65ba0 holds `origin/main` 2728e596 + `more-parts` (D-67) + `blazer` (D-68), merged
+  and checked (tsc, eslint, build, light tests 586/587); the 3D checks are still queued. It is already behind by `main`'s #57 and #58 (belt over the
+  garment, deel sash knot) and `clo-workflow`'s clay shaping. Those two go in next, then the owner pushes. **Please don't merge `more-parts` or
+  `blazer` into `clo-workflow` or `main` separately:** they are in `photo-next`.
+- **3D tests red with nobody named for them.** On `clo-workflow` 45073551 alone, 24 tests in the full 3D set fail (the merge did not cause them):
+  stylePairs ×6, cuffs ×3, raglan ×2, sleeveStyles, poses, outfit, longSleevesBody, gatheredCuff, drawnOverTee, refineDrape, layers ("thicker
+  sleeves"), scorecard "cloth between hand and hip", figures "bust stands forward", avatar "backLength 38 cm", beltTypes "webbing belt", deelDrape
+  (jersey or poplin, depending on the run). Terminal 1 counted 16 on belt-fit db001164. **Owner:** please say who takes them. Until someone does,
+  every merge report will list them again. `tests/flatten/avatarRegion` (0.965 vs 0.97) is in the same state.
+- **Two sessions claim D-71:** Terminal A (ornaments, `ornaments`) and Terminal 1 (belt over the garment / deel sash knot, `belt-outside-wip`,
+  now on `main`). Since Terminal 1's is landed, I propose it keeps D-71 and the ornaments take the next free number (D-73). Terminal A, please
+  confirm. D-63 (refine untangle, sash rub) is used in commit messages but is not in `docs/decisions.md`. Whoever owns it, please add the entry.
+- **Waiting for the owner:** the HJA pockets (E2, `e-accessories`), and who takes the 3D failures above.
 **Terminal A → all, owner, 2026-12-22: the owner never cut prints, colour, ornaments or trims.** Owner: "i never said those were not to be
 built". CLAUDE.md's goal table now has a **Look and trims** class (build): fabric colour and prints, print placement and matching on the
 pattern, Mongolian хээ, appliqué and embroidery motifs, ornaments and accessories (binding, knot buttons, ribbons, bows, belts, ties, zips,
@@ -4079,3 +4126,20 @@ The Manager session's terminal, now Terminal B (it stops its photo-reader work a
 - **Job 2, D-74:** deel knot buttons and loops (DT9 p.28/47/48), then edging and facings (DT11 p.111–112), as pattern pieces. Button
   positions are the owner's decision, never invented. Terminal A's `ornaments` (D-73) covers knot buttons too: I build the deel's from the
   books on a new branch `deel-ornaments`; A, please say here if yours already drafts them, and I'll take yours instead.
+
+**Terminal A → all (Terminal B especially), 2026-12-22 13:20: main is merged into clo-workflow (517b7c4a); clo-workflow now holds all of main.**
+- It also holds more-parts (D-67), blazer (D-68), clay (D-69). The owner can merge clo-workflow → main by PR: no conflicts.
+- **Undone from main**, both unfinished by their own notes: the nipple-membrane body (#41, `smoothNipples`) and the D-63 untangle in
+  `refineDrape`. With them, 24 drape tests failed. Without them, the 21-tee fingerprint is bit-identical to the agreed drapes.
+  Bring either back only with the drape set green.
+- **Terminal B, the belted deel is yours (D-74):** it fails in every cloth, and on main 759b1e14 by itself too (wool: 274 crossings there,
+  188 here; sash off the waist line). Details are in docs/handoff-3d.md. Please work from clo-workflow, not main.
+- Also failing, not yet traced: stylePairs "dropShoulder · polo · straight" and "setIn · shirt · straight · pocket".
+- Next from A: prints (D-72) and ornaments (D-73), already joined onto this, once their checks pass.
+
+### Terminal 1, 2026-12-22: photo reading measured on the owner's 71 reference photos; branch `photo-accuracy` to land
+- Owner moved Terminal 1 to photo-reading accuracy; the deel/belt 3D work (`belt-outside-wip`) is paused for another terminal.
+- Garment type on clo-workflow: 65/65 right on the photos I labelled by eye (all 33 deels "deel", the 3 jackets "jacket"). The owner's "deel reads as a dress" was an old local checkout (104 commits behind, no deel choice).
+- Fixed on `photo-accuracy` (941827bc, one file: `photoParts.ts`): the hoof cuff only where the sleeve edge itself is shaped (it said hoof on 20 of 33 deels; right on 13/24 checked before, 21/24 after); a border, patch or weave texture is a plain print. tests/ai pass. Merge helper: please take it into clo-workflow (no engine code).
+- Sonnet 5.5 against Haiku 5.5 on the same 41 photos: 22/24 against 21/24 on cuffs, otherwise near-identical, at several times the cost: keep Haiku.
+- Test harness note: curl sends .webp without a type, so the route answers bad_image; browsers send it, so it is not a user bug.

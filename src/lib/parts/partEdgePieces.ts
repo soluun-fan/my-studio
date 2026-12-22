@@ -23,6 +23,8 @@ export function partEdgePieces({ pieces }: Pick<DraftedPattern, "pieces">, on: P
     // A raglan's sleeves reach the neckline.
     return { pieces: found("front", "back", "sleeve").filter((piece) => isTagged(piece, edge)), edge, rings: 1, ...(edge === "neck" && { turn: NECK_TURN }) };
   }
+  // Each armhole is its own ring, half on the front and half on the back.
+  if (on === "armhole") return { pieces: found("front", "back").filter((piece) => isTagged(piece, "armhole")), edge: "armhole", rings: 2 };
   if (on === "waist") {
     const seam = found("front", "back").filter((piece) => isTagged(piece, "waist"));
     return seam.length ? { pieces: seam, edge: "waist", rings: 1 } : { pieces: found("skirtFront", "skirtBack", "pantsFront", "pantsBack"), edge: "top", rings: 1 };

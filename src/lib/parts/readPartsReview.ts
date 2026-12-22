@@ -3,7 +3,7 @@ import type { TeePhotoReading } from "@/types/ai";
 import type { PhotoReview } from "@/types/photo";
 
 type ReadPart = NonNullable<TeePhotoReading["parts"]>[number];
-const EDGES: Partial<Record<ReadPart["on"], PartEdge>> = { neckline: "neckline", sleeve_hem: "sleeveHem", waist: "waist", hem: "hem" };
+const EDGES: Partial<Record<ReadPart["on"], PartEdge>> = { neckline: "neckline", armhole: "armhole", sleeve_hem: "sleeveHem", waist: "waist", hem: "hem" };
 
 /**
  * How sure the reader was of each part made from what it named (`readingToParts`, `made`; every tier as sure as the reading it came

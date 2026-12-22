@@ -3,9 +3,7 @@ import Anthropic from "@anthropic-ai/sdk";
 import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
 import { AiError } from "./AiError";
 import { AI_SETTINGS } from "./aiSettings";
-import type { EncodedPhoto } from "./readImageField";
-import { teePhotoReadingSchema } from "./schema/teePhotoReadingSchema";
-import { TEE_PHOTO_PROMPT } from "./teePhotoPrompt";
+import type { ReaderAsk } from "@/types/ai";
 
 type ImageType = "image/jpeg" | "image/png" | "image/webp" | "image/gif";
 
@@ -20,25 +18,25 @@ function aiErrorOf(error: unknown): AiError {
 }
 
 /**
- * Reads the garment with a hosted Claude vision model (`ANTHROPIC_API_KEY`; model `ANTHROPIC_VISION_MODEL`, default Claude Haiku
- * 5.5). The answer is constrained to `teePhotoReadingSchema` (structured output), at low effort: it is a classification, and a
- * visitor waits for it. Slower than `hostedTimeoutMs` counts as busy, so the next reader gets the photo.
+ * Asks a hosted Claude vision model (`ANTHROPIC_API_KEY`; model `ANTHROPIC_VISION_MODEL`, default Claude Haiku 5.5) about a garment
+ * photo or a part described in words. The answer is constrained to the ask's schema (structured output), at low effort: it is a
+ * classification, and a visitor waits for it. Slower than `hostedTimeoutMs` counts as busy, so the next reader is asked.
  */
-export async function readWithClaude(photo: EncodedPhoto, apiKey: string, signal?: AbortSignal): Promise<unknown> {
+export async function readWithClaude({ system, text: asked, schema, photo }: ReaderAsk, apiKey: string, signal?: AbortSignal): Promise<unknown> {
   const client = new Anthropic({ apiKey, timeout: AI_SETTINGS.hostedTimeoutMs, maxRetries: 1 });
   try {
     const response = await client.messages.create(
       {
         model: process.env.ANTHROPIC_VISION_MODEL?.trim() || "claude-haiku-5-5",
         max_tokens: 4096,
-        system: TEE_PHOTO_PROMPT,
-        output_config: { effort: "low", format: zodOutputFormat(teePhotoReadingSchema) },
+        system,
+        output_config: { effort: "low", format: zodOutputFormat(schema) },
         messages: [
           {
             role: "user",
             content: [
-              { type: "image", source: { type: "base64", media_type: photo.mediaType as ImageType, data: photo.data } },
-              { type: "text", text: "Read this garment." },
+              ...(photo ? [{ type: "image" as const, source: { type: "base64" as const, media_type: photo.mediaType as ImageType, data: photo.data } }] : []),
+              { type: "text", text: asked },
             ],
           },
         ],

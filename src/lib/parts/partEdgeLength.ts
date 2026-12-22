@@ -14,15 +14,21 @@ function lengthWhere(piece: PatternPiece, isPicked: (segment: PatternPiece["outl
   return total;
 }
 
-/** The true length (cm) of a garment's edge round one ring (one sleeve, one leg, or the whole body), as drafted and edited, how many rings it makes, and how far it turns where a part lies out over the shoulders from it (`NECK_TURN`). Undefined without one. */
-export function partEdgeLength(pattern: Pick<DraftedPattern, "pieces">, on: PartEdge): { length: number; rings: number; turn?: number } | undefined {
+/**
+ * The true length (cm) of a garment's edge round one ring (one sleeve, one leg, or the whole body), as drafted and edited, how many rings
+ * it makes, and how far it turns where a part lies out over the shoulders from it (`NECK_TURN`). `front`: the share of it the front piece
+ * has, where it turns (a sailor collar narrows over it). Undefined without one.
+ */
+export function partEdgeLength(pattern: Pick<DraftedPattern, "pieces">, on: PartEdge): { length: number; rings: number; turn?: number; front?: number } | undefined {
   const { pieces, edge, rings, turn } = partEdgePieces(pattern, on);
-  const once = pieces.reduce((sum, piece) => {
+  const lengthOf = (piece: PatternPiece) => {
     // A cuff's free edge is the fold down its middle: as long as the strip.
-    if (piece.id === "cuff") return sum + (piece.dimensions.find(({ kind }) => kind === "bandLength")?.value ?? 0);
-    return sum + lengthWhere(piece, (segment) => (edge ? segment.edge === edge : Boolean(segment.isHem)));
-  }, 0);
+    if (piece.id === "cuff") return piece.dimensions.find(({ kind }) => kind === "bandLength")?.value ?? 0;
+    return lengthWhere(piece, (segment) => (edge ? segment.edge === edge : Boolean(segment.isHem)));
+  };
+  const once = pieces.reduce((sum, piece) => sum + lengthOf(piece), 0);
   // Halves on the fold and pairs count twice, shared between the rings.
   const length = (once * 2) / rings;
-  return length > 1 ? { length, rings, ...(turn && { turn }) } : undefined;
+  const front = turn ? pieces.filter(({ id }) => id === "front").reduce((sum, piece) => sum + lengthOf(piece), 0) / once : 0;
+  return length > 1 ? { length, rings, ...(turn && { turn, front }) } : undefined;
 }

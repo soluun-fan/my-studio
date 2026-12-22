@@ -9,7 +9,7 @@ export type RingEdge = { piece: string; edge: string; length: number; isAgainst:
 export type PartRing = { side: "" | "Left" | "Right"; edges: RingEdge[] };
 
 const NAMES: Record<PartEdge, string[]> = {
-  neckline: ["neckLeft", "neckRight", "topLeft", "topRight", "neck"], waist: ["waistLeft", "waistRight"], hem: ["hem"], sleeveHem: ["hem"],
+  neckline: ["neckLeft", "neckRight", "topLeft", "topRight", "neck"], armhole: [], waist: ["waistLeft", "waistRight"], hem: ["hem"], sleeveHem: ["hem"],
 };
 const meanX = ({ points }: { points: { x: number }[] }) => points.reduce((sum, { x }) => sum + x, 0) / points.length;
 
@@ -19,6 +19,7 @@ const meanX = ({ points }: { points: { x: number }[] }) => points.reduce((sum, {
  * reach the neckline between front and back.
  */
 export function partRingEdges(pieces: readonly GarmentPiece[], on: PartEdge, { rings }: Pick<PartCut, "rings">): PartRing[] {
+  if (on === "armhole") return armholeRings(pieces);
   const isBodice = (piece: GarmentPiece) => piece.key === "front" || piece.key === "back";
   const isBottom = (piece: GarmentPiece) => /^(skirt|pants)(Front|Back)/.test(piece.key);
   const hasEdge = (piece: GarmentPiece, names: string[]) => piece.edges.some(({ name }) => names.includes(name));
@@ -41,4 +42,19 @@ export function partRingEdges(pieces: readonly GarmentPiece[], on: PartEdge, { r
   };
   if (rings === 1) return used.length ? [{ side: "", edges: ringEdges(used) }] : [];
   return (["Left", "Right"] as const).flatMap((side) => { const members = used.filter(({ key }) => key.endsWith(side)); return members.length ? [{ side, edges: ringEdges(members) }] : []; });
+}
+
+/**
+ * Each armhole as its binding is sewn (`armholeBandPieces`): from the underarm up the back, over the shoulder and down the front. Its
+ * edges are drawn from the shoulder down, so the back's run against the walk.
+ */
+function armholeRings(pieces: readonly GarmentPiece[]): PartRing[] {
+  const walk = [["back", "armholeLow", true], ["back", "armholeTop", true], ["front", "armholeTop", false], ["front", "armholeLow", false]] as const;
+  return (["Left", "Right"] as const).flatMap((side) => {
+    const edges = walk.flatMap(([key, name, isAgainst]) => {
+      const edge = pieces.find((piece) => piece.key === key)?.edges.find((one) => one.name === `${name}${side}`);
+      return edge ? [{ piece: key, edge: edge.name, length: polylineLength(edge.points), isAgainst }] : [];
+    });
+    return edges.length === walk.length ? [{ side, edges }] : [];
+  });
 }

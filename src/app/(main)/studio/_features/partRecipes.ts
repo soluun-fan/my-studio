@@ -12,5 +12,11 @@ export const PART_RECIPES: readonly PartRecipe[] = [
   { id: "capeCollar", kind: "edge", edges: ["neckline"], shape: { depth: 24, gather: 1, flare: 2.4 } },
   { id: "bellCuff", kind: "edge", edges: ["sleeveHem"], shape: { depth: 14, gather: 1, flare: 1.6 } },
   { id: "band", kind: "edge", edges: ["hem", "sleeveHem"], shape: { depth: 5, gather: 1, flare: 1 } },
+  // D-67: the frill is a narrow ruffle for a seam or an opening; the flat collars lie out over the shoulders; the sleeves go round a sleeveless armhole.
+  { id: "frill", kind: "edge", edges: ["waist", "neckline", "armhole", "sleeveHem", "hem"], shape: { depth: 4, gather: 2, flare: 1 } },
+  { id: "peterPanCollar", kind: "edge", edges: ["neckline"], shape: { depth: 7, gather: 1, flare: 1 } },
+  { id: "sailorCollar", kind: "edge", edges: ["neckline"], shape: { depth: 14, gather: 1, flare: 1 } },
+  { id: "flutterSleeve", kind: "edge", edges: ["armhole"], shape: { depth: 9, gather: 1, flare: 1.8 } },
+  { id: "capSleeve", kind: "edge", edges: ["armhole"], shape: { depth: 6, gather: 1, flare: 1 } },
   { id: "patch", kind: "patch", shape: { at: { x: 0.5, y: 0.35 }, width: 12, depth: 12 } },
 ];

@@ -4,7 +4,7 @@ import type { Vector3 } from "three";
  * A shell pieces are wrapped on: an upright or leaning tube whose cross-section is a flat-fronted oval (two half circles of
  * `radius` joined by straight stretches `2 × straight` wide). `centre` is on its axis where `y` is 0; `down` runs along it.
  */
-export type Shell = { centre: Vector3; down: Vector3; left: Vector3; front: Vector3; radius: number; straight: number };
+export type Shell = { centre: Vector3; down: Vector3; left: Vector3; front: Vector3; radius: number; /** How much a piece is stretched as it is laid round (1 when missing). */ stretch?: number; straight: number };
 
 /**
  * The point `along` metres round the shell from its front (towards `left`) and `y` metres down it. Walking round the shell is
