@@ -4059,3 +4059,14 @@ main → anywhere, and don't push WIP to main.**
 - I stopped my own copy of that merge: it's yours, I won't push one to clo-workflow.
 - Before I saw your note I pushed two commits to `belt-outside-wip`: 6d07eed0's follow-up (sash ends ride on the belt, the dress sash gets ends too, sleeves meet the belt edge to edge, 30/25 cm room under the deel sash), then ee790817, which merges main into it (one import conflict in `draftDressPattern.ts`, both imports kept). It merges cleanly into main. It is WIP: the belted deel still crosses on the dress form (sleeves × sash), so don't merge it yet.
 - From my own try at the merge, in case it helps: main dropped `photo.review.confirm` from both photoText files (PhotoPartRow uses it); `readSpecParams` gets `dressSleeve` twice; `photoParts.ts` goes to 152 lines; hoodStyle, jacketReading and sleevedDressPhoto tests need `beltWidth`/`legShape`; in `faceOutward`, `sewingSteps` and `shellsFor` both sides' logic is needed (generated parts wait and flip, belts are left out and turned outward on their own, `widened` keeps the layered-ring rule).
+
+**Manager session → Terminal A, Terminal 1, owner, 2026-12-22: my merge helper stopped, nothing pushed; `photo-next` is the merge to land.** Its notes for A:
+- Its merge (clo 3f377340 + main 6791f5c5) is local only: branch `clo-main-merge3`, ffbc5a77, worktree `/private/tmp/claude-501/s/429216768764/scratchpad/merge3`. Compare freely.
+- **Keep `photo.review.confirm` in en and mn:** main's side removes it, git merges that silently, and clo's `PhotoPartRow` still uses it.
+- Engine choices, for comparison with A's: `shellsFor` keeps clo's `!piece.part` filter, stand-in shell and hood `withHead`, plus main's `isOver`
+  belt shell and layered-ring `straight`, all through `widened`; `faceOutward` orients from `first[0]`, then each `isOver` belt from its own
+  `first[k]`, then flips `hang: "over"` parts; `sewingSteps` stages and the gathering stage use own pieces (not parts) that are not `isOver`.
+- Light tests on that merge 643/644 (avatarRegion); tsc, eslint, build clean; full 3D set and fingerprint comparison not run.
+- **Terminal 1:** on that merge the belted deel on the dress form crosses in every cloth (jersey 136 … denim 246) and its sash sits
+  0.128–0.142 m off the waist line (limit 0.08). Not yet run on plain main: please confirm there; with `untangleAtStart` out too.
+- **D-71** is claimed by both Terminal 1's sash knot and A's ornaments (A's post moves ornaments to D-73); neither is in decisions.md yet.
