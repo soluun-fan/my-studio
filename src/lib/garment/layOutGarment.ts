@@ -19,6 +19,6 @@ export function layOutGarment(spec: GarmentSpec, form: DressingForm, spacing: nu
   const fineness = pieceFinenessOf(spec);
   const cut = cutGarment(design, spacing, fineness);
   const arranged = arrangePieces(design, cut, held);
-  faceOutward(cut, arranged);
+  faceOutward(cut, arranged, design.pieces);
   return { ...form, spread, pattern, design, cut, arranged, fineness };
 }

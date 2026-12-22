@@ -22,7 +22,7 @@ export function arrangePieces(design: GarmentDesign, cut: CutGarment, mannequin:
     cut.panels[k].points.forEach((_, local) => {
       const [flatRound, flatDown] = flat[local], [r, d] = [flatRound - middle[0], flatDown - middle[1]];
       const [round, down] = spin ? [middle[0] + r * cos - d * sin, middle[1] + r * sin + d * cos] : [flatRound, flatDown];
-      shellRound(shell, (turn / (2 * Math.PI)) * around + round * across, start + down).toArray(positions, (cut.first[k] + local) * 3);
+      shellRound(shell, (turn / (2 * Math.PI)) * around + round * across * (shell.stretch ?? 1), start + down).toArray(positions, (cut.first[k] + local) * 3);
     });
   });
   return positions;

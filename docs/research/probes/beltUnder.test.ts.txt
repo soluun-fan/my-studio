@@ -1,0 +1,49 @@
+import { appendFileSync } from "node:fs";
+import { it } from "vitest";
+import { DEFAULT_SPEC } from "@/lib/constants";
+import { tunedFabric } from "@/lib/cloth/tunedFabric";
+import { prepareFall } from "@/lib/garment/prepareFall";
+import { sewnGarmentOf } from "@/lib/garment/sewnGarmentOf";
+import { wearerOf } from "@/lib/garment/wearerOf";
+import { applyGarmentKind } from "@/lib/pattern/applyGarmentKind";
+import { DISPLAY_FIGURES } from "@/app/(main)/studio/_features/displayFigures";
+import { garmentCrossings } from "../garment/garmentCrossings";
+it("under", () => {
+  const kind = process.env.CASE as "deel", base = applyGarmentKind(DEFAULT_SPEC, kind);
+  const spec = { ...base, style: { ...base.style, hasSash: true, sashWidth: (process.env.WIDTH ?? "narrow") as never }, measurements: { ...base.measurements, length: 135 } };
+  const wearer = wearerOf(spec, { kind: "body", gender: "female", display: "full", pose: "relaxed", ...DISPLAY_FIGURES.female }), sewn = sewnGarmentOf(spec, wearer);
+  const k = sewn.design.pieces.findIndex(({ key }) => key === "sash"), { panels, first } = sewn.cut;
+  const say = (when: string, at: (piece: number, local: number) => number[]) => {
+    const all = panels.map((panel, i) => panel.points.map((_, l) => at(i, l)));
+    const ys = all[k].map((q) => q[1]), y0 = Math.min(...ys), y1 = Math.max(...ys), cz = all[k].reduce((s, q) => s + q[2], 0) / ys.length;
+    // Compared in 24 directions round the body, front first: the sash's distance out, and the outermost and innermost deel cloth there.
+    const bins = (points: number[][]) => { const o: number[][] = Array.from({ length: 24 }, () => []); for (const [x, y, z] of points) if (y >= y0 - 0.01 && y <= y1 + 0.01) o[Math.round((Math.atan2(x, z - cz) / (2 * Math.PI)) * 24 + 24) % 24].push(Math.hypot(x, z - cz)); return o; };
+    const S = bins(all[k]), D = bins(all.flatMap((p, i) => (i === k || sewn.design.pieces[i].placement.round.startsWith("arm") ? [] : p)));
+    let under = 0, over = 0; const row = S.map((s, i) => { if (!s.length || !D[i].length) return "-"; const m = s.reduce((a, b) => a + b, 0) / s.length, gap = (m - Math.max(...D[i])) * 100; if (gap < 0) under++; else over++; return gap.toFixed(0); });
+    appendFileSync("../under.out", `${kind} ${process.env.WIDTH ?? "narrow"}${process.env.TIE ? ` tie ${process.env.TIE}` : ""} ${when}: directions with sash UNDER ${under}, over ${over} | cm outside the deel, front first: ${row.join(" ")}\n`);
+  };
+  say("laid out", (i, l) => [0, 1, 2].map((a) => sewn.arranged[(first[i] + l) * 3 + a]));
+  const { state, mesh } = prepareFall(sewn, sewn.loose, wearer, { main: tunedFabric("linen", undefined) });
+  say("sewn", (i, l) => [0, 1, 2].map((a) => state.positions[panels[i].particleOf[l] * 3 + a]));
+  // Seen from outside: a ray from each point of the belt straight out; covered when it meets other cloth of the trunk on its way.
+  const p = state.positions, sashOf = new Set<number>(Array.from(panels[k].particleOf)), T = mesh.triangles; let covered = 0, coveredArm = 0;
+  const cz = [...sashOf].reduce((s, v) => s + p[v * 3 + 2], 0) / sashOf.size;
+  const armOf = new Set<number>(panels.flatMap((panel, i) => (sewn.design.pieces[i].placement.round.startsWith("arm") ? Array.from(panel.particleOf) : [])));
+  for (const v of sashOf) {
+    const o = [p[v * 3], p[v * 3 + 1], p[v * 3 + 2]], l = Math.hypot(o[0], o[2] - cz), d = [o[0] / l, 0, (o[2] - cz) / l]; let hit = 0;
+    for (let t = 0; t < T.length && !hit; t += 3) {
+      if (sashOf.has(T[t]) && sashOf.has(T[t + 1]) && sashOf.has(T[t + 2])) continue;
+      const a = T[t] * 3, b = T[t + 1] * 3, c = T[t + 2] * 3;
+      if (Math.min(p[a + 1], p[b + 1], p[c + 1]) > o[1] || Math.max(p[a + 1], p[b + 1], p[c + 1]) < o[1]) continue;
+      const e = [0, 1, 2].map((x) => p[b + x] - p[a + x]), f = [0, 1, 2].map((x) => p[c + x] - p[a + x]);
+      const P = [d[1] * f[2] - d[2] * f[1], d[2] * f[0] - d[0] * f[2], d[0] * f[1] - d[1] * f[0]], det = e[0] * P[0] + e[1] * P[1] + e[2] * P[2]; if (Math.abs(det) < 1e-14) continue;
+      const S = [0, 1, 2].map((x) => o[x] - p[a + x]), u = (S[0] * P[0] + S[1] * P[1] + S[2] * P[2]) / det; if (u < 0 || u > 1) continue;
+      const Q = [S[1] * e[2] - S[2] * e[1], S[2] * e[0] - S[0] * e[2], S[0] * e[1] - S[1] * e[0]], w = (d[0] * Q[0] + d[1] * Q[1] + d[2] * Q[2]) / det; if (w < 0 || u + w > 1) continue;
+      if ((f[0] * Q[0] + f[1] * Q[1] + f[2] * Q[2]) / det > 0.0005) hit = armOf.has(T[t]) ? 2 : 1;
+    }
+    if (hit === 1) covered++; if (hit === 2) coveredArm++;
+  }
+  appendFileSync("../under.out", `${kind} ${process.env.WIDTH ?? "narrow"}${process.env.TIE ? ` tie ${process.env.TIE}` : ""} COVERED ${((100 * covered) / sashOf.size).toFixed(0)}% of the belt by the body of the garment, ${((100 * coveredArm) / sashOf.size).toFixed(0)}% by a sleeve\n`);
+  const h = Array.from(panels[k].particleOf, (v) => state.positions[v * 3 + 1]);
+  appendFileSync("../under.out", `${kind} ${process.env.WIDTH ?? "narrow"}${process.env.TIE ? ` tie ${process.env.TIE}` : ""} crossings ${garmentCrossings(state.positions, mesh.triangles)} below waist ${((sewn.mannequin.landmarks.waistY - h.reduce((a, b) => a + b, 0) / h.length) * 100).toFixed(1)} (${((sewn.mannequin.landmarks.waistY - Math.max(...h)) * 100).toFixed(0)}..${((sewn.mannequin.landmarks.waistY - Math.min(...h)) * 100).toFixed(0)})\n`);
+}, 300000);
