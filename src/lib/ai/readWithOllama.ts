@@ -31,7 +31,8 @@ export async function readWithOllama({ system, text, schema, photo }: ReaderAsk,
         model,
         stream: false,
         format: z.toJSONSchema(schema),
-        options: { temperature: 0, num_predict: 1024, repeat_penalty: 1.3 },
+        // Ollama's default 4096-token context no longer holds the prompt, schema and photo: the answer was cut off (or refused).
+        options: { temperature: 0, num_ctx: 8192, num_predict: 2048, repeat_penalty: 1.3 },
         messages: [
           { role: "system", content: system },
           { role: "user", content: text, ...(photo && { images: [photo.data] }) },
