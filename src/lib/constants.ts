@@ -136,7 +136,7 @@ export const HEM_ROWS = [0.016, 0.022];
  */
 export const DRAPE_SUBSTEP = 1 / 720, DRAPE_SECONDS = 2;
 /** Part of every stored drape's key (server and browser): raise it whenever the drape code changes what a request drapes to. */
-export const DRAPE_CACHE_VERSION = 1;
+export const DRAPE_CACHE_VERSION = 2;
 /** First part of the drape, in which pieces are eased from their arrangement to pattern size ("sewing"); not shown. */
 export const DRAPE_SEWING_SECONDS = 0.4;
 

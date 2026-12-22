@@ -61,6 +61,9 @@ describe("хантааз pattern (D-76)", () => {
     // The corner is on the right chest, and the hollow's handles lie inside the chord (into the piece).
     expect(curve.to.x).toBeLessThan(0);
     expect(top.to).toEqual(outer.start);
+    // Owner, 2026-12-23 (D-77): the corner, held by the knot button, 13 cm right of centre and 12 cm below the neck point.
+    expect(curve.to.x).toBeCloseTo(-13, 6);
+    expect(curve.to.y).toBeCloseTo(12, 6);
   });
 
   it("winds every piece clockwise and marks the button places", () => {

@@ -1,4 +1,5 @@
 import { VIEWER } from "@/lib/constants";
+import { LAYER_GAP } from "./layerGap";
 import type { GarmentDesign, GarmentPiece, GarmentSeam } from "@/types/garment";
 import type { DraftedPattern, PatternPiece, PieceId } from "@/types/pattern";
 import { flatLines } from "./flatLines";
@@ -11,27 +12,30 @@ const BACKWARDS = new Set(["shoulderRight", "armholeRight", "sideHighRight", "si
 
 const seam = (a: [string, string], b: [string, string]): GarmentSeam => ({ a, b });
 
-/** A drafted piece laid round the trunk: the back turned to face away, the outer front `layer` 1 over the inner front. */
-function trunkPiece(piece: PatternPiece, key: string, turn: number, layer: number): GarmentPiece {
+/** Where the outer front starts outside the inner front (m, owner 2026-12-23): it is kept outside it for the whole drape. */
+const OUTER_START = 0.005;
+
+/** A drafted piece laid round the trunk, the back turned to face away; the outer front (`isOuter`) over the inner front. */
+function trunkPiece(piece: PatternPiece, key: string, turn: number, isOuter = false): GarmentPiece {
   const names = taggedEdgeNames(piece).map((name) => (BACKWARDS.has(name.name) ? { ...name, isBackwards: true } : name));
   return {
     key, pieceId: piece.id, edges: pieceEdges(piece, names), finish: "fabric", hems: ["hem"], lines: flatLines(piece),
-    placement: { round: "trunk", turn, at: { x: 0, y: 0 }, y: VIEWER.neckY, across: turn === 0 ? 1 : -1, layer },
+    placement: { round: "trunk", turn, at: { x: 0, y: 0 }, y: VIEWER.neckY, across: turn === 0 ? 1 : -1, ...(isOuter ? { layer: 1 } : { out: LAYER_GAP - OUTER_START }) },
   };
 }
 
 /**
- * The хантааз (D-75) for the 3D engine, cut from the 2D pattern itself, so edits there reach it: back, inner front, and the
+ * The хантааз (D-76) for the 3D engine, cut from the 2D pattern itself, so edits there reach it: back, inner front, and the
  * outer front lapping over it to the right side seam, where three plies are sewn from the notch to the hem (as the deel's,
  * D-32), and the knot button holds the flap's corner to the inner front. The facings lie inside and are not draped.
  */
 export function vestDesign(pattern: DraftedPattern): GarmentDesign {
   const piece = (id: PieceId) => patternPieceOf(pattern, id);
-  const back = trunkPiece(piece("back"), "back", Math.PI, 0);
-  const outer = trunkPiece(piece("vestOuterFront"), "vestOuterFront", 0, 1);
+  const back = trunkPiece(piece("back"), "back", Math.PI);
+  const outer = trunkPiece(piece("vestOuterFront"), "vestOuterFront", 0, true);
   // The knot button holds the flap's corner to the inner front: a short mark there, sewn to the corner's edge.
   const hold = outer.edges.find(({ name }) => name === "engerButton")!.points;
-  const inner = { ...trunkPiece(piece("vestInnerFront"), "vestInnerFront", 0, 0), marks: [{ name: "button", points: hold }] };
+  const inner = { ...trunkPiece(piece("vestInnerFront"), "vestInnerFront", 0), marks: [{ name: "button", points: hold }] };
   const [B, O, I] = [back.key, outer.key, inner.key];
   const seams: GarmentSeam[] = [
     seam([O, "shoulderLeft"], [B, "shoulderLeft"]),
