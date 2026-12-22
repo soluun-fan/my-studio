@@ -4,6 +4,7 @@ import { readSpecParams } from "@/app/(main)/studio/_features/readSpecParams";
 import { reviewChoices } from "@/app/(main)/studio/_features/reviewChoices";
 import { PHOTO_PARTS } from "@/lib/ai/photoParts";
 import { teePhotoReadingSchema } from "@/lib/ai/schema/teePhotoReadingSchema";
+import { EXTRAS_PHOTO_PROMPT } from "@/lib/ai/extrasPhotoPrompt";
 import { TEE_PHOTO_PROMPT } from "@/lib/ai/teePhotoPrompt";
 import { DEFAULT_SPEC } from "@/lib/constants";
 import { PHOTO_CROP } from "@/lib/photo/photoCropSettings";
@@ -83,8 +84,8 @@ describe("ornaments placed on a garment, read from a photo (D-79)", () => {
 describe("the reader's prompt for prints and placed ornaments (D-79)", () => {
   it("offers every new choice, each told from its neighbours, and a reader that leaves placedMotif out still reads", () => {
     for (const value of ["floral", "paisley", "roundel", "cloud", "photo"]) expect(TEE_PHOTO_PROMPT).toContain(`"${value}"`);
-    expect(TEE_PHOTO_PROMPT).toContain("- placedMotif:");
-    expect(TEE_PHOTO_PROMPT).toMatch(/dragon roundels/);
+    expect(EXTRAS_PHOTO_PROMPT).toContain("- placedMotif:");
+    expect(`${TEE_PHOTO_PROMPT}${EXTRAS_PHOTO_PROMPT}`).toMatch(/dragon roundels/);
     const base = teePhotoReadingSchema.parse(JSON.parse(JSON.stringify(SAMPLE)));
     expect(base.placedMotif).toBeUndefined();
     expect(teePhotoReadingSchema.parse({ ...SAMPLE, placedMotif: { value: "badge", confidence: "high", source: "detected" } }).placedMotif?.value).toBe("badge");

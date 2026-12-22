@@ -61,7 +61,7 @@ async function readPicture(picture: Blob, signal: AbortSignal): Promise<PhotoToS
   const run = currentPhotoRun();
   const result = await postAiRequest<{ reading: TeePhotoReading; second?: TeePhotoReading | null }>(`/api/analyse-tee-photo${run ? `?run=${run}` : ""}`, form, signal);
   if (!result.ok) return result;
-  // Every garment type opens as the nearest drafted garment (D-87): a shirt as the jacket with a shirt collar, a hoodie as the hooded tee.
+  // Every garment type opens as the nearest drafted garment (D-88): a shirt as the jacket with a shirt collar, a hoodie as the hooded tee.
   const read0 = result.data.reading, type = read0.garmentType, reading = readingOfType(read0), second = result.data.second ? readingOfType(result.data.second) : null;
   const [colours, isKept, found] = await Promise.all([photoColours(picture, reading.garmentBox), keepStudioPhoto(picture), posing]);
   const readKind = garmentKind(readingToSpec(reading, DEFAULT_SPEC));
@@ -108,6 +108,6 @@ async function readPicture(picture: Blob, signal: AbortSignal): Promise<PhotoToS
   // A deel's cuffs seen in another colour are made (its sleeve facings turned out); a hoof cuff stays named as before.
   const details = kind === "deel" && cuffDye ? reading.details.filter((detail) => detail !== "cuffs") : reading.details;
   const href = withLowerHref(studioSpecHref(placedSpec, look, isKept, undraftedDetailsOf(kind, kind === "deel" && reading.deelSleeveEnd.value === "hoof_cuff" ? [...details, "cuffs"] : details, detailsOfParts(spec.addedParts)), measures), lower);
-  // Only a photo of no garment, or one an older reader could not name, asks first: any clothing opens (D-87).
+  // Only a photo of no garment, or one an older reader could not name, asks first: any clothing opens (D-88).
   return { ok: true, href, isDrafted: type ? type !== "not_clothing" : read0.garment !== "other" };
 }

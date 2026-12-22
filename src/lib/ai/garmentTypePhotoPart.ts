@@ -1,13 +1,12 @@
 import type { PhotoPart } from "@/types/photoParts";
 
 /**
- * The garment named in everyday words (D-87), alongside `garment`, so a shirt, hoodie or jumpsuit is made as the nearest garment Uran
- * drafts instead of turned away. Same values as `GARMENT_TYPES`. Not in `PHOTO_PARTS` (the core ask, whose grammar Claude already finds
- * too large): it is for the extras request, and until that exists no reader is asked it, so readings open as before.
+ * The garment named in everyday words (D-88), alongside `garment`, so a shirt, hoodie or jumpsuit is made as the nearest garment Uran
+ * drafts instead of turned away. Same values as `GARMENT_TYPES`. Asked in a request of its own (`garmentTypeAsk`): neither the core nor the extras ask had room under Claude's grammar limit.
  */
 export const GARMENT_TYPE_PHOTO_PART: PhotoPart = {
   field: "garmentType",
-  about: "Always answer: the same garment you read for garment, named in everyday words. A shirt that buttons down its whole front is \"shirt\" here even when garment is \"other\"; answer \"not_clothing\" only when no garment is visible at all.",
+  about: "Always answer: the garment you read, the same one as in the main reading, named in everyday words. A shirt that buttons down its whole front is \"shirt\" here; answer \"not_clothing\" only when no garment is visible at all.",
   choices: [
     { value: "tshirt", look: "a short-sleeved knit tee" },
     { value: "long_sleeve_tee", look: "a knit tee with long sleeves, no rib welt at the hem" },

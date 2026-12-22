@@ -12,7 +12,7 @@ function detailsOf(read: readonly UndraftedDetail[], make: GarmentTypeMake): Und
 }
 
 /**
- * A photo reading as the garment its `garmentType` names is made (D-87): the drafted garment that type opens as, the details and
+ * A photo reading as the garment its `garmentType` names is made (D-88): the drafted garment that type opens as, the details and
  * style choices its name settles (`GARMENT_TYPE_MAKES`), a cape collar named among the parts, trousers named as worn under a
  * jumpsuit. The type, the more particular word, wins over `garment` when the two disagree. Unchanged without a type, or for
  * "other_clothing" (a garment kept as `garment` read it) and "not_clothing".

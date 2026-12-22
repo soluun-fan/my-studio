@@ -1,7 +1,7 @@
 import type { GarmentType, GarmentTypeMake } from "@/types/garmentType";
 
 /**
- * Each garment type a photo can show, made as the nearest garment Uran drafts (D-87), so every photo of clothing opens in 3D.
+ * Each garment type a photo can show, made as the nearest garment Uran drafts (D-88), so every photo of clothing opens in 3D.
  * Only what the drafts already offer is used (tee collars, hood, sleeve lengths, D-58; the casual jacket and the blazer, D-60/D-68;
  * trousers' legs, D-56; a cape collar part, D-59; trousers under a top, coverage audit item 1). A detail named here that its garment
  * does not draft (a vest's missing sleeves, a coat's length past the jacket's) is listed on the photo card as left out, never dropped.

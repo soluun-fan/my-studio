@@ -8,7 +8,7 @@ import type { GarmentKind } from "@/types/pattern";
 type PhotoTypeLineProps = { type: GarmentType; kind: GarmentKind };
 
 /**
- * What the photo's garment was read as in everyday words and what the studio made it as (D-87): "Read as a hoodie: made as a T-shirt
+ * What the photo's garment was read as in everyday words and what the studio made it as (D-88): "Read as a hoodie: made as a T-shirt
  * with a hood." Once the garment is changed on the card to another kind, only what it was read as.
  */
 export default function PhotoTypeLine({ type, kind }: PhotoTypeLineProps) {
