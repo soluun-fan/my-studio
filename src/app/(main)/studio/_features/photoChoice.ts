@@ -4,19 +4,25 @@ import type { GarmentSpec } from "@/types/pattern";
 import type { ReviewField } from "@/types/photo";
 import type { DressSkirt, DressSleeve, Fit, Neckline } from "@/types/style";
 import type { SashChoice } from "./sashChoices";
+import { withTrimDyes } from "@/lib/pattern/withTrimDyes";
+import { contrastingHex } from "./contrastingHex";
 import { sashStyleOf } from "./sashStyleOf";
 
 type PhotoChoiceTargets = {
   setSpec: Dispatch<SetStateAction<GarmentSpec>>;
   setMaterial: (material: FabricId) => void;
   changeDye: (change: Partial<FabricDye>) => void;
+  /** The garment's colour: a contrast edging chosen by hand, with none measured, takes one that stands out on it. */
+  dyeHex: string;
 };
 
 /** Applies a choice picked on the photo review card to the studio, through the same setters as its own controls (so it undoes). */
-export function photoChoice({ setSpec, setMaterial, changeDye }: PhotoChoiceTargets) {
+export function photoChoice({ setSpec, setMaterial, changeDye, dyeHex }: PhotoChoiceTargets) {
   return (field: ReviewField, value: string) => {
     if (field === "fabric") return setMaterial(value as FabricId);
     if (field === "print") return changeDye({ print: value as FabricPrint });
+    if (field === "trim") return setSpec((spec) => withTrimDyes(spec, { trimHex: value === "contrast" ? (spec.prints?.pieces?.deelCollarEdging?.hex ?? contrastingHex(dyeHex)) : null }));
+    if (field === "buttons") return setSpec((spec) => ({ ...spec, style: { ...spec.style, deelButtons: value === "none" ? "none" : undefined } }));
     if (field === "belt") return setSpec((spec) => ({ ...spec, style: { ...spec.style, ...sashStyleOf(value as SashChoice) } }));
     const style = field === "fit" ? { fit: value as Fit } : field === "neckline" ? { neckline: value as Neckline } : field === "skirt" ? { skirt: value as DressSkirt }
       : field === "sleeve" ? { dressSleeve: value as DressSleeve } : null;

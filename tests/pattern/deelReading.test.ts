@@ -18,7 +18,7 @@ const seen = <Value>(value: Value) => ({ value, confidence: "high" as const, sou
 const GREEN_DEEL: TeePhotoReading = {
   garment: "deel", fit: seen("regular"), neckline: seen("crew"), skirtShape: seen("straight"), sleeveStyle: seen("setIn"), sleeve: seen("long"), bodyLength: seen("regular"),
   collar: seen("none"), deelCollar: seen("stand"), deelSleeveEnd: seen("plain"), deelOpening: seen("right"), lengthClass: seen("long"),
-  fabric: seen("poplin"), hemShape: seen("straight"), beltWidth: seen("narrow"), sideSlits: seen("none"), legShape: seen("straight"), clothKind: seen("woven"), clothWeight: seen("medium"), clothDrape: seen("stiff"),
+  fabric: seen("poplin"), hemShape: seen("straight"), beltWidth: seen("narrow"), trimColour: seen("none"), knotButtons: seen("none"), sideSlits: seen("none"), legShape: seen("straight"), clothKind: seen("woven"), clothWeight: seen("medium"), clothDrape: seen("stiff"),
   clothSheen: seen("matt"), clothStretch: seen("none"), clothSurface: seen("smooth"), print: seen("plain"),
   garmentBox: { left: 250, top: 100, right: 750, bottom: 980 }, details: ["belt", "collar", "wrap"],
 };
