@@ -1,6 +1,8 @@
 import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
 import { describe, expect, it, vi } from "vitest";
 import { decorationsAsk } from "@/lib/ai/decorationsAsk";
+import { EXTRA_READING_FIELDS } from "@/lib/ai/extraReadingFields";
+import { extrasAsk } from "@/lib/ai/extrasAsk";
 import { photoAsk } from "@/lib/ai/photoAsk";
 import type { ReaderAsk } from "@/types/ai";
 
@@ -12,26 +14,30 @@ const sentOf = (ask: ReaderAsk) => JSON.stringify((zodOutputFormat(ask.schema) a
 const countOf = (sent: string, word: string) => sent.split(`"${word}"`).length - 1;
 
 /**
- * Claude refuses an answer schema whose compiled grammar is too large (400), and then every photo fails as unreadable: six boxed
- * decorations in the main reading did that (D-82 → D-86). The main ask may not grow past its size on 2026-12-23 without a check
- * against the real API first; raise these numbers only after that check.
+ * Claude refuses an answer schema whose compiled grammar is too large (400 "The compiled grammar is too large"), and then the photo
+ * falls through to the next reader or fails. Live on 2026-12-23 the whole reading in one answer (11,346 characters as sent) was
+ * refused on every call, even without the decorations (D-86). Split in three (D-87), each ask stays under half of that, with no
+ * list lengths, bounds or `anyOf` (each multiplies the grammar). Raise these only after a check against the real API.
  */
-const MAIN_ASK_MOST = { characters: 11_346, maxItems: 2, bounds: 2, anyOf: 0 };
+const MOST_CHARACTERS = 5_500;
 
-describe("what the readers are asked stays small enough for Claude's grammar (D-86)", () => {
-  it("the main reading leaves the decorations out and is no bigger than on 2026-12-23", () => {
-    const sent = sentOf(photoAsk(PHOTO));
-    expect(sent).not.toContain('"decorations"');
-    expect(sent.length).toBeLessThanOrEqual(MAIN_ASK_MOST.characters);
-    expect(countOf(sent, "maxItems")).toBeLessThanOrEqual(MAIN_ASK_MOST.maxItems);
-    expect(countOf(sent, "minimum") + countOf(sent, "maximum")).toBeLessThanOrEqual(MAIN_ASK_MOST.bounds);
-    expect(countOf(sent, "anyOf")).toBeLessThanOrEqual(MAIN_ASK_MOST.anyOf);
+describe("what the readers are asked stays small enough for Claude's grammar (D-86, D-87)", () => {
+  it.each([["core reading", photoAsk(PHOTO)], ["extras", extrasAsk(PHOTO)], ["decorations", decorationsAsk(PHOTO)]])("the %s ask stays small", (_, ask) => {
+    const sent = sentOf(ask);
+    expect(sent.length).toBeLessThanOrEqual(MOST_CHARACTERS);
+    for (const word of ["maxItems", "minItems", "minimum", "maximum", "anyOf"]) expect(countOf(sent, word), word).toBe(0);
   });
 
-  it("the decorations request is small, with no list length and no bounds, and takes many decorations", () => {
-    const ask = decorationsAsk(PHOTO), sent = sentOf(ask);
-    expect(sent.length).toBeLessThan(1_000);
-    for (const word of ["maxItems", "minItems", "minimum", "maximum", "anyOf"]) expect(countOf(sent, word), word).toBe(0);
+  it("the core reading asks neither the extras nor the decorations; the extras ask exactly its fields", () => {
+    const core = sentOf(photoAsk(PHOTO));
+    for (const field of [...EXTRA_READING_FIELDS, "decorations"]) expect(core, field).not.toContain(`"${field}":`);
+    const extras = (zodOutputFormat(extrasAsk(PHOTO).schema) as unknown as { schema: { properties: object } }).schema.properties;
+    expect(Object.keys(extras).sort()).toEqual([...EXTRA_READING_FIELDS].sort());
+  });
+
+  it("the decorations request is small and takes many decorations", () => {
+    const ask = decorationsAsk(PHOTO);
+    expect(sentOf(ask).length).toBeLessThan(1_000);
     const many = Array.from({ length: 12 }, (_, at) => ({ kind: "flower", on: "front", box: { left: at * 50, top: 100, right: at * 50 + 40, bottom: 140 } }));
     expect(ask.schema.safeParse({ decorations: many }).success).toBe(true);
   });

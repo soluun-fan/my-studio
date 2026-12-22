@@ -43,7 +43,8 @@ describe("decorations asked in a request of their own (D-86)", () => {
     const { reader, asked } = readerOf("claude", () => Promise.resolve({ decorations: MANY }));
     chain.readers = [reader];
     const { reading, second } = await analyseTeePhoto(PHOTO);
-    expect(asked).toEqual({ reading: 2, decorations: 1 });
+    // The core reading twice and its extras once (D-87), the decorations once.
+    expect(asked).toEqual({ reading: 3, decorations: 1 });
     expect(reading.decorations).toHaveLength(9);
     expect(reading.garment).toBe("tee");
     expect(second?.decorations).toBeUndefined();

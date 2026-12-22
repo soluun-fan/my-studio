@@ -28,4 +28,9 @@ export const AI_SETTINGS = {
    * long (ms) at most; later, the reading goes without them, so a slow or failing decorations reader never holds the photo up.
    */
   decorationsGraceMs: 8_000,
+  /**
+   * The trims, deel parts, what is worn below and the sewn-on parts are asked in a request of their own beside the reading (D-87,
+   * `extrasAsk`). Once the reading is in, they are waited for this long (ms) at most; later, those fields read their defaults.
+   */
+  extrasGraceMs: 10_000,
 } as const;
