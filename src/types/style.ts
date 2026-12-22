@@ -9,6 +9,7 @@ export type Neckline = "crew" | "vneck" | "scoop" | "square" | "boat" | "offShou
 export type DressSkirt = "straight" | "flared" | "circle" | "gathered";
 /** A dress's sleeves (P2.1, D-57): none (bound armholes), short, three-quarter (D-81) or long; the tee's set-in sleeve. */ export type DressSleeve = "none" | "short" | "threeQuarter" | "long";
 /** A tee's sleeve (E1): set in at the shoulder, dropped past it, puffed (gathered cap), belled (flared hem) bishop (full, gathered into a cuff) or raglan (to the neck). */ export type SleeveStyle = "setIn" | "dropShoulder" | "puff" | "bell" | "bishop" | "raglan";
+/** How a sash is tied round the waist (D-96): tighter or looser than as Uran ties it. */ export type SashFit = "snug" | "loose";
 /** A sash's finished width by name (`SASH_WIDTHS_CM`, D-70). */ export type SashWidth = "narrow" | "medium" | "wide";
 /** A sash's own surface (D-77): drawn as its piece's print (`withSashLook`). */ export type SashPattern = "plain" | "brocade" | "embroidered" | "striped" | "khee";
 /** What is worn at the waist in place of a tied cloth sash (D-77, display): a leather belt, a silver-plated Mongolian belt (мөнгөн бүс, D-91), a cord or a corset belt. */ export type BeltKind = "leather" | "plates" | "cord" | "corset";
@@ -20,6 +21,7 @@ export type StyleOptions = {
   seamAllowance: SeamAllowance;
   /** Dresses and skirts; a straight skirt (as drafted) when missing. */ skirt?: DressSkirt;
   /** Dresses (over a waist seam, D-38) and deels: a tie sash, and how wide it is (narrow when missing). */ hasSash?: boolean; sashWidth?: SashWidth;
+  /** Dresses and deels: the sash tied snug or loose (D-96); as Uran ties it when missing. Changes the drape. */ sashFit?: SashFit;
   /** Dresses only: set-in sleeves (D-57); sleeveless when missing, so dresses saved before it draft as they did. */ dressSleeve?: DressSleeve;
   /** Tees only: the sleeve (set in when missing) and rib cuffs on its hem instead of a turned-up hem (E1). */ sleeveStyle?: SleeveStyle; hasCuffs?: boolean;
   /** Tees only: a collar in place of the neckband, and its opening's closure (absent: buttons). */ collar?: import("./collar").Collar; closure?: import("./collar").Closure;

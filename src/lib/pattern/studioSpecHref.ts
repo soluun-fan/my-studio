@@ -23,6 +23,7 @@ export function studioSpecHref(
   params.set("length", String(spec.measurements.length));
   if (spec.style.skirt) params.set("skirt", spec.style.skirt);
   if (spec.style.hasSash) params.set("sash", spec.style.sashWidth ?? "1");
+  if (spec.style.hasSash && spec.style.sashFit) params.set("sashFit", spec.style.sashFit);
   if (spec.style.deelCuff) params.set("deelCuff", spec.style.deelCuff);
   if (garment === "deel" && spec.style.deelButtons) params.set("knots", spec.style.deelButtons);
   // A belt's and an edging's colours (D-72 piece colours), as a photo showed them.

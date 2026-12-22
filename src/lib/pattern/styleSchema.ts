@@ -14,6 +14,7 @@ export const styleSchema = z.object({
   skirt: z.enum(["straight", "flared", "circle", "gathered"]).optional(),
   hasSash: z.boolean().optional(),
   sashWidth: z.enum(["narrow", "medium", "wide"]).optional(),
+  sashFit: z.enum(["snug", "loose"]).optional(),
   deelCuff: z.enum(["pointed"]).optional(),
   deelButtons: z.enum(["none"]).optional(),
   deelTrimWidth: z.enum(["band", "double"]).optional(),
