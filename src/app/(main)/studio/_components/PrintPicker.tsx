@@ -16,7 +16,7 @@ export default function PrintPicker({ dye, onPick }: PrintPickerProps) {
         const isActive = print === dye.print;
         return (
           <button key={print} type="button" role="radio" aria-checked={isActive} onClick={() => onPick(print)} className="group text-center" data-print={print}>
-            <span style={{ backgroundColor: dye.hex, backgroundImage: `url(${swatches[print]})`, backgroundSize: "200%" }}
+            <span style={{ backgroundColor: dye.hex, backgroundImage: `url(${swatches[print]})`, backgroundSize: "100%" }}
               className={`block aspect-square w-full rounded-md border transition ${isActive ? "border-accent ring-2 ring-accent ring-offset-2 ring-offset-surface" : "border-line-strong group-hover:border-ink-3"}`} />
             <span className={`mt-1 block text-[10.5px] leading-tight ${isActive ? "font-semibold text-ink" : "text-ink-2"}`}>{t.names[print]}</span>
           </button>

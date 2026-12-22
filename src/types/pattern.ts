@@ -125,6 +125,8 @@ export type YardageEstimate = {
   lengthCm: number;
   yards: number;
   meters: number;
+  /** Length (cm) added so a matched print can be laid on every piece (D-72), included in `lengthCm`; absent = none. */
+  printExtraCm?: number;
   /** What else to buy for the trims added (D-64): straps, elastic, zips; absent = nothing. */
   alsoNeeded?: import("./trimNotion").TrimNotion[];
 };

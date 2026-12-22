@@ -15,6 +15,7 @@ import FabricContactSection from "./FabricContactSection";
 import FabricLibrary from "./FabricLibrary";
 import FabricSwatch from "./FabricSwatch";
 import FabricDyeSection from "./FabricDyeSection";
+import PrintLayoutSection from "./PrintLayoutSection";
 import PieceFabricSection from "./PieceFabricSection";
 
 type PropertyEditorProps = {
@@ -87,6 +88,7 @@ export default function PropertyEditor({ browser, selection, material, dye, onDy
             <FabricLibrary value={material} dye={dye} onChange={onMaterial} />
           </div>
           <FabricDyeSection dye={dye} onDye={onDye} />
+          <PrintLayoutSection />
         </div>
       </PanelSection>
       {/* The fabric's physics, contact and render look: for those who tune cloth, folded away until asked for. */}

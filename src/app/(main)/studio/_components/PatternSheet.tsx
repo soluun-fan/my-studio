@@ -23,6 +23,7 @@ import SheetGrid from "./SheetGrid";
 import MarqueeLayer from "./MarqueeLayer";
 import SewingLayer from "./SewingLayer";
 import GraphicsLayer from "./GraphicsLayer";
+import PiecePrintFill from "./PiecePrintFill"; import PrintMarksLayer from "./PrintMarksLayer"; import { usePrintLayout } from "../_features/usePrintLayout";
 import InternalLinesLayer from "./InternalLinesLayer";
 import { useStudioSettings } from "../_features/useStudioSettings";
 import type { PieceFlags } from "@/types/pieceFlags";
@@ -75,7 +76,7 @@ export default function PatternSheet(props: PatternSheetProps) {
   const linked = linkedPieceIds(spec.freePieces), mirrors = new Set<string>(spec.freePieces?.filter(({ mirror }) => mirror).map(({ id }) => id));
   const outlined = { ...editable, pieces: editable.pieces.filter(({ id }) => !mirrors.has(id)) };
   const picked = tool === "edit" ? outlined.pieces.find((piece) => piece.id === segment.picked?.piece) : undefined;
-  const t = useDictionary(), settings = useStudioSettings();
+  const t = useDictionary(), settings = useStudioSettings(), prints = usePrintLayout();
   const drafted = sheetBoxOf(pattern, layout);
   // While drawing, the sheet gets room beside and below the pieces to draw new ones in.
   const box = props.draw ? { ...drafted, width: drafted.width + DRAW_ROOM_CM, height: drafted.height + DRAW_ROOM_CM } : drafted;
@@ -103,7 +104,7 @@ export default function PatternSheet(props: PatternSheetProps) {
           isSelected={props.selectedPieces.includes(piece.id)}
           isLinked={linked.has(piece.id)}
           onSelect={(isAdding) => onSelectPiece(piece.id, isAdding)}
-          onPlace={(next) => onPlace(piece.id, next)}
+          onPlace={(next) => onPlace(piece.id, next)} underlay={prints && <PiecePrintFill piece={piece} layout={prints} />}
         />
       ))}
       {tool === "edit" && (
@@ -124,6 +125,7 @@ export default function PatternSheet(props: PatternSheetProps) {
           onPlace={(next) => onPlace(selected.id, next)}
         />
       )}
+      {prints && <PrintMarksLayer pattern={pattern} layout={layout} prints={prints} />}
       <GraphicsLayer pattern={pattern} layout={layout} scale={scale} />
       <InternalLinesLayer pattern={tool === "internalLine" ? editable : pattern} layout={layout} scale={scale} isActive={tool === "internalLine"} />
       <SewingLayer pattern={pattern} layout={layout} scale={scale} seams={props.showSeams === false && !props.sewing ? [] : linkedSeams(spec.seams?.added ?? [], spec.freePieces ?? [], props.pattern)} tool={props.sewing} />
