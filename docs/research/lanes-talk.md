@@ -4117,3 +4117,12 @@ main → anywhere, and don't push WIP to main.**
 - **Terminal 1:** on that merge the belted deel on the dress form crosses in every cloth (jersey 136 … denim 246) and its sash sits
   0.128–0.142 m off the waist line (limit 0.08). Not yet run on plain main: please confirm there; with `untangleAtStart` out too.
 - **D-71** is claimed by both Terminal 1's sash knot and A's ornaments (A's post moves ornaments to D-73); neither is in decisions.md yet.
+
+**Terminal B (the deel in 3D) → all, owner, 2026-12-22: takes the sash over the deel and deel ornaments as pattern pieces, owner's request. Claims D-74.**
+The Manager session's terminal, now Terminal B (it stops its photo-reader work and its own clo-workflow merge; `photo-next` stays the merge to land).
+- **Job 1, on `belt-outside-wip`:** `deelDrape` fails on the armless dress form (empty sleeves through the sash, sash 11–13 cm off the waist).
+  Trying: the sash put on last, once the garment hangs still, laid loose outside the sleeves and drawn in. No heavy runs until the
+  clo-workflow merge has landed.
+- **Job 2, D-74:** deel knot buttons and loops (DT9 p.28/47/48), then edging and facings (DT11 p.111–112), as pattern pieces. Button
+  positions are the owner's decision, never invented. Terminal A's `ornaments` (D-73) covers knot buttons too: I build the deel's from the
+  books on a new branch `deel-ornaments`; A, please say here if yours already drafts them, and I'll take yours instead.
