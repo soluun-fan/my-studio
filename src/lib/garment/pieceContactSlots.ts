@@ -18,18 +18,20 @@ export function pieceContactSlots(design: GarmentDesign, cut: CutGarment, contac
   if (!used) return undefined;
   const count = isSewn ? cut.sewnCount : cut.looseCount;
   const layer = new Int8Array(count), extra = new Float64Array(count), belt = new Uint8Array(count);
+  const hasBelt = design.pieces.some(({ placement }) => placement.isOver);
   design.pieces.forEach((piece, k) => {
     const own = contacts?.[piece.pieceId];
     // A belt tied over the garment (`isOver`) is a layer out from it unless its own setting says otherwise.
-    const level = Math.round(own?.layer ?? (piece.placement.isOver ? 1 : 0)), thickness = Math.min(THICKEST_MM, Math.max(0, own?.thicknessMm ?? 0)) / 1000;
-    if (!level && !thickness) return;
+    const isArm = hasBelt && piece.placement.round.startsWith("arm"), level = Math.round(own?.layer ?? (piece.placement.isOver ? 1 : 0)), thickness = Math.min(THICKEST_MM, Math.max(0, own?.thicknessMm ?? 0)) / 1000;
+    if (!level && !thickness && !isArm) return;
     const { particleOf } = cut.panels[k];
     for (let local = 0; local < particleOf.length; local++) {
       const particle = isSewn ? particleOf[local] : cut.first[k] + local;
       layer[particle] = Math.max(layer[particle], level);
       extra[particle] = Math.max(extra[particle], thickness);
       if (piece.placement.isOver) belt[particle] = 1;
+      else if (isArm) belt[particle] = 2;
     }
   });
-  return design.pieces.some(({ placement }) => placement.isOver) ? { layer, extra, belt } : { layer, extra };
+  return hasBelt ? { layer, extra, belt } : { layer, extra };
 }

@@ -14,6 +14,7 @@ import { solveBandContact } from "./solveBandContact";
 import { solveSolids } from "./solveSolids";
 import { pushByPressure } from "./pushByPressure";
 import { solveElasticEdges } from "./solveElasticEdges";
+import { wrapBelt } from "./wrapBelt";
 import { solveTacks } from "./solveTacks";
 import { FORM_FRICTION } from "./formFriction";
 
@@ -27,6 +28,8 @@ const LIMIT_SWEEPS = 2;
  * millimetre; taken back whole, ties fought the body wherever it stretches the cloth (the armhole) and tore at the triangles beside it.
  */
 const TIE_FIRMNESS = 0.1;
+/** Belts follow the cloth under them every so many substeps. */
+const WRAP_EVERY = 4;
 /** Crossings are looked for every so many substeps, and less often while there are none. */
 const UNTANGLE_EVERY = 12;
 const LOOK_EVERY = 36;
@@ -137,6 +140,7 @@ export function stepDrape(state: DrapeState, form: ClothForm, dt: number) {
     // The body's push and its friction together hold the cloth up.
     if (state.load) for (let axis = 0; axis < 3; axis++) state.load[i + axis] += p[i + axis] - [bx, by, bz][axis];
   }
+  if (state.belts && substep % WRAP_EVERY === 0) for (const belt of state.belts) wrapBelt(p, belt);
   settleContact(state, form);
   solveConstructionStitches(state, form, dt);
   solveBandContact(state, form);

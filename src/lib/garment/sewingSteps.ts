@@ -9,8 +9,8 @@ const SEWING_STEPS: { adds: BodyPart[]; uses: BodyPart[]; seconds: number }[] = 
   { adds: ["trunk", "ring"], uses: ["trunk", "ring"], seconds: 0.6 },
   { adds: ["armLeft", "armRight"], uses: ["trunk", "ring", "armLeft", "armRight"], seconds: 0.4 },
 ];
-/** How long (simulated s) a belt takes to be drawn in. */
-const TYING_SECONDS = 0.8;
+/** How long (simulated s) the cloth under a belt takes to be gathered in. */
+const GATHERING_SECONDS = 1;
 /** How long (simulated s) closed threads hold the pieces before they become seams. */
 const HELD_SECONDS = 0.1;
 /** Drawing pieces together needs less care than draping them: steps twice as long. */
@@ -24,12 +24,12 @@ export function* sewingSteps({ design, cut, arranged, spread, trunk, worn, manne
   let loose = arranged, sewnFor = 0;
   const stages = design.sewing ?? SEWING_STEPS.filter(({ adds }) => design.pieces.some((piece) => adds.includes(piece.placement.round)))
     .map(({ uses, seconds }) => ({ pieces: design.pieces.filter((piece) => uses.includes(piece.placement.round) && !piece.placement.isOver).map((piece) => piece.key), seconds }));
-  // A belt goes on last, over the closed garment, and is drawn in slowly: snapped shut it passed through the cloth to its inside.
-  const isTied = !design.sewing && design.pieces.some(({ placement }) => placement.isOver);
-  if (isTied) stages.push({ pieces: design.pieces.map(({ key }) => key), seconds: TYING_SECONDS });
+  // Where a belt goes round it the closed garment is gathered in, as hands even out the gathers; the belt itself is wrapped round it as it falls (`wrapBelt`).
+  const isGathered = !design.sewing && design.drawnIn !== undefined;
+  if (isGathered) stages.push({ pieces: design.pieces.filter(({ placement }) => !placement.isOver).map(({ key }) => key), seconds: GATHERING_SECONDS });
   for (const [step, { pieces, seconds }] of stages.entries()) {
     const isArmless = !design.pieces.some((piece) => pieces.includes(piece.key) && piece.placement.round.startsWith("arm"));
-    const sewing = sewGarment(design, cut, loose, "jersey", seconds, (piece) => pieces.includes(piece.key), worn, isTied && step === stages.length - 1);
+    const sewing = sewGarment(design, cut, loose, "jersey", seconds, (piece) => pieces.includes(piece.key), worn, isGathered && step === stages.length - 1);
     const form = { field: trunk, limbs: isArmless ? [] : armLimbs(spread, design.underarmY, "full", design.coversHands), holdsSleeves: true, floorY };
     while (sewing.elapsed < seconds + HELD_SECONDS) {
       yield { positions: sewing.positions, elapsed: sewnFor + sewing.elapsed };

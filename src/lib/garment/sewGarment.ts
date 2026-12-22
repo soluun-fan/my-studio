@@ -14,12 +14,12 @@ const BAND_HOLD = 50;
 
 /**
  * The loose pieces where their points are now (`loose`), with a thread across every seam, ready to be drawn together by
- * `stepDrape` in `seconds`. `isTying`: a belt is drawn in over the closed garment for all of them, held at its height (no weight) meanwhile. Pieces not `isUsed` wait where they are, unsewn.
+ * `stepDrape` in `seconds`. `isGathering`: the cloth is drawn in where a belt goes round it (`drawnInShare`), without weight meanwhile. Pieces not `isUsed` wait where they are, unsewn.
  */
 export function sewGarment(
-  design: GarmentDesign, cut: CutGarment, loose: Float64Array, fabric: FabricId, seconds: number, isUsed: (piece: GarmentPiece) => boolean, worn?: WornCloth, isTying = false,
+  design: GarmentDesign, cut: CutGarment, loose: Float64Array, fabric: FabricId, seconds: number, isUsed: (piece: GarmentPiece) => boolean, worn?: WornCloth, isGathering = false,
 ): DrapeState {
-  const mesh = { ...clothOf(design, cut, loose, false, isUsed), worn, contactLayers: pieceContactSlots(design, cut, undefined, false), isTying };
+  const mesh = { ...clothOf(design, cut, loose, false, isUsed, isGathering), worn, contactLayers: pieceContactSlots(design, cut, undefined, false) };
   const state = createDrapeState(mesh, FABRIC_PRESETS[fabric], cut.threads);
   const inverseMass = state.inverseMass.map((w, v) => (mesh.isElastic?.[v] ? w / BAND_HOLD : w));
   const isSewn = cut.threads.a.map((from, s) => (inverseMass[from] > 0 && inverseMass[cut.threads.b[s]] > 0 ? 1 : 0));
@@ -27,5 +27,5 @@ export function sewGarment(
   const start = Float64Array.from(a, (from, s) => Math.hypot(...[0, 1, 2].map((axis) => loose[from * 3 + axis] - loose[b[s] * 3 + axis])));
   // Nothing hangs from the shoulders or waist yet.
   const free = Uint32Array.from(state.tethers.anchor, (_, v) => v);
-  return { ...state, inverseMass, grip: state.grip.fill(1), tethers: { ...state.tethers, anchor: free }, threads: { a, b, start, reach: start.slice(), seconds }, weight: isTying ? 0 : WEIGHT_WHILE_SEWN, ...(isTying ? { drawSeconds: seconds } : {}) };
+  return { ...state, inverseMass, grip: state.grip.fill(1), tethers: { ...state.tethers, anchor: free }, threads: { a, b, start, reach: start.slice(), seconds }, weight: isGathering ? 0 : WEIGHT_WHILE_SEWN, ...(isGathering ? { drawSeconds: seconds } : {}) };
 }

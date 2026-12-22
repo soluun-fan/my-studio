@@ -24,9 +24,12 @@ export function collidePoints({ positions: p, previous: q, inverseMass: w, conta
     const triangleLayer = layers ? Math.max(layers.layer[ia], layers.layer[ib], layers.layer[ic]) : 0;
     // A lower layer's point under a higher layer's triangle is left to the higher layer's points: which way that triangle faces is
     // not known for a piece that is not sewn, and holding the point on its old side would fight the layers. A belt's way is known: held in.
-    const isUnderBelt = layers?.belt !== undefined && layers.layer[v] < triangleLayer && layers.belt[ia] + layers.belt[ib] + layers.belt[ic] === 3;
-    if (layers && !isUnderBelt && layers.layer[v] < triangleLayer) continue;
-    const isOuter = layers !== undefined && layers.layer[v] > triangleLayer;
+    const belt = layers?.belt, isBelt = belt !== undefined && belt[ia] === 1 && belt[ib] === 1 && belt[ic] === 1;
+    // A sleeve hangs beside a belt, in front of or behind it: held on the side it is on, like cloth of one layer.
+    const isSleeve = belt !== undefined && (belt[v] === 2 ? isBelt : belt[v] === 1 && (belt[ia] === 2 || belt[ib] === 2 || belt[ic] === 2));
+    const isUnderBelt = isBelt && !isSleeve && layers !== undefined && layers.layer[v] < triangleLayer;
+    if (layers && !isSleeve && !isUnderBelt && layers.layer[v] < triangleLayer) continue;
+    const isOuter = layers !== undefined && !isSleeve && layers.layer[v] > triangleLayer;
     if (wv === 0 || (!isOuter && !isUnderBelt && (tangled[v] || tangled[ia] || tangled[ib] || tangled[ic]))) continue;
     const apart = layers ? distance + layers.extra[v] + (layers.extra[ia] + layers.extra[ib] + layers.extra[ic]) / 3 : distance;
     const a = ia * 3, b = ib * 3, c = ic * 3;

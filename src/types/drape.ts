@@ -63,7 +63,6 @@ export type DrapeMesh = {
   /** 1 for particles of the rib neckband, which stretches far more easily than the body fabric. */ isRib: Uint8Array;
   /** Each particle's layer and extra contact thickness, when any piece has them (D3); absent, contact is as it always was. */ contactLayers?: ClothLayers;
   /** 1 for particles of a band with elastic inside, which holds the garment up by its own pull. */
-  /** A belt is being tied: its elastic draws in from the length it was laid out at, not at once. */ isTying?: boolean;
   isElastic?: Uint8Array;
   /** Stitches inside a piece remain constraints: welding them would collapse the dart intake. */
   stitches?: SeamThreads;
@@ -138,7 +137,7 @@ export type DrapeState = {
   /** Static and kinetic friction per particle (μ, J4; absent: 0.35 for all); elastic edges (D5); tacks and kept pins (D8). */
   friction?: { static: Float32Array; kinetic: Float32Array }; elastic?: import("./layers").ElasticChain; tacks?: import("./layers").TackChain;
   /** Bending passes, then stretch and shear passes, per substep (1 when absent; λ carried between passes, XPBD). */
-  bendPasses?: number; grainPasses?: number; /** Solidified pieces (D2), each kept to its own shape. */ solids?: import("./solid").SolidPiece[];
+  bendPasses?: number; grainPasses?: number; /** Solidified pieces (D2), each kept to its own shape. */ solids?: import("./solid").SolidPiece[]; /** Belts tied over it. */ belts?: import("./belt3d").TautBelt[];
 };
 
 /** A flat piece's sampled outline (m, pattern coordinates) and which outline points belong to each named edge. */

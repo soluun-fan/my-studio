@@ -3,6 +3,8 @@ import type { FabricPreset } from "@/types/fabric";
 import type { GarmentDesign } from "@/types/garment";
 import type { PieceContacts } from "@/types/layers";
 import type { CutGarment } from "./cutGarment";
+import { drawnInShare } from "./drawnInShare";
+import { middleOf } from "./middleOf";
 import { pieceContactSlots } from "./pieceContactSlots";
 import { pieceFabricSlots } from "./pieceFabricSlots";
 import { pieceStiffen } from "./pieceStiffen";
@@ -38,7 +40,8 @@ export function pieceSlots(design: GarmentDesign, cut: CutGarment, main: FabricP
       // Steam (D7) scales each triangle's own rest shape by the share at its middle: the triangles' corners are kept apart.
       const [a, b, c] = [0, 1, 2].map((corner) => panel.points[panel.triangles[t + corner]]);
       const share = steam?.length ? steamShare(steam, { x: ((a.x + b.x + c.x) / 3) * 100, y: ((a.y + b.y + c.y) / 3) * 100 }) : 1;
-      for (const point of [a, b, c]) corners.push(share === 1 ? point.x * gather * weft : point.x * gather * weft * share, share === 1 ? point.y * warp : point.y * warp * share);
+      const drawn = design.drawnIn ? gather * drawnInShare(design, piece, middleOf(panel.points, panel.triangles, t)) : gather;
+      for (const point of [a, b, c]) corners.push(share === 1 ? point.x * drawn * weft : point.x * drawn * weft * share, share === 1 ? point.y * warp : point.y * warp * share);
     }
   });
   const contactLayers = pieceContactSlots(design, cut, contacts), stiffen = pieceStiffen(design, cut, contacts);

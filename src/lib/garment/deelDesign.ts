@@ -50,7 +50,7 @@ export function deelDesign(spec: GarmentSpec, mannequin: Mannequin): GarmentDesi
     ...collar.seams,
   ];
   // A belted deel (P1) wears its sash round the waist line, over the outer front.
-  const sash = spec.style.hasSash ? [deelSash(q.side, draft.waistY / 1000, mannequin.measures.waist, mannequin.landmarks.waistY, SASH_WIDTHS_CM[spec.style.sashWidth ?? "narrow"] / 100)] : [];
-  if (sash.length) seams.push({ a: ["sash", "start"], b: ["sash", "end"] });
-  return { pieces: [back, outer, inner, ...sleeves, collar.piece, ...sash], seams, underarmY: VIEWER.neckY - Math.max(...q.underarm.map(({ y }) => y)), coversHands: true };
+  const sash = spec.style.hasSash ? deelSash(q.side, draft.waistY / 1000, mannequin, SASH_WIDTHS_CM[spec.style.sashWidth ?? "narrow"] / 100) : undefined;
+  if (sash) seams.push({ a: ["sash", "start"], b: ["sash", "end"] });
+  return { pieces: [back, outer, inner, ...sleeves, collar.piece, ...(sash ? [sash.piece] : [])], seams, ...(sash?.drawnIn && { drawnIn: sash.drawnIn }), underarmY: VIEWER.neckY - Math.max(...q.underarm.map(({ y }) => y)), coversHands: true };
 }

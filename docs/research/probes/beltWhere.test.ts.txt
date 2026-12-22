@@ -1,0 +1,31 @@
+import { appendFileSync } from "node:fs";
+import { it } from "vitest";
+import { DEFAULT_SPEC, DRAPE_SUBSTEP } from "@/lib/constants";
+import { stepDrape } from "@/lib/drape/stepDrape";
+import { prepareFall } from "@/lib/garment/prepareFall";
+import { sewnGarmentOf } from "@/lib/garment/sewnGarmentOf";
+import { wearerOf } from "@/lib/garment/wearerOf";
+import { applyGarmentKind } from "@/lib/pattern/applyGarmentKind";
+import { DISPLAY_FIGURES } from "@/app/(main)/studio/_features/displayFigures";
+import { garmentCrossings } from "../garment/garmentCrossings";
+import { coveredShare } from "../garment/coveredShare";
+const [kind, fabric] = process.env.CASE!.split(":"), W = process.env.WIDTH ?? "narrow";
+it("where", () => {
+  const base = applyGarmentKind(DEFAULT_SPEC, kind as never);
+  const spec = { ...base, style: { ...base.style, hasSash: true, sashWidth: W as never }, measurements: { ...base.measurements, ...(kind === "deel" ? { length: 140, sleeve: 76 } : { length: 130 }) } };
+  const who = wearerOf(spec, { kind: "body", gender: "female", display: "full", pose: "relaxed", ...DISPLAY_FIGURES.female } as const);
+  const sewn = sewnGarmentOf(spec, who), { mesh, state, formAt } = prepareFall(sewn, sewn.loose, who, fabric as never), p = state.positions;
+  const owner = new Map<number, string>(); sewn.cut.panels.forEach((panel, i) => panel.particleOf.forEach((v) => owner.set(v, sewn.design.pieces[i].key)));
+  const kb = sewn.design.pieces.findIndex(({ key }) => key === "sash"), beltPoints = sewn.cut.panels[kb].particleOf;
+  const trunkOnly = Array.from({ length: mesh.triangles.length / 3 }, (_, t) => [...mesh.triangles.slice(t * 3, t * 3 + 3)]).filter((c) => c.every((v) => { const o = sewn.design.pieces.find(({ key }) => key === owner.get(v))!; return o.placement.round === "trunk"; })).flat();
+  const say = (when: string) => { const pairs: Record<string, number> = {}; let low = 9, high = -9;
+    garmentCrossings(p, mesh.triangles, ([a], t) => { const key = [owner.get(a), owner.get(mesh.triangles[t])].sort().join("x"); pairs[key] = (pairs[key] ?? 0) + 1; low = Math.min(low, p[a * 3 + 1]); high = Math.max(high, p[a * 3 + 1]); });
+    let far = 0; for (const v of p) far = Math.max(far, Math.abs(v));
+    let long = 0; for (let t = 0; t < mesh.triangles.length; t += 3) { const a = mesh.triangles[t] * 3, b = mesh.triangles[t + 1] * 3; long = Math.max(long, Math.hypot(p[a] - p[b], p[a + 1] - p[b + 1], p[a + 2] - p[b + 2])); }
+    const ys = Array.from(beltPoints, (v) => p[v * 3 + 1]), my = ys.reduce((a, b) => a + b, 0) / ys.length, row = Array.from(beltPoints).filter((v) => Math.abs(p[v * 3 + 1] - Math.min(...ys)) < 1e-4).sort((a, b) => Math.atan2(p[a * 3], p[a * 3 + 2]) - Math.atan2(p[b * 3], p[b * 3 + 2]));
+    const girth = row.reduce((sum, v, i) => { const u = row[(i + 1) % row.length]; return sum + Math.hypot(p[v * 3] - p[u * 3], p[v * 3 + 2] - p[u * 3 + 2]); }, 0);
+    when += ` | hidden ${(100 * coveredShare(p, beltPoints, trunkOnly)).toFixed(0)}% waist-y ${((sewn.mannequin.landmarks.waistY - my) * 100).toFixed(1)} round ${(girth * 100).toFixed(0)}cm of ${(sewn.design.pieces[kb].elasticLength! * 100).toFixed(0)} |`;
+    appendFileSync("../where.out", `${process.env.CASE} ${W} g${process.env.GATHER ?? ""} e${process.env.EO ?? ""} ${when} ${JSON.stringify(pairs)} at ${low.toFixed(2)}..${high.toFixed(2)} far ${far.toFixed(2)} longest ${(long * 100).toFixed(1)}cm firm ${state.contact.isFirm} ${((Date.now() - t0) / 1000).toFixed(0)}s\n`); };
+  const t0 = Date.now(); say("sewn"); let next = 0.05;
+  try { while (state.elapsed < Number(process.env.FALL ?? 1)) { stepDrape(state, formAt(state.elapsed), DRAPE_SUBSTEP); if (state.elapsed >= next) { say(state.elapsed.toFixed(2)); next = next < 0.2 ? next * 2 : next + 0.15; } } } catch (e) { say(`broke at ${state.elapsed.toFixed(3)} ${(e as Error).message}`); }
+}, 600000);

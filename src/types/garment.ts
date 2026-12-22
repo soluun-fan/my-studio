@@ -81,6 +81,8 @@ export type GarmentDesign = {
   underarmY: number;
   /** Optional assembly order, with cumulative piece keys. Other garments use the trunk-then-sleeves sequence. */
   sewing?: { pieces: string[]; seconds: number }[];
+  /** Drawn in by a belt tied over it: round `y` (world m), over `height` (m), to this `share` of its width (`drawnInShare`). */
+  drawnIn?: { y: number; height: number; share: number };
   /** Its sleeves fall over the hands (a deel's), so the cloth must meet the fingers too, not just the hand. */
   coversHands?: boolean;
 };
