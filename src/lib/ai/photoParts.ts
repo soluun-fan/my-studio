@@ -1,5 +1,6 @@
 import type { PhotoPart } from "@/types/photoParts";
 import { CLOTH_PHOTO_PARTS } from "./clothPhotoParts";
+import { GARMENT_TYPE_PHOTO_PART } from "./garmentTypePhotoPart";
 import { PRINT_PHOTO_PARTS } from "./printPhotoParts";
 import { TRIM_PHOTO_PARTS } from "./trimPhotoParts";
 import { LOWER_PHOTO_PARTS } from "./lowerPhotoParts";
@@ -18,6 +19,7 @@ export const PHOTO_PARTS: PhotoPart[] = [
     { value: "jacket", look: "outerwear with sleeves that opens all the way down centre front: bomber, denim or trucker jacket, zip-up hoodie or track top, overshirt, windbreaker; also a blazer or a coat, with \"lapels\" or \"coat_length\" added to details" },
     { value: "other", look: "shirts that button down the whole front, bags, shoes, or when no single garment is visible" },
   ] },
+  GARMENT_TYPE_PHOTO_PART,
   { field: "fit", choices: [
     { value: "slim", look: "close to the body" },
     { value: "regular", look: "straight with a little room" },

@@ -26,7 +26,7 @@ const EXTRAS = {
   hemShape: field("straight"), sideSlits: field("none"), legShape: field("straight"), beltWidth: field("wide"), trimColour: field("contrast"), knotButtons: field("several"),
   deelCollar: field("stand"), deelSleeveEnd: field("hoof_cuff"), cuff: field("contrast"), trimWidth: field("band"), sashPattern: field("brocade"), beltKind: field("sash"),
   deelOpening: field("right"), lowerGarment: field("none"), lowerFit: field("regular"), lowerLength: field("long"), placedMotif: field("none"),
-  parts: [{ name: "binding", on: "opening", depth: "narrow", gather: "none", flare: "none", tiers: "one" }],
+  parts: [{ name: "binding", on: "opening", depth: "narrow", gather: "none", flare: "none", tiers: "one" }], garmentType: "deel",
 };
 
 /** A reader answering the core reading with `CORE`, the extras with `extras` and no decorations; it counts what it was asked. */

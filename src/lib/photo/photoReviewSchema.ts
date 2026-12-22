@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { ADDED_PART_VALUES } from "@/lib/ai/addedPartValues";
+import { GARMENT_TYPES } from "@/lib/ai/garmentTypes";
 import { ADDED_PART_LIMITS } from "@/lib/pattern/addedPartLimits";
 import type { PhotoReview } from "@/types/photo";
 import { decorationFrameSchema } from "./decorationFrameSchema";
@@ -26,4 +27,5 @@ export const photoReviewSchema: z.ZodType<PhotoReview> = z.object({
   lower: z.enum(["trousers", "jeans", "skirt", "shorts"]).optional(),
   leftOut: z.array(z.enum(ADDED_PART_VALUES.name)).max(8).optional(),
   body: decorationFrameSchema.optional().catch(undefined),
+  garmentType: z.enum(GARMENT_TYPES).optional().catch(undefined),
 });
