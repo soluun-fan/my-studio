@@ -9,6 +9,7 @@ export const outfitText = {
   addPick: "Add from the Library…",
   dropHint: "Or drag a Library garment here",
   full: "Three garments are worn with this one: take one off to add another.",
+  colour: "Colour of {name}",
   fabric: "Fabric of {name}",
   inward: "Move {name} one layer in",
   outward: "Move {name} one layer out",

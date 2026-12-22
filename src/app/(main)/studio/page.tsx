@@ -16,6 +16,7 @@ import { readGarmentParam } from "./_features/readGarmentParam";
 import { applyGarmentKind } from "@/lib/pattern/applyGarmentKind";
 import { garmentKind } from "@/lib/pattern/garmentKind";
 import { lowerOutfitGarment } from "./_features/lowerOutfitGarment";
+import { readLayersParam } from "./_features/readLayersParam";
 import { readLowerParams } from "./_features/readLowerParams";
 
 export const metadata: Metadata = {
@@ -28,7 +29,8 @@ type StudioPageProps = { searchParams: Promise<{ [key: string]: string | string[
 /**
  * `?model=` opens a preset; `?garment=<kind>` alone that garment; `?fit=…` (photo reading) or `?prompt=…` (description) opens that garment
  * instead of the saved one. A photo reading or a preset's link may also name its fabric and colours (`?fabric=…`), `?photo=1` shows the photo beside it
- * and `?details=` lists what the photo showed that Uran does not draft; `?lower=` what it showed worn below a top.
+ * and `?details=` lists what the photo showed that Uran does not draft; `?lower=` what it showed worn below a top. `?layers=` (with a
+ * linked garment) names garments worn with it (D-65).
  */
 export default async function StudioPage({ searchParams }: StudioPageProps) {
   await requireStudioSignIn();
@@ -46,13 +48,15 @@ export default async function StudioPage({ searchParams }: StudioPageProps) {
   const isPhotoLink = !preset && Boolean(photoSpec);
   const linkLook = isPhotoLink || preset ? readLookParams(params) : undefined;
   // What the photo showed below a top (`?lower=`) is worn under it (coverage audit item 1), as the 3D Underneath picker would.
+  const opened = preset?.spec ?? linkedSpec;
+  const layers = opened && readLayersParam(params.layers, opened);
   const lower = isPhotoLink && photoSpec && ["tee", "jacket"].includes(garmentKind(photoSpec)) ? readLowerParams(params) : undefined;
 
   return (
     <PatternStudio
-      initialSpec={preset?.spec ?? linkedSpec ?? DEFAULT_SPEC}
+      initialSpec={opened ?? DEFAULT_SPEC}
       initialLook={linkLook}
-      initialOutfit={lower && photoSpec ? [lowerOutfitGarment(lower, photoSpec)] : undefined}
+      initialOutfit={layers || (lower && photoSpec ? [lowerOutfitGarment(lower, photoSpec)] : undefined)}
       showPhoto={isPhotoLink && params.photo === "1"}
       photoDetails={isPhotoLink ? readDetailsParam(params.details) : []}
       restoreSaved={!preset && !linkedSpec}

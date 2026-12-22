@@ -41,14 +41,19 @@ export function useOutfit(shouldRestore: boolean, initial?: OutfitGarment[]) {
     return () => window.clearTimeout(timer);
   }, [outfit]);
 
-  const change = (index: number, garment: OutfitGarment | null) =>
-    setOutfit((now) => (garment ? now.map((each, k) => (k === index ? garment : each)) : now.filter((_, k) => k !== index)));
+  // A garment put one past the last is worn innermost of none: the Underneath picker putting trousers on under a bare top.
+  const change = (index: number, garment: OutfitGarment | null) => setOutfit((now) => {
+    if (!garment) return now.filter((_, k) => k !== index);
+    return index >= now.length ? [...now, garment].slice(0, MOST) : now.map((each, k) => (k === index ? garment : each));
+  });
   return {
     outfit,
     remove: (index: number) => change(index, null),
-    /** Puts `garment` in layer `index` in place of the one there (the 3D Underneath picker changing the photo's trousers to a skirt). */
+    /** Puts `garment` in layer `index` in place of the one there (the 3D Underneath picker changing trousers to a skirt), or on, past the last. */
     put: (index: number, garment: OutfitGarment) => change(index, garment),
     setFabric: (index: number, fabric: FabricId) => change(index, { ...outfit[index], fabric, tuning: undefined, pieceFabrics: undefined }),
+    /** The colour garment `index` is shown in (#rrggbb, render only, `OutfitGarment.hex`). */
+    setColour: (index: number, hex: string) => change(index, { ...outfit[index], hex: hex.toLowerCase() }),
     setHidden: (index: number, isHidden: boolean) => {
       const { isHidden: _was, ...shown } = outfit[index]; // eslint-disable-line @typescript-eslint/no-unused-vars -- left off when shown
       change(index, isHidden ? { ...shown, isHidden: true } : shown);

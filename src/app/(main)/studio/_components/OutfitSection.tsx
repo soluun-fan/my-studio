@@ -18,6 +18,8 @@ type OutfitSectionProps = {
   /** Garments worn with it, innermost first (those over it flagged `isOver`). */
   outfit: OutfitGarment[];
   onFabric: (index: number, fabric: FabricId) => void;
+  /** The colour garment `index` is shown in (#rrggbb). Absent: no colour here. */
+  onColour?: (index: number, hex: string) => void;
   /** Garment `index` one layer in (−1) or out (+1), past the edited garment too. */
   onMove: (index: number, by: -1 | 1) => void;
   onRemove: (index: number) => void;
@@ -38,7 +40,7 @@ const icon = "grid size-6 shrink-0 place-items-center rounded text-ink-2 hover:b
  * layer. Each moves in or out a layer, the edited one too (by trading places with its neighbour); the others can be edited,
  * taken off for now, removed, and show their own pattern. Garments are put on from the Library here (the one control for it).
  */
-export default function OutfitSection({ edited, outfit, onFabric, onMove, onRemove, onEdit, onAdd, onHide }: OutfitSectionProps) {
+export default function OutfitSection({ edited, outfit, onFabric, onColour, onMove, onRemove, onEdit, onAdd, onHide }: OutfitSectionProps) {
   const t = useDictionary(), o = t.outfit, kinds = t.studio.customize.kinds;
   const stack = layerStack(outfit);
   const nameOf = (spec: GarmentSpec) => (spec.isDrawnOnly ? t.selection.drawnPieces : kinds[garmentKind(spec)]);
@@ -64,7 +66,7 @@ export default function OutfitSection({ edited, outfit, onFabric, onMove, onRemo
           const { index } = layer, garment = outfit[index];
           return (
             <OutfitLayerRow key={index} garment={garment} name={nameOf(garment.spec)} canOut={Boolean(above)} canIn={Boolean(below)}
-              onFabric={(fabric) => onFabric(index, fabric)} onMove={(by) => onMove(index, by)} onEdit={() => onEdit(index)} onRemove={() => onRemove(index)}
+              onFabric={(fabric) => onFabric(index, fabric)} onColour={onColour && ((hex) => onColour(index, hex))} onMove={(by) => onMove(index, by)} onEdit={() => onEdit(index)} onRemove={() => onRemove(index)}
               onHide={onHide && ((isHidden) => onHide(index, isHidden))} />
           );
         })}
