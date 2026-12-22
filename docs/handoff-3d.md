@@ -27,6 +27,19 @@ appreciate you finish all the steps in full go, since id agree and give you full
 `clothOf(..., true)` (seams welded) → `settleGarment` (arms move into their pose, cloth falls until 2 s) → `drapedParts` → `drapeGarment`.
 Solver: `src/lib/drape/stepDrape.ts`. Service: `getDrapedGarment` → `drapeWorker`. Browser: `useDrapedGarment`.
 
+Finished drapes (2026-12-22, branch `drape-warm`): memory (200 MB) → disk → drape. The disk keeps the exact JSON a fresh drape sends,
+one file per `drapeKeyOf` (sha256), written whole (temporary file, then renamed), at most 1 GB, least recently used deleted first
+(`DrapeDiskCache`, `storedDrapes`). Folder: `DRAPE_DISK_CACHE_DIR` (unset or empty: `.cache/drapes` in the project, production only;
+`off`: none). Drapes of another Next build are never served (each build has its own folder, older ones cleared), so a deploy starts
+empty even on a persistent disk; raise `DRAPE_CACHE_VERSION` as before when drape code changes what a request drapes to. Any disk
+error is a miss and the garment is draped. On server start (`src/instrumentation.ts`, production or `DRAPE_WARM_UP=on`;
+`DRAPE_WARM_UP=off` stops it) `warmDrapes` drapes ahead, one at a time and giving way to every visitor, what a fresh visit asks for
+(`freshVisitRequests`: the first garment on the start mannequin `START_MANNEQUIN` in jersey, then the Library's garments and presets),
+skipping those on disk. `tests/drape/drapeWarmUp.test.ts` checks its first key equals the browser's first request's.
+Render: a web service's filesystem is ephemeral unless a persistent disk is attached (lost on every deploy and restart), so there the
+disk cache lasts one instance's life: it only holds what memory's 200 MB drops. The warm-up is what makes a fresh deploy fast there;
+with a persistent disk mounted and `DRAPE_DISK_CACHE_DIR` pointed at it, restarts of the same build are instant too.
+
 ## Checks on commit `2bd3155` (newer ones below)
 
 Lint, typecheck and build pass. Tests: 232 of 235. Failing:
