@@ -1,6 +1,7 @@
 import type { PhotoPart } from "@/types/photoParts";
 import { CLOTH_PHOTO_PARTS } from "./clothPhotoParts";
 import { TRIM_PHOTO_PARTS } from "./trimPhotoParts";
+import { LOWER_PHOTO_PARTS } from "./lowerPhotoParts";
 
 /**
  * What a garment photo is read for, part by part (E2). Each new element drafted by the studio adds its choice here with a
@@ -120,6 +121,7 @@ export const PHOTO_PARTS: PhotoPart[] = [
     { value: "satin", look: "smooth with a strong glossy sheen, heavier liquid drape: also shiny brocade" },
   ] },
   ...CLOTH_PHOTO_PARTS,
+  ...LOWER_PHOTO_PARTS,
   { field: "print", about: "Only a pattern repeated over the whole cloth counts. A logo, graphic, badge or embroidered panel in one place, a border or trim along the edges, and the weave's own plain texture (tweed, bouclé, an even sheen) are all \"plain\". Figures (flowers, clouds, medallions) woven in the cloth's own colour and seen only where the sheen changes are \"brocade\", never a printed pattern.", choices: [
     { value: "plain", look: "one colour" },
     { value: "stripes", look: "bold stripes" },

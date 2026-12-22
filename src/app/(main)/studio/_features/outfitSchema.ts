@@ -10,5 +10,5 @@ import { specSchema } from "./specSchema";
 export const outfitSchema: z.ZodType<OutfitGarment[]> = z.array(z.object({
   spec: specSchema, fabric: fabricIdSchema, tuning: fabricTuningSchema.optional(), pieceFabrics: pieceFabricsSchema.optional(),
   pieceContacts: pieceContactsSchema.optional(), construction: z.literal("ruffle").optional(),
-  isOver: z.literal(true).optional(), isHidden: z.literal(true).optional(),
+  isOver: z.literal(true).optional(), isHidden: z.literal(true).optional(), hex: z.string().regex(/^#[0-9a-f]{6}$/i).optional(),
 })).max(3);

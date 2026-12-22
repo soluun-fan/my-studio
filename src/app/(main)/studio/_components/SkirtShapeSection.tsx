@@ -8,7 +8,7 @@ type SkirtShapeSectionProps = {
   onChange: <K extends keyof StyleOptions>(key: K, value: StyleOptions[K]) => void;
 };
 
-/** A skirt's shape under its band (D-78): as drafted (the fit sets pencil or A-line), half circle, full circle or gathered. */
+/** A skirt's shape under its band (D-79): as drafted (the fit sets pencil or A-line), half circle, full circle or gathered. */
 export default function SkirtShapeSection({ style, onChange }: SkirtShapeSectionProps) {
   const t = useDictionary().studio.customize;
   return (

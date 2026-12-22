@@ -19,10 +19,11 @@ const MOST = 3;
 /**
  * The outfit (plan D12, D-65): garments worn with the one being edited, innermost first (those over it flagged `isOver`). Put one
  * on from the Library, change a layer's fabric, move it in or out a layer (past the edited garment too), take it off for now
- * (hide) or for good. Kept in this browser like the design (restored once, saved on change).
+ * (hide) or for good. Kept in this browser like the design (restored once, saved on change). `initial`: what a photo link opens
+ * wearing (the garment it showed below the top).
  */
-export function useOutfit(shouldRestore: boolean) {
-  const [outfit, setOutfit] = useState<OutfitGarment[]>(NONE);
+export function useOutfit(shouldRestore: boolean, initial?: OutfitGarment[]) {
+  const [outfit, setOutfit] = useState<OutfitGarment[]>(initial ?? NONE);
   const hasRestored = useRef(false);
   useEffect(() => {
     if (hasRestored.current) return;
@@ -45,6 +46,8 @@ export function useOutfit(shouldRestore: boolean) {
   return {
     outfit,
     remove: (index: number) => change(index, null),
+    /** Puts `garment` in layer `index` in place of the one there (the 3D Underneath picker changing the photo's trousers to a skirt). */
+    put: (index: number, garment: OutfitGarment) => change(index, garment),
     setFabric: (index: number, fabric: FabricId) => change(index, { ...outfit[index], fabric, tuning: undefined, pieceFabrics: undefined }),
     setHidden: (index: number, isHidden: boolean) => {
       const { isHidden: _was, ...shown } = outfit[index]; // eslint-disable-line @typescript-eslint/no-unused-vars -- left off when shown

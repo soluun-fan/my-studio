@@ -41,7 +41,7 @@ export default function PhotoReference({ photo, details, look: { spec, fabric, p
   const current = { fit: spec.style.fit, neckline: spec.style.neckline, skirt: spec.style.skirt ?? "straight", sleeve: garmentKind(spec) === "dress" ? (spec.style.dressSleeve ?? "none") : spec.measurements.sleeve, length: spec.measurements.length, fabric, print, belt: sashChoiceOf(spec.style),
     trim: spec.prints?.pieces?.deelCollarEdging ? "contrast" : "none", buttons: spec.style.deelButtons ?? "knots",
     cuff: spec.prints?.pieces?.deelSleeveFacing || spec.prints?.pieces?.deelCuff ? "contrast" : "plain",
-    trimWidth: spec.style.deelTrimWidth ?? "line", beltKind: spec.style.beltKind ?? "sash", sashPattern: sashPatternOf(spec) };
+    trimWidth: spec.style.deelTrimWidth ?? "line", beltKind: spec.style.beltKind ?? "sash", sashPattern: sashPatternOf(spec), lower: review?.lower ?? "none" };
 
   const folded = (
     <button

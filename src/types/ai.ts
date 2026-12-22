@@ -3,7 +3,10 @@ import type { teePhotoReadingSchema } from "@/lib/ai/schema/teePhotoReadingSchem
 import type { EncodedPhoto } from "@/lib/ai/readImageField";
 import type { UNDRAFTED_DETAILS } from "@/lib/ai/undraftedDetails";
 
-export type TeePhotoReading = z.infer<typeof teePhotoReadingSchema>;
+type ParsedReading = z.infer<typeof teePhotoReadingSchema>;
+/** What is worn below a top: always parsed (a reader that leaves it out reads none), optional for readings built by hand. */
+type LowerFields = "lowerGarment" | "lowerFit" | "lowerLength";
+export type TeePhotoReading = Omit<ParsedReading, LowerFields> & Partial<Pick<ParsedReading, LowerFields>>;
 /** A photo read twice at once (`readTwice`): the reading the studio opens with, and the second, null when it failed or came too late. */
 export type PhotoReadings = { reading: TeePhotoReading; second: TeePhotoReading | null };
 
