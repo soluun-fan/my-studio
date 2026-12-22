@@ -1,11 +1,12 @@
 import { z } from "zod";
 import { DECORATION_VALUES } from "@/lib/ai/decorationValues";
+import { GRAPHIC } from "@/lib/graphics/graphicSettings";
 import { PHOTO_CROP } from "@/lib/photo/photoCropSettings";
 import type { PhotoDecoration } from "@/types/photoDecoration";
 
 const cm = z.number().finite().min(-200).max(400);
 
-/** Decorations cut from a photo (D-82) as this tab keeps them for the studio, checked before they are placed; a few, pictures small. */
+/** Decorations cut from a photo (D-82) as this tab keeps them for the studio, checked before they are placed; pictures small, no ceiling of six (D-86), only the design's safety bound `GRAPHIC.most`. */
 export const photoDecorationsSchema: z.ZodType<PhotoDecoration[]> = z.array(z.object({
   kind: z.enum(DECORATION_VALUES.kind),
   spot: z.object({
@@ -14,4 +15,4 @@ export const photoDecorationsSchema: z.ZodType<PhotoDecoration[]> = z.array(z.ob
   }),
   src: z.string().max(PHOTO_CROP.mostChars).regex(/^data:image\/png;base64,[A-Za-z0-9+/=]+$/),
   hex: z.string().regex(/^#[0-9a-f]{6}$/).optional().catch(undefined),
-})).max(6);
+})).max(GRAPHIC.most);

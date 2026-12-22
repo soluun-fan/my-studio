@@ -23,4 +23,9 @@ export const AI_SETTINGS = {
    * in, the other is waited for this long (ms) at most; later, the first is used alone, so a slow second never holds the photo up.
    */
   secondReadGraceMs: 8_000,
+  /**
+   * Decorations are asked in a request of their own beside the reading (D-86). Once the reading is in, they are waited for this
+   * long (ms) at most; later, the reading goes without them, so a slow or failing decorations reader never holds the photo up.
+   */
+  decorationsGraceMs: 8_000,
 } as const;

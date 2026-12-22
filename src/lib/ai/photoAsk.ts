@@ -7,7 +7,7 @@ import { TEE_PHOTO_PROMPT } from "./teePhotoPrompt";
 /**
  * The answer a reader is held to: the reading without the decorations list (D-82). With six boxed decorations the structured
  * answer's grammar grew past what Claude accepts ("The compiled grammar is too large", 400), and every photo failed as
- * unreadable; decorations come from "Copy a decoration" until they are asked in a request of their own.
+ * unreadable; decorations are asked in a request of their own (`decorationsAsk`, D-86). `tests/ai/askedGrammar` keeps this from growing.
  */
 const ASKED_SCHEMA = teePhotoReadingSchema.omit({ decorations: true });
 
