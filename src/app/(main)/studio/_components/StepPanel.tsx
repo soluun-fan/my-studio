@@ -1,13 +1,18 @@
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, Shirt } from "lucide-react";
 import { fillTemplate } from "@/lib/i18n/fillTemplate";
 import { useDictionary } from "@/lib/i18n/useDictionary";
 import { STUDIO_STEPS } from "../_features/studioSteps";
 import type { StudioGuide } from "../_features/useStudioStep";
 
-type StepPanelProps = { guide: StudioGuide; children: React.ReactNode };
+type StepPanelProps = {
+  guide: StudioGuide;
+  /** The garment being made, named on the Style step, with the way to another one (the Library, in Pro mode). */
+  garment: { name: string; onChange: () => void };
+  children: React.ReactNode;
+};
 
 /** The guided studio's one panel: which step this is and what to do in it, the step's own controls, then Back and Next. */
-export default function StepPanel({ guide, children }: StepPanelProps) {
+export default function StepPanel({ guide, garment, children }: StepPanelProps) {
   const t = useDictionary().steps;
   const isLast = guide.index === STUDIO_STEPS.length - 1;
   return (
@@ -16,6 +21,15 @@ export default function StepPanel({ guide, children }: StepPanelProps) {
         <p className="text-[11px] font-semibold tracking-[0.08em] text-ink-3 uppercase">{fillTemplate(t.of, { n: guide.index + 1, count: STUDIO_STEPS.length })}</p>
         <h2 className="mt-0.5 text-[18px] font-semibold text-ink">{t.names[guide.step]}</h2>
         <p className="mt-1 text-[13px] leading-snug text-ink-2">{t.intros[guide.step]}</p>
+        {guide.step === "style" && (
+          <p className="mt-2 flex items-center gap-2 text-[13px] text-ink-2">
+            <Shirt className="size-4 text-ink-3" aria-hidden />{t.garment}: <span className="font-semibold text-ink">{garment.name}</span>
+            <button type="button" onClick={garment.onChange} title={t.changeGarmentHint}
+              className="ml-auto flex min-h-8 items-center rounded-md border border-line-strong px-2.5 text-[12.5px] font-medium text-ink transition hover:bg-surface-2">
+              {t.changeGarment}
+            </button>
+          </p>
+        )}
       </header>
       <div className="relative lg:min-h-0 lg:flex-1 lg:overflow-y-auto">{children}</div>
       <footer className="flex items-center gap-2 border-t border-line bg-surface p-3 max-lg:sticky max-lg:bottom-0 max-lg:z-20">

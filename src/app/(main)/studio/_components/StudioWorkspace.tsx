@@ -40,7 +40,7 @@ import StudioMeasureDialog from "./StudioMeasureDialog";
 import PatternCanvas from "./PatternCanvas";
 import PhotoReference from "./PhotoReference";
 import PieceDetailPanel from "./PieceDetailPanel";
-import PropertyEditor from "./PropertyEditor"; import PiecePrintSection from "./PiecePrintSection";
+import PropertyEditor from "./PropertyEditor"; import PartColoursPanel from "./PartColoursPanel";
 import { pieceLabel } from "@/lib/pattern/pieceLabel";
 import StudioHeader from "./StudioHeader";
 import ProjectActions from "./ProjectActions";
@@ -90,7 +90,7 @@ export default function StudioWorkspace({ initialSpec, initialLook, initialOutfi
   const library = useLibraryLoader({ setKind: studio.setKind, applyPreset: studio.setSpec, changeMannequin, recent: project.recent, openRecent: project.openRecent });
   const details = pieceDetails(studio.pattern, selection.selectedPiece), clothLook = useMemo(() => ({ spec: studio.spec, setSpec, pattern: studio.pattern, dye: { hex: fabric.dye.hex, print: fabric.dye.print, printHex: fabric.dye.printHex } }), [studio.spec, setSpec, studio.pattern, fabric.dye.hex, fabric.dye.print, fabric.dye.printHex]);
   const body = useBodyProfile();
-  const piecePrint = <PiecePrintSection spec={studio.spec} setSpec={setSpec} piece={selection.selectedPiece} name={selection.selectedPiece ? pieceLabel(studio.pattern.pieces.find((piece) => piece.id === selection.selectedPiece) ?? { id: selection.selectedPiece }, t.pattern.pieces) : ""} garment={fabric.dye} />;
+  const piecePrint = <PartColoursPanel selected={selection.selectedPieces} onSelect={selection.selectAll} garment={fabric.dye} />;
   // The Property Editor and Object Browser: their own column from md up (View menu), under the Library tab on phones (3D first, sticky).
   const fabricPanel = <PropertyEditor selection={<><SelectionSection spec={studio.spec} material={material} details={details} edge={selection.pickedEdge} onSpec={setSpec} />{details && <div className="max-md:hidden"><PieceDetailPanel details={details} onClose={() => selection.selectPiece(null)} isDocked /></div>}</>} browser={{ pieces: <PieceList pieces={studio.pattern.pieces} selected={selection.selectedPieces} onSelect={selection.selectPiece} flags={flags.flags} onHide={flags.toggleHidden} onLock={flags.toggleLocked} onRename={(id, name) => studio.freePieces.change(id as FreePieceId, { name })} />,
             sewing: <SeamList spec={studio.spec} pattern={studio.pattern} picked={selection.pickedSeam} onPick={selection.pickSeam} seams={studio.seams} />, garments: <OutfitSection edited={studio.spec} outfit={outfit.outfit} onFabric={outfit.setFabric}

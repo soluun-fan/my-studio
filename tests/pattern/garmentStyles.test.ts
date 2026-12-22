@@ -11,7 +11,7 @@ import { polylineLength } from "@/lib/pattern/polylineLength";
 import { studioSpecHref } from "@/lib/pattern/studioSpecHref";
 import type { GarmentSpec, StyleOptions } from "@/types/pattern";
 
-// D-80: skirt shapes, the flared trouser leg and the three-quarter dress sleeve.
+// D-81: skirt shapes, the flared trouser leg and the three-quarter dress sleeve.
 const SKIRT = applyGarmentKind(DEFAULT_SPEC, "skirt"), PANTS = applyGarmentKind(DEFAULT_SPEC, "pants"), DRESS = applyGarmentKind(DEFAULT_SPEC, "dress");
 const styled = (spec: GarmentSpec, style: Partial<StyleOptions>): GarmentSpec => ({ ...spec, style: { ...spec.style, ...style } });
 const piece = (spec: GarmentSpec, id: string) => draftPattern(spec).pieces.find((candidate) => candidate.id === id)!;
@@ -24,7 +24,7 @@ const edgeLength = (spec: GarmentSpec, id: string, from: number, to: number) => 
 const en = getDictionary("en");
 const linked = (spec: GarmentSpec) => readSpecParams(Object.fromEntries(new URLSearchParams(studioSpecHref(spec).split("?")[1])));
 
-describe("skirt shapes (D-80)", () => {
+describe("skirt shapes (D-81)", () => {
   it("a straight skirt drafts exactly as a skirt without a shape", () => {
     expect(draftPattern(styled(SKIRT, { skirt: "straight" }))).toEqual(draftPattern(SKIRT));
   });
@@ -53,7 +53,7 @@ describe("skirt shapes (D-80)", () => {
   });
 });
 
-describe("the flared trouser leg (D-80, ALD p.108 ref. 7)", () => {
+describe("the flared trouser leg (D-81, ALD p.108 ref. 7)", () => {
   const width = (spec: GarmentSpec) => piece(spec, "pantsFront").dimensions.find(({ kind }) => kind === "legWidth")!.value;
   it("is 4 cm wider each side at the hem than the straight leg, and travels in the link", () => {
     expect(width(styled(PANTS, { legShape: "flared" })) - width(PANTS)).toBeCloseTo(8, 5);
@@ -78,7 +78,7 @@ describe("the flared trouser leg (D-80, ALD p.108 ref. 7)", () => {
   });
 });
 
-describe("the three-quarter dress sleeve (D-80)", () => {
+describe("the three-quarter dress sleeve (D-81)", () => {
   it("is between the short and the long sleeve, and travels in the link", () => {
     const length = (dressSleeve: StyleOptions["dressSleeve"]) => piece(styled(DRESS, { dressSleeve }), "sleeve").dimensions.find(({ kind }) => kind === "length")?.value
       ?? Math.max(...piece(styled(DRESS, { dressSleeve }), "sleeve").outline.map(({ to }) => to.y));

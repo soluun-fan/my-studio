@@ -4,10 +4,10 @@ export type Fit = "slim" | "regular" | "oversized";
 export type Neckline = "crew" | "vneck" | "scoop" | "square" | "boat" | "offShoulder";
 /**
  * A dress's skirt: one piece with the bodice (straight), or sewn on at a waist seam as a half circle (flared), a full circle or
- * gathered (D-39). A skirt's (the garment) shape under its band: as drafted (straight), half or full circle, gathered (D-80).
+ * gathered (D-39). A skirt's (the garment) shape under its band: as drafted (straight), half or full circle, gathered (D-81).
  */
 export type DressSkirt = "straight" | "flared" | "circle" | "gathered";
-/** A dress's sleeves (P2.1, D-57): none (bound armholes), short, three-quarter (D-80) or long; the tee's set-in sleeve. */ export type DressSleeve = "none" | "short" | "threeQuarter" | "long";
+/** A dress's sleeves (P2.1, D-57): none (bound armholes), short, three-quarter (D-81) or long; the tee's set-in sleeve. */ export type DressSleeve = "none" | "short" | "threeQuarter" | "long";
 /** A tee's sleeve (E1): set in at the shoulder, dropped past it, puffed (gathered cap), belled (flared hem) bishop (full, gathered into a cuff) or raglan (to the neck). */ export type SleeveStyle = "setIn" | "dropShoulder" | "puff" | "bell" | "bishop" | "raglan";
 /** A sash's finished width by name (`SASH_WIDTHS_CM`, D-70). */ export type SashWidth = "narrow" | "medium" | "wide";
 /** A sash's own surface (D-77): drawn as its piece's print (`withSashLook`). */ export type SashPattern = "plain" | "brocade" | "embroidered" | "striped";

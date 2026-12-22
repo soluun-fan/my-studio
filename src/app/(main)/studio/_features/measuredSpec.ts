@@ -20,7 +20,7 @@ export function measuredSpec(spec: GarmentSpec, hem: HemPosition | null, sleeveA
     const hemmed = hem ? withWholeLength(spec, "length", hemLengthCm(kind, hem, ladder, top, spec.style.fit)) : spec;
     const measured = sleeveAt === null ? hemmed : withWholeLength(hemmed, "sleeve", sleeveLengthCm(sleeveAt, ladder));
     const { dressSleeve } = spec.style;
-    // Past the elbow is a long sleeve, unless read by name as three-quarter (D-80). A dress opened sleeveless stays so.
+    // Past the elbow is a long sleeve, unless read by name as three-quarter (D-81). A dress opened sleeveless stays so.
     const isSleevedDress = kind === "dress" && sleeveAt !== null && dressSleeve !== undefined && dressSleeve !== "none";
     const style: StyleOptions = isSleevedDress ? { ...measured.style, dressSleeve: sleeveAt > 1 ? (dressSleeve === "threeQuarter" ? dressSleeve : "long") : "short" } : measured.style;
     return { ...measured, style };

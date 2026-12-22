@@ -4,7 +4,7 @@ import { flaredLeg } from "./flaredLeg";
 
 /**
  * One trouser leg (front or back), cut twice. The centre front / back line is x = 0, the waist edge y = 0 and the
- * side seam on the right; the crotch point sticks out to the left. A flared leg (D-80) bends its side seam and inseam at the knee.
+ * side seam on the right; the crotch point sticks out to the left. A flared leg (D-81) bends its side seam and inseam at the knee.
  */
 export function draftPantsLeg(block: PantsBlock, side: "front" | "back"): PieceDraft {
   const isFront = side === "front";

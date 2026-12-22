@@ -11,7 +11,7 @@ type SkirtSize = { waistHalf: number; hemHalf: number; length: number };
  * the centre on y = 0, drawn clockwise like the bodice (top, side, hem). `waistHalf`/`hemHalf` are quarter-body widths, as
  * on the bodice. Straight: the bodice's own lines carried on. Flared: a half circle (each half piece an eighth of it, its
  * waist arc as long as the bodice's). Circle: a full circle (each half piece a quarter of it). Gathered: a straight panel
- * `GATHER_FULLNESS` times the waist, gathered into it (D-39). Skirts (the garment) use the same pieces under their band (D-80).
+ * `GATHER_FULLNESS` times the waist, gathered into it (D-39). Skirts (the garment) use the same pieces under their band (D-81).
  */
 export function draftDressSkirt({ waistHalf, hemHalf, length }: SkirtSize, skirt: DressSkirt, side: "front" | "back"): PieceDraft {
   const id = side === "front" ? "skirtFront" : "skirtBack";

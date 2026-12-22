@@ -12,7 +12,7 @@ const PANEL = [{ name: "top" }, { name: "side" }, { name: "side" }, { name: "hem
 
 /**
  * A skirt: front and back joined at the sides, hanging from an elastic waistband centred on the waist. A circle or gathered skirt
- * (D-80) is the dress's skirt piece, its edges read off its tags; a gathered top is drawn up onto the band by the seam.
+ * (D-81) is the dress's skirt piece, its edges read off its tags; a gathered top is drawn up onto the band by the seam.
  */
 export function skirtDesign(spec: GarmentSpec, pattern: DraftedPattern, { landmarks }: Mannequin): GarmentDesign {
   const seamY = landmarks.waistY - WAISTBAND_FINISHED_CM / 200;

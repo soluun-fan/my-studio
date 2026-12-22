@@ -7,7 +7,7 @@ const LENGTH_TAPE = "#f2b134";
 
 /** A straight length between two points on the cloth, with its ends marked and its length in cm. */
 export default function TapeLength({ tape, number }: { tape: LengthTape; number: number }) {
-  const t = useDictionary().toolbar;
+  const dictionary = useDictionary(), t = dictionary.toolbar, unit = dictionary.pattern.units.cm;
   const { from, to } = tape;
   const metres = Math.hypot(to[0] - from[0], to[1] - from[1], to[2] - from[2]);
   const middle: [number, number, number] = [(from[0] + to[0]) / 2, (from[1] + to[1]) / 2, (from[2] + to[2]) / 2];
@@ -20,7 +20,7 @@ export default function TapeLength({ tape, number }: { tape: LengthTape; number:
           <meshBasicMaterial color={LENGTH_TAPE} depthTest={false} toneMapped={false} />
         </mesh>
       ))}
-      <TapeLabel position={middle} lines={[`${t.tapeLength} ${number}: ${(metres * 100).toFixed(1)} cm`]} tone="length" />
+      <TapeLabel position={middle} lines={[`${t.tapeLength} ${number}: ${(metres * 100).toFixed(1)} ${unit}`]} tone="length" />
     </group>
   );
 }
