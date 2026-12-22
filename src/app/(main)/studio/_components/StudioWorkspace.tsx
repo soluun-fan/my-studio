@@ -19,7 +19,7 @@ import { usePieceContacts } from "../_features/usePieceContacts";
 import { useMannequinSettings } from "../_features/useMannequinSettings";
 import { usePatternExport } from "../_features/usePatternExport";
 import { usePieceSelection } from "../_features/usePieceSelection";
-import { useStudioPhoto } from "../_features/useStudioPhoto"; import { usePhotoStep } from "@/lib/journey/usePhotoStep";
+import { useStudioPhoto } from "../_features/useStudioPhoto"; import { usePhotoStep } from "@/lib/journey/usePhotoStep"; import { usePhotoCrops } from "../_features/usePhotoCrops";
 import { useProjectFile } from "../_features/useProjectFile";
 import { useLibraryLoader } from "../_features/useLibraryLoader";
 import { usePieceLayout } from "../_features/usePieceLayout";
@@ -74,7 +74,7 @@ export default function StudioWorkspace({ initialSpec, initialLook, showPhoto, p
   const fabricLooks = useFabricLooks(), canvasView = useCanvasView();
   const selection = usePieceSelection();
   const { setSpec } = studio, shape = useShapeStudio(studio.spec, studio.setSpec, guide.isGuided), { setPicked } = fabric, pieceLayout = usePieceLayout(garmentKind(studio.spec), restoreSaved);
-  const restoreDesign = useCallback(({ spec, ...picked }: SavedDesign) => { setSpec(spec); setPicked(picked); }, [setSpec, setPicked]);
+  const restoreDesign = useCallback(({ spec, ...picked }: SavedDesign) => { setSpec(spec); setPicked(picked); }, [setSpec, setPicked]); usePhotoCrops(showPhoto, setSpec);
   const saveStatus = useDesignAutosave({ spec: studio.spec, picked: fabric.picked, shouldRestore: restoreSaved, onRestore: restoreDesign });
   useFabricsAutosave({ material, tuning: physics.tuning, pieceFabrics, pieceContacts: contacts.pieceContacts, colours, looks: fabricLooks.looks, shouldRestore: restoreSaved, onRestore: (saved) => {
     setMaterial(saved.material); physics.restore(saved.material, saved.tuning); restorePieces(saved); contacts.restore(saved.pieceContacts); fabricLooks.restoreLooks(saved.looks);

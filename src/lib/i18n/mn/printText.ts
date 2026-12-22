@@ -9,9 +9,10 @@ export const printText: typeof english = {
   printColour: "Хээний өнгө",
   names: {
     plain: "Хээгүй", stripes: "Судалтай", pinstripe: "Нарийн судал", gingham: "Жижиг дөрвөлжин", tartan: "Шотланд дөрвөлжин", brocade: "Хээтэй торго", dots: "Цэгтэй",
+    floral: "Цэцэгтэй", paisley: "Дусал хээ", roundel: "Дугуй хээ", cloud: "Үүлэн хээ", photo: "Зурагнаас",
     meander: "Алхан хээ", olzii: "Өлзий", khas: "Хас", oroolt: "Ороолт", tumenNaslan: "Түмэн наслан",
   },
-  khee: { olzii: "Өлзий", khas: "Хас", alkhan: "Алхан хээ", oroolt: "Ороолт", tumenNaslan: "Түмэн наслан" },
+  khee: { olzii: "Өлзий", khas: "Хас", alkhan: "Алхан хээ", oroolt: "Ороолт", tumenNaslan: "Түмэн наслан", roundel: "Дугуй хээ" },
   kheeGroup: "Монгол хээ",
   hint: "Өнгө, хээ нь 2D хэсэг болон 3D хувцас дээр харагдана; даавууны унжилтыг өөрчлөхгүй.",
   piece: "Энэ хэсгийн өнгө, хээ",

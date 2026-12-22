@@ -1,15 +1,21 @@
+import { useContext } from "react";
 import { FABRIC_PRINTS } from "@/lib/cloth/fabricPrints";
 import { kheeOfPrint } from "@/lib/prints/kheeOfPrint";
 import { useDictionary } from "@/lib/i18n/useDictionary";
 import type { FabricDye, FabricPrint } from "@/types/fabric";
+import { ClothLookContext } from "../_features/ClothLookContext";
 import { usePrintSwatches } from "../_features/usePrintSwatches";
 
 type PrintPickerProps = { dye: FabricDye; onPick: (print: FabricPrint) => void };
 
-/** The prints a cloth comes in, each a swatch of one repeat in the chosen colours: the woven ones, then the Mongolian хээ (D-72). */
+/**
+ * The prints a cloth comes in, each a swatch of one repeat in the chosen colours: the woven and figured ones, then the Mongolian хээ
+ * (D-72); "From the photo" only when a tile was cut from the photo (D-77), shown as that tile.
+ */
 export default function PrintPicker({ dye, onPick }: PrintPickerProps) {
   const t = useDictionary().prints;
-  const swatches = usePrintSwatches(dye);
+  const photoTile = useContext(ClothLookContext)?.spec.prints?.photoTile;
+  const printed = usePrintSwatches(dye), swatches = photoTile ? { ...printed, photo: photoTile.src } : printed;
   const group = (prints: FabricPrint[]) => (
     <div role="radiogroup" aria-label={t.print} className="grid grid-cols-4 gap-2">
       {prints.map((print) => {
@@ -26,7 +32,7 @@ export default function PrintPicker({ dye, onPick }: PrintPickerProps) {
   );
   return (
     <div className="space-y-2">
-      {group(FABRIC_PRINTS.filter((print) => !kheeOfPrint(print)))}
+      {group(FABRIC_PRINTS.filter((print) => !kheeOfPrint(print) && (print !== "photo" || photoTile)))}
       <p className="text-[11px] font-semibold text-ink-3">{t.kheeGroup}</p>
       {group(FABRIC_PRINTS.filter((print) => kheeOfPrint(print)))}
     </div>

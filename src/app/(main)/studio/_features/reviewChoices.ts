@@ -1,6 +1,7 @@
 import type { FabricId, FabricPrint } from "@/types/fabric";
 import type { GarmentKind } from "@/types/pattern";
 import type { ReviewField } from "@/types/photo";
+import type { PlacedMotif } from "@/types/prints";
 import type { DressSkirt, DressSleeve, Fit, Neckline } from "@/types/style";
 import { SASH_CHOICES } from "./sashChoices";
 
@@ -9,7 +10,9 @@ const FEELS = ["jersey", "poplin", "denim", "chiffon", "wool"] as const satisfie
 const FITS = ["slim", "regular", "oversized"] as const satisfies readonly Fit[];
 const SKIRTS = ["straight", "flared", "gathered"] as const satisfies readonly DressSkirt[];
 const DRESS_SLEEVES = ["none", "short", "long"] as const satisfies readonly DressSleeve[];
-const PRINTS = ["plain", "stripes", "pinstripe", "gingham", "tartan", "dots", "brocade"] as const satisfies readonly FabricPrint[];
+const PRINTS = ["plain", "stripes", "pinstripe", "gingham", "tartan", "dots", "brocade", "floral", "paisley", "roundel", "cloud"] as const satisfies readonly FabricPrint[];
+/** One ornament placed on it (D-77); a badge comes only from the photo, so it is offered only when it is the current one. */
+const MOTIFS = ["none", "chest_roundel", "back_roundel", "hem_border", "sleeve_bands"] as const satisfies readonly PlacedMotif[];
 const TEE_NECKS = ["crew", "vneck"] as const satisfies readonly Neckline[];
 /** A deel's edging and its knot buttons (the drafted set, or none). */
 const TRIMS = ["none", "contrast"] as const, KNOTS = ["knots", "none"] as const, CUFFS = ["plain", "contrast"] as const;
@@ -21,7 +24,7 @@ const DRESS_NECKS = ["crew", "vneck", "scoop", "square", "boat", "offShoulder"] 
  */
 export function reviewChoices(field: ReviewField, kind: GarmentKind, current: string | number): readonly string[] | null {
   const choices = field === "fit" ? FITS : field === "skirt" ? SKIRTS : field === "print" ? PRINTS : field === "fabric" ? FEELS : field === "belt" ? SASH_CHOICES
-    : field === "trim" ? TRIMS : field === "buttons" ? KNOTS : field === "cuff" ? CUFFS
+    : field === "motif" ? MOTIFS : field === "trim" ? TRIMS : field === "buttons" ? KNOTS : field === "cuff" ? CUFFS
     : field === "sleeve" && kind === "dress" ? DRESS_SLEEVES
     : field === "neckline" ? (kind === "dress" ? DRESS_NECKS : TEE_NECKS) : null;
   if (!choices || typeof current !== "string") return choices;

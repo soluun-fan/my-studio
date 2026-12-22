@@ -1,6 +1,7 @@
 import { FABRIC_TILE_MM as TILE } from "@/lib/constants";
 import type { FabricDye } from "@/types/fabric";
 import { brocadeTileMarkup } from "./brocadeTileMarkup";
+import { figureTileMarkup } from "./figureTileMarkup";
 import { KHEE_DRAWINGS } from "./kheeDrawings";
 import { kheeOfPrint } from "./kheeOfPrint";
 import { kheeSvgMarkup } from "./kheeSvgMarkup";
@@ -32,11 +33,13 @@ function wovenMarkup(print: FabricDye["print"]): string {
 }
 
 /**
- * One repeat of a cloth's print as an SVG document, FABRIC_TILE_MM square (mm), in its ground and print colours: the woven prints
- * as `printShareAt` draws them, the хээ (D-72) from their own construction. Every repeat divides the tile, so it tiles seamlessly.
+ * One repeat of a cloth's print as an SVG document (mm), in its ground and print colours: the woven prints as `printShareAt` draws
+ * them, FABRIC_TILE_MM square, the хээ (D-72) from their own construction, and the figured prints (D-77) on their own larger tile.
+ * Every repeat divides its tile, so it tiles seamlessly. `hasGround` false leaves the ground clear (the 3D cloth's print picture).
  */
-export function printTileSvg({ hex, print, printHex }: FabricDye): string {
-  const khee = kheeOfPrint(print);
-  const body = print === "brocade" ? brocadeTileMarkup(hex, printHex) : khee ? kheeSvgMarkup(KHEE_DRAWINGS[khee], printHex, TILE, TILE, "tile") : `<g fill="${printHex}">${wovenMarkup(print)}</g>`;
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${TILE} ${TILE}" width="${TILE}mm" height="${TILE}mm"><rect width="${TILE}" height="${TILE}" fill="${hex}"/>${body}</svg>`;
+export function printTileSvg({ hex, print, printHex }: FabricDye, hasGround = true): string {
+  const khee = kheeOfPrint(print), figure = figureTileMarkup(print, hex, printHex), tile = figure?.tile ?? TILE;
+  const body = figure ? figure.markup : print === "brocade" ? brocadeTileMarkup(hex, printHex) : khee ? kheeSvgMarkup(KHEE_DRAWINGS[khee], printHex, TILE, TILE, "tile") : `<g fill="${printHex}">${wovenMarkup(print)}</g>`;
+  const ground = hasGround ? `<rect width="${tile}" height="${tile}" fill="${hex}"/>` : "";
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${tile} ${tile}" width="${tile}mm" height="${tile}mm" overflow="hidden">${ground}${body}</svg>`;
 }

@@ -36,7 +36,7 @@ export const photoText: Dictionary["photo"] = {
     /** The fabrics the card offers, named by how they feel. */
     feels: { jersey: "Сунадаг сүлжмэл", poplin: "Хатуувтар хөвөн", denim: "Жийнс", chiffon: "Зөөлөн, урсдаг", wool: "Зузаан ноос" },
     /** The prints a cloth can be read in (`FABRIC_PRINTS`). */
-    prints: { plain: "Нэг өнгө", stripes: "Судалтай", pinstripe: "Нарийн судалтай", gingham: "Жижиг дөрвөлжин", tartan: "Шотланд дөрвөлжин", dots: "Толботой", brocade: "Хээтэй торго", meander: "Алхан хээ" },
+    prints: { plain: "Нэг өнгө", stripes: "Судалтай", pinstripe: "Нарийн судалтай", gingham: "Жижиг дөрвөлжин", tartan: "Шотланд дөрвөлжин", dots: "Толботой", brocade: "Хээтэй торго", floral: "Цэцэгтэй", paisley: "Дусал хээ", roundel: "Дугуй хээ", cloud: "Үүлэн хээ", photo: "Зурагнаас", meander: "Алхан хээ" },
     parts: "Олдсон хэсгүүд",
     partsHint: "Дараад 3D хувцсан дээр татаж хэлбэржүүлнэ.",
     toCheck: "Шалгах {count}",
@@ -46,6 +46,7 @@ export const photoText: Dictionary["photo"] = {
       fit: "Биед хэр наалдсан бэ?", neckline: "Зах нь ямар хэлбэртэй вэ?", skirt: "Юбка нь ямар эсгүүртэй вэ?", sleeve: "Ханцуйн урт зөв үү?", length: "Урт нь зөв үү?",
       fabric: "Даавуу нь ямар мэдрэмжтэй вэ?", print: "Даавуу нь ямар хээтэй вэ?", belt: "Бүстэй юу, хэр өргөн бэ?",
       trim: "Зах, энгэр, хормойн эмжээр өөр өнгөтэй юу?", buttons: "Сампин товчтой юу?", cuff: "Ханцуйн үзүүр өөр өнгийн нударгатай юу?",
+      motif: "Нэг газар тавьсан хээ, тэмдэг бий юу?",
     },
     eitherOr: "Зургаас ялгаж чадсангүй. {a} эсвэл {b}, аль нь вэ?",
     notSure: "Мэдэхгүй",
@@ -55,11 +56,12 @@ export const photoText: Dictionary["photo"] = {
     noPerson: "Хүн өмсөөгүй тул уртыг тооцоолж гаргалаа",
     poorPose: "Уртыг хэмжүүлэхийн тулд камер луу эгц харж зогсоно уу",
     confidence: { high: "Итгэлтэй", medium: "Дунд зэрэг итгэлтэй", low: "Итгэл багатай" },
-    fields: { fit: "Тохирц", neckline: "Зах", skirt: "Юбка", sleeve: "Ханцуй", length: "Урт", fabric: "Даавуу", print: "Хээ", belt: "Бүс", trim: "Эмжээр", buttons: "Товч", cuff: "Нударга" },
+    fields: { fit: "Тохирц", neckline: "Зах", skirt: "Юбка", sleeve: "Ханцуй", length: "Урт", fabric: "Даавуу", print: "Хээ", belt: "Бүс", trim: "Эмжээр", buttons: "Товч", cuff: "Нударга", motif: "Чимэглэл" },
     /** A deel's edging and knot buttons as the review names them. */
     trims: { none: "Ижил өнгө", contrast: "Өөр өнгө" },
     knots: { knots: "Сампин товч", none: "Байхгүй" },
     cuffs: { plain: "Ижил өнгө", contrast: "Өөр өнгө" },
+    motifs: { none: "Байхгүй", chest_roundel: "Цээжин дээр дугуй хээ", back_roundel: "Нуруун дээр дугуй хээ", hem_border: "Хормойн хээ", sleeve_bands: "Ханцуйн хээ", badge: "Зурагнаас тэмдэг" },
     notes: { measured: "зургаас хэмжсэн", detected: "зурган дээр харагдсан", estimated: "хувцасны төрлөөр тооцоолсон", guessed: "харагдахгүй, таамагласан", split: "зургийг хоёр уншихад зөрсөн" },
   },
   /** The studio's own photo opening (plan P3): File › Open photo…, or a photo dropped on the studio. */

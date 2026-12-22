@@ -39,6 +39,8 @@ export function printShareAt(print: FabricPrint, u: number, v: number): number {
       return Math.min(1, Math.max(0, (2.6 - away) / 0.12 + 0.5));
     }
     case "brocade": return brocadeShareAt(u, v);
+    // Drawn over the yarns at their own size (`PrintRepeatDecal`, D-77): the yarns stay the ground's.
+    case "floral": case "paisley": case "roundel": case "cloud": case "photo": return 0;
     case "meander": return meander(u, v);
     case "olzii": case "khas": case "oroolt": case "tumenNaslan": return kheeShareAt(print, u, v);
   }

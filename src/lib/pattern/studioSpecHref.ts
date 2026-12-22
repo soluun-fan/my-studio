@@ -40,6 +40,9 @@ export function studioSpecHref(
   if (isTop && spec.style.hasCuffs) params.set("cuffs", "1");
   if (garment === "pants" && spec.style.legShape && spec.style.legShape !== "straight") params.set("leg", spec.style.legShape);
   if (spec.addedParts?.length) params.set("parts", JSON.stringify(spec.addedParts));
+  // An ornament placed on it (D-77): a roundel, a hem border or sleeve bands, as the print plan holds them.
+  const { motif, border, sleeveBands } = spec.prints ?? {};
+  if (motif || border || sleeveBands) params.set("ornaments", JSON.stringify({ motif, border, sleeveBands }));
   if (look) {
     params.set("fabric", look.fabric);
     params.set("print", look.print);
