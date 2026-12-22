@@ -1,9 +1,10 @@
-import type { PieceDraft } from "@/types/pattern";
+import type { OutlineSegment, PieceDraft } from "@/types/pattern";
 import type { PantsBlock } from "./calcPantsBlock";
+import { flaredLeg } from "./flaredLeg";
 
 /**
  * One trouser leg (front or back), cut twice. The centre front / back line is x = 0, the waist edge y = 0 and the
- * side seam on the right; the crotch point sticks out to the left.
+ * side seam on the right; the crotch point sticks out to the left. A flared leg (D-77) bends its side seam and inseam at the knee.
  */
 export function draftPantsLeg(block: PantsBlock, side: "front" | "back"): PieceDraft {
   const isFront = side === "front";
@@ -20,7 +21,9 @@ export function draftPantsLeg(block: PantsBlock, side: "front" | "back"): PieceD
   const inseam = Math.hypot(crotch.x - hemLeft.x, crotch.y - hemLeft.y);
   const kneeFromHem = Math.min((length - block.rise) / 2, inseam);
   const along = { x: (crotch.x - hemLeft.x) / inseam, y: (crotch.y - hemLeft.y) / inseam };
-  const knee = { x: hemLeft.x + along.x * kneeFromHem, y: hemLeft.y + along.y * kneeFromHem };
+  const straightKnee = { x: hemLeft.x + along.x * kneeFromHem, y: hemLeft.y + along.y * kneeFromHem };
+  const flared = block.flare ? flaredLeg(block.flare, { x: width, y: 0 }, hemRight, hemLeft, crotch, block.rise + (length - block.rise) / 2) : null;
+  const knee = flared ? flared.inseam[1] : straightKnee;
 
   return {
     id: isFront ? "pantsFront" : "pantsBack",
@@ -28,8 +31,11 @@ export function draftPantsLeg(block: PantsBlock, side: "front" | "back"): PieceD
     start: { x: 0, y: 0 },
     outline: [
       { kind: "line", to: { x: width, y: 0 }, edge: "top" },
-      { kind: "line", to: hemRight, edge: "side" },
-      { kind: "line", to: hemLeft, isHem: true },
+      ...(flared
+        ? [...flared.side.map((to): OutlineSegment => ({ kind: "line", to, edge: "side", continues: true })), { kind: "line" as const, to: flared.hemRight, edge: "side" }]
+        : [{ kind: "line" as const, to: hemRight, edge: "side" }]),
+      { kind: "line", to: flared ? flared.hemLeft : hemLeft, isHem: true },
+      ...(flared ? flared.inseam.map((to): OutlineSegment => ({ kind: "line", to, edge: "inseam", continues: true })) : []),
       { kind: "line", to: crotch, edge: "inseam" },
       { kind: "cubic", c1: { x: -extension * 0.95, y: rise * 0.62 }, c2: { x: 0, y: rise * 0.5 }, to: { x: 0, y: 0 }, edge: "crotch" },
     ],
@@ -42,7 +48,9 @@ export function draftPantsLeg(block: PantsBlock, side: "front" | "back"): PieceD
     dimensions: [
       { from: { x: 0, y: rise }, to: { x: width, y: rise }, kind: "quarterHip", value: width, offset: 0 },
       { from: { x: width, y: 0 }, to: { x: width, y: length }, kind: "length", value: length, offset: 3 },
-      { from: hemLeft, to: hemRight, kind: "legWidth", value: legHem, offset: 2 },
+      flared
+        ? { from: flared.hemLeft, to: flared.hemRight, kind: "legWidth", value: flared.hemRight.x - flared.hemLeft.x, offset: 2 }
+        : { from: hemLeft, to: hemRight, kind: "legWidth", value: legHem, offset: 2 },
     ],
   };
 }

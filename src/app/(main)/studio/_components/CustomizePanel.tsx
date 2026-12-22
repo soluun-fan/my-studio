@@ -8,6 +8,7 @@ import DeelStyleSection from "./DeelStyleSection";
 import DressStyleSection from "./DressStyleSection";
 import JacketStyleSection from "./JacketStyleSection";
 import PantsLegSection from "./PantsLegSection";
+import SkirtShapeSection from "./SkirtShapeSection";
 import TeeHemSection from "./TeeHemSection";
 import TeePocketSection from "./TeePocketSection";
 
@@ -84,6 +85,7 @@ export default function CustomizePanel({ kind, style, onChange }: CustomizePanel
       {kind === "tee" && <TeePocketSection style={style} onChange={onChange} />}
       {kind === "jacket" && <JacketStyleSection style={style} onChange={onChange} />}
       {kind === "pants" && <PantsLegSection style={style} onChange={onChange} />}
+      {kind === "skirt" && <SkirtShapeSection style={style} onChange={onChange} />}
       <PanelSection title={t.seamAllowance}>
         <PillGroup
           value={style.seamAllowance}

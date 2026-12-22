@@ -28,9 +28,9 @@ describe("dress sleeves in the studio (P2.1, D-57)", () => {
     expect(readSpecParams({ ...params(dress({})), dressSleeve: "cap" })).toBeUndefined();
   });
 
-  it("open from a photo of a dress with sleeves: short stays short, three-quarter and long open long", () => {
+  it("open from a photo of a dress with sleeves: short, three-quarter (D-77) and long open as read", () => {
     expect(readingToSpec(READING, DEFAULT_SPEC).style.dressSleeve).toBe("long");
-    expect(readingToSpec({ ...READING, sleeve: seen("three_quarter") }, DEFAULT_SPEC).style.dressSleeve).toBe("long");
+    expect(readingToSpec({ ...READING, sleeve: seen("three_quarter") }, DEFAULT_SPEC).style.dressSleeve).toBe("threeQuarter");
     expect(readingToSpec({ ...READING, sleeve: seen("short") }, DEFAULT_SPEC).style.dressSleeve).toBe("short");
   });
 

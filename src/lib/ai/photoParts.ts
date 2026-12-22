@@ -28,10 +28,10 @@ export const PHOTO_PARTS: PhotoPart[] = [
     { value: "boat", look: "wide and shallow, almost straight from shoulder to shoulder" },
     { value: "off_shoulder", look: "the top edge runs across the chest or upper arms with the shoulders bare" },
   ] },
-  { field: "skirtShape", about: "Dresses only.", otherwise: "straight", choices: [
-    { value: "straight", look: "one piece from shoulder to hem, no seam at the waist: shift, sheath, A-line" },
-    { value: "flared", look: "fitted top and a smooth skirt flaring out from a waist seam, no gathers" },
-    { value: "gathered", look: "fitted top and a full skirt gathered or tiered from a waist seam" },
+  { field: "skirtShape", about: "Dresses and skirts.", otherwise: "straight", choices: [
+    { value: "straight", look: "a dress in one piece from shoulder to hem, no seam at the waist: shift, sheath, A-line; a pencil, straight or A-line skirt" },
+    { value: "flared", look: "a fitted top and a smooth skirt flaring out from a waist seam, no gathers; a smooth skater or circle skirt" },
+    { value: "gathered", look: "a fitted top and a full skirt gathered or tiered from a waist seam; a skirt gathered at the waistband, a dirndl or tiered skirt" },
   ] },
   { field: "sleeve", about: "A tee's or jacket's sleeves, or a dress's when it has them (a sleeveless dress: answer \"short\" with source \"guessed\" and add \"sleeveless\" to details).", otherwise: "short", choices: [
     { value: "short", look: "upper arm" },
@@ -71,7 +71,8 @@ export const PHOTO_PARTS: PhotoPart[] = [
   ] },
   { field: "legShape", about: "Trousers only: the leg's line from the hip to the hem.", otherwise: "straight", choices: [
     { value: "straight", look: "about as wide at the hem as at the knee: chinos, straight jeans, joggers without cuffs" },
-    { value: "wide", look: "widening below the hip to a hem much wider than the knee: wide-leg, palazzo, flares" },
+    { value: "wide", look: "widening below the hip to a hem much wider than the knee: wide-leg, palazzo" },
+    { value: "flared", look: "close at the knee, then flaring out to a hem wider than the knee: flares, bootcut" },
     { value: "tapered", look: "narrowing to a close ankle: skinny jeans, slim chinos, cigarette trousers" },
   ] },
   { field: "bodyLength", about: "Tees only.", otherwise: "regular", choices: [

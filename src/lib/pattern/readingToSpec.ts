@@ -6,9 +6,9 @@ import type { TeePhotoReading } from "@/types/ai";
 import type { Collar } from "@/types/collar";
 import type { DressSleeve, GarmentSpec, StyleOptions } from "@/types/pattern";
 
-/** Sleeves seen on a dress (D-57): short stay short, three-quarter and long open long; none when sleeveless or not seen. */
+/** Sleeves seen on a dress (D-57): short, three-quarter (D-77) and long as read; none when sleeveless or not seen. */
 const dressSleeveOf = ({ sleeve, details }: TeePhotoReading): DressSleeve | undefined =>
-  details.includes("sleeveless") || sleeve.source !== "detected" ? undefined : sleeve.value === "short" ? "short" : "long";
+  details.includes("sleeveless") || sleeve.source !== "detected" ? undefined : sleeve.value === "three_quarter" ? "threeQuarter" : sleeve.value;
 
 /** A dress's neckline, skirt and sleeves as read, with a sash when a belt was seen (D-38). */
 const dressStyle = (reading: TeePhotoReading): Partial<StyleOptions> => {
@@ -31,6 +31,13 @@ const collarOf = ({ collar, details }: TeePhotoReading): Pick<StyleOptions, "col
   const read: Collar | undefined = collar.value !== "none" ? collar.value : details.includes("collar") ? "polo" : undefined;
   return details.includes("zip") ? { collar: read ?? "mandarin", closure: "zip" } : { collar: read, closure: undefined };
 };
+
+/** A skirt in the shape read (D-77): flared opens as the half circle, gathered as the dirndl; straight leaves no field. */
+function skirtStyle(style: StyleOptions, { skirtShape }: TeePhotoReading): StyleOptions {
+  const drafted: StyleOptions = { ...style };
+  delete drafted.skirt;
+  return skirtShape.value === "straight" ? drafted : { ...drafted, skirt: skirtShape.value };
+}
 
 /** Trousers in the leg shape read (D-56); a straight leg, as drafted, leaves no field. */
 function legStyle(style: StyleOptions, { legShape }: TeePhotoReading): StyleOptions {
@@ -74,7 +81,7 @@ export function readingToSpec(reading: TeePhotoReading, spec: GarmentSpec): Garm
     const length = KIND_PHOTO_LENGTHS_CM[kind][reading.lengthClass.value];
     return {
       kind,
-      style: kind === "dress" ? { ...style, ...dressStyle(reading) } : kind === "pants" ? legStyle(style, reading) : style,
+      style: kind === "dress" ? { ...style, ...dressStyle(reading) } : kind === "pants" ? legStyle(style, reading) : kind === "skirt" ? skirtStyle(style, reading) : style,
       measurements: { ...spec.measurements, length },
     };
   }
