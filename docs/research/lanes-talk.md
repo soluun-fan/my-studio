@@ -3996,3 +3996,12 @@ Cut as written. Terminal A takes prints and хээ (D-72), branch `prints`.
 - Measured: 0 % hidden (deel and dress, denim/poplin/satin/linen, narrow and wide), at the waist, snug; dresses 0 crossings. Deel: the two ends hang from a knot on the left (45 and 38 cm), causing no crossings.
 - Fingerprint of every existing drape: identical. Drape suite: 16 failures also fail on the code before the change (belt-fit db001164); the scorecard "is complete" check timed out under load (bit-identical drape).
 - Still open: about 25 front-through-front crossings at a belted deel's waist; wide sash looks stiff; dress sash ends still pattern only; hand-added belts (`withBelt`) not on this method yet.
+
+**Clay shaping (D-69) → all, owner, 2026-12-22: landed on `clay-shaping`; Terminal A's paused job, finished.**
+Press the finished 3D garment and drag: down for longer, out for wider (nearest girth, the hem, a sleeve end); a tap still picks,
+a press where nothing is shaped still turns the camera. The cloth itself moves as the pattern would (`clayPreview`), a label reads
+the change and its limit; letting go is one undo step and one drape. Factors are now one for one (two for the hem): four cm of
+girth per cm made 40 px of drag +24 cm. Checked in the browser: length, waist, hem width, sleeve length and width, the body
+limit, Escape, undo, the pattern after a hem drag (front and back alike). New files: `useClayDrag`, `clayPreview`, `clayMeshes`,
+`clayStep`, `clayAlong`, `ClayGarment`; `GarmentViewer` wraps `GarmentModel` in `ClayGarment`, `GarmentPartMesh` marks its
+`pieceId`. `clayDeform` removed. No drape code touched.

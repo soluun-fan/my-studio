@@ -2,8 +2,8 @@ import type { ClayCloth, ClayHold } from "@/types/shaping";
 
 /** The pieces that make a sleeve: its length and width are shaped on them alone. */
 const SLEEVES = new Set(["sleeve", "cuff", "deelSleeve"]);
-/** A girth is felt this far (m) above and below the place pressed, fading out. */
-const GIRTH_BAND = 0.1;
+/** A girth is felt this far (m) above and below the place pressed, fading out: as a side seam reshaped from chest to hip. */
+const GIRTH_BAND = 0.18;
 /** A wider hem flares from this share of the garment's height above the hem; a longer garment stretches below this share from the top. */
 const HEM_FLARE = 0.4, LENGTH_ANCHOR = 0.3;
 

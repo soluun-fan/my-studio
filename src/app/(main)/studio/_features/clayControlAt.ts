@@ -15,10 +15,11 @@ const SLEEVES = new Set(["sleeve", "cuff", "deelSleeve"]);
 /** The lowest share of the garment's height where a drag out widens the hem rather than a girth. */
 const HEM_ZONE = 0.15;
 /**
- * How many cm of a control one cm of drag on the cloth makes. Pulling one side out moves both sides (the garment is cut alike
- * left and right) on front and back: a girth or hem grows by about four times the pull; a sleeve, round, by 2π times.
+ * How many cm of a control one cm of drag on the cloth makes: one for one, so the label counts as the finger goes and a half-cm
+ * step is a few pixels (2026-12-22: at four cm of girth per cm pulled, 40 px of drag was +24 cm). A hem's width, whose range is
+ * six times a girth's, takes two.
  */
-const PER_CM = { down: 1, girth: 4, hem: 4, sleeve: 2 * Math.PI } as const;
+const PER_CM = { down: 1, girth: 1, hem: 2, sleeve: 1 } as const;
 const GIRTHS = [["chest", "bustY"], ["waist", "waistY"], ["hip", "hipY"]] as const;
 
 /**

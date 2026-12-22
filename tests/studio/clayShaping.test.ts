@@ -25,16 +25,16 @@ describe("clayControlAt: where a press goes", () => {
     for (const y of [1.4, 1.1, 0.87]) expect(clayControlAt(tee, { piece: "front", y, way: "down" }, FRAME)).toEqual({ control: { kind: "length" }, perCm: 1, way: "down" });
     expect(at(tee, "back", 1.0, "down")).toEqual({ kind: "length" });
   });
-  it("a drag down a sleeve makes it longer; out, wider at its end (2π cm round per cm pulled)", () => {
+  it("a drag down a sleeve makes it longer; out, wider at its end (one cm round per cm pulled)", () => {
     expect(at(tee, "sleeve", 1.3, "down")).toEqual({ kind: "sleeve" });
-    expect(clayControlAt(tee, { piece: "sleeve", y: 1.3, way: "out" }, FRAME)?.perCm).toBeCloseTo(2 * Math.PI);
+    expect(clayControlAt(tee, { piece: "sleeve", y: 1.3, way: "out" }, FRAME)?.perCm).toBe(1);
     expect(at(tee, "sleeve", 1.3, "out")).toEqual({ kind: "sleeveWidth" });
   });
-  it("a drag out at a height takes the nearest girth the garment has, four cm round per cm pulled", () => {
+  it("a drag out at a height takes the nearest girth the garment has, one cm round per cm pulled", () => {
     expect(at(tee, "front", 1.3, "out")).toEqual({ kind: "girth", key: "chest" });
     expect(at(tee, "back", 1.1, "out")).toEqual({ kind: "girth", key: "waist" });
     expect(at(tee, "front", 0.96, "out")).toEqual({ kind: "girth", key: "hip" });
-    expect(clayControlAt(tee, { piece: "front", y: 1.1, way: "out" }, FRAME)?.perCm).toBe(4);
+    expect(clayControlAt(tee, { piece: "front", y: 1.1, way: "out" }, FRAME)?.perCm).toBe(1);
     // A skirt has no chest: high on it is its waist.
     expect(at(skirt, "skirtFront", 1.3, "out", { ...FRAME, top: 1.1, bottom: 0.5 })).toEqual({ kind: "girth", key: "waist" });
   });

@@ -71,6 +71,8 @@ The engine has automated tests in `tests/drape`, `tests/garment` and `tests/clot
   and given sewing steps. Edges a garment offers: `partEdgesOf` (none on a jacket or deel yet). How far each may go: `ADDED_PART_LIMITS.on`,
   set by drape tests (`tests/parts/partLimitsDrape`): raise one only with that test green. A photo reader names parts in words only.
   **Shaping**: the Parts tray on Style, tap a part on the 3D garment and pull it (`useShapeStudio`); the photo card lists the parts it found.
+  **Clay** (D-69): press the finished 3D garment and drag: down for longer, out for wider (the nearest girth, the hem, a sleeve end);
+  `useClayDrag` → `clayControlAt`/`clayRange`/`withClay`, the cloth previewed by `clayPreview`, one undo step and one drape on letting go.
 - **Mannequin:** `buildMannequin` and `clothFormOf` use the same fitted body surface for display and collision. A body's
   head is drawn only, as a gloss-black showroom egg (`MANNEQUIN_GLOSS`; the face and hair in `drawnHeads`/`headHair` are no
   longer shown): cloth never meets it. The Avatar tab has no look or pose choice (owner, 2026-12-18); a saved pose still drapes
