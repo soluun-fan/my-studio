@@ -4,15 +4,15 @@ import { patternDxf } from "@/lib/dxf/patternDxf";
 import { applyGarmentKind } from "@/lib/pattern/applyGarmentKind";
 import { draftPattern } from "@/lib/pattern/draftPattern";
 
-// Seamstress review 2026-12-23: the studio's deel paper had lost the back-neck and inner-front neck cuts, the энгэр line and the
-// collar's shoulder notch that `deelBodyPiece`/`deelCollarPiece` draw; every knot cross was captioned "fold line"; the DXF had no guides.
+// Seamstress review 2026-12-23: the studio's deel paper had lost the collar's shoulder notch that `deelCollarPiece` draws; every knot cross was captioned "fold line"; the DXF had no guides.
 const deel = draftPattern(applyGarmentKind(DEFAULT_SPEC, "deel"));
 const piece = (id: string) => deel.pieces.find((candidate) => candidate.id === id)!;
 
 describe("the deel's paper", () => {
-  it("draws the back neck, the inner front's neck and the энгэр on the body quarter, and the knot places as buttons", () => {
+  it("marks the knot places as buttons, beside the энгэр and back neck (D-92)", () => {
     const marks = new Set(piece("deelBody").guides!.map(({ mark }) => mark));
-    expect([...marks].sort()).toEqual(["backNeck", "button", "enger", "innerNeck"]);
+    expect([...marks]).toEqual(["button"]);
+    expect(piece("deelBody").marks!.map(({ label }) => label).sort()).toEqual(["backNeck", "enger"]);
     expect(piece("deelCollar").guides!.every(({ mark }) => mark === "button")).toBe(true);
   });
 
@@ -26,5 +26,6 @@ describe("the deel's paper", () => {
   it("carries every guide into the DXF as internal lines (layer 8)", () => {
     const guides = deel.pieces.reduce((sum, { guides: lines }) => sum + (lines?.length ?? 0), 0);
     expect(patternDxf(deel, "deel").match(/0\nLINE\n8\n8\n/g)).toHaveLength(guides);
+    expect(patternDxf(deel, "deel").match(/0\nPOLYLINE\n8\n8\n/g)).toHaveLength(2);
   });
 });

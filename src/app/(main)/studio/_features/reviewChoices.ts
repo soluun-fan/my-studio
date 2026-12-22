@@ -19,7 +19,7 @@ const TEE_NECKS = ["crew", "vneck"] as const satisfies readonly Neckline[];
 /** A deel's edging and its knot buttons (the drafted set, or none). */
 const TRIMS = ["none", "contrast"] as const, KNOTS = ["knots", "none"] as const, CUFFS = ["plain", "contrast"] as const;
 /** How the edging shows, what is worn at the waist and the sash's own surface (D-77). */
-const TRIM_WIDTHS = ["line", "band", "double"] as const, BELT_KINDS = ["sash", "leather", "cord", "corset"] as const, SASH_PATTERNS = ["plain", "brocade", "embroidered", "striped"] as const;
+const TRIM_WIDTHS = ["line", "band", "double"] as const, BELT_KINDS = ["sash", "leather", "plates", "cord", "corset"] as const, SASH_PATTERNS = ["plain", "brocade", "embroidered", "striped", "khee"] as const;
 const DRESS_NECKS = ["crew", "vneck", "scoop", "square", "boat", "offShoulder"] as const satisfies readonly Neckline[];
 
 /**

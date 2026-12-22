@@ -15,6 +15,7 @@ export function scaledDraft(draft: PieceDraft, scale: number): PieceDraft {
     grainline: { from: at(draft.grainline.from), to: at(draft.grainline.to) },
     labelAt: at(draft.labelAt),
     guides: draft.guides?.map((guide) => ({ ...guide, from: at(guide.from), to: at(guide.to) })),
+    marks: draft.marks?.map((mark) => ({ ...mark, points: mark.points.map(at) })),
     dimensions: draft.dimensions.map((dimension) => ({ ...dimension, from: at(dimension.from), to: at(dimension.to), value: dimension.value * scale })),
   };
 }

@@ -76,8 +76,8 @@ export const photoText: Dictionary["photo"] = {
     cuffs: { plain: "Ижил өнгө", contrast: "Өөр өнгө" },
     trimWidths: { line: "Нарийн шугам", band: "Өргөн зах", double: "Давхар шугам" },
     motifs: { none: "Байхгүй", chest_roundel: "Цээжин дээр дугуй хээ", back_roundel: "Нуруун дээр дугуй хээ", hem_border: "Хормойн хээ", sleeve_bands: "Ханцуйн хээ", badge: "Зурагнаас тэмдэг" },
-    beltKinds: { sash: "Ороосон бүс", leather: "Арьсан, горхитой", cord: "Утсан, цацагтай", corset: "Корсет бүс" },
-    sashPatterns: { plain: "Энгийн", brocade: "Торго хээтэй", embroidered: "Хатгамалтай", striped: "Судалтай" },
+    beltKinds: { sash: "Ороосон бүс", leather: "Арьсан, горхитой", plates: "Мөнгөн бүс", cord: "Утсан, цацагтай", corset: "Корсет бүс" },
+    sashPatterns: { plain: "Энгийн", brocade: "Торго хээтэй", embroidered: "Хатгамалтай", striped: "Судалтай", khee: "Алхан хээтэй" },
     /** What a photo showed worn below the top, put on under it in 3D (changed with the 3D Underneath picker). */
     lowers: { trousers: "Өмд", jeans: "Жинсэн өмд", skirt: "Юбка", shorts: "Шорт", none: "Байхгүй" },
     notes: { measured: "зургаас хэмжсэн", detected: "зурган дээр харагдсан", estimated: "хувцасны төрлөөр тооцоолсон", guessed: "харагдахгүй, таамагласан", split: "зургийг хоёр уншихад зөрсөн" },

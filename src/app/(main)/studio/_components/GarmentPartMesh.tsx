@@ -18,6 +18,8 @@ import { usePartPrintShift } from "../_features/usePartPrintShift";
 import TightnessMaterial from "./TightnessMaterial";
 import { sashFoldsOf } from "../_features/sashFoldsOf";
 import SashFinish from "./SashFinish";
+import BeltLeatherMaterial from "./BeltLeatherMaterial";
+import { leatherBeltOf } from "../_features/leatherBeltOf";
 import DeelCuffFlap from "./DeelCuffFlap";
 import TrimEdgeDecal from "./TrimEdgeDecal";
 
@@ -49,7 +51,7 @@ export default function GarmentPartMesh({ part, fabric, textures, textureScale, 
   const [isHovered, setIsHovered] = useState(false), printShift = usePartPrintShift(part.pieceId);
   const folds = useMemo(() => (part.pieceId === "sash" ? sashFoldsOf(part.geometry) : null), [part]);
   // Wound plies only on a tied cloth sash, not a leather, corded or corset belt (D-77).
-  const plied = useContext(ClothLookContext)?.spec.style.beltKind ? null : folds;
+  const beltStyle = useContext(ClothLookContext)?.spec.style, plied = beltStyle?.beltKind ? null : folds, leather = leatherBeltOf(part.pieceId, beltStyle);
   const shares = useMemo(() => (fitMap ? fitMapShares(part, fitMap) : part.tightness), [part, fitMap]);
   useTightnessColors(part.geometry, shares, fitMap !== null);
   const fabricHex = textures.hex;
@@ -80,7 +82,7 @@ export default function GarmentPartMesh({ part, fabric, textures, textureScale, 
   return (
     <group>
       <mesh geometry={part.geometry} onUpdate={(mesh) => mesh.updateMorphTargets()} castShadow receiveShadow userData={{ tape: "cloth", pieceId: part.pieceId }} onClick={pick} onPointerOver={hover(true)} onPointerOut={hover(false)}>
-        {fitMap ? <TightnessMaterial /> : <ClothMaterial fabric={fabric} textures={textures} textureScale={textureScale} isBand={part.finish === "band"} printShift={printShift} folds={plied} />}
+        {fitMap ? <TightnessMaterial /> : leather ? <BeltLeatherMaterial kind={leather} /> : <ClothMaterial fabric={fabric} textures={textures} textureScale={textureScale} isBand={part.finish === "band"} printShift={printShift} folds={plied} />}
         {/* angle 0 shares the piece's own geometry. Thickness is along the surface normal
             (world space), so the shell lies behind the cloth's inside: a screen-space shell stays at the cloth's own depth
             and showed through the inside of the shirt (neck, sleeves, hem) as dark patches. */}

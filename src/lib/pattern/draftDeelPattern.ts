@@ -5,17 +5,18 @@ import { deelButtonMarks } from "@/lib/deel/deelButtonMarks";
 import { deelButtonStrips } from "@/lib/deel/deelButtonStrips";
 import { deelFinishPieces } from "@/lib/deel/deelFinishPieces";
 import { deelInputOf } from "@/lib/deel/deelInputOf";
-import { deelLineGuides } from "@/lib/deel/deelLineGuides";
 import { deelLineNotches } from "@/lib/deel/deelLineNotches";
 import { DEEL_PATTERN_SETTINGS } from "@/lib/deel/deelPatternSettings";
 import { draftDeel } from "@/lib/deel/draftDeel";
 import type { DeelPatternPiece } from "@/types/deelPattern";
+import type { PieceMark } from "@/types/pieceMark";
 import type { DraftedPattern, GarmentSpec, OutlineSegment, PatternPiece, PieceId, Point } from "@/types/pattern";
 import { draftStrip } from "./draftStrip";
 import { finishPiece } from "./finishPiece";
 import { layoutPieces } from "./layoutPieces";
 import { pointsToPath } from "./pointsToPath";
 import { SASH_TAIL_CM } from "./sashTailCm";
+import { SASH_WINDS } from "./sashWinds";
 import { SASH_WIDTHS_CM } from "./sashWidths";
 
 
@@ -47,14 +48,14 @@ function studioPiece(piece: DeelPatternPiece, id: PieceId, cut: PatternPiece["cu
 export function draftDeelPattern(spec: GarmentSpec): DraftedPattern {
   const draft = draftDeel(deelInputOf(spec));
   const { allowances } = DEEL_PATTERN_SETTINGS;
-  const sash = spec.style.hasSash ? [finishPiece(draftStrip("sash", spec.measurements.waist + 2 * SASH_TAIL_CM, SASH_WIDTHS_CM[spec.style.sashWidth ?? "narrow"], false), spec.style.seamAllowance)] : [];
+  const sash = spec.style.hasSash ? [finishPiece(draftStrip("sash", SASH_WINDS * spec.measurements.waist + 2 * SASH_TAIL_CM, SASH_WIDTHS_CM[spec.style.sashWidth ?? "narrow"], false), spec.style.seamAllowance)] : [];
   // The sleeve end A2–D is drafted on the folded sleeve, so the opening the cuff is sewn round is twice it.
   const cuff = spec.style.deelCuff === "pointed" ? [studioPiece(deelCuffPiece(2 * (draft.points.D.y - draft.points.A2.y), allowances), "deelCuff", "pair")] : [];
   // A deel the photo showed without knot buttons has none drafted; their places stay the poster's (D-74).
   const hasKnots = spec.style.deelButtons !== "none", marks = hasKnots ? deelButtonMarks(draft) : { body: [], collar: [] };
-  const body = deelBodyPiece(draft, allowances);
-  // Its back and inner-front neck cuts and the энгэр (lost from the studio's paper until D-90), and the knot places.
-  const pieces = [{ ...studioPiece(body, "deelBody"), guides: [...deelLineGuides(body), ...marks.body], hemAllowance: allowances.hem / 10 }, { ...studioPiece(deelCollarPiece(draft.collar, allowances), "deelCollar"), guides: marks.collar }, ...cuff, ...deelFinishPieces(draft, cuff.length > 0), ...(hasKnots ? deelButtonStrips() : []), ...sash];
+  // DT9 p.25, DT11 p.97: the энгэр is drawn on the block; the neck template's back half is 1 cm shallower than the front the outline is cut to.
+  const bodyMarks: PieceMark[] = [{ points: draft.enger.map(cm), label: "enger" }, { points: draft.backNeck.map(({ x, y }) => cm({ x, y: -y })), label: "backNeck" }];
+  const pieces = [{ ...studioPiece(deelBodyPiece(draft, allowances), "deelBody"), guides: marks.body, marks: bodyMarks, hemAllowance: allowances.hem / 10 }, { ...studioPiece(deelCollarPiece(draft.collar, allowances), "deelCollar"), guides: marks.collar }, ...cuff, ...deelFinishPieces(draft, cuff.length > 0), ...(hasKnots ? deelButtonStrips() : []), ...sash];
   // The deel opens down its front and under the arm: no neck check, no set-in sleeve, no front and back to match.
   return { pieces, ...layoutPieces(pieces), armholeLength: 0, sleeveCapLength: 0, necklineLength: 0, neckbandLength: 0, seamMismatch: 0 };
 }

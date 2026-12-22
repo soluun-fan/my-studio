@@ -1,5 +1,6 @@
 "use client";
 
+import { sashNotions } from "@/lib/trims/sashNotions";
 import { useMemo, useState } from "react";
 import { applyGarmentKind } from "@/lib/pattern/applyGarmentKind";
 import { useDrawnOnlyCommand } from "./useDrawnOnlyCommand";
@@ -35,9 +36,10 @@ export function useStudioState(initialSpec: GarmentSpec, stepText: Dictionary["s
   // in another colour (D-80) are counted in their own cloth (D-90).
   const notions = useMemo(() => trimNotions(spec, pattern), [spec, pattern]);
   const yardage = useMemo(() => {
-    const bought = notions.filter((notion) => notion.kind === "zipper" || notion.isBought);
+    // A leather or silver-plated belt worn over a sash is bought too (D-91).
+    const bought = [...notions.filter((notion) => notion.kind === "zipper" || notion.isBought), ...sashNotions(spec, stepText.trims.boughtBelts)];
     return { ...withPrintRepeat(estimateFabrics(withoutBoughtTrims(pattern, spec), spec.prints?.pieces), pattern, print, spec.prints), ...(bought.length ? { alsoNeeded: bought } : {}) };
-  }, [pattern, spec, notions, print]);
+  }, [pattern, spec, notions, print, stepText.trims.boughtBelts]);
   const steps = useMemo(() => [...buildSewingSteps(spec, stepText, yardage.layout), ...trimSteps(notions, stepText.trims)], [spec, stepText, yardage.layout, notions]);
 
   const setMeasurement = (key: MeasurementKey, value: number) =>
