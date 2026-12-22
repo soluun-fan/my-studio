@@ -10,8 +10,9 @@ export type DressSkirt = "straight" | "flared" | "circle" | "gathered";
 /** A dress's sleeves (P2.1, D-57): none (bound armholes), short, three-quarter (D-81) or long; the tee's set-in sleeve. */ export type DressSleeve = "none" | "short" | "threeQuarter" | "long";
 /** A tee's sleeve (E1): set in at the shoulder, dropped past it, puffed (gathered cap), belled (flared hem) bishop (full, gathered into a cuff) or raglan (to the neck). */ export type SleeveStyle = "setIn" | "dropShoulder" | "puff" | "bell" | "bishop" | "raglan";
 /** A sash's finished width by name (`SASH_WIDTHS_CM`, D-70). */ export type SashWidth = "narrow" | "medium" | "wide";
-/** A sash's own surface (D-77): drawn as its piece's print (`withSashLook`). */ export type SashPattern = "plain" | "brocade" | "embroidered" | "striped";
-/** What is worn at the waist in place of a tied cloth sash (D-77, display). */ export type BeltKind = "leather" | "cord" | "corset";
+/** A sash's own surface (D-77): drawn as its piece's print (`withSashLook`). */ export type SashPattern = "plain" | "brocade" | "embroidered" | "striped" | "khee";
+/** What is worn at the waist in place of a tied cloth sash (D-77, display): a leather belt, a silver-plated Mongolian belt (мөнгөн бүс, D-87), a cord or a corset belt. */ export type BeltKind = "leather" | "plates" | "cord" | "corset";
+/** Where a tied sash or cord is knotted (D-87, display): the wearer's left (the default), right, the centre front or back, or its ends tucked in (no knot). */ export type BeltTie = "left" | "right" | "front" | "back" | "tucked";
 export type SeamAllowance = 1 | 1.5;
 export type StyleOptions = {
   fit: Fit;
@@ -27,6 +28,7 @@ export type StyleOptions = {
   /** Deels only: no knot buttons and loops (a photo showed none); the drafted set (D-74) when missing. */ deelButtons?: "none";
   /** Deels only: how its contrast edging shows (display, D-77): a wide band (the facing turned out, DT9 p.27) or two lines; a thin line when missing. */ deelTrimWidth?: "band" | "double";
   /** Dresses and deels: what is worn at the waist instead of a tied cloth sash (display, D-77); a tied sash when missing. */ beltKind?: BeltKind;
+  /** Dresses and deels: where a tied sash or cord is knotted (display, D-87); the wearer's left when missing. */ beltTie?: BeltTie;
   /** Deels only: the цомбон (pointed) cuff of DT11 p.99 sewn on each sleeve end; a plain sleeve end when missing (D-66). */ deelCuff?: "pointed";
   /** Tees and dresses: a zip at centre back, so a woven neck smaller than the head opens over it (P2.2). Set from the fabric by `withHeadOpening`. */ backZip?: boolean;
   /** Jackets only: the casual jacket (D-60) when missing, or the tailored blazer (D-68). */ jacketCut?: "casual" | "blazer";

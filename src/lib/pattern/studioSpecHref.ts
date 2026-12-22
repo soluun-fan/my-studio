@@ -35,6 +35,7 @@ export function studioSpecHref(
   // The sash's own surface (its piece's print) and what is worn at the waist (D-77).
   const sashPattern = sashPatternOf(spec);
   if (spec.style.hasSash && spec.style.beltKind) params.set("belt", spec.style.beltKind);
+  if (spec.style.hasSash && spec.style.beltTie) params.set("tie", spec.style.beltTie);
   if (spec.style.hasSash && sashPattern !== "plain") params.set("beltPrint", sashPattern);
   if (spec.style.hasSash && sashPattern !== "plain" && sash?.printHex && sashPattern !== "brocade") params.set("beltAccent", sash.printHex);
   if (garment === "dress" && spec.style.dressSleeve && spec.style.dressSleeve !== "none") params.set("dressSleeve", spec.style.dressSleeve);
