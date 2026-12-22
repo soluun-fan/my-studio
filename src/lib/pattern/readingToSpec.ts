@@ -12,11 +12,11 @@ const dressSleeveOf = ({ sleeve, details }: TeePhotoReading): DressSleeve | unde
 
 /** A dress's neckline, skirt and sleeves as read, with a sash when a belt was seen (D-38). */
 const dressStyle = (reading: TeePhotoReading): Partial<StyleOptions> => {
-  const { neckline, skirtShape, details } = reading, dressSleeve = dressSleeveOf(reading);
+  const { neckline, skirtShape, details, beltWidth } = reading, dressSleeve = dressSleeveOf(reading);
   return {
     neckline: neckline.value === "off_shoulder" ? "offShoulder" : neckline.value,
     ...(skirtShape.value !== "straight" && { skirt: skirtShape.value }),
-    ...(details.includes("belt") && { hasSash: true }),
+    ...(details.includes("belt") && { hasSash: true, sashWidth: beltWidth.value }),
     dressSleeve,
   };
 };
@@ -39,6 +39,10 @@ function legStyle(style: StyleOptions, { legShape }: TeePhotoReading): StyleOpti
   return legShape.value === "straight" ? drafted : { ...drafted, legShape: legShape.value };
 }
 
+/** The sleeve's cut as read (E1); one the reader only guessed at stays the plain set-in sleeve. */
+const sleeveStyleRead = ({ sleeveStyle }: TeePhotoReading): StyleOptions["sleeveStyle"] =>
+  sleeveStyle.source === "detected" && sleeveStyle.confidence !== "low" && sleeveStyle.value !== "setIn" ? sleeveStyle.value : undefined;
+
 /**
  * Applies a photo reading to a spec. A tee takes fit, neckline, its hem style and slits (D-54), a chest pocket (D-55), a named sleeve length and a
  * body length (hip length keeps the spec's own); a dress, skirt or pair of trousers takes its fit and a named length, a dress also its neckline,
@@ -53,9 +57,10 @@ export function readingToSpec(reading: TeePhotoReading, spec: GarmentSpec): Garm
   // A deel (plan P1): its named length, its long sleeve (centre back to the wrist) and a sash when a belt is seen. Its collar, front
   // lapping to the right and plain sleeve end are how it is drafted; a collarless deel, a left opening or a hoof cuff are not yet.
   if (kind === "deel") {
-    const sash = reading.details.includes("belt") ? { hasSash: true } : {};
+    const sash = reading.details.includes("belt") ? { hasSash: true, sashWidth: reading.beltWidth.value } : {};
     const plain: StyleOptions = { ...style };
     delete plain.hasSash;
+    delete plain.sashWidth;
     return {
       kind, deel: spec.deel,
       style: { ...plain, ...sash },
@@ -86,6 +91,9 @@ export function readingToSpec(reading: TeePhotoReading, spec: GarmentSpec): Garm
       ...unhemmed, neckline: neck === "vneck" ? "vneck" : "crew", ...collarOf(reading),
       ...(reading.hemShape.value !== "straight" && { hem: reading.hemShape.value === "high_low" ? "highLow" : "shirttail" }),
       ...(reading.sideSlits.value === "slits" && { hasSideSlits: true }),
+      sleeveStyle: sleeveStyleRead(reading),
+      // Cuffs seen on long sleeves open as rib cuffs (E1); a short sleeve's band is its hem.
+      hasCuffs: (reading.details.includes("cuffs") && reading.sleeve.value === "long") || undefined,
       // Pockets seen on a tee open as the chest pocket, the one a tee is drafted with (D-55); a hoodie's front pocket is another one.
       hasPocket: (reading.details.includes("pockets") && !reading.details.includes("hood")) || undefined,
     },

@@ -1,4 +1,6 @@
 import { userAgent } from "next/server";
+import { readJsonBody } from "@/lib/http/readJsonBody";
+import { BODY_LIMITS } from "@/lib/http/bodyLimits";
 import { currentPerson } from "@/lib/journey/currentPerson";
 import { journeyRequestSchema } from "@/lib/journey/journeyRequestSchema";
 import { recordJourneyEvent } from "@/lib/journey/recordJourneyEvent";
@@ -13,7 +15,7 @@ export async function POST(request: Request) {
   // Only our own pages report steps; search engines' robots are not visitors.
   const site = request.headers.get("sec-fetch-site");
   if ((site && site !== "same-origin") || userAgent(request).isBot) return Response.json({ askOnboarding: false });
-  const parsed = journeyRequestSchema.safeParse(await request.json().catch(() => null));
+  const parsed = journeyRequestSchema.safeParse(await readJsonBody(request, BODY_LIMITS.journey));
   if (!parsed.success) return Response.json({ error: "Unknown step." }, { status: 400 });
   const requester = await requesterOf(request);
   const ticket = journeyLimiter.take(requester.key, Date.now(), requester.scale);

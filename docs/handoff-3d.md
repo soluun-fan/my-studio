@@ -422,3 +422,14 @@ The owner: folds, density and above all the look are not like real garments. Com
 - In use: the deel's stand collar is interfaced at 2.5× (`deelCollarPiece`); it stands closer to the neck instead of flaring at the front.
   4× and 8× pushed it through the neckline (14–24 crossings in `tests/garment/deel.test.ts`). No tee piece uses either yet.
 - Still failing before and after: "no cloth passes through cloth: in the tee, in the trousers, or between them" (scorecard is 23/23).
+
+## Open 3D defects after the photo work (2026-12-21, Terminal A)
+
+- A hood on the dress form (no head) folds in on itself: jersey 27 / 51 crossings (coarse / fine), fleece 34 / 109. Tests cover the whole body only.
+- A zip jacket with a hood in jersey on the body: 0 coarse, 9 fine crossings; fleece is clean.
+- Deel in poplin, denim, silk and satin crosses on the form (poplin 8, denim 98 since the goal-cleanup merge, cause not found), so
+  `DEEL_DRAPE_FABRICS` offers jersey, linen and wool only.
+- A jersey dress cut at the waist (a sash, a flared skirt or a waist part) crosses once in its armhole band at the underarm.
+- The shirt collar crosses itself in the live cloth on tee and jacket (the server drape is clean).
+- Long trousers heap on the floor (a plain 110 cm trouser: 472 crossings), so trousers take no hem part.
+- Jacket sleeve cap ease is 1.2–1.6 cm from ALD p.142's own points, under the woven 1.5–3.0 cm the status bar warns at: owner or pattern maker to set the jacket's range.

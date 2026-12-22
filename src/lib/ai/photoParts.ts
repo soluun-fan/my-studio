@@ -1,4 +1,5 @@
 import type { PhotoPart } from "@/types/photoParts";
+import { CLOTH_PHOTO_PARTS } from "./clothPhotoParts";
 
 /**
  * What a garment photo is read for, part by part (E2). Each new element drafted by the studio adds its choice here with a
@@ -36,6 +37,19 @@ export const PHOTO_PARTS: PhotoPart[] = [
     { value: "short", look: "upper arm" },
     { value: "three_quarter", look: "below the elbow" },
     { value: "long", look: "to the wrist" },
+  ] },
+  { field: "sleeveStyle", about: "Tees only: how the sleeve is cut. Look at the shoulder seam, then at the sleeve's width from top to end.", otherwise: "setIn", choices: [
+    { value: "setIn", look: "a plain sleeve, its seam on the shoulder's edge" },
+    { value: "dropShoulder", look: "a plain sleeve, its seam clearly down on the upper arm: most oversized tees and sweatshirts" },
+    { value: "raglan", look: "slanting seams from the neckline to the underarm, no seam on the shoulder, often in a second colour" },
+    { value: "puff", look: "gathered into the armhole so it stands up round and full at the shoulder" },
+    { value: "bell", look: "narrow above, flaring wide open at its end" },
+    { value: "bishop", look: "long and full, gathered at the wrist into a cuff" },
+  ] },
+  { field: "beltWidth", about: "The belt or sash at the waist of a dress or deel: its height up the body, all its windings together, against the person's head.", otherwise: "narrow", choices: [
+    { value: "narrow", look: "a cord, ribbon or slim belt, under a quarter of the head's height" },
+    { value: "medium", look: "about a third of the head's height" },
+    { value: "wide", look: "half the head's height or more: a broad sash, corset belt, obi or a deel's wound sash" },
   ] },
   { field: "hemShape", about: "Tees only: the line of the hem.", otherwise: "straight", choices: [
     { value: "straight", look: "level all round, or dipping only a little at centre front" },
@@ -89,44 +103,7 @@ export const PHOTO_PARTS: PhotoPart[] = [
     { value: "silk", look: "thin, fluid, soft shine, falls in many small folds" },
     { value: "satin", look: "smooth with a strong glossy sheen, heavier liquid drape" },
   ] },
-  { field: "clothKind", about: "How the cloth is made, close up.", choices: [
-    { value: "knit", look: "looped, stretches, rolls at cut edges: tees, sweatshirts, rib tops, leggings" },
-    { value: "woven", look: "threads cross at right angles, edges fray, holds a crease: shirts, jeans, suits, most dresses" },
-    { value: "net", look: "an open mesh of fine threads you see through: tulle, net skirts and veils" },
-    { value: "leather", look: "leather or suede, real or faux: no threads at all, a skin-like surface" },
-  ] },
-  { field: "clothWeight", about: "How heavy the cloth looks.", choices: [
-    { value: "sheer", look: "see-through: chiffon, organza, voile, tulle" },
-    { value: "light", look: "thin but not see-through: shirts, summer tops, blouses, silk" },
-    { value: "medium", look: "everyday tees, chinos, light jeans, dresses that hold their shape" },
-    { value: "heavy", look: "thick: jeans, sweatshirts, fleece, coats, corduroy, winter wool" },
-  ] },
-  { field: "clothDrape", about: "How the cloth hangs.", choices: [
-    { value: "stiff", look: "stands away from the body, holds broad folds and sharp creases" },
-    { value: "soft", look: "follows the body in rounded folds" },
-    { value: "fluid", look: "pours and swings, many small folds, clings where it touches" },
-  ] },
-  { field: "clothSheen", about: "How the cloth takes the light.", choices: [
-    { value: "matt", look: "no shine" },
-    { value: "soft", look: "a soft glow where the light catches the folds" },
-    { value: "glossy", look: "a bright mirror-like highlight running along the folds" },
-  ] },
-  { field: "clothStretch", about: "How far the cloth seems to stretch on the body.", choices: [
-    { value: "none", look: "loose or eased, no pull lines" },
-    { value: "some", look: "a little give, smooth where it is close" },
-    { value: "high", look: "skin-tight without pulling: rib, leggings, bodycon" },
-  ] },
-  { field: "clothSurface", about: "What the eye catches on the surface close up.", choices: [
-    { value: "smooth", look: "even and flat, no visible texture" },
-    { value: "ribbed", look: "fine raised lines running down a knit" },
-    { value: "twill", look: "fine diagonal lines: denim, gabardine, chino" },
-    { value: "slubby", look: "uneven thicker threads here and there, dry and crumpled: linen" },
-    { value: "fuzzy", look: "brushed, soft hairy surface: flannel, fleece, felted wool, suede" },
-    { value: "pile", look: "dense short pile that changes shade with direction: velvet" },
-    { value: "corded", look: "raised soft ridges in rows: corduroy" },
-    { value: "crepe", look: "a fine pebbly, grainy crinkle: georgette, crepe" },
-    { value: "open", look: "holes you can see through: mesh, net, lace" },
-  ] },
+  ...CLOTH_PHOTO_PARTS,
   { field: "print", about: "A logo or graphic on the chest alone is \"plain\".", choices: [
     { value: "plain", look: "one colour" },
     { value: "stripes", look: "bold stripes" },

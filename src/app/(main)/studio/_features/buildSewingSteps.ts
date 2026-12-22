@@ -11,7 +11,7 @@ import type { GarmentSpec, SewingStep, YardageEstimate } from "@/types/pattern";
 /** Step-by-step instructions for the current garment and style, in the chosen language, folding the fabric as `layout` says. */
 export function buildSewingSteps(spec: GarmentSpec, text: Dictionary["sewing"], layout: YardageEstimate["layout"]): SewingStep[] {
   const { measurements, style } = spec;
-  const sa = `${style.seamAllowance} cm`;
+  const sa = `${style.seamAllowance} ${text.units.cm}`;
   const withSa = (step: SewingStep): SewingStep => ({ title: step.title, detail: fillTemplate(step.detail, { sa, fold: text.folds[layout].step }) });
   const kind = garmentKind(spec);
   const withParts = (own: readonly SewingStep[], anchors: PartAnchors) => partSewingSteps(own, spec, text.parts, anchors).map(withSa);
@@ -23,7 +23,7 @@ export function buildSewingSteps(spec: GarmentSpec, text: Dictionary["sewing"], 
   // The deel's source has no sewing order (docs/drafting/deel.md §3): no steps rather than made-up ones.
   // Its ornaments (D-73) have steps of their own, ours, not the source's.
   if (kind === "deel") return withParts([], {});
-  if (kind === "jacket") return jacketSewingSteps(style, text).map(withSa);
+  if (kind === "jacket") return (style.jacketCut === "blazer" ? text.blazerSteps : jacketSewingSteps(style, text)).map(withSa);
   // The waistband's own step is the third or fourth; the hem's the last.
   if (kind !== "tee") return withParts(text.kindSteps[kind], { waist: text.kindSteps[kind][kind === "skirt" ? 3 : 4], hem: text.kindSteps[kind].at(-1) });
 

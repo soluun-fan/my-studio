@@ -40,10 +40,18 @@ export const photoText = {
     partsHint: "Tap one to pull it into shape on the 3D garment.",
     toCheck: "{count} to check",
     confirm: "Looks right",
+    /** What the photo did not show clearly, asked one at a time (D-70). */
+    questions: {
+      fit: "How close to the body is it?", neckline: "What shape is the neckline?", skirt: "How is the skirt cut?", sleeve: "Is this the sleeve length?", length: "Is this the length?",
+      fabric: "How does the cloth feel?", print: "Which pattern is on the cloth?", belt: "Is there a belt, and how wide?",
+    },
+    questionsLeft: "{count} left",
+    ourGuess: "Our guess is first. Tap the right answer.",
+    orDrag: "Tap if right, or drag its line on the photo.",
     noPerson: "Nobody is wearing it, so lengths are estimated",
     poorPose: "Stand straight, facing the camera, for measured lengths",
     confidence: { high: "Sure", medium: "Fairly sure", low: "Not sure" },
-    fields: { fit: "Fit", neckline: "Neckline", skirt: "Skirt", sleeve: "Sleeve", length: "Length", fabric: "Fabric", print: "Print" },
+    fields: { fit: "Fit", neckline: "Neckline", skirt: "Skirt", sleeve: "Sleeve", length: "Length", fabric: "Fabric", print: "Print", belt: "Belt" },
     notes: { measured: "measured from the photo", detected: "seen in the photo", estimated: "estimated from the garment type", guessed: "not visible, guessed" },
   },
   /** The studio's own photo opening (plan P3): File › Open photo…, or a photo dropped on the studio. */

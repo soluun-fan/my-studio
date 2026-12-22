@@ -24,4 +24,8 @@ describe("photo part catalogue (plan E2)", () => {
       for (const { value } of choices) expect(TEE_PHOTO_PROMPT).toContain(`"${value}"`);
     }
   });
+
+  it("asks for one garment when several are worn, and never answers \"other\" for that (2026-12-22: a black tee with black trousers was)", () => {
+    expect(TEE_PHOTO_PROMPT).toContain('Two garments in the photo are never a reason to answer "other"');
+  });
 });

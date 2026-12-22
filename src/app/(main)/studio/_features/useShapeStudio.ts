@@ -19,7 +19,7 @@ import { withShape } from "./withShape";
 const PRESS = { long: 2, wide: 2, full: 0.2, count: 1 } as const;
 
 type DescribedPart = NonNullable<TeePhotoReading["parts"]>[number];
-const sameShape = (a: GarmentSpec, b: GarmentSpec) => JSON.stringify([a.measurements, a.addedParts]) === JSON.stringify([b.measurements, b.addedParts]);
+const sameShape = (a: GarmentSpec, b: GarmentSpec) => JSON.stringify([a.measurements, a.addedParts, a.pointMoves]) === JSON.stringify([b.measurements, b.addedParts, b.pointMoves]);
 
 /**
  * Shaping by hand: what is taken hold of (a generated part, the garment's length, its sleeves) and everything that can be done to
@@ -38,9 +38,16 @@ export function useShapeStudio(spec: GarmentSpec, setSpec: Dispatch<SetStateActi
     /** A drag in progress: the garment as it would be, shown but not yet draped. */
     preview: (key: ShapeKey, value: number) => { if (target) setDraft(withShape(spec, target, key, value)); },
     previewPart: (id: AddedPartId, change: PartChange) => setDraft(withPartChanged(spec, id, change)),
+    /** A clay drag on the garment itself (D-69): the whole spec as it would be. */
+    previewSpec: (next: GarmentSpec) => setDraft(next),
+    /** Lets go of a clay drag: its size and corners go into the garment, unless they are as they are now. */
+    keep: (next: GarmentSpec) => {
+      setSpec((now) => (sameShape(now, next) ? now : { ...now, measurements: next.measurements, ...(next.pointMoves ? { pointMoves: next.pointMoves } : {}) }));
+      setDraft(null);
+    },
     /** Lets go of a drag: `isKept` puts it in the garment, else it springs back. */
     drop: (isKept: boolean) => {
-      if (isKept && draft && !sameShape(draft, spec)) setSpec((now) => ({ ...now, measurements: draft.measurements, ...(draft.addedParts ? { addedParts: draft.addedParts } : {}) }));
+      if (isKept && draft && !sameShape(draft, spec)) setSpec((now) => ({ ...now, measurements: draft.measurements, ...(draft.addedParts ? { addedParts: draft.addedParts } : {}), ...(draft.pointMoves ? { pointMoves: draft.pointMoves } : {}) }));
       setDraft(null);
     },
     press: (key: ShapeKey, way: 1 | -1) => {

@@ -13,6 +13,8 @@ export const styleSchema = z.object({
   seamAllowance: z.union([z.literal(1), z.literal(1.5)]),
   skirt: z.enum(["straight", "flared", "gathered"]).optional(),
   hasSash: z.boolean().optional(),
+  sashWidth: z.enum(["narrow", "medium", "wide"]).optional(),
+  deelCuff: z.enum(["pointed"]).optional(),
   dressSleeve: z.enum(["none", "short", "long"]).optional(),
   sleeveStyle: z.enum(SLEEVE_STYLES).optional(),
   collar: z.enum(["polo", "mandarin", "shirt", "henley", "hood"]).optional(),
@@ -23,4 +25,5 @@ export const styleSchema = z.object({
   hasCuffs: z.boolean().optional(),
   backZip: z.boolean().optional(),
   legShape: z.enum(["straight", "wide", "tapered"]).optional(),
+  jacketCut: z.enum(["casual", "blazer"]).optional(),
 }) satisfies z.ZodType<StyleOptions>;

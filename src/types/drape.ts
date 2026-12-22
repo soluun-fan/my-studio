@@ -133,11 +133,11 @@ export type DrapeState = {
   stitches?: DrapeState["threads"];
   stays?: StayLengths;
   /** Share of gravity that acts; simulated seconds so far; pressure (Pa) on each grain triangle, pieces with pressure only (D7). */
-  weight: number; elapsed: number; pressure?: Float32Array; /** E1: firm contact looks for crossings at a substep's end (`lookForCrossings`); set for hand-posed legs. */ crossingsAtEnd?: boolean;
+  weight: number; elapsed: number; /** How long (simulated s) the cloth takes from the lengths it was laid out at to its own; `DRAPE_SEWING_SECONDS` when missing. */ drawSeconds?: number; pressure?: Float32Array; /** E1: firm contact looks for crossings at a substep's end (`lookForCrossings`); set for hand-posed legs. */ crossingsAtEnd?: boolean;
   /** Static and kinetic friction per particle (μ, J4; absent: 0.35 for all); elastic edges (D5); tacks and kept pins (D8). */
   friction?: { static: Float32Array; kinetic: Float32Array }; elastic?: import("./layers").ElasticChain; tacks?: import("./layers").TackChain;
   /** Bending passes, then stretch and shear passes, per substep (1 when absent; λ carried between passes, XPBD). */
-  bendPasses?: number; grainPasses?: number; /** Solidified pieces (D2), each kept to its own shape. */ solids?: import("./solid").SolidPiece[];
+  bendPasses?: number; grainPasses?: number; /** Solidified pieces (D2), each kept to its own shape. */ solids?: import("./solid").SolidPiece[]; /** Belts tied over it. */ belts?: import("./belt3d").TautBelt[];
 };
 
 /** A flat piece's sampled outline (m, pattern coordinates) and which outline points belong to each named edge. */

@@ -2,8 +2,11 @@ import { recordActivity } from "@/lib/activity/recordActivity";
 import { memberOrRefusal } from "@/lib/auth/memberOrRefusal";
 import { AiError } from "@/lib/ai/AiError";
 import { aiErrorResponse } from "@/lib/ai/aiErrorResponse";
+import { AI_SETTINGS } from "@/lib/ai/aiSettings";
 import { analyseTeePhoto } from "@/lib/ai/analyseTeePhoto";
 import { readImageField } from "@/lib/ai/readImageField";
+import { BODY_LIMITS } from "@/lib/http/bodyLimits";
+import { readBodyWithin } from "@/lib/http/readBodyWithin";
 import { photoRunRecorder } from "@/lib/journey/photoRunRecorder";
 import { photoDailyLimiter } from "@/lib/limits/photoDailyLimiter";
 import { photoLimiter } from "@/lib/limits/photoLimiter";
@@ -33,18 +36,23 @@ export async function POST(request: Request) {
     record("generation_failed", "busy");
     return Response.json({ error: "busy" }, { status: 429, headers: { "Retry-After": String(day.retryAfterSeconds) } });
   }
+  const deadline = AbortSignal.timeout(AI_SETTINGS.routeDeadlineMs);
   try {
-    const form = await request.formData().catch(() => {
+    // Read no further than a photo can be, so an oversized upload never fills the server's memory.
+    const body = await readBodyWithin(request, BODY_LIMITS.photo);
+    if (!body) throw new AiError("bad_image", 413);
+    const form = await new Response(body, { headers: { "content-type": request.headers.get("content-type") ?? "" } }).formData().catch(() => {
       throw new AiError("bad_request", 400);
     });
     const photo = await readImageField(form, "photo");
     if (!photo) throw new AiError("bad_request", 400);
     if (member.userId) await recordActivity(member.userId, "photo_upload", member.sessionId);
     record("generation_started");
-    const reading = await analyseTeePhoto(photo, request.signal);
+    const reading = await analyseTeePhoto(photo, AbortSignal.any([request.signal, deadline]));
     record("photo_read");
     return Response.json({ reading });
-  } catch (error) {
+  } catch (thrown) {
+    const error = deadline.aborted && !request.signal.aborted ? new AiError("busy", 503) : thrown;
     // Someone who left while it was reading did not see it fail: that run stays "started".
     if (!request.signal.aborted) record("generation_failed", error instanceof AiError ? error.code : "failed");
     return aiErrorResponse(error);

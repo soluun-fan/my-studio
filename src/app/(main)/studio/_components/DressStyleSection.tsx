@@ -2,6 +2,7 @@ import { useDictionary } from "@/lib/i18n/useDictionary";
 import type { StyleOptions } from "@/types/pattern";
 import PanelSection from "./PanelSection";
 import PillGroup from "./PillGroup";
+import SashSection from "./SashSection";
 
 type DressStyleSectionProps = {
   style: StyleOptions;
@@ -32,14 +33,7 @@ export default function DressStyleSection({ style, onChange }: DressStyleSection
           options={(["straight", "flared", "gathered"] as const).map((skirt) => ({ value: skirt, label: t.skirts[skirt] }))}
         />
       </PanelSection>
-      <PanelSection title={t.sash}>
-        <PillGroup
-          value={style.hasSash ? "tie" : "none"}
-          onChange={(value) => onChange("hasSash", value === "tie")}
-          options={(["none", "tie"] as const).map((sash) => ({ value: sash, label: t.sashes[sash] }))}
-        />
-        <p className="mt-2 text-[13px] text-ink-3">{t.dressHint}</p>
-      </PanelSection>
+      <SashSection style={style} onChange={onChange} hint={t.dressHint} />
     </>
   );
 }

@@ -20,7 +20,10 @@ export type Placement = {
   /** 1 when pattern x runs towards the body's left (+x) in front, −1 the other way. */
   across: 1 | -1;
   /** Pieces that overlap when worn (a wrap front over its under front) start this many layers out, outer ones higher. */
+  /** A belt: laid outside every other piece, whatever their size. */ isOver?: boolean;
   layer?: number;
+  /** Hangs from a belt (`piece`, by key) at `along` its length (0 … 1), `beside` other ends there (0, 1 …): a sash's ends (`sashEnds`). */
+  hangsFrom?: { piece: string; along: number; beside: number };
   /** The piece lies crosswise on its body part: pattern x runs down it and y round it (a sleeve cut in one with the body). */
   isCrosswise?: true;
   /** Moved by hand in 3D (D9): this much further out from the body (m), and turned this much in its own plane (radians). */
@@ -88,6 +91,8 @@ export type GarmentDesign = {
   underarmY: number;
   /** Optional assembly order, with cumulative piece keys. Other garments use the trunk-then-sleeves sequence. */
   sewing?: { pieces: string[]; seconds: number }[];
+  /** Drawn in by a belt tied over it: round `y` (world m), over `height` (m), to this `share` of its width (`drawnInShare`). */
+  drawnIn?: { y: number; height: number; share: number };
   /** Its sleeves fall over the hands (a deel's), so the cloth must meet the fingers too, not just the hand. */
   coversHands?: boolean;
 };

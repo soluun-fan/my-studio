@@ -1,4 +1,6 @@
 import { memberOrRefusal } from "@/lib/auth/memberOrRefusal";
+import { readJsonBody } from "@/lib/http/readJsonBody";
+import { BODY_LIMITS } from "@/lib/http/bodyLimits";
 import { mannequinLimiter } from "@/lib/limits/mannequinLimiter";
 import { tooManyRequests } from "@/lib/limits/tooManyRequests";
 import { requesterOf } from "@/lib/limits/requesterOf";
@@ -13,7 +15,7 @@ export const runtime = "nodejs";
 export async function POST(request: Request) {
   const member = await memberOrRefusal();
   if (!member.ok) return member.response;
-  const parsed = mannequinRequestSchema.safeParse(await request.json().catch(() => null));
+  const parsed = mannequinRequestSchema.safeParse(await readJsonBody(request, BODY_LIMITS.mannequin));
   if (!parsed.success) return Response.json({ error: "This mannequin cannot be made." }, { status: 400 });
   const requester = await requesterOf(request);
   const ticket = mannequinLimiter.take(requester.key, Date.now(), requester.scale);

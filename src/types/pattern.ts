@@ -51,7 +51,8 @@ export type Dimension = { from: Point; to: Point; kind: DimensionKind; value: nu
 export type PieceId =
   | "front" | "back" | "sleeve" | "neckband" | "skirtFront" | "skirtBack" | "pantsFront" | "pantsBack" | "waistband" | "sash" | "topBand" | "armholeBand" | "collar" | "collarStand" | "placket" | "pocket" | "cuff" | "hood"
   | "deelBody" | "deelBack" | "deelOuterFront" | "deelInnerFront" | "deelSleeve" | "deelCollar"
-  | "facing" | "hemBand";
+  | "facing" | "hemBand" | "deelCuff"
+  | "topSleeve" | "underSleeve" | "underCollar" | "topCollar" | "liningBack" | "liningFront" | "liningTopSleeve" | "liningUnderSleeve";
 
 export type PieceDraft = {
   id: ClothPieceId;
@@ -69,6 +70,7 @@ export type PieceDraft = {
   /** A piece drawn by hand carries the name the user gave it (drafted pieces are named by `id`). */
   name?: string;
   /** A generated part (`addedParts`): how it is cut, and what it looks like (its name when it was given none). */ part?: import("./addedPart").PartShape; look?: import("./addedPart").PartLook;
+  /** Allowances (cm) the drafting book sets per edge name (a blazer's 4 cm hem, D-68), over the garment's seam and hem allowance; edges set by hand still win. */ bookAllowances?: Record<string, number>;
   /** How many are cut, when `cut` ("single") does not say: a ruffle's panels, a sleeve flounce's two rings. */ copies?: number;
 };
 export type Bounds = { minX: number; minY: number; maxX: number; maxY: number };

@@ -2,6 +2,7 @@ import { z } from "zod";
 import { CLOTH_VALUES } from "@/lib/cloth/clothValues";
 import { EVERYDAY_FABRICS } from "@/lib/cloth/everydayFabrics";
 import { FABRIC_PRINTS } from "@/lib/cloth/fabricPrints";
+import { SLEEVE_STYLES } from "@/lib/pattern/sleeveStyles";
 import { UNDRAFTED_DETAILS } from "../undraftedDetails";
 import { addedPartsReadingSchema } from "./addedPartsReadingSchema";
 import { readingField } from "./readingField";
@@ -20,11 +21,15 @@ export const teePhotoReadingSchema = z.object({
   neckline: readingField(z.enum(["crew", "vneck", "scoop", "square", "boat", "off_shoulder"])),
   skirtShape: readingField(z.enum(["straight", "flared", "gathered"])),
   sleeve: readingField(z.enum(["short", "three_quarter", "long"])),
+  /** How a tee's sleeve is cut: every style the studio drafts (E1). */
+  sleeveStyle: readingField(z.enum(SLEEVE_STYLES)),
   bodyLength: readingField(z.enum(["cropped", "regular", "longline"])),
   hemShape: readingField(z.enum(["straight", "shirttail", "high_low"])),
   sideSlits: readingField(z.enum(["none", "slits"])),
   legShape: readingField(z.enum(["straight", "wide", "tapered"])),
   lengthClass: readingField(z.enum(["short", "medium", "long"])),
+  /** How wide a dress's or deel's belt or sash looks (D-70); only used when `details` names one. */
+  beltWidth: readingField(z.enum(["narrow", "medium", "wide"])),
   /** A tee's or jacket's collar (plan E1, D-49–D-52); "none" for a rib neckband or no collar at all. */
   collar: readingField(z.enum(["none", "polo", "mandarin", "shirt", "henley"])),
   /** A deel's own parts (plan P1): its collar, how its sleeves end and which side its front laps to. */

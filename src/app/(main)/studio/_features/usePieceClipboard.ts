@@ -19,6 +19,8 @@ import { symmetricShapes } from "./symmetricShapes";
 type ClipboardInput = {
   spec: GarmentSpec; pattern: DraftedPattern; flags: PieceFlags;
   selection: ReturnType<typeof usePieceSelection>; drawn: ReturnType<typeof useFreePieces>;
+  /** Deleted pieces: their fabric and simulation settings are forgotten with them, so a piece drawn later under the same id starts plain. */
+  onDeleted: (pieces: FreePieceId[]) => void;
 };
 
 /** Room (cm) between pasted pieces, and from the sheet's pieces. */
@@ -32,7 +34,7 @@ const isDrawn = (id: ClothPieceId): id is FreePieceId => id.startsWith("free-");
  * become the selection. Only drawn pieces can be deleted: drafted ones come from the garment's style (hide them instead).
  * Hidden pieces are not selected by Ctrl+A; locked ones are not deleted.
  */
-export function usePieceClipboard({ spec, pattern, flags, selection, drawn }: ClipboardInput) {
+export function usePieceClipboard({ spec, pattern, flags, selection, drawn, onDeleted }: ClipboardInput) {
   const t = useDictionary();
   const [copied, setCopied] = useState<CopiedShape[]>([]);
   const chosen = pattern.pieces.filter((piece) => selection.selectedPieces.includes(piece.id));
@@ -60,7 +62,7 @@ export function usePieceClipboard({ spec, pattern, flags, selection, drawn }: Cl
     "piece.pasteMirror": { run: () => paste(copied.map((shape) => ({ ...shape, ...mirroredShape(shape) }))), isEnabled: copied.length > 0 },
     "pattern.symmetric": { run: () => { const shapes = symmetricShapes(chosen, spec.freePieces ?? [], t.selection.mirrorName, pattern.width + GAP_CM, GAP_CM); selection.selectAll(drawn.addAll(shapes, (n) => String(n))); }, isEnabled: symmetricShapes(chosen, spec.freePieces ?? [], "", 0, GAP_CM).length > 0 },
     "piece.duplicate": { run: () => paste(copiesOf()), isEnabled: chosen.length > 0 },
-    "piece.delete": { run: () => { drawn.removeAll(deletable); selection.selectPiece(null); }, isEnabled: deletable.length > 0 },
+    "piece.delete": { run: () => { drawn.removeAll(deletable); onDeleted(deletable); selection.selectPiece(null); }, isEnabled: deletable.length > 0 },
   } as const;
   useRegisterCommands(commands);
   useSelectionKeys(commands);

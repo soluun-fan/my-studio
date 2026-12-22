@@ -1,12 +1,15 @@
 import { VIEWER } from "@/lib/constants";
 import { deelInputOf } from "@/lib/deel/deelInputOf";
 import { draftDeel } from "@/lib/deel/draftDeel";
+import { SASH_WIDTHS_CM } from "@/lib/pattern/sashWidths";
 import type { GarmentDesign, GarmentSeam } from "@/types/garment";
 import type { Mannequin } from "@/types/mannequin";
 import type { GarmentSpec } from "@/types/pattern";
 import { deelBodies } from "./deelBodies";
 import { deelCollarPiece } from "./deelCollarPiece";
 import { deelQuarter } from "./deelQuarter";
+import { SASH_TAIL_CM } from "@/lib/pattern/sashTailCm";
+import { sashEnds } from "./sashEnds";
 import { deelSash } from "./deelSash";
 import { deelSleeves } from "./deelSleeves";
 
@@ -49,7 +52,7 @@ export function deelDesign(spec: GarmentSpec, mannequin: Mannequin): GarmentDesi
     ...collar.seams,
   ];
   // A belted deel (P1) wears its sash round the waist line, over the outer front.
-  const sash = spec.style.hasSash ? [deelSash(q.side, draft.waistY / 1000, spec.measurements.waist, VIEWER.neckY)] : [];
-  if (sash.length) seams.push({ a: ["sash", "start"], b: ["sash", "end"] });
-  return { pieces: [back, outer, inner, ...sleeves, collar.piece, ...sash], seams, underarmY: VIEWER.neckY - Math.max(...q.underarm.map(({ y }) => y)), coversHands: true };
+  const sash = spec.style.hasSash ? deelSash(q.side, draft.waistY / 1000, mannequin, SASH_WIDTHS_CM[spec.style.sashWidth ?? "narrow"] / 100) : undefined;
+  if (sash) seams.push({ a: ["sash", "start"], b: ["sash", "end"] });
+  return { pieces: [back, outer, inner, ...sleeves, collar.piece, ...(sash ? [sash.piece, ...sashEnds(sash.piece, SASH_TAIL_CM / 100)] : [])], seams, ...(sash?.drawnIn && { drawnIn: sash.drawnIn }), underarmY: VIEWER.neckY - Math.max(...q.underarm.map(({ y }) => y)), coversHands: true };
 }

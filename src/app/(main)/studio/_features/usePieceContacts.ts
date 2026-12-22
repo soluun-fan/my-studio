@@ -15,5 +15,7 @@ export function usePieceContacts() {
   const setPieceContact = (piece: ClothPieceId, change: PieceContact) => setContacts((current) => withPieceContact(current, piece, change));
   /** Settings saved in this browser, in a project file or in an undo step. */
   const restore = (saved: PieceContacts | undefined) => setContacts(saved ?? {});
-  return { pieceContacts: Object.keys(contacts).length > 0 ? contacts : undefined, setPieceContact, restore };
+  /** Forgets deleted pieces' settings, so a piece drawn later under the same id starts plain. */
+  const forget = (pieces: readonly ClothPieceId[]) => setContacts((current) => Object.fromEntries(Object.entries(current).filter(([id]) => !pieces.includes(id as ClothPieceId))));
+  return { pieceContacts: Object.keys(contacts).length > 0 ? contacts : undefined, setPieceContact, restore, forget };
 }

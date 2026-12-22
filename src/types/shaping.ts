@@ -24,3 +24,30 @@ export type EdgeRing = { points: Vec3[]; centre: Vec3; hangs: Vec3 };
 export type ClothReach = (angle: number, y: number) => number;
 /** A see-through preview: rows of points, every row as long as the first; `isClosed` joins each row's ends. */
 export type GhostSheet = { rows: Vec3[][]; isClosed: boolean };
+
+/**
+ * What pressing and dragging the 3D garment changes, like clay (D-69): the garment's length, its sleeves' length, a girth (the
+ * size's own number, so front and back stay alike), the hem's width (the side seams' hem corners, front and back alike) or the
+ * sleeve's width at its end (both underarm corners).
+ */
+export type ClayControl =
+  | { kind: "length" } | { kind: "sleeve" } | { kind: "girth"; key: "chest" | "waist" | "hip" }
+  | { kind: "hemWidth"; pieces: ClothPieceId[] } | { kind: "sleeveWidth" };
+/** The way a drag first went: down (longer) or out to the side (wider). */
+export type ClayWay = "down" | "out";
+/** Where the garment was pressed: the piece, the height (m) and the way the drag went. */
+export type ClayPress = { piece: string; y: number; way: ClayWay };
+/** The garment's top and bottom (m) and the body's heights (m) that name a girth. */
+export type ClayFrame = { top: number; bottom: number; landmarks: { bustY: number; waistY: number; hipY: number; crotchY: number } };
+/** The control a press takes hold of, and how many cm of it one cm of drag on the cloth makes. */
+export type ClayGrip = { control: ClayControl; perCm: number; way: ClayWay };
+/** A control's range, and why it stops where it does going smaller: the size chart's range or the body. */
+export type ClayRange = ShapeRange & { floor: "range" | "body" };
+/** Why a drag stopped: past the range, smaller than the body, or seams that would no longer match. */
+export type ClayLimit = "range" | "body" | "seams";
+/** One outline corner a width control moves: its piece, name (`outlineVertices`), which way is out (±1 in x) and how far it is out now (cm). */
+export type ClayCorner = { piece: ClothPieceId; name: string; outward: 1 | -1; moved: number; at: { x: number; y: number } };
+/** One mesh of the garment as it was when pressed: its piece and its points in the room (m, x y z after one another). */
+export type ClayCloth = { pieceId: string; from: Float32Array };
+/** What a clay drag holds while it is previewed: the control, the point pressed (m), the garment's top and bottom (m) and its upright middle (x, z). */
+export type ClayHold = { control: ClayControl; grab: Vec3; top: number; bottom: number; middle: [number, number] };

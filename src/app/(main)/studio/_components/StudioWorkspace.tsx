@@ -79,7 +79,7 @@ export default function StudioWorkspace({ initialSpec, initialLook, showPhoto, p
   useFabricsAutosave({ material, tuning: physics.tuning, pieceFabrics, pieceContacts: contacts.pieceContacts, colours, looks: fabricLooks.looks, shouldRestore: restoreSaved, onRestore: (saved) => {
     setMaterial(saved.material); physics.restore(saved.material, saved.tuning); restorePieces(saved); contacts.restore(saved.pieceContacts); fabricLooks.restoreLooks(saved.looks);
   } });
-  const outfit = useOutfit(restoreSaved), flags = usePieceFlags(restoreSaved, selection.selectedPiece); usePieceClipboard({ spec: studio.spec, pattern: studio.pattern, flags: flags.flags, selection, drawn: studio.freePieces }); useCutHalfFabric(studio.internalLines.lastCut, pieceFabrics, setPieceFabric);
+  const outfit = useOutfit(restoreSaved), flags = usePieceFlags(restoreSaved, selection.selectedPiece); usePieceClipboard({ spec: studio.spec, pattern: studio.pattern, flags: flags.flags, selection, drawn: studio.freePieces, onDeleted: (ids) => { contacts.forget(ids); ids.forEach((id) => setPieceFabric(id, null)); } }); useCutHalfFabric(studio.internalLines.lastCut, pieceFabrics, setPieceFabric);
   useTrimsStudio({ spec: studio.spec, setSpec, pattern: studio.pattern, picked: { seam: selection.pickedSeam, edge: selection.pickedEdge }, pieces: { setContact: contacts.setPieceContact, setFabric: setPieceFabric, colours, setColour: setFabricColour } });
   const history = useStudioHistory({
     spec: studio.spec, setSpec, picked: fabric.picked, setPicked, material, tuning: physics.tuning,
