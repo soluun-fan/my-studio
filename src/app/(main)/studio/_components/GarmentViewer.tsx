@@ -99,7 +99,7 @@ export default function GarmentViewer(props: GarmentViewerProps) {
       <TapeTool tape={props.tape} />
       {props.arrange.isOn && body && <ArrangementPoints arrange={props.arrange} body={body} />}
       {!live && garment?.under && scene.under && <UnderGarmentModel parts={garment.under} {...underLook(scene.under.spec)} />}
-      {garment?.outfit?.map((parts, k) => scene.outfit?.[k] && <UnderGarmentModel key={k} parts={parts} fabric={scene.outfit[k].fabric} hex={outfitColour(scene.outfit[k].spec)} />)}
+      {garment?.outfit?.map((parts, k) => scene.outfit?.[k] && <UnderGarmentModel key={k} parts={parts} fabric={scene.outfit[k].fabric} hex={outfitColour(scene.outfit[k])} />)}
       <group position-y={floorY}>
         <StudioFloor />
         <ContactShadows position={[0, 0.001, 0]} opacity={0.55} scale={2.4} blur={2.6} far={1.8} />

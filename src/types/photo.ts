@@ -44,7 +44,7 @@ export type Swatch = { reference: Chroma; tolerance: number };
  * with the clothes mask also `fitWidth`, the garment's width across the waist over the shoulders' (`maskFitWidth`).
  */
 /** `beltHex`, `trimHex`, `cuffHex`: a belt's, a contrast edging's and a contrast cuff's colours, when the clothes mask showed them (null: none, or unsure). */
-export type PhotoScan = { hemY: number | null; sleeveAt: number | null; fitWidth?: FitWidth | null; topY?: number | null; beltHex?: string | null; trimHex?: string | null; cuffHex?: string | null };
+export type PhotoScan = { hemY: number | null; sleeveAt: number | null; fitWidth?: FitWidth | null; topY?: number | null; beltHex?: string | null; trimHex?: string | null; cuffHex?: string | null; /** What is worn below a top: its colour (`maskLowerColour`). */ lowerHex?: string | null };
 
 /** A garment's width round the body over the shoulders'. `isAtLeast`: its sleeves hang against it on both sides, so it may be wider. */
 export type FitWidth = { ratio: number; isAtLeast: boolean };
@@ -58,13 +58,14 @@ export type PhotoShare = { x: number; y: number };
 export type PhotoGuides = { ladder: Ladder; arm: PhotoShare[]; hemY: number | null; sleeveAt: number | null };
 
 /** What the studio's photo review lists: the style and length choices a photo reading made. */
-export type ReviewField = "fit" | "neckline" | "skirt" | "sleeve" | "length" | "fabric" | "print" | "belt" | "trim" | "buttons" | "cuff";
+export type ReviewField = "fit" | "neckline" | "skirt" | "sleeve" | "length" | "fabric" | "print" | "belt" | "trim" | "buttons" | "cuff" | "lower";
 /** Where a choice came from: measured on the body in the photo, seen by the AI, estimated from the garment type, guessed (not visible), or split (two readings disagreed). */
 export type ReviewNote = "measured" | "detected" | "estimated" | "guessed" | "split";
 /** `other`: what the second reading chose where the two disagreed, asked as "this or that?" (`photoDoubts`). */
 export type PhotoReviewItem = { field: ReviewField; confidence: "high" | "medium" | "low"; note: ReviewNote; other?: string | number };
 /** The reading behind a studio opened from a photo, kept in the tab beside the photo. `isPersonFound`: someone wears the garment. */
 export type PhotoReview = { items: PhotoReviewItem[]; quality: QualityReason | null; isPersonFound: boolean; guides?: PhotoGuides;
+  /** What was put on below the top (coverage audit item 1). */ lower?: import("./photoLower").LowerKind;
   /** The sewn-on parts made from the photo, and how sure the reader was of each. */ parts?: { id: AddedPartId; confidence: PhotoReviewItem["confidence"] }[];
   /** Parts the photo showed that this garment has no place for. */ leftOut?: (typeof ADDED_PART_VALUES.name)[number][];
 };

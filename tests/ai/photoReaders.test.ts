@@ -17,7 +17,7 @@ const READING: TeePhotoReading = {
   bodyLength: field("regular"),
   collar: field("none"), deelCollar: field("stand"), deelSleeveEnd: field("plain"), deelOpening: field("right"), lengthClass: field("medium"),
   fabric: field("jersey"), hemShape: field("straight"), beltWidth: field("narrow"), trimColour: field("none"), knotButtons: field("none"), cuff: field("plain"), sideSlits: field("none"), legShape: field("straight"), clothKind: field("knit"), clothWeight: field("medium"), clothDrape: field("soft"), clothSheen: field("matt"), clothStretch: field("some"), clothSurface: field("smooth"),
-  print: field("plain"),
+  print: field("plain"), lowerGarment: field("none"), lowerFit: field("regular"), lowerLength: field("long"),
   garmentBox: { left: 100, top: 100, right: 900, bottom: 900 },
   details: [],
 };

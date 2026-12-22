@@ -22,7 +22,7 @@ export const projectFileSchema = z.object({
   avatar: mannequinSettingsSchema,
   /** Since version 2: pieces moved, turned or flipped on the 2D sheet. */
   layout: pieceLayoutSchema.nullable().optional().catch(null),
-  /** Garments worn under the one edited (D12), innermost first; one that no longer reads is left off. */
+  /** Garments worn under the one edited (D12), innermost first; one that no longer reads is left off. Since version 4: each one's colour. */
   outfit: outfitSchema.optional().catch(undefined),
   /** Pieces hidden or locked (A5). */
   pieceFlags: pieceFlagsSchema.optional().catch(undefined),

@@ -2,11 +2,8 @@ import { pieceLabel } from "@/lib/pattern/pieceLabel";
 import type { ClothPieceId } from "@/types/freePiece";
 import type { FabricDye, FabricId, FabricLooks, FabricTuning } from "@/types/fabric";
 import dynamic from "next/dynamic";
-import { type Dispatch, type SetStateAction, useMemo, useState } from "react";
-import { UNDER_GARMENTS } from "@/lib/garment/underGarments";
-import { applyGarmentKind } from "@/lib/pattern/applyGarmentKind";
-import { garmentKind } from "@/lib/pattern/garmentKind";
-import type { PieceFabrics, UnderKind } from "@/types/drape";
+import { type Dispatch, type SetStateAction, useState } from "react";
+import type { PieceFabrics } from "@/types/drape";
 import type { OutfitGarment } from "@/types/outfit";
 import type { PieceContacts } from "@/types/layers";
 import { useDictionary } from "@/lib/i18n/useDictionary";
@@ -30,6 +27,7 @@ import { usePickToShape } from "../_features/usePickToShape";
 import { viewerHint } from "../_features/viewerHint";
 import { useClothSpec } from "../_features/useClothSpec";
 import { useWornOutfit } from "../_features/useWornOutfit";
+import { type UnderOutfit, useUnderChoice } from "../_features/useUnderChoice";
 
 // three.js is large and browser-only: load it on the client, after the page is interactive.
 const GarmentViewer = dynamic(() => import("./GarmentViewer"), { ssr: false, loading: ViewerLoading });
@@ -46,18 +44,16 @@ type GarmentPanelProps = {
   selection: { selectedPiece: ClothPieceId | null; selectedPieces: ClothPieceId[]; clickGarmentPiece: (piece: ClothPieceId, isAdding: boolean) => void; pickedSeam?: string | null; pickSeam?: (seam: string | null) => void; showSeams?: boolean };
   /** Changes the garment: arrangement points (C6) put pieces on the body. */
   onSpec?: Dispatch<SetStateAction<GarmentSpec>>;
-  /** Garments worn under this one (D12), innermost first; while there are any, the old "Underneath" pick is off. */ outfit?: OutfitGarment[]; pieceFlags?: import("@/types/pieceFlags").PieceFlags;
+  /** Garments worn under this one (D12), innermost first; while there are any, the old "Underneath" pick is off. */ outfit?: OutfitGarment[]; /** Changes the garment a photo put on below the top, from the Underneath picker. */ onOutfit?: UnderOutfit; pieceFlags?: import("@/types/pieceFlags").PieceFlags;
 };
 
 /** Without other fabrics nothing has a colour of its own; without changes every fabric looks as its preset. */
 const NONE = {};
-export default function GarmentPanel({ spec: design, dye, material, mannequin, selection, construction, tuning, pieceFabrics, pieceContacts, pieceColours = NONE, fabricLooks = NONE, outfit: dressed, pieceFlags, onSpec }: GarmentPanelProps) {
+export default function GarmentPanel({ spec: design, dye, material, mannequin, selection, construction, tuning, pieceFabrics, pieceContacts, pieceColours = NONE, fabricLooks = NONE, outfit: dressed, onOutfit, pieceFlags, onSpec }: GarmentPanelProps) {
   const t = useDictionary(), spec = useClothSpec(design); // graphics (F4) are drawn, never draped
   const outfit = useWornOutfit(dressed);
   const camera = useCameraView();
-  const [underKind, setUnderKind] = useState<UnderKind | null>(null);
-  const isTop = garmentKind(spec) === "tee" && !construction && !outfit?.length;
-  const under = useMemo(() => (isTop && underKind ? { spec: applyGarmentKind(spec, underKind), fabric: UNDER_GARMENTS[underKind].fabric } : undefined), [isTop, underKind, spec]);
+  const underneath = useUnderChoice({ spec, construction, dressed, worn: outfit, onOutfit }), { under } = underneath;
   const { scene, isFitting, hasFailed, isTooLong, isDeelClothOut, retry, worn, live, free } = useStudioDrape({ spec, fabric: material, mannequin, construction, under, tuning, pieceFabrics, pieceContacts, outfit });
   const picking = usePickToShape(selection.selectedPieces, selection.clickGarmentPiece);
   usePhotoStep("image_generated", Boolean(scene.garment)); usePhotoStep("generation_failed", hasFailed);
@@ -105,7 +101,7 @@ export default function GarmentPanel({ spec: design, dye, material, mannequin, s
         {!live.isOn && <FittingStatus isFitting={isFitting} hasFailed={hasFailed} isTooLong={isTooLong} isDeelClothOut={isDeelClothOut} onRetry={retry} />}
       </ViewerNotices>
       <ViewerToolStrip view={camera.view} onView={camera.showView} />
-      {isTop && !live.isManual && <UnderGarmentPicker value={underKind} onChange={setUnderKind} />}
+      {underneath.isPicker && !live.isManual && <UnderGarmentPicker value={underneath.value} onChange={underneath.pick} />}
       {mover.isOn && <PieceMovePanel hasPiece={mover.hasPiece} isMoved={mover.isMoved} step={mover.step} onNudge={mover.nudge} onReset={mover.reset} />}
       <ShapeBar isSewing={isSewing} />
       <FitMapPicker map={fitMap} reading={reading} isLive={live.isOn} onChange={setFitMap} />

@@ -24,6 +24,9 @@ import { postAiRequest } from "./postAiRequest";
 import { scanPhoto } from "./scanPhoto";
 import { splitReview } from "./splitReview";
 import { withPhotoTrims } from "./withPhotoTrims";
+import { lowerOfReading } from "./lowerOfReading";
+import { withLowerHref } from "./withLowerHref";
+import { withLowerReview } from "./withLowerReview";
 
 /** The studio link a photo opens, and whether the photo shows a garment Uran drafts (else the link is the closest tee). */
 export type PhotoToStudio = { ok: true; href: string; isDrafted: boolean } | { ok: false; code: AiErrorCode | "cancelled" };
@@ -84,9 +87,11 @@ async function readPicture(picture: Blob, signal: AbortSignal): Promise<PhotoToS
     ...reading, garment: kind, ...(isTrimUnseen && { trimColour: { value: "none" as const, confidence: "low" as const, source: "guessed" as const } }),
     ...(isCuffUnseen && { cuff: { value: "plain" as const, confidence: "low" as const, source: "guessed" as const } }),
   };
-  keepStudioReview({ ...splitReview(photoReview(reviewed, kind, measures, guides), { spec, look }, split), ...readPartsReview(reading.parts ?? [], spec.addedParts ?? []) });
+  // What is worn below a top, put on under it in 3D in its measured colour (coverage audit item 1).
+  const lower = lowerOfReading(reading, kind, scan ? scan.lowerHex : null);
+  keepStudioReview({ ...withLowerReview(splitReview(photoReview(reviewed, kind, measures, guides), { spec, look }, split), lower, reading), ...readPartsReview(reading.parts ?? [], spec.addedParts ?? []) });
   // A deel's cuffs seen in another colour are made (its sleeve facings turned out); a hoof cuff stays named as before.
   const details = kind === "deel" && cuffDye ? reading.details.filter((detail) => detail !== "cuffs") : reading.details;
-  const href = studioSpecHref(spec, look, isKept, undraftedDetailsOf(kind, kind === "deel" && reading.deelSleeveEnd.value === "hoof_cuff" ? [...details, "cuffs"] : details, detailsOfParts(spec.addedParts)), measures);
+  const href = withLowerHref(studioSpecHref(spec, look, isKept, undraftedDetailsOf(kind, kind === "deel" && reading.deelSleeveEnd.value === "hoof_cuff" ? [...details, "cuffs"] : details, detailsOfParts(spec.addedParts)), measures), lower);
   return { ok: true, href, isDrafted: reading.garment !== "other" };
 }

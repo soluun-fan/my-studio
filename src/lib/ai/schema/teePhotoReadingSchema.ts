@@ -51,6 +51,10 @@ export const teePhotoReadingSchema = z.object({
   clothStretch: readingField(z.enum(CLOTH_VALUES.clothStretch)),
   clothSurface: readingField(z.enum(CLOTH_VALUES.clothSurface)),
   print: readingField(z.enum(PHOTO_PRINTS)),
+  /** What is worn below a top (`LOWER_PHOTO_PARTS`); a reader that leaves it out read none, as before (the 3D Underneath stays off). */
+  lowerGarment: readingField(z.enum(["none", "jeans", "trousers", "shorts", "skirt"])).catch(NOT_SEEN),
+  lowerFit: readingField(z.enum(["slim", "regular", "wide"])).catch({ value: "regular", confidence: "low", source: "guessed" }),
+  lowerLength: readingField(z.enum(["short", "medium", "long"])).catch({ value: "long", confidence: "low", source: "guessed" }),
   /** Where the garment lies in the photo, in thousandths of its width (left, right) and height (top, bottom). */
   garmentBox: z.object({ left: share, top: share, right: share, bottom: share }),
   /** Seen but not drafted (a hood, pockets): only named in the studio, never drafted or guessed at. */
