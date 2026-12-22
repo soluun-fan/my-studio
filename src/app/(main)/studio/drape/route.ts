@@ -1,5 +1,7 @@
 import { trackGeneration } from "@/lib/activity/trackGeneration";
 import { memberOrRefusal } from "@/lib/auth/memberOrRefusal";
+import { readJsonBody } from "@/lib/http/readJsonBody";
+import { BODY_LIMITS } from "@/lib/http/bodyLimits";
 import { drapeLimiter } from "@/lib/limits/drapeLimiter";
 import { tooManyRequests } from "@/lib/limits/tooManyRequests";
 import { requesterOf } from "@/lib/limits/requesterOf";
@@ -19,7 +21,7 @@ export const runtime = "nodejs";
 export async function POST(request: Request) {
   const member = await memberOrRefusal();
   if (!member.ok) return member.response;
-  const parsed = drapeRequestSchema.safeParse(await request.json().catch(() => null));
+  const parsed = drapeRequestSchema.safeParse(await readJsonBody(request, BODY_LIMITS.drape));
   if (!parsed.success) return Response.json({ error: "These garment settings cannot be draped." }, { status: 400 });
   const requester = await requesterOf(request);
   const ticket = drapeLimiter.take(requester.key, Date.now(), requester.scale);

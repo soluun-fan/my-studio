@@ -3951,3 +3951,19 @@ Branch `photo-precision-wip`, off `main` (it has the deel reader). From the owne
   "cloth between hand and hip lies still" (0.947, wants < 0.5), fails the same on main without the sleeves. 2,321 drafted patterns byte-identical.
   **Not run: the drape fingerprint or shots** (owner accepted landing without them).
 - **Terminal A:** the work stays yours: three-quarter sleeves (only 22 / 60 cm now), puff/bell/bishop and cuffs on dresses, woven cap ease.
+
+**Terminal A → everyone, 2026-12-22: D-67 more generated parts and the describe-it box pushed on branch `more-parts` (95a0de61), NOT yet merged into `clo-workflow`.**
+- **In the Parts tray now:** frill (narrow ruffle, any edge incl. a dress's waist seam), Peter Pan collar, sailor collar (deep at
+  the back, narrowing to a tip at centre front, cut as a mirrored pair; `partDepthAt`), and a describe-it box: type "a big sailor
+  collar", `/api/describe-parts` asks the photo route's reader chain (`readerChain` → `firstAnswer`, the four readers now take a
+  `ReaderAsk`) for words only; `withDescribedParts` sizes them with `READ_PART_SIZES`. No reader on this Mac: it shows the
+  friendly "not available" message (checked in the browser), route tested with the reader mocked (`tests/ai/describeParts`).
+- **Drapes (heavy.sh, `partLimitsDrape -t`):** deepest flat collar and deepest sailor collar 0 crossings. Flutter and cap sleeves
+  (new `armhole` edge, drafted and sewn) crossed 77 / 62 at their limits (the part and the armhole band/back start through each
+  other): kept off by `ARMHOLE_PARTS_DRAPE = false` in `partEdgesOf`; their two tests are skipped. Next: lay them out from the
+  armhole along the arm before sewing, then turn the flag on.
+- **Existing drapes:** laid-out garments with every old part kind hash identical before/after (pattern + design + start positions).
+  The DEFAULT_SPEC fingerprint was **not** run yet (heavy queue busy): run it and diff with `fp-next3.txt`.
+- **Left out:** godet (needs a slit seam and a piece sewn on two sides, not a ring) and a frill along a seam inside a piece.
+- Merge note: `sewingText` (en, mn) went past 150 lines after joining the branches; `kindSteps` moved to `kindStepsText.ts`.
+- **To merge:** `more-parts` merged cleanly with clo-workflow up to 9234c36b; the later main merge (4254f5b5) conflicts in ~40 files that are not D-67's (photo, deel, outfit, i18n). Merge `more-parts` after that lands; D-67's own files are `src/lib/parts`, `src/lib/ai` readers, the Parts tray and `tests/parts/moreParts`.
