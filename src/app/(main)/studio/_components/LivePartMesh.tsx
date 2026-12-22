@@ -10,6 +10,7 @@ import TightnessMaterial from "./TightnessMaterial";
 import { useMemo } from "react";
 import { sashFoldsOf } from "../_features/sashFoldsOf";
 import SashKnot from "./SashKnot";
+import TrimEdgeDecal from "./TrimEdgeDecal";
 
 type LivePartMeshProps = {
   link: LiveClothLink;
@@ -33,6 +34,7 @@ export default function LivePartMesh({ link, part, fabric, textures, textureScal
       </mesh>
       {!isTightnessShown && folds && <SashKnot geometry={geometry} folds={folds} fabric={fabric} textures={textures} textureScale={textureScale} />}
       {!isTightnessShown && <PartPrintDecals geometry={geometry} pieceId={part.pieceId} finish={part.finish} />}
+      {!isTightnessShown && <TrimEdgeDecal geometry={geometry} pieceId={part.pieceId} />}
     </>
   );
 }

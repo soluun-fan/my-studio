@@ -17,7 +17,7 @@ const seen = <Value>(value: Value) => ({ value, confidence: "high" as const, sou
 const PINK = "#c8606e";
 const READING: TeePhotoReading = {
   garment: "deel", fit: seen("regular"), neckline: seen("crew"), skirtShape: seen("straight"), sleeveStyle: seen("setIn"), sleeve: seen("long"), bodyLength: seen("regular"),
-  collar: seen("none"), deelCollar: seen("stand"), deelSleeveEnd: seen("plain"), deelOpening: seen("right"), lengthClass: seen("long"), fabric: seen("satin"), hemShape: seen("straight"), beltWidth: seen("wide"), trimColour: seen("none"), knotButtons: seen("none"), sideSlits: seen("none"), legShape: seen("straight"), clothKind: seen("woven"), clothWeight: seen("medium"), clothDrape: seen("fluid"), clothSheen: seen("glossy"), clothStretch: seen("none"), clothSurface: seen("smooth"), print: seen("brocade"), garmentBox: { left: 200, top: 150, right: 800, bottom: 950 }, details: [],
+  collar: seen("none"), deelCollar: seen("stand"), deelSleeveEnd: seen("plain"), deelOpening: seen("right"), lengthClass: seen("long"), fabric: seen("satin"), hemShape: seen("straight"), beltWidth: seen("wide"), trimColour: seen("none"), knotButtons: seen("none"), cuff: seen("plain"), sideSlits: seen("none"), legShape: seen("straight"), clothKind: seen("woven"), clothWeight: seen("medium"), clothDrape: seen("fluid"), clothSheen: seen("glossy"), clothStretch: seen("none"), clothSurface: seen("smooth"), print: seen("brocade"), garmentBox: { left: 200, top: 150, right: 800, bottom: 950 }, details: [],
 };
 const toneOnTone = { plain: PINK, ground: PINK, figure: "#d27884", isPrinted: true, accent: null };
 

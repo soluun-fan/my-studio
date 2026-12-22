@@ -22,6 +22,7 @@ export function photoChoice({ setSpec, setMaterial, changeDye, dyeHex }: PhotoCh
     if (field === "fabric") return setMaterial(value as FabricId);
     if (field === "print") return changeDye({ print: value as FabricPrint });
     if (field === "trim") return setSpec((spec) => withTrimDyes(spec, { trimHex: value === "contrast" ? (spec.prints?.pieces?.deelCollarEdging?.hex ?? contrastingHex(dyeHex)) : null }));
+    if (field === "cuff") return setSpec((spec) => withTrimDyes(spec, { cuffHex: value === "contrast" ? (spec.prints?.pieces?.deelSleeveFacing?.hex ?? spec.prints?.pieces?.deelCuff?.hex ?? contrastingHex(dyeHex)) : null }));
     if (field === "buttons") return setSpec((spec) => ({ ...spec, style: { ...spec.style, deelButtons: value === "none" ? "none" : undefined } }));
     if (field === "belt") return setSpec((spec) => ({ ...spec, style: { ...spec.style, ...sashStyleOf(value as SashChoice) } }));
     const style = field === "fit" ? { fit: value as Fit } : field === "neckline" ? { neckline: value as Neckline } : field === "skirt" ? { skirt: value as DressSkirt }

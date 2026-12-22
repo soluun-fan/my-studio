@@ -99,6 +99,10 @@ export const PHOTO_PARTS: PhotoPart[] = [
     { value: "plain", look: "the sleeve ends in a straight edge all round, even with a contrast band, binding, trim or a turned-back cuff on it, and even when it is long or wide" },
     { value: "hoof_cuff", look: "the edge itself is shaped: longer over the back of the hand than on the palm side, curving up into a rounded tongue or point like a horse's hoof (туурай ханцуй). Answer it only when you can see that shape" },
   ] },
+  { field: "cuff", about: "Deels only: a band of another colour round each sleeve end, often white or light, often embroidered: a turned-back cuff or a sewn-on cuff band. A thin edging line alone is \"trimColour\".", otherwise: "plain", choices: [
+    { value: "plain", look: "the sleeve ends in the garment's own colour, at most a thin edging line" },
+    { value: "contrast", look: "a band of another colour several centimetres deep at each sleeve end" },
+  ] },
   { field: "deelOpening", about: "Deels only: where the front flap ends, seen as the wearer.", otherwise: "right", choices: [
     { value: "right", look: "the outer front laps across to the wearer's right side and fastens under the right arm" },
     { value: "left", look: "the outer front laps across to the wearer's left side" },

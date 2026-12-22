@@ -38,7 +38,8 @@ export default function PhotoReference({ photo, details, look: { spec, fabric, p
   const review = useStudioReview(true), guides = review?.guides, dragHint = dictionary.photo.review.dragHint;
   const shape = useShape(), found = usePhotoParts(review, spec.addedParts), missing = photoLeftOut(details, review?.leftOut, dictionary);
   const current = { fit: spec.style.fit, neckline: spec.style.neckline, skirt: spec.style.skirt ?? "straight", sleeve: garmentKind(spec) === "dress" ? (spec.style.dressSleeve ?? "none") : spec.measurements.sleeve, length: spec.measurements.length, fabric, print, belt: sashChoiceOf(spec.style),
-    trim: spec.prints?.pieces?.deelCollarEdging ? "contrast" : "none", buttons: spec.style.deelButtons ?? "knots" };
+    trim: spec.prints?.pieces?.deelCollarEdging ? "contrast" : "none", buttons: spec.style.deelButtons ?? "knots",
+    cuff: spec.prints?.pieces?.deelSleeveFacing || spec.prints?.pieces?.deelCuff ? "contrast" : "plain" };
 
   const folded = (
     <button

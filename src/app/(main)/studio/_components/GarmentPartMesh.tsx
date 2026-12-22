@@ -16,6 +16,7 @@ import { usePartPrintShift } from "../_features/usePartPrintShift";
 import TightnessMaterial from "./TightnessMaterial";
 import { sashFoldsOf } from "../_features/sashFoldsOf";
 import SashKnot from "./SashKnot";
+import TrimEdgeDecal from "./TrimEdgeDecal";
 
 type GarmentPartMeshProps = {
   part: GarmentPart;
@@ -83,6 +84,7 @@ export default function GarmentPartMesh({ part, fabric, textures, textureScale, 
       {!fitMap && folds && <SashKnot geometry={part.geometry} folds={folds} fabric={fabric} textures={textures} textureScale={textureScale} />}
       {!fitMap && <PartPrintDecals geometry={part.geometry} pieceId={part.pieceId} finish={part.finish} />}
       {!fitMap && part.pieceId === "deelOuterFront" && <DeelKnots geometry={part.geometry} />}
+      {!fitMap && <TrimEdgeDecal geometry={part.geometry} pieceId={part.pieceId} />}
       <group userData={{ showWhen: "sewn" }}>
         {part.stitches.map((points, index) => (
           <Line key={index} points={points} color={thread} lineWidth={0.8} dashed dashSize={0.003} gapSize={0.0012} polygonOffset polygonOffsetUnits={THREAD_OFFSET} />
