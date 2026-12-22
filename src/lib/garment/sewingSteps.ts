@@ -21,8 +21,10 @@ const SEWING_SUBSTEP = 1 / 360;
  * Draws the laid-out garment together by threads along its seams, one substep at a time, and returns where its loose points
  * end up. Yields the points and the time (simulated s) before each substep. Always sewn in plain jersey: the cloth it is meant in only matters once it hangs.
  */
-export function* sewingSteps({ design, cut, arranged, spread, trunk, worn, mannequin: { floorY } }: ReturnType<typeof layOutGarment>): Generator<{ positions: Float64Array; elapsed: number }, Float64Array> {
+export function* sewingSteps({ design, cut, arranged, spread, trunk, worn: posed, wornSkin, mannequin: { floorY } }: ReturnType<typeof layOutGarment>): Generator<{ positions: Float64Array; elapsed: number }, Float64Array> {
   let loose = arranged, sewnFor = 0;
+  // Sleeves worn underneath are round the arms held out while this garment is sewn (D-83).
+  const worn = posed && wornSkin ? { ...posed, positions: wornSkin(spread) } : posed;
   // Generated parts wait: they are laid out from the finished seams they hang from (`placeParts`), once the rest is sewn.
   const own = design.pieces.filter((piece) => !piece.part);
   const stages = design.sewing ?? SEWING_STEPS.filter(({ adds }) => own.some((piece) => adds.includes(piece.placement.round)))
