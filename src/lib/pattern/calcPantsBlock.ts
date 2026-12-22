@@ -8,7 +8,9 @@ const LEG_HEM_RATIO: Record<Fit, number> = { slim: 0.23, regular: 0.26, oversize
  * A leg shape's hem width against the drafted one (D-56): wide-leg flares well past the hip, tapered closes in on the ankle.
  * TODO(pattern-maker): our choice, no drafting source.
  */
-const LEG_SHAPE_SCALE: Record<LegShape, number> = { straight: 1, wide: 1.6, tapered: 0.75 };
+const LEG_SHAPE_SCALE: Record<LegShape, number> = { straight: 1, wide: 1.6, tapered: 0.75, flared: 1 };
+/** A flared leg (D-81), ALD p.108 ref. 7 (hipster jeans): shaped in 0.5 at the knee each side, straight on 5 below, 4 flare each side at the hem. */
+const FLARE = { kneeIn: 0.5, below: 5, hem: 4 } as const;
 /** The narrowest half leg opening (cm): 30 cm round, the least a foot passes through in a knit. */
 const LEAST_LEG_HEM_CM = 15;
 
@@ -23,6 +25,8 @@ export type PantsBlock = {
   rise: number;
   length: number;
   legHem: number;
+  /** A flared leg's knee shaping and hem flare (cm), on top of the straight leg's `legHem`; absent on every other leg. */
+  flare?: typeof FLARE;
 };
 
 /** Core drafting numbers (cm) for one leg of elastic-waist knit trousers (the waistband is a separate piece). */
@@ -37,6 +41,7 @@ export function calcPantsBlock({ measurements: m, style }: GarmentSpec): PantsBl
     rise: Math.min(m.hip * 0.27 - 3, length * 0.6),
     length,
     legHem: legHemOf(m.hip * LEG_HEM_RATIO[style.fit], style.legShape),
+    ...(style.legShape === "flared" && { flare: FLARE }),
   };
 }
 

@@ -30,6 +30,7 @@ import PatternSheet from "./PatternSheet";
 import type { PickedSegment } from "@/types/outlineEdits";
 import PatternToolPanels from "./PatternToolPanels";
 import ZoomControls from "./ZoomControls";
+import PieceSelectionBar from "./PieceSelectionBar"; import { pieceLabel } from "@/lib/pattern/pieceLabel";
 
 type PatternCanvasProps = {
   /** The outline edge picked with the edit tool, shared with the Property Editor. */
@@ -126,6 +127,8 @@ export default function PatternCanvas(props: PatternCanvasProps) {
           {t.studio.exportMessages[message]}
         </p>
       )}
+      {(() => { const picked = pattern.pieces.find(({ id }) => id === selectedPiece); return <PieceSelectionBar frame={viewport?.parentElement ?? null} onPlace={props.layout.onPlace} isOff={Boolean(drawTool) || ["sewSegment", "sewFree", "internalLine"].includes(tool)}
+        piece={picked ? { id: picked.id, label: pieceLabel(picked, t.pattern.pieces), placement: props.layout.pieces[picked.id], canPlace: !props.flags?.[picked.id]?.locked } : null} />; })()}
       <CanvasLegend />
       <ZoomControls
         zoom={view.zoom}

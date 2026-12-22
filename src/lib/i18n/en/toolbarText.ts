@@ -1,6 +1,7 @@
 /** The toolbars across the top of the 3D and 2D windows, as in CLO. */
 export const toolbarText = {
   window3d: "3D garment",
+  activeTool: "Tool: {name}",
   window2d: "2D pattern",
   tools3d: "3D tools",
   tools2d: "2D tools",

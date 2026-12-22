@@ -2,6 +2,7 @@ import { useDictionary } from "@/lib/i18n/useDictionary";
 import type { DraftedPattern, PieceLayout } from "@/types/pattern";
 import { pieceFrameOf } from "../_features/pieceFrameOf";
 import type { PrintLayout } from "../_features/usePrintLayout";
+import DecorationMarks from "./DecorationMarks";
 import EmbroideryMarks from "./EmbroideryMarks";
 
 type PrintMarksLayerProps = { pattern: DraftedPattern; layout: PieceLayout; prints: PrintLayout };
@@ -48,6 +49,7 @@ export default function PrintMarksLayer({ pattern, layout, prints }: PrintMarksL
         );
       })}
       <EmbroideryMarks pattern={pattern} layout={layout} graphics={prints.look.spec.graphics ?? []} />
+      <DecorationMarks pattern={pattern} layout={layout} graphics={prints.look.spec.graphics ?? []} />
     </g>
   );
 }

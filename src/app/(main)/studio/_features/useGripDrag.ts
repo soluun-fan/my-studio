@@ -1,5 +1,7 @@
 "use client";
 
+import { isButtonLetGo } from "./isButtonLetGo";
+import { isEditingPress } from "./isEditingPress";
 import { useRef, useState } from "react";
 
 type Mover = (x: number, y: number) => void;
@@ -25,12 +27,16 @@ export function useGripDrag(begin: (x: number, y: number) => Mover, end: (isKept
     handlers: {
       onPointerDown: (event: React.PointerEvent<HTMLElement>) => {
         event.stopPropagation();
-        if (event.button !== 0 || mover.current) return;
+        if (!isEditingPress(event) || mover.current) return;
         event.currentTarget.setPointerCapture(event.pointerId);
         mover.current = begin(event.clientX, event.clientY);
         setIsHeld(true);
       },
-      onPointerMove: (event: React.PointerEvent<HTMLElement>) => { event.stopPropagation(); mover.current?.(event.clientX, event.clientY); },
+      onPointerMove: (event: React.PointerEvent<HTMLElement>) => {
+        event.stopPropagation();
+        if (mover.current && isButtonLetGo(event)) return finish(false);
+        mover.current?.(event.clientX, event.clientY);
+      },
       onPointerUp: (event: React.PointerEvent<HTMLElement>) => { event.stopPropagation(); finish(true); },
       onPointerCancel: () => finish(false),
       // A click here is not a click on empty floor, which lets go of what is picked.

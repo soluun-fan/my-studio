@@ -1,7 +1,8 @@
 import type { FabricPreset, FabricTextures } from "@/types/fabric";
 import { Line, Outlines } from "@react-three/drei";
 import type { ThreeEvent } from "@react-three/fiber";
-import { useEffect, useMemo, useState } from "react";
+import { useContext, useEffect, useMemo, useState } from "react";
+import { ClothLookContext } from "../_features/ClothLookContext";
 import { Color } from "three";
 import type { ClothPieceId } from "@/types/freePiece";
 import type { FitMap, FitReading, GarmentPart } from "@/types/garment3d";
@@ -12,10 +13,12 @@ import { useTightnessColors } from "../_features/useTightnessColors";
 import ClothMaterial from "./ClothMaterial";
 import PartPrintDecals from "./PartPrintDecals";
 import DeelKnots from "./DeelKnots";
+import PieceHighlight from "./PieceHighlight";
 import { usePartPrintShift } from "../_features/usePartPrintShift";
 import TightnessMaterial from "./TightnessMaterial";
 import { sashFoldsOf } from "../_features/sashFoldsOf";
-import SashKnot from "./SashKnot";
+import SashFinish from "./SashFinish";
+import DeelCuffFlap from "./DeelCuffFlap";
 import TrimEdgeDecal from "./TrimEdgeDecal";
 
 type GarmentPartMeshProps = {
@@ -45,6 +48,8 @@ const DRAG_TOLERANCE_PX = 5;
 export default function GarmentPartMesh({ part, fabric, textures, textureScale, fitMap, isSelected, onPick, onRead }: GarmentPartMeshProps) {
   const [isHovered, setIsHovered] = useState(false), printShift = usePartPrintShift(part.pieceId);
   const folds = useMemo(() => (part.pieceId === "sash" ? sashFoldsOf(part.geometry) : null), [part]);
+  // Wound plies only on a tied cloth sash, not a leather, corded or corset belt (D-77).
+  const plied = useContext(ClothLookContext)?.spec.style.beltKind ? null : folds;
   const shares = useMemo(() => (fitMap ? fitMapShares(part, fitMap) : part.tightness), [part, fitMap]);
   useTightnessColors(part.geometry, shares, fitMap !== null);
   const fabricHex = textures.hex;
@@ -75,15 +80,17 @@ export default function GarmentPartMesh({ part, fabric, textures, textureScale, 
   return (
     <group>
       <mesh geometry={part.geometry} onUpdate={(mesh) => mesh.updateMorphTargets()} castShadow receiveShadow userData={{ tape: "cloth", pieceId: part.pieceId }} onClick={pick} onPointerOver={hover(true)} onPointerOut={hover(false)}>
-        {fitMap ? <TightnessMaterial /> : <ClothMaterial fabric={fabric} textures={textures} textureScale={textureScale} isBand={part.finish === "band"} printShift={printShift} folds={folds} />}
+        {fitMap ? <TightnessMaterial /> : <ClothMaterial fabric={fabric} textures={textures} textureScale={textureScale} isBand={part.finish === "band"} printShift={printShift} folds={plied} />}
         {/* angle 0 shares the piece's own geometry. Thickness is along the surface normal
             (world space), so the shell lies behind the cloth's inside: a screen-space shell stays at the cloth's own depth
             and showed through the inside of the shirt (neck, sleeves, hem) as dark patches. */}
         {outline && <Outlines angle={0} thickness={outline.metres} color={outline.color} />}
       </mesh>
-      {!fitMap && folds && <SashKnot geometry={part.geometry} folds={folds} fabric={fabric} textures={textures} textureScale={textureScale} />}
-      {!fitMap && <PartPrintDecals geometry={part.geometry} pieceId={part.pieceId} finish={part.finish} />}
-      {!fitMap && part.pieceId === "deelOuterFront" && <DeelKnots geometry={part.geometry} />}
+      {!fitMap && folds && <SashFinish geometry={part.geometry} folds={folds} fabric={fabric} textures={textures} textureScale={textureScale} />}
+      {!fitMap && (isSelected || isHovered) && <PieceHighlight geometry={part.geometry} isSelected={isSelected} />}
+      {!fitMap && <PartPrintDecals geometry={part.geometry} pieceId={part.pieceId} finish={part.finish} partKey={part.key} />}
+      {!fitMap && part.pieceId === "deelOuterFront" && <DeelKnots geometry={part.geometry} isGlossy={fabric.weave === "satin" || fabric.weave === "silk"} />}
+      {!fitMap && part.pieceId === "deelSleeve" && <DeelCuffFlap geometry={part.geometry} fabric={fabric} textures={textures} textureScale={textureScale} />}
       {!fitMap && <TrimEdgeDecal geometry={part.geometry} pieceId={part.pieceId} />}
       <group userData={{ showWhen: "sewn" }}>
         {part.stitches.map((points, index) => (

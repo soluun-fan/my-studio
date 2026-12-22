@@ -16,7 +16,7 @@ export function withDescribedParts(spec: GarmentSpec, read: readonly ReadPart[])
   let next = spec;
   for (const { id, ...part } of made) {
     const before = next;
-    if (part.kind === "patch") next = withAddedPart(next, { ...part, source: "user" });
+    if (part.kind !== "edge") next = withAddedPart(next, { ...part, source: "user" });
     else {
       const on = part.on.startsWith("part-") ? given.get(part.on) : part.on;
       if (!on || (on === part.on && (next.addedParts ?? []).some((one) => one.on === on))) continue;

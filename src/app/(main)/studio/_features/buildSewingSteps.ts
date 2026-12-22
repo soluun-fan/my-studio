@@ -4,6 +4,7 @@ import { isCuffed } from "@/lib/pattern/isCuffed";
 import { sleeveStyleOf } from "@/lib/pattern/sleeveStyleOf";
 import { dressSewingSteps } from "./dressSewingSteps";
 import { jacketSewingSteps } from "./jacketSewingSteps";
+import { skirtSewingSteps } from "./skirtSewingSteps";
 import { partSewingSteps, type PartAnchors } from "./partSewingSteps";
 import type { Dictionary } from "@/types/i18n";
 import type { GarmentSpec, SewingStep, YardageEstimate } from "@/types/pattern";
@@ -18,13 +19,17 @@ export function buildSewingSteps(spec: GarmentSpec, text: Dictionary["sewing"], 
   if (kind === "dress") {
     const { topBand, neckband, waist, hem, armholes } = text.dressSteps;
     const { sleeveHemShort, sleeveHemLong } = text.steps;
-    return withParts(dressSewingSteps(spec, text.dressSteps, text.steps), { neckline: style.neckline === "offShoulder" ? topBand : neckband, armhole: armholes, waist, hem, sleeveHem: style.dressSleeve === "long" ? sleeveHemLong : sleeveHemShort });
+    return withParts(dressSewingSteps(spec, text.dressSteps, text.steps), { neckline: style.neckline === "offShoulder" ? topBand : neckband, armhole: armholes, waist, hem, sleeveHem: style.dressSleeve && style.dressSleeve !== "short" ? sleeveHemLong : sleeveHemShort });
   }
   // The deel's source has no sewing order (docs/drafting/deel.md §3): no steps rather than made-up ones.
-  if (kind === "deel") return [];
+  // Its ornaments (D-73) have steps of their own, ours, not the source's.
+  if (kind === "deel") return withParts([], {});
   if (kind === "jacket") return (style.jacketCut === "blazer" ? text.blazerSteps : jacketSewingSteps(style, text)).map(withSa);
   // The waistband's own step is the third or fourth; the hem's the last.
-  if (kind !== "tee") return withParts(text.kindSteps[kind], { waist: text.kindSteps[kind][kind === "skirt" ? 3 : 4], hem: text.kindSteps[kind].at(-1) });
+  if (kind !== "tee") {
+    const own = kind === "skirt" ? skirtSewingSteps(style, text) : text.kindSteps[kind];
+    return withParts(own, { waist: text.kindSteps[kind][kind === "skirt" ? 3 : 4], hem: own.at(-1) });
+  }
 
   const steps = text.steps, sleeve = sleeveStyleOf(spec);
   // A raglan has no shoulder seam: its sleeves go on first, and the neckline is finished over their tops.

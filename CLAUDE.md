@@ -130,9 +130,10 @@ The engine has automated tests in `tests/drape`, `tests/garment` and `tests/clot
   checked by `drapeRequestSchema`) and the live cloth alike. Edits belong to the preset they were made on (`useFabricTuning`).
   A piece can be cut from another fabric (`pieceFabrics`, CLO's fabric per pattern piece): `pieceFabricSlots` gives each particle
   a fabric (`DrapeMesh.fabrics`/`cloth`, read through `fabricAt`); with one fabric the solver is unchanged to the bit.
-  Not in the right column (owner, 2026-12-18): a fabric colour picker, adding a garment underneath (the 3D window's Underneath
-  picker does it) and a piece's simulation properties (shrinkage, pressure, elastic, glue, freeze/deactivate/solidify, layer).
-  Those saved in a design or project still drape.
+  Not in the right column (owner, 2026-12-18): a fabric colour picker and a piece's simulation properties (shrinkage, pressure,
+  elastic, glue, freeze/deactivate/solidify, layer). Those saved in a design or project still drape. Layers (owner, 2026-12-23,
+  D-83): the Object Browser's Garments list adds, orders, colours and takes off garments worn with the edited one; the 3D
+  Underneath picker puts trousers or a skirt into that same list; `?layers=jacket` opens a linked garment with layers.
   The 3D and 2D windows have CLO-style toolbars (`Garment3DToolbar`, `Pattern2DToolbar`; Space simulates, `useShortcuts`).
 - **Theming**: one pro-CAD palette for every page: colour tokens are CSS variables on `.uran.light` (bright) /
   `.uran` alone (dark graphite, the default since 2026-12-14; the choice is kept in browser storage, `useTheme`) in `src/app/globals.css` (`--app`, `--surface`/`-2`/`-3`, `--ink`, logo-pink `--accent` (dark plum `--accent-ink` text on it, deeper rose `--accent-strong` for pink text),

@@ -12,6 +12,7 @@ export function withShape(spec: GarmentSpec, target: ShapeTarget, key: ShapeKey,
   const value = Math.min(range.max, Math.max(range.min, Math.round(wanted * steps) / steps));
   if (value === range.value) return spec;
   if (target.kind !== "part") return { ...spec, measurements: { ...spec.measurements, [target.kind]: value } };
+  if (key === "count") return withPartChanged(spec, target.id, { count: value });
   if (key !== "full") return withPartChanged(spec, target.id, key === "long" ? { depth: value } : { width: value });
   const part = spec.addedParts?.find(({ id }) => id === target.id);
   return part?.kind === "edge" ? withPartChanged(spec, target.id, { [fullnessKey(part)]: value }) : spec;

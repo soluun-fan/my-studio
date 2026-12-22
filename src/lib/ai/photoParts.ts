@@ -1,5 +1,8 @@
 import type { PhotoPart } from "@/types/photoParts";
 import { CLOTH_PHOTO_PARTS } from "./clothPhotoParts";
+import { PRINT_PHOTO_PARTS } from "./printPhotoParts";
+import { TRIM_PHOTO_PARTS } from "./trimPhotoParts";
+import { LOWER_PHOTO_PARTS } from "./lowerPhotoParts";
 
 /**
  * What a garment photo is read for, part by part (E2). Each new element drafted by the studio adds its choice here with a
@@ -28,10 +31,10 @@ export const PHOTO_PARTS: PhotoPart[] = [
     { value: "boat", look: "wide and shallow, almost straight from shoulder to shoulder" },
     { value: "off_shoulder", look: "the top edge runs across the chest or upper arms with the shoulders bare" },
   ] },
-  { field: "skirtShape", about: "Dresses only.", otherwise: "straight", choices: [
-    { value: "straight", look: "one piece from shoulder to hem, no seam at the waist: shift, sheath, A-line" },
-    { value: "flared", look: "fitted top and a smooth skirt flaring out from a waist seam, no gathers" },
-    { value: "gathered", look: "fitted top and a full skirt gathered or tiered from a waist seam" },
+  { field: "skirtShape", about: "Dresses and skirts.", otherwise: "straight", choices: [
+    { value: "straight", look: "a dress in one piece from shoulder to hem, no seam at the waist: shift, sheath, A-line; a pencil, straight or A-line skirt" },
+    { value: "flared", look: "a fitted top and a smooth skirt flaring out from a waist seam, no gathers; a smooth skater or circle skirt" },
+    { value: "gathered", look: "a fitted top and a full skirt gathered or tiered from a waist seam; a skirt gathered at the waistband, a dirndl or tiered skirt" },
   ] },
   { field: "sleeve", about: "A tee's or jacket's sleeves, or a dress's when it has them (a sleeveless dress: answer \"short\" with source \"guessed\" and add \"sleeveless\" to details).", otherwise: "short", choices: [
     { value: "short", look: "upper arm" },
@@ -71,7 +74,8 @@ export const PHOTO_PARTS: PhotoPart[] = [
   ] },
   { field: "legShape", about: "Trousers only: the leg's line from the hip to the hem.", otherwise: "straight", choices: [
     { value: "straight", look: "about as wide at the hem as at the knee: chinos, straight jeans, joggers without cuffs" },
-    { value: "wide", look: "widening below the hip to a hem much wider than the knee: wide-leg, palazzo, flares" },
+    { value: "wide", look: "widening below the hip to a hem much wider than the knee: wide-leg, palazzo" },
+    { value: "flared", look: "close at the knee, then flaring out to a hem wider than the knee: flares, bootcut" },
     { value: "tapered", look: "narrowing to a close ankle: skinny jeans, slim chinos, cigarette trousers" },
   ] },
   { field: "bodyLength", about: "Tees only.", otherwise: "regular", choices: [
@@ -103,6 +107,7 @@ export const PHOTO_PARTS: PhotoPart[] = [
     { value: "plain", look: "the sleeve ends in the garment's own colour, at most a thin edging line" },
     { value: "contrast", look: "a band of another colour several centimetres deep at each sleeve end" },
   ] },
+  ...TRIM_PHOTO_PARTS,
   { field: "deelOpening", about: "Deels only: where the front flap ends, seen as the wearer.", otherwise: "right", choices: [
     { value: "right", look: "the outer front laps across to the wearer's right side and fastens under the right arm" },
     { value: "left", look: "the outer front laps across to the wearer's left side" },
@@ -117,14 +122,6 @@ export const PHOTO_PARTS: PhotoPart[] = [
     { value: "satin", look: "smooth with a strong glossy sheen, heavier liquid drape: also shiny brocade" },
   ] },
   ...CLOTH_PHOTO_PARTS,
-  { field: "print", about: "Only a pattern repeated over the whole cloth counts. A logo, graphic, badge or embroidered panel in one place, a border or trim along the edges, and the weave's own plain texture (tweed, bouclé, an even sheen) are all \"plain\". Figures (flowers, clouds, medallions) woven in the cloth's own colour and seen only where the sheen changes are \"brocade\", never a printed pattern.", choices: [
-    { value: "plain", look: "one colour" },
-    { value: "stripes", look: "bold stripes" },
-    { value: "pinstripe", look: "fine stripes" },
-    { value: "gingham", look: "small even checks" },
-    { value: "tartan", look: "plaid" },
-    { value: "dots", look: "dots" },
-    { value: "brocade", look: "tone-on-tone: a pattern woven into the cloth in the same or nearly the same colour as the ground, seen by its sheen rather than by a second colour: brocade, jacquard, damask, Mongolian торго with woven flowers, clouds, ölzii knots or round medallions. Very common on festive deels" },
-    { value: "meander", look: "any other all-over pattern in a clearly different second colour, printed florals included; never a figure in the ground's own colour" },
-  ] },
+  ...LOWER_PHOTO_PARTS,
+  ...PRINT_PHOTO_PARTS,
 ];

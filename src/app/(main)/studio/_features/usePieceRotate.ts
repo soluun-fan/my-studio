@@ -1,6 +1,8 @@
 "use client";
 
 import { useRef } from "react";
+import { isButtonLetGo } from "./isButtonLetGo";
+import { isEditingPress } from "./isEditingPress";
 import type { PiecePlacement, Point } from "@/types/pattern";
 
 /** With Shift held the piece turns in steps of this many degrees, as in CLO. */
@@ -25,12 +27,13 @@ export function usePieceRotate(placement: PiecePlacement | undefined, centre: Po
     onPointerDown: (event: React.PointerEvent<SVGGElement>) => {
       event.stopPropagation();
       const point = sheetPoint(event);
-      if (!point) return;
+      if (!point || !isEditingPress(event)) return;
       event.currentTarget.setPointerCapture(event.pointerId);
       start.current = { angle: angleAt(point, centre), from: placement ?? STILL };
     },
     onPointerMove: (event: React.PointerEvent<SVGGElement>) => {
       if (!event.currentTarget.hasPointerCapture(event.pointerId)) return;
+      if (isButtonLetGo(event)) return event.currentTarget.releasePointerCapture(event.pointerId);
       const point = sheetPoint(event);
       if (!point) return;
       const turned = start.current.from.rotation + angleAt(point, centre) - start.current.angle;

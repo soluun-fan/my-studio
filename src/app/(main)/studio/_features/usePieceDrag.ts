@@ -2,9 +2,10 @@
 
 import { useRef } from "react";
 import type { PiecePlacement } from "@/types/pattern";
+import { hasDragStarted } from "./hasDragStarted";
+import { isButtonLetGo } from "./isButtonLetGo";
+import { isEditingPress } from "./isEditingPress";
 
-/** The pointer must travel this far (px) before a press on a piece becomes a move, so a click still just selects it. */
-const DEAD_PX = 3;
 const STILL: PiecePlacement = { x: 0, y: 0, rotation: 0, flip: false };
 const snap = (value: number) => Math.round(value * 10) / 10;
 
@@ -16,16 +17,18 @@ export function usePieceDrag(placement: PiecePlacement | undefined, scale: numbe
   const start = useRef({ x: 0, y: 0, from: STILL, isMoving: false });
   return {
     onPointerDown: (event: React.PointerEvent<SVGGElement>) => {
-      if (event.button !== 0) return;
+      if (!isEditingPress(event)) return;
       event.currentTarget.setPointerCapture(event.pointerId);
       start.current = { x: event.clientX, y: event.clientY, from: placement ?? STILL, isMoving: false };
       onSelect(event.shiftKey);
     },
     onPointerMove: (event: React.PointerEvent<SVGGElement>) => {
       if (!event.currentTarget.hasPointerCapture(event.pointerId)) return;
+      if (isButtonLetGo(event)) return event.currentTarget.releasePointerCapture(event.pointerId);
       const { x, y, from } = start.current;
       const dx = event.clientX - x, dy = event.clientY - y;
-      if (!start.current.isMoving && Math.hypot(dx, dy) < DEAD_PX) return;
+      // A click only selects: the piece moves once the pointer has travelled a few pixels.
+      if (!start.current.isMoving && !hasDragStarted(dx, dy)) return;
       start.current.isMoving = true;
       onPlace({ ...from, x: snap(from.x + dx / scale), y: snap(from.y + dy / scale) });
     },

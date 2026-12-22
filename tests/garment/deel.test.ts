@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { DRAPE_SUBSTEP } from "@/lib/constants";
 import { DEEL_DEMO_INPUT } from "@/lib/deel/deelDemoInput";
+import { deelInputOf } from "@/lib/deel/deelInputOf";
+import { draftDeel } from "@/lib/deel/draftDeel";
 import { deelSpecOf } from "@/lib/deel/deelSpecOf";
 import { settleGarment } from "@/lib/garment/settleGarment";
 import { sewnGarmentOf } from "@/lib/garment/sewnGarmentOf";
@@ -59,6 +61,25 @@ describe.each(CASES)("deel in %s on %s", (fabric, _, mannequin) => {
     const where = { x: -0.08, y: 0.25 };
     const outer = particleAt("deelOuterFront", where), inner = particleAt("deelInnerFront", where);
     expect(p[outer * 3 + 2]).toBeGreaterThan(p[inner * 3 + 2]);
+  });
+
+  // D-85: the collar's knot button closes the neck at the centre front, and the outer front's edge lies over the inner front all
+  // along the энгэр, so the opening reads as an edge (DT11 p.112 Fig. 2.1.27 Б).
+  const draft = draftDeel(deelInputOf(spec));
+  const metres = ({ x, y }: Point, side = -1) => ({ x: (side * x) / 1000, y: y / 1000 });
+  const apart = (a: number, b: number) => Math.hypot(...[0, 1, 2].map((axis) => p[a * 3 + axis] - p[b * 3 + axis]));
+
+  it("closes its neck at the centre front: the collar's ends and both fronts' necks meet", () => {
+    const F = metres(draft.frontNeck.at(-1)!);
+    expect(apart(particleAt("deelOuterFront", F), particleAt("deelInnerFront", F))).toBeLessThan(0.01);
+    const top = metres(draft.collar.front.at(-1)!);
+    expect(apart(particleAt("deelCollar", top), particleAt("deelCollar", { x: -top.x, y: top.y }))).toBeLessThan(0.035);
+  });
+
+  it("laps the outer front over the inner front all along the энгэр", () => {
+    const inside = draft.enger.slice(2, -2).map((point) => ({ x: -point.x / 1000 + 0.01, y: point.y / 1000 }));
+    const over = inside.filter((at) => p[particleAt("deelOuterFront", at) * 3 + 2] > p[particleAt("deelInnerFront", at) * 3 + 2]);
+    expect(over.length / inside.length).toBeGreaterThanOrEqual(0.9);
   });
 
   it("has no seam where the cloth only folds: one ply over the shoulder, two in the side seam", () => {

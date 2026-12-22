@@ -15,7 +15,7 @@ import { cameraPosition } from "../_features/cameraPosition";
 import { handlesFirst } from "../_features/handlesFirst";
 import type { LiveClothLink } from "../_features/LiveClothLink";
 import { useFabricTextures } from "../_features/useFabricTextures"; import { ClothLookContext } from "../_features/ClothLookContext";
-import { usePieceTextures } from "../_features/usePieceTextures";
+import { usePieceTextures } from "../_features/usePieceTextures"; import { partDyesOf } from "@/lib/colourParts/partDyesOf";
 import { useViewerFrame } from "../_features/useViewerFrame";
 import CameraRig from "./CameraRig";
 import DepthShading from "./DepthShading";
@@ -67,7 +67,9 @@ export default function GarmentViewer(props: GarmentViewerProps) {
   const cloth = useFabricTextures(FABRIC_PRESETS[material].weave, dye, material);
   // Bands are knitted plain, in the cloth's colour.
   const rib = useFabricTextures("rib", { ...dye, print: "plain" });
-  const pieceTextures = usePieceTextures(props.pieceFabrics, { material, dye }, props.pieceColours, useContext(ClothLookContext)?.spec.prints?.pieces);
+  // A part not cut as a piece of its own (a deel's back, fronts and sleeves) shows the colour of the piece it is cut from.
+  const plannedDyes = useContext(ClothLookContext)?.spec.prints?.pieces, partDyes = useMemo(() => partDyesOf(plannedDyes), [plannedDyes]);
+  const pieceTextures = usePieceTextures(props.pieceFabrics, { material, dye }, props.pieceColours, partDyes);
   const shape = useShape(), pieceFlags = useShownFlags(props.pieceFlags, spec, Boolean(props.isShaping));
   const controls = useRef<ComponentRef<typeof OrbitControls>>(null);
   const centerY = (frame.topY + frame.bottomY) / 2;
@@ -99,7 +101,7 @@ export default function GarmentViewer(props: GarmentViewerProps) {
       <TapeTool tape={props.tape} />
       {props.arrange.isOn && body && <ArrangementPoints arrange={props.arrange} body={body} />}
       {!live && garment?.under && scene.under && <UnderGarmentModel parts={garment.under} {...underLook(scene.under.spec)} />}
-      {garment?.outfit?.map((parts, k) => scene.outfit?.[k] && <UnderGarmentModel key={k} parts={parts} fabric={scene.outfit[k].fabric} hex={outfitColour(scene.outfit[k].spec)} />)}
+      {garment?.outfit?.map((parts, k) => scene.outfit?.[k] && <UnderGarmentModel key={k} parts={parts} fabric={scene.outfit[k].fabric} hex={outfitColour(scene.outfit[k])} />)}
       <group position-y={floorY}>
         <StudioFloor />
         <ContactShadows position={[0, 0.001, 0]} opacity={0.55} scale={2.4} blur={2.6} far={1.8} />

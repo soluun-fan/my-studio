@@ -24,7 +24,7 @@ type PropertyEditorProps = {
   /** What is selected and its properties (A6), at the top of the Property Editor. */
   selection?: ReactNode;
   material: FabricId; dye: FabricDye; tuning?: FabricTuning;
-  /** The garment's colour and print changed (D-72); the selected piece's own, as a section (`PiecePrintSection`). */
+  /** The garment's colour and print changed (D-72); the parts' and the selected piece's own, as a section (`PartColoursPanel`). */
   onDye: (change: Partial<FabricDye>) => void; piecePrint?: ReactNode;
   onMaterial: (material: FabricId) => void; onProperty: (key: keyof FabricTuning, value: number) => void; onReset: () => void;
   /** The selected piece (drafted or drawn), the pieces cut from other fabrics and their colours (shown, not picked here). */
@@ -85,7 +85,7 @@ export default function PropertyEditor({ browser, selection, material, dye, onDy
         <div className="space-y-4">
           <div className="space-y-1">
             <p className="text-[11px] text-ink-3">{p.preset}</p>
-            <FabricLibrary value={material} dye={dye} onChange={onMaterial} />
+            <FabricLibrary value={material} dye={dye} onChange={onMaterial} hasNames />
           </div>
           <FabricDyeSection dye={dye} onDye={onDye} />
           <PrintLayoutSection />

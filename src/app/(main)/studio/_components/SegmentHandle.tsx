@@ -1,4 +1,5 @@
 import { useRef } from "react";
+import { useDictionary } from "@/lib/i18n/useDictionary";
 import { lengthIn } from "../_features/lengthIn";
 import { useStudioSettings } from "../_features/useStudioSettings";
 import type { OutlineSegmentAt } from "@/lib/pattern/outlineSegments";
@@ -41,7 +42,7 @@ function middleOf({ from, segment }: OutlineSegmentAt): Point {
  */
 export default function SegmentHandle({ piece, at, offsets, scale, label, isSelected, placement, onPointMove, onSelect, onAddPoint }: SegmentHandleProps) {
   const grabbed = useRef({ start: STILL, end: STILL });
-  const { units } = useStudioSettings();
+  const { units } = useStudioSettings(), unitNames = useDictionary().pattern.units;
   const { isDragging, handlers } = useSegmentDrag(scale, {
     onGrab: () => { grabbed.current = { start: offsets?.[at.start.name] ?? STILL, end: offsets?.[at.end.name] ?? STILL }; },
     onTravel: (travel) => {
@@ -74,7 +75,7 @@ export default function SegmentHandle({ piece, at, offsets, scale, label, isSele
         {isLit && (
           <text x={middle.x} y={middle.y - text * 0.8} textAnchor="middle" fontSize={text} fontWeight={600}
             style={{ fill: "var(--ink)", paintOrder: "stroke", stroke: "var(--surface)", pointerEvents: "none" }} strokeWidth={text * 0.3}>
-            {lengthIn(segmentLength(at.from, segment), units)}
+            {lengthIn(segmentLength(at.from, segment), units, 1, unitNames)}
           </text>
         )}
       </g>

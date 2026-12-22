@@ -9,7 +9,7 @@ import { garmentCrossings } from "./garmentCrossings";
 /**
  * Every garment of an outfit request draped as `drapeGarment` drapes it (under the edited one, a belt's own garment, the belt, those
  * worn over), innermost first, each with its crossings: `own`, through itself; `through`, its cloth through the cloth under it or
- * that through it (all crossings with the cloth under it, less its own and those already there).
+ * that through it (all crossings with the cloth under it, less its own and those already there); `points`, its finished cloth (x, y, z), `parts` the same by piece.
  */
 export function outfitLayersOf(request: DrapeRequest) {
   const split = dressedLastSplit(request.spec);
@@ -20,12 +20,13 @@ export function outfitLayersOf(request: DrapeRequest) {
   const wearer = outfitWearer({ ...request, outfit: [...under, ...over] });
   let worn: WornCloth | undefined, before = 0;
   return stack.map((garment, k) => {
-    const { state } = drapeOn({ ...garment, outfit: undefined, mannequin: wearer.mannequin }, wearer, worn);
+    const { parts, state } = drapeOn({ ...garment, outfit: undefined, mannequin: wearer.mannequin }, wearer, worn);
     const count = state.contact.own;
     const ownCrossings = garmentCrossings(state.positions.subarray(0, count * 3), state.grain.triangles);
     const all = garmentCrossings(state.positions, state.contact.triangles);
     worn = joinWornCloth(worn, `layer-${k}`, state.positions.subarray(0, count * 3), state.grain.triangles);
-    const layer = { own: ownCrossings, through: all - ownCrossings - before, isFinite: Array.from(state.positions).every(Number.isFinite) };
+    const points = state.positions.slice(0, count * 3);
+    const layer = { own: ownCrossings, through: all - ownCrossings - before, isFinite: points.every(Number.isFinite), points, parts };
     before = all; // every crossing now in the worn cloth
     return layer;
   });

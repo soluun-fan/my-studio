@@ -7,7 +7,8 @@ const BAND_CM = 8;
 
 /** What a generated part looks like, by where it is sewn and its numbers: its name when it was given none (`pattern.pieces` in the dictionaries). */
 export function partLookOf(part: AddedPart): PartLook {
-  if (part.kind === "patch") return "patch";
+  if (part.kind === "patch") return part.look ?? "patch";
+  if (part.kind !== "edge") return part.kind;
   if (part.look) return part.look;
   // A part round a sleeveless armhole is a sleeve: plain, a cap; fuller, a flutter (D-67).
   if (part.on === "armhole") return part.gather < PLAIN && part.flare < PLAIN ? "capSleeve" : "flutterSleeve";

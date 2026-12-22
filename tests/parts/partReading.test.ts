@@ -83,7 +83,7 @@ describe("parts read from a photo", () => {
     const at = { rung: "knee", share: 0.2 } as const, plain = measuredSpec(garment("dress", 95), at, null);
     expect(plain.measurements.length - measuredSpec(spec, at, null).measurements.length).toBeCloseTo(13, 6);
     const tiered = withReadParts(garment("skirt", 40), { parts: [read("tier", "hem", { depth: "deep", tiers: "four" })] });
-    expect(tiered.addedParts!.reduce((sum, { depth }) => sum + depth, 0)).toBeLessThan(40 * 0.62);
+    expect(tiered.addedParts!.reduce((sum, part) => sum + (part.kind === "edge" ? part.depth : 0), 0)).toBeLessThan(40 * 0.62);
   });
 });
 

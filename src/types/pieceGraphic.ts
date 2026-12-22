@@ -17,10 +17,16 @@ export type PieceGraphic = {
   angle: number;
   /** An embroidery mark of an хээ (D-72): drawn from its construction, its outline marked on the pattern for the embroiderer. */
   motif?: { khee: import("./prints").KheeId };
+  /** A decoration copied from a photo (D-82): what it is, so the pattern marks where it is sewn or placed. */
+  decoration?: { kind: import("./photoDecoration").DecorationKind };
+  /** On one of a pair of pieces (a sleeve, a jacket's front, a trouser leg), only the wearer's left or right one carries it; absent: both. */
+  side?: "left" | "right";
+  /** On a piece cut in one over the shoulder (the deel's body, D-84), the layer that carries it: its front or its back; absent: the front. */
+  face?: "front" | "back";
 };
 
 /** What a drag on the sheet can change. */
-export type PieceGraphicChange = Partial<Pick<PieceGraphic, "x" | "y" | "width" | "angle">>;
+export type PieceGraphicChange = Partial<Pick<PieceGraphic, "x" | "y" | "width" | "angle" | "face" | "side">>;
 
 /** The design's graphics and how the 2D sheet and the menu change them (each change one undo step). */
 export type GraphicStudio = {

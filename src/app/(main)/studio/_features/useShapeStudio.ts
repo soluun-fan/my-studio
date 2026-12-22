@@ -4,7 +4,7 @@ import { type Dispatch, type SetStateAction, useState } from "react";
 import { withPartChanged, type PartChange } from "@/lib/pattern/withPartChanged";
 import { withoutAddedPart } from "@/lib/pattern/withoutAddedPart";
 import { withDescribedParts } from "@/lib/parts/withDescribedParts";
-import type { AddedPartId, PartEdge } from "@/types/addedPart";
+import type { AddedPartId, PartPlace } from "@/types/addedPart";
 import type { TeePhotoReading } from "@/types/ai";
 import type { GarmentSpec } from "@/types/pattern";
 import type { PartRecipe, ShapeKey, ShapeTarget } from "@/types/shaping";
@@ -16,7 +16,7 @@ import { withRecipe } from "./withRecipe";
 import { withShape } from "./withShape";
 
 /** How much one press of Longer or Fuller does (cm, ratio): enough to see, small enough to stop where you like. */
-const PRESS = { long: 2, wide: 2, full: 0.2 } as const;
+const PRESS = { long: 2, wide: 2, full: 0.2, count: 1 } as const;
 
 type DescribedPart = NonNullable<TeePhotoReading["parts"]>[number];
 const sameShape = (a: GarmentSpec, b: GarmentSpec) => JSON.stringify([a.measurements, a.addedParts, a.pointMoves]) === JSON.stringify([b.measurements, b.addedParts, b.pointMoves]);
@@ -52,7 +52,7 @@ export function useShapeStudio(spec: GarmentSpec, setSpec: Dispatch<SetStateActi
     },
     press: (key: ShapeKey, way: 1 | -1) => {
       const range = target && shapeRange(spec, target, key);
-      if (range) setSpec((now) => withShape(now, target, key, range.value + way * PRESS[key]));
+      if (range) setSpec((now) => withShape(now, target, key, range.value + way * Math.min(PRESS[key], (range.max - range.min) / 5)));
     },
     setValue: (key: ShapeKey, value: number) => { if (target) setSpec((now) => withShape(now, target, key, value)); },
     changePart: (id: AddedPartId, change: PartChange) => setSpec((now) => withPartChanged(now, id, change)),
@@ -71,7 +71,7 @@ export function useShapeStudio(spec: GarmentSpec, setSpec: Dispatch<SetStateActi
       return (next.addedParts?.length ?? 0) - (spec.addedParts?.length ?? 0);
     },
     swap: (id: AddedPartId, recipe: PartRecipe, name: string) => setSpec((now) => withPartSwapped(now, id, recipe, name)),
-    move: (id: AddedPartId, to: PartEdge | "front" | "back") => setSpec((now) => withPartMoved(now, id, to)),
+    move: (id: AddedPartId, to: PartPlace) => setSpec((now) => withPartMoved(now, id, to)),
     remove: (id: AddedPartId) => setSpec((now) => withoutAddedPart(now, id)),
   };
 }

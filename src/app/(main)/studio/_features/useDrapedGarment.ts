@@ -19,8 +19,11 @@ import { fetchMannequin } from "./fetchMannequin";
 type Fitting = { spec: GarmentSpec; fabric: FabricId; tuning?: FabricTuning; pieceFabrics?: PieceFabrics; pieceContacts?: PieceContacts; mannequin: MannequinSettings; construction?: "ruffle"; under?: DrapeRequest["under"]; outfit?: DrapeRequest["outfit"]; quality?: SimulationQuality; trims?: DrapeRequest["trims"] };
 type Shown = Fitting & { body: MannequinMesh; garment: DrapedGarment | null };
 
-/** Wait (ms) for a dragged slider to rest before asking for a new drape. */
-const PAUSE = 180;
+/**
+ * Wait (ms) for edits to rest before asking for a new drape: a slider dragged, or several quick clicks (flip, turn, Longer), are one
+ * request, so the server is not asked for garments that are already out of date (it answered 429 to a few quick edits at 180 ms).
+ */
+const PAUSE = 600;
 
 /**
  * The garment draped by the server. `scene` is what to draw: the garment last finished together with the body it was draped

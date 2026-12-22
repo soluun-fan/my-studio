@@ -23,6 +23,7 @@ export const studioText = {
     wovenWarning: "Woven fabric does not stretch: sewn from this pattern, the head will not pass the neckline, nor the hips the waistband. The 3D shows the drape only. To sew it in a woven, add a zip or an opening.",
     names: fabricNames,
     descriptions: fabricDescriptions,
+    deelNot3d: "Dimmed cloths do not drape a deel in 3D yet; its pattern still prints.",
   },
   mannequin: {
     label: "Mannequin",
@@ -101,6 +102,7 @@ export const studioText = {
     svgError: "Could not create the SVG. Try again.",
     printOpened: "Print view opened. Choose “Save as PDF” at 100% scale.",
     printBlocked: "The browser blocked the new tab. Allow pop-ups and try again.",
+    dxfDone: "DXF saved at true size (mm), for CAD programs and cutting machines.",
   },
   presets: {
     "relaxed-crew-tee": {
