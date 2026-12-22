@@ -17,6 +17,8 @@ const CASES: [string, string, MannequinSettings, FabricId][] = [
   ["body", "satin", BODY, "satin"],
   ["body", "jersey", BODY, "jersey"],
   ["body", "denim", BODY, "denim"],
+  ["form", "brocade", FORM, "brocade"],
+  ["body", "brocade", BODY, "brocade"],
 ];
 
 describe.each(CASES)("a хантааз on the %s, in %s", (_, __, mannequin, fabric) => {

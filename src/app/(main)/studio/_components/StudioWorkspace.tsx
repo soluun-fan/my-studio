@@ -87,7 +87,7 @@ export default function StudioWorkspace({ initialSpec, initialLook, showPhoto, p
     looks: fabricLooks.looks, restoreLooks: fabricLooks.restoreLooks, mannequin, restoreMannequin, layout: pieceLayout.saved, restoreLayout: pieceLayout.restoreLayout, outfit: outfit.outfit, restoreOutfit: outfit.restore, pieceFlags: flags.flags, restoreFlags: flags.restore,
   }), project = useProjectFile(history, t.project);
   useWorkspaceCommands({ avatar: { mannequin, change: changeMannequin, reset: resetAvatar } });
-  const library = useLibraryLoader({ setKind: studio.setKind, applyPreset: studio.setSpec, changeMannequin, recent: project.recent, openRecent: project.openRecent });
+  const library = useLibraryLoader({ setKind: studio.setKind, applyPreset: studio.setSpec, wear: (on, dye) => { setMaterial(on); fabric.changeDye(dye); }, changeMannequin, recent: project.recent, openRecent: project.openRecent });
   const details = pieceDetails(studio.pattern, selection.selectedPiece), clothLook = useMemo(() => ({ spec: studio.spec, setSpec, pattern: studio.pattern, dye: { hex: fabric.dye.hex, print: fabric.dye.print, printHex: fabric.dye.printHex } }), [studio.spec, setSpec, studio.pattern, fabric.dye.hex, fabric.dye.print, fabric.dye.printHex]);
   const body = useBodyProfile();
   const piecePrint = <PiecePrintSection spec={studio.spec} setSpec={setSpec} piece={selection.selectedPiece} name={selection.selectedPiece ? pieceLabel(studio.pattern.pieces.find((piece) => piece.id === selection.selectedPiece) ?? { id: selection.selectedPiece }, t.pattern.pieces) : ""} garment={fabric.dye} />;

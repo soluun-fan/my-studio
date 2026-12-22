@@ -1,4 +1,5 @@
-import { Color, DoubleSide } from "three";
+import { Color, DoubleSide, Vector2 } from "three";
+import { IMAGE_FABRICS } from "@/lib/cloth/imageFabrics";
 import { SHEER_OPACITY } from "@/lib/cloth/sheerOpacity";
 import type { FabricPreset, FabricTextures } from "@/types/fabric";
 import { drawClothDetail } from "../_features/drawClothDetail";
@@ -26,12 +27,15 @@ export default function ClothMaterial({ fabric, textures: shared, isBand, textur
   const sheer = textures.fabric ? (SHEER_OPACITY[textures.fabric] ?? 1) : 1;
   const opacity = sheer;
   const isSeeThrough = opacity < 1 || textures.weave === "net" || textures.weave === "mesh";
+  // A fabric drawn from pictures (D-76) carries its own relief (normal map) and the run of its threads (anisotropy map).
+  const pictured = textures.normal && textures.fabric ? IMAGE_FABRICS[textures.fabric] : undefined;
+  const tint = textures.tint ? new Color(...textures.tint) : null;
   return (
     <meshPhysicalMaterial
-      // A new material when X-ray turns on or off: whether it is opaque is fixed in its shader.
-      key={textures.weave}
+      // A new material when X-ray turns on or off (whether it is opaque is fixed in its shader) or picture maps come or go.
+      key={pictured ? `${textures.weave}-pictured` : textures.weave}
       onBeforeCompile={(shader) => { drawClothDetail(shader); drawUnevenDye(shader, textures.weave); }}
-      color="#ffffff"
+      color={tint ?? "#ffffff"}
       roughness={fabric.roughness}
       metalness={0}
       sheen={fabric.sheen}
@@ -41,9 +45,13 @@ export default function ClothMaterial({ fabric, textures: shared, isBand, textur
       ior={MATTE_IOR + fabric.specular * GLOSS}
       map={textures.color}
       roughnessMap={textures.roughness}
+      // Kept for pictured fabrics too, at no strength: the seam and edge relief (`drawClothDetail`) perturbs the normal through it.
       bumpMap={textures.height}
+      normalMap={pictured ? textures.normal : null}
+      normalScale={pictured ? new Vector2(pictured.normalScale, pictured.normalScale) : undefined}
       anisotropy={fabric.anisotropy}
-      bumpScale={isBand ? 0.0003 : fabric.bump}
+      anisotropyMap={pictured ? textures.anisotropy : null}
+      bumpScale={isBand ? 0.0003 : pictured ? 0 : fabric.bump}
       side={DoubleSide}
       transparent={isSeeThrough}
       opacity={opacity}

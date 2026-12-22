@@ -5,10 +5,10 @@ import { useState } from "react";
 import { useDictionary } from "@/lib/i18n/useDictionary";
 import type { UndraftedDetail } from "@/types/ai";
 import type { GarmentSpec } from "@/types/pattern";
-import { applyGarmentKind } from "@/lib/pattern/applyGarmentKind";
 import { garmentKind } from "@/lib/pattern/garmentKind";
 import type { FabricId, FabricPrint } from "@/types/fabric";
 import { applyDraggedLength } from "../_features/applyDraggedLength";
+import { openAsVest } from "../_features/openAsVest";
 import { photoLeftOut } from "../_features/photoLeftOut";
 import { usePhotoParts } from "../_features/usePhotoParts";
 import { useShape } from "../_features/useShape";
@@ -78,7 +78,7 @@ export default function PhotoReference({ photo, details, look: { spec, fabric, p
           {review && <PhotoReviewList review={review} current={current} kind={garmentKind(spec)} onChoose={photoChoice(studio)} />}
           {/* A хантааз read as something else is one click away (D-75): the photo, colours and fabric stay. */}
           {garmentKind(spec) !== "vest" && (
-            <button type="button" onClick={() => studio.setSpec(applyGarmentKind(spec, "vest"))} className="mx-2.5 my-1.5 rounded-md border border-line px-2 py-1 text-[11px] font-medium text-accent-strong hover:bg-surface-2">
+            <button type="button" onClick={() => openAsVest(studio)} className="mx-2.5 my-1.5 rounded-md border border-line px-2 py-1 text-[11px] font-medium text-accent-strong hover:bg-surface-2">
               {dictionary.photo.openAsVest}
             </button>
           )}

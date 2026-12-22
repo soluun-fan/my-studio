@@ -44,4 +44,7 @@ export const LIBRARY_FABRIC_PRESETS: Record<LibraryFabric, FabricPreset> = {
   suede: { construction: "nonwoven", weave: "suede", gsm: 815, bendingLengthCm: 3.32, weftStiffness: 2400, warpStiffness: 3000, shearStiffness: 1792.9, weftLimit: 1.027, warpLimit: 1.012, damping: 10, roughness: 1, sheen: 0.9, sheenRoughness: 0.9, specular: 0.03, anisotropy: 0, bump: 0.0003 },
   // ≈ [18] PA/PU-coated plain weave 90 g/m² (polyurethane-coated cloth), EMT 1.1 / 1.1 %.
   fauxLeather: { construction: "nonwoven", weave: "leather", gsm: 90, bendingLengthCm: 5.15, weftStiffness: 1000, warpStiffness: 2000, shearStiffness: 1588.9, weftLimit: 1.004, warpLimit: 1.004, damping: 8, roughness: 0.5, sheen: 0.1, sheenRoughness: 0.5, specular: 0.5, anisotropy: 0, bump: 0.0006 },
+  // Ours (D-76), not measured: a silk jacquard brocade (the хантааз cloth). Satin's in-plane values at a jacquard's weight and a
+  // firmer bend; the look comes from its pictures (`IMAGE_FABRICS`): roughness and anisotropy scale their maps, no woven relief.
+  brocade: { construction: "woven", weave: "satin", gsm: 190, bendingLengthCm: 1.6, weftStiffness: 2500, warpStiffness: 4000, shearStiffness: 120, weftLimit: 1.02, warpLimit: 1.015, damping: 6, roughness: 1, sheen: 0.45, sheenRoughness: 0.45, specular: 0.6, anisotropy: 1, bump: 0 },
 };

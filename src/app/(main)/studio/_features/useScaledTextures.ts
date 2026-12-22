@@ -18,11 +18,14 @@ export function useScaledTextures(textures: FabricTextures, scale: number, shift
       const one = texture.clone();
       one.repeat.copy(texture.repeat).divideScalar(scale);
       // The texture's rows run up the cloth (it is flipped on upload), so a print moved down the piece moves the other way in t.
-      one.offset.set(dx / tile, -dy / tile);
+      // A picture's tile is not square (D-76): its own repeat (tiles per metre) gives the shift.
+      if (textures.normal) one.offset.set((dx * one.repeat.x) / 1000, (-dy * one.repeat.y) / 1000);
+      else one.offset.set(dx / tile, -dy / tile);
       return one;
     };
-    return { ...textures, color: copy(textures.color), height: copy(textures.height), roughness: copy(textures.roughness) };
+    const pictured = textures.normal && textures.anisotropy ? { normal: copy(textures.normal), anisotropy: copy(textures.anisotropy) } : {};
+    return { ...textures, color: copy(textures.color), height: copy(textures.height), roughness: copy(textures.roughness), ...pictured };
   }, [textures, scale, dx, dy]);
-  useEffect(() => () => { scaled?.color.dispose(); scaled?.height.dispose(); scaled?.roughness.dispose(); }, [scaled]);
+  useEffect(() => () => { scaled?.color.dispose(); scaled?.height.dispose(); scaled?.roughness.dispose(); scaled?.normal?.dispose(); scaled?.anisotropy?.dispose(); }, [scaled]);
   return scaled ?? textures;
 }

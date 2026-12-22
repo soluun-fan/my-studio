@@ -1,3 +1,4 @@
+import { lookForKind } from "@/lib/cloth/lookForKind";
 import { readingToLook } from "@/lib/cloth/readingToLook";
 import { DEFAULT_SPEC } from "@/lib/constants";
 import { currentPhotoRun } from "@/lib/journey/currentPhotoRun";
@@ -76,10 +77,10 @@ async function readPicture(picture: Blob, signal: AbortSignal): Promise<PhotoToS
   const guides = found && scan && measures ? photoGuides(found, hemY, measures.sleeveAt) : null;
   if (signal.aborted) return { ok: false, code: "cancelled" };
   // The server read the photo twice: a choice the two readings disagree on is asked in the studio, not guessed (`splitReview`).
-  const look = readingToLook(reading, colours), other = second && { ...second, garment: reading.garment };
-  const split = other && { spec: readingToSpec({ ...other, garment: kind }, DEFAULT_SPEC), look: readingToLook(other, colours) };
+  const look = lookForKind(kind, readingToLook(reading, colours)), other = second && { ...second, garment: reading.garment };
+  const split = other && { spec: readingToSpec({ ...other, garment: kind }, DEFAULT_SPEC), look: lookForKind(kind, readingToLook(other, colours)) };
   keepStudioReview({ ...splitReview(photoReview({ ...reading, garment: kind }, kind, measures, guides), { spec, look }, split), ...readPartsReview(reading.parts ?? [], spec.addedParts ?? []) });
   const href = studioSpecHref(spec, look, isKept, undraftedDetailsOf(kind, kind === "deel" && reading.deelSleeveEnd.value === "hoof_cuff" ? [...reading.details, "cuffs"] : reading.details, detailsOfParts(spec.addedParts)), measures);
   if (reading.garment !== "other") return { ok: true, href, isDrafted: true };
-  return { ok: true, href, isDrafted: false, vestHref: studioSpecHref(readingToSpec({ ...reading, garment: "vest" }, DEFAULT_SPEC), look, isKept, []) };
+  return { ok: true, href, isDrafted: false, vestHref: studioSpecHref(readingToSpec({ ...reading, garment: "vest" }, DEFAULT_SPEC), lookForKind("vest", look), isKept, []) };
 }
