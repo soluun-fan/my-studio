@@ -5,7 +5,7 @@ import type { ClothPieceId } from "./freePiece";
 export type PieceDye = { hex?: string; print?: FabricPrint; printHex?: string };
 
 /** The traditional Mongolian ornaments a print, a border or a placed motif can be made of (D-72). */
-export type KheeId = "olzii" | "khas" | "alkhan" | "oroolt" | "tumenNaslan";
+export type KheeId = "olzii" | "khas" | "alkhan" | "oroolt" | "tumenNaslan" | "roundel";
 
 /** Where a single placed motif sits: on the centre line of the back or of the front. */
 export type MotifPlace = "centreBack" | "centreFront";
@@ -22,7 +22,19 @@ export type PrintPlan = {
   isOneWay?: boolean;
   border?: { khee: KheeId; depthCm: number; hex?: string };
   motif?: { khee: KheeId; at: MotifPlace; widthCm: number; hex?: string };
+  /** The same хээ as a band round each sleeve end, `depthCm` deep (a photo's embroidered sleeve bands). */
+  sleeveBands?: { khee: KheeId; depthCm: number; hex?: string };
+  /** A tile cut from the garment in the photo, repeated as the cloth's print when the print is "photo": a small JPEG data URL, `widthCm` square on the cloth. */
+  photoTile?: { src: string; widthCm: number };
+  /** A badge, logo or graphic cut from the photo and placed on the chest or back: a small data URL, `widthCm` wide. */
+  badge?: { src: string; at: BadgePlace; widthCm: number };
 };
+
+/** Where a badge cut from a photo sits: on the wearer's left chest, the centre front or the centre back. */
+export type BadgePlace = "leftChest" | "centreFront" | "centreBack";
+
+/** What a photo reader names as placed on the garment, not repeated over the cloth (D-79). */
+export type PlacedMotif = "none" | "chest_roundel" | "back_roundel" | "hem_border" | "sleeve_bands" | "badge";
 
 /** How a print repeats (mm along the cloth's width `u` and length `v`; 0: it does not repeat that way), where a mirror line can sit on it (upright, `mirrorU`, and across, `mirrorV`), and whether it has an up and a down. */
 export type PrintRepeat = { u: number; v: number; mirrorU: number; mirrorV: number; isOneWay: boolean };
@@ -38,3 +50,9 @@ export type ClothLook = {
   spec: import("./pattern").GarmentSpec; pattern: import("./pattern").DraftedPattern; dye: import("./fabric").FabricDye;
   setSpec: import("react").Dispatch<import("react").SetStateAction<import("./pattern").GarmentSpec>>;
 };
+
+/** What was cut from a photo for the studio (D-79): a tile of the garment's cloth to repeat as its print, and a badge or graphic placed on it. */
+export type PhotoCrops = { tile?: { src: string; widthCm: number }; badge?: { src: string; at: BadgePlace; widthCm: number } };
+
+/** A square on a photo (its pixels): its top-left corner and side. */
+export type PhotoSquare = { x: number; y: number; side: number };

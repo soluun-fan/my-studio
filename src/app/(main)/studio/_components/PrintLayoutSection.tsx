@@ -7,7 +7,7 @@ import { ClothLookContext } from "../_features/ClothLookContext";
 import { usePrintPlan } from "../_features/usePrintPlan";
 import PrintLayoutField from "./PrintLayoutField";
 
-const KHEE: KheeId[] = ["olzii", "khas", "alkhan", "oroolt", "tumenNaslan"];
+const KHEE: KheeId[] = ["olzii", "khas", "alkhan", "oroolt", "tumenNaslan", "roundel"];
 const select = "w-full rounded-md border border-line-strong bg-surface-2 px-2 py-1.5 text-[13px] text-ink outline-none focus-visible:ring-2 focus-visible:ring-accent";
 
 /** How the print is laid on the pattern (D-72): matched at the seams, one way, a border of хээ along the hem, one placed motif. */

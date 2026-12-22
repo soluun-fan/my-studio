@@ -5,7 +5,9 @@ import { styleSchema } from "@/lib/pattern/styleSchema";
 import { withSashLook } from "@/lib/pattern/withSashLook";
 import { withTrimDyes } from "@/lib/pattern/withTrimDyes";
 import { KIND_MEASUREMENT_FIELDS } from "@/lib/pattern/kindMeasurementFields";
+import { printPlanSchema } from "@/lib/prints/printPlanSchema";
 import type { GarmentSpec, MeasurementKey } from "@/types/pattern";
+import type { PrintPlan } from "@/types/prints";
 
 const colour = z.string().regex(/^#[0-9a-f]{6}$/i).transform((hex) => hex.toLowerCase());
 const specParamsSchema = z.object({
@@ -35,7 +37,21 @@ const specParamsSchema = z.object({
   sleeve: z.coerce.number(),
   length: z.coerce.number(),
   parts: z.string().max(4000).optional(),
+  ornaments: z.string().max(600).optional(),
 });
+
+/** An ornament placed on the garment in a link (`&ornaments=`, D-79: a roundel, a hem border, sleeve bands); none when it does not read. */
+function ornamentsOf(text: string | undefined): Pick<GarmentSpec, "prints"> {
+  try {
+    const parsed = printPlanSchema.safeParse(JSON.parse(text ?? "{}"));
+    if (!parsed.success) return {};
+    const { motif, border, sleeveBands } = parsed.data;
+    const plan: PrintPlan = { ...(motif && { motif }), ...(border && { border }), ...(sleeveBands && { sleeveBands }) };
+    return Object.keys(plan).length ? { prints: plan } : {};
+  } catch {
+    return {};
+  }
+}
 
 /** The generated parts in a link (`&parts=`, JSON); none when they do not read, so the garment still opens. */
 function partsOf(text: string | undefined): Pick<GarmentSpec, "addedParts"> {
@@ -55,7 +71,7 @@ function partsOf(text: string | undefined): Pick<GarmentSpec, "addedParts"> {
 export function readSpecParams(params: Record<string, string | string[] | undefined>): GarmentSpec | undefined {
   const parsed = specParamsSchema.safeParse(params);
   if (!parsed.success) return undefined;
-  const { garment, fit, neckline, skirt, sash, dressSleeve, deelCuff, knots, trimWidth, belt, beltPrint, beltAccent, beltHex, trimHex, cuffHex, sleeveStyle, collar, closure, hem, slits, pocket, cuffs, leg, sleeve, length, parts } = parsed.data;
+  const { garment, fit, neckline, skirt, sash, dressSleeve, deelCuff, knots, trimWidth, belt, beltPrint, beltAccent, beltHex, trimHex, cuffHex, sleeveStyle, collar, closure, hem, slits, pocket, cuffs, leg, sleeve, length, parts, ornaments } = parsed.data;
   const isInRange = (key: MeasurementKey, value: number) => {
     const field = KIND_MEASUREMENT_FIELDS[garment].find((candidate) => candidate.key === key);
     return !field || (value >= field.min && value <= field.max);
@@ -84,6 +100,7 @@ export function readSpecParams(params: Record<string, string | string[] | undefi
     },
     measurements: { ...DEFAULT_SPEC.measurements, sleeve: hasSleeve ? sleeve : DEFAULT_SPEC.measurements.sleeve, length },
     ...partsOf(parts),
+    ...ornamentsOf(ornaments),
   };
   // The sash, a deel's edgings and its cuffs in the colours a photo showed (`&beltHex=&trimHex=&cuffHex=`).
   const dyed = beltHex || trimHex || cuffHex ? withTrimDyes(spec, { ...(spec.style.hasSash && beltHex && { beltHex }), ...(trimHex && { trimHex }), ...(cuffHex && { cuffHex }) }) : spec;

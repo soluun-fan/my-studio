@@ -20,7 +20,7 @@ export function usePrintLayout() {
     const { pattern, spec, dye } = look, plan = spec.prints;
     const offsets = printOffsets(pattern, dye.print, plan);
     const anchors = Object.fromEntries(pattern.pieces.map((piece) => [piece.id, pieceAnchors(piece)]));
-    const hems = plan?.border ? Object.fromEntries(pattern.pieces.flatMap((piece) => { const hem = hemLevel(piece); return hem ? [[piece.id, hem]] : []; })) : {};
+    const hems = plan?.border || plan?.sleeveBands ? Object.fromEntries(pattern.pieces.flatMap((piece) => { const hem = hemLevel(piece); return hem ? [[piece.id, hem]] : []; })) : {};
     const isOneWay = plan?.isOneWay ?? PRINT_REPEATS[dye.print].isOneWay;
     return { look, plan, offsets, anchors, hems, motif: motifPlacement(pattern, plan), isOneWay: dye.print !== "plain" && isOneWay };
   }, [look]);

@@ -31,10 +31,12 @@ export function photoReview(reading: TeePhotoReading, kind: GarmentKind, measure
   const trims: PhotoReviewItem[] = kind === "deel" ? [seen("trim", reading.trimColour), ...(reading.trimColour.value === "contrast" ? [seen("trimWidth", reading.trimWidth ?? UNREAD)] : []), seen("buttons", reading.knotButtons), seen("cuff", reading.cuff)] : [];
   // What is worn at the waist and the sash's own surface (D-77), wherever the belt is asked.
   const beltLook: PhotoReviewItem[] = belt.length ? [seen("beltKind", reading.beltKind ?? UNREAD), seen("sashPattern", reading.sashPattern ?? UNREAD)] : [];
+  // One ornament placed on it (D-79), when the reader said: a roundel, a border, sleeve bands or a badge.
+  const motif: PhotoReviewItem[] = reading.placedMotif ? [seen("motif", reading.placedMotif)] : [];
   const length: PhotoReviewItem = measures?.hem ? { field: "length", ...MEASURED } : seen("length", reading.lengthClass, "estimated");
   const fit: PhotoReviewItem = measures?.fit ? { field: "fit", ...MEASURED } : seen("fit", reading.fit);
   return {
-    items: [fit, ...neckline, ...skirt, ...belt, ...beltLook, ...sleeve, length, seen("fabric", reading.fabric), seen("print", reading.print), ...trims],
+    items: [fit, ...neckline, ...skirt, ...belt, ...beltLook, ...sleeve, length, seen("fabric", reading.fabric), seen("print", reading.print), ...motif, ...trims],
     quality: measures?.quality ?? null,
     isPersonFound: measures !== null,
     ...(guides ? { guides: hasSleeve && kind !== "dress" ? guides : { ...guides, sleeveAt: null } } : {}),

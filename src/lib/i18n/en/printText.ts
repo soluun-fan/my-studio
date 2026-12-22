@@ -7,9 +7,10 @@ export const printText = {
   printColour: "Print colour",
   names: {
     plain: "Plain", stripes: "Stripes", pinstripe: "Pinstripe", gingham: "Gingham", tartan: "Tartan", brocade: "Brocade (торго)", dots: "Dots",
+    floral: "Florals", paisley: "Paisley", roundel: "Roundels", cloud: "Cloud scrolls", photo: "From the photo",
     meander: "Alkhan khee", olzii: "Ölzii knot", khas: "Khas", oroolt: "Oroolt cord", tumenNaslan: "Tümen naslan",
   },
-  khee: { olzii: "Ölzii knot", khas: "Khas", alkhan: "Alkhan khee", oroolt: "Oroolt cord", tumenNaslan: "Tümen naslan" },
+  khee: { olzii: "Ölzii knot", khas: "Khas", alkhan: "Alkhan khee", oroolt: "Oroolt cord", tumenNaslan: "Tümen naslan", roundel: "Roundel" },
   kheeGroup: "Mongolian khee",
   hint: "Colour and print show on the 2D pieces and the 3D garment; they never change how the cloth hangs.",
   piece: "This piece's colour and print",

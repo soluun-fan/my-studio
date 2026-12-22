@@ -17,10 +17,13 @@ const tidy = (plan: PrintPlan): PrintPlan | undefined => {
  * and the plan's other choices. Each change is one undo step and is saved with the design; none of it is draped.
  */
 export function usePrintPlan(setSpec: Dispatch<SetStateAction<GarmentSpec>>) {
-  const setPieceDye = (piece: ClothPieceId, change: Partial<FabricDye> | null) => setSpec((current) => {
+  // Several pieces at once (a part cut from more than one, as a deel's four edging strips) change in one step.
+  const setPieceDye = (piece: ClothPieceId | readonly ClothPieceId[], change: Partial<FabricDye> | null) => setSpec((current) => {
     const pieces = { ...current.prints?.pieces };
-    if (change) pieces[piece] = { ...pieces[piece], ...change };
-    else delete pieces[piece];
+    for (const id of typeof piece === "string" ? [piece] : piece) {
+      if (change) pieces[id] = { ...pieces[id], ...change };
+      else delete pieces[id];
+    }
     return { ...current, prints: tidy({ ...current.prints, pieces }) };
   });
   const change = (next: Partial<PrintPlan>) => setSpec((current) => ({ ...current, prints: tidy({ ...current.prints, ...next }) }));
