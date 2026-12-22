@@ -70,11 +70,11 @@ export type PieceDraft = {
   dimensions: Dimension[];
   /** Set by outline edits: each corner's name (drafted, or `<segment key>+<n>` added) and each segment's part key. */
   pointNames?: string[]; partKeys?: string[];
-  /** A piece drawn by hand carries the name the user gave it (drafted pieces are named by `id`). */
-  name?: string;
+  /** A piece drawn by hand carries the name the user gave it (drafted pieces are named by `id`). */ name?: string;
   /** A generated part (`addedParts`): how it is cut, and what it looks like (its name when it was given none). */ part?: import("./addedPart").PartShape; look?: import("./addedPart").PartLook;
   /** Allowances (cm) the drafting book sets per edge name (a blazer's 4 cm hem, D-68), over the garment's seam and hem allowance; edges set by hand still win. */ bookAllowances?: Record<string, number>;
   /** How many are cut, when `cut` ("single") does not say: a ruffle's panels, a sleeve flounce's two rings. */ copies?: number;
+  /** Hem allowance (cm) the draft states when its outline marks no hem (the deel's body, DEEL_PATTERN_SETTINGS); printed on the piece only. */ hemAllowance?: number;
 };
 export type Bounds = { minX: number; minY: number; maxX: number; maxY: number };
 

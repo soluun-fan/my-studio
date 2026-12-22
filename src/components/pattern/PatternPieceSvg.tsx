@@ -1,3 +1,4 @@
+import { allowanceLabelOf } from "@/lib/pattern/allowanceLabelOf";
 import { cutLabelOf } from "@/lib/pattern/cutLabelOf";
 import { pieceLabel } from "@/lib/pattern/pieceLabel";
 import { fillTemplate } from "@/lib/i18n/fillTemplate";
@@ -71,7 +72,7 @@ export default function PatternPieceSvg({ piece, showDimensions, labels, isSelec
           {cutLabelOf(piece, labels.cut)}
         </text>
         <text x={labelAt.x} y={labelAt.y + 2.6} fontSize={0.7} opacity={0.75}>
-          {fillTemplate(labels.allowance, { sa: piece.allowance })}
+          {allowanceLabelOf(piece, labels)}
         </text>
       </g>
 
