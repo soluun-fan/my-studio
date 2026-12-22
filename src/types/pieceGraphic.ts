@@ -26,7 +26,7 @@ export type PieceGraphic = {
 };
 
 /** What a drag on the sheet can change. */
-export type PieceGraphicChange = Partial<Pick<PieceGraphic, "x" | "y" | "width" | "angle">>;
+export type PieceGraphicChange = Partial<Pick<PieceGraphic, "x" | "y" | "width" | "angle" | "face" | "side">>;
 
 /** The design's graphics and how the 2D sheet and the menu change them (each change one undo step). */
 export type GraphicStudio = {

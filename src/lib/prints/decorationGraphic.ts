@@ -3,6 +3,7 @@ import type { PhotoDecoration } from "@/types/photoDecoration";
 import type { DraftedPattern } from "@/types/pattern";
 import type { PieceGraphic } from "@/types/pieceGraphic";
 import { decorationPiece } from "./decorationPiece";
+import { deelDecorationGraphic } from "./deelDecorationGraphic";
 import { pieceAnchors } from "./pieceAnchors";
 
 const clamp = (value: number, low: number, high: number) => (low > high ? (low + high) / 2 : Math.min(high, Math.max(low, value)));
@@ -13,9 +14,10 @@ const clamp = (value: number, low: number, high: number) => (low > high ? (low +
  * pair, a jacket's front or a trouser leg, carries it on the wearer's side only, `side`); down as the same share of the piece from its
  * top to its hem; on a sleeve as far down from the cap as down the arm, on its front half. Its width as seen, no wider than the piece.
  */
-export function decorationGraphic(pattern: DraftedPattern, { kind, spot, src }: PhotoDecoration, name: string): Omit<PieceGraphic, "id"> | null {
-  const piece = decorationPiece(pattern, spot.region);
+export function decorationGraphic(pattern: DraftedPattern, decoration: PhotoDecoration, name: string): Omit<PieceGraphic, "id"> | null {
+  const { kind, spot, src } = decoration, piece = decorationPiece(pattern, spot.region);
   if (!piece) return null;
+  if (piece.id === "deelBody") return deelDecorationGraphic(piece, decoration, name);
   const { minX, maxX, minY, maxY } = piece.bounds, middle = (minX + maxX) / 2;
   const width = clamp(spot.widthCm, GRAPHIC.smallestCm, Math.max(GRAPHIC.smallestCm, (maxX - minX) * 0.9)), height = width * spot.aspect;
   const base = { piece: piece.id, name, src, width, aspect: spot.aspect, angle: 0, decoration: { kind } };

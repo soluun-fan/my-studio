@@ -6,6 +6,8 @@ import { designGarment } from "@/lib/garment/designGarment";
 import { panelUv } from "@/lib/garment/panelUv";
 import { wearerOf } from "@/lib/garment/wearerOf";
 import { deelPartGraphic } from "@/lib/graphics/deelPartGraphic";
+import { graphicsSchema } from "@/lib/graphics/graphicsSchema";
+import { decorationGraphic } from "@/lib/prints/decorationGraphic";
 import { buildMannequin } from "@/lib/mannequin/buildMannequin";
 import { applyGarmentKind } from "@/lib/pattern/applyGarmentKind";
 import { draftPattern } from "@/lib/pattern/draftPattern";
@@ -81,5 +83,25 @@ describe("graphics on the deel's cut-in-one body, on its 3D parts (D-83)", () =>
     };
     expect(reach("deelSleeveOuter", (u) => u * 100)).toBeCloseTo(Math.max(...net.map(({ x }) => x)), 0);
     expect(reach("deelBack", (_, v) => -v * 100)).toBeCloseTo(Math.max(...net.map(({ y }) => y)), 0);
+  });
+
+  it("a decoration seen on a deel in a photo is placed on its body at the spot, and lands there on the 3D deel; saved as placed", () => {
+    const spot = { region: "front" as const, side: "right" as const, acrossCm: -9, downShare: 0.3, downCm: 0, widthCm: 8, aspect: 1 };
+    const chest = decorationGraphic(pattern, { kind: "applique", spot, src: "" }, "A")!;
+    expect(chest).toMatchObject({ piece: "deelBody", face: "front", side: "right", x: 9, width: 8 });
+    expect(chest.y).toBeCloseTo(0.3 * Math.max(...[body.start, ...body.outline.map(({ to }) => to)].map(({ y }) => y)), 5);
+    const at = landing({ ...chest, id: "graphic-1" }, "deelOuterFront")!;
+    expect(at[0]).toBeLessThan(-0.03);
+    expect(at[2]).toBeGreaterThan(0.05);
+    const back = decorationGraphic(pattern, { kind: "embroidery", spot: { ...spot, region: "back", side: "left", acrossCm: 0, downShare: 0.25, widthCm: 20 }, src: "" }, "B")!;
+    expect(back).toMatchObject({ face: "back", x: 0 });
+    expect(landing({ ...back, id: "graphic-2" }, "deelBack")![2]).toBeLessThan(0);
+    const cuff = decorationGraphic(pattern, { kind: "embroidery", spot: { ...spot, region: "sleeve", side: "left", downCm: 200 }, src: "" }, "C")!;
+    expect(landing({ ...cuff, id: "graphic-3" }, "deelSleeveOuter")![0]).toBeGreaterThan(0.15);
+    // Far across: kept inside the cloth at that height.
+    const wide = decorationGraphic(pattern, { kind: "badge", spot: { ...spot, acrossCm: 80, downShare: 0.4 }, src: "" }, "D")!;
+    expect(landing({ ...wide, id: "graphic-4" }, "deelOuterFront") ?? landing({ ...wide, id: "graphic-4" }, "deelInnerFront")).not.toBeNull();
+    const saved = graphicsSchema.parse([{ ...chest, id: "graphic-1", src: `data:image/png;base64,${"A".repeat(40)}` }]);
+    expect(saved[0]).toMatchObject({ face: "front", side: "right" });
   });
 });

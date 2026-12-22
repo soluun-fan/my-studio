@@ -47,10 +47,10 @@ describe("decorations from a photo, placed on the pattern pieces (D-82)", () => 
     expect(right.x).toBeCloseTo(front.bounds.minX + 9, 5);
   });
 
-  it("a skirt's goes on its front; a sleeveless dress has no sleeve for one; a deel takes none yet", () => {
+  it("a skirt's goes on its front; a sleeveless dress has no sleeve for one; a deel takes it on its body", () => {
     expect(decorationGraphic(patternOf("skirt"), decoration(chest(1)), "A")?.piece).toBe("skirtFront");
     expect(decorationGraphic(patternOf("dress"), decoration(sleeve), "A")).toBeNull();
-    expect(decorationGraphic(patternOf("deel"), decoration(chest(1)), "A")).toBeNull();
+    expect(decorationGraphic(patternOf("deel"), decoration(chest(1)), "A")?.piece).toBe("deelBody");
   });
 
   it("joins the design's graphics with fresh ids, never twice, at most six, and is kept by the saved design's check", () => {
@@ -64,7 +64,6 @@ describe("decorations from a photo, placed on the pattern pieces (D-82)", () => 
     const saved = graphicsSchema.parse(JSON.parse(JSON.stringify(once.graphics)));
     expect(saved[1].side).toBe("left");
     expect(saved[0].decoration).toEqual({ kind: "applique" });
-    expect(withPhotoDecorations(applyGarmentKind(DEFAULT_SPEC, "deel"), patternOf("deel"), [decoration(chest(1))], String).graphics).toBeUndefined();
   });
 
   it("a bow on the front is made for real, a tied bow at the spot in the colour seen, once; on a jacket it stays a picture", () => {
