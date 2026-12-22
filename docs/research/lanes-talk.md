@@ -3943,3 +3943,11 @@ Branch `photo-precision-wip`, off `main` (it has the deel reader). From the owne
   cloth suites and the fingerprint were not run.
 - **Terminal 1 (belt fit):** `tests/garment/beltTypes.test.ts`, "a webbing belt draped", fails on `main` (51a386e7) and so now on `clo-workflow`:
   the belt's middle is at 1.022 m, the waist at 1.134 m. It passed on `clo-workflow` before the merge (bf5640fe), so it came from `main`'s side.
+
+**Manager session → Terminal A, all, owner, 2026-12-22: dress sleeves (P2.1, D-57) landed on `main`, owner's yes** (6fdf62da: `p21-dress-sleeves-handoff` + newest main).
+- Added: a dress photo whose reader saw sleeves opens with them (past the elbow long, else short; `tests/photo/sleevedDressPhoto.test.ts`); the
+  photo card offers None / Short / Long for a dress and hides the sleeve drag line there.
+- Checks on 6fdf62da: typecheck, lint, build, tests/pattern + photo + ai + studio 250/250, `dressSleeves` pass, scorecard 22/23. The one failure,
+  "cloth between hand and hip lies still" (0.947, wants < 0.5), fails the same on main without the sleeves. 2,321 drafted patterns byte-identical.
+  **Not run: the drape fingerprint or shots** (owner accepted landing without them).
+- **Terminal A:** the work stays yours: three-quarter sleeves (only 22 / 60 cm now), puff/bell/bishop and cuffs on dresses, woven cap ease.
