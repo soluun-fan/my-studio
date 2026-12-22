@@ -18,6 +18,7 @@ import type { toolbarText } from "@/lib/i18n/en/toolbarText";
 import type { segmentText } from "@/lib/i18n/en/segmentText";
 import type { drawingText } from "@/lib/i18n/en/drawingText";
 import type { seamListText } from "@/lib/i18n/en/seamListText";
+import type { sewAlongText } from "@/lib/i18n/en/sewAlongText";
 import type { internalLineText } from "@/lib/i18n/en/internalLineText";
 import type { foldText } from "@/lib/i18n/en/foldText";
 import type { outfitText } from "@/lib/i18n/en/outfitText";
@@ -58,6 +59,7 @@ export type Dictionary = {
   segments: typeof segmentText;
   drawing: typeof drawingText;
   seamList: typeof seamListText;
+  sewAlong: typeof sewAlongText;
   internalLines: typeof internalLineText;
   folds: typeof foldText;
   outfit: typeof outfitText;

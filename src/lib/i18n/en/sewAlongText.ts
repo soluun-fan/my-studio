@@ -1,0 +1,27 @@
+/** "Sew along": the deel sewn one seam group at a time in 3D. Step titles and captions are keyed by the step's action. */
+export const sewAlongText = {
+  open: "Sew along",
+  openHint: "Watch the deel being sewn, step by step",
+  close: "Close",
+  preparing: "Getting the deel ready…",
+  failed: "The deel could not be prepared. Try again.",
+  retry: "Try again",
+  play: "Play",
+  pause: "Pause",
+  previous: "Previous step",
+  next: "Next step",
+  restart: "Start again",
+  stepOf: "Step {n} of {total}",
+  draft: "A draft: not yet checked by a seamstress.",
+  done: "The deel is ready",
+  steps: {
+    pieces: { title: "The pieces", caption: "A deel is made from these pieces." },
+    enger: { title: "The front flap", caption: "The outer flap is joined to the left front." },
+    sleeves: { title: "Sleeves", caption: "The sleeves are joined to the body." },
+    sides: { title: "Sides", caption: "One seam from under the sleeve down to the hem." },
+    collar: { title: "Collar", caption: "The collar's centre is matched to the back centre." },
+    piping: { title: "Piping", caption: "Piping runs round the flap and the collar's edge." },
+    finish: { title: "Buttons and sash", caption: "Button it, tie the sash: the deel is ready." },
+  },
+  pieces: { back: "Back", outerFront: "Outer front", innerFront: "Inner front", sleeve: "Sleeve", collar: "Collar" },
+};

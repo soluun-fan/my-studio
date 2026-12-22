@@ -25,7 +25,7 @@ import ViewerLoading from "./ViewerLoading";
 import ViewerToolStrip from "./ViewerToolStrip"; import PieceMovePanel from "./PieceMovePanel"; import { usePieceMover } from "../_features/usePieceMover";
 import UnderGarmentPicker from "./UnderGarmentPicker";
 import ViewerNotices from "./ViewerNotices";
-import ShapeBar from "./ShapeBar";
+import ShapeBar from "./ShapeBar"; import SewAlongEntry from "./SewAlongEntry";
 import { usePickToShape } from "../_features/usePickToShape";
 import { viewerHint } from "../_features/viewerHint";
 import { useClothSpec } from "../_features/useClothSpec";
@@ -111,6 +111,7 @@ export default function GarmentPanel({ spec: design, dye, material, mannequin, s
       <ShapeBar isSewing={isSewing} />
       <FitMapPicker map={fitMap} reading={reading} isLive={live.isOn} onChange={setFitMap} />
       <EaseWindow spec={spec} mannequin={mannequin} garment={garment} body={scene.body} />
+      {spec.kind === "deel" && !live.isOn && <SewAlongEntry spec={spec} mannequin={mannequin} body={scene.body} />}
       </div>
     </section>
   );
