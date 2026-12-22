@@ -96,12 +96,12 @@ export const PHOTO_PARTS: PhotoPart[] = [
   ] },
   { field: "fabric", about: "The closest of the studio's cloths, judged by surface, sheen and how it hangs.", choices: [
     { value: "jersey", look: "soft knit: tees, matt, clings and folds softly" },
-    { value: "poplin", look: "crisp, smooth, light woven: shirts, summer dresses" },
+    { value: "poplin", look: "crisp, thin, light cotton: shirts, blouses, summer dresses; not coats" },
     { value: "linen", look: "woven with slubs, dry look, crumpled creases" },
     { value: "denim", look: "sturdy twill, diagonal weave, often indigo, stiff folds" },
-    { value: "wool", look: "thick, soft, matt, fuzzy: flannel trousers, winter skirts" },
+    { value: "wool", look: "matt woven with body and weight, smooth or fuzzy: suiting, gabardine, flannel, tweed, felt, coats" },
     { value: "silk", look: "thin, fluid, soft shine, falls in many small folds" },
-    { value: "satin", look: "smooth with a strong glossy sheen, heavier liquid drape" },
+    { value: "satin", look: "smooth with a strong glossy sheen, heavier liquid drape: also shiny brocade" },
   ] },
   ...CLOTH_PHOTO_PARTS,
   { field: "print", about: "Only a pattern repeated over the whole cloth counts. A logo, graphic, badge or embroidered panel in one place, a border or trim along the edges, and the weave's own texture (tweed, bouclé, a sheen) are all \"plain\".", choices: [
