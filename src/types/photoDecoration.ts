@@ -35,5 +35,5 @@ export type DecorationSpot = {
   aspect: number;
 };
 
-/** A decoration cut from the photo for the studio: what it is, where it lies and its picture (a small PNG data URL, its ground clear). */
-export type PhotoDecoration = { kind: DecorationKind; spot: DecorationSpot; src: string };
+/** A decoration cut from the photo for the studio: what it is, where it lies, its picture (a small PNG data URL, its ground clear) and its colour. */
+export type PhotoDecoration = { kind: DecorationKind; spot: DecorationSpot; src: string; hex?: string };

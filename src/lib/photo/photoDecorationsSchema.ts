@@ -13,4 +13,5 @@ export const photoDecorationsSchema: z.ZodType<PhotoDecoration[]> = z.array(z.ob
     acrossCm: cm, downShare: z.number().min(0).max(1), downCm: cm, widthCm: z.number().min(0.5).max(200), aspect: z.number().min(0.01).max(100),
   }),
   src: z.string().max(PHOTO_CROP.mostChars).regex(/^data:image\/png;base64,[A-Za-z0-9+/=]+$/),
+  hex: z.string().regex(/^#[0-9a-f]{6}$/).optional().catch(undefined),
 })).max(6);

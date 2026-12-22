@@ -21,8 +21,8 @@ export async function photoDecorations(photo: Blob, frame: DecorationFrame, read
       // The picture and its size on the garment are both the box with its margin.
       const spot = decorationSpot(frame, box, on);
       const pixels = { x: box.left * bitmap.width, y: box.top * bitmap.height, width: (box.right - box.left) * bitmap.width, height: (box.bottom - box.top) * bitmap.height };
-      const src = spot && decorationCutout(bitmap, pixels);
-      return spot && src ? [{ kind, spot, src }] : [];
+      const cut = spot && decorationCutout(bitmap, pixels);
+      return spot && cut ? [{ kind, spot, ...cut }] : [];
     });
     bitmap.close();
     return found;

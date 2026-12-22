@@ -37,8 +37,8 @@ export function useDecorationCopy(photo: string, body: DecorationFrame | null, s
   const place = async (box: DecorationBox) => {
     const image = body && (await loadPhoto(photo)), spot = body && decorationSpot(body, box);
     const width = image?.naturalWidth ?? 0, height = image?.naturalHeight ?? 0;
-    const src = image && spot && decorationCutout(image, { x: box.left * width, y: box.top * height, width: (box.right - box.left) * width, height: (box.bottom - box.top) * height });
-    const decoration: PhotoDecoration | null = spot && src ? { kind: "other", spot, src } : null;
+    const cut = image && spot && decorationCutout(image, { x: box.left * width, y: box.top * height, width: (box.right - box.left) * width, height: (box.bottom - box.top) * height });
+    const decoration: PhotoDecoration | null = spot && cut ? { kind: "other", spot, ...cut } : null;
     const isFull = (spec.graphics?.length ?? 0) >= GRAPHIC.most;
     if (!decoration || isFull || !decorationGraphic(draftPattern(spec), decoration, "")) {
       setRefusal("none");

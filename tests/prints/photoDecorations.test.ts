@@ -66,4 +66,21 @@ describe("decorations from a photo, placed on the pattern pieces (D-82)", () => 
     expect(saved[0].decoration).toEqual({ kind: "applique" });
     expect(withPhotoDecorations(applyGarmentKind(DEFAULT_SPEC, "deel"), patternOf("deel"), [decoration(chest(1))], String).graphics).toBeUndefined();
   });
+
+  it("a bow on the front is made for real, a tied bow at the spot in the colour seen, once; on a jacket it stays a picture", () => {
+    const spec = applyGarmentKind(DEFAULT_SPEC, "tee"), pattern = draftPattern(spec);
+    const bow: PhotoDecoration = { kind: "bow", spot: { ...chest(1), widthCm: 10, aspect: 0.6 }, src: PNG, hex: "#112233" };
+    const made = withPhotoDecorations(spec, pattern, [bow], String);
+    const part = made.addedParts?.at(-1);
+    expect(part).toMatchObject({ kind: "patch", look: "bow", on: "front", source: "photo", width: 10, depth: 6 });
+    const reach = pattern.pieces.find(({ id }) => id === "front")!.bounds.maxX;
+    expect(part?.kind === "patch" && part.at.x).toBeCloseTo(0.5 + 9 / (2 * reach), 5);
+    expect(made.prints?.pieces?.[part!.id]).toEqual({ hex: "#112233" });
+    expect(made.graphics).toBeUndefined();
+    expect(withPhotoDecorations(made, pattern, [{ ...bow, src: `${PNG}B` }], String)).toBe(made);
+    const jacket = applyGarmentKind(DEFAULT_SPEC, "jacket");
+    const onJacket = withPhotoDecorations(jacket, draftPattern(jacket), [bow], String);
+    expect(onJacket.addedParts).toBeUndefined();
+    expect(onJacket.graphics?.[0].decoration).toEqual({ kind: "bow" });
+  });
 });
