@@ -1,5 +1,7 @@
 "use client";
 
+import { isButtonLetGo } from "./isButtonLetGo";
+import { isEditingPress } from "./isEditingPress";
 import { type ThreeEvent, useThree } from "@react-three/fiber";
 import { useEffect, useRef, useState } from "react";
 import type { Dictionary } from "@/types/i18n";
@@ -39,7 +41,7 @@ export function useClayDrag(shape: ShapeStudio | null, body: MannequinMesh | nul
 
   const onPointerDown = (event: ThreeEvent<PointerEvent>) => {
     const pieceId = event.object.userData?.pieceId;
-    if (!isOn || !shape || !body || event.button !== 0 || stop.current || typeof pieceId !== "string") return;
+    if (!isOn || !shape || !body || !isEditingPress(event.nativeEvent) || stop.current || typeof pieceId !== "string") return;
     const spec = shape.spec, grab: Vec3 = [event.point.x, event.point.y, event.point.z];
     const cloth = clayMeshes(event.eventObject);
     if (!cloth) return;
@@ -60,6 +62,8 @@ export function useClayDrag(shape: ShapeStudio | null, body: MannequinMesh | nul
       setReadout({ text: clayLabel(grip.control, change, t), limit: limit && t.limits[limit], at: [grab[0] + along[0] * reach, grab[1] + along[1] * reach, grab[2] + along[2] * reach] });
     };
     const move = (pointer: PointerEvent) => {
+      // The let-go was lost (a context menu, a click elsewhere, a view switched): spring back, never shape a hovering pointer.
+      if (isButtonLetGo(pointer)) return finish(false);
       const dx = pointer.clientX - startX, dy = pointer.clientY - startY;
       if (!held) {
         if (Math.hypot(dx, dy) < DECIDE_PX) return;
