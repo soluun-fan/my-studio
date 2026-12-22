@@ -17,7 +17,7 @@ export function measuredSpec(spec: GarmentSpec, hem: HemPosition | null, sleeveA
   try {
     const ladder = figureLadder(spec.measurements, "female");
     // What the photo shows is the whole garment, a hem ruffle or a bell cuff included.
-    const hemmed = hem ? withWholeLength(spec, "length", hemLengthCm(kind, hem, ladder, top)) : spec;
+    const hemmed = hem ? withWholeLength(spec, "length", hemLengthCm(kind, hem, ladder, top, spec.style.fit)) : spec;
     const measured = sleeveAt === null ? hemmed : withWholeLength(hemmed, "sleeve", sleeveLengthCm(sleeveAt, ladder));
     const { dressSleeve } = spec.style;
     // Past the elbow is a long sleeve, as a three-quarter one read by name is. A dress opened sleeveless stays so.

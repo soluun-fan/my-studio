@@ -8,6 +8,12 @@ const RUN_SHARE = 0.15;
 const SEEN = 0.5;
 /** Where the arm is first looked at (share of the upper arm): the shoulder point itself sits on the garment's edge. */
 const START = 0.1;
+/**
+ * Arms whose sleeves end further apart than this (0 shoulder, 1 elbow, 2 wrist) disagree: the segmenter took a skin-toned sleeve
+ * for a bare arm, so the longer one is kept. On the 40 tee and dress renders (Natural look, 2026-12-22) the two arms of every
+ * picture were within 0.1 of each other except three plain cream long sleeves, where one arm read 0.3–0.5 and the other 2.
+ */
+const ARMS_DISAGREE = 0.8;
 
 const pointOn = (joints: PhotoPoint[], along: number) => {
   const bone = Math.min(1, Math.floor(along)), t = along - bone, [from, to] = [joints[bone], joints[bone + 1]];
@@ -40,12 +46,14 @@ function armEnd(mask: ClothesMask, joints: PhotoPoint[]): number | null {
 
 /**
  * Where the sleeves end on the arms (0 shoulder, 1 elbow, 2 wrist) from the clothes mask, the mean of the arms that can be
- * followed; null when neither can. `pose` is in the mask's pixels.
+ * followed, or the longer when they disagree (`ARMS_DISAGREE`); null when neither can. `pose` is in the mask's pixels.
  */
 export function maskSleeveEnd(mask: ClothesMask, pose: PhotoPose): number | null {
   const arms = [
     armEnd(mask, [pose.shoulderL, pose.elbowL, pose.wristL]),
     armEnd(mask, [pose.shoulderR, pose.elbowR, pose.wristR]),
   ].filter((end): end is number => end !== null);
-  return arms.length ? arms.reduce((sum, end) => sum + end, 0) / arms.length : null;
+  if (!arms.length) return null;
+  if (Math.max(...arms) - Math.min(...arms) > ARMS_DISAGREE) return Math.max(...arms);
+  return arms.reduce((sum, end) => sum + end, 0) / arms.length;
 }
