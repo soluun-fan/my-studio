@@ -9,6 +9,8 @@ import { garmentKind } from "@/lib/pattern/garmentKind";
 import type { FabricId, FabricPrint } from "@/types/fabric";
 import { applyDraggedLength } from "../_features/applyDraggedLength";
 import { photoLeftOut } from "../_features/photoLeftOut";
+import { stillLeftOut } from "../_features/stillLeftOut";
+import PhotoGarmentRow from "./PhotoGarmentRow";
 import { usePhotoParts } from "../_features/usePhotoParts";
 import { useShape } from "../_features/useShape";
 import { photoChoice } from "../_features/photoChoice";
@@ -36,7 +38,7 @@ export default function PhotoReference({ photo, details, look: { spec, fabric, p
   /** Until the user opens or folds it: open beside the garment, folded on a phone, where it would cover it. */
   const [isOpen, setIsOpen] = useState<boolean | null>(null);
   const review = useStudioReview(true), guides = review?.guides, dragHint = dictionary.photo.review.dragHint;
-  const shape = useShape(), found = usePhotoParts(review, spec.addedParts), missing = photoLeftOut(details, review?.leftOut, dictionary);
+  const shape = useShape(), found = usePhotoParts(review, spec.addedParts), kept = stillLeftOut(garmentKind(spec), details, review?.leftOut), missing = photoLeftOut(kept.details, kept.leftOut, dictionary);
   const current = { fit: spec.style.fit, neckline: spec.style.neckline, skirt: spec.style.skirt ?? "straight", sleeve: garmentKind(spec) === "dress" ? (spec.style.dressSleeve ?? "none") : spec.measurements.sleeve, length: spec.measurements.length, fabric, print, belt: sashChoiceOf(spec.style),
     trim: spec.prints?.pieces?.deelCollarEdging ? "contrast" : "none", buttons: spec.style.deelButtons ?? "knots",
     cuff: spec.prints?.pieces?.deelSleeveFacing || spec.prints?.pieces?.deelCuff ? "contrast" : "plain" };
@@ -75,6 +77,7 @@ export default function PhotoReference({ photo, details, look: { spec, fabric, p
           </div>
           {guides && <p className="px-2.5 pt-1 text-[10px] leading-snug text-ink-2">{dragHint}</p>}
           {shape && <PhotoPartsList found={found} shape={shape} onPick={() => { if (window.matchMedia("(max-width: 639px)").matches) setIsOpen(false); }} />}
+          <PhotoGarmentRow spec={spec} setSpec={studio.setSpec} hasSleeveRow={Boolean(review?.items.some(({ field }) => field === "sleeve"))} />
           {review && <PhotoReviewList review={review} current={current} kind={garmentKind(spec)} onChoose={photoChoice(studio)} />}
           {missing.length > 0 && (
             <p role="note" className="border-t border-line px-2.5 py-1.5 text-[11px] leading-snug text-ink-2">

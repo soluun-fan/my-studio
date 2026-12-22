@@ -34,7 +34,8 @@ export default function DeelKnots({ geometry }: DeelKnotsProps) {
     });
   }, [geometry, spec]);
   if (!look || knots.length === 0) return null;
-  const edging = look.spec.prints?.pieces?.deelOpeningEdging?.hex;
+  // The knots' own colour (Parts & colours: their tubing, `deelButtonStrip`) first, else the edging's.
+  const edging = look.spec.prints?.pieces?.deelButtonStrip?.hex ?? look.spec.prints?.pieces?.deelOpeningEdging?.hex;
   const colour = edging ?? new Color(look.dye.hex).multiplyScalar(shade).getStyle();
   return (
     <group userData={{ showWhen: "sewn" }}>
