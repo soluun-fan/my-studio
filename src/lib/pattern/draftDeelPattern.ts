@@ -10,10 +10,9 @@ import { draftStrip } from "./draftStrip";
 import { finishPiece } from "./finishPiece";
 import { layoutPieces } from "./layoutPieces";
 import { pointsToPath } from "./pointsToPath";
+import { SASH_TAIL_CM } from "./sashTailCm";
 import { SASH_WIDTHS_CM } from "./sashWidths";
 
-/** The deel's sash (its бүс): as the dress's (D-38), 4 cm folded, long enough to tie. TODO(pattern-maker): a deel sash is wider and wound twice. */
-const SASH_TAIL_CM = 45;
 
 const cm = ({ x, y }: Point): Point => ({ x: x / 10, y: y / 10 });
 const isOnLine = (p: Point, [a, b]: [Point, Point]) => Math.abs((b.x - a.x) * (p.y - a.y) - (b.y - a.y) * (p.x - a.x)) / Math.max(1e-9, Math.hypot(b.x - a.x, b.y - a.y)) < 0.01;

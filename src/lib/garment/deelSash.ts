@@ -7,6 +7,8 @@ import { trunkGirthAt } from "./trunkGirthAt";
 
 /** The sash is tied snug: its ring holds to the body's waist plus this much (m) for the deel's plies under it (as the dress's, D-38). */
 const OVER_CLOTH_M = 0.11;
+/** A deel is two fronts over one another at the waist, and the gathers of both: drawn in to the waist and 2 cm, they folded through each other. */
+const PLIES_EASE_M = 0.08;
 /** Laid out over the deel's back and two fronts. */
 const LAYER = 3;
 
@@ -21,7 +23,7 @@ function halfWidthAt(side: Point[], y: number): number {
 
 /**
  * A deel's sash (P1) as worn: a ring tied round the deel at the wearer's own waist waist, as long as the deel is round
- * at its waist line `waistY` (four quarters), closed at the back and held by its own snugness. Its tails are on the pattern only. `height`: its finished width (m).
+ * at its waist line `waistY` (four quarters), closed at the back and held by its own snugness. Its ends hang from it apart (`sashEnds`). `height`: its finished width (m).
  * Not at the draft's waist line: the form's waist lies 2 to 7 cm above that, so a sash put on there started on the hips' slope and slid.
  */
 export function deelSash(side: Point[], waistY: number, mannequin: Mannequin, height: number): { piece: GarmentPiece; drawnIn: GarmentDesign["drawnIn"] } {
@@ -40,5 +42,5 @@ export function deelSash(side: Point[], waistY: number, mannequin: Mannequin, he
     placement: { round: "ring", turn: Math.PI, at: { x: 0, y: 0 }, y, across: -1, isOver: true },
     lines: [{ points: [...corners, corners[0]], isCut: false }],
   };
-  return { piece, drawnIn: drawnInUnder(piece, girth, body) };
+  return { piece, drawnIn: drawnInUnder(piece, girth, body, PLIES_EASE_M) };
 }

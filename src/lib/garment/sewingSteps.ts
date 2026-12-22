@@ -26,10 +26,10 @@ export function* sewingSteps({ design, cut, arranged, spread, trunk, worn, manne
   // Generated parts wait: they are laid out from the finished seams they hang from (`placeParts`), once the rest is sewn.
   const own = design.pieces.filter((piece) => !piece.part);
   const stages = design.sewing ?? SEWING_STEPS.filter(({ adds }) => own.some((piece) => adds.includes(piece.placement.round)))
-    .map(({ uses, seconds }) => ({ pieces: own.filter((piece) => uses.includes(piece.placement.round) && !piece.placement.isOver).map((piece) => piece.key), seconds }));
+    .map(({ uses, seconds }) => ({ pieces: own.filter((piece) => uses.includes(piece.placement.round) && !piece.placement.isOver && !piece.placement.hangsFrom).map((piece) => piece.key), seconds }));
   // Where a belt goes round it the closed garment is gathered in, as hands even out the gathers; the belt itself is wrapped round it as it falls (`wrapBelt`).
   const isGathered = !design.sewing && design.drawnIn !== undefined;
-  if (isGathered) stages.push({ pieces: own.filter(({ placement }) => !placement.isOver).map(({ key }) => key), seconds: GATHERING_SECONDS });
+  if (isGathered) stages.push({ pieces: own.filter(({ placement }) => !placement.isOver && !placement.hangsFrom).map(({ key }) => key), seconds: GATHERING_SECONDS });
   for (const [step, { pieces, seconds }] of stages.entries()) {
     const isArmless = !design.pieces.some((piece) => pieces.includes(piece.key) && piece.placement.round.startsWith("arm"));
     const sewing = sewGarment(design, cut, loose, "jersey", seconds, (piece) => pieces.includes(piece.key), worn, isGathered && step === stages.length - 1);
