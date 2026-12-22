@@ -1,22 +1,25 @@
 import type { FabricId, FabricPrint } from "@/types/fabric";
 import type { GarmentKind } from "@/types/pattern";
 import type { ReviewField } from "@/types/photo";
-import type { DressSkirt, Fit, Neckline } from "@/types/style";
+import type { DressSkirt, DressSleeve, Fit, Neckline } from "@/types/style";
+import { SASH_CHOICES } from "./sashChoices";
 
 /** Fabrics offered by feel (photo plan, review card 2): a photo rarely shows the cloth, so the user picks how it feels. */
 const FEELS = ["jersey", "poplin", "denim", "chiffon", "wool"] as const satisfies readonly FabricId[];
 const FITS = ["slim", "regular", "oversized"] as const satisfies readonly Fit[];
 const SKIRTS = ["straight", "flared", "gathered"] as const satisfies readonly DressSkirt[];
+const DRESS_SLEEVES = ["none", "short", "long"] as const satisfies readonly DressSleeve[];
 const PRINTS = ["plain", "stripes", "pinstripe", "gingham", "tartan", "dots"] as const satisfies readonly FabricPrint[];
 const TEE_NECKS = ["crew", "vneck"] as const satisfies readonly Neckline[];
 const DRESS_NECKS = ["crew", "vneck", "scoop", "square", "boat", "offShoulder"] as const satisfies readonly Neckline[];
 
 /**
  * What the photo review lets the user pick in place for one of its fields, for this kind of garment; null for the lengths,
- * which are numbers (they change in the Size step). A current value outside the list stays offered, first.
+ * which are numbers (they change in the Size step); a dress's sleeve is a choice (D-57). A current value outside the list stays offered, first.
  */
 export function reviewChoices(field: ReviewField, kind: GarmentKind, current: string | number): readonly string[] | null {
-  const choices = field === "fit" ? FITS : field === "skirt" ? SKIRTS : field === "print" ? PRINTS : field === "fabric" ? FEELS
+  const choices = field === "fit" ? FITS : field === "skirt" ? SKIRTS : field === "print" ? PRINTS : field === "fabric" ? FEELS : field === "belt" ? SASH_CHOICES
+    : field === "sleeve" && kind === "dress" ? DRESS_SLEEVES
     : field === "neckline" ? (kind === "dress" ? DRESS_NECKS : TEE_NECKS) : null;
   if (!choices || typeof current !== "string") return choices;
   return (choices as readonly string[]).includes(current) ? choices : [current, ...choices];

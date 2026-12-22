@@ -5,6 +5,8 @@ import type { Point } from "@/types/pattern";
 import type { CutGarment } from "./cutGarment";
 import type { BandStay } from "@/types/construction";
 import { constructionOf } from "./constructionOf";
+import { drawnInShare } from "./drawnInShare";
+import { middleOf } from "./middleOf";
 import { seamParticles } from "./seamParticles";
 
 const distanceTo = (line: Point[], { x, y }: Point) => line.reduce((best, b, i) => {
@@ -17,9 +19,9 @@ const distanceTo = (line: Point[], { x, y }: Point) => line.reduce((best, b, i) 
 /**
  * The garment as cloth to simulate, from where its loose points are: still in separate pieces, or `isSewn`, with the points of
  * each seam joined into one (halfway between them). Turned-up hems, bands and seams carry extra plies. Pieces not `isUsed`
- * keep their points but have no cloth.
+ * keep their points but have no cloth. `isDrawnIn`: a belt over it has been tied (`drawnInShare`).
  */
-export function clothOf(design: GarmentDesign, cut: CutGarment, loose: Float64Array, isSewn: boolean, isUsed: (piece: GarmentPiece) => boolean = () => true): DrapeMesh {
+export function clothOf(design: GarmentDesign, cut: CutGarment, loose: Float64Array, isSewn: boolean, isUsed: (piece: GarmentPiece) => boolean = () => true, isDrawnIn = isSewn): DrapeMesh {
   const { pieces } = design;
   const count = isSewn ? cut.sewnCount : cut.looseCount;
   const positions = new Float64Array(count * 3), shared = new Float64Array(count), layers = new Float64Array(count).fill(1);
@@ -44,7 +46,10 @@ export function clothOf(design: GarmentDesign, cut: CutGarment, loose: Float64Ar
       if (stiffen && piece.strengthen) stiffen[v] = Math.max(stiffen[v], piece.strengthen);
     });
     if (isUsed(piece)) {
-      for (const local of panel.triangles) { triangles.push(particle(local)); corners.push(panel.points[local].x * gather, panel.points[local].y); }
+      panel.triangles.forEach((local, k) => {
+        const first = k - (k % 3), share = isDrawnIn && design.drawnIn ? drawnInShare(design, piece, middleOf(panel.points, panel.triangles, first)) : 1;
+        triangles.push(particle(local)); corners.push(panel.points[local].x * gather * share, panel.points[local].y);
+      });
       for (let t = 0; t < panel.triangles.length / 3; t++) stays.push(piece.stay);
     }
   });

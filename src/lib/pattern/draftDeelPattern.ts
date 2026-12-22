@@ -10,9 +10,9 @@ import { draftStrip } from "./draftStrip";
 import { finishPiece } from "./finishPiece";
 import { layoutPieces } from "./layoutPieces";
 import { pointsToPath } from "./pointsToPath";
+import { SASH_WIDTHS_CM } from "./sashWidths";
 
 /** The deel's sash (its бүс): as the dress's (D-38), 4 cm folded, long enough to tie. TODO(pattern-maker): a deel sash is wider and wound twice. */
-const SASH_WIDTH_CM = 4;
 const SASH_TAIL_CM = 45;
 
 const cm = ({ x, y }: Point): Point => ({ x: x / 10, y: y / 10 });
@@ -43,7 +43,7 @@ function studioPiece(piece: DeelPatternPiece, id: PieceId, cut: PatternPiece["cu
 export function draftDeelPattern(spec: GarmentSpec): DraftedPattern {
   const draft = draftDeel(deelInputOf(spec));
   const { allowances } = DEEL_PATTERN_SETTINGS;
-  const sash = spec.style.hasSash ? [finishPiece(draftStrip("sash", spec.measurements.waist + 2 * SASH_TAIL_CM, SASH_WIDTH_CM, false), spec.style.seamAllowance)] : [];
+  const sash = spec.style.hasSash ? [finishPiece(draftStrip("sash", spec.measurements.waist + 2 * SASH_TAIL_CM, SASH_WIDTHS_CM[spec.style.sashWidth ?? "narrow"], false), spec.style.seamAllowance)] : [];
   // The sleeve end A2–D is drafted on the folded sleeve, so the opening the cuff is sewn round is twice it.
   const cuff = spec.style.deelCuff === "pointed" ? [studioPiece(deelCuffPiece(2 * (draft.points.D.y - draft.points.A2.y), allowances), "deelCuff", "pair")] : [];
   const pieces = [studioPiece(deelBodyPiece(draft, allowances), "deelBody"), studioPiece(deelCollarPiece(draft.collar, allowances), "deelCollar"), ...cuff, ...sash];

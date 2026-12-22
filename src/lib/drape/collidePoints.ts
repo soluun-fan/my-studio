@@ -23,10 +23,14 @@ export function collidePoints({ positions: p, previous: q, inverseMass: w, conta
     const ia = triangles[t], ib = triangles[t + 1], ic = triangles[t + 2];
     const triangleLayer = layers ? Math.max(layers.layer[ia], layers.layer[ib], layers.layer[ic]) : 0;
     // A lower layer's point under a higher layer's triangle is left to the higher layer's points: which way that triangle faces is
-    // not known for a piece that is not sewn, and holding the point on its old side would fight the layers.
-    if (layers && layers.layer[v] < triangleLayer) continue;
-    const isOuter = layers !== undefined && layers.layer[v] > triangleLayer;
-    if (wv === 0 || (!isOuter && (tangled[v] || tangled[ia] || tangled[ib] || tangled[ic]))) continue;
+    // not known for a piece that is not sewn, and holding the point on its old side would fight the layers. A belt's way is known: held in.
+    const belt = layers?.belt, isBelt = belt !== undefined && belt[ia] === 1 && belt[ib] === 1 && belt[ic] === 1;
+    // A sleeve hangs beside a belt, in front of or behind it: held on the side it is on, like cloth of one layer.
+    const isSleeve = belt !== undefined && (belt[v] === 2 ? isBelt : belt[v] === 1 && (belt[ia] === 2 || belt[ib] === 2 || belt[ic] === 2));
+    const isUnderBelt = isBelt && !isSleeve && layers !== undefined && layers.layer[v] < triangleLayer;
+    if (layers && !isSleeve && !isUnderBelt && layers.layer[v] < triangleLayer) continue;
+    const isOuter = layers !== undefined && !isSleeve && layers.layer[v] > triangleLayer;
+    if (wv === 0 || (!isOuter && !isUnderBelt && (tangled[v] || tangled[ia] || tangled[ib] || tangled[ic]))) continue;
     const apart = layers ? distance + layers.extra[v] + (layers.extra[ia] + layers.extra[ib] + layers.extra[ic]) / 3 : distance;
     const a = ia * 3, b = ib * 3, c = ic * 3;
     const e1x = p[b] - p[a], e1y = p[b + 1] - p[a + 1], e1z = p[b + 2] - p[a + 2];
@@ -38,9 +42,9 @@ export function collidePoints({ positions: p, previous: q, inverseMass: w, conta
     const px = p[i] - p[a], py = p[i + 1] - p[a + 1], pz = p[i + 2] - p[a + 2];
     const gap = px * nx + py * ny + pz * nz;
     const before = (q[i] - q[a]) * nx + (q[i + 1] - q[a + 1]) * ny + (q[i + 2] - q[a + 2]) * nz;
-    const side = isOuter || before >= 0 ? 1 : -1;
+    const side = isUnderBelt ? -1 : isOuter || before >= 0 ? 1 : -1;
     const depth = apart - side * gap;
-    if (depth <= 0 || side * gap < -(isOuter ? LAYER_DEEPEST : DEEPEST)) continue;
+    if (depth <= 0 || side * gap < -(isOuter || isUnderBelt ? LAYER_DEEPEST : DEEPEST)) continue;
     const d00 = e1x * e1x + e1y * e1y + e1z * e1z, d01 = e1x * e2x + e1y * e2y + e1z * e2z;
     const d11 = e2x * e2x + e2y * e2y + e2z * e2z;
     const d20 = px * e1x + py * e1y + pz * e1z, d21 = px * e2x + py * e2y + pz * e2z;

@@ -18,7 +18,7 @@ const seen = <Value>(value: Value) => ({ value, confidence: "high" as const, sou
 const read = (collar: TeePhotoReading["collar"]["value"], details: TeePhotoReading["details"], lengthClass: "short" | "medium" | "long" = "medium"): TeePhotoReading => ({
   garment: "jacket", fit: seen("regular"), neckline: seen("crew"), skirtShape: seen("straight"), sleeveStyle: seen("setIn"), sleeve: seen("long"), bodyLength: seen("regular"),
   collar: seen(collar), deelCollar: seen("stand"), deelSleeveEnd: seen("plain"), deelOpening: seen("right"), lengthClass: seen(lengthClass),
-  fabric: seen("denim"), hemShape: seen("straight"), sideSlits: seen("none"), legShape: seen("straight"), clothKind: seen("woven"), clothWeight: seen("heavy"), clothDrape: seen("stiff"),
+  fabric: seen("denim"), hemShape: seen("straight"), beltWidth: seen("narrow"), sideSlits: seen("none"), legShape: seen("straight"), clothKind: seen("woven"), clothWeight: seen("heavy"), clothDrape: seen("stiff"),
   clothSheen: seen("matt"), clothStretch: seen("none"), clothSurface: seen("twill"), print: seen("plain"), garmentBox: { left: 200, top: 100, right: 800, bottom: 800 }, details,
 });
 const BOMBER = read("none", ["zip", "cuffs"], "short"), DENIM = read("shirt", ["collar", "buttons", "pockets", "cuffs"]);

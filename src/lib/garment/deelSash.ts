@@ -1,10 +1,14 @@
-import type { GarmentPiece } from "@/types/garment";
+import type { GarmentDesign, GarmentPiece } from "@/types/garment";
+import type { Mannequin } from "@/types/mannequin";
 import type { Point } from "@/types/pattern";
+import { drawnInUnder } from "./drawnInUnder";
+import { LAYER_GAP } from "./layerGap";
+import { trunkGirthAt } from "./trunkGirthAt";
 
 /** The sash is tied snug: its ring holds to the body's waist plus this much (m) for the deel's plies under it (as the dress's, D-38). */
-const OVER_CLOTH_M = 0.04;
-/** Its finished height (m): the studio sash's 4 cm (`draftDeelPattern`). TODO(pattern-maker): a deel's бүс is wider and wound twice. */
-const HEIGHT_M = 0.04;
+const OVER_CLOTH_M = 0.11;
+/** Laid out over the deel's back and two fronts. */
+const LAYER = 3;
 
 /** Half the block's width (m) where its side line crosses `y` (m, down from the shoulder fold). */
 function halfWidthAt(side: Point[], y: number): number {
@@ -16,21 +20,25 @@ function halfWidthAt(side: Point[], y: number): number {
 }
 
 /**
- * A deel's sash (P1) as worn: a ring round the deel at the draft's waist line, as long as the deel is round there (four quarters),
- * closed at the back and held only by its own snugness at the waist, as the dress's sash (`sashRing`). Its tails are on the pattern only.
+ * A deel's sash (P1) as worn: a ring tied round the deel at the wearer's own waist waist, as long as the deel is round
+ * at its waist line `waistY` (four quarters), closed at the back and held by its own snugness. Its tails are on the pattern only. `height`: its finished width (m).
+ * Not at the draft's waist line: the form's waist lies 2 to 7 cm above that, so a sash put on there started on the hips' slope and slid.
  */
-export function deelSash(side: Point[], waistY: number, waistCm: number, neckY: number): GarmentPiece {
-  const length = 4 * halfWidthAt(side, waistY);
-  const corners = [{ x: 0, y: 0 }, { x: length, y: 0 }, { x: length, y: -HEIGHT_M }, { x: 0, y: -HEIGHT_M }];
-  return {
-    key: "sash", pieceId: "sash", finish: "band", hems: [], elasticLength: Math.min(length, waistCm / 100 + OVER_CLOTH_M),
+export function deelSash(side: Point[], waistY: number, mannequin: Mannequin, height: number): { piece: GarmentPiece; drawnIn: GarmentDesign["drawnIn"] } {
+  // Long enough to be laid right round the deel, whose panels start one layer after another inside it.
+  const girth = 4 * halfWidthAt(side, waistY), length = girth + 2 * Math.PI * LAYER * LAYER_GAP;
+  const corners = [{ x: 0, y: 0 }, { x: length, y: 0 }, { x: length, y: -height }, { x: 0, y: -height }];
+  const y = mannequin.landmarks.waistY - height / 2, body = trunkGirthAt(mannequin, y, y + height);
+  const piece: GarmentPiece = {
+    key: "sash", pieceId: "sash", finish: "band", hems: [], elasticLength: Math.min(length, body + OVER_CLOTH_M),
     edges: [
       { name: "bottom", points: [corners[0], corners[1]] },
       { name: "end", points: [corners[1], corners[2]] },
       { name: "top", points: [corners[2], corners[3]] },
       { name: "start", points: [corners[0], corners[3]], isBackwards: true },
     ],
-    placement: { round: "ring", turn: Math.PI, at: { x: 0, y: 0 }, y: neckY - waistY + HEIGHT_M / 2, across: -1, layer: 3 },
+    placement: { round: "ring", turn: Math.PI, at: { x: 0, y: 0 }, y, across: -1, isOver: true },
     lines: [{ points: [...corners, corners[0]], isCut: false }],
   };
+  return { piece, drawnIn: drawnInUnder(piece, girth, body) };
 }

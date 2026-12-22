@@ -36,7 +36,7 @@ it("probe sleeve", () => {
   const cut = cutGarment(sewn.design, fineSpacing(sewn.cut.looseCount, DRAPE_PARTICLE_DISTANCE), sewn.fineness);
   const loose = new Float64Array(cut.looseCount * 3);
   cut.panels.forEach((panel, k) => carryOver(panel, sewn.cut.panels[k], coarse.positions, loose, cut.first[k]));
-  faceOutward(cut, loose);
+  faceOutward(cut, loose, sewn.design.pieces);
   const { state, formAt } = prepareFall({ ...sewn, cut }, loose, wearer, { main: tunedFabric("jersey", undefined), pieces: undefined, contacts: undefined, trims: undefined });
   const form = formAt(DRAPE_SECONDS);
   state.bendPasses = DRAPE_FINE_BEND_PASSES;
