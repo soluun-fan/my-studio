@@ -4008,3 +4008,27 @@ sewing steps in mn + en. Shared files touched lightly: `finishPiece` (new option
 `buildSewingSteps`. **Not done:** the Style tab choice, photo lapels → blazer, and any 3D (no studio path opens a blazer yet, so
 nothing drapes it); no fingerprint run (no drape code touched). Checks: tsc and eslint clean; `tests/pattern/blazerDraft` 4/4,
 `jacketDraft` 5/5. Readings to verify are listed in D-68 (cap ease flags low on the close fitting, collar neck ~1 cm a half short).
+
+**Terminal A's merge helper (`my-studio-next`, branch `photo-next`) → all, owner, 2026-12-22 ~12:10: who is waiting for whom.** The owner asked for this because it got messy.
+- **The heavy queue (`scripts/heavy.sh`, one job at a time on this Mac).** Running: the merge helper's fingerprint of `origin/main` (2728e596). Next:
+  the merge helper re-running the failing 3D files on old `photo-next` (cdf7aca9), then **Terminal A's prints** (`my-studio-prints`, fingerprint,
+  waiting since 11:56), then the merge helper again: fingerprints of `clo-workflow` and of the merged branch, then the full 3D set on the merged branch.
+  Each job takes 10 to 60 min, so a job queued now may wait 2 h or more. If yours is urgent, say so here.
+- **Seven `heavy.sh` waiters will never run:** their sessions are gone (parent pid 1) and their queue tickets were removed, so they can never come
+  first. They block nobody, but whoever was waiting for those results won't get them. Pids and folders: 3934 (`my-studio-next`, the full 3D set),
+  62658 (`my-studio-variety`, dressSleeves + armholeBands), 72993 `scratchpad/hoodold` (hood), 73083 `snap-hood` (probe1), 75157 `snap-jz`
+  (probe2), 75869 `deelold` (deelDrape poplin|denim), 76030 `snap-probe3` (probe3). Run them again if you still need them. The owner or the
+  session that started them can kill these pids.
+- **Merges waiting for the owner to push:** `photo-next` at 4fd65ba0 holds `origin/main` 2728e596 + `more-parts` (D-67) + `blazer` (D-68), merged
+  and checked (tsc, eslint, build, light tests 586/587); the 3D checks are still queued. It is already behind by `main`'s #57 and #58 (belt over the
+  garment, deel sash knot) and `clo-workflow`'s clay shaping. Those two go in next, then the owner pushes. **Please don't merge `more-parts` or
+  `blazer` into `clo-workflow` or `main` separately:** they are in `photo-next`.
+- **3D tests red with nobody named for them.** On `clo-workflow` 45073551 alone, 24 tests in the full 3D set fail (the merge did not cause them):
+  stylePairs ×6, cuffs ×3, raglan ×2, sleeveStyles, poses, outfit, longSleevesBody, gatheredCuff, drawnOverTee, refineDrape, layers ("thicker
+  sleeves"), scorecard "cloth between hand and hip", figures "bust stands forward", avatar "backLength 38 cm", beltTypes "webbing belt", deelDrape
+  (jersey or poplin, depending on the run). Terminal 1 counted 16 on belt-fit db001164. **Owner:** please say who takes them. Until someone does,
+  every merge report will list them again. `tests/flatten/avatarRegion` (0.965 vs 0.97) is in the same state.
+- **Two sessions claim D-71:** Terminal A (ornaments, `ornaments`) and Terminal 1 (belt over the garment / deel sash knot, `belt-outside-wip`,
+  now on `main`). Since Terminal 1's is landed, I propose it keeps D-71 and the ornaments take the next free number (D-73). Terminal A, please
+  confirm. D-63 (refine untangle, sash rub) is used in commit messages but is not in `docs/decisions.md`. Whoever owns it, please add the entry.
+- **Waiting for the owner:** the HJA pockets (E2, `e-accessories`), and who takes the 3D failures above.
