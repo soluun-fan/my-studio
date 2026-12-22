@@ -11,6 +11,7 @@ import { nearestCorner } from "../_features/nearestCorner";
 import { useTightnessColors } from "../_features/useTightnessColors";
 import ClothMaterial from "./ClothMaterial";
 import PartPrintDecals from "./PartPrintDecals";
+import PieceHighlight from "./PieceHighlight";
 import { usePartPrintShift } from "../_features/usePartPrintShift";
 import TightnessMaterial from "./TightnessMaterial";
 
@@ -76,6 +77,7 @@ export default function GarmentPartMesh({ part, fabric, textures, textureScale, 
             and showed through the inside of the shirt (neck, sleeves, hem) as dark patches. */}
         {outline && <Outlines angle={0} thickness={outline.metres} color={outline.color} />}
       </mesh>
+      {!fitMap && (isSelected || isHovered) && <PieceHighlight geometry={part.geometry} isSelected={isSelected} />}
       {!fitMap && <PartPrintDecals geometry={part.geometry} pieceId={part.pieceId} finish={part.finish} />}
       <group userData={{ showWhen: "sewn" }}>
         {part.stitches.map((points, index) => (

@@ -37,6 +37,7 @@ export default function PatternPieceSvg({ piece, showDimensions, labels, isSelec
           if (event.key === "Enter" || event.key === " ") onSelect(event.shiftKey);
         },
         style: { cursor: "pointer", outline: "none" },
+        className: "group/piece",
       }
     : {};
 
@@ -44,6 +45,10 @@ export default function PatternPieceSvg({ piece, showDimensions, labels, isSelec
     <g transform={`translate(${steady(origin.x - bounds.minX)} ${steady(origin.y - bounds.minY)})`} data-piece={piece.id} {...interactive}>
       <path d={piece.cutPath} style={{ fill: "var(--piece-fill, #ffffff)" }} stroke="currentColor" strokeWidth={0.08} strokeLinejoin="round" />
       {underlay}
+      {onSelect && !isSelected && (
+        // Hover: which piece the pointer is on (UI only, stripped from exports).
+        <path data-ui="true" d={piece.cutPath} className="opacity-0 transition-opacity group-hover/piece:opacity-100" style={{ fill: "var(--ink)", fillOpacity: 0.06, stroke: "var(--accent)", pointerEvents: "none" }} strokeWidth={0.2} strokeLinejoin="round" />
+      )}
       {isSelected && (
         // UI-only highlight; stripped from SVG/PDF exports (data-ui).
         <path data-ui="true" d={piece.cutPath} style={{ fill: "var(--accent)", fillOpacity: 0.16, stroke: "var(--accent)" }} strokeWidth={0.35} strokeLinejoin="round" />

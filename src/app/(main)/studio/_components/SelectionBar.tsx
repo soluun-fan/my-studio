@@ -20,14 +20,14 @@ export default function SelectionBar({ piece, actions, onAction, style, classNam
   if (actions.length === 0) return null;
   return (
     <div role="toolbar" aria-label={fillTemplate(t.label, { piece })} style={style} onPointerDown={(event) => event.stopPropagation()}
-      className={`z-20 flex items-center gap-0.5 rounded-lg border border-line bg-surface/95 p-1 shadow-lg backdrop-blur ${className}`}>
+      className={`z-20 flex w-max items-center gap-0.5 rounded-lg border border-line bg-surface/95 p-1 shadow-lg backdrop-blur ${className}`}>
       <span className="max-w-28 truncate px-1.5 text-[11px] font-semibold text-ink-3 uppercase">{piece}</span>
       {actions.map((action) => {
         const Icon = ICONS[action.key];
         const hint = `${t.hints[action.key]}${action.shortcut ? ` (${action.shortcut})` : ""}`;
         return (
           <button key={action.key} type="button" title={hint} aria-label={hint} aria-pressed={action.isOn} onClick={() => onAction(action)}
-            className={`flex h-8 min-w-11 flex-col items-center justify-center rounded-md px-1.5 text-[10px] leading-none font-medium transition ${action.isOn ? "bg-accent text-accent-ink" : action.isDanger ? "text-ink-2 hover:bg-surface-2 hover:text-bad" : "text-ink-2 hover:bg-surface-2 hover:text-ink"}`}>
+            className={`flex h-8 min-w-11 flex-col items-center justify-center rounded-md px-1.5 text-[10px] leading-none font-medium whitespace-nowrap transition ${action.isOn ? "bg-accent text-accent-ink" : action.isDanger ? "text-ink-2 hover:bg-surface-2 hover:text-bad" : "text-ink-2 hover:bg-surface-2 hover:text-ink"}`}>
             <Icon className="mb-0.5 size-3.5" aria-hidden />{t.actions[action.key]}
           </button>
         );
