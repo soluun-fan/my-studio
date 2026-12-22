@@ -44,3 +44,7 @@ export type ClayRange = ShapeRange & { floor: "range" | "body" };
 export type ClayLimit = "range" | "body" | "seams";
 /** One outline corner a width control moves: its piece, name (`outlineVertices`), which way is out (±1 in x) and how far it is out now (cm). */
 export type ClayCorner = { piece: ClothPieceId; name: string; outward: 1 | -1; moved: number; at: { x: number; y: number } };
+/** One mesh of the garment as it was when pressed: its piece and its points in the room (m, x y z after one another). */
+export type ClayCloth = { pieceId: string; from: Float32Array };
+/** What a clay drag holds while it is previewed: the control, the point pressed (m), the garment's top and bottom (m) and its upright middle (x, z). */
+export type ClayHold = { control: ClayControl; grab: Vec3; top: number; bottom: number; middle: [number, number] };

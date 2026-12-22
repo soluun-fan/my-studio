@@ -71,7 +71,7 @@ export const studioText = {
   },
   viewer: {
     stageLabel: "3D preview",
-    hint: "Click a piece to select it. Drag to rotate.",
+    hint: "Click a piece to select it. Drag the garment to shape it, beside it to rotate.",
     selected: "Selected:",
     wornUnder: "Underneath", wornNothing: "Nothing",
     liveRefining: "Live preview. The finer drape replaces it when ready.", liveFree: "Free mode: draped in this browser. Fine drape asks the server for a finer one.", liveStarting: "Laying out the pieces…", liveSewing: "The threads are pulling the pieces together", liveHint: "Simulating. Drag to rotate.",

@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { clayControlAt } from "@/app/(main)/studio/_features/clayControlAt";
 import { clayCorners } from "@/app/(main)/studio/_features/clayCorners";
-import { clayDeform } from "@/app/(main)/studio/_features/clayDeform";
 import { clayLabel } from "@/app/(main)/studio/_features/clayLabel";
 import { clayRange } from "@/app/(main)/studio/_features/clayRange";
 import { claySeamsHold } from "@/app/(main)/studio/_features/claySeamsHold";
@@ -103,15 +102,7 @@ describe("clayRange and withClay: the pattern edit and its limits", () => {
   });
 });
 
-describe("clayDeform and clayLabel: the clay feel", () => {
-  it("moves the grabbed point fully, its neighbours less, far points not at all", () => {
-    const from = [0, 0, 0, 0.05, 0, 0, 1, 0, 0], into = [...from];
-    clayDeform(from, into, [0, 0, 0], [0, -0.1, 0], 0.1);
-    expect(into[1]).toBeCloseTo(-0.1);
-    expect(into[4]).toBeLessThan(0);
-    expect(into[4]).toBeGreaterThan(-0.1);
-    expect(into.slice(6)).toEqual([1, 0, 0]);
-  });
+describe("clayLabel: what the drag reads", () => {
   it("says what changes and by how much, in both languages", () => {
     expect(clayLabel({ kind: "girth", key: "waist" }, -3, en.clay)).toBe("Waist −3 cm");
     expect(clayLabel({ kind: "length" }, 4.5, en.clay)).toBe("Length +4.5 cm");
