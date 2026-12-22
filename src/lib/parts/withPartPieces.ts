@@ -7,8 +7,16 @@ import { draftPatchPart } from "./draftPatchPart";
 import { partEdgePieces } from "./partEdgePieces";
 import { partLookOf } from "./partLookOf";
 import { partShapes } from "./partShapes";
+import { draftOrnamentStrip } from "@/lib/ornaments/draftOrnamentStrip";
+import { draftRibbonPart } from "@/lib/ornaments/draftRibbonPart";
 
-const draftOf = (part: AddedPart, shape: PartShape) => (shape.kind === "edge" ? draftEdgePart(part, shape, partLookOf(part)) : draftPatchPart(part, shape));
+/** A part's piece; ornaments' bias strips (D-73) already hold their turns, so take no seam allowance. */
+function draftOf(part: AddedPart, shape: PartShape, allowance: number): PatternPiece {
+  if (shape.kind === "edge") return finishPiece(draftEdgePart(part, shape, partLookOf(part)), allowance);
+  if (shape.kind === "binding" || shape.kind === "knots") return finishPiece(draftOrnamentStrip(part.id, part.name, shape, partLookOf(part)), 0);
+  const look = part.kind === "patch" ? part.look : undefined;
+  return finishPiece(look === "bow" || look === "ribbonTie" ? draftRibbonPart({ ...part, look }, shape) : draftPatchPart({ ...part, look }, shape), allowance);
+}
 
 /** A patch's place drawn on the piece it is sewn to, as dashed guides; one wholly on the mirrored half is drawn on the half that is cut. */
 function withGuide(piece: PatternPiece, shape: PartShape): PatternPiece {
@@ -23,7 +31,7 @@ function withGuide(piece: PatternPiece, shape: PartShape): PatternPiece {
 export function withPartPieces(pattern: DraftedPattern, spec: GarmentSpec): DraftedPattern {
   const shapes = partShapes(spec, pattern);
   if (!shapes.size) return pattern;
-  const parts = (spec.addedParts ?? []).flatMap((part) => { const shape = shapes.get(part.id); return shape ? [finishPiece(draftOf(part, shape), spec.style.seamAllowance)] : []; });
+  const parts = (spec.addedParts ?? []).flatMap((part) => { const shape = shapes.get(part.id); return shape ? [draftOf(part, shape, spec.style.seamAllowance)] : []; });
   const sheet = layoutPieces(parts);
   parts.forEach((piece) => { piece.origin = { x: piece.origin.x, y: piece.origin.y + pattern.height }; });
   const taken = new Set([...shapes.values()].flatMap((shape) => (shape.kind === "edge" ? [shape.on] : [])));

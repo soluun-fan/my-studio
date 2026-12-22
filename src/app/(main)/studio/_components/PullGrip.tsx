@@ -7,7 +7,7 @@ import { useGripDrag } from "../_features/useGripDrag";
 import GripButton from "./GripButton";
 
 type PullGripProps = {
-  kind: ShapeKey; text: string; label: string; value: string; range: ShapeRange;
+  kind: Exclude<ShapeKey, "count">; text: string; label: string; value: string; range: ShapeRange;
   /** Where on the cloth, the way it is pulled for more, how much one cm of pull adds, and how far off the cloth it sits (px). */
   at: Vec3; along: Vec3; perCm: number; nudge: { x: number; y: number };
   onPull: (value: number) => void; onDrop: (isKept: boolean) => void; onKey: (value: number) => void;

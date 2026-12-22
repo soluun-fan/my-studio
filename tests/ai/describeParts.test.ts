@@ -19,7 +19,7 @@ beforeEach(() => { readers.list = []; });
 
 describe("describing a part in words (D-67)", () => {
   it("asks the reader chain in words only, with the person's text and no photo, and keeps only the agreed words", async () => {
-    const claude = answering("claude", async () => ({ parts: [SAILOR, { ...SAILOR, name: "bow" }] }));
+    const claude = answering("claude", async () => ({ parts: [SAILOR, { ...SAILOR, name: "godet" }] }));
     await expect(describeParts("a big sailor collar", undefined, [claude])).resolves.toEqual([SAILOR]);
     const [ask] = claude.ask.mock.calls[0] as [ReaderAsk];
     expect(ask.text).toContain("a big sailor collar");
