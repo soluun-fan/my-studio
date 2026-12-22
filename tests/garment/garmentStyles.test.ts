@@ -8,7 +8,7 @@ import type { FabricId } from "@/types/fabric";
 import type { GarmentKind, GarmentSpec, StyleOptions } from "@/types/pattern";
 import { garmentCrossings } from "./garmentCrossings";
 
-// D-77: each new style drapes on the standing figure without cloth through cloth or into the body.
+// D-78: each new style drapes on the standing figure without cloth through cloth or into the body.
 const BODY = { kind: "body", gender: "female", display: "full", pose: "relaxed" } as const;
 const styled = (kind: GarmentKind, style: Partial<StyleOptions>): GarmentSpec => {
   const spec = applyGarmentKind(DEFAULT_SPEC, kind);
@@ -32,7 +32,7 @@ const drape = (spec: GarmentSpec, fabric: FabricId, part: string) => {
   return { hemSpread: Math.max(...hemXs) - Math.min(...hemXs), crossings: garmentCrossings(positions, mesh.triangles), inside, isFinite: Array.from(positions).every(Number.isFinite) };
 };
 
-describe("skirt shapes draped (D-77)", () => {
+describe("skirt shapes draped (D-78)", () => {
   it.each([["jersey"], ["poplin"]] as [FabricId][])("in %s: half circle, full circle and gathered each rest clean and stand out past the drafted skirt", (fabric) => {
     const drafted = drape(styled("skirt", {}), fabric, "skirtFront");
     for (const skirt of ["flared", "circle", "gathered"] as const) {
@@ -43,7 +43,7 @@ describe("skirt shapes draped (D-77)", () => {
   }, 2_400_000);
 });
 
-describe("dress circle skirt and three-quarter sleeves draped (D-77)", () => {
+describe("dress circle skirt and three-quarter sleeves draped (D-78)", () => {
   it("rest clean in jersey", () => {
     for (const style of [{ skirt: "circle" }, { dressSleeve: "threeQuarter" }] as Partial<StyleOptions>[]) {
       const settled = drape(styled("dress", style), "jersey", "front");
@@ -52,7 +52,7 @@ describe("dress circle skirt and three-quarter sleeves draped (D-77)", () => {
   }, 1_800_000);
 });
 
-describe("the flared trouser leg draped (D-77)", () => {
+describe("the flared trouser leg draped (D-78)", () => {
   it.each([["jersey"], ["denim"]] as [FabricId][])("in %s: rests clean and opens wider at the hem than the straight leg", (fabric) => {
     const [straight, flared] = [drape(styled("pants", {}), fabric, "pantsFront"), drape(styled("pants", { legShape: "flared" }), fabric, "pantsFront")];
     const said = JSON.stringify({ straight, flared });

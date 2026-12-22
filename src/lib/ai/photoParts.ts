@@ -1,5 +1,6 @@
 import type { PhotoPart } from "@/types/photoParts";
 import { CLOTH_PHOTO_PARTS } from "./clothPhotoParts";
+import { TRIM_PHOTO_PARTS } from "./trimPhotoParts";
 
 /**
  * What a garment photo is read for, part by part (E2). Each new element drafted by the studio adds its choice here with a
@@ -104,6 +105,7 @@ export const PHOTO_PARTS: PhotoPart[] = [
     { value: "plain", look: "the sleeve ends in the garment's own colour, at most a thin edging line" },
     { value: "contrast", look: "a band of another colour several centimetres deep at each sleeve end" },
   ] },
+  ...TRIM_PHOTO_PARTS,
   { field: "deelOpening", about: "Deels only: where the front flap ends, seen as the wearer.", otherwise: "right", choices: [
     { value: "right", look: "the outer front laps across to the wearer's right side and fastens under the right arm" },
     { value: "left", look: "the outer front laps across to the wearer's left side" },

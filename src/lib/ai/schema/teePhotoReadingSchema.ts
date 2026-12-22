@@ -41,6 +41,10 @@ export const teePhotoReadingSchema = z.object({
   deelSleeveEnd: readingField(z.enum(["plain", "hoof_cuff"])),
   /** A deel's sleeve ends finished in a band of another colour (a turned-back cuff); a reader that leaves it out reads "plain". */
   cuff: readingField(z.enum(["plain", "contrast"])).catch({ value: "plain", confidence: "low", source: "guessed" }),
+  /** How a contrast edging shows, the sash's own pattern and what is worn at the waist (D-77); a reader that leaves one out reads its first value. */
+  trimWidth: readingField(z.enum(["line", "band", "double"])).catch({ value: "line", confidence: "low", source: "guessed" }),
+  sashPattern: readingField(z.enum(["plain", "brocade", "embroidered", "striped"])).catch({ value: "plain", confidence: "low", source: "guessed" }),
+  beltKind: readingField(z.enum(["sash", "leather_buckle", "cord_tassels", "corset"])).catch({ value: "sash", confidence: "low", source: "guessed" }),
   deelOpening: readingField(z.enum(["right", "left"])),
   /** The cloth as the reader names it outright; the studio picks the fabric from the properties below (`fabricFromCloth`, plan E4). */
   fabric: readingField(z.enum(EVERYDAY_FABRICS)),

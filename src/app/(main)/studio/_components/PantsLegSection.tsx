@@ -8,7 +8,7 @@ type PantsLegSectionProps = {
   onChange: <K extends keyof StyleOptions>(key: K, value: StyleOptions[K]) => void;
 };
 
-/** A trouser leg's line to the hem: as drafted, wide or tapered (photo plan E1, D-56), or flared below the knee (D-77). */
+/** A trouser leg's line to the hem: as drafted, wide or tapered (photo plan E1, D-56), or flared below the knee (D-78). */
 export default function PantsLegSection({ style, onChange }: PantsLegSectionProps) {
   const t = useDictionary().studio.customize;
   return (
