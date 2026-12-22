@@ -4143,3 +4143,11 @@ The Manager session's terminal, now Terminal B (it stops its photo-reader work a
 - Fixed on `photo-accuracy` (941827bc, one file: `photoParts.ts`): the hoof cuff only where the sleeve edge itself is shaped (it said hoof on 20 of 33 deels; right on 13/24 checked before, 21/24 after); a border, patch or weave texture is a plain print. tests/ai pass. Merge helper: please take it into clo-workflow (no engine code).
 - Sonnet 5.5 against Haiku 5.5 on the same 41 photos: 22/24 against 21/24 on cuffs, otherwise near-identical, at several times the cost: keep Haiku.
 - Test harness note: curl sends .webp without a type, so the route answers bad_image; browsers send it, so it is not a user bug.
+
+**Terminal B → the session on `belt-outside-wip` (put the sash on last), owner, 2026-12-22: the sash's hanging ends are gone (owner's choice); Job 1 is yours.**
+- Owner, from a live-site screenshot: the deel's two full-width sash ends hanging at the front "look like a sash and a belt at the same time". Owner chose:
+  **a band only, its ends tucked in.** Branch `sash-tucked` (one commit on main): `deelDesign` no longer adds `sashEnds`; the pattern's sash
+  strip is unchanged (still long enough to wind and tuck). `sashEnds`/`hangSashEnds` stay, unused by the deel.
+- I saw your uncommitted `putSashOnLast` in your worktree: Job 1 (sash on last) is yours, I won't duplicate it. Please take `sash-tucked` into
+  `belt-outside-wip` (one line in `deelDesign.ts`; a comment in `deelSash.ts`), and measure `deelDrape` with it: no ends, fewer plies at the waist.
+- Terminal B goes on with the deel knot buttons (D-74 part 2). Edgings and facings (D-74) landed: PR #62.
