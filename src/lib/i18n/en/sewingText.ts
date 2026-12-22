@@ -1,5 +1,6 @@
 import { jacketStepsText } from "./jacketStepsText";
 import { partText } from "./partText";
+import { trimStepsText } from "./trimStepsText";
 
 export const sewingText = {
   units: { metres: "m", yards: "yd", cm: "cm" },
@@ -104,6 +105,7 @@ export const sewingText = {
     bodyHemCurved: { title: "Hem the body", detail: "Press up the 2.5 cm hem, easing it round the curves with steam so it lies flat, then twin-needle. With slits, turn the hem and the slit edges together and stitch round the corner." },
   },
   yardageWaistband: "{width} cm wide fabric, {fold}. About {length} cm incl. 10% for shrinkage. Add ~0.1 m rib and a 2.5 cm elastic for the waistband.",
+  trims: trimStepsText,
   dressSteps: {
     prepare: { title: "Prepare and cut", detail: "Wash the fabric first. {fold}. Put every piece marked ON FOLD on the fold; cut the bands once, the armhole bands twice. Snip the notches, no deeper than {sa}." },
     shoulders: { title: "Sew the shoulders", detail: "Right sides together, sew front to back at the shoulders with {sa}. Add clear elastic so the seam does not stretch." },

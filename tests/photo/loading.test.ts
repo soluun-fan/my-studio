@@ -40,7 +40,7 @@ describe("photo loading recovery", () => {
     vi.useFakeTimers();
     vi.mocked(loadClothesSegmenter).mockReturnValue(new Promise(() => {}));
     const pending = segmentClothes({ width: 2, height: 2 } as ImageData);
-    await vi.advanceTimersByTimeAsync(5000);
+    await vi.advanceTimersByTimeAsync(12_000);
     await expect(pending).resolves.toBeNull();
     expect(vi.getTimerCount()).toBe(0);
   });
@@ -52,7 +52,7 @@ describe("photo loading recovery", () => {
       categoryMask: { width: 2, height: 2, getAsUint8Array: () => pixels },
       close: () => pixels.fill(0),
     }) } as unknown as Awaited<ReturnType<typeof loadClothesSegmenter>>);
-    await expect(segmentClothes({ width: 2, height: 2 } as ImageData)).resolves.toEqual({ width: 2, height: 2, isClothes: new Uint8Array([1, 0, 1, 0]) });
+    await expect(segmentClothes({ width: 2, height: 2 } as ImageData)).resolves.toEqual({ width: 2, height: 2, isClothes: new Uint8Array([1, 0, 1, 0]), isFigure: new Uint8Array([1, 0, 1, 0]) });
     expect(vi.getTimerCount()).toBe(0);
   });
 });

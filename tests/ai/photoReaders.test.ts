@@ -12,7 +12,7 @@ const READING: TeePhotoReading = {
   garment: "tee",
   fit: field("regular"),
   neckline: field("crew"),
-  skirtShape: field("straight"),
+  skirtShape: field("straight"), sleeveStyle: field("setIn"),
   sleeve: field("short"),
   bodyLength: field("regular"),
   collar: field("none"), deelCollar: field("stand"), deelSleeveEnd: field("plain"), deelOpening: field("right"), lengthClass: field("medium"),

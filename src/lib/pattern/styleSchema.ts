@@ -14,6 +14,7 @@ export const styleSchema = z.object({
   skirt: z.enum(["straight", "flared", "gathered"]).optional(),
   hasSash: z.boolean().optional(),
   dressSleeve: z.enum(["none", "short", "long"]).optional(),
+  deelCuff: z.enum(["pointed"]).optional(),
   sleeveStyle: z.enum(SLEEVE_STYLES).optional(),
   collar: z.enum(["polo", "mandarin", "shirt", "henley", "hood"]).optional(),
   closure: z.enum(["zip"]).optional(),

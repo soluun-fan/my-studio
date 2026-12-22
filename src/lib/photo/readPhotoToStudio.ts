@@ -12,8 +12,10 @@ import type { AiErrorCode, TeePhotoReading } from "@/types/ai";
 import { detectPose } from "./detectPose";
 import { fitFromWidth } from "./fitFromWidth";
 import { kindFromPhoto } from "./kindFromPhoto";
+import { hemOfReading } from "./hemOfReading";
 import { keepStudioPhoto } from "./keepStudioPhoto";
 import { keepStudioReview } from "./keepStudioReview";
+import { loadClothesSegmenter } from "./loadClothesSegmenter";
 import { photoColours } from "./photoColours";
 import { photoGuides } from "./photoGuides";
 import { photoMeasures } from "./photoMeasures";
@@ -43,6 +45,8 @@ async function readPicture(picture: Blob, signal: AbortSignal): Promise<PhotoToS
   form.append("photo", picture, "photo.jpg");
   // The person in the photo is found in this browser while the server reads the garment.
   const posing = detectPose(picture);
+  // The clothes model is fetched meanwhile, so the first photo of a visit is measured with it too; a failed load is met in `scanPhoto`.
+  loadClothesSegmenter().catch(() => undefined);
   const run = currentPhotoRun();
   const result = await postAiRequest<{ reading: TeePhotoReading }>(`/api/analyse-tee-photo${run ? `?run=${run}` : ""}`, form, signal);
   if (!result.ok) return result;
@@ -50,8 +54,10 @@ async function readPicture(picture: Blob, signal: AbortSignal): Promise<PhotoToS
   const [colours, isKept, found] = await Promise.all([photoColours(picture, reading.garmentBox), keepStudioPhoto(picture), posing]);
   const readKind = garmentKind(readingToSpec(reading, DEFAULT_SPEC));
   // The hem is followed from a clothes mask or the garment's colour; the AI's box, whose edges a small model places loosely, is the fallback.
-  const scan = found && (await scanPhoto(picture, found.pose, readKind));
-  const hemY = found && scan ? (scan.hemY ?? (reading.garmentBox.bottom / 1000) * found.height) : null;
+  // A reader that could not single out one garment ("other") boxed the whole outfit: that box says nothing about a hem.
+  const boxBottom = found && reading.garment !== "other" ? (reading.garmentBox.bottom / 1000) * found.height : undefined;
+  const scan = found && (await scanPhoto(picture, found.pose, readKind, boxBottom));
+  const hemY = found && scan ? hemOfReading(readKind, scan.hemY, (reading.garmentBox.bottom / 1000) * found.height, found.pose, found.height) : null;
   const seen = found && scan && photoMeasures(found.pose, hemY, scan.sleeveAt, found.height, scan.topY ?? null);
   // Where the hem and sleeves lie on the body overrule the reader's kind when they clearly disagree (a long tee read as a dress).
   const kind = seen ? kindFromPhoto(readKind, seen.hem, seen.sleeveAt) : readKind;
@@ -59,7 +65,7 @@ async function readPicture(picture: Blob, signal: AbortSignal): Promise<PhotoToS
   // A dress's sleeve is short or long (D-57), never a measured length: its measure only tells it from a top.
   const measured = seen && (kind === "dress" ? { ...seen, sleeveAt: null } : seen);
   // The garment's width on the body (clothes mask) settles the fit when the person faces the camera; else the AI's reading stays.
-  const fit = measured && (!measured.quality || measured.quality.startsWith("hem_")) ? fitFromWidth(kind, scan.fitWidth ?? null) : null;
+  const fit = measured && (!measured.quality || measured.quality.startsWith("hem_")) ? fitFromWidth(kind, scan.fitWidth ?? null, reading.fit.value) : null;
   const spec = withReadParts(fit ? { ...read, style: { ...read.style, fit } } : read, reading);
   const measures = measured && { ...measured, fit };
   const guides = found && scan && measures ? photoGuides(found, hemY, measures.sleeveAt) : null;

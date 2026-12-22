@@ -4,6 +4,7 @@ import type { GarmentKind, StyleOptions } from "@/types/pattern";
 import PanelSection from "./PanelSection";
 import PartsTray from "./PartsTray";
 import PillGroup from "./PillGroup";
+import DeelStyleSection from "./DeelStyleSection";
 import DressStyleSection from "./DressStyleSection";
 import JacketStyleSection from "./JacketStyleSection";
 import PantsLegSection from "./PantsLegSection";
@@ -78,6 +79,7 @@ export default function CustomizePanel({ kind, style, onChange }: CustomizePanel
         </PanelSection>
       )}
       {kind === "dress" && <DressStyleSection style={style} onChange={onChange} />}
+      {kind === "deel" && <DeelStyleSection style={style} onChange={onChange} />}
       {kind === "tee" && <TeeHemSection style={style} onChange={onChange} />}
       {kind === "tee" && <TeePocketSection style={style} onChange={onChange} />}
       {kind === "jacket" && <JacketStyleSection style={style} onChange={onChange} />}

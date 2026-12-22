@@ -1,8 +1,8 @@
 import type { UndraftedDetail } from "@/types/ai";
 import type { GarmentKind } from "@/types/pattern";
 
-/** A dress is drafted sleeveless or with set-in sleeves (D-57) and can wear a sash, a tee a collar, a quarter zip, a pocket and a hood (D-58), a deel its collar, wrapped front and sash, so none of these is left out of one. */
-const DRAFTED_ON: Partial<Record<GarmentKind, readonly UndraftedDetail[]>> = { dress: ["sleeveless", "belt"], tee: ["collar", "zip", "pockets", "hood"], deel: ["belt", "collar", "wrap"], jacket: ["collar", "buttons", "zip", "pockets", "hood", "cuffs"] };
+/** A dress is drafted sleeveless or with set-in sleeves (D-57) and can wear a sash, a tee a collar, a quarter zip, a pocket, rib cuffs and a hood (D-58), a deel its collar, wrapped front and sash, so none of these is left out of one. */
+const DRAFTED_ON: Partial<Record<GarmentKind, readonly UndraftedDetail[]>> = { dress: ["sleeveless", "belt"], tee: ["collar", "zip", "pockets", "cuffs", "hood"], deel: ["belt", "collar", "wrap"], jacket: ["collar", "buttons", "zip", "pockets", "hood", "cuffs"] };
 /** On a jacket (D-60) a hoodie's front pocket is not the chest pocket, and only a bomber's rib cuffs are drafted, not a folded-collared jacket's cloth ones. */
 const JACKET_LEFT_OUT = (details: readonly UndraftedDetail[]): UndraftedDetail[] =>
   [...(details.includes("hood") ? ["pockets" as const] : []), ...(details.includes("collar") || details.includes("lapels") ? ["cuffs" as const] : [])];

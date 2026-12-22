@@ -1,6 +1,7 @@
 import type { Dictionary } from "@/types/i18n";
 import { jacketStepsText } from "./jacketStepsText";
 import { partText } from "./partText";
+import { trimStepsText } from "./trimStepsText";
 
 export const sewingText: Dictionary["sewing"] = {
   units: { metres: "м", yards: "ярд", cm: "см" },
@@ -105,6 +106,7 @@ export const sewingText: Dictionary["sewing"] = {
     bodyHemCurved: { title: "Хормой", detail: "2.5 см нугалж, муруй хэсгийг уураар зөөлөн суулгаж тэгшилээд хос зүүгээр оёно. Задгайтай бол хормой, задгайн ирмэгийг хамт нугалж булангаар нь эргүүлж оёно." },
   },
   yardageWaistband: "{width} см өргөн даавуу, {fold}. Агшилтын 10%-тай нийт {length} см орчим. Бүслүүрт ~0.1 м судалтай сүлжмэл, 2.5 см өргөн резин нэмнэ.",
+  trims: trimStepsText,
   dressSteps: {
     prepare: { title: "Бэлтгэж, зүсэх", detail: "Даавуугаа эхлээд угаана. {fold}. НУГАЛААН ДЭЭР гэсэн хэсгүүдийг нугалаан дээр тавина; туузнуудыг 1 ширхэг, суганы туузыг 2 ширхэг зүснэ. Тэмдгүүдийг {sa}-ээс гүнзгий биш хайчилна." },
     shoulders: { title: "Мөрийг оёх", detail: "Нүүр талыг нь нийлүүлж, урд арыг мөрөн дээр {sa} оёдлоор оёно. Оёдол сунахгүйн тулд тунгалаг резин нэмнэ." },
