@@ -4,6 +4,7 @@ export const partColourText = {
   hint: "Tap a part here or on the 3D garment, then give it its own colour or print below.",
   regions: { body: "Body", collar: "Collar", hood: "Hood", sleeves: "Sleeves", cuffs: "Cuffs", bands: "Bands", edging: "Edging", sash: "Sash / belt", knots: "Knot buttons", pockets: "Pockets" },
   sameAsBody: "As body",
+  sameAsEdging: "As edging",
   own: "Own colour",
   trims: "Trims",
   trimsHint: "Edging and cuff colours: Fabric › Parts & colours.",
