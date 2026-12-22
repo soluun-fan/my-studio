@@ -5,6 +5,7 @@ import { partCut } from "./partCut";
 import { PART_CUT_LIMITS } from "./partCutLimits";
 import { partEdgeLength } from "./partEdgeLength";
 import { patchPlaceOf } from "./patchPlaceOf";
+import { trimShapeOf } from "@/lib/ornaments/trimShapeOf";
 
 /**
  * How each generated part of the spec is cut on this pattern (as drafted and edited), in order: a tier from the free edge of the part
@@ -21,6 +22,12 @@ export function partShapes(spec: GarmentSpec, pattern: Pick<DraftedPattern, "pie
     if (part.kind === "patch") {
       const place = patchPlaceOf(part, pattern, [...shapes.values()].filter((shape) => shape.kind === "patch"));
       if (place) shapes.set(part.id, place);
+      continue;
+    }
+    if (part.kind === "binding" || part.kind === "knots") {
+      // One binding to an edge, one row of knot buttons (D-71).
+      const trim = [...shapes.values()].some((shape) => shape.kind === part.kind && shape.on === part.on) ? undefined : trimShapeOf(spec, part);
+      if (trim) shapes.set(part.id, trim);
       continue;
     }
     const parent = part.on.startsWith("part-") ? shapes.get(part.on as AddedPartId) : undefined;

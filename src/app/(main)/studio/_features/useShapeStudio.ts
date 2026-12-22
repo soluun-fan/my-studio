@@ -4,7 +4,7 @@ import { type Dispatch, type SetStateAction, useState } from "react";
 import { withPartChanged, type PartChange } from "@/lib/pattern/withPartChanged";
 import { withoutAddedPart } from "@/lib/pattern/withoutAddedPart";
 import { withDescribedParts } from "@/lib/parts/withDescribedParts";
-import type { AddedPartId, PartEdge } from "@/types/addedPart";
+import type { AddedPartId, PartPlace } from "@/types/addedPart";
 import type { TeePhotoReading } from "@/types/ai";
 import type { GarmentSpec } from "@/types/pattern";
 import type { PartRecipe, ShapeKey, ShapeTarget } from "@/types/shaping";
@@ -64,7 +64,7 @@ export function useShapeStudio(spec: GarmentSpec, setSpec: Dispatch<SetStateActi
       return (next.addedParts?.length ?? 0) - (spec.addedParts?.length ?? 0);
     },
     swap: (id: AddedPartId, recipe: PartRecipe, name: string) => setSpec((now) => withPartSwapped(now, id, recipe, name)),
-    move: (id: AddedPartId, to: PartEdge | "front" | "back") => setSpec((now) => withPartMoved(now, id, to)),
+    move: (id: AddedPartId, to: PartPlace) => setSpec((now) => withPartMoved(now, id, to)),
     remove: (id: AddedPartId) => setSpec((now) => withoutAddedPart(now, id)),
   };
 }

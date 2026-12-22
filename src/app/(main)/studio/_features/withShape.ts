@@ -14,5 +14,6 @@ export function withShape(spec: GarmentSpec, target: ShapeTarget, key: ShapeKey,
   if (target.kind !== "part") return { ...spec, measurements: { ...spec.measurements, [target.kind]: value } };
   if (key !== "full") return withPartChanged(spec, target.id, key === "long" ? { depth: value } : { width: value });
   const part = spec.addedParts?.find(({ id }) => id === target.id);
+  if (part?.kind === "knots") return withPartChanged(spec, target.id, { count: value });
   return part?.kind === "edge" ? withPartChanged(spec, target.id, { [fullnessKey(part)]: value }) : spec;
 }
