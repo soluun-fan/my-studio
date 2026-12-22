@@ -33,4 +33,10 @@ export const AI_SETTINGS = {
    * `extrasAsk`). Once the reading is in, they are waited for this long (ms) at most; later, those fields read their defaults.
    */
   extrasGraceMs: 10_000,
+  /**
+   * The most top-level fields one reader request asks (D-88): each ask is cut into chunks of at most this many, asked at once.
+   * Claude compiles each answer schema into a grammar and refuses one that is too large (400): live on 2026-12-23, 13 reading
+   * fields were taken and 18 or 19 refused.
+   */
+  readerChunkFields: 10,
 } as const;
