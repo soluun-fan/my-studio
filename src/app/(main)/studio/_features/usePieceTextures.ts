@@ -1,35 +1,48 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { FABRIC_PRESETS } from "@/lib/cloth/fabricPresets";
 import type { PieceFabrics } from "@/types/drape";
 import type { FabricDye, FabricId, FabricTextures } from "@/types/fabric";
 import type { ClothPieceId } from "@/types/freePiece";
+import type { PieceDye } from "@/types/prints";
 import { fabricTexture } from "./fabricTexture";
 import { requestFabric } from "./requestFabric";
 
-type Drawn = { pieceFabrics?: PieceFabrics; byFabric: Partial<Record<FabricId, FabricTextures>> };
+type Cloth = { fabric: FabricId; dye: FabricDye };
+type Drawn = { byKey: Partial<Record<string, FabricTextures>> };
+const keyOf = ({ fabric, dye }: Cloth) => `${fabric}|${dye.hex}|${dye.print}|${dye.printHex}`;
 
 /**
- * The textures of pieces cut from another fabric than the garment's (`pieceFabrics`), in that fabric's colour (`colours`, else the
- * garment's, which also gives the print): one set per fabric,
- * shared by its pieces. A piece whose set is not drawn yet is absent, and is drawn in the garment's fabric meanwhile.
+ * The textures of pieces cut from other cloth than the garment's: another fabric (`pieceFabrics`, in that fabric's colour from
+ * `colours`, else the garment's) or another colour and print (`pieceDyes`, D-72). One set per cloth, shared by its pieces. A piece
+ * whose set is not drawn yet is absent, and is drawn in the garment's cloth meanwhile.
  */
-export function usePieceTextures(pieceFabrics: PieceFabrics | undefined, { hex, print, printHex }: FabricDye, colours: Partial<Record<FabricId, string>>): Partial<Record<ClothPieceId, FabricTextures>> {
-  const [drawn, setDrawn] = useState<Drawn>({ byFabric: {} });
+export function usePieceTextures(pieceFabrics: PieceFabrics | undefined, garment: { material: FabricId; dye: FabricDye }, colours: Partial<Record<FabricId, string>>, pieceDyes?: Partial<Record<ClothPieceId, PieceDye>>): Partial<Record<ClothPieceId, FabricTextures>> {
+  const { material, dye } = garment;
+  const { hex, print, printHex } = dye;
+  const cloths = useMemo(() => {
+    const pieces = new Set([...Object.keys(pieceFabrics ?? {}), ...Object.keys(pieceDyes ?? {})] as ClothPieceId[]);
+    return [...pieces].map((piece): [ClothPieceId, Cloth] => {
+      const fabric = pieceFabrics?.[piece] ?? material, own = pieceDyes?.[piece];
+      const ground = own?.hex ?? (pieceFabrics?.[piece] ? colours[fabric] : undefined) ?? hex;
+      return [piece, { fabric, dye: { hex: ground, print: own?.print ?? print, printHex: own?.printHex ?? printHex } }];
+    });
+  }, [pieceFabrics, pieceDyes, material, colours, hex, print, printHex]);
+  const [drawn, setDrawn] = useState<Drawn>({ byKey: {} });
   useEffect(() => {
     let isCurrent = true;
-    const ids = [...new Set(Object.values(pieceFabrics ?? {}))].filter((id): id is FabricId => id !== undefined);
-    void Promise.all(ids.map(async (id) => {
-      const weave = FABRIC_PRESETS[id].weave, own = colours[id] ?? hex, maps = await requestFabric(weave, { hex: own, print, printHex });
-      return [id, { weave, hex: own, fabric: id, color: fabricTexture(maps.color, true), height: fabricTexture(maps.height, false), roughness: fabricTexture(maps.roughness, false) }] as const;
-    })).then((sets) => { if (isCurrent) setDrawn({ pieceFabrics, byFabric: Object.fromEntries(sets) }); });
+    const unique = [...new Map(cloths.map(([, cloth]) => [keyOf(cloth), cloth])).values()];
+    void Promise.all(unique.map(async (cloth) => {
+      const weave = FABRIC_PRESETS[cloth.fabric].weave, maps = await requestFabric(weave, cloth.dye);
+      return [keyOf(cloth), { weave, hex: cloth.dye.hex, fabric: cloth.fabric, color: fabricTexture(maps.color, true), height: fabricTexture(maps.height, false), roughness: fabricTexture(maps.roughness, false) }] as const;
+    })).then((sets) => { if (isCurrent) setDrawn({ byKey: Object.fromEntries(sets) }); });
     return () => { isCurrent = false; };
-  }, [pieceFabrics, hex, print, printHex, colours]);
-  useEffect(() => () => Object.values(drawn.byFabric).forEach((set) => { set.color.dispose(); set.height.dispose(); set.roughness.dispose(); }), [drawn]);
+  }, [cloths]);
+  useEffect(() => () => Object.values(drawn.byKey).forEach((set) => { set?.color.dispose(); set?.height.dispose(); set?.roughness.dispose(); }), [drawn]);
   const byPiece: Partial<Record<ClothPieceId, FabricTextures>> = {};
-  for (const [piece, id] of Object.entries(pieceFabrics ?? {}) as [ClothPieceId, FabricId][]) {
-    const set = drawn.byFabric[id];
+  for (const [piece, cloth] of cloths) {
+    const set = drawn.byKey[keyOf(cloth)];
     if (set) byPiece[piece] = set;
   }
   return byPiece;

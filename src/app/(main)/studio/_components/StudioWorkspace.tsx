@@ -1,4 +1,4 @@
-import { type CSSProperties, useCallback } from "react";
+import { type CSSProperties, useCallback, useMemo } from "react";
 import { useDictionary } from "@/lib/i18n/useDictionary";
 import type { UndraftedDetail } from "@/types/ai";
 import type { PhotoLook } from "@/types/fabric";
@@ -40,7 +40,7 @@ import StudioMeasureDialog from "./StudioMeasureDialog";
 import PatternCanvas from "./PatternCanvas";
 import PhotoReference from "./PhotoReference";
 import PieceDetailPanel from "./PieceDetailPanel";
-import PropertyEditor from "./PropertyEditor";
+import PropertyEditor from "./PropertyEditor"; import PiecePrintSection from "./PiecePrintSection";
 import { pieceLabel } from "@/lib/pattern/pieceLabel";
 import StudioHeader from "./StudioHeader";
 import ProjectActions from "./ProjectActions";
@@ -54,7 +54,7 @@ import { usePieceFlags } from "../_features/usePieceFlags";
 import { usePieceClipboard } from "../_features/usePieceClipboard";
 import { useCutHalfFabric } from "../_features/useCutHalfFabric";
 import type { FreePieceId } from "@/types/freePiece";
-import { useOutfit } from "../_features/useOutfit"; import { useShapeStudio } from "../_features/useShapeStudio"; import { ShapeContext } from "../_features/ShapeContext";
+import { useOutfit } from "../_features/useOutfit"; import { ClothLookContext } from "../_features/ClothLookContext"; import { useShapeStudio } from "../_features/useShapeStudio"; import { ShapeContext } from "../_features/ShapeContext";
 import { wornAsEdited } from "../_features/wornAsEdited";
 import { useTrimsStudio } from "../_features/useTrimsStudio";
 
@@ -63,7 +63,7 @@ type StudioWorkspaceProps = { initialSpec: GarmentSpec; initialLook?: PhotoLook;
 export default function StudioWorkspace({ initialSpec, initialLook, showPhoto, photoDetails, restoreSaved, locale }: StudioWorkspaceProps) {
   const t = useDictionary();
   const fabric = useFabricChoice(initialLook);
-  const studio = useStudioState(initialSpec, t.sewing, fabric.material);
+  const studio = useStudioState(initialSpec, t.sewing, fabric.material, fabric.dye.print);
   const exporter = usePatternExport(studio.pattern, garmentKind(studio.spec), t.studio.customize.kinds[garmentKind(studio.spec)], t.pattern.print);
   const theme = useTheme(), layout = useWorkspaceLayout(), guide = useStudioStep(layout.setViewMode), settings = useSettingsState();
   const viewMode = guide.isGuided && layout.viewMode === "split" ? "3d" : layout.viewMode, showProperties = layout.showProperties && !guide.isGuided; usePhotoStep("pattern_generated", viewMode !== "3d");
@@ -88,18 +88,19 @@ export default function StudioWorkspace({ initialSpec, initialLook, showPhoto, p
   }), project = useProjectFile(history, t.project);
   useWorkspaceCommands({ avatar: { mannequin, change: changeMannequin, reset: resetAvatar } });
   const library = useLibraryLoader({ setKind: studio.setKind, applyPreset: studio.setSpec, changeMannequin, recent: project.recent, openRecent: project.openRecent });
-  const details = pieceDetails(studio.pattern, selection.selectedPiece);
+  const details = pieceDetails(studio.pattern, selection.selectedPiece), clothLook = useMemo(() => ({ spec: studio.spec, setSpec, pattern: studio.pattern, dye: { hex: fabric.dye.hex, print: fabric.dye.print, printHex: fabric.dye.printHex } }), [studio.spec, setSpec, studio.pattern, fabric.dye.hex, fabric.dye.print, fabric.dye.printHex]);
   const body = useBodyProfile();
+  const piecePrint = <PiecePrintSection spec={studio.spec} setSpec={setSpec} piece={selection.selectedPiece} name={selection.selectedPiece ? pieceLabel(studio.pattern.pieces.find((piece) => piece.id === selection.selectedPiece) ?? { id: selection.selectedPiece }, t.pattern.pieces) : ""} garment={fabric.dye} />;
   // The Property Editor and Object Browser: their own column from md up (View menu), under the Library tab on phones (3D first, sticky).
   const fabricPanel = <PropertyEditor selection={<><SelectionSection spec={studio.spec} material={material} details={details} edge={selection.pickedEdge} onSpec={setSpec} />{details && <div className="max-md:hidden"><PieceDetailPanel details={details} onClose={() => selection.selectPiece(null)} isDocked /></div>}</>} browser={{ pieces: <PieceList pieces={studio.pattern.pieces} selected={selection.selectedPieces} onSelect={selection.selectPiece} flags={flags.flags} onHide={flags.toggleHidden} onLock={flags.toggleLocked} onRename={(id, name) => studio.freePieces.change(id as FreePieceId, { name })} />,
             sewing: <SeamList spec={studio.spec} pattern={studio.pattern} picked={selection.pickedSeam} onPick={selection.pickSeam} seams={studio.seams} />, garments: <OutfitSection edited={studio.spec} outfit={outfit.outfit} onFabric={outfit.setFabric}
-            onMove={outfit.move} onRemove={outfit.remove} onEdit={(index) => history.apply(wornAsEdited(history.snapshot, index), "outfit")} /> }} material={material} dye={fabric.dye} tuning={physics.tuning} onMaterial={setMaterial} onProperty={physics.setProperty} onReset={physics.reset} pieces={{ selected: selection.selectedPiece, fabrics: pieceFabrics, onFabric: setPieceFabric, colours, nameOf: (id) => pieceLabel(studio.pattern.pieces.find((piece) => piece.id === id) ?? { id }, t.pattern.pieces) }} />;
+            onMove={outfit.move} onRemove={outfit.remove} onEdit={(index) => history.apply(wornAsEdited(history.snapshot, index), "outfit")} /> }} material={material} dye={fabric.dye} onDye={fabric.changeDye} piecePrint={piecePrint} tuning={physics.tuning} onMaterial={setMaterial} onProperty={physics.setProperty} onReset={physics.reset} pieces={{ selected: selection.selectedPiece, fabrics: pieceFabrics, onFabric: setPieceFabric, colours, nameOf: (id) => pieceLabel(studio.pattern.pieces.find((piece) => piece.id === id) ?? { id }, t.pattern.pieces) }} />;
   const reference = photo && <PhotoReference photo={photo} details={photoDetails} look={{ spec: studio.spec, fabric: fabric.material, print: fabric.dye.print }} studio={{ setSpec, setMaterial, changeDye: fabric.changeDye }} />;
 
   return (
     <div className={`uran ${theme.isDark ? "" : "light"} ${guide.isGuided ? "guided" : ""} studio flex min-h-screen flex-col bg-app font-sans text-ink max-md:pt-[env(safe-area-inset-top)] max-md:pb-[env(safe-area-inset-bottom)] max-md:[--stage-h:max(50svh,300px)] lg:h-screen lg:overflow-hidden`}>
       {/* While the measurement dialog is open, the studio behind it is out of reach for Tab and screen readers. */}
-      <StudioSettingsContext value={settings}><ShapeContext value={shape}>
+      <StudioSettingsContext value={settings}><ShapeContext value={shape}><ClothLookContext value={clothLook}>
       <div inert={body.isDialogOpen} className="contents">
         <StudioHeader
           title={`${project.name} · ${garmentTitle(studio.spec, t.studio.title)}`}
@@ -118,7 +119,7 @@ export default function StudioWorkspace({ initialSpec, initialLook, showPhoto, p
             onSizeToAvatar={({ bust, waist, hip }) => setSpec((current) => ({ ...current, measurements: { ...current.measurements, chest: bust, waist, hip } }))}
             dye={fabric.dye} colourways={fabric.colourways} wearer={body.profile?.wearer ?? null}
             onMeasurement={studio.setMeasurement} onOpenMeasureDialog={body.openDialog} onStyle={studio.setStyle}
-            onDye={fabric.changeDye} library={library} fabricPanel={fabricPanel} projectActions={<ProjectActions project={project} onOpenPhoto={photoImport.choose} exporter={exporter} />} />
+            onDye={fabric.changeDye} piecePrint={piecePrint} library={library} fabricPanel={fabricPanel} projectActions={<ProjectActions project={project} onOpenPhoto={photoImport.choose} exporter={exporter} />} />
           <LibraryDropZone onLoad={library.load} className="relative flex flex-col max-md:sticky max-md:top-[env(safe-area-inset-top)] max-md:z-30 max-md:order-first max-md:h-[var(--stage-h)] max-md:bg-app lg:min-h-0 lg:flex-row lg:divide-x lg:divide-line">
             {viewMode !== "pattern" && <div style={{ "--split": `${layout.split * 100}%` } as CSSProperties} className={`flex min-w-0 flex-col lg:min-h-0 ${viewMode === "split" ? "flex-1 lg:shrink-0 lg:grow-0 lg:basis-(--split)" : "flex-1"}`}><GarmentPanel mannequin={mannequin} material={material} spec={studio.spec} dye={fabric.dye} tuning={physics.tuning} pieceFabrics={pieceFabrics} pieceContacts={contacts.pieceContacts} pieceColours={colours} fabricLooks={fabricLooks.looks} selection={selection} pieceFlags={flags.flags} outfit={outfit.outfit.length > 0 ? outfit.outfit : undefined} onSpec={setSpec} /></div>}
             {viewMode === "split" && <div className="contents max-md:hidden"><SplitHandle split={layout.split} label={t.studio.header.split} onSplit={layout.setSplit} /></div>}
@@ -141,7 +142,7 @@ export default function StudioWorkspace({ initialSpec, initialLook, showPhoto, p
         </div>
         {!guide.isGuided && <StudioStatusBar pattern={studio.pattern} yardage={studio.yardage} material={material} />}
       </div>
-      </ShapeContext></StudioSettingsContext>
+      </ClothLookContext></ShapeContext></StudioSettingsContext>
       {body.isDialogOpen && <StudioMeasureDialog body={body} spec={studio.spec} setSpec={setSpec} mannequin={mannequin} changeMannequin={changeMannequin} />}
     </div>
   );

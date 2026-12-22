@@ -24,6 +24,7 @@ export type GarmentSpec = {
   /** Seam allowances set by hand per edge, with corner styles (plan B6). */ allowances?: import("./allowance").GarmentAllowances;
   /** Pieces put on an arrangement point round the avatar (C6), by piece key; absent = each starts where its garment lays it. */ arrangement?: import("./arrangement").Arrangement;
   /** Graphics and logos printed on pieces (F4): display only, left out of every drape. */ graphics?: import("./pieceGraphic").PieceGraphic[];
+  /** How the print is laid on the pieces (D-72): each piece's colour and print, matching, border, placed motif; display and cutting only, never draped. */ prints?: import("./prints").PrintPlan;
 };
 export type Point = { x: number; y: number };
 /**
@@ -116,7 +117,6 @@ export type DraftedPattern = {
   /** Rib neckband length before it is stretched into the neckline (cm). */ neckbandLength: number;
   /** Largest length difference (cm) between front and back seams sewn together (shoulders, sides). */ seamMismatch: number;
 };
-
 export type SewingStep = { title: string; detail: string };
 
 export type PromptTag = { field: "fit" | "neckline" | "sleeve" | "length" | "knit" | MeasurementKey; value?: string | number };
@@ -128,6 +128,8 @@ export type YardageEstimate = {
   lengthCm: number;
   yards: number;
   meters: number;
+  /** Length (cm) added so a matched print can be laid on every piece (D-72), included in `lengthCm`; absent = none. */
+  printExtraCm?: number;
   /** What else to buy for the trims added (D-64): straps, elastic, zips; absent = nothing. */
   alsoNeeded?: import("./trimNotion").TrimNotion[];
 };

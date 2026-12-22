@@ -18,14 +18,15 @@ import { trimNotions } from "@/lib/trims/trimNotions";
 import { trimSteps } from "@/lib/trims/trimSteps";
 import { withoutBoughtTrims } from "@/lib/trims/withoutBoughtTrims";
 import { withHeadOpening } from "@/lib/pattern/withHeadOpening";
-import type { FabricId } from "@/types/fabric";
+import type { FabricId, FabricPrint } from "@/types/fabric";
+import { withPrintRepeat } from "@/lib/prints/withPrintRepeat";
 
 /**
  * Garment spec plus everything derived from it (pattern, steps, yardage), recalculated live. The spec given out is the one that
  * can be sewn in `material`: a woven neck smaller than the head gets its back zip here (P2.2), so the 2D, the 3D, the export
  * and the photo path all see it, and choosing a knit takes it away again.
  */
-export function useStudioState(initialSpec: GarmentSpec, stepText: Dictionary["sewing"], material: FabricId) {
+export function useStudioState(initialSpec: GarmentSpec, stepText: Dictionary["sewing"], material: FabricId, print: FabricPrint = "plain") {
   const [edited, setSpec] = useState<GarmentSpec>(initialSpec);
   const spec = useMemo(() => withHeadOpening(edited, material), [edited, material]);
 
@@ -34,8 +35,8 @@ export function useStudioState(initialSpec: GarmentSpec, stepText: Dictionary["s
   const notions = useMemo(() => trimNotions(spec, pattern), [spec, pattern]);
   const yardage = useMemo(() => {
     const bought = notions.filter((notion) => notion.kind === "zipper" || notion.isBought);
-    return { ...estimateYardage(withoutBoughtTrims(pattern, spec)), ...(bought.length ? { alsoNeeded: bought } : {}) };
-  }, [pattern, spec, notions]);
+    return { ...withPrintRepeat(estimateYardage(withoutBoughtTrims(pattern, spec)), pattern, print, spec.prints), ...(bought.length ? { alsoNeeded: bought } : {}) };
+  }, [pattern, spec, notions, print]);
   const steps = useMemo(() => [...buildSewingSteps(spec, stepText, yardage.layout), ...trimSteps(notions, stepText.trims)], [spec, stepText, yardage.layout, notions]);
 
   const setMeasurement = (key: MeasurementKey, value: number) =>

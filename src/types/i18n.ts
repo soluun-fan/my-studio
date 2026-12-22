@@ -33,6 +33,7 @@ import type { arrangementText } from "@/lib/i18n/en/arrangementText";
 import type { graphicText } from "@/lib/i18n/en/graphicText";
 import type { stepsText } from "@/lib/i18n/en/stepsText";
 import type { shapeText } from "@/lib/i18n/en/shapeText";
+import type { printText } from "@/lib/i18n/en/printText";
 
 export type Locale = "mn" | "en";
 
@@ -72,4 +73,5 @@ export type Dictionary = {
   graphics: typeof graphicText;
   steps: typeof stepsText;
   shaping: typeof shapeText;
+  prints: typeof printText;
 };

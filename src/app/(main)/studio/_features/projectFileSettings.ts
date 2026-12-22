@@ -4,7 +4,7 @@
  */
 export const PROJECT_FILE = {
   app: "uran-studio",
-  version: 2,
+  version: 3,
   extension: ".uran.json",
   mimeType: "application/json",
   recentKey: "uran.studio.recent.v1",

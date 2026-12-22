@@ -31,7 +31,7 @@ const queued = () => [...orders].filter(([, order]) => !order.isStarted);
 const keyOf = ({ spec, mannequin, quality, ...rest }: DrapeRequest) => {
   const display = mannequin.kind === "form" && mannequin.display === "none" ? "shoulders" : mannequin.display;
   const internalLines = spec.internalLines?.filter((line) => line.use === "fold");
-  const garment = { ...spec, kind: garmentKind(spec), graphics: undefined, internalLines: internalLines?.length ? internalLines : undefined };
+  const garment = { ...spec, kind: garmentKind(spec), graphics: undefined, prints: undefined, internalLines: internalLines?.length ? internalLines : undefined };
   return stableJson({ ...rest, spec: garment, mannequin: { ...mannequin, display }, quality: quality ?? "normal" });
 };
 

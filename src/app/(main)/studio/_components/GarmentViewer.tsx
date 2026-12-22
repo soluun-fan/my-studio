@@ -4,7 +4,7 @@ import type { ClothPieceId } from "@/types/freePiece"; import type { PieceFlags 
 import type { FabricDye, FabricId, FabricLooks } from "@/types/fabric";
 import { ContactShadows, OrbitControls } from "@react-three/drei";
 import { Canvas } from "@react-three/fiber";
-import { type ComponentRef, useMemo, useRef } from "react";
+import { type ComponentRef, useContext, useMemo, useRef } from "react";
 import { NeutralToneMapping } from "three";
 import { FABRIC_PRESETS } from "@/lib/cloth/fabricPresets";
 import { VIEWER } from "@/lib/constants";
@@ -14,7 +14,7 @@ import type { MannequinMesh } from "@/types/mannequin"; import type { GarmentSpe
 import { cameraPosition } from "../_features/cameraPosition";
 import { handlesFirst } from "../_features/handlesFirst";
 import type { LiveClothLink } from "../_features/LiveClothLink";
-import { useFabricTextures } from "../_features/useFabricTextures";
+import { useFabricTextures } from "../_features/useFabricTextures"; import { ClothLookContext } from "../_features/ClothLookContext";
 import { usePieceTextures } from "../_features/usePieceTextures";
 import { useViewerFrame } from "../_features/useViewerFrame";
 import CameraRig from "./CameraRig";
@@ -67,7 +67,7 @@ export default function GarmentViewer(props: GarmentViewerProps) {
   const cloth = useFabricTextures(FABRIC_PRESETS[material].weave, dye, material);
   // Bands are knitted plain, in the cloth's colour.
   const rib = useFabricTextures("rib", { ...dye, print: "plain" });
-  const pieceTextures = usePieceTextures(props.pieceFabrics, dye, props.pieceColours);
+  const pieceTextures = usePieceTextures(props.pieceFabrics, { material, dye }, props.pieceColours, useContext(ClothLookContext)?.spec.prints?.pieces);
   const shape = useShape(), pieceFlags = useShownFlags(props.pieceFlags, spec, Boolean(props.isShaping));
   const controls = useRef<ComponentRef<typeof OrbitControls>>(null);
   const centerY = (frame.topY + frame.bottomY) / 2;

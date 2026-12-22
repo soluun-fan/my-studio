@@ -1,0 +1,50 @@
+import { useId } from "react";
+import { FABRIC_TILE_MM } from "@/lib/constants";
+import { BORDER_STRIP } from "@/lib/prints/borderStrip";
+import { pieceDyeOf } from "@/lib/prints/pieceDyeOf";
+import { printOffsets } from "@/lib/prints/printOffsets";
+import { printPictureUrl } from "@/lib/prints/printPictureUrl";
+import type { PatternPiece } from "@/types/pattern";
+import type { PrintLayout } from "../_features/usePrintLayout";
+
+type PiecePrintFillProps = { piece: PatternPiece; layout: PrintLayout };
+
+const TILE_CM = FABRIC_TILE_MM / 10;
+
+/**
+ * The cloth's print on one 2D piece, true to size and along its grain (D-72): the print's repeat set where matching puts it,
+ * the border of хээ standing on the hem, and the placed motif; inside the cut line, under the piece's lines. Screen only: the
+ * export carries the marks (`PrintMarksLayer`), not the ink.
+ */
+export default function PiecePrintFill({ piece, layout }: PiecePrintFillProps) {
+  const id = useId();
+  const { look, plan } = layout;
+  const dye = pieceDyeOf(look.dye, plan, piece.id);
+  const offset = (dye.print === look.dye.print ? layout.offsets : printOffsets(look.pattern, dye.print, plan))[piece.id] ?? { dx: 0, dy: 0 };
+  const hem = layout.hems[piece.id], border = plan?.border, motif = layout.motif?.piece === piece.id ? layout.motif : null;
+  if (dye.print === "plain" && dye.hex === look.dye.hex && !(hem && border) && !motif) return null;
+  const { minX, minY, maxX, maxY } = piece.bounds, centre = layout.anchors[piece.id]?.foldX ?? 0;
+  const depth = border?.depthCm ?? 0, repeat = depth / BORDER_STRIP.heightOverWidth;
+  return (
+    <g data-ui="true" data-print-fill={piece.id} style={{ pointerEvents: "none" }}>
+      <defs>
+        <clipPath id={`${id}clip`}><path d={piece.cutPath} /></clipPath>
+        <pattern id={`${id}tile`} patternUnits="userSpaceOnUse" width={TILE_CM} height={TILE_CM} patternTransform={`translate(${-offset.dx} ${-offset.dy})`}>
+          <image href={printPictureUrl({ tile: dye })} width={TILE_CM} height={TILE_CM} preserveAspectRatio="none" />
+        </pattern>
+        {hem && border && (
+          <pattern id={`${id}strip`} patternUnits="userSpaceOnUse" width={repeat} height={depth} patternTransform={`translate(${centre - repeat / 2} ${hem.y - depth})`}>
+            <image href={printPictureUrl({ strip: border.khee, hex: border.hex ?? dye.printHex })} width={repeat} height={depth} preserveAspectRatio="none" />
+          </pattern>
+        )}
+      </defs>
+      <g clipPath={`url(#${id}clip)`}>
+        <rect x={minX} y={minY} width={maxX - minX} height={maxY - minY} fill={`url(#${id}tile)`} opacity={0.85} />
+        {hem && border && <rect x={minX} y={hem.y - depth} width={maxX - minX} height={depth} fill={`url(#${id}strip)`} />}
+        {motif && plan?.motif && (
+          <image href={printPictureUrl({ motif: plan.motif.khee, hex: plan.motif.hex ?? dye.printHex })} x={motif.x - motif.width / 2} y={motif.y - motif.width / 2} width={motif.width} height={motif.width} opacity={motif.isBehindFold ? 0.55 : 1} />
+        )}
+      </g>
+    </g>
+  );
+}
