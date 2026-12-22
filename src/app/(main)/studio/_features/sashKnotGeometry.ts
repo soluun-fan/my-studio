@@ -2,8 +2,11 @@ import { BufferGeometry, Float32BufferAttribute, SphereGeometry } from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { plainClothAttributes } from "./plainClothAttributes";
 
-/** The knot's lump against the sash's width: this wide round the sash, this high, and this deep (m). */
-const [ALONG, UP, DEEP] = [0.62, 0.5, 0.03];
+/**
+ * The knot's lump against the sash's width: this wide round the sash, this high, and this deep (m). Owner, 2026-12-23: "do we really
+ * need this huge knot": a small flat knot, the wound plies of the бүс the thing that reads (was 0.62, 0.5, 0.03).
+ */
+const [ALONG, UP, DEEP] = [0.34, 0.3, 0.014];
 /** Gathers pulled into the lump from all round, and how deep they are. */
 const GATHERS = 7;
 const GATHER_DEPTH = 0.08;

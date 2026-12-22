@@ -3,10 +3,10 @@ import type { SashFolds } from "@/types/sashFolds";
 
 const glsl = (value: number) => value.toFixed(6);
 
-/** How high (m) a wound ply's edge stands over the ply it laps. */
-const PLY_RISE = 0.0022;
+/** How high (m) a wound ply's edge stands over the ply it laps (2026-12-23: raised from 2.2 mm so the winding reads from the viewer). */
+const PLY_RISE = 0.0045;
 /** How dark the shadow under a ply's edge is: light does not reach under it. */
-const CREASE_SHADE = 0.34;
+const CREASE_SHADE = 0.5;
 /** How high (m) the small creases pulled into the cloth where it is wound tight stand. */
 const GATHER_RISE = 0.0004;
 
