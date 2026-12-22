@@ -35,10 +35,10 @@ describe("ornaments on the garment (D-71)", () => {
 
   it("shapes a binding's width and the number of knot buttons", () => {
     const spec = withRecipe(withRecipe(DEEL, recipe("binding"), "Binding"), recipe("knots"), "Knots");
-    const wider = withShape(spec, { kind: "part", id: "part-1" }, "wide", 2.34), more = withShape(spec, { kind: "part", id: "part-2" }, "full", 7.4);
+    const wider = withShape(spec, { kind: "part", id: "part-1" }, "wide", 2.34), more = withShape(spec, { kind: "part", id: "part-2" }, "count", 7.4);
     expect(wider.addedParts![0]).toMatchObject({ width: 2.3 });
     expect(more.addedParts![1]).toMatchObject({ count: 7 });
-    expect(withShape(spec, { kind: "part", id: "part-2" }, "full", 40).addedParts![1]).toMatchObject({ count: 9 });
+    expect(withShape(spec, { kind: "part", id: "part-2" }, "count", 40).addedParts![1]).toMatchObject({ count: 9 });
   });
 
   it("sews a binding past each piece's edge, unhemmed, and holds knot buttons at their marks on the outer front", () => {

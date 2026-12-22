@@ -38,6 +38,8 @@ export const shapeText: typeof english = {
   shorter: "Богиносгох",
   fuller: "Дэлгэр",
   flatter: "Хавтгай",
+  fewer: "Цөөн",
+  more: "Олон",
   wider: "Өргөн",
   narrower: "Нарийн",
   change: "Солих",
@@ -45,12 +47,13 @@ export const shapeText: typeof english = {
   moveTo: "Хаана оёх",
   done: "Болсон",
   bar: "Хэлбэржүүлэх: {name}",
-  grips: { long: "Урт", full: "Дэлгэр", wide: "Өргөн", move: "Зөөх", size: "Хэмжээ" },
+  grips: { long: "Урт", full: "Дэлгэр", wide: "Өргөн", move: "Зөөх", size: "Хэмжээ", count: "Товч" },
   gripLabels: {
     long: "{name}: уртыг нь татаж эсвэл сумтай товчоор өөрчилнө",
     full: "{name}: дэлгэрийг нь татаж эсвэл сумтай товчоор өөрчилнө",
     wide: "{name}: өргөнийг нь татаж эсвэл сумтай товчоор өөрчилнө",
     move: "{name}: чирж эсвэл сумтай товчоор зөөнө",
     size: "{name}: буланг нь татаж эсвэл сумтай товчоор хэмжээг өөрчилнө",
+    count: "{name}: товчны тоог сумаар өөрчилнө",
   },
 };

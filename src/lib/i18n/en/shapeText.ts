@@ -36,6 +36,8 @@ export const shapeText = {
   shorter: "Shorter",
   fuller: "Fuller",
   flatter: "Flatter",
+  fewer: "Fewer",
+  more: "More",
   wider: "Wider",
   narrower: "Narrower",
   change: "Change",
@@ -43,12 +45,13 @@ export const shapeText = {
   moveTo: "Put it on",
   done: "Done",
   bar: "Shape: {name}",
-  grips: { long: "Length", full: "Fullness", wide: "Width", move: "Move", size: "Size" },
+  grips: { long: "Length", full: "Fullness", wide: "Width", move: "Move", size: "Size", count: "Buttons" },
   gripLabels: {
     long: "{name}: pull for length, or use the arrow keys",
     full: "{name}: pull for fullness, or use the arrow keys",
     wide: "{name}: pull for width, or use the arrow keys",
     move: "{name}: drag to move it, or use the arrow keys",
     size: "{name}: pull the corner to resize, or use the arrow keys",
+    count: "{name}: use the arrow keys for more or fewer",
   },
 };

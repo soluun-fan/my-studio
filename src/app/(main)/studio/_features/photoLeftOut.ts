@@ -4,7 +4,8 @@ import type { PhotoReview } from "@/types/photo";
 
 type ReadName = NonNullable<PhotoReview["leftOut"]>[number];
 const LOOKS = { ruffle: "ruffle", tier: "tier", peplum: "peplum", flounce: "flounce", cape_collar: "capeCollar", bell_cuff: "bellCuff", band: "band", patch: "patch",
-  frill: "frill", peter_pan_collar: "peterPanCollar", sailor_collar: "sailorCollar", flutter_sleeve: "flutterSleeve", cap_sleeve: "capSleeve" } as const satisfies Record<ReadName, keyof Dictionary["shaping"]["recipes"]>;
+  frill: "frill", peter_pan_collar: "peterPanCollar", sailor_collar: "sailorCollar", flutter_sleeve: "flutterSleeve", cap_sleeve: "capSleeve",
+  binding: "binding", knot_buttons: "knots", bow: "bow", ribbon_tie: "ribbonTie", round_patch: "circle", diamond_patch: "diamond" } as const satisfies Record<ReadName, keyof Dictionary["shaping"]["recipes"]>;
 /** Details that say the same as a left-out part, so it is named once. */
 const SAME: Partial<Record<ReadName, UndraftedDetail>> = { ruffle: "ruffles", bell_cuff: "cuffs", patch: "pockets" };
 

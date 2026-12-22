@@ -16,7 +16,7 @@ import { withRecipe } from "./withRecipe";
 import { withShape } from "./withShape";
 
 /** How much one press of Longer or Fuller does (cm, ratio): enough to see, small enough to stop where you like. */
-const PRESS = { long: 2, wide: 2, full: 0.2 } as const;
+const PRESS = { long: 2, wide: 2, full: 0.2, count: 1 } as const;
 
 type DescribedPart = NonNullable<TeePhotoReading["parts"]>[number];
 const sameShape = (a: GarmentSpec, b: GarmentSpec) => JSON.stringify([a.measurements, a.addedParts]) === JSON.stringify([b.measurements, b.addedParts]);
@@ -45,7 +45,7 @@ export function useShapeStudio(spec: GarmentSpec, setSpec: Dispatch<SetStateActi
     },
     press: (key: ShapeKey, way: 1 | -1) => {
       const range = target && shapeRange(spec, target, key);
-      if (range) setSpec((now) => withShape(now, target, key, range.value + way * PRESS[key]));
+      if (range) setSpec((now) => withShape(now, target, key, range.value + way * Math.min(PRESS[key], (range.max - range.min) / 5)));
     },
     setValue: (key: ShapeKey, value: number) => { if (target) setSpec((now) => withShape(now, target, key, value)); },
     changePart: (id: AddedPartId, change: PartChange) => setSpec((now) => withPartChanged(now, id, change)),

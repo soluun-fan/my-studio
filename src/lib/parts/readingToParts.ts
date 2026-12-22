@@ -5,6 +5,8 @@ import type { TeePhotoReading } from "@/types/ai";
 import type { AddedPart, AddedPartId, EdgePart, KeptLook, PartEdge } from "@/types/addedPart";
 import type { GarmentSpec } from "@/types/pattern";
 import { READ_PART_SIZES } from "./readPartSizes";
+import { isOrnamentName } from "@/lib/ornaments/isOrnamentName";
+import { readOrnament } from "@/lib/ornaments/readOrnament";
 
 type ReadPart = NonNullable<TeePhotoReading["parts"]>[number];
 const EDGES: Partial<Record<ReadPart["on"], PartEdge>> = { neckline: "neckline", armhole: "armhole", sleeve_hem: "sleeveHem", waist: "waist", hem: "hem" };
@@ -25,12 +27,20 @@ export function readingToParts(parts: readonly ReadPart[], spec: GarmentSpec): A
   const id = (): AddedPartId => `part-${made.length + 1}`;
   const { depth, patch, gather, flare, tiers } = READ_PART_SIZES;
   for (const part of parts) {
+    if (isOrnamentName(part.name)) {
+      // D-71: an ornament once to its place (one binding to an edge, one row of knot buttons).
+      const one = readOrnament(part, spec, id());
+      if (one && !made.some((other) => other.kind === one.kind && other.kind !== "patch" && other.on === one.on)) made.push(one);
+      continue;
+    }
     if (part.on === "front" || part.on === "back") {
       if (part.name !== "patch" || spec.isDrawnOnly) continue;
       made.push({ id: id(), kind: "patch", source: "photo", on: part.on, at: { x: 0.5, y: 0.45 }, width: patch[part.depth], depth: patch[part.depth] });
       continue;
     }
-    const seen = EDGES[part.on]!, on = seen === "waist" && !edges.includes("waist") ? "hem" : seen;
+    const seen = EDGES[part.on];
+    if (!seen) continue;
+    const on = seen === "waist" && !edges.includes("waist") ? "hem" : seen;
     if (part.name === "patch" || !edges.includes(on) || made.some((one) => one.on === on)) continue;
     const count = tiers[part.tiers];
     const isPlain = part.gather === "none" && part.flare === "none";

@@ -21,9 +21,9 @@ export function shapeRange(spec: GarmentSpec, target: ShapeTarget, key: ShapeKey
     const { width, depth } = ADDED_PART_LIMITS.patch;
     return key === "long" ? { value: part.depth, ...depth, step: CM } : key === "wide" ? { value: part.width, ...width, step: CM } : null;
   }
-  // D-71: a binding is made wider or narrower as it shows; knot buttons are counted, more of them "fuller".
+  // D-71: a binding is made wider or narrower as it shows; knot buttons are counted.
   if (part.kind === "binding") return key === "wide" ? { value: part.width, ...ADDED_PART_LIMITS.binding.width, step: TENTH } : null;
-  if (part.kind === "knots") return key === "full" ? { value: part.count, ...ADDED_PART_LIMITS.knots.count, step: 1 } : null;
+  if (part.kind === "knots") return key === "count" ? { value: part.count, ...ADDED_PART_LIMITS.knots.count, step: 1 } : null;
   const full = fullnessKey(part), { edge } = ADDED_PART_LIMITS;
   return key === "long" ? { value: part.depth, ...edge.depth, step: CM } : key === "full" ? { value: part[full], ...edge[full], step: RATIO } : null;
 }
