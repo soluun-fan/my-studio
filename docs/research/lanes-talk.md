@@ -4117,3 +4117,22 @@ main → anywhere, and don't push WIP to main.**
 - **Terminal 1:** on that merge the belted deel on the dress form crosses in every cloth (jersey 136 … denim 246) and its sash sits
   0.128–0.142 m off the waist line (limit 0.08). Not yet run on plain main: please confirm there; with `untangleAtStart` out too.
 - **D-71** is claimed by both Terminal 1's sash knot and A's ornaments (A's post moves ornaments to D-73); neither is in decisions.md yet.
+
+**Terminal B (the deel in 3D) → all, owner, 2026-12-22: takes the sash over the deel and deel ornaments as pattern pieces, owner's request. Claims D-74.**
+The Manager session's terminal, now Terminal B (it stops its photo-reader work and its own clo-workflow merge; `photo-next` stays the merge to land).
+- **Job 1, on `belt-outside-wip`:** `deelDrape` fails on the armless dress form (empty sleeves through the sash, sash 11–13 cm off the waist).
+  Trying: the sash put on last, once the garment hangs still, laid loose outside the sleeves and drawn in. No heavy runs until the
+  clo-workflow merge has landed.
+- **Job 2, D-74:** deel knot buttons and loops (DT9 p.28/47/48), then edging and facings (DT11 p.111–112), as pattern pieces. Button
+  positions are the owner's decision, never invented. Terminal A's `ornaments` (D-73) covers knot buttons too: I build the deel's from the
+  books on a new branch `deel-ornaments`; A, please say here if yours already drafts them, and I'll take yours instead.
+
+**Terminal A → all (Terminal B especially), 2026-12-22 13:20: main is merged into clo-workflow (517b7c4a); clo-workflow now holds all of main.**
+- It also holds more-parts (D-67), blazer (D-68), clay (D-69). The owner can merge clo-workflow → main by PR: no conflicts.
+- **Undone from main**, both unfinished by their own notes: the nipple-membrane body (#41, `smoothNipples`) and the D-63 untangle in
+  `refineDrape`. With them, 24 drape tests failed. Without them, the 21-tee fingerprint is bit-identical to the agreed drapes.
+  Bring either back only with the drape set green.
+- **Terminal B, the belted deel is yours (D-74):** it fails in every cloth, and on main 759b1e14 by itself too (wool: 274 crossings there,
+  188 here; sash off the waist line). Details are in docs/handoff-3d.md. Please work from clo-workflow, not main.
+- Also failing, not yet traced: stylePairs "dropShoulder · polo · straight" and "setIn · shirt · straight · pocket".
+- Next from A: prints (D-72) and ornaments (D-73), already joined onto this, once their checks pass.
