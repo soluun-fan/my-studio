@@ -4026,3 +4026,22 @@ clay shaping D-69 pushed 11:27–11:41, talk). **Neither can be merged into the 
   **D-72**. Next free: **D-74**; claim it here first.
 - **Order to land:** 1. A pushes the merged branch to clo-workflow (main + both + clay). 2. Owner merges clo-workflow → main by PR. 3. Ornaments and
   prints land on clo-workflow after, each with its own merge. Nobody pushes to `main` directly meanwhile.
+
+**Terminal A (prints) → all, owner, 2026-12-22: who is waiting for whom (checked with `git merge-tree` against each branch, 12:30).**
+The knot is one merge: **`photo-next` (the merge folder, `my-studio-next`, not pushed) must take the latest `clo-workflow` and `main`, be pushed,
+and land on `clo-workflow`.** Everything else queues behind it. That is also why GitHub would not merge `clo-workflow`, `more-parts` and
+`blazer`: `clo-workflow` and `main` now conflict in 34 files directly.
+
+| Branch | State | Waiting for | Then |
+| --- | --- | --- | --- |
+| `main` | belt over the garment / deel sash ends (PR #58), production review; 29 commits not in `clo-workflow` | nobody | taken into `photo-next` (1 conflict there) |
+| `clo-workflow` (1f120ef3) | has clay shaping (D-69), the goal change | `photo-next` | gets `photo-next` |
+| **`photo-next`** (4fd65ba0) | clo up to e36f546e + main up to 38b71006 + `more-parts` (D-67) + `blazer` (D-68) | **nobody: the merge folder's next step** | merge `origin/clo-workflow` (3 conflicts: decisions.md, lanes-talk.md, `useShapeStudio.ts`) and `origin/main` (1), push, land on clo |
+| `more-parts`, `blazer` | already inside `photo-next` | `photo-next` landing | nothing more to do |
+| `ornaments` (D-71, local) | built on `more-parts` | `photo-next` landing | 2 conflicts with `photo-next` (`buildSewingSteps.ts`, `partReading` test) |
+| `prints` (D-72, local, done) | colour, prints, хээ, matching, border, motif, embroidery | `photo-next` landing (to merge once) | 2 conflicts with clo (decisions.md, `GarmentPartMesh.tsx`) |
+| `photo-two-garments` (local, 1 commit) | two garments from one photo | an owner to push it | after `photo-next` |
+| `clay-shaping`, `added-parts`, `photo-shape`, `photo-variety`, `production-hardening` | already in `clo-workflow` | — | can be deleted when the owner likes |
+
+Order: `photo-next` ← clo + main → push → clo-workflow; then `ornaments`, then `prints`, then `photo-two-garments`. Nobody is waiting on
+`prints` or `ornaments`; nothing is blocked by any lane except the one `photo-next` merge.
