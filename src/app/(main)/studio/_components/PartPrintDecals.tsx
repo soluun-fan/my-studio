@@ -9,6 +9,7 @@ import { ClothLookContext } from "../_features/ClothLookContext";
 import { partUvBox } from "../_features/partUvBox";
 import BorderDecal from "./BorderDecal";
 import GraphicDecal from "./GraphicDecal";
+import PieceGraphics from "./PieceGraphics";
 
 type PartPrintDecalsProps = { geometry: BufferGeometry; pieceId: ClothPieceId; finish?: "fabric" | "band" };
 
@@ -25,7 +26,9 @@ export default function PartPrintDecals({ geometry, pieceId, finish }: PartPrint
   const look = useContext(ClothLookContext);
   const box = useMemo(() => partUvBox(geometry), [geometry]);
   const plan = look?.spec.prints;
-  if (!look || !box || finish === "band" || !plan) return null;
+  if (!look || !box || finish === "band") return null;
+  const graphics = <PieceGraphics geometry={geometry} pieceId={pieceId} finish={finish} />;
+  if (!plan) return graphics;
   const ink = pieceDyeOf(look.dye, plan, pieceId).printHex;
   const { border, motif } = plan;
   const hasBorder = border && !NO_BORDER.test(pieceId);
@@ -35,6 +38,7 @@ export default function PartPrintDecals({ geometry, pieceId, finish }: PartPrint
   const map: Affine = [1 / width, 0, 0.5, 0, 1 / width, -(top - width) / width];
   return (
     <>
+      {graphics}
       {hasBorder && (
         <BorderDecal geometry={geometry} src={printPictureUrl({ strip: border.khee, hex: border.hex ?? ink })} heightOverWidth={BORDER_STRIP.heightOverWidth}
           band={{ fromU: -border.depthCm / 100 / BORDER_STRIP.heightOverWidth / 2, repeatU: border.depthCm / 100 / BORDER_STRIP.heightOverWidth, footV: box.minV, heightV: border.depthCm / 100 }} />

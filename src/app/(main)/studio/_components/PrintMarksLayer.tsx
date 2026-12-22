@@ -2,6 +2,7 @@ import { useDictionary } from "@/lib/i18n/useDictionary";
 import type { DraftedPattern, PieceLayout } from "@/types/pattern";
 import { pieceFrameOf } from "../_features/pieceFrameOf";
 import type { PrintLayout } from "../_features/usePrintLayout";
+import EmbroideryMarks from "./EmbroideryMarks";
 
 type PrintMarksLayerProps = { pattern: DraftedPattern; layout: PieceLayout; prints: PrintLayout };
 
@@ -10,7 +11,7 @@ const INK = "var(--print-mark, #b0306a)", SIZE = 0.6;
 /**
  * The print's marks on the pattern (D-72), kept in the SVG and PDF export: a match mark where the same stripe must meet on both
  * sides of a seam (the side seam's top, the sleeve's underarm), "one way" by the grain when the print has an up, the line the
- * border print reaches above each hem, and the placed motif's outline.
+ * border print reaches above each hem, the placed motif's outline and each embroidery's lines.
  */
 export default function PrintMarksLayer({ pattern, layout, prints }: PrintMarksLayerProps) {
   const t = useDictionary().prints;
@@ -46,6 +47,7 @@ export default function PrintMarksLayer({ pattern, layout, prints }: PrintMarksL
           </g>
         );
       })}
+      <EmbroideryMarks pattern={pattern} layout={layout} graphics={prints.look.spec.graphics ?? []} />
     </g>
   );
 }

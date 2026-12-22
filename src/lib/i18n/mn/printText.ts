@@ -33,4 +33,10 @@ export const printText: typeof english = {
   motif: "Байрлуулсан хээ",
   motifAt: { centreBack: "Нурууны дунд", centreFront: "Энгэрийн дунд" },
   motifWidth: "Хээний өргөн (см)",
+  embroidery: "Энэ хэсэг дээрх хатгамал",
+  embroideryHint: "Хэсэг дээр хатгах хээ: 2D хуудсан дээр чирж байрлуулж, хэмжээ, эргэлтийг нь өөрчилнө; хэвлэсэн эсгүүр дээр хүрээг нь тэмдэглэнэ.",
+  embroider: "Хатгах",
+  embroideryFull: "Нэг загварт хамгийн ихдээ 6 зураг, хатгамал байна.",
+  remove: "Хасах",
+  markSize: "{name} · {width} см",
 };

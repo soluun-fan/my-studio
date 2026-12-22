@@ -31,4 +31,10 @@ export const printText = {
   motif: "Placed motif",
   motifAt: { centreBack: "Centre back", centreFront: "Centre front" },
   motifWidth: "Motif width (cm)",
+  embroidery: "Embroidery on this piece",
+  embroideryHint: "An хээ embroidered on the piece: drag it on the 2D sheet to place, size and turn it; its outline is marked on the printed pattern.",
+  embroider: "Embroider",
+  embroideryFull: "A design keeps at most 6 graphics and embroideries.",
+  remove: "Remove",
+  markSize: "{name} · {width} cm",
 };
