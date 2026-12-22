@@ -9,7 +9,7 @@ export const customizeText = {
   cuffChoices: { none: "None", rib: "Rib cuffs" },
   skirt: "Skirt",
   skirts: { straight: "Straight", flared: "Flared", circle: "Circle", gathered: "Gathered" },
-  skirtHint: "Straight follows the fit: slim is a pencil, regular and loose an A-line. Flared is a half circle, circle a full one, gathered a dirndl gathered onto the band.",
+  skirtHint: "Straight follows the fit: slim is a pencil, regular and loose an A-line. Flared is a half circle, gathered a dirndl gathered onto the band.",
   dressSleeve: "Sleeves",
   dressSleeves: { none: "None", short: "Short", threeQuarter: "Three-quarter", long: "Long" },
   sash: "Sash",

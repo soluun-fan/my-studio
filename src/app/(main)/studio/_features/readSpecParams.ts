@@ -83,7 +83,7 @@ export function readSpecParams(params: Record<string, string | string[] | undefi
     kind: garment,
     style: {
       ...DEFAULT_SPEC.style, fit, neckline,
-      ...((garment === "dress" || (garment === "skirt" && skirt !== "straight")) && skirt && { skirt }),
+      ...((garment === "dress" || (garment === "skirt" && skirt !== "straight" && skirt !== "circle")) && skirt && { skirt }),
       ...((garment === "dress" || garment === "deel") && sash && { hasSash: true, ...(sash !== "1" && { sashWidth: sash }) }),
       ...(garment === "deel" && deelCuff && { deelCuff }),
       ...(garment === "deel" && knots && { deelButtons: knots }),

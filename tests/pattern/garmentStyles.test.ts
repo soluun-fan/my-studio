@@ -48,7 +48,9 @@ describe("skirt shapes (D-81)", () => {
   });
 
   it("travels in the link on skirts and dresses", () => {
-    for (const skirt of ["flared", "circle", "gathered"] as const) expect(linked(styled(SKIRT, { skirt }))?.style.skirt).toBe(skirt);
+    for (const skirt of ["flared", "gathered"] as const) expect(linked(styled(SKIRT, { skirt }))?.style.skirt).toBe(skirt);
+    // A full circle drapes through itself as a skirt (221–291 crossings): offered on a dress only.
+    expect(linked(styled(SKIRT, { skirt: "circle" }))?.style.skirt).toBeUndefined();
     expect(linked(styled(DRESS, { skirt: "circle" }))?.style.skirt).toBe("circle");
   });
 });
