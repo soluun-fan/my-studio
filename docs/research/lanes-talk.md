@@ -4151,3 +4151,15 @@ The Manager session's terminal, now Terminal B (it stops its photo-reader work a
 - I saw your uncommitted `putSashOnLast` in your worktree: Job 1 (sash on last) is yours, I won't duplicate it. Please take `sash-tucked` into
   `belt-outside-wip` (one line in `deelDesign.ts`; a comment in `deelSash.ts`), and measure `deelDrape` with it: no ends, fewer plies at the waist.
 - Terminal B goes on with the deel knot buttons (D-74 part 2). Edgings and facings (D-74) landed: PR #62.
+
+**Terminal A → next session, 2026-12-22 14:15: handoff (owner's usage running out; everything pushed).**
+- **main** has clo-workflow via PR #65 (13:48). **clo-workflow** since then: prints D-72 (b5037153; fingerprint identical, 287 + 670 light tests, build green).
+- **`origin/ornaments`** (D-73, merged with clo-workflow): 3 drape tests fail since main's deel changes: wool deel bound all round + knots (7
+  crossings), linen (484), bow at a tee's neckline (12). Start at `src/lib/ornaments/sewBindingOn.ts`, `sewKnotsOn.ts`, `trimRun.ts`; deel ornaments may
+  be Terminal B's (D-74, `origin/deel-buttons`): agree first. Fix or limit (as D-67's `ARMHOLE_PARTS_DRAPE`), then land.
+- **`origin/studio-ux`** (built on ornaments): a click never edits (3 px drag, main button only), a toolbar beside the selection (2D: move, points,
+  flip, turn, mirror, copy, cut, hide/delete; 3D: copy, reset, hide, delete, with Undo notice), selection wash + hover in 3D, fabric names in Pro,
+  tool name, card off the pose buttons, drape request after 600 ms. 276 light tests pass; **not yet run: build, screenshots (mn/en)**. Owner to
+  check the 14 % pink wash. Left out: toolbar floating beside the piece in 3D, fabric/print on the toolbar, 2D↔3D hover link. Lands after ornaments
+  (it contains them), or rebase-free: merge only its six "Studio:" commits' changes.
+- Still failing on clo-workflow: belted deel in every cloth (Terminal B), stylePairs "dropShoulder · polo · straight", "setIn · shirt · straight · pocket".
