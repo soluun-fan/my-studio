@@ -88,7 +88,7 @@ export default function GarmentPartMesh({ part, fabric, textures, textureScale, 
       </mesh>
       {!fitMap && folds && <SashFinish geometry={part.geometry} folds={folds} fabric={fabric} textures={textures} textureScale={textureScale} />}
       {!fitMap && (isSelected || isHovered) && <PieceHighlight geometry={part.geometry} isSelected={isSelected} />}
-      {!fitMap && <PartPrintDecals geometry={part.geometry} pieceId={part.pieceId} finish={part.finish} />}
+      {!fitMap && <PartPrintDecals geometry={part.geometry} pieceId={part.pieceId} finish={part.finish} partKey={part.key} />}
       {!fitMap && part.pieceId === "deelOuterFront" && <DeelKnots geometry={part.geometry} isGlossy={fabric.weave === "satin" || fabric.weave === "silk"} />}
       {!fitMap && part.pieceId === "deelSleeve" && <DeelCuffFlap geometry={part.geometry} fabric={fabric} textures={textures} textureScale={textureScale} />}
       {!fitMap && <TrimEdgeDecal geometry={part.geometry} pieceId={part.pieceId} />}

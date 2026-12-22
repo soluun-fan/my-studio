@@ -132,7 +132,7 @@ The engine has automated tests in `tests/drape`, `tests/garment` and `tests/clot
   a fabric (`DrapeMesh.fabrics`/`cloth`, read through `fabricAt`); with one fabric the solver is unchanged to the bit.
   Not in the right column (owner, 2026-12-18): a fabric colour picker and a piece's simulation properties (shrinkage, pressure,
   elastic, glue, freeze/deactivate/solidify, layer). Those saved in a design or project still drape. Layers (owner, 2026-12-23,
-  D-81): the Object Browser's Garments list adds, orders, colours and takes off garments worn with the edited one; the 3D
+  D-83): the Object Browser's Garments list adds, orders, colours and takes off garments worn with the edited one; the 3D
   Underneath picker puts trousers or a skirt into that same list; `?layers=jacket` opens a linked garment with layers.
   The 3D and 2D windows have CLO-style toolbars (`Garment3DToolbar`, `Pattern2DToolbar`; Space simulates, `useShortcuts`).
 - **Theming**: one pro-CAD palette for every page: colour tokens are CSS variables on `.uran.light` (bright) /

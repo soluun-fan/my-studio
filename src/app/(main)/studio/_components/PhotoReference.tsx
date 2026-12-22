@@ -18,6 +18,9 @@ import { placedMotifOf } from "@/lib/prints/placedMotifOf";
 import { photoChoice } from "../_features/photoChoice";
 import { sashChoiceOf } from "../_features/sashChoiceOf";
 import { useStudioReview } from "../_features/useStudioReview";
+import { useDecorationCopy } from "../_features/useDecorationCopy";
+import DecorationBoxDrag from "./DecorationBoxDrag";
+import DecorationCopyRow from "./DecorationCopyRow";
 import PhotoGuideLines from "./PhotoGuideLines";
 import PhotoPartsList from "./PhotoPartsList";
 import PhotoReviewList from "./PhotoReviewList";
@@ -40,6 +43,7 @@ export default function PhotoReference({ photo, details, look: { spec, fabric, p
   /** Until the user opens or folds it: open beside the garment, folded on a phone, where it would cover it. */
   const [isOpen, setIsOpen] = useState<boolean | null>(null);
   const review = useStudioReview(true), guides = review?.guides, dragHint = dictionary.photo.review.dragHint;
+  const copy = useDecorationCopy(photo, review?.body ?? null, spec, studio.setSpec);
   const shape = useShape(), found = usePhotoParts(review, spec.addedParts), kept = stillLeftOut(garmentKind(spec), details, review?.leftOut), missing = photoLeftOut(kept.details, kept.leftOut, dictionary);
   const current = { fit: spec.style.fit, neckline: spec.style.neckline, skirt: spec.style.skirt ?? "straight", sleeve: garmentKind(spec) === "dress" ? (spec.style.dressSleeve ?? "none") : spec.measurements.sleeve, length: spec.measurements.length, fabric, print, belt: sashChoiceOf(spec.style),
     trim: spec.prints?.pieces?.deelCollarEdging ? "contrast" : "none", buttons: spec.style.deelButtons ?? "knots",
@@ -75,10 +79,12 @@ export default function PhotoReference({ photo, details, look: { spec, fabric, p
             <div className="relative">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={photo} alt={t.alt} className="block max-h-36 max-w-full sm:max-h-56" />
-              {guides && <PhotoGuideLines guides={guides} onDrop={(drop) => applyDraggedLength(spec, guides, drop, studio.setSpec)} />}
+              {guides && !copy.isOn && <PhotoGuideLines guides={guides} onDrop={(drop) => applyDraggedLength(spec, guides, drop, studio.setSpec)} />}
+              {copy.isOn && <DecorationBoxDrag label={t.copy.start} onBox={(box) => void copy.place(box)} />}
             </div>
           </div>
-          {guides && <p className="px-2.5 pt-1 text-[10px] leading-snug text-ink-2">{dragHint}</p>}
+          {guides && !copy.isOn && <p className="px-2.5 pt-1 text-[10px] leading-snug text-ink-2">{dragHint}</p>}
+          <DecorationCopyRow copy={copy} />
           {shape && <PhotoPartsList found={found} shape={shape} onPick={() => { if (window.matchMedia("(max-width: 639px)").matches) setIsOpen(false); }} />}
           <PhotoGarmentRow spec={spec} setSpec={studio.setSpec} hasSleeveRow={Boolean(review?.items.some(({ field }) => field === "sleeve"))} />
           {review && <PhotoReviewList review={review} current={current} kind={garmentKind(spec)} onChoose={photoChoice(studio)} />}

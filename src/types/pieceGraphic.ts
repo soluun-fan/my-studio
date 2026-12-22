@@ -17,6 +17,10 @@ export type PieceGraphic = {
   angle: number;
   /** An embroidery mark of an хээ (D-72): drawn from its construction, its outline marked on the pattern for the embroiderer. */
   motif?: { khee: import("./prints").KheeId };
+  /** A decoration copied from a photo (D-82): what it is, so the pattern marks where it is sewn or placed. */
+  decoration?: { kind: import("./photoDecoration").DecorationKind };
+  /** On one of a pair of pieces (a sleeve, a jacket's front, a trouser leg), only the wearer's left or right one carries it; absent: both. */
+  side?: "left" | "right";
 };
 
 /** What a drag on the sheet can change. */

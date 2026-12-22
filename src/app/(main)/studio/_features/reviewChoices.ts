@@ -8,8 +8,8 @@ import { SASH_CHOICES } from "./sashChoices";
 /** Fabrics offered by feel (photo plan, review card 2): a photo rarely shows the cloth, so the user picks how it feels. */
 const FEELS = ["jersey", "poplin", "denim", "chiffon", "wool"] as const satisfies readonly FabricId[];
 const FITS = ["slim", "regular", "oversized"] as const satisfies readonly Fit[];
-const SKIRTS = ["straight", "flared", "gathered"] as const satisfies readonly DressSkirt[];
-const DRESS_SLEEVES = ["none", "short", "long"] as const satisfies readonly DressSleeve[];
+const SKIRTS = ["straight", "flared", "circle", "gathered"] as const satisfies readonly DressSkirt[];
+const DRESS_SLEEVES = ["none", "short", "threeQuarter", "long"] as const satisfies readonly DressSleeve[];
 const PRINTS = ["plain", "stripes", "pinstripe", "gingham", "tartan", "dots", "brocade", "floral", "paisley", "roundel", "cloud"] as const satisfies readonly FabricPrint[];
 /** One ornament placed on it (D-79); a badge comes only from the photo, so it is offered only when it is the current one. */
 const MOTIFS = ["none", "chest_roundel", "back_roundel", "hem_border", "sleeve_bands"] as const satisfies readonly PlacedMotif[];

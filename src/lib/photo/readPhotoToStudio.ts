@@ -10,6 +10,7 @@ import { readingToSpec } from "@/lib/pattern/readingToSpec";
 import { studioSpecHref } from "@/lib/pattern/studioSpecHref";
 import { undraftedDetailsOf } from "@/lib/pattern/undraftedDetailsOf";
 import type { AiErrorCode, TeePhotoReading } from "@/types/ai";
+import { decorationFrame } from "./decorationFrame";
 import { detectPose } from "./detectPose";
 import { fitFromWidth } from "./fitFromWidth";
 import { kindFromPhoto } from "./kindFromPhoto";
@@ -20,6 +21,7 @@ import { keepStudioReview } from "./keepStudioReview";
 import { loadClothesSegmenter } from "./loadClothesSegmenter";
 import { photoColours } from "./photoColours";
 import { photoCrops } from "./photoCrops";
+import { photoDecorations } from "./photoDecorations";
 import { photoGuides } from "./photoGuides";
 import { photoMeasures } from "./photoMeasures";
 import { photoReview } from "./photoReview";
@@ -84,7 +86,10 @@ async function readPicture(picture: Blob, signal: AbortSignal): Promise<PhotoToS
   const read3d = readingToLook(reading, colours), placed = reading.placedMotif?.value ?? "none";
   // A tile of the printed cloth and a badge cut from the photo itself, and a placed ornament's colour (D-79); "photo" needs its tile.
   const cut = found ? await photoCrops(picture, found.pose, { placed, wantsTile: read3d.print !== "plain", hemY }) : { crops: {}, motifHex: null };
-  keepStudioCrops(cut.crops);
+  // Decorations seen on it, cut from the photo and found on the body (D-82); the body is kept so one can be boxed by hand too.
+  const body = found && decorationFrame(found, kind === "skirt" || kind === "pants" ? (reading.garmentBox.top / 1000) * found.height : null, hemY);
+  const decorations = body ? await photoDecorations(picture, body, reading.decorations ?? []) : [];
+  keepStudioCrops(decorations.length ? { ...cut.crops, decorations } : cut.crops);
   const placedSpec = withPlacedMotif(spec, placed, cut.motifHex ?? read3d.printHex);
   const look = read3d.print === "photo" && !cut.crops.tile ? { ...read3d, print: "meander" as const } : read3d, other = second && { ...second, garment: reading.garment };
   const split = other && { spec: withPhotoTrims(readingToSpec({ ...other, garment: kind }, DEFAULT_SPEC), other, scan || null), look: readingToLook(other, colours) };
@@ -97,7 +102,7 @@ async function readPicture(picture: Blob, signal: AbortSignal): Promise<PhotoToS
   };
   // What is worn below a top, put on under it in 3D in its measured colour (coverage audit item 1).
   const lower = lowerOfReading(reading, kind, scan ? scan.lowerHex : null);
-  keepStudioReview({ ...withLowerReview(splitReview(photoReview(reviewed, kind, measures, guides), { spec, look }, split), lower, reading), ...readPartsReview(reading.parts ?? [], spec.addedParts ?? []) });
+  keepStudioReview({ ...(body && { body }), ...withLowerReview(splitReview(photoReview(reviewed, kind, measures, guides), { spec, look }, split), lower, reading), ...readPartsReview(reading.parts ?? [], spec.addedParts ?? []) });
   // A deel's cuffs seen in another colour are made (its sleeve facings turned out); a hoof cuff stays named as before.
   const details = kind === "deel" && cuffDye ? reading.details.filter((detail) => detail !== "cuffs") : reading.details;
   const href = withLowerHref(studioSpecHref(placedSpec, look, isKept, undraftedDetailsOf(kind, kind === "deel" && reading.deelSleeveEnd.value === "hoof_cuff" ? [...details, "cuffs"] : details, detailsOfParts(spec.addedParts)), measures), lower);

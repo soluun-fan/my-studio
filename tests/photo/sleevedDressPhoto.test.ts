@@ -50,7 +50,7 @@ async function opened(reading: TeePhotoReading, sleeveAt: number) {
 describe("a photo of a dress with sleeves (D-57)", () => {
   it("opens sleeved, the sleeve as long as the photo measured it", async () => {
     expect(await opened(READING, 1.9)).toEqual({ measuredAt: 1.9, dressSleeve: "long" });
-    expect(await opened({ ...READING, sleeve: seen("three_quarter") }, 1.5)).toEqual({ measuredAt: 1.5, dressSleeve: "long" });
+    expect(await opened({ ...READING, sleeve: seen("three_quarter") }, 1.5)).toEqual({ measuredAt: 1.5, dressSleeve: "threeQuarter" });
     // The measurement overrules the reader's name, both ways.
     expect((await opened(READING, 0.8)).dressSleeve).toBe("short");
     expect((await opened({ ...READING, sleeve: seen("short") }, 1.8)).dressSleeve).toBe("long");
@@ -63,8 +63,8 @@ describe("a photo of a dress with sleeves (D-57)", () => {
     expect((await opened({ ...READING, neckline: seen("off_shoulder") }, 1.9)).measuredAt).toBeNull();
   });
 
-  it("asks on the review card whether the dress has no, short or long sleeves, and applies the answer", () => {
-    expect(reviewChoices("sleeve", "dress", "long")).toEqual(["none", "short", "long"]);
+  it("asks on the review card whether the dress has no, short, three-quarter (D-81) or long sleeves, and applies the answer", () => {
+    expect(reviewChoices("sleeve", "dress", "long")).toEqual(["none", "short", "threeQuarter", "long"]);
     expect(reviewChoices("sleeve", "tee", 22)).toBeNull();
     let spec: GarmentSpec = { ...DEFAULT_SPEC, kind: "dress" };
     const setSpec = (next: SetStateAction<GarmentSpec>) => { spec = typeof next === "function" ? next(spec) : next; };

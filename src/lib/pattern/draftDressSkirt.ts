@@ -10,15 +10,19 @@ type SkirtSize = { waistHalf: number; hemHalf: number; length: number };
  * Half a dress skirt (front or back) cut on the fold, sewn to the bodice at a waist seam: centre fold on x = 0, waist at
  * the centre on y = 0, drawn clockwise like the bodice (top, side, hem). `waistHalf`/`hemHalf` are quarter-body widths, as
  * on the bodice. Straight: the bodice's own lines carried on. Flared: a half circle (each half piece an eighth of it, its
- * waist arc as long as the bodice's). Gathered: a straight panel `GATHER_FULLNESS` times the waist, gathered into it (D-39).
+ * waist arc as long as the bodice's). Circle: a full circle (each half piece a quarter of it). Gathered: a straight panel
+ * `GATHER_FULLNESS` times the waist, gathered into it (D-39). Skirts (the garment) use the same pieces under their band (D-81).
  */
 export function draftDressSkirt({ waistHalf, hemHalf, length }: SkirtSize, skirt: DressSkirt, side: "front" | "back"): PieceDraft {
   const id = side === "front" ? "skirtFront" : "skirtBack";
   let outline: OutlineSegment[];
   let hemX: number;
-  if (skirt === "flared") {
-    // The whole waist (4 × waistHalf) is half a circle's rim: radius = waist / π; this half piece spans an eighth (45°).
-    const radius = (4 * waistHalf) / Math.PI, angle = Math.PI / 4, centre = { x: 0, y: -radius };
+  if (skirt === "flared" || skirt === "circle") {
+    // GEO (skirt-and-dress.md §6): the whole waist (4 × waistHalf) is half a circle's rim, r = W / π, each half piece spanning an
+    // eighth (45°); or a full circle's, r = W / 2π, each half piece a quarter (90°).
+    const isFull = skirt === "circle";
+    const radius = isFull ? (4 * waistHalf) / (2 * Math.PI) : (4 * waistHalf) / Math.PI, angle = isFull ? Math.PI / 2 : Math.PI / 4;
+    const centre = { x: 0, y: -radius };
     const hemCorner = { x: (radius + length) * Math.sin(angle), y: -radius + (radius + length) * Math.cos(angle) };
     outline = [
       { ...arcSegment(centre, radius, 0, angle), edge: "top" },
