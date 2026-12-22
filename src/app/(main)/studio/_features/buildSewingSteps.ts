@@ -19,7 +19,8 @@ export function buildSewingSteps(spec: GarmentSpec, text: Dictionary["sewing"], 
   if (kind === "dress") {
     const { topBand, neckband, waist, hem, armholes } = text.dressSteps;
     const { sleeveHemShort, sleeveHemLong } = text.steps;
-    return withParts(dressSewingSteps(spec, text.dressSteps, text.steps), { neckline: style.neckline === "offShoulder" ? topBand : neckband, armhole: armholes, waist, hem, sleeveHem: style.dressSleeve && style.dressSleeve !== "short" ? sleeveHemLong : sleeveHemShort });
+    const own = dressSewingSteps(spec, text);
+    return withParts(own, { neckline: style.neckline === "offShoulder" ? topBand : neckband, armhole: armholes, waist, hem: own.at(-1) ?? hem, sleeveHem: style.dressSleeve && style.dressSleeve !== "short" ? sleeveHemLong : sleeveHemShort });
   }
   // The deel's source has no sewing order (docs/drafting/deel.md §3): no steps rather than made-up ones.
   // Its ornaments (D-73) have steps of their own, ours, not the source's.
