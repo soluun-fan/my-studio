@@ -1,3 +1,4 @@
+import { sashPatternOf } from "@/lib/pattern/sashPatternOf";
 import type { PhotoLook } from "@/types/fabric";
 import type { GarmentSpec } from "@/types/pattern";
 import type { PhotoReview, ReviewField } from "@/types/photo";
@@ -18,6 +19,9 @@ function valueOf(field: ReviewField, { spec, look }: ReadingChoices): string | n
   if (field === "trim") return spec.prints?.pieces?.deelCollarEdging ? "contrast" : "none";
   if (field === "cuff") return spec.prints?.pieces?.deelSleeveFacing || spec.prints?.pieces?.deelCuff ? "contrast" : "plain";
   if (field === "buttons") return spec.style.deelButtons ?? "knots";
+  if (field === "trimWidth") return spec.style.deelTrimWidth ?? "line";
+  if (field === "beltKind") return spec.style.beltKind ?? "sash";
+  if (field === "sashPattern") return sashPatternOf(spec);
   if (field === "sleeve") return spec.kind === "dress" ? (spec.style.dressSleeve ?? "none") : spec.measurements.sleeve;
   return null;
 }

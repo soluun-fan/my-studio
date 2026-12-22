@@ -2,13 +2,15 @@ import type { GarmentKind } from "@/types/pattern";
 import type { PhotoPose, PhotoScan } from "@/types/photo";
 import { garmentSwatch } from "./garmentSwatch";
 import { maskFitWidth } from "./maskFitWidth";
-import { maskBeltColour } from "./maskBeltColour";
+import { maskBeltPalette } from "./maskBeltPalette";
 import { maskHemY } from "./maskHemY";
 import { maskSleeveEnd } from "./maskSleeveEnd";
 import { maskTopY } from "./maskTopY";
 import { maskCuffColour } from "./maskCuffColour";
 import { maskTrimColour } from "./maskTrimColour";
 import { maskLowerColour } from "./maskLowerColour";
+import { maskTrimColourFine } from "./maskTrimColourFine";
+import { upperBodyCrop } from "./upperBodyCrop";
 import { photoRegions } from "./photoRegions";
 import { scanHemY } from "./scanHemY";
 import { scanSleeveEnd } from "./scanSleeveEnd";
@@ -35,6 +37,8 @@ export async function scanPhoto(photo: Blob, pose: PhotoPose, kind: GarmentKind,
     const context = new OffscreenCanvas(width, height).getContext("2d");
     if (!context) return NOTHING;
     context.drawImage(bitmap, 0, 0, width, height);
+    // A deel's thin piping is looked for in a finer crop of the upper body too, drawn before the photo is let go.
+    const crop = kind === "deel" ? upperBodyCrop(bitmap, pose, scale) : null;
     bitmap.close();
     const pixels = context.getImageData(0, 0, width, height);
     const sampled = Object.fromEntries(Object.entries(pose).map(([name, point]) => [name, { ...point, x: point.x * scale, y: point.y * scale }])) as PhotoPose;
@@ -54,7 +58,8 @@ export async function scanPhoto(photo: Blob, pose: PhotoPose, kind: GarmentKind,
     const topY = mask && (kind === "skirt" || kind === "pants") ? maskTopY(mask, sampled) : null;
     // A belt's and an edging's colours only from the mask: without it, background would pass for cloth.
     const isOnePiece = kind === "dress" || kind === "deel";
-    const trims = mask && isOnePiece ? { beltHex: maskBeltColour(pixels, mask, sampled), trimHex: kind === "deel" ? maskTrimColour(pixels, mask, sampled) : null, cuffHex: kind === "deel" ? maskCuffColour(pixels, mask, sampled) : null } : {};
+    const belt = mask && isOnePiece ? maskBeltPalette(pixels, mask, sampled) : null;
+    const trims = mask && isOnePiece ? { beltHex: belt?.hex ?? null, beltAccentHex: belt?.accentHex ?? null, trimHex: kind === "deel" ? ((crop && maskTrimColourFine(crop, mask, pose, scale)) ?? maskTrimColour(pixels, mask, sampled)) : null, cuffHex: kind === "deel" ? maskCuffColour(pixels, mask, sampled) : null } : {};
     // What is worn below a top, in its colour on the thighs, below the top's hem (where the colour changed, else the reader's box).
     const lowerTop = splitY ?? (boxBottom === undefined ? null : boxBottom * scale);
     const lower = mask && (kind === "tee" || kind === "jacket") ? { lowerHex: maskLowerColour(pixels, mask, sampled, lowerTop) } : {};

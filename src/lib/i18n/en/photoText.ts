@@ -45,6 +45,7 @@ export const photoText = {
       fit: "How close to the body is it?", neckline: "What shape is the neckline?", skirt: "How is the skirt cut?", sleeve: "Is this the sleeve length?", length: "Is this the length?",
       fabric: "How does the cloth feel?", print: "Which pattern is on the cloth?", belt: "Is there a belt, and how wide?",
       trim: "Is the edging round the collar and hem another colour?", buttons: "Does it fasten with knot buttons?", cuff: "Are the sleeve ends finished in a cuff of another colour?",
+      trimWidth: "How wide is the edging?", sashPattern: "What is on the sash?", beltKind: "What is worn at the waist?",
       lower: "Is this what is worn below it? Change it with Underneath on the 3D window.",
     },
     /** Two readings of the photo disagreed: the two answers, and "not sure", which keeps the first. */
@@ -56,11 +57,14 @@ export const photoText = {
     noPerson: "Nobody is wearing it, so lengths are estimated",
     poorPose: "Stand straight, facing the camera, for measured lengths",
     confidence: { high: "Sure", medium: "Fairly sure", low: "Not sure" },
-    fields: { fit: "Fit", neckline: "Neckline", skirt: "Skirt", sleeve: "Sleeve", length: "Length", fabric: "Fabric", print: "Print", belt: "Belt", trim: "Edging", buttons: "Buttons", cuff: "Cuffs", lower: "Bottoms" },
+    fields: { fit: "Fit", neckline: "Neckline", skirt: "Skirt", sleeve: "Sleeve", length: "Length", fabric: "Fabric", print: "Print", belt: "Belt", trim: "Edging", buttons: "Buttons", cuff: "Cuffs", trimWidth: "Edging width", sashPattern: "Sash", beltKind: "Belt kind", lower: "Bottoms" },
     /** A deel's edging and knot buttons as the review names them. */
     trims: { none: "Same colour", contrast: "Another colour" },
     knots: { knots: "Knot buttons", none: "None" },
     cuffs: { plain: "Same colour", contrast: "Another colour" },
+    trimWidths: { line: "Thin line", band: "Wide band", double: "Two lines" },
+    beltKinds: { sash: "Tied sash", leather: "Leather, buckle", cord: "Cord, tassels", corset: "Corset belt" },
+    sashPatterns: { plain: "Plain", brocade: "Brocade", embroidered: "Embroidered", striped: "Striped" },
     /** What a photo showed worn below the top, put on under it in 3D (changed with the 3D Underneath picker). */
     lowers: { trousers: "Trousers", jeans: "Jeans", skirt: "Skirt", shorts: "Shorts", none: "None" },
     notes: { measured: "measured from the photo", detected: "seen in the photo", estimated: "estimated from the garment type", guessed: "not visible, guessed", split: "two readings of the photo disagreed" },
