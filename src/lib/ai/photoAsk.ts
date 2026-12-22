@@ -4,7 +4,14 @@ import type { EncodedPhoto } from "./readImageField";
 import { teePhotoReadingSchema } from "./schema/teePhotoReadingSchema";
 import { TEE_PHOTO_PROMPT } from "./teePhotoPrompt";
 
+/**
+ * The answer a reader is held to: the reading without the decorations list (D-82). With six boxed decorations the structured
+ * answer's grammar grew past what Claude accepts ("The compiled grammar is too large", 400), and every photo failed as
+ * unreadable; decorations come from "Copy a decoration" until they are asked in a request of their own.
+ */
+const ASKED_SCHEMA = teePhotoReadingSchema.omit({ decorations: true });
+
 /** What a reader is asked about a garment photo: the style choices of `teePhotoReadingSchema`, never geometry. */
 export function photoAsk(photo: EncodedPhoto): ReaderAsk {
-  return { system: TEE_PHOTO_PROMPT, text: "Read this garment.", schema: teePhotoReadingSchema, photo };
+  return { system: TEE_PHOTO_PROMPT, text: "Read this garment.", schema: ASKED_SCHEMA, photo };
 }
