@@ -51,7 +51,7 @@ export function deelDesign(spec: GarmentSpec, mannequin: Mannequin): GarmentDesi
   ];
   // A belted deel (P1) wears its sash round the waist line, over the outer front: a band, its ends wound in and tucked, with no ends
   // hanging (owner, 2026-12-22: the full-width ends looked like a second belt; D-71 amended).
-  const sash = spec.style.hasSash ? deelSash(q.side, draft.waistY / 1000, mannequin, SASH_WIDTHS_CM[spec.style.sashWidth ?? "narrow"] / 100) : undefined;
+  const sash = spec.style.hasSash ? deelSash(q.side, draft.waistY / 1000, mannequin, SASH_WIDTHS_CM[spec.style.sashWidth ?? "narrow"] / 100, spec.style.sashFit) : undefined;
   if (sash) seams.push({ a: ["sash", "start"], b: ["sash", "end"] });
   return { pieces: [back, outer, inner, ...sleeves, collar.piece, ...(sash ? [sash.piece] : [])], seams, ...(sash?.drawnIn && { drawnIn: sash.drawnIn }), underarmY: VIEWER.neckY - Math.max(...q.underarm.map(({ y }) => y)), coversHands: true };
 }

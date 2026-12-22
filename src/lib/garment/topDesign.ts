@@ -75,7 +75,7 @@ export function topDesign(spec: GarmentSpec, pattern: DraftedPattern, mannequin:
   const cuffs = cuffPieces(pattern, sleeves.pieces);
   const bindings = armholeBandPieces(pattern, mannequin, pieces);
   const skirt = dressSkirtPieces(pattern, pieces);
-  const sash = sashRing(pattern, mannequin, pieces, VIEWER.neckY);
+  const sash = sashRing(pattern, mannequin, pieces, VIEWER.neckY, spec.style.sashFit);
   // The chest is measured across at the underarm.
   const underarm = patternPieceOf(pattern, "front").dimensions.find(({ kind }) => kind === "quarterChest")!.from.y / 100;
   return {

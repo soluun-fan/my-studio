@@ -16,6 +16,8 @@ export const customizeText: Dictionary["studio"]["customize"] = {
   dressSleeves: { none: "Ханцуйгүй", short: "Богино", threeQuarter: "Дунд урт", long: "Урт" },
   sash: "Бүс",
   sashes: { none: "Үгүй", narrow: "Нарийн (4 см)", medium: "Дунд (8 см)", wide: "Өргөн (14 см)" },
+  sashFit: "Бүслэлт",
+  sashFits: { snug: "Чанга", regular: "Энгийн", loose: "Сул" },
   sashHint: "Бүсний өргөнийг Uran өөрөө тогтоосон, загвар зохион бүтээгч шалгаагүй.",
   beltKind: "Бүслэх хэлбэр",
   beltKinds: { sash: "Ороосон бүс", plates: "Мөнгөн бүс", leather: "Арьсан, горхитой", cord: "Утсан, цацагтай", corset: "Корсет бүс" },

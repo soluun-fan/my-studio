@@ -14,6 +14,8 @@ export const customizeText = {
   dressSleeves: { none: "None", short: "Short", threeQuarter: "Three-quarter", long: "Long" },
   sash: "Sash",
   sashes: { none: "None", narrow: "Narrow (4 cm)", medium: "Medium (8 cm)", wide: "Wide (14 cm)" },
+  sashFit: "Tied",
+  sashFits: { snug: "Snug", regular: "Regular", loose: "Loose" },
   sashHint: "Belt widths are Uran's own, not yet checked by a pattern maker.",
   beltKind: "Worn as",
   beltKinds: { sash: "Wound sash (бүс)", plates: "Silver plates", leather: "Leather, buckle", cord: "Cord, tassels", corset: "Corset band" },

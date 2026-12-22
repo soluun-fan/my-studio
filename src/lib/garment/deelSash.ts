@@ -1,7 +1,9 @@
 import type { GarmentDesign, GarmentPiece } from "@/types/garment";
 import type { Mannequin } from "@/types/mannequin";
 import type { Point } from "@/types/pattern";
+import type { SashFit } from "@/types/style";
 import { drawnInUnder } from "./drawnInUnder";
+import { sashFitOffset } from "./sashFitOffset";
 import { LAYER_GAP } from "./layerGap";
 import { trunkGirthAt } from "./trunkGirthAt";
 
@@ -24,15 +26,16 @@ function halfWidthAt(side: Point[], y: number): number {
 /**
  * A deel's sash (P1) as worn: a ring tied round the deel at the wearer's own waist waist, as long as the deel is round
  * at its waist line `waistY` (four quarters), closed at the back and held by its own snugness. Its ends are tucked in: none hang from it (D-71 amended). `height`: its finished width (m).
+ * `fit` ties it snug or loose (D-96), the plies under it drawn in by as much.
  * Not at the draft's waist line: the form's waist lies 2 to 7 cm above that, so a sash put on there started on the hips' slope and slid.
  */
-export function deelSash(side: Point[], waistY: number, mannequin: Mannequin, height: number): { piece: GarmentPiece; drawnIn: GarmentDesign["drawnIn"] } {
+export function deelSash(side: Point[], waistY: number, mannequin: Mannequin, height: number, fit?: SashFit): { piece: GarmentPiece; drawnIn: GarmentDesign["drawnIn"] } {
   // Long enough to be laid right round the deel, whose panels start one layer after another inside it.
   const girth = 4 * halfWidthAt(side, waistY), length = girth + 2 * Math.PI * LAYER * LAYER_GAP;
   const corners = [{ x: 0, y: 0 }, { x: length, y: 0 }, { x: length, y: -height }, { x: 0, y: -height }];
   const y = mannequin.landmarks.waistY - height / 2, body = trunkGirthAt(mannequin, y, y + height);
   const piece: GarmentPiece = {
-    key: "sash", pieceId: "sash", finish: "band", hems: [], elasticLength: Math.min(length, body + OVER_CLOTH_M),
+    key: "sash", pieceId: "sash", finish: "band", hems: [], elasticLength: Math.min(length, body + OVER_CLOTH_M + sashFitOffset(fit)),
     edges: [
       { name: "bottom", points: [corners[0], corners[1]] },
       { name: "end", points: [corners[1], corners[2]] },
@@ -42,5 +45,5 @@ export function deelSash(side: Point[], waistY: number, mannequin: Mannequin, he
     placement: { round: "ring", turn: Math.PI, at: { x: 0, y: 0 }, y, across: -1, isOver: true },
     lines: [{ points: [...corners, corners[0]], isCut: false }],
   };
-  return { piece, drawnIn: drawnInUnder(piece, girth, body, PLIES_EASE_M) };
+  return { piece, drawnIn: drawnInUnder(piece, girth, body, PLIES_EASE_M + sashFitOffset(fit)) };
 }
