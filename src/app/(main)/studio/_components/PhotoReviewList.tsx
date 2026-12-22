@@ -26,7 +26,8 @@ const POOR_POSE = new Set(["unseen_body", "leaning", "turned"]);
 export default function PhotoReviewList({ review, current, kind, onChoose }: PhotoReviewListProps) {
   const dictionary = useDictionary(), t = dictionary.photo.review;
   const { rows, toCheck, confirm } = usePhotoReview(review, current);
-  const asked = rows.find((row) => row.isToCheck);
+  // A choice two readings disagreed on is asked first: it is the one most likely wrong.
+  const asked = rows.find((row) => row.isToCheck && row.note === "split") ?? rows.find((row) => row.isToCheck);
   const answer = (field: ReviewField, value: string | number) => {
     confirm(field);
     if (value !== current[field]) onChoose(field, String(value));
@@ -48,6 +49,7 @@ export default function PhotoReviewList({ review, current, kind, onChoose }: Pho
           choices={reviewChoices(asked.field, kind, current[asked.field])}
           nameOf={(choice) => reviewValueName(dictionary, asked.field, choice)}
           onAnswer={(choice) => answer(asked.field, choice)}
+          other={asked.other}
         />
       )}
       <p className="text-[10px] text-ink-2">{t.tapToChange}</p>

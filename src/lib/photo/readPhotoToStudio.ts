@@ -22,6 +22,7 @@ import { photoMeasures } from "./photoMeasures";
 import { photoReview } from "./photoReview";
 import { postAiRequest } from "./postAiRequest";
 import { scanPhoto } from "./scanPhoto";
+import { splitReview } from "./splitReview";
 
 /** The studio link a photo opens, and whether the photo shows a garment Uran drafts (else the link is the closest tee). */
 export type PhotoToStudio = { ok: true; href: string; isDrafted: boolean } | { ok: false; code: AiErrorCode | "cancelled" };
@@ -48,9 +49,9 @@ async function readPicture(picture: Blob, signal: AbortSignal): Promise<PhotoToS
   // The clothes model is fetched meanwhile, so the first photo of a visit is measured with it too; a failed load is met in `scanPhoto`.
   loadClothesSegmenter().catch(() => undefined);
   const run = currentPhotoRun();
-  const result = await postAiRequest<{ reading: TeePhotoReading }>(`/api/analyse-tee-photo${run ? `?run=${run}` : ""}`, form, signal);
+  const result = await postAiRequest<{ reading: TeePhotoReading; second?: TeePhotoReading | null }>(`/api/analyse-tee-photo${run ? `?run=${run}` : ""}`, form, signal);
   if (!result.ok) return result;
-  const { reading } = result.data;
+  const { reading, second = null } = result.data;
   const [colours, isKept, found] = await Promise.all([photoColours(picture, reading.garmentBox), keepStudioPhoto(picture), posing]);
   const readKind = garmentKind(readingToSpec(reading, DEFAULT_SPEC));
   // The hem is followed from a clothes mask or the garment's colour; the AI's box, whose edges a small model places loosely, is the fallback.
@@ -71,7 +72,10 @@ async function readPicture(picture: Blob, signal: AbortSignal): Promise<PhotoToS
   const measures = measured && { ...measured, fit };
   const guides = found && scan && measures ? photoGuides(found, hemY, measures.sleeveAt) : null;
   if (signal.aborted) return { ok: false, code: "cancelled" };
-  keepStudioReview({ ...photoReview({ ...reading, garment: kind }, kind, measures, guides), ...readPartsReview(reading.parts ?? [], spec.addedParts ?? []) });
-  const href = studioSpecHref(spec, readingToLook(reading, colours), isKept, undraftedDetailsOf(kind, kind === "deel" && reading.deelSleeveEnd.value === "hoof_cuff" ? [...reading.details, "cuffs"] : reading.details, detailsOfParts(spec.addedParts)), measures);
+  // The server read the photo twice: a choice the two readings disagree on is asked in the studio, not guessed (`splitReview`).
+  const look = readingToLook(reading, colours), other = second && { ...second, garment: reading.garment };
+  const split = other && { spec: readingToSpec({ ...other, garment: kind }, DEFAULT_SPEC), look: readingToLook(other, colours) };
+  keepStudioReview({ ...splitReview(photoReview({ ...reading, garment: kind }, kind, measures, guides), { spec, look }, split), ...readPartsReview(reading.parts ?? [], spec.addedParts ?? []) });
+  const href = studioSpecHref(spec, look, isKept, undraftedDetailsOf(kind, kind === "deel" && reading.deelSleeveEnd.value === "hoof_cuff" ? [...reading.details, "cuffs"] : reading.details, detailsOfParts(spec.addedParts)), measures);
   return { ok: true, href, isDrafted: reading.garment !== "other" };
 }

@@ -4,6 +4,8 @@ import type { EncodedPhoto } from "@/lib/ai/readImageField";
 import type { UNDRAFTED_DETAILS } from "@/lib/ai/undraftedDetails";
 
 export type TeePhotoReading = z.infer<typeof teePhotoReadingSchema>;
+/** A photo read twice at once (`readTwice`): the reading the studio opens with, and the second, null when it failed or came too late. */
+export type PhotoReadings = { reading: TeePhotoReading; second: TeePhotoReading | null };
 
 /** A detail a photo showed that no engine drafts yet. */
 export type UndraftedDetail = (typeof UNDRAFTED_DETAILS)[number];
