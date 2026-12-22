@@ -6,7 +6,7 @@ import type { TrimNotion } from "@/types/trimNotion";
 const OVERLAP_CM = 25;
 
 /**
- * A dress's or deel's sash worn as a leather or silver-plated belt (D-87) is bought, not sewn: one strap as wide as the sash and
+ * A dress's or deel's sash worn as a leather or silver-plated belt (D-91) is bought, not sewn: one strap as wide as the sash and
  * its waist round plus the overlap, listed beside the fabric needed. Nothing for a cloth sash, a cord or a corset band.
  */
 export function sashNotions(spec: GarmentSpec, names: { leather: string; plates: string }): TrimNotion[] {

@@ -14,7 +14,7 @@ const CROSSINGS = 4, EYELETS_APART = 0.045, CORD_R = 0.0018;
 const box = (w: number, h: number, d: number, x: number, y: number, z: number) => new BoxGeometry(w, h, d).translate(x, y, z);
 
 /**
- * A leather belt's buckle (D-77, D-87): a metal frame with its centre bar and prong, the belt's end coming through it and on round
+ * A leather belt's buckle (D-77, D-91): a metal frame with its centre bar and prong, the belt's end coming through it and on round
  * the belt through a leather keeper loop, its tip rounded off, with three punched holes past the prong (drawn dark as the cord).
  */
 function buckle(width: number): BeltFrontParts {

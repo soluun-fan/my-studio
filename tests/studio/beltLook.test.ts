@@ -16,6 +16,7 @@ import { draftPattern } from "@/lib/pattern/draftPattern";
 import { sashPatternOf } from "@/lib/pattern/sashPatternOf";
 import { studioSpecHref } from "@/lib/pattern/studioSpecHref";
 import { withSashLook } from "@/lib/pattern/withSashLook";
+import { beltKindOfPhoto } from "@/lib/photo/beltKindOfPhoto";
 import { sashNotions } from "@/lib/trims/sashNotions";
 import type { GarmentSpec } from "@/types/pattern";
 import type { BeltKind, BeltTie, SashPattern } from "@/types/style";
@@ -26,7 +27,7 @@ const throughLink = (spec: GarmentSpec) => readSpecParams(Object.fromEntries(new
 const sashOf = (spec: GarmentSpec) => draftPattern(spec).pieces.find(({ id }) => id === "sash")!;
 const sizeOf = (spec: GarmentSpec, kind: "bandLength" | "bandWidth") => sashOf(spec).dimensions.find((size) => size.kind === kind)!.value;
 
-describe("the belt's look (D-87)", () => {
+describe("the belt's look (D-91)", () => {
   const kinds: (BeltKind | null)[] = [null, "plates", "leather", "cord", "corset"];
   it.each(kinds)("keeps a %s belt with its knot place and sash cloth through the saved design and the studio link", (kind) => {
     const spec = withSashLook(deel, { kind, tie: "right", pattern: "khee" });
@@ -81,7 +82,7 @@ describe("the belt's look (D-87)", () => {
   });
 });
 
-describe("the belt in 3D (D-87)", () => {
+describe("the belt in 3D (D-91)", () => {
   /** A ring of sash round (0, 1, 0.1): radius 0.15, 0.08 high. */
   const ring = new BufferGeometry().setAttribute("position", new Float32BufferAttribute([0.96, 1.04].flatMap((y) => Array.from({ length: 64 }, (_, k) => [0.15 * Math.cos((k / 64) * 2 * Math.PI), y, 0.1 + 0.15 * Math.sin((k / 64) * 2 * Math.PI)]).flat()), 3));
   const folds = { isAcrossV: true, from: -0.08, to: 0, plies: 3 };
@@ -104,5 +105,16 @@ describe("the belt in 3D (D-87)", () => {
     const size = (geometry: BufferGeometry) => { geometry.computeBoundingBox(); return geometry.boundingBox!.max.x - geometry.boundingBox!.min.x; };
     expect(size(beltPlateGeometry(0.14, false))).toBeLessThanOrEqual(0.05);
     expect(size(beltPlateGeometry(0.14, true))).toBeGreaterThan(size(beltPlateGeometry(0.14, false)));
+  });
+});
+
+describe("the belt from a photo (D-91)", () => {
+  it("reads a silver buckled belt on a deel as the мөнгөн бүс, leaving its strap undyed when the silver is its own colour", () => {
+    expect(beltKindOfPhoto("leather_buckle", true, "#c8c6c0", null)).toEqual({ kind: "plates", isSilverMain: true });
+    expect(beltKindOfPhoto("leather_buckle", true, "#3a2a20", "#d0cfca")).toEqual({ kind: "plates", isSilverMain: false });
+    expect(beltKindOfPhoto("leather_buckle", true, "#6b4429", "#2a2a2a")).toEqual({ kind: "leather", isSilverMain: false });
+    expect(beltKindOfPhoto("leather_buckle", false, "#c8c6c0", null)).toEqual({ kind: "leather", isSilverMain: false });
+    expect(beltKindOfPhoto("sash", true, "#c8c6c0", null)).toEqual({ isSilverMain: false });
+    expect(beltKindOfPhoto("cord_tassels", true, null, null).kind).toBe("cord");
   });
 });

@@ -10,7 +10,7 @@ const TIES = ["left", "right", "front", "back", "tucked"] as const;
 const PATTERNS = ["plain", "brocade", "embroidered", "striped", "khee"] as const;
 
 /**
- * How a dress's or deel's sash is worn (D-87): a wound cloth sash (бүс, the default), a silver-plated belt, a leather belt with its
+ * How a dress's or deel's sash is worn (D-91): a wound cloth sash (бүс, the default), a silver-plated belt, a leather belt with its
  * buckle, a cord with tassels or a corset band; where a sash or cord is knotted, and the sash cloth's own surface. Each pick is one
  * change of the design (one undo step, saved with it); the width is the Sash pills above and the colour is in Parts & colours.
  */

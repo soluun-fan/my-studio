@@ -17,12 +17,12 @@ function shadeOf(hex: string): string {
 /**
  * The design with its sash's own surface (D-77) as its piece's print (D-72, cutting and display only, never draped): stripes along
  * it in the photo's two colours, the brocade figure in its own colour, an embroidered figure as ороолт scrolls in the second colour
- * (else gold), хээ as the алхан meander along it (D-87, the same); plain takes the print away. And what is worn at the waist (`style.beltKind`) and where it is tied (`style.beltTie`, D-87), display only.
+ * (else gold), хээ as the алхан meander along it (D-91, the same); plain takes the print away. And what is worn at the waist (`style.beltKind`) and where it is tied (`style.beltTie`, D-91), display only.
  */
 export function withSashLook(spec: GarmentSpec, { pattern, kind, tie, accentHex }: SashLook): GarmentSpec {
   const style = { ...spec.style, ...(kind !== undefined && { beltKind: kind ?? undefined }), ...(tie && { beltTie: tie }) };
   if (kind === null) delete style.beltKind;
-  // The wearer's left is where a sash is tied without a choice (D-87).
+  // The wearer's left is where a sash is tied without a choice (D-91).
   if (tie === "left") delete style.beltTie;
   if (!pattern) return { ...spec, style };
   const own = spec.prints?.pieces?.sash, ground = own?.hex ?? null;

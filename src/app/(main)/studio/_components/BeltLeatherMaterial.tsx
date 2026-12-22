@@ -2,11 +2,11 @@ import { useContext } from "react";
 import { DoubleSide } from "three";
 import { ClothLookContext } from "../_features/ClothLookContext";
 
-/** A belt's leather when the sash has no colour of its own: tan for a buckled belt, near black under silver plates (D-87). */
+/** A belt's leather when the sash has no colour of its own: tan for a buckled belt, near black under silver plates (D-91). */
 const LEATHER_HEX = { leather: "#6b4429", plates: "#2a2320" } as const;
 
 /**
- * A leather or silver-plated belt's strap (D-87, display only): smooth leather with a soft waxed sheen in place of the woven cloth,
+ * A leather or silver-plated belt's strap (D-91, display only): smooth leather with a soft waxed sheen in place of the woven cloth,
  * in the sash's own colour (Parts & colours) or, without one, the leather colour of its kind.
  */
 export default function BeltLeatherMaterial({ kind }: { kind: "leather" | "plates" }) {

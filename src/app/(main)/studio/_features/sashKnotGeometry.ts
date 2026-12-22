@@ -49,7 +49,7 @@ function wrap(width: number): BufferGeometry {
 }
 
 /**
- * A tied sash's knot (local m: x round the sash, y up, z out of it), D-87: the lump of cloth gathered into it from every side, with
+ * A tied sash's knot (local m: x round the sash, y up, z out of it), D-91: the lump of cloth gathered into it from every side, with
  * the band that ties it wrapped over it on the slant, pleated as it is pulled tight. Texture in m. Drawn only, never simulated.
  */
 export function sashKnotGeometry(width: number): BufferGeometry {

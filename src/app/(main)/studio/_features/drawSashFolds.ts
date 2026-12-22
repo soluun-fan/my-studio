@@ -11,7 +11,7 @@ const CREASE_SHADE = 0.34;
 const GATHER_RISE = 0.0004;
 
 /**
- * A wound sash's look (render only, D-77, D-87): its long cloth is wrapped round several times, so it shows plies lapped one over the
+ * A wound sash's look (render only, D-77, D-91): its long cloth is wrapped round several times, so it shows plies lapped one over the
  * next: each rises at its edge, falls away under the ply above and lies in that ply's shadow; the plies wander a little up and down
  * as they go round, and the cloth is pulled into short creases where it is wound tight. `folds` gives where the sash lies in the
  * texture layout.

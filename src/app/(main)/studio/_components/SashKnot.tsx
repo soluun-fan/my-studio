@@ -15,7 +15,7 @@ type SashKnotProps = { geometry: BufferGeometry; folds: SashFolds; fabric: Fabri
 
 /**
  * The two ends' lengths (m): the second hangs a little shorter, as a tied sash's do; a broad sash's (a deel's бүс, 8 cm and over)
- * hang to the upper thigh (D-87, ours, TODO(pattern-maker)); a cord's hang longer than a narrow tie's.
+ * hang to the upper thigh (D-91, ours, TODO(pattern-maker)); a cord's hang longer than a narrow tie's.
  */
 const TIE_LENGTHS = [0.24, 0.19], BROAD_LENGTHS = [0.36, 0.28], CORD_LENGTHS = [0.3, 0.24], BROAD_M = 0.07;
 

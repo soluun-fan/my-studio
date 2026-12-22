@@ -13,7 +13,7 @@ type SashSectionProps = {
   hint?: string;
 };
 
-/** A dress's or deel's belt: none, or a tie sash of one of three widths (D-70), and how it is worn (D-87). */
+/** A dress's or deel's belt: none, or a tie sash of one of three widths (D-70), and how it is worn (D-91). */
 export default function SashSection({ style, onChange, hint }: SashSectionProps) {
   const t = useDictionary().studio.customize;
   return (

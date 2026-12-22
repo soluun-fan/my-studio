@@ -9,7 +9,7 @@ const STAND_OUT = 0.045;
 /** How far (m) it swings to its side as it falls, and how far (rad) it turns. */
 const SWAY = 0.03;
 const TWIST = 0.5;
-/** The folds that fall down the end (D-87): how many across it, how deep (m) at its foot, and how much they wander as they fall. */
+/** The folds that fall down the end (D-91): how many across it, how deep (m) at its foot, and how much they wander as they fall. */
 const FOLDS = { count: 1.6, depth: 0.012, wander: 0.9 };
 
 /**

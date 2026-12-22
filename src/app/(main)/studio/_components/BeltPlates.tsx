@@ -13,7 +13,7 @@ const TURNS = Array.from({ length: 2 * EACH_SIDE + 1 }, (_, k) => Math.PI / 2 + 
 const noPick = () => undefined;
 
 /**
- * A Mongolian silver belt's plates (мөнгөн бүс, D-87): a large buckle plate at the centre front and three smaller ones each side of
+ * A Mongolian silver belt's plates (мөнгөн бүс, D-91): a large buckle plate at the centre front and three smaller ones each side of
  * it round the front of the draped belt, display only (the belt drapes as the sash it is cut as). Placed again whenever the belt
  * moves (the live cloth moves it every frame).
  */

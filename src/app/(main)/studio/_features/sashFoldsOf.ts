@@ -2,7 +2,7 @@ import type { BufferGeometry } from "three";
 import type { SashFolds } from "@/types/sashFolds";
 import { partUvBox } from "./partUvBox";
 
-/** One wound ply shows about this wide (m) on a sash: a deel's бүс wound round three or four times (D-87). */
+/** One wound ply shows about this wide (m) on a sash: a deel's бүс wound round three or four times (D-91). */
 const PLY_M = 0.03;
 
 /** The wound plies drawn on a sash: across its narrow side, two to five of them as it is wider (a 14 cm бүс five). Null without a texture layout. */

@@ -7,7 +7,7 @@ const SIDE = { share: 0.4, most: 0.024 }, CENTRE = { share: 0.55, most: 0.036 };
 const THICK = 0.0022, BEADS = 12, PETALS = 4;
 
 /**
- * One silver plate of a Mongolian belt (мөнгөн бүс, D-87; local m: x round the belt, y up, z out of it), drawn only: a disc with a
+ * One silver plate of a Mongolian belt (мөнгөн бүс, D-91; local m: x round the belt, y up, z out of it), drawn only: a disc with a
  * raised rim, a ring of beads, four petals round a domed boss as the хээ engraved in it; the centre plate is larger, with a
  * second ring. Radius from the belt's `width`, kept to a silver plate's size on a broad sash.
  */
