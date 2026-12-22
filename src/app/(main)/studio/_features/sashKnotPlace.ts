@@ -10,16 +10,16 @@ const STAND_OFF = 0.004;
 
 /**
  * Where a draped sash (`geometry`, world m, facing +z, the wearer's left on +x) is tied: the point of its outside furthest towards the
- * knot's side, at the height of its middle, with the way out from the body and the way round there (so that round, up and out turn as x, y and z do). Null before it is laid round anything.
+ * knot's side (`turn` rad from the wearer's left towards the front: π/2 is the centre front, where a buckle sits), at the height of its middle, with the way out from the body and the way round there (so that round, up and out turn as x, y and z do). Null before it is laid round anything.
  */
-export function sashKnotPlace(geometry: BufferGeometry, folds: SashFolds): SashKnotPlace | null {
+export function sashKnotPlace(geometry: BufferGeometry, folds: SashFolds, turn: number = FORWARD_OF_SIDE): SashKnotPlace | null {
   const position = geometry.getAttribute("position");
   const count = Math.min((geometry.userData as { count?: number }).count ?? position.count, position.count);
   if (count === 0) return null;
   let [cx, cy, cz] = [0, 0, 0];
   for (let k = 0; k < count; k++) { cx += position.getX(k); cy += position.getY(k); cz += position.getZ(k); }
   [cx, cy, cz] = [cx / count, cy / count, cz / count];
-  const [dx, dz] = [Math.cos(FORWARD_OF_SIDE), Math.sin(FORWARD_OF_SIDE)];
+  const [dx, dz] = [Math.cos(turn), Math.sin(turn)];
   let best = -Infinity, reach = 0;
   for (let k = 0; k < count; k++) {
     const toward = (position.getX(k) - cx) * dx + (position.getZ(k) - cz) * dz;
