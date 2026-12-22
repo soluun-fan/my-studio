@@ -20,20 +20,22 @@ const along = (line: Point[], metres: number): Point => {
 };
 
 /**
- * The deel's knot buttons for the 3D display (D-74 places are not in the books: `DEEL_KNOT_DISPLAY`): at the collar, at З1 where
- * the opening turns down, at the underarm C2, then down the right side seam. None when a photo showed none (`deelButtons`).
+ * The deel's knot buttons for the 3D display (D-74 places are not in the books: `DEEL_KNOT_DISPLAY`): at the collar, a row of three
+ * with long loops (шилбэ) at З1 where the opening turns down, at the underarm C2, then down the right side seam. None when a photo showed none (`deelButtons`).
  * The loops reach from the opening's edge onto the outer front: across towards the wearer's left, in from the side seam.
  */
 export function deelKnotSpots(spec: GarmentSpec): DeelKnotSpot[] {
   if (spec.kind !== "deel" || spec.style.deelButtons === "none") return [];
-  const q = deelQuarter(draftDeel(deelInputOf(spec)), 0), { belowNeckM, belowUnderarmM, sideDownM, loopLengthM } = DEEL_KNOT_DISPLAY;
+  const q = deelQuarter(draftDeel(deelInputOf(spec)), 0), { belowNeckM, belowUnderarmM, sideDownM, loopLengthM, shoulderLoops } = DEEL_KNOT_DISPLAY;
   const F = q.engerCentre[0], Z1 = q.button[0], side = q.side;
   // On the quarter (x ≥ 0); the opening is on the wearer's right, so each spot is mirrored. Its loop lies across towards the wearer's
   // left (+x), onto the outer front: at the neck the opening runs down the centre, lower it runs out to C2 and down the side.
-  const spot = (name: DeelKnotSpot["name"], { x, y }: Point): DeelKnotSpot => ({ name, at: mirrored({ x, y }), loopTo: { x: -x + loopLengthM, y } });
+  const spot = (name: DeelKnotSpot["name"], { x, y }: Point, reach: number = loopLengthM): DeelKnotSpot => ({ name, at: mirrored({ x, y }), loopTo: { x: -x + reach, y } });
+  // At the shoulder, the long шилбэ: a row of knots one above another, each with a long loop (centred on З1).
+  const shoulder = Array.from({ length: shoulderLoops.count }, (_, k) => spot("shoulder", { x: Z1.x, y: Z1.y + (k - (shoulderLoops.count - 1) / 2) * shoulderLoops.apartM }, shoulderLoops.lengthM));
   return [
     spot("collar", { x: F.x, y: F.y + belowNeckM }),
-    spot("shoulder", Z1),
+    ...shoulder,
     spot("underarm", along(side, belowUnderarmM)),
     ...sideDownM.map((down) => spot("side", along(side, down))),
   ];

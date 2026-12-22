@@ -7,6 +7,7 @@ export function reviewValueName(t: Dictionary, field: ReviewField, value: string
   const names: Partial<Record<ReviewField, Record<string, string>>> = {
     fit: t.studio.fitNames, neckline: t.studio.necklineNames, skirt: t.studio.customize.skirts, print: t.photo.review.prints, belt: t.studio.customize.sashes, sleeve: t.studio.customize.dressSleeves,
     trim: t.photo.review.trims, buttons: t.photo.review.knots, cuff: t.photo.review.cuffs,
+    trimWidth: t.photo.review.trimWidths, beltKind: t.photo.review.beltKinds, sashPattern: t.photo.review.sashPatterns,
   };
   if (field === "fabric") {
     const feels: Record<string, string> = t.photo.review.feels, name = (t.studio.material.names as Record<string, string>)[value] ?? value;

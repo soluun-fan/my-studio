@@ -44,7 +44,7 @@ export type Swatch = { reference: Chroma; tolerance: number };
  * with the clothes mask also `fitWidth`, the garment's width across the waist over the shoulders' (`maskFitWidth`).
  */
 /** `beltHex`, `trimHex`, `cuffHex`: a belt's, a contrast edging's and a contrast cuff's colours, when the clothes mask showed them (null: none, or unsure). */
-export type PhotoScan = { hemY: number | null; sleeveAt: number | null; fitWidth?: FitWidth | null; topY?: number | null; beltHex?: string | null; trimHex?: string | null; cuffHex?: string | null };
+export type PhotoScan = { hemY: number | null; sleeveAt: number | null; fitWidth?: FitWidth | null; topY?: number | null; beltHex?: string | null; /** A second colour on the belt (stripes, embroidery). */ beltAccentHex?: string | null; trimHex?: string | null; cuffHex?: string | null };
 
 /** A garment's width round the body over the shoulders'. `isAtLeast`: its sleeves hang against it on both sides, so it may be wider. */
 export type FitWidth = { ratio: number; isAtLeast: boolean };
@@ -58,7 +58,7 @@ export type PhotoShare = { x: number; y: number };
 export type PhotoGuides = { ladder: Ladder; arm: PhotoShare[]; hemY: number | null; sleeveAt: number | null };
 
 /** What the studio's photo review lists: the style and length choices a photo reading made. */
-export type ReviewField = "fit" | "neckline" | "skirt" | "sleeve" | "length" | "fabric" | "print" | "belt" | "trim" | "buttons" | "cuff";
+export type ReviewField = "fit" | "neckline" | "skirt" | "sleeve" | "length" | "fabric" | "print" | "belt" | "trim" | "buttons" | "cuff" | "trimWidth" | "sashPattern" | "beltKind";
 /** Where a choice came from: measured on the body in the photo, seen by the AI, estimated from the garment type, guessed (not visible), or split (two readings disagreed). */
 export type ReviewNote = "measured" | "detected" | "estimated" | "guessed" | "split";
 /** `other`: what the second reading chose where the two disagreed, asked as "this or that?" (`photoDoubts`). */

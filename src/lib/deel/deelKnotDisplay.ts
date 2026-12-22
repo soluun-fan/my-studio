@@ -11,13 +11,18 @@ export const DEEL_KNOT_DISPLAY = {
   belowUnderarmM: 0.015,
   /** The side knots, this far (m) down the side seam below C2 (the waist and below): the drafted six with the three above. */
   sideDownM: [0.09, 0.17, 0.25],
-  /** The knot's radius (m): a fabric-covered knot about 9 mm across. */
-  knotRadiusM: 0.0045,
-  /** How far (m) the loop strip reaches across the opening onto the outer front, and its width. */
-  loopLengthM: 0.022,
-  loopWidthM: 0.005,
+  /** The knot's radius (m): a 13 mm fabric knot, drawn at the size of a made сампин (12–14 mm) so it reads at the viewer's distance (the 9 mm first drawn read as nothing). */
+  knotRadiusM: 0.0065,
+  /** How far (m) the loop reaches across the opening onto the outer front, how wide the loop is, and its cord's radius. */
+  loopLengthM: 0.026,
+  loopWidthM: 0.009,
+  cordRadiusM: 0.0016,
+  /** The long шилбэ loops at the shoulder button (photos 3, 4, 23, 65, 66): this many, this far apart and this long (m). */
+  shoulderLoops: { count: 3, apartM: 0.017, lengthM: 0.055 },
   /** The knot and loop sit this far (m) off the cloth along its normal, clear of the drape's surface. */
-  liftM: 0.003,
+  liftM: 0.004,
   /** A knot in the garment's own colour is drawn this much darker, so it reads against the cloth. */
-  shade: 0.62,
+  shade: 0.55,
+  /** Knots on a satin or brocade deel without a contrast edging: brass-coloured, as the gilt knots worn on festive silk deels. */
+  brassHex: "#b8913f",
 } as const;
