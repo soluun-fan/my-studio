@@ -13,6 +13,7 @@ export const PRINT_REPEATS: Record<FabricPrint, PrintRepeat> = {
   gingham: { u: 12.8, v: 12.8, mirrorU: 3.2, mirrorV: 3.2, isOneWay: false },
   tartan: { u: 64, v: 64, mirrorU: 16, mirrorV: 16, isOneWay: false },
   dots: { u: 32, v: 16, mirrorU: 8, mirrorV: 8, isOneWay: false },
+  brocade: { u: 64, v: 64, mirrorU: 0, mirrorV: 0, isOneWay: true },
   meander: { u: 32, v: 64, mirrorU: 0, mirrorV: 0, isOneWay: true },
   olzii: { u: 64, v: 64, mirrorU: 32, mirrorV: 32, isOneWay: false },
   khas: { u: 32, v: 32, mirrorU: 16, mirrorV: 16, isOneWay: false },

@@ -1,5 +1,6 @@
 import { FABRIC_TILE_MM as TILE } from "@/lib/constants";
 import type { FabricDye } from "@/types/fabric";
+import { brocadeTileMarkup } from "./brocadeTileMarkup";
 import { KHEE_DRAWINGS } from "./kheeDrawings";
 import { kheeOfPrint } from "./kheeOfPrint";
 import { kheeSvgMarkup } from "./kheeSvgMarkup";
@@ -36,6 +37,6 @@ function wovenMarkup(print: FabricDye["print"]): string {
  */
 export function printTileSvg({ hex, print, printHex }: FabricDye): string {
   const khee = kheeOfPrint(print);
-  const body = khee ? kheeSvgMarkup(KHEE_DRAWINGS[khee], printHex, TILE, TILE, "tile") : `<g fill="${printHex}">${wovenMarkup(print)}</g>`;
+  const body = print === "brocade" ? brocadeTileMarkup(hex, printHex) : khee ? kheeSvgMarkup(KHEE_DRAWINGS[khee], printHex, TILE, TILE, "tile") : `<g fill="${printHex}">${wovenMarkup(print)}</g>`;
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${TILE} ${TILE}" width="${TILE}mm" height="${TILE}mm"><rect width="${TILE}" height="${TILE}" fill="${hex}"/>${body}</svg>`;
 }

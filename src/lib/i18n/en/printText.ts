@@ -6,7 +6,7 @@ export const printText = {
   print: "Print",
   printColour: "Print colour",
   names: {
-    plain: "Plain", stripes: "Stripes", pinstripe: "Pinstripe", gingham: "Gingham", tartan: "Tartan", dots: "Dots",
+    plain: "Plain", stripes: "Stripes", pinstripe: "Pinstripe", gingham: "Gingham", tartan: "Tartan", brocade: "Brocade (торго)", dots: "Dots",
     meander: "Alkhan khee", olzii: "Ölzii knot", khas: "Khas", oroolt: "Oroolt cord", tumenNaslan: "Tümen naslan",
   },
   khee: { olzii: "Ölzii knot", khas: "Khas", alkhan: "Alkhan khee", oroolt: "Oroolt cord", tumenNaslan: "Tümen naslan" },
