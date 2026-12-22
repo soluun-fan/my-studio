@@ -15,6 +15,9 @@ function valueOf(field: ReviewField, { spec, look }: ReadingChoices): string | n
   if (field === "fit") return spec.style.fit;
   if (field === "neckline") return spec.style.neckline;
   if (field === "skirt") return spec.style.skirt ?? "straight";
+  if (field === "trim") return spec.prints?.pieces?.deelCollarEdging ? "contrast" : "none";
+  if (field === "cuff") return spec.prints?.pieces?.deelSleeveFacing || spec.prints?.pieces?.deelCuff ? "contrast" : "plain";
+  if (field === "buttons") return spec.style.deelButtons ?? "knots";
   if (field === "sleeve") return spec.kind === "dress" ? (spec.style.dressSleeve ?? "none") : spec.measurements.sleeve;
   return null;
 }

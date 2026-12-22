@@ -25,10 +25,12 @@ export function photoReview(reading: TeePhotoReading, kind: GarmentKind, measure
   // width is always asked: the reader called two of three 8 cm sashes wide (2026-12-22).
   const hasBelt = (kind === "dress" || kind === "deel") && reading.details.includes("belt");
   const belt: PhotoReviewItem[] = hasBelt ? [reading.beltWidth.value === "narrow" ? seen("belt", reading.beltWidth) : { field: "belt", confidence: "low", note: "estimated" }] : kind === "deel" ? [{ field: "belt", confidence: "low", note: "guessed" }] : [];
+  // A deel's edging colour, knot buttons and cuffs, which the person can see on their own deel at a glance.
+  const trims: PhotoReviewItem[] = kind === "deel" ? [seen("trim", reading.trimColour), seen("buttons", reading.knotButtons), seen("cuff", reading.cuff)] : [];
   const length: PhotoReviewItem = measures?.hem ? { field: "length", ...MEASURED } : seen("length", reading.lengthClass, "estimated");
   const fit: PhotoReviewItem = measures?.fit ? { field: "fit", ...MEASURED } : seen("fit", reading.fit);
   return {
-    items: [fit, ...neckline, ...skirt, ...belt, ...sleeve, length, seen("fabric", reading.fabric), seen("print", reading.print)],
+    items: [fit, ...neckline, ...skirt, ...belt, ...sleeve, length, seen("fabric", reading.fabric), seen("print", reading.print), ...trims],
     quality: measures?.quality ?? null,
     isPersonFound: measures !== null,
     ...(guides ? { guides: hasSleeve && kind !== "dress" ? guides : { ...guides, sleeveAt: null } } : {}),

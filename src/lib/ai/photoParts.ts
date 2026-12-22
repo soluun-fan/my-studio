@@ -51,6 +51,15 @@ export const PHOTO_PARTS: PhotoPart[] = [
     { value: "medium", look: "about a third of the head's height" },
     { value: "wide", look: "half the head's height or more: a broad sash, corset belt, obi or a deel's wound sash" },
   ] },
+  { field: "trimColour", about: "Deels and dresses: the narrow edging or piping along the collar, the front opening, the hem or the sleeve ends.", otherwise: "none", choices: [
+    { value: "none", look: "no edging, or edging in the garment's own colour" },
+    { value: "contrast", look: "edging or piping in another colour, as a thin line following those edges" },
+  ] },
+  { field: "knotButtons", about: "Deels only: knotted cord buttons with their loops, at the collar, the chest and down the side.", otherwise: "none", choices: [
+    { value: "none", look: "none visible" },
+    { value: "few", look: "one to three" },
+    { value: "several", look: "four or more" },
+  ] },
   { field: "hemShape", about: "Tees only: the line of the hem.", otherwise: "straight", choices: [
     { value: "straight", look: "level all round, or dipping only a little at centre front" },
     { value: "shirttail", look: "curves up at both sides and rounds down at the centre, front and back alike, like a shirt's tails" },
@@ -90,6 +99,10 @@ export const PHOTO_PARTS: PhotoPart[] = [
     { value: "plain", look: "the sleeve ends in a straight edge all round, even with a contrast band, binding, trim or a turned-back cuff on it, and even when it is long or wide" },
     { value: "hoof_cuff", look: "the edge itself is shaped: longer over the back of the hand than on the palm side, curving up into a rounded tongue or point like a horse's hoof (туурай ханцуй). Answer it only when you can see that shape" },
   ] },
+  { field: "cuff", about: "Deels only: a band of another colour round each sleeve end, often white or light, often embroidered: a turned-back cuff or a sewn-on cuff band. A thin edging line alone is \"trimColour\".", otherwise: "plain", choices: [
+    { value: "plain", look: "the sleeve ends in the garment's own colour, at most a thin edging line" },
+    { value: "contrast", look: "a band of another colour several centimetres deep at each sleeve end" },
+  ] },
   { field: "deelOpening", about: "Deels only: where the front flap ends, seen as the wearer.", otherwise: "right", choices: [
     { value: "right", look: "the outer front laps across to the wearer's right side and fastens under the right arm" },
     { value: "left", look: "the outer front laps across to the wearer's left side" },
@@ -104,13 +117,14 @@ export const PHOTO_PARTS: PhotoPart[] = [
     { value: "satin", look: "smooth with a strong glossy sheen, heavier liquid drape: also shiny brocade" },
   ] },
   ...CLOTH_PHOTO_PARTS,
-  { field: "print", about: "Only a pattern repeated over the whole cloth counts. A logo, graphic, badge or embroidered panel in one place, a border or trim along the edges, and the weave's own texture (tweed, bouclé, a sheen) are all \"plain\".", choices: [
+  { field: "print", about: "Only a pattern repeated over the whole cloth counts. A logo, graphic, badge or embroidered panel in one place, a border or trim along the edges, and the weave's own plain texture (tweed, bouclé, an even sheen) are all \"plain\". Figures (flowers, clouds, medallions) woven in the cloth's own colour and seen only where the sheen changes are \"brocade\", never a printed pattern.", choices: [
     { value: "plain", look: "one colour" },
     { value: "stripes", look: "bold stripes" },
     { value: "pinstripe", look: "fine stripes" },
     { value: "gingham", look: "small even checks" },
     { value: "tartan", look: "plaid" },
     { value: "dots", look: "dots" },
-    { value: "meander", look: "any other all-over pattern, florals included" },
+    { value: "brocade", look: "tone-on-tone: a pattern woven into the cloth in the same or nearly the same colour as the ground, seen by its sheen rather than by a second colour: brocade, jacquard, damask, Mongolian торго with woven flowers, clouds, ölzii knots or round medallions. Very common on festive deels" },
+    { value: "meander", look: "any other all-over pattern in a clearly different second colour, printed florals included; never a figure in the ground's own colour" },
   ] },
 ];

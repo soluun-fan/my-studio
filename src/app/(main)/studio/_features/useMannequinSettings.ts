@@ -5,8 +5,8 @@ import { AVATAR } from "@/lib/constants";
 import type { AvatarGirths, MannequinGender, MannequinSettings } from "@/types/garment3d";
 import { DISPLAY_FIGURES } from "./displayFigures";
 import { mannequinSettingsSchema } from "./mannequinSettingsSchema";
+import { START_MANNEQUIN as START } from "./startMannequin";
 
-const START: MannequinSettings = { kind: "body", gender: "female", display: "full", pose: "relaxed", ...DISPLAY_FIGURES.female };
 /** The size every new avatar had before a woman started as a display mannequin (2026-12-15): a save still on it was never sized by hand. */
 const OLD_START: AvatarGirths = { bust: 96, waist: 82, hip: 98 };
 

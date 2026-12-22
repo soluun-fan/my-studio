@@ -31,7 +31,7 @@ afterEach(() => vi.clearAllMocks());
 const seen = <Value>(value: Value) => ({ value, confidence: "high" as const, source: "detected" as const });
 const READING: TeePhotoReading = {
   garment: "dress", fit: seen("regular"), neckline: seen("crew"), skirtShape: seen("straight"), sleeve: seen("long"), sleeveStyle: seen("setIn"), bodyLength: seen("regular"),
-  collar: seen("none"), hemShape: seen("straight"), beltWidth: seen("narrow"), sideSlits: seen("none"), legShape: seen("straight"), lengthClass: seen("medium"), deelCollar: seen("stand"), deelSleeveEnd: seen("plain"), deelOpening: seen("right"),
+  collar: seen("none"), hemShape: seen("straight"), beltWidth: seen("narrow"), trimColour: seen("none"), knotButtons: seen("none"), cuff: seen("plain"), sideSlits: seen("none"), legShape: seen("straight"), lengthClass: seen("medium"), deelCollar: seen("stand"), deelSleeveEnd: seen("plain"), deelOpening: seen("right"),
   fabric: seen("poplin"), clothKind: seen("woven"), clothWeight: seen("medium"), clothDrape: seen("stiff"), clothSheen: seen("matt"), clothStretch: seen("none"), clothSurface: seen("smooth"),
   print: seen("plain"), garmentBox: { left: 200, top: 150, right: 800, bottom: 800 }, details: [],
 };
@@ -68,7 +68,7 @@ describe("a photo of a dress with sleeves (D-57)", () => {
     expect(reviewChoices("sleeve", "tee", 22)).toBeNull();
     let spec: GarmentSpec = { ...DEFAULT_SPEC, kind: "dress" };
     const setSpec = (next: SetStateAction<GarmentSpec>) => { spec = typeof next === "function" ? next(spec) : next; };
-    photoChoice({ setSpec, setMaterial: vi.fn(), changeDye: vi.fn() })("sleeve", "long");
+    photoChoice({ setSpec, setMaterial: vi.fn(), changeDye: vi.fn(), dyeHex: "#ffffff" })("sleeve", "long");
     expect(spec.style.dressSleeve).toBe("long");
     const rows = (reading: TeePhotoReading) => photoReview(reading, "dress", null).items.map(({ field }) => field);
     expect(rows(READING)).toContain("sleeve");

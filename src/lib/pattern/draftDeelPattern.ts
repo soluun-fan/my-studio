@@ -48,8 +48,9 @@ export function draftDeelPattern(spec: GarmentSpec): DraftedPattern {
   const sash = spec.style.hasSash ? [finishPiece(draftStrip("sash", spec.measurements.waist + 2 * SASH_TAIL_CM, SASH_WIDTHS_CM[spec.style.sashWidth ?? "narrow"], false), spec.style.seamAllowance)] : [];
   // The sleeve end A2–D is drafted on the folded sleeve, so the opening the cuff is sewn round is twice it.
   const cuff = spec.style.deelCuff === "pointed" ? [studioPiece(deelCuffPiece(2 * (draft.points.D.y - draft.points.A2.y), allowances), "deelCuff", "pair")] : [];
-  const marks = deelButtonMarks(draft);
-  const pieces = [{ ...studioPiece(deelBodyPiece(draft, allowances), "deelBody"), guides: marks.body }, { ...studioPiece(deelCollarPiece(draft.collar, allowances), "deelCollar"), guides: marks.collar }, ...cuff, ...deelFinishPieces(draft, cuff.length > 0), ...deelButtonStrips(), ...sash];
+  // A deel the photo showed without knot buttons has none drafted; their places stay the poster's (D-74).
+  const hasKnots = spec.style.deelButtons !== "none", marks = hasKnots ? deelButtonMarks(draft) : { body: [], collar: [] };
+  const pieces = [{ ...studioPiece(deelBodyPiece(draft, allowances), "deelBody"), guides: marks.body }, { ...studioPiece(deelCollarPiece(draft.collar, allowances), "deelCollar"), guides: marks.collar }, ...cuff, ...deelFinishPieces(draft, cuff.length > 0), ...(hasKnots ? deelButtonStrips() : []), ...sash];
   // The deel opens down its front and under the arm: no neck check, no set-in sleeve, no front and back to match.
   return { pieces, ...layoutPieces(pieces), armholeLength: 0, sleeveCapLength: 0, necklineLength: 0, neckbandLength: 0, seamMismatch: 0 };
 }

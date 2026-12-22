@@ -13,7 +13,7 @@ import type { GarmentSpec, StyleOptions } from "@/types/pattern";
 const seen = <Value>(value: Value) => ({ value, confidence: "high" as const, source: "detected" as const });
 const READING: TeePhotoReading = {
   garment: "dress", fit: seen("regular"), neckline: seen("crew"), skirtShape: seen("straight"), sleeve: seen("long"), sleeveStyle: seen("setIn"), bodyLength: seen("regular"),
-  collar: seen("none"), hemShape: seen("straight"), beltWidth: seen("narrow"), sideSlits: seen("none"), legShape: seen("straight"), lengthClass: seen("medium"), deelCollar: seen("stand"), deelSleeveEnd: seen("plain"), deelOpening: seen("right"), fabric: seen("poplin"), clothKind: seen("woven"), clothWeight: seen("medium"), clothDrape: seen("stiff"), clothSheen: seen("matt"), clothStretch: seen("none"), clothSurface: seen("smooth"),
+  collar: seen("none"), hemShape: seen("straight"), beltWidth: seen("narrow"), trimColour: seen("none"), knotButtons: seen("none"), cuff: seen("plain"), sideSlits: seen("none"), legShape: seen("straight"), lengthClass: seen("medium"), deelCollar: seen("stand"), deelSleeveEnd: seen("plain"), deelOpening: seen("right"), fabric: seen("poplin"), clothKind: seen("woven"), clothWeight: seen("medium"), clothDrape: seen("stiff"), clothSheen: seen("matt"), clothStretch: seen("none"), clothSurface: seen("smooth"),
   print: seen("plain"), garmentBox: { left: 200, top: 150, right: 800, bottom: 950 }, details: [],
 };
 const dress = (style: Partial<StyleOptions>): GarmentSpec => ({ ...DEFAULT_SPEC, kind: "dress", measurements: { ...DEFAULT_SPEC.measurements, length: 100 }, style: { ...DEFAULT_SPEC.style, ...style } });

@@ -2,9 +2,11 @@ import { z } from "zod";
 import { DEFAULT_SPEC, GARMENT_KINDS } from "@/lib/constants";
 import { addedPartsSchema } from "@/lib/pattern/addedPartsSchema";
 import { styleSchema } from "@/lib/pattern/styleSchema";
+import { withTrimDyes } from "@/lib/pattern/withTrimDyes";
 import { KIND_MEASUREMENT_FIELDS } from "@/lib/pattern/kindMeasurementFields";
 import type { GarmentSpec, MeasurementKey } from "@/types/pattern";
 
+const colour = z.string().regex(/^#[0-9a-f]{6}$/i).transform((hex) => hex.toLowerCase());
 const specParamsSchema = z.object({
   garment: z.enum(GARMENT_KINDS).default("tee"),
   fit: z.enum(["slim", "regular", "oversized"]),
@@ -12,6 +14,10 @@ const specParamsSchema = z.object({
   skirt: styleSchema.shape.skirt,
   sash: z.enum(["1", "narrow", "medium", "wide"]).optional(),
   deelCuff: z.literal("pointed").optional(),
+  knots: styleSchema.shape.deelButtons,
+  beltHex: colour.optional().catch(undefined),
+  trimHex: colour.optional().catch(undefined),
+  cuffHex: colour.optional().catch(undefined),
   dressSleeve: styleSchema.shape.dressSleeve,
   sleeveStyle: styleSchema.shape.sleeveStyle,
   collar: styleSchema.shape.collar,
@@ -37,14 +43,14 @@ function partsOf(text: string | undefined): Pick<GarmentSpec, "addedParts"> {
 }
 
 /**
- * The garment from a `?garment=&fit=&neckline=&sleeve=&length=` link (a dress also `&skirt=&sash=wide&dressSleeve=`, a deel `&sash=wide&deelCuff=pointed`, a jacket `&collar=&closure=&pocket=1&cuffs=1`, a tee `&sleeveStyle=&collar=&closure=&hem=&slits=1&pocket=1&cuffs=1`, trousers `&leg=`, any `&parts=`) (made by `studioSpecHref`, e.g. after a photo
+ * The garment from a `?garment=&fit=&neckline=&sleeve=&length=` link (a dress also `&skirt=&sash=wide&dressSleeve=&beltHex=`, a deel `&sash=wide&deelCuff=pointed&knots=none&beltHex=&trimHex=&cuffHex=`, a jacket `&collar=&closure=&pocket=1&cuffs=1`, a tee `&sleeveStyle=&collar=&closure=&hem=&slits=1&pocket=1&cuffs=1`, trousers `&leg=`, any `&parts=`) (made by `studioSpecHref`, e.g. after a photo
  * reading), on top of the default measurements. A link without `garment` is a tee. Undefined when any value is
  * missing or outside the range its garment allows.
  */
 export function readSpecParams(params: Record<string, string | string[] | undefined>): GarmentSpec | undefined {
   const parsed = specParamsSchema.safeParse(params);
   if (!parsed.success) return undefined;
-  const { garment, fit, neckline, skirt, sash, dressSleeve, deelCuff, sleeveStyle, collar, closure, hem, slits, pocket, cuffs, leg, sleeve, length, parts } = parsed.data;
+  const { garment, fit, neckline, skirt, sash, dressSleeve, deelCuff, knots, beltHex, trimHex, cuffHex, sleeveStyle, collar, closure, hem, slits, pocket, cuffs, leg, sleeve, length, parts } = parsed.data;
   const isInRange = (key: MeasurementKey, value: number) => {
     const field = KIND_MEASUREMENT_FIELDS[garment].find((candidate) => candidate.key === key);
     return !field || (value >= field.min && value <= field.max);
@@ -52,13 +58,14 @@ export function readSpecParams(params: Record<string, string | string[] | undefi
   // A tee, a deel and a jacket take their sleeve from the link; the other garments have none.
   const hasSleeve = garment === "tee" || garment === "deel" || garment === "jacket", isTop = garment === "tee" || garment === "jacket";
   if (!isInRange("length", length) || (hasSleeve && !isInRange("sleeve", sleeve))) return undefined;
-  return {
+  const spec: GarmentSpec = {
     kind: garment,
     style: {
       ...DEFAULT_SPEC.style, fit, neckline,
       ...(garment === "dress" && skirt && { skirt }),
       ...((garment === "dress" || garment === "deel") && sash && { hasSash: true, ...(sash !== "1" && { sashWidth: sash }) }),
       ...(garment === "deel" && deelCuff && { deelCuff }),
+      ...(garment === "deel" && knots && { deelButtons: knots }),
       ...(garment === "dress" && dressSleeve && dressSleeve !== "none" && { dressSleeve }),
       ...(garment === "tee" && sleeveStyle && { sleeveStyle }),
       ...(isTop && collar && { collar }),
@@ -72,4 +79,6 @@ export function readSpecParams(params: Record<string, string | string[] | undefi
     measurements: { ...DEFAULT_SPEC.measurements, sleeve: hasSleeve ? sleeve : DEFAULT_SPEC.measurements.sleeve, length },
     ...partsOf(parts),
   };
+  // The sash, a deel's edgings and its cuffs in the colours a photo showed (`&beltHex=&trimHex=&cuffHex=`).
+  return beltHex || trimHex || cuffHex ? withTrimDyes(spec, { ...(spec.style.hasSash && beltHex && { beltHex }), ...(trimHex && { trimHex }), ...(cuffHex && { cuffHex }) }) : spec;
 }

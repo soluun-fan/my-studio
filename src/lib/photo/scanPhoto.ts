@@ -2,9 +2,12 @@ import type { GarmentKind } from "@/types/pattern";
 import type { PhotoPose, PhotoScan } from "@/types/photo";
 import { garmentSwatch } from "./garmentSwatch";
 import { maskFitWidth } from "./maskFitWidth";
+import { maskBeltColour } from "./maskBeltColour";
 import { maskHemY } from "./maskHemY";
 import { maskSleeveEnd } from "./maskSleeveEnd";
 import { maskTopY } from "./maskTopY";
+import { maskCuffColour } from "./maskCuffColour";
+import { maskTrimColour } from "./maskTrimColour";
 import { photoRegions } from "./photoRegions";
 import { scanHemY } from "./scanHemY";
 import { scanSleeveEnd } from "./scanSleeveEnd";
@@ -48,7 +51,10 @@ export async function scanPhoto(photo: Blob, pose: PhotoPose, kind: GarmentKind,
     const sleeveAt = !hasSleeves ? null : mask ? maskSleeveEnd(mask, sampled) : scanSleeveEnd(pixels, sampled, swatch!);
     const hemY = hems.reduce((sum, y) => sum + y, 0) / hems.length;
     const topY = mask && (kind === "skirt" || kind === "pants") ? maskTopY(mask, sampled) : null;
-    return { hemY: hems.some((y) => y >= height - 1) ? photoHeight : hemY / scale, sleeveAt, fitWidth: mask ? maskFitWidth(mask, sampled) : null, topY: topY === null ? null : topY / scale };
+    // A belt's and an edging's colours only from the mask: without it, background would pass for cloth.
+    const isOnePiece = kind === "dress" || kind === "deel";
+    const trims = mask && isOnePiece ? { beltHex: maskBeltColour(pixels, mask, sampled), trimHex: kind === "deel" ? maskTrimColour(pixels, mask, sampled) : null, cuffHex: kind === "deel" ? maskCuffColour(pixels, mask, sampled) : null } : {};
+    return { hemY: hems.some((y) => y >= height - 1) ? photoHeight : hemY / scale, sleeveAt, fitWidth: mask ? maskFitWidth(mask, sampled) : null, topY: topY === null ? null : topY / scale, ...trims };
   } catch {
     return NOTHING;
   }

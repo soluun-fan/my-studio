@@ -9,6 +9,7 @@ import { readingField } from "./readingField";
 
 /** Thousandths of the photo's width or height: Qwen-VL's own grid for locating things, which it also used when asked for percent (2026-12-11). */
 const share = z.number().min(0).max(1000);
+const NOT_SEEN = { value: "none", confidence: "low", source: "guessed" } as const;
 
 /**
  * What the AI returns for a garment photo: which garment it is, the style choices and named lengths that apply, and what it is
@@ -30,11 +31,16 @@ export const teePhotoReadingSchema = z.object({
   lengthClass: readingField(z.enum(["short", "medium", "long"])),
   /** How wide a dress's or deel's belt or sash looks (D-70); only used when `details` names one. */
   beltWidth: readingField(z.enum(["narrow", "medium", "wide"])),
+  /** Contrast edging round a deel's or dress's edges, and a deel's knot buttons; a reader that leaves them out reads "none". */
+  trimColour: readingField(z.enum(["none", "contrast"])).catch(NOT_SEEN),
+  knotButtons: readingField(z.enum(["none", "few", "several"])).catch(NOT_SEEN),
   /** A tee's or jacket's collar (plan E1, D-49–D-52); "none" for a rib neckband or no collar at all. */
   collar: readingField(z.enum(["none", "polo", "mandarin", "shirt", "henley"])),
   /** A deel's own parts (plan P1): its collar, how its sleeves end and which side its front laps to. */
   deelCollar: readingField(z.enum(["stand", "none"])),
   deelSleeveEnd: readingField(z.enum(["plain", "hoof_cuff"])),
+  /** A deel's sleeve ends finished in a band of another colour (a turned-back cuff); a reader that leaves it out reads "plain". */
+  cuff: readingField(z.enum(["plain", "contrast"])).catch({ value: "plain", confidence: "low", source: "guessed" }),
   deelOpening: readingField(z.enum(["right", "left"])),
   /** The cloth as the reader names it outright; the studio picks the fabric from the properties below (`fabricFromCloth`, plan E4). */
   fabric: readingField(z.enum(EVERYDAY_FABRICS)),

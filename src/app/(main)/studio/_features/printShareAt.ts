@@ -1,4 +1,5 @@
 import { FABRIC_TILE_MM } from "@/lib/constants";
+import { brocadeShareAt } from "@/lib/prints/brocadeShareAt";
 import { kheeShareAt } from "@/lib/prints/kheeShareAt";
 import { MEANDER_CELLS as MEANDER } from "@/lib/prints/meanderCells";
 import type { FabricPrint } from "@/types/fabric";
@@ -37,6 +38,7 @@ export function printShareAt(print: FabricPrint, u: number, v: number): number {
       const away = Math.hypot(wrap(u, half) - half / 2, wrap(v + (wrap(column, 2) * half) / 2, half) - half / 2);
       return Math.min(1, Math.max(0, (2.6 - away) / 0.12 + 0.5));
     }
+    case "brocade": return brocadeShareAt(u, v);
     case "meander": return meander(u, v);
     case "olzii": case "khas": case "oroolt": case "tumenNaslan": return kheeShareAt(print, u, v);
   }
