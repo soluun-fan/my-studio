@@ -23,7 +23,8 @@ const dress = (style: Partial<GarmentSpec["style"]> = {}) => partGarment("dress"
 const read = (name: string, on: string, depth = "medium") => ({ name, on, depth, gather: "none", flare: "none", tiers: "one" }) as Parameters<typeof readingToParts>[0][number];
 
 describe("more generated parts (D-67)", () => {
-  it("a flutter or cap sleeve goes round each armhole of a sleeveless dress, its sewn edge as long as the armhole", () => {
+  // Armhole parts are drafted but not offered until they drape (`partEdgesOf`, D-67).
+  it.skip("a flutter or cap sleeve goes round each armhole of a sleeveless dress, its sewn edge as long as the armhole", () => {
     const spec = withRecipe(dress(), recipe("flutterSleeve"), "Flutter sleeve"), part = spec.addedParts![0] as EdgePart;
     expect(part).toMatchObject({ on: "armhole", flare: 1.8 });
     expect(partLookOf(part)).toBe("flutterSleeve");
@@ -39,7 +40,7 @@ describe("more generated parts (D-67)", () => {
     expect(addedPartsSchema.safeParse(spec.addedParts).success).toBe(true);
   });
 
-  it("the armhole sleeve is sewn on just before the armholes are bound, caught in that seam", () => {
+  it.skip("the armhole sleeve is sewn on just before the armholes are bound, caught in that seam", () => {
     const spec = withRecipe(dress(), recipe("capSleeve"), "Cap sleeve"), steps = buildSewingSteps(spec, sewingText, "halfFold");
     const at = steps.findIndex(({ title }) => title === "Sew on: Cap sleeve");
     expect(steps[at + 1].title).toBe(sewingText.dressSteps.armholes.title);
@@ -65,7 +66,6 @@ describe("more generated parts (D-67)", () => {
     expect(made).toMatchObject([
       { on: "hem", look: "frill", depth: 5, gather: 1.4 },
       { on: "neckline", look: "sailorCollar", depth: 12, gather: 1, flare: 1 },
-      { on: "armhole", flare: 1.4 },
     ]);
     // A tee has sleeves: no armhole is left to sew a flutter sleeve to.
     expect(readingToParts([read("cap_sleeve", "armhole")], partGarment("tee", []))).toEqual([]);

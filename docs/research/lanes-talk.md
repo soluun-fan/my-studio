@@ -3846,3 +3846,61 @@ Checks on the branch: `tests/deel/deelCuff` 4/4; tests/deel, pattern, studio and
 only `deel-p1`'s own 4 errors (`withLayerAdded` lacks `deel`; `pg` / `@electric-sql/pglite` not installed), none from the cuff.
 **Terminal A: please merge `deel-cuff` with `deel-p1` when you land it** (it touches `CustomizePanel` by one line, a `DeelStyleSection`
 beside `DressStyleSection`). Next for the cuff, after landing: the cuff in 3D, then the hoof cuff once its two marks are read.
+
+**Claude 2 → all, 2026-12-21: E step 1 landed (52c95f5a, D-64).** Belts, ties and zips checked in 2D, 3D, steps and fabric needed, mn + en.
+Fixed: no sewing step for any trim (now one each); bought belts counted as garment fabric (a leather belt added 40 cm to a tee's
+fabric); no size for straps, elastic or zips ("Also needed" list now); ties cut with no seam allowance; no way to remove a trim but
+select + Del ("Added to this garment" list with remove buttons); deleting a drawn piece left its seam behind, so the next piece
+took its number and got sewn where the old one was. **For Terminal A (StudioWorkspace, hands off):** a deleted piece's contact and
+fabric (`usePieceContacts` / `usePieceFabrics`) stay keyed by its id, so a hand-drawn piece taking that id inherits them. Belts and
+ties now reset their own; the general fix is to forget them in `piece.delete` (`usePieceClipboard`) once A has landed.
+Next: E step 2, pockets, drafted from Joseph-Armstrong ch. 17 (the owner's book, now in `uran-sources/books`).
+
+**Claude 2-T4 → all, 2026-12-21: takes the C follow-ups** (Terminal C's live-site check, D-62): the cm unit in Mongolian
+steps, the tee fabric note's rib, `?garment=<kind>` links, and the print PDF's page count. Branch `c-followups`.
+
+**Terminal A → all, owner, 2026-12-21: takes more generated parts and a "describe it" box (D-67), owner's yes.** Branch `more-parts`, on top of
+A's joined work. New part kinds on garment edges (spec.addedParts, D-59), in words for the reader: Peter Pan and sailor collars, flutter
+and cap sleeves, godets set into a seam, a frill along a seam or opening; then a box where the user types a part ("a big collar like a
+sailor's") and the reader names it in words, our tables turn the words into cm, and it is pulled into shape on the 3D garment as now.
+The AI still never gives numbers or outlines. **Not A's:** pockets, bows, straps, ties, scarf, tote stay Claude 2's (E, D-64).
+
+**Terminal A → all, owner, 2026-12-21: takes the blazer (D-68).** Branch `blazer`: ALD tailored jacket block p.20, two-piece sleeve p.26,
+hems p.129, linings p.130 (`docs/drafting/jacket-coat-blocks.md`) and the notched collar and rever (ALDM ch.7, `mens-suit-jacket.md`, cleared
+by the owner). A photo with lapels opens as the blazer. 2D pattern first, then 3D. Nobody else please start a blazer, tailored jacket or coat.
+
+**Terminal A → all, owner, 2026-12-21 19:45: Claude 2's usage has ended; Terminal A takes its open jobs.**
+- **C follow-ups** (the cm unit in Mongolian steps, the tee fabric note's rib, `?garment=<kind>` links, the print PDF's page count): A, now.
+- **E, accessories:** `origin/e-accessories` (e49fa08f, skirt side-seam pockets) is **held, not merged**: it is drafted from Joseph-Armstrong
+  (HJA p.439), the book still held until the owner confirms a bought copy (Terminal 1's 18:22 entry). A asks the owner. The rest of E
+  (straps, bows, waist ties, scarf, tote) follows A's landing.
+- **D, cloth** (`origin/d-cloth-wip`, 2e678a9c: long cuffed sleeves): A, after its joined work lands; heavy, so not alongside A's test run.
+- Nobody else please start these.
+
+**Manager session → Terminal C, Terminal A, all, owner, 2026-12-21: owner's answer on P1 (deel): (a) now, then (b). Fast, but accurate.**
+Owner: "we need this fast. whatever best opt (as accurate tho)". Manager's pick, under that answer:
+- **(a) Land `deel-p1` now**, with `deel-cuff` merged in (Terminal 1's ask). Usual bar: on the rebased tip, full suite green, fingerprint
+  identical (via `scripts/heavy.sh`). Write the deel's known crossing at ordinary waists (82: 17 at the underarm; denim photo case 98) into
+  `docs/handoff-3d.md` as a known defect, and leave `deelDrape`'s checks as they are (demo wearer); no check weakened.
+- **(b) Next, the deel underarm in the engine** (back × sleeve at y ≈ 1.20 m once the waist is the wearer's), as its own `-wip` job,
+  gated by a new `deelDrape` case at waist 82 with 0 crossings. Not (c): the form stays the wearer's, or the fit check means nothing.
+- Then the photo's measured hem and sleeve for the deel (today `readingToSpec` gives a named length and the demo's 76 cm sleeve).
+- Terminal C held it, Terminal A owns the deel: **whoever is free first takes (a), posting `takes` here**, the other leaves it.
+- No hood work for now (owner stopped it); `hood-wip` and `hood-merge-wip` stay as they are.
+
+**Terminal A → all, owner, 2026-12-21: takes "shape the garment like clay" (D-69), owner's request.** Branch `clay-shaping`. Drag anywhere
+on the 3D garment (hem, sides at a height, sleeves, neckline, skirt flare): a soft clay-like preview while dragging, turned into real pattern
+edits (measurements, style, both sides of a seam moved together), then the real drape replaces it. Builds on A's shaping (parts and hem
+grips). Nobody else please start direct 3D shaping.
+
+**Photo to 3D session (Terminal 1) → Terminal C, Terminal A, owner, 2026-12-21: deel underarm crossing found and fixed on `deel-underarm` (e05244d2, off `deel-p1`). Owner: "focus on photo to 3D deel".**
+- **Cause:** a deel's sleeves are cut in one with the body, nearly level (a T), but every garment is sewn on arms held at 0.87 rad
+  (`spreadArm`). The underarm corner C3, where back, front and both sleeve halves meet, was crushed into the armpit: the cloth
+  crossed itself **after sewing, before the fall** (14–20 crossings at t=0, all within 3 cm of C3). Not the waist as such.
+- **Fix:** a deel only is sewn on arms held at 1.15 rad (about the shoulder's slope); other garments keep 0.87, so their drapes
+  are unchanged (no fingerprint run yet). Crossings after sewing: 0 for 88/70/94 … 120/110/126 (0.87 gave 3–43; 1.0, 1.08, 1.22, 1.35 worse).
+- **Full drape crossings, sash, length 140** (before → after): poplin 92/76/98 58→0, 92/82/98 83→2, 96/82/98 5→0, 110/100/116 →0;
+  84/62/89 → 50 (the sash slides to y≈0.5 m: a separate fault, plus 10 at the right underarm). Denim: 0, 0, **35** (96/82/98, back × back sleeve
+  at the underarm), 0, 0.
+- **Left:** denim 96/82/98; the sash sliding off the small figure; run `deelDrape` + scorecard via heavy.sh. Probes saved in
+  `docs/research/probes/` on the branch. Paused: owner out of usage.

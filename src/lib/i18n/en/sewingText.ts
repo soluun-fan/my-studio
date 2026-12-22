@@ -104,6 +104,16 @@ export const sewingText = {
     bodyHemCurved: { title: "Hem the body", detail: "Press up the 2.5 cm hem, easing it round the curves with steam so it lies flat, then twin-needle. With slits, turn the hem and the slit edges together and stitch round the corner." },
   },
   yardageWaistband: "{width} cm wide fabric, {fold}. About {length} cm incl. 10% for shrinkage. Add ~0.1 m rib and a 2.5 cm elastic for the waistband.",
+  trims: {
+    strap: { title: "Cut the {name}", detail: "Cut a strap {width} cm wide and {length} cm long: it closes round the waist over the garment. Add the length your buckle needs, then fit the buckle." },
+    elastic: { title: "Make the {name}", detail: "Cut {width} cm wide elastic {length} cm long (it is stretched a little to fit) plus 2 cm. Overlap the ends 2 cm and zigzag them into a ring." },
+    fabricBelt: { title: "Make the {name}", detail: "Cut it from the garment fabric, {width} × {length} cm{sa}. Press the allowances under, edgestitch round it and join the ends into a ring." },
+    tie: { title: "Make and attach the {name}", detail: "Cut a strip {width} × {length} cm{sa}. Press the long edges and the free end under, edgestitch them, then sew the top end into the edge it hangs from." },
+    withSa: " plus {sa} cm all round",
+    zipper: { title: "Sew in the zip", detail: "You need a {length} cm zip. Pin its tapes along both edges of the seam it closes, teeth on the seam line, and sew each side with a zipper foot." },
+    buyTitle: "Also needed",
+    buy: { strap: "{name}: strap {width} cm wide, {length} cm", elastic: "{name}: elastic {width} cm wide, {length} cm + 2 cm", zipper: "Zip, {length} cm" },
+  },
   dressSteps: {
     prepare: { title: "Prepare and cut", detail: "Wash the fabric first. {fold}. Put every piece marked ON FOLD on the fold; cut the bands once, the armhole bands twice. Snip the notches, no deeper than {sa}." },
     shoulders: { title: "Sew the shoulders", detail: "Right sides together, sew front to back at the shoulders with {sa}. Add clear elastic so the seam does not stretch." },

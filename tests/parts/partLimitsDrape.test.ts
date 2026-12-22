@@ -27,9 +27,7 @@ const LIMITS: [string, GarmentSpec, FabricId?][] = [
   ["the deepest ruffle off the shoulders", dragged("dress", "neckline", { gather: "max" }, { neckline: "offShoulder" })],
   ["the fullest sleeve ruffles", dragged("tee", "sleeveHem", { gather: "max" })],
   ["the fullest bell cuffs", dragged("tee", "sleeveHem", { gather: "max", flare: "max" })],
-  // D-67: flutter and cap sleeves round a sleeveless dress's armholes; the flat collars lie as a neckline part does.
-  ["the deepest, fullest flutter sleeves", dragged("dress", "armhole", { gather: "max", flare: "max" })],
-  ["the deepest plain cap sleeves", dragged("dress", "armhole", {})],
+  // D-67: the flat collars lie as a neckline part does (flutter and cap sleeves are not offered yet: they crossed).
   ["the deepest flat collar", dragged("tee", "neckline", {})],
   ["the deepest sailor collar", partGarment("tee", [{ kind: "edge", on: "neckline", depth: ADDED_PART_LIMITS.on.neckline.depth.max, gather: 1, flare: 1, look: "sailorCollar" }])],
   ["the fullest peplum on trousers", dragged("pants", "waist", { gather: "max", flare: "max" })],

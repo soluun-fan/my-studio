@@ -2,6 +2,7 @@
 
 import type { Dispatch, SetStateAction } from "react";
 import { useDictionary } from "@/lib/i18n/useDictionary";
+import { FRESH_CONTACT } from "@/lib/trims/freshContact";
 import { withBelt } from "@/lib/trims/withBelt";
 import type { BeltType } from "@/types/belt";
 import type { FabricId } from "@/types/fabric";
@@ -36,8 +37,8 @@ export function useBeltCommands(
     const added = withBelt(spec, type, at, name);
     if (!added) return;
     setSpec(added.spec);
-    setContact(added.piece, added.contact);
-    if (added.fabric) setFabric(added.piece, added.fabric);
+    setContact(added.piece, { ...FRESH_CONTACT, ...added.contact });
+    setFabric(added.piece, added.fabric);
     // Its fabric in the belt's own colour (leather brown), unless a colour was already picked for that fabric.
     if (added.fabric && added.hex && !colour.all[added.fabric]) colour.set(added.fabric, added.hex);
   };
