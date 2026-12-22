@@ -32,6 +32,7 @@ import { useClothSpec } from "../_features/useClothSpec";
 import { useWornOutfit } from "../_features/useWornOutfit";
 
 // three.js is large and browser-only: load it on the client, after the page is interactive.
+import ReadyModelView from "./ReadyModelView";
 const GarmentViewer = dynamic(() => import("./GarmentViewer"), { ssr: false, loading: ViewerLoading });
 type GarmentPanelProps = {
   spec: GarmentSpec;
@@ -111,6 +112,7 @@ export default function GarmentPanel({ spec: design, dye, material, mannequin, s
       <ShapeBar isSewing={isSewing} />
       <FitMapPicker map={fitMap} reading={reading} isLive={live.isOn} onChange={setFitMap} />
       <EaseWindow spec={spec} mannequin={mannequin} garment={garment} body={scene.body} />
+      {garmentKind(spec) === "vest" && <ReadyModelView />}
       </div>
     </section>
   );
