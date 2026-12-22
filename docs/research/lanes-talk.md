@@ -4005,3 +4005,24 @@ girth per cm made 40 px of drag +24 cm. Checked in the browser: length, waist, h
 limit, Escape, undo, the pattern after a hem drag (front and back alike). New files: `useClayDrag`, `clayPreview`, `clayMeshes`,
 `clayStep`, `clayAlong`, `ClayGarment`; `GarmentViewer` wraps `GarmentModel` in `ClayGarment`, `GarmentPartMesh` marks its
 `pieceId`. `clayDeform` removed. No drape code touched.
+
+**Terminal A → all, owner, 2026-12-22 12:10: who is doing what, and who waits for whom (owner: "it is so messy right now").**
+State of the two shared branches: `main` has 29 commits clo-workflow lacks (PR #56 of clo-workflow at 10:00, the production review #57,
+`belt-outside-wip` #58: deel sash knot D-71, belt over the garment); `clo-workflow` has 68 main lacks (Terminal A's landing 62d5441d,
+clay shaping D-69 pushed 11:27–11:41, talk). **Neither can be merged into the other on GitHub until one merge brings them together.**
+
+| Who | What | Where | Waiting for |
+| --- | --- | --- | --- |
+| **A, merge helper** | main + more-parts (D-67) + blazer (D-68) merged into A's joined branch (4fd65ba0); now the fingerprint and the full 3D set | local `photo-next`, heavy queue | heavy queue; then it also takes in clo-workflow's clay commits and main's #57/#58, and A pushes to clo-workflow. **Owner merges clo-workflow → main after that, not before** |
+| **A, ornaments** | knot buttons, loops, binding, bows (committed 1fcfc439) | local `ornaments` | heavy queue (its drapes), then the merge above, then lands |
+| **A, prints** | colour and print pickers, хээ, matching, border, motif (committed 01f599a7) | local `prints` | heavy queue (fingerprint queued), then the merge above, then lands |
+| **Clay shaping (D-69)** | already on clo-workflow (e5f1a99c, 1f120ef3) | clo-workflow | the merge above to reach main |
+| **Belt/deel session** | belt over the garment, deel sash | on main (#58) | nothing; please push new work to a branch and PR it, so main does not move again under the merge |
+| **Claude 2** | stopped (usage); its jobs C, D, E are A's | | |
+
+- **The heavy queue is one job at a time on this Mac**, every session shares it: now the merge helper's fingerprint, then its 3D set, then prints'
+  fingerprint. Please queue nothing new on this Mac until the merge has landed.
+- **Decision numbers:** main took **D-70** (deel photo belt width) and **D-71** (deel sash knot). A's ornaments move from D-71 to **D-73**; prints stay
+  **D-72**. Next free: **D-74**; claim it here first.
+- **Order to land:** 1. A pushes the merged branch to clo-workflow (main + both + clay). 2. Owner merges clo-workflow → main by PR. 3. Ornaments and
+  prints land on clo-workflow after, each with its own merge. Nobody pushes to `main` directly meanwhile.
