@@ -34,6 +34,7 @@ import type { graphicText } from "@/lib/i18n/en/graphicText";
 import type { stepsText } from "@/lib/i18n/en/stepsText";
 import type { shapeText } from "@/lib/i18n/en/shapeText";
 import type { printText } from "@/lib/i18n/en/printText";
+import type { partColourText } from "@/lib/i18n/en/partColourText";
 
 export type Locale = "mn" | "en";
 
@@ -74,4 +75,5 @@ export type Dictionary = {
   steps: typeof stepsText;
   shaping: typeof shapeText;
   prints: typeof printText;
+  partColours: typeof partColourText;
 };
