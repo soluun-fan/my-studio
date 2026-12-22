@@ -1,6 +1,7 @@
 import { LayoutGrid, Link2, Move, MousePointer2, PanelTopClose, PenLine, Pentagon, RotateCcw, Ruler, Spline, Square, Waypoints } from "lucide-react";
 import ToolButton from "@/components/workspace/ToolButton";
 import ToolDivider from "@/components/workspace/ToolDivider";
+import { fillTemplate } from "@/lib/i18n/fillTemplate";
 import { useDictionary } from "@/lib/i18n/useDictionary";
 import { useCommandStates } from "../_features/useCommandStates";
 import { useCommandStore } from "../_features/useCommandStore";
@@ -21,7 +22,7 @@ export default function Pattern2DToolbar({ tool, onTool, showDimensions, onToggl
   const { toolbar: t, drawing, menus, internalLines, toolbox: { labels } } = useDictionary();
   const store = useCommandStore(), marker = useCommandStates()["pattern.marker"];
   return (
-    <WindowToolbar title={t.window2d} label={t.tools2d}>
+    <WindowToolbar title={t.window2d} label={t.tools2d} status={fillTemplate(t.activeTool, { name: labels[tool] })}>
       <ToolButton label={t.select} text={labels.select} isActive={tool === "select"} onClick={() => onTool("select")}>
         <MousePointer2 className="size-4" aria-hidden />
       </ToolButton>
@@ -41,7 +42,7 @@ export default function Pattern2DToolbar({ tool, onTool, showDimensions, onToggl
       <ToolButton label={drawing.rectangle} text={labels.rectangle} shortcut="S" isActive={tool === "rectangle"} onClick={() => onTool("rectangle")}>
         <Square className="size-4" aria-hidden />
       </ToolButton>
-      <ToolButton label={internalLines.tool} text={labels.internalLine} isActive={tool === "internalLine"} onClick={() => onTool("internalLine")}>
+      <ToolButton label={internalLines.tool} text={labels.internalLine} shortcut="G" isActive={tool === "internalLine"} onClick={() => onTool("internalLine")}>
         <PenLine className="size-4" aria-hidden />
       </ToolButton>
       <ToolDivider />
