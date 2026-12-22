@@ -5,7 +5,7 @@ import type { PieceId } from "@/types/pattern";
 const PIECE_ID_SET: Record<PieceId, true> = {
   front: true, back: true, sleeve: true, neckband: true, skirtFront: true, skirtBack: true, pantsFront: true, pantsBack: true,
   waistband: true, sash: true, topBand: true, armholeBand: true, collar: true, collarStand: true, placket: true, pocket: true, cuff: true,
-  hood: true, deelBody: true, deelBack: true, deelOuterFront: true, deelInnerFront: true, deelSleeve: true, deelCollar: true, facing: true, hemBand: true,
+  hood: true, deelBody: true, deelBack: true, deelOuterFront: true, deelInnerFront: true, deelSleeve: true, deelCollar: true, facing: true, hemBand: true, deelCuff: true,
 };
 const PIECE_IDS = Object.keys(PIECE_ID_SET) as [PieceId, ...PieceId[]];
 

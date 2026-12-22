@@ -1,7 +1,7 @@
 import type { Dictionary } from "@/types/i18n";
 
 export const patternText: Dictionary["pattern"] = {
-  pieces: { front: "УРД", back: "АР", sleeve: "ХАНЦУЙ", neckband: "ЗАХ", skirtFront: "ЮБКА УРД", skirtBack: "ЮБКА АР", pantsFront: "ӨМД УРД", pantsBack: "ӨМД АР", waistband: "БҮСЛҮҮР", sash: "БҮС", topBand: "ДЭЭД ТУУЗ", armholeBand: "СУГАНЫ ТУУЗ", collar: "ЭРГЭЛТ ЗАХ", collarStand: "ЗАХНЫ СУУРЬ", placket: "ТОВЧНЫ ТУУЗ", pocket: "ХАЛААС", cuff: "ХАНЦУЙВЧ", hood: "ЮҮДЭН", deelBody: "ДЭЭЛ · ¼, ДӨРӨВ НУГАЛСАН ДААВУУ", deelBack: "ДЭЭЛИЙН АР", deelOuterFront: "ИХ ЭНГЭР", deelInnerFront: "БАГА ЭНГЭР", deelSleeve: "ХАНЦУЙ", deelCollar: "БОСОО ЗАХ", facing: "ДОТОР ЭНГЭР", hemBand: "ХОРМОЙН ТУУЗ",
+  pieces: { front: "УРД", back: "АР", sleeve: "ХАНЦУЙ", neckband: "ЗАХ", skirtFront: "ЮБКА УРД", skirtBack: "ЮБКА АР", pantsFront: "ӨМД УРД", pantsBack: "ӨМД АР", waistband: "БҮСЛҮҮР", sash: "БҮС", topBand: "ДЭЭД ТУУЗ", armholeBand: "СУГАНЫ ТУУЗ", collar: "ЭРГЭЛТ ЗАХ", collarStand: "ЗАХНЫ СУУРЬ", placket: "ТОВЧНЫ ТУУЗ", pocket: "ХАЛААС", cuff: "ХАНЦУЙВЧ", hood: "ЮҮДЭН", deelBody: "ДЭЭЛ · ¼, ДӨРӨВ НУГАЛСАН ДААВУУ", deelBack: "ДЭЭЛИЙН АР", deelOuterFront: "ИХ ЭНГЭР", deelInnerFront: "БАГА ЭНГЭР", deelSleeve: "ХАНЦУЙ", deelCollar: "БОСОО ЗАХ", facing: "ДОТОР ЭНГЭР", hemBand: "ХОРМОЙН ТУУЗ", deelCuff: "ЦОМБОН НУДАРГА",
     ruffle: "СЭРВЭН ХУНИАС", tier: "ДАВХАР ҮЕ", peplum: "БЭЛХҮҮСНИЙ ХОРМОЙ", flounce: "ДЭЛГЭР ХОРМОЙ", capeCollar: "НӨМРӨГ ЗАХ", bellCuff: "ДЭЛГЭР ХАНЦУЙВЧ", band: "ЭМЖЭЭР", patch: "НӨХӨӨС" },
   cut: { fold: "НУГАЛААН ДЭЭР 1", pair: "2 ШИРХЭГ (ТОЛИЙН)", single: "1 ШИРХЭГ", rib: "1 ШИРХЭГ · РЕЗИН", many: "{n} ШИРХЭГ" },
   allowance: "Оёдол {sa} см орсон · Доод зах 2.5 см",

@@ -12,6 +12,7 @@ const specParamsSchema = z.object({
   skirt: styleSchema.shape.skirt,
   sash: z.literal("1").optional(),
   dressSleeve: styleSchema.shape.dressSleeve,
+  deelCuff: z.literal("pointed").optional(),
   sleeveStyle: styleSchema.shape.sleeveStyle,
   collar: styleSchema.shape.collar,
   closure: styleSchema.shape.closure,
@@ -36,14 +37,14 @@ function partsOf(text: string | undefined): Pick<GarmentSpec, "addedParts"> {
 }
 
 /**
- * The garment from a `?garment=&fit=&neckline=&sleeve=&length=` link (a dress also `&skirt=&sash=1&dressSleeve=`, a deel `&sash=1`, a jacket `&collar=&closure=&pocket=1&cuffs=1`, a tee `&sleeveStyle=&collar=&closure=&hem=&slits=1&pocket=1&cuffs=1`, trousers `&leg=`, any `&parts=`) (made by `studioSpecHref`, e.g. after a photo
+ * The garment from a `?garment=&fit=&neckline=&sleeve=&length=` link (a dress also `&skirt=&sash=1&dressSleeve=`, a deel `&sash=1&deelCuff=pointed`, a jacket `&collar=&closure=&pocket=1&cuffs=1`, a tee `&sleeveStyle=&collar=&closure=&hem=&slits=1&pocket=1&cuffs=1`, trousers `&leg=`, any `&parts=`) (made by `studioSpecHref`, e.g. after a photo
  * reading), on top of the default measurements. A link without `garment` is a tee. Undefined when any value is
  * missing or outside the range its garment allows.
  */
 export function readSpecParams(params: Record<string, string | string[] | undefined>): GarmentSpec | undefined {
   const parsed = specParamsSchema.safeParse(params);
   if (!parsed.success) return undefined;
-  const { garment, fit, neckline, skirt, sash, dressSleeve, sleeveStyle, collar, closure, hem, slits, pocket, cuffs, leg, sleeve, length, parts } = parsed.data;
+  const { garment, fit, neckline, skirt, sash, dressSleeve, deelCuff, sleeveStyle, collar, closure, hem, slits, pocket, cuffs, leg, sleeve, length, parts } = parsed.data;
   const isInRange = (key: MeasurementKey, value: number) => {
     const field = KIND_MEASUREMENT_FIELDS[garment].find((candidate) => candidate.key === key);
     return !field || (value >= field.min && value <= field.max);
@@ -58,6 +59,7 @@ export function readSpecParams(params: Record<string, string | string[] | undefi
       ...(garment === "dress" && skirt && { skirt }),
       ...((garment === "dress" || garment === "deel") && sash && { hasSash: true }),
       ...(garment === "dress" && dressSleeve && dressSleeve !== "none" && { dressSleeve }),
+      ...(garment === "deel" && deelCuff && { deelCuff }),
       ...(garment === "tee" && sleeveStyle && { sleeveStyle }),
       ...(isTop && collar && { collar }),
       ...(isTop && closure && (collar || garment === "jacket") && { closure }),

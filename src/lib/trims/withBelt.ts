@@ -25,7 +25,7 @@ export function withBelt(spec: GarmentSpec, type: BeltType, at: Point, name: str
   const length = spec.measurements.waist + making.easeCm, width = making.widthCm;
   const line = (x: number, y: number) => ({ kind: "line" as const, to: { x: at.x + x, y: at.y + y } });
   // s1 top, s2 right end (down), s3 bottom, s4 left end (up).
-  const strap: FreePiece = { id, name, cut: "single", grainAngle: 0, allowance: 0, dressedLast: true, start: at, outline: [line(length, 0), line(length, width), line(0, width), line(0, 0)] };
+  const strap: FreePiece = { id, name, cut: "single", grainAngle: 0, allowance: 0, dressedLast: true, trim: { kind: "belt", type }, start: at, outline: [line(length, 0), line(length, width), line(0, width), line(0, 0)] };
   const added = spec.seams?.added ?? [];
   let n = 1;
   while (added.some((seam) => seam.id === `user-${n}`)) n++;

@@ -16,9 +16,13 @@ keeping any menu item, toolbar button, tab or panel section, classify it:
 | --- | --- | --- |
 | **Core** | Makes, edits or exports the pattern: drafting, 2D tools, size, style, seam allowance, marker, SVG/DXF/PDF export, project files, photo/describe input, sewing steps, fabric needed | Keep and polish |
 | **Fit check** | Shows whether the pattern fits before cutting: simulate, sewing, avatar and its size, tape measure, ease table, fit map, basic fabrics and their physics (Property Editor) | Keep, lean |
-| **Cut** | Poses, rendered pictures/video, 3D file export (GLB/OBJ), colourways, fabric colour/print/look, graphics, trims (topstitch, buttons, zips, 3D trim objects), 3D pen, demos, decorative extras, duplicate controls | Do not build; remove if found |
+| **Look and trims** (owner, 2026-12-22) | Fabric colour and prints (stripes, checks, Mongolian хээ), print placement and matching on the pattern, motifs (appliqué, embroidery marks), ornaments and accessories (binding, knot buttons and loops, ribbons, bows, belts, ties, zips, pockets) | Build: each shown on the pattern where it is cut or placed |
+| **Cut** | Poses, rendered pictures/video, 3D file export (GLB/OBJ), colourways, 3D pen, demos, duplicate controls | Do not build; remove if found |
 
-Test for anything new: *does it change, check or export the pattern a person will cut?* If not, it is Cut. One control per
+Owner, 2026-12-22: "i never said those were not to be built". Prints, colour, ornaments and trims were listed as Cut on 2026-12-18
+without the owner's say; they are wanted, and moved to "Look and trims". Never remove them as Cut.
+
+Test for anything new: *does it change, check or export the pattern a person will cut, or how the made garment looks?* If not, it is Cut. One control per
 job: a second control doing the same job is Cut, except a command offered both as a toolbar button and by its shortcut.
 The studio has no text menus (owner, 2026-12-18): every control sits in the left column, the 3D and 2D windows' toolbars
 or the right column. The cut on 2026-12-18 kept the engine code that only rendering or

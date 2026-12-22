@@ -37,6 +37,14 @@ export const PHOTO_PARTS: PhotoPart[] = [
     { value: "three_quarter", look: "below the elbow" },
     { value: "long", look: "to the wrist" },
   ] },
+  { field: "sleeveStyle", about: "Tees only: how the sleeve is cut. Look at the shoulder seam, then at the sleeve's width from top to end.", otherwise: "setIn", choices: [
+    { value: "setIn", look: "a plain sleeve, its seam on the shoulder's edge" },
+    { value: "dropShoulder", look: "a plain sleeve, its seam clearly down on the upper arm: most oversized tees and sweatshirts" },
+    { value: "raglan", look: "slanting seams from the neckline to the underarm, no seam on the shoulder, often in a second colour" },
+    { value: "puff", look: "gathered into the armhole so it stands up round and full at the shoulder" },
+    { value: "bell", look: "narrow above, flaring wide open at its end" },
+    { value: "bishop", look: "long and full, gathered at the wrist into a cuff" },
+  ] },
   { field: "hemShape", about: "Tees only: the line of the hem.", otherwise: "straight", choices: [
     { value: "straight", look: "level all round, or dipping only a little at centre front" },
     { value: "shirttail", look: "curves up at both sides and rounds down at the centre, front and back alike, like a shirt's tails" },

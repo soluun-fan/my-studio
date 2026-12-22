@@ -1,5 +1,6 @@
 import { deelBodyPiece } from "@/lib/deel/deelBodyPiece";
 import { deelCollarPiece } from "@/lib/deel/deelCollarPiece";
+import { deelCuffPiece } from "@/lib/deel/deelCuffPiece";
 import { deelInputOf } from "@/lib/deel/deelInputOf";
 import { DEEL_PATTERN_SETTINGS } from "@/lib/deel/deelPatternSettings";
 import { draftDeel } from "@/lib/deel/draftDeel";
@@ -18,7 +19,7 @@ const cm = ({ x, y }: Point): Point => ({ x: x / 10, y: y / 10 });
 const isOnLine = (p: Point, [a, b]: [Point, Point]) => Math.abs((b.x - a.x) * (p.y - a.y) - (b.y - a.y) * (p.x - a.x)) / Math.max(1e-9, Math.hypot(b.x - a.x, b.y - a.y)) < 0.01;
 
 /** A deel piece (mm, with its own cut line) as a studio piece (cm): its sewing line edge by edge, folds marked, its cut line kept. */
-function studioPiece(piece: DeelPatternPiece, id: PieceId): PatternPiece {
+function studioPiece(piece: DeelPatternPiece, id: PieceId, cut: PatternPiece["cut"] = "fold"): PatternPiece {
   const net = piece.net.map(cm), folds = piece.folds.map(([a, b]): [Point, Point] => [cm(a), cm(b)]);
   const outline: OutlineSegment[] = net.map((_, i) => {
     const from = net[i], to = net[(i + 1) % net.length];
@@ -28,7 +29,7 @@ function studioPiece(piece: DeelPatternPiece, id: PieceId): PatternPiece {
   const xs = cutPoints.map(({ x }) => x), ys = cutPoints.map(({ y }) => y);
   const label = { x: (Math.min(...xs) + Math.max(...xs)) / 2, y: (Math.min(...ys) + Math.max(...ys)) / 2 };
   return {
-    id, cut: "fold", start: net[0], outline, notches: [], grainline: { from: grainFrom, to: grainTo }, labelAt: label, dimensions: [],
+    id, cut, start: net[0], outline, notches: [], grainline: { from: grainFrom, to: grainTo }, labelAt: label, dimensions: [],
     seamPath: pointsToPath(net), cutPath: pointsToPath(cutPoints), cutPoints, allowance: DEEL_PATTERN_SETTINGS.allowances.seam / 10,
     bounds: { minX: Math.min(...xs), minY: Math.min(...ys), maxX: Math.max(...xs), maxY: Math.max(...ys) }, origin: { x: 0, y: 0 },
   };
@@ -37,13 +38,15 @@ function studioPiece(piece: DeelPatternPiece, id: PieceId): PatternPiece {
 /**
  * The traditional women's deel (docs/drafting/deel.md, `draftDeel`, D-43) on the studio's sheet: its body quarter (cut on the
  * cloth folded in four: centre and shoulder are folds) and its stand collar, as the 3D drapes them (`deelDesign`), with a sash
- * when the deel is belted. Drafted from `spec.deel`, or the demo wearer's entries until there are any.
+ * when the deel is belted and the цомбон cuff when chosen (D-66: cut as a pair, its base as long as the sleeve end round). Drafted from `spec.deel`, or the demo wearer's entries until there are any.
  */
 export function draftDeelPattern(spec: GarmentSpec): DraftedPattern {
   const draft = draftDeel(deelInputOf(spec));
   const { allowances } = DEEL_PATTERN_SETTINGS;
   const sash = spec.style.hasSash ? [finishPiece(draftStrip("sash", spec.measurements.waist + 2 * SASH_TAIL_CM, SASH_WIDTH_CM, false), spec.style.seamAllowance)] : [];
-  const pieces = [studioPiece(deelBodyPiece(draft, allowances), "deelBody"), studioPiece(deelCollarPiece(draft.collar, allowances), "deelCollar"), ...sash];
+  // The sleeve end A2–D is drafted on the folded sleeve, so the opening the cuff is sewn round is twice it.
+  const cuff = spec.style.deelCuff === "pointed" ? [studioPiece(deelCuffPiece(2 * (draft.points.D.y - draft.points.A2.y), allowances), "deelCuff", "pair")] : [];
+  const pieces = [studioPiece(deelBodyPiece(draft, allowances), "deelBody"), studioPiece(deelCollarPiece(draft.collar, allowances), "deelCollar"), ...cuff, ...sash];
   // The deel opens down its front and under the arm: no neck check, no set-in sleeve, no front and back to match.
   return { pieces, ...layoutPieces(pieces), armholeLength: 0, sleeveCapLength: 0, necklineLength: 0, neckbandLength: 0, seamMismatch: 0 };
 }

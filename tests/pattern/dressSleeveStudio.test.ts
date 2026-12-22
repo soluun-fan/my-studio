@@ -12,7 +12,7 @@ import type { GarmentSpec, StyleOptions } from "@/types/pattern";
 // P2.1 (D-57): a dress's sleeves through a studio link, from a photo, and in the sewing steps.
 const seen = <Value>(value: Value) => ({ value, confidence: "high" as const, source: "detected" as const });
 const READING: TeePhotoReading = {
-  garment: "dress", fit: seen("regular"), neckline: seen("crew"), skirtShape: seen("straight"), sleeve: seen("long"), bodyLength: seen("regular"),
+  garment: "dress", fit: seen("regular"), neckline: seen("crew"), skirtShape: seen("straight"), sleeveStyle: seen("setIn"), sleeve: seen("long"), bodyLength: seen("regular"),
   collar: seen("none"), deelCollar: seen("stand"), deelSleeveEnd: seen("plain"), deelOpening: seen("right"), hemShape: seen("straight"), sideSlits: seen("none"), legShape: seen("straight"), lengthClass: seen("medium"), fabric: seen("poplin"), clothKind: seen("woven"), clothWeight: seen("medium"), clothDrape: seen("stiff"), clothSheen: seen("matt"), clothStretch: seen("none"), clothSurface: seen("smooth"),
   print: seen("plain"), garmentBox: { left: 200, top: 150, right: 800, bottom: 950 }, details: [],
 };

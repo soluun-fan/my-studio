@@ -4,6 +4,7 @@ import type { GarmentSpec } from "@/types/pattern";
 import type { TrimSelection } from "@/types/studioTrims";
 import type { ViewMode } from "@/types/garment3d";
 import { useTrimActions } from "../_features/useTrimActions";
+import AddedTrimsList from "./AddedTrimsList";
 import BeltChoices from "./BeltChoices";
 import TieControls from "./TieControls";
 import ZipperControls from "./ZipperControls";
@@ -27,11 +28,11 @@ export default function TrimsPanel({ onViewMode, spec, selection }: {
         <button type="button" onClick={actions.showGarment} className="font-semibold text-accent-strong underline underline-offset-2">{t.showGarment}</button>
         <p className="text-ink-2">{t.undoHint}</p>
       </div>}
+      <AddedTrimsList spec={spec} />
       <BeltChoices states={actions.states} onAdd={actions.add} />
       <TieControls spec={spec} selection={selection} canAdd={Boolean(actions.states["sew.tie"]?.isEnabled)}
         onEdit={() => actions.pickTool("tool.edit")} onShowPattern={actions.showPattern} onAdd={() => actions.add("sew.tie")} />
       <section aria-label={t.details} className="space-y-3 border-t border-line pt-4">
-        <h3 className="text-sm font-semibold">{t.details}</h3>
         <ZipperControls spec={spec} selection={selection} actions={actions} />
       </section>
       <button type="button" onClick={actions.showPattern} className={actionClass}>{t.showPattern}</button>

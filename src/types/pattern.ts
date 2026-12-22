@@ -51,7 +51,7 @@ export type Dimension = { from: Point; to: Point; kind: DimensionKind; value: nu
 export type PieceId =
   | "front" | "back" | "sleeve" | "neckband" | "skirtFront" | "skirtBack" | "pantsFront" | "pantsBack" | "waistband" | "sash" | "topBand" | "armholeBand" | "collar" | "collarStand" | "placket" | "pocket" | "cuff" | "hood"
   | "deelBody" | "deelBack" | "deelOuterFront" | "deelInnerFront" | "deelSleeve" | "deelCollar"
-  | "facing" | "hemBand";
+  | "facing" | "hemBand" | "deelCuff";
 
 export type PieceDraft = {
   id: ClothPieceId;
@@ -124,6 +124,8 @@ export type YardageEstimate = {
   lengthCm: number;
   yards: number;
   meters: number;
+  /** What else to buy for the trims added (D-64): straps, elastic, zips; absent = nothing. */
+  alsoNeeded?: import("./trimNotion").TrimNotion[];
 };
 
 export type PresetSlug = "relaxed-crew-tee" | "slim-v-neck" | "oversized-long-sleeve";
