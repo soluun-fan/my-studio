@@ -39,7 +39,7 @@ export default function PointHandle({ piece, at, offset, isMoved, scale, label, 
     <g transform={`translate(${origin.x - bounds.minX + at.x} ${origin.y - bounds.minY + at.y})`}>
       <g role="button" tabIndex={0} aria-label={label} style={{ cursor: "move", touchAction: "none", outline: "none" }} className="group" {...handlers}>
         <title>{label}</title>
-        <rect x={-half * 2.4} y={-half * 2.4} width={half * 4.8} height={half * 4.8} fill="transparent" />
+        <rect x={-half * 1.8} y={-half * 1.8} width={half * 3.6} height={half * 3.6} fill="transparent" />
         <rect
           x={-half} y={-half} width={half * 2} height={half * 2}
           style={{ fill: isMoved || isDragging ? "var(--accent)" : "var(--surface)", stroke: "var(--accent-strong)" }}

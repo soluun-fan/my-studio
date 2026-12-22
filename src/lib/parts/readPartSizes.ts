@@ -11,4 +11,7 @@ export const READ_PART_SIZES = {
   gather: { none: 1, some: 1.4, full: 2 },
   flare: { none: 1, some: 1.4, full: 2 },
   tiers: { one: 1, two: 2, three: 3, four: 4 },
+  /** D-73: how much of a binding shows (cm), and how many knot buttons, by the same words. */
+  binding: { narrow: 0.5, medium: 1, deep: 2 },
+  knots: { narrow: 3, medium: 5, deep: 7 },
 } as const;

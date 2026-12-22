@@ -21,6 +21,18 @@ export const selectionText = {
   straight: "Straight",
   hint: "Select a piece in 2D, 3D or the Object Browser to see and set its properties; with the edit tool, pick an edge.",
   edgeHint: "Type an exact length or change its shape in the edge panel on the 2D window.",
+  bar: {
+    label: "Actions for {piece}",
+    actions: { move: "Move", editPoints: "Points", flip: "Flip", turn: "Turn 90°", mirror: "Mirror", duplicate: "Copy", cut: "Cut", resetPlace: "Reset", hide: "Hide", delete: "Delete" },
+    hints: {
+      move: "Move and turn pieces on the sheet", editPoints: "Edit the outline: drag a corner or an edge", flip: "Flip the piece over on the sheet",
+      turn: "Turn the piece a quarter turn on the sheet", mirror: "Make a mirrored copy, sewn to follow this one", duplicate: "Duplicate the piece",
+      cut: "Cut the piece along the picked internal line and sew it back", resetPlace: "Put the piece back where the garment places it",
+      hide: "Hide the piece (drafted pieces come from the style and can't be deleted)", delete: "Delete the drawn piece",
+    },
+    done: { hide: "{piece} hidden.", delete: "{piece} deleted." },
+    undo: "Undo",
+  },
   allowance: {
     title: "Seam allowance",
     hint: "Only the cut line moves: the seam line, the sewing and the 3D garment stay as they are. Print, DXF and fabric needed follow.",

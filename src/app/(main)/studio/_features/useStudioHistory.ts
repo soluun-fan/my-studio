@@ -11,6 +11,7 @@ import { editPartOf, type StudioSnapshot } from "./editPartOf";
 import type { SavedPieceLayout } from "./pieceLayoutSchema";
 import type { PickedDye } from "./savedDesignSchema";
 import { useEditHistory } from "./useEditHistory";
+import { useRegisterCommands } from "./useRegisterCommands";
 import { useUndoShortcuts } from "./useUndoShortcuts";
 
 /** Each part of the studio's state with the setter that puts a saved value back. */
@@ -54,5 +55,6 @@ export function useStudioHistory(parts: StudioParts) {
   };
   const history = useEditHistory(snapshot, restore, editPartOf);
   useUndoShortcuts(history.undo, history.redo);
+  useRegisterCommands({ "edit.undo": { run: history.undo, isEnabled: history.undoPart !== null } });
   return { ...history, snapshot };
 }

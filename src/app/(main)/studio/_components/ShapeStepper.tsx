@@ -13,7 +13,7 @@ const ROUND = "flex size-9 shrink-0 items-center justify-center rounded-full bor
 export default function ShapeStepper({ shapeKey, now, target, onPress }: ShapeStepperProps) {
   const t = useDictionary().shaping, range = shapeRange(now, target, shapeKey);
   if (!range) return null;
-  const [less, more] = { long: [t.shorter, t.longer], wide: [t.narrower, t.wider], full: [t.flatter, t.fuller] }[shapeKey];
+  const [less, more] = { long: [t.shorter, t.longer], wide: [t.narrower, t.wider], full: [t.flatter, t.fuller], count: [t.fewer, t.more] }[shapeKey];
   return (
     <div role="group" aria-label={t.grips[shapeKey]} className="flex min-w-0 items-center justify-between gap-1.5">
       <button type="button" aria-label={less} title={less} disabled={range.value <= range.min} onClick={() => onPress(shapeKey, -1)} className={ROUND}><Minus className="size-4" aria-hidden /></button>

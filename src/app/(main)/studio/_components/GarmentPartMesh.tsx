@@ -12,6 +12,7 @@ import { useTightnessColors } from "../_features/useTightnessColors";
 import ClothMaterial from "./ClothMaterial";
 import PartPrintDecals from "./PartPrintDecals";
 import DeelKnots from "./DeelKnots";
+import PieceHighlight from "./PieceHighlight";
 import { usePartPrintShift } from "../_features/usePartPrintShift";
 import TightnessMaterial from "./TightnessMaterial";
 import { sashFoldsOf } from "../_features/sashFoldsOf";
@@ -82,6 +83,7 @@ export default function GarmentPartMesh({ part, fabric, textures, textureScale, 
         {outline && <Outlines angle={0} thickness={outline.metres} color={outline.color} />}
       </mesh>
       {!fitMap && folds && <SashKnot geometry={part.geometry} folds={folds} fabric={fabric} textures={textures} textureScale={textureScale} />}
+      {!fitMap && (isSelected || isHovered) && <PieceHighlight geometry={part.geometry} isSelected={isSelected} />}
       {!fitMap && <PartPrintDecals geometry={part.geometry} pieceId={part.pieceId} finish={part.finish} />}
       {!fitMap && part.pieceId === "deelOuterFront" && <DeelKnots geometry={part.geometry} />}
       {!fitMap && <TrimEdgeDecal geometry={part.geometry} pieceId={part.pieceId} />}

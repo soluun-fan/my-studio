@@ -35,7 +35,7 @@ export default function PieceDetailPanel({ details, onClose, isDocked = false }:
   return (
     <aside
       aria-label={t.title}
-      className={isDocked ? "border-b border-line text-[12.5px] text-ink" : "absolute top-14 left-3 z-20 w-64 max-w-[calc(100%-1.5rem)] rounded-md border border-line bg-surface/95 text-[12.5px] text-ink shadow-lg backdrop-blur"}
+      className={isDocked ? "border-b border-line text-[12.5px] text-ink" : "absolute top-14 left-16 z-20 w-64 max-w-[calc(100%-5rem)] rounded-md border border-line bg-surface/95 text-[12.5px] text-ink shadow-lg backdrop-blur"}
     >
       {!isDocked && <header className="flex items-center justify-between gap-2 border-b border-line px-3 py-2">
         <div className="min-w-0">

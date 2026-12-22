@@ -8,7 +8,7 @@ import { useShape } from "../_features/useShape";
 import ShapeChoices from "./ShapeChoices";
 import ShapeStepper from "./ShapeStepper";
 
-const KEYS: ShapeKey[] = ["long", "wide", "full"];
+const KEYS: ShapeKey[] = ["long", "wide", "full", "count"];
 const PLAIN = "flex h-9 flex-1 items-center justify-center gap-1.5 rounded-md border border-line bg-surface-2 px-2.5 text-[13px] font-medium whitespace-nowrap text-ink transition hover:border-line-strong";
 /** Beside the garment, level with the part, where the 3D window is wide. Where it is narrow (phones, split view), across its far end: the part's grips stay free. */
 const WIDE = "@2xl:top-(--level) @2xl:right-3 @2xl:w-60 @2xl:-translate-y-1/2", NARROW = "@max-2xl:left-1/2 @max-2xl:-translate-x-1/2";

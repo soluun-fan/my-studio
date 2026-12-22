@@ -8,6 +8,9 @@ import { panelledRing } from "./panelledRing";
 import { partPanelPiece } from "./partPanelPiece";
 import { partRingEdges, type PartRing } from "./partRingEdges";
 import { sewPatchOn } from "./sewPatchOn";
+import { PATCH_LOOKS } from "@/lib/ornaments/patchLooks";
+import { sewBindingOn } from "@/lib/ornaments/sewBindingOn";
+import { sewKnotsOn } from "@/lib/ornaments/sewKnotsOn";
 
 /** Room (m) between a part's panels laid out side by side when the garment is taken apart. */
 const APART = 0.02;
@@ -28,9 +31,12 @@ function placementOf(base: GarmentPiece, edge: string, hang: PartPanel["hang"], 
 export function sewPartsOn(design: GarmentDesign, pattern: DraftedPattern): GarmentDesign {
   let { pieces, seams } = design;
   const ringsOf = new Map<string, PartRing[]>();
-  for (const { id, part: cut } of pattern.pieces) {
+  for (const { id, part: cut, look } of pattern.pieces) {
     if (!isAddedPartId(id) || !cut) continue;
-    if (cut.kind === "patch") { ({ pieces, seams } = sewPatchOn({ pieces, seams }, id, cut)); continue; }
+    if (cut.kind === "patch") { ({ pieces, seams } = sewPatchOn({ pieces, seams }, id, cut, look === "patch" ? undefined : PATCH_LOOKS.find((one) => one === look))); continue; }
+    // Ornaments (D-73): a binding along an edge, knot buttons down an opening.
+    if (cut.kind === "binding") { ({ pieces, seams } = sewBindingOn({ pieces, seams }, id, cut)); continue; }
+    if (cut.kind === "knots") { ({ pieces, seams } = sewKnotsOn({ pieces, seams }, id, cut)); continue; }
     const isTier = cut.on.startsWith("part-"), own: PartRing[] = [];
     const rings = isTier ? ringsOf.get(cut.on) ?? [] : partRingEdges(pieces, cut.on as PartEdge, cut).map((ring) => (cut.sailor ? fromCentreFront(ring) : ring));
     for (const { side, edges } of rings) {

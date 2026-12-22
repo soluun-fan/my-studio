@@ -3,6 +3,7 @@ import type { Dictionary } from "@/types/i18n";
 /** 3D ба 2D цонхны дээд талын хэрэгслийн мөр. */
 export const toolbarText: Dictionary["toolbar"] = {
   window3d: "3D хувцас",
+  activeTool: "Хэрэгсэл: {name}",
   window2d: "2D эсгүүр",
   tools3d: "3D хэрэгсэл",
   tools2d: "2D хэрэгсэл",

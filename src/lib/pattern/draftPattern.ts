@@ -4,6 +4,7 @@ import type { DraftedPattern, GarmentSpec } from "@/types/pattern";
 import { draftKindPattern } from "./draftKindPattern";
 import { editedPattern } from "./editedPattern";
 import { partEdgesOf } from "./partEdgesOf";
+import { trimEdgesOf } from "@/lib/ornaments/trimEdgesOf";
 import { withEdgeAllowances } from "./withEdgeAllowances";
 import { freePatternPiece } from "./freePatternPiece";
 import { linkedFreePieces } from "./linkedFreePieces";
@@ -20,7 +21,7 @@ export function draftPattern(spec: GarmentSpec): DraftedPattern {
   const edited = spec.pointMoves || spec.pieceScales || spec.outlineEdits ? editedPattern(drafted, spec.pointMoves ?? {}, spec.pieceScales, spec.outlineEdits) : drafted;
   const linked = freePieces?.some(({ mirror }) => mirror) && edited !== drafted ? withMirrorsFollowing(edited, freePieces) : edited;
   // Generated parts are cut to the edges as edited, and shaped by their own numbers only; a garment that takes none is drafted without.
-  const whole = spec.addedParts?.length && partEdgesOf(spec).length ? withPartPieces(linked, spec) : linked;
+  const whole = spec.addedParts?.length && (partEdgesOf(spec).length || trimEdgesOf(spec).length) ? withPartPieces(linked, spec) : linked;
   return withEdgeAllowances(whole, spec.allowances);
 }
 

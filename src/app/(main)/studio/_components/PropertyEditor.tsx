@@ -85,7 +85,7 @@ export default function PropertyEditor({ browser, selection, material, dye, onDy
         <div className="space-y-4">
           <div className="space-y-1">
             <p className="text-[11px] text-ink-3">{p.preset}</p>
-            <FabricLibrary value={material} dye={dye} onChange={onMaterial} />
+            <FabricLibrary value={material} dye={dye} onChange={onMaterial} hasNames />
           </div>
           <FabricDyeSection dye={dye} onDye={onDye} />
           <PrintLayoutSection />
