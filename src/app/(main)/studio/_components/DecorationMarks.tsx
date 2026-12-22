@@ -13,7 +13,7 @@ const LINE_CM = 0.05, CROSS_CM = 0.8;
 /**
  * Where each decoration copied from a photo goes on its piece (D-82), kept in the SVG and PDF export: its box dashed at the size,
  * place and turn it was given, a cross at its middle, and what it is; on one of a pair (a sleeve, a jacket's front), which piece
- * carries it; on a piece cut on the fold, when it lies on the half past the fold (the wearer's right), that it goes there once unfolded.
+ * carries it; on the deel's body, which layer and side; on a piece cut on the fold, when it lies on the half past the fold (the wearer's right), that it goes there once unfolded.
  */
 export default function DecorationMarks({ pattern, layout, graphics }: DecorationMarksProps) {
   const t = useDictionary().photo.reference;
@@ -25,7 +25,9 @@ export default function DecorationMarks({ pattern, layout, graphics }: Decoratio
     const label = fillTemplate(t.placeMark, { name: t.decorations[graphic.decoration.kind] });
     const fold = pieceAnchors(piece).foldX, body = piece.bounds.maxX - (fold ?? 0) >= (fold ?? 0) - piece.bounds.minX ? 1 : -1;
     const isPastFold = fold !== undefined && (x - fold) * body < 0;
-    const only = graphic.side === "left" ? t.leftOnly : graphic.side === "right" ? t.rightOnly : isPastFold ? t.otherHalf : null;
+    // The deel's body is cut in four (D-84): say which layer and side it goes on.
+    const layer = piece.id === "deelBody" ? `${t.deelPlace[graphic.face ?? "front"]}, ${t.deelPlace[graphic.side ?? "left"]}` : null;
+    const only = layer ?? (graphic.side === "left" ? t.leftOnly : graphic.side === "right" ? t.rightOnly : isPastFold ? t.otherHalf : null);
     return (
       <g key={graphic.id} data-decoration-mark={graphic.id} transform={`${pieceFrameOf(piece, layout)} rotate(${graphic.angle} ${x} ${y})`} style={{ stroke: "var(--print-mark, #b0306a)", fill: "var(--print-mark, #b0306a)" }}>
         <rect x={x - width / 2} y={y - height / 2} width={width} height={height} fill="none" strokeWidth={LINE_CM} strokeDasharray="0.4 0.3" />

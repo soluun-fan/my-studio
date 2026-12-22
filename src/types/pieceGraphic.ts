@@ -21,10 +21,12 @@ export type PieceGraphic = {
   decoration?: { kind: import("./photoDecoration").DecorationKind };
   /** On one of a pair of pieces (a sleeve, a jacket's front, a trouser leg), only the wearer's left or right one carries it; absent: both. */
   side?: "left" | "right";
+  /** On a piece cut in one over the shoulder (the deel's body, D-84), the layer that carries it: its front or its back; absent: the front. */
+  face?: "front" | "back";
 };
 
 /** What a drag on the sheet can change. */
-export type PieceGraphicChange = Partial<Pick<PieceGraphic, "x" | "y" | "width" | "angle">>;
+export type PieceGraphicChange = Partial<Pick<PieceGraphic, "x" | "y" | "width" | "angle" | "face" | "side">>;
 
 /** The design's graphics and how the 2D sheet and the menu change them (each change one undo step). */
 export type GraphicStudio = {

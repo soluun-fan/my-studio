@@ -13,11 +13,13 @@ const LIKE: Record<DecorationSpot["region"], RegExp> = { front: /front/i, back: 
 const NOT = /band|facing|lining|edging|placket|pocket|interfacing|inner|under|strip|deel/i;
 
 /**
- * The pattern piece a decoration's region lies on (D-82): the garment's front, back, sleeve or collar. A deel is left out: its 3D parts
- * are not its cut pieces, so a picture on its cut-in-one body would not show in 3D. Null when the garment has no such piece.
+ * The pattern piece a decoration's region lies on (D-82): the garment's front, back, sleeve or collar; on a deel its cut-in-one body
+ * (front, back and sleeves) or its collar (D-84). Null when the garment has no such piece.
  */
 export function decorationPiece(pattern: DraftedPattern, region: DecorationSpot["region"]): PatternPiece | null {
-  if (pattern.pieces.some(({ id }) => id === "deelBody")) return null;
+  // A deel is cut in one over the shoulder and down its sleeves (D-84): front, back and sleeves are all its body.
+  const deel = pattern.pieces.find(({ id }) => id === (region === "collar" ? "deelCollar" : "deelBody"));
+  if (deel || pattern.pieces.some(({ id }) => id === "deelBody")) return deel ?? null;
   for (const id of NAMED[region]) {
     const piece = pattern.pieces.find((each) => each.id === id);
     if (piece) return piece;

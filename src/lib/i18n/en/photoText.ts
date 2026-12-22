@@ -29,6 +29,7 @@ export const photoText = {
     /** Decorations copied from the photo (D-82), named on the pattern and the graphic panel. */
     decorations: { applique: "Appliqué", embroidery: "Embroidery", beading: "Beading", lace: "Lace motif", badge: "Badge", flower: "Fabric flower", bow: "Bow", brooch: "Brooch", panel: "Print panel", other: "Decoration" },
     /** The mark on the pattern: where the decoration is sewn or placed; on one of a pair, which one. */
+    deelPlace: { front: "front", back: "back", left: "wearer's left", right: "wearer's right" },
     placeMark: "{name}: place here", leftOnly: "left piece only", rightOnly: "right piece only", otherHalf: "on the other half, past the fold",
     details: {
       hood: "hood", collar: "collar", buttons: "buttons", zip: "zip", pockets: "pockets", cuffs: "cuffs", pleats: "pleats",
