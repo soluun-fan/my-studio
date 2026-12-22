@@ -5,6 +5,7 @@ import type { FabricPreset } from "@/types/fabric";
 import type { GarmentDesign } from "@/types/garment";
 import type { PieceContacts } from "@/types/layers";
 import type { CutGarment } from "./cutGarment";
+import { hangSashEnds } from "./hangSashEnds";
 import { tautBelts } from "./tautBelts";
 import { pieceElastic } from "./pieceElastic";
 import { pieceTacks } from "./pieceTacks";
@@ -46,5 +47,7 @@ export function pieceDrapeState(mesh: DrapeMesh, main: FabricPreset, design: Gar
   state.hinges.buckle = hingeBuckling(mesh, main, state.hinges);
   const zipped = trims?.zippers?.length && pattern ? zipperTacks(design, cut, at ?? state.positions, pattern, trims.zippers) : undefined;
   state.tacks = joinTackChains(pieceTacks(design, cut, at ?? state.positions, contacts), zipped);
+  // A sash's ends hang from its knot.
+  if (state.belts) hangSashEnds(design, cut, state);
   return state;
 }
