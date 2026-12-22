@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { DISPLAY_FIGURES } from "@/app/(main)/studio/_features/displayFigures";
 import { DEFAULT_SPEC, VIEWER } from "@/lib/constants";
 import { deelInputOf } from "@/lib/deel/deelInputOf";
 import { DEEL_DRAPE_FABRICS } from "@/lib/deel/deelDrapeFabrics";
@@ -11,13 +12,14 @@ import type { MannequinSettings } from "@/types/garment3d";
 import type { GarmentSpec } from "@/types/pattern";
 import { garmentCrossings } from "../garment/garmentCrossings";
 
-// Photo plan P1: the green deel with a belt, long-sleeved, on the woman's dress form in every cloth the studio drapes a deel in.
-const FORM: MannequinSettings = { kind: "form", gender: "female", display: "shoulders", pose: "relaxed" };
+// Photo plan P1: the green deel with a belt, long-sleeved, on the woman's shop mannequin in every cloth the studio drapes a deel in.
+// Owner, 2026-12-22: on the shop mannequin, not the armless dress form, whose empty sleeves hang where a sash is tied.
+const FORM: MannequinSettings = { kind: "body", gender: "female", display: "full", pose: "relaxed", ...DISPLAY_FIGURES.female };
 const DEEL = applyGarmentKind(DEFAULT_SPEC, "deel");
 const BELTED: GarmentSpec = { ...DEEL, style: { ...DEEL.style, hasSash: true }, measurements: { ...DEEL.measurements, length: 140, sleeve: 76 } };
 const mean = (values: number[]) => values.reduce((sum, value) => sum + value, 0) / values.length;
 
-describe.each(DEEL_DRAPE_FABRICS.map((fabric) => [fabric]))("a belted deel in %s on the dress form", (fabric) => {
+describe.each(DEEL_DRAPE_FABRICS.map((fabric) => [fabric]))("a belted deel in %s on the shop mannequin", (fabric) => {
   const { design, cut, arranged } = sewnGarmentOf(BELTED, wearerOf(BELTED, FORM));
   const { mesh, positions: p } = settleGarment({ spec: BELTED, fabric, mannequin: FORM });
   const indexOf = (key: string) => design.pieces.findIndex((piece) => piece.key === key);

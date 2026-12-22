@@ -6,9 +6,9 @@ import { LAYER_GAP } from "./layerGap";
 import { trunkGirthAt } from "./trunkGirthAt";
 
 /** The sash is tied snug: its ring holds to the body's waist plus this much (m) for the deel's plies under it (as the dress's, D-38). */
-const OVER_CLOTH_M = 0.11;
+const OVER_CLOTH_M = 0.3;
 /** A deel is two fronts over one another at the waist, and the gathers of both: drawn in to the waist and 2 cm, they folded through each other. */
-const PLIES_EASE_M = 0.08;
+const PLIES_EASE_M = 0.25;
 /** Laid out over the deel's back and two fronts. */
 const LAYER = 3;
 
