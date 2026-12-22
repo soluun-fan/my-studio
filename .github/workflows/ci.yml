@@ -1,0 +1,32 @@
+# Every push and pull request: types, lint, the fast tests and a production build. The engine's heavy drape tests
+# (minutes of cloth simulation each) stay on the developer's machine, run through scripts/heavy.sh.
+name: CI
+
+on:
+  push:
+    branches: [main, clo-workflow]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - name: Fast tests
+        run: >-
+          npx vitest run
+          --exclude "tests/body/**" --exclude "tests/pattern/**" --exclude "tests/garment/**"
+          --exclude "tests/cloth/**" --exclude "tests/drape/**" --exclude "node_modules/**"
+      - run: npm run build
