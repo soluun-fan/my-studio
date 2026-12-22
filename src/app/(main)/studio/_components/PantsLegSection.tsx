@@ -8,7 +8,7 @@ type PantsLegSectionProps = {
   onChange: <K extends keyof StyleOptions>(key: K, value: StyleOptions[K]) => void;
 };
 
-/** A trouser leg's line to the hem: as drafted, wide or tapered (photo plan E1, D-56). */
+/** A trouser leg's line to the hem: as drafted, wide or tapered (photo plan E1, D-56), or flared below the knee (D-81). */
 export default function PantsLegSection({ style, onChange }: PantsLegSectionProps) {
   const t = useDictionary().studio.customize;
   return (
@@ -16,7 +16,7 @@ export default function PantsLegSection({ style, onChange }: PantsLegSectionProp
       <PillGroup
         value={style.legShape ?? "straight"}
         onChange={(value) => onChange("legShape", value === "straight" ? undefined : value)}
-        options={(["straight", "wide", "tapered"] as const).map((leg) => ({ value: leg, label: t.legShapes[leg] }))}
+        options={(["straight", "wide", "tapered", "flared"] as const).map((leg) => ({ value: leg, label: t.legShapes[leg] }))}
       />
       <p className="mt-2 text-[13px] text-ink-3">{t.legHint}</p>
     </PanelSection>

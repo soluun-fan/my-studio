@@ -29,7 +29,7 @@ export const teePhotoReadingSchema = z.object({
   bodyLength: readingField(z.enum(["cropped", "regular", "longline"])),
   hemShape: readingField(z.enum(["straight", "shirttail", "high_low"])),
   sideSlits: readingField(z.enum(["none", "slits"])),
-  legShape: readingField(z.enum(["straight", "wide", "tapered"])),
+  legShape: readingField(z.enum(["straight", "wide", "tapered", "flared"])),
   lengthClass: readingField(z.enum(["short", "medium", "long"])),
   /** How wide a dress's or deel's belt or sash looks (D-70); only used when `details` names one. */
   beltWidth: readingField(z.enum(["narrow", "medium", "wide"])),

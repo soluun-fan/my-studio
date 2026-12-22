@@ -3,6 +3,7 @@ import { blazerStepsText } from "./blazerStepsText";
 import { jacketStepsText } from "./jacketStepsText";
 import { partText } from "./partText";
 import { kindStepsText } from "./kindStepsText";
+import { skirtShapeStepsText } from "./skirtShapeStepsText";
 import { trimStepsText } from "./trimStepsText";
 
 export const sewingText: Dictionary["sewing"] = {
@@ -129,5 +130,6 @@ export const sewingText: Dictionary["sewing"] = {
   jacketSteps: jacketStepsText,
   blazerSteps: blazerStepsText,
   kindSteps: kindStepsText,
+  skirtShapeSteps: skirtShapeStepsText,
   parts: partText,
 };
