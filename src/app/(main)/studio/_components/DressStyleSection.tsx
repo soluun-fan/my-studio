@@ -22,7 +22,7 @@ export default function DressStyleSection({ style, onChange }: DressStyleSection
           <PillGroup
             value={style.dressSleeve ?? "none"}
             onChange={(value) => onChange("dressSleeve", value)}
-            options={(["none", "short", "long"] as const).map((sleeve) => ({ value: sleeve, label: t.dressSleeves[sleeve] }))}
+            options={(["none", "short", "threeQuarter", "long"] as const).map((sleeve) => ({ value: sleeve, label: t.dressSleeves[sleeve] }))}
           />
         </PanelSection>
       )}
@@ -30,7 +30,7 @@ export default function DressStyleSection({ style, onChange }: DressStyleSection
         <PillGroup
           value={style.skirt ?? "straight"}
           onChange={(value) => onChange("skirt", value)}
-          options={(["straight", "flared", "gathered"] as const).map((skirt) => ({ value: skirt, label: t.skirts[skirt] }))}
+          options={(["straight", "flared", "circle", "gathered"] as const).map((skirt) => ({ value: skirt, label: t.skirts[skirt] }))}
         />
       </PanelSection>
       <SashSection style={style} onChange={onChange} hint={t.dressHint} />

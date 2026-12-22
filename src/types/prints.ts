@@ -52,7 +52,11 @@ export type ClothLook = {
 };
 
 /** What was cut from a photo for the studio (D-79): a tile of the garment's cloth to repeat as its print, and a badge or graphic placed on it. */
-export type PhotoCrops = { tile?: { src: string; widthCm: number }; badge?: { src: string; at: BadgePlace; widthCm: number } };
+export type PhotoCrops = {
+  tile?: { src: string; widthCm: number }; badge?: { src: string; at: BadgePlace; widthCm: number };
+  /** Decorations seen on the garment, cut out and found on the body (D-82). */
+  decorations?: import("./photoDecoration").PhotoDecoration[];
+};
 
 /** A square on a photo (its pixels): its top-left corner and side. */
 export type PhotoSquare = { x: number; y: number; side: number };

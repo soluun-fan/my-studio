@@ -3,7 +3,7 @@ export const libraryText = {
   title: "Library",
   label: "Library",
   tabs: { garments: "Garments", avatars: "Avatars", projects: "Projects" },
-  hint: "Double-click or drag a card into a window to load it.",
+  hint: "Click a card, or drag it into a window, to load it.",
   current: "In use",
   making: "Draping…",
   failed: "No picture",

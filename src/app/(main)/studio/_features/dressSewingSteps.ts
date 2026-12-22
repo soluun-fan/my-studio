@@ -22,7 +22,7 @@ export function dressSewingSteps(spec: Pick<GarmentSpec, "style" | "addedParts">
     ...body,
     ...(isOffShoulder ? [steps.topBand] : []),
     ...(style.hasSash ? [steps.sash] : []),
-    ...(isSleeved ? [sleeve === "long" ? teeSteps.sleeveHemLong : teeSteps.sleeveHemShort] : []),
+    ...(isSleeved ? [sleeve !== "short" ? teeSteps.sleeveHemLong : teeSteps.sleeveHemShort] : []),
     steps.hem,
   ];
 }

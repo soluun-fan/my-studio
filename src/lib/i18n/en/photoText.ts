@@ -20,6 +20,16 @@ export const photoText = {
     hide: "Hide photo",
     show: "Show photo",
     undrafted: "We saw this in the photo but can’t make it on this garment: {list}. It is left out of the pattern.",
+    copy: {
+      start: "Copy a decoration",
+      cancel: "Stop copying",
+      hint: "Drag a box round a decoration on the photo: it is cut out and put on the garment at the same place. Move, size or remove it on the pattern.",
+      none: "Couldn’t place it: this garment has no piece there, or it already has 6 pictures.",
+    },
+    /** Decorations copied from the photo (D-82), named on the pattern and the graphic panel. */
+    decorations: { applique: "Appliqué", embroidery: "Embroidery", beading: "Beading", lace: "Lace motif", badge: "Badge", flower: "Fabric flower", bow: "Bow", brooch: "Brooch", panel: "Print panel", other: "Decoration" },
+    /** The mark on the pattern: where the decoration is sewn or placed; on one of a pair, which one. */
+    placeMark: "{name}: place here", leftOnly: "left piece only", rightOnly: "right piece only", otherHalf: "on the other half, past the fold",
     details: {
       hood: "hood", collar: "collar", buttons: "buttons", zip: "zip", pockets: "pockets", cuffs: "cuffs", pleats: "pleats",
       ruffles: "ruffles", wrap: "wrap front", sleeveless: "no sleeves", asymmetric: "asymmetric cut", belt: "belt or sash", lapels: "tailored lapels (opened as a simplified jacket)", coat_length: "coat length (opened as a simplified jacket)",
