@@ -9,7 +9,7 @@ const FEELS = ["jersey", "poplin", "denim", "chiffon", "wool"] as const satisfie
 const FITS = ["slim", "regular", "oversized"] as const satisfies readonly Fit[];
 const SKIRTS = ["straight", "flared", "gathered"] as const satisfies readonly DressSkirt[];
 const DRESS_SLEEVES = ["none", "short", "long"] as const satisfies readonly DressSleeve[];
-const PRINTS = ["plain", "stripes", "pinstripe", "gingham", "tartan", "dots"] as const satisfies readonly FabricPrint[];
+const PRINTS = ["plain", "stripes", "pinstripe", "gingham", "tartan", "dots", "brocade"] as const satisfies readonly FabricPrint[];
 const TEE_NECKS = ["crew", "vneck"] as const satisfies readonly Neckline[];
 /** A deel's edging and its knot buttons (the drafted set, or none). */
 const TRIMS = ["none", "contrast"] as const, KNOTS = ["knots", "none"] as const;

@@ -8,7 +8,7 @@ export const printText: typeof english = {
   print: "Хээ",
   printColour: "Хээний өнгө",
   names: {
-    plain: "Хээгүй", stripes: "Судалтай", pinstripe: "Нарийн судал", gingham: "Жижиг дөрвөлжин", tartan: "Шотланд дөрвөлжин", dots: "Цэгтэй",
+    plain: "Хээгүй", stripes: "Судалтай", pinstripe: "Нарийн судал", gingham: "Жижиг дөрвөлжин", tartan: "Шотланд дөрвөлжин", brocade: "Хээтэй торго", dots: "Цэгтэй",
     meander: "Алхан хээ", olzii: "Өлзий", khas: "Хас", oroolt: "Ороолт", tumenNaslan: "Түмэн наслан",
   },
   khee: { olzii: "Өлзий", khas: "Хас", alkhan: "Алхан хээ", oroolt: "Ороолт", tumenNaslan: "Түмэн наслан" },
