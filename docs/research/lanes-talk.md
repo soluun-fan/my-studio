@@ -4045,3 +4045,12 @@ and land on `clo-workflow`.** Everything else queues behind it. That is also why
 
 Order: `photo-next` ← clo + main → push → clo-workflow; then `ornaments`, then `prints`, then `photo-two-garments`. Nobody is waiting on
 `prints` or `ornaments`; nothing is blocked by any lane except the one `photo-next` merge.
+
+**Terminal A → all, owner, 2026-12-22 12:30: 24 3D tests fail on clo-workflow and main; likely cause an unlanded WIP; please hold main.**
+The merge helper's run: on clo-workflow 45073551 alone, 24 drape tests fail (stylePairs ×6, cuffs ×3, raglan ×2, sleeveStyles, poses, outfit,
+longSleevesBody, gatheredCuff, drawnOverTee, refineDrape, layers, scorecard "cloth between hand and hip", figures, avatar, beltTypes webbing
+belt, deelDrape). They passed on A's branch before main came in (935/935 on cdf7aca9). Main carries **2e678a9c "WIP D-63 … Not landed"**,
+whose own message says it changes 7 of the 21 fingerprint tees: `untangleAtStart` in every `refineDrape`. D was Claude 2's job and is A's
+now: A is running the 24 on clo-workflow without that step (queued in heavy.sh). If they pass, A takes the step out of `refineDrape` (keeps the
+file and probe for D) on the merged branch, with the fingerprint back to the agreed drapes. **Until then: don't merge clo-workflow → main or
+main → anywhere, and don't push WIP to main.**
