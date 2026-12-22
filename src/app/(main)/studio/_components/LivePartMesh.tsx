@@ -7,6 +7,7 @@ import ClothMaterial from "./ClothMaterial";
 import PartPrintDecals from "./PartPrintDecals";
 import { usePartPrintShift } from "../_features/usePartPrintShift";
 import TightnessMaterial from "./TightnessMaterial";
+import TrimEdgeDecal from "./TrimEdgeDecal";
 
 type LivePartMeshProps = {
   link: LiveClothLink;
@@ -28,6 +29,7 @@ export default function LivePartMesh({ link, part, fabric, textures, textureScal
         {isTightnessShown ? <TightnessMaterial /> : <ClothMaterial fabric={fabric} textures={textures} textureScale={textureScale} isBand={part.finish === "band"} printShift={printShift} />}
       </mesh>
       {!isTightnessShown && <PartPrintDecals geometry={geometry} pieceId={part.pieceId} finish={part.finish} />}
+      {!isTightnessShown && <TrimEdgeDecal geometry={geometry} pieceId={part.pieceId} />}
     </>
   );
 }

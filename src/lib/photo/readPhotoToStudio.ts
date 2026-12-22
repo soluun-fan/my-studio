@@ -79,8 +79,14 @@ async function readPicture(picture: Blob, signal: AbortSignal): Promise<PhotoToS
   const split = other && { spec: withPhotoTrims(readingToSpec({ ...other, garment: kind }, DEFAULT_SPEC), other, scan || null), look: readingToLook(other, colours) };
   // An edging the reader saw but whose colour the pixels could not find opens in the deel's own colour: it is asked about.
   const isTrimUnseen = reading.trimColour.value === "contrast" && !spec.prints?.pieces?.deelCollarEdging;
-  const reviewed = { ...reading, garment: kind, ...(isTrimUnseen && { trimColour: { value: "none" as const, confidence: "low" as const, source: "guessed" as const } }) };
+  const cuffDye = spec.prints?.pieces?.deelSleeveFacing ?? spec.prints?.pieces?.deelCuff, isCuffUnseen = reading.cuff.value === "contrast" && !cuffDye;
+  const reviewed = {
+    ...reading, garment: kind, ...(isTrimUnseen && { trimColour: { value: "none" as const, confidence: "low" as const, source: "guessed" as const } }),
+    ...(isCuffUnseen && { cuff: { value: "plain" as const, confidence: "low" as const, source: "guessed" as const } }),
+  };
   keepStudioReview({ ...splitReview(photoReview(reviewed, kind, measures, guides), { spec, look }, split), ...readPartsReview(reading.parts ?? [], spec.addedParts ?? []) });
-  const href = studioSpecHref(spec, look, isKept, undraftedDetailsOf(kind, kind === "deel" && reading.deelSleeveEnd.value === "hoof_cuff" ? [...reading.details, "cuffs"] : reading.details, detailsOfParts(spec.addedParts)), measures);
+  // A deel's cuffs seen in another colour are made (its sleeve facings turned out); a hoof cuff stays named as before.
+  const details = kind === "deel" && cuffDye ? reading.details.filter((detail) => detail !== "cuffs") : reading.details;
+  const href = studioSpecHref(spec, look, isKept, undraftedDetailsOf(kind, kind === "deel" && reading.deelSleeveEnd.value === "hoof_cuff" ? [...details, "cuffs"] : details, detailsOfParts(spec.addedParts)), measures);
   return { ok: true, href, isDrafted: reading.garment !== "other" };
 }

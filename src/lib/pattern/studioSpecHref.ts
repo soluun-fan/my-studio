@@ -25,9 +25,11 @@ export function studioSpecHref(
   if (spec.style.deelCuff) params.set("deelCuff", spec.style.deelCuff);
   if (garment === "deel" && spec.style.deelButtons) params.set("knots", spec.style.deelButtons);
   // A belt's and an edging's colours (D-72 piece colours), as a photo showed them.
-  const { sash, deelCollarEdging } = spec.prints?.pieces ?? {};
+  const { sash, deelCollarEdging, deelSleeveFacing, deelCuff } = spec.prints?.pieces ?? {};
   if (spec.style.hasSash && sash?.hex) params.set("beltHex", sash.hex);
   if (garment === "deel" && deelCollarEdging?.hex) params.set("trimHex", deelCollarEdging.hex);
+  const cuffHex = deelSleeveFacing?.hex ?? deelCuff?.hex;
+  if (garment === "deel" && cuffHex) params.set("cuffHex", cuffHex);
   if (garment === "dress" && spec.style.dressSleeve && spec.style.dressSleeve !== "none") params.set("dressSleeve", spec.style.dressSleeve);
   if (garment === "tee" && spec.style.sleeveStyle && spec.style.sleeveStyle !== "setIn") params.set("sleeveStyle", spec.style.sleeveStyle);
   if (spec.style.collar) params.set("collar", spec.style.collar);
