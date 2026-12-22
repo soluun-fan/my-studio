@@ -15,3 +15,8 @@ export type AiResult<Data> = { ok: true; data: Data } | { ok: false; code: AiErr
 
 /** One vision backend that reads a garment photo; its raw answer is checked by the schema before use. */
 export type PhotoReader = { name: "claude" | "gemini" | "groq" | "ollama"; read: (photo: EncodedPhoto, signal?: AbortSignal) => Promise<unknown> };
+
+/** What one reader is asked (D-67): its instructions, the user's words, the shape its JSON answer must take and, for a photo, the photo. */
+export type ReaderAsk = { system: string; text: string; schema: z.ZodType; photo?: EncodedPhoto };
+/** One backend in the chain the photo route and the describe-a-part box both ask, in the same order. */
+export type AskReader = { name: PhotoReader["name"]; ask: (ask: ReaderAsk, signal?: AbortSignal) => Promise<unknown> };

@@ -33,14 +33,14 @@ export function placeParts(design: GarmentDesign, cut: CutGarment, loose: Float6
       const curve = parent?.curve ?? ringCurve(design.pieces.flatMap((panel, j) => (panel.part?.ring !== part.ring ? [] : design.seams.filter(({ a, b }) => a[0] === panel.key && a[1].startsWith("sewn") && b[0] !== panel.key).flatMap(({ a, b }) => {
         const base = index.get(b[0])!, own = panel.part!;
         return cut.edges[j][a[1]].map((local, i) => ({
-          share: own.from + (own.to - own.from) * panelShare(own.cut, cut.panels[j].points[local]).along, at: pointAt(base, cut.edges[base][b[1]][i]),
+          share: own.from + (own.to - own.from) * panelShare(own.cut, cut.panels[j].points[local], own.from, own.to).along, at: pointAt(base, cut.edges[base][b[1]][i]),
         }));
       }))), axis);
       surfaces.set(part.ring, { curve, surface: partSurface(part, curve, axis, parent?.surface) });
     }
     const { surface } = surfaces.get(part.ring)!, leg = /(Left|Right)$/.exec(part.ring)?.[1], isLeg = piece.placement.round === "trunk" && leg;
     cut.panels[k].points.forEach((point, local) => {
-      const { along, down } = panelShare(part.cut, point);
+      const { along, down } = panelShare(part.cut, point, part.from, part.to);
       const at = surface.at(part.from + (part.to - part.from) * along, down);
       if (isLeg) {
         const side = leg === "Left" ? 1 : -1, x = at.x * side;

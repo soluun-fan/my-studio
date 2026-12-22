@@ -69,7 +69,7 @@ export default function GarmentPartMesh({ part, fabric, textures, textureScale, 
 
   return (
     <group>
-      <mesh geometry={part.geometry} onUpdate={(mesh) => mesh.updateMorphTargets()} castShadow receiveShadow userData={{ tape: "cloth" }} onClick={pick} onPointerOver={hover(true)} onPointerOut={hover(false)}>
+      <mesh geometry={part.geometry} onUpdate={(mesh) => mesh.updateMorphTargets()} castShadow receiveShadow userData={{ tape: "cloth", pieceId: part.pieceId }} onClick={pick} onPointerOver={hover(true)} onPointerOut={hover(false)}>
         {fitMap ? <TightnessMaterial /> : <ClothMaterial fabric={fabric} textures={textures} textureScale={textureScale} isBand={part.finish === "band"} printShift={printShift} />}
         {/* angle 0 shares the piece's own geometry. Thickness is along the surface normal
             (world space), so the shell lies behind the cloth's inside: a screen-space shell stays at the cloth's own depth

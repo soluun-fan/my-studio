@@ -1,7 +1,7 @@
 import { ALD_STANDARD_SIZES_CM } from "@/lib/dress/measurements/aldStandardSizes";
 import type { ChartMeasurements } from "@/types/dress";
 
-type ChartKey = "backWidth" | "shoulder" | "neck" | "napeToWaist" | "armscyeDepth" | "waistToHip";
+type ChartKey = "backWidth" | "shoulder" | "neck" | "napeToWaist" | "armscyeDepth" | "waistToHip" | "chest" | "dart";
 
 /**
  * The measurements the Size tab does not ask for, from ALD's standard women's chart (p.13, measurements.md §2) at the wearer's
@@ -13,5 +13,5 @@ export function aldChartFor(bust: number): Record<ChartKey, number> {
   const above = Math.min(sizes.length - 1, Math.max(1, sizes.findIndex((size) => size.bust >= bust) === -1 ? sizes.length - 1 : sizes.findIndex((size) => size.bust >= bust)));
   const [low, high] = [sizes[above - 1], sizes[above]], share = (bust - low.bust) / (high.bust - low.bust);
   const at = (key: keyof ChartMeasurements & ChartKey) => low[key] + (high[key] - low[key]) * share;
-  return { backWidth: at("backWidth"), shoulder: at("shoulder"), neck: at("neck"), napeToWaist: at("napeToWaist"), armscyeDepth: at("armscyeDepth"), waistToHip: at("waistToHip") };
+  return { backWidth: at("backWidth"), shoulder: at("shoulder"), neck: at("neck"), napeToWaist: at("napeToWaist"), armscyeDepth: at("armscyeDepth"), waistToHip: at("waistToHip"), chest: at("chest"), dart: at("dart") };
 }

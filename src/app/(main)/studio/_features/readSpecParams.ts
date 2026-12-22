@@ -10,9 +10,9 @@ const specParamsSchema = z.object({
   fit: z.enum(["slim", "regular", "oversized"]),
   neckline: styleSchema.shape.neckline,
   skirt: styleSchema.shape.skirt,
-  sash: z.literal("1").optional(),
-  dressSleeve: styleSchema.shape.dressSleeve,
+  sash: z.enum(["1", "narrow", "medium", "wide"]).optional(),
   deelCuff: z.literal("pointed").optional(),
+  dressSleeve: styleSchema.shape.dressSleeve,
   sleeveStyle: styleSchema.shape.sleeveStyle,
   collar: styleSchema.shape.collar,
   closure: styleSchema.shape.closure,
@@ -37,7 +37,7 @@ function partsOf(text: string | undefined): Pick<GarmentSpec, "addedParts"> {
 }
 
 /**
- * The garment from a `?garment=&fit=&neckline=&sleeve=&length=` link (a dress also `&skirt=&sash=1&dressSleeve=`, a deel `&sash=1&deelCuff=pointed`, a jacket `&collar=&closure=&pocket=1&cuffs=1`, a tee `&sleeveStyle=&collar=&closure=&hem=&slits=1&pocket=1&cuffs=1`, trousers `&leg=`, any `&parts=`) (made by `studioSpecHref`, e.g. after a photo
+ * The garment from a `?garment=&fit=&neckline=&sleeve=&length=` link (a dress also `&skirt=&sash=wide&dressSleeve=`, a deel `&sash=wide&deelCuff=pointed`, a jacket `&collar=&closure=&pocket=1&cuffs=1`, a tee `&sleeveStyle=&collar=&closure=&hem=&slits=1&pocket=1&cuffs=1`, trousers `&leg=`, any `&parts=`) (made by `studioSpecHref`, e.g. after a photo
  * reading), on top of the default measurements. A link without `garment` is a tee. Undefined when any value is
  * missing or outside the range its garment allows.
  */
@@ -57,9 +57,9 @@ export function readSpecParams(params: Record<string, string | string[] | undefi
     style: {
       ...DEFAULT_SPEC.style, fit, neckline,
       ...(garment === "dress" && skirt && { skirt }),
-      ...((garment === "dress" || garment === "deel") && sash && { hasSash: true }),
-      ...(garment === "dress" && dressSleeve && dressSleeve !== "none" && { dressSleeve }),
+      ...((garment === "dress" || garment === "deel") && sash && { hasSash: true, ...(sash !== "1" && { sashWidth: sash }) }),
       ...(garment === "deel" && deelCuff && { deelCuff }),
+      ...(garment === "dress" && dressSleeve && dressSleeve !== "none" && { dressSleeve }),
       ...(garment === "tee" && sleeveStyle && { sleeveStyle }),
       ...(isTop && collar && { collar }),
       ...(isTop && closure && (collar || garment === "jacket") && { closure }),

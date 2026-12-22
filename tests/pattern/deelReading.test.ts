@@ -2,12 +2,15 @@ import { describe, expect, it } from "vitest";
 import { readSpecParams } from "@/app/(main)/studio/_features/readSpecParams";
 import { specSchema } from "@/app/(main)/studio/_features/specSchema";
 import { teePhotoReadingSchema } from "@/lib/ai/schema/teePhotoReadingSchema";
+import { readingToLook } from "@/lib/cloth/readingToLook";
+import { DEEL_DRAPE_FABRICS } from "@/lib/deel/deelDrapeFabrics";
 import { DEFAULT_SPEC } from "@/lib/constants";
 import { applyGarmentKind } from "@/lib/pattern/applyGarmentKind";
 import { draftPattern } from "@/lib/pattern/draftPattern";
 import { readingToSpec } from "@/lib/pattern/readingToSpec";
 import { studioSpecHref } from "@/lib/pattern/studioSpecHref";
 import { undraftedDetailsOf } from "@/lib/pattern/undraftedDetailsOf";
+import { photoReview } from "@/lib/photo/photoReview";
 import type { TeePhotoReading } from "@/types/ai";
 
 // Photo plan P1: the green deel with a belt (the owner's screenshot) opens as a deel with its collar, wrapped front and sash.
@@ -15,7 +18,7 @@ const seen = <Value>(value: Value) => ({ value, confidence: "high" as const, sou
 const GREEN_DEEL: TeePhotoReading = {
   garment: "deel", fit: seen("regular"), neckline: seen("crew"), skirtShape: seen("straight"), sleeveStyle: seen("setIn"), sleeve: seen("long"), bodyLength: seen("regular"),
   collar: seen("none"), deelCollar: seen("stand"), deelSleeveEnd: seen("plain"), deelOpening: seen("right"), lengthClass: seen("long"),
-  fabric: seen("poplin"), hemShape: seen("straight"), sideSlits: seen("none"), legShape: seen("straight"), clothKind: seen("woven"), clothWeight: seen("medium"), clothDrape: seen("stiff"),
+  fabric: seen("poplin"), hemShape: seen("straight"), beltWidth: seen("narrow"), sideSlits: seen("none"), legShape: seen("straight"), clothKind: seen("woven"), clothWeight: seen("medium"), clothDrape: seen("stiff"),
   clothSheen: seen("matt"), clothStretch: seen("none"), clothSurface: seen("smooth"), print: seen("plain"),
   garmentBox: { left: 250, top: 100, right: 750, bottom: 980 }, details: ["belt", "collar", "wrap"],
 };
@@ -59,5 +62,32 @@ describe("a deel read from a photo", () => {
     expect(deel.measurements).toMatchObject({ length: 120, sleeve: 76 });
     expect(specSchema.safeParse(deel).success).toBe(true);
     expect(specSchema.safeParse(applyGarmentKind({ ...deel, measurements: { ...deel.measurements, sleeve: 76 } }, "tee")).success).toBe(true);
+  });
+});
+
+describe("belt width from the photo (D-70)", () => {
+  const read = (width: "narrow" | "medium" | "wide") => readingToSpec({ ...GREEN_DEEL, details: ["belt"], beltWidth: seen(width) }, DEFAULT_SPEC);
+
+  it("cuts a wide belt wide, folded double, and carries it in the studio link", () => {
+    const wide = read("wide"), sash = draftPattern(wide).pieces.find(({ id }) => id === "sash")!;
+    expect(sash.dimensions.find(({ kind }) => kind === "bandWidth")!.value).toBe(28);
+    expect(readSpecParams(Object.fromEntries(new URL(studioSpecHref(wide), "http://x").searchParams))?.style).toMatchObject({ hasSash: true, sashWidth: "wide" });
+  });
+
+  it("asks about the belt of a deel when none was seen, and lists the one it saw", () => {
+    const belt = (details: TeePhotoReading["details"]) => photoReview({ ...GREEN_DEEL, details }, "deel", null).items.find(({ field }) => field === "belt");
+    expect(belt([])).toEqual({ field: "belt", confidence: "low", note: "guessed" });
+    expect(belt(["belt"])?.confidence).toBe("high");
+  });
+
+  it("always asks how wide a broad belt is", () => {
+    const items = photoReview({ ...GREEN_DEEL, beltWidth: seen("wide") }, "deel", null).items;
+    expect(items.find(({ field }) => field === "belt")).toEqual({ field: "belt", confidence: "low", note: "estimated" });
+  });
+
+  it("is opened in a cloth a deel drapes in, whatever the cloth looked like", () => {
+    const twill = { ...GREEN_DEEL, fabric: seen("silk" as const), clothDrape: seen("soft" as const), clothSheen: seen("soft" as const), clothSurface: seen("twill" as const) };
+    expect(DEEL_DRAPE_FABRICS).toContain(readingToLook(twill, null).fabric);
+    expect(readingToLook({ ...twill, garment: "dress" }, null).fabric).toBe("suiting");
   });
 });

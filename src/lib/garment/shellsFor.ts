@@ -1,13 +1,12 @@
 import { Vector3 } from "three";
 import type { GarmentDesign, GarmentPiece } from "@/types/garment";
 import type { Mannequin } from "@/types/mannequin";
+import { LAYER_GAP } from "./layerGap";
 import type { Shell } from "./shellRound";
 
 /** Air (m) left between the body and a piece laid round it, and between neighbouring pieces' edges. */
 const AIR = { trunk: 0.03, ring: 0.012, arm: 0.012 };
 const APART = 0.01;
-/** Room (m) between overlapping layers as they are laid out: the outer one starts this much further out. */
-const LAYER_GAP = 0.015;
 
 const range = (values: number[]) => [values.reduce((a, b) => Math.min(a, b), Infinity), values.reduce((a, b) => Math.max(a, b), -Infinity)];
 /** Width round the body part, and how far the piece reaches above and below its placement point along it. */
@@ -50,9 +49,14 @@ export function shellsFor({ pieces: all }: GarmentDesign, mannequin: Mannequin):
     ? uprightShell(mannequin, range(trunk.map(({ y, bottom }) => y - bottom))[0], range(trunk.map(({ y, top }) => y - top))[1], around, AIR.trunk)
     : null;
   const shells = pieces.map((piece) => {
-    const { round, y } = piece.placement;
+    const { round, y, isOver } = piece.placement;
     const { width, top, bottom } = boundsOf(piece);
     if (round === "trunk") return trunkShell!;
+    // A belt tied over the garment is laid outside every piece round the trunk, stretched to meet its own end, and draws in from there.
+    if (round === "ring" && isOver && trunkShell) {
+      const radius = trunkShell.radius + (Math.max(...trunk.map(({ layer }) => layer)) + 1) * LAYER_GAP;
+      return { ...trunkShell, radius, stretch: (4 * trunkShell.straight + 2 * Math.PI * radius - APART) / width };
+    }
     if (round === "ring") return uprightShell(mannequin, y - Math.max(bottom, top + 0.02), y - top, width + APART, AIR.ring, piece.pieceId === "hood");
     const arm = mannequin.arms.find(({ side }) => side === (round === "armLeft" ? 1 : -1))!;
     // Pieces sharing an arm (front and back halves of a sleeve cut in one with the body) lie side by side round it.
@@ -64,8 +68,12 @@ export function shellsFor({ pieces: all }: GarmentDesign, mannequin: Mannequin):
   });
   // A higher layer, or a piece moved out by hand (D9), starts on a wider shell.
   const widened = shells.map((shell, k) => {
-    const { layer, out } = pieces[k].placement;
-    return layer || out ? { ...shell, radius: shell.radius + (layer ?? 0) * LAYER_GAP + (out ?? 0) } : shell;
+    const { layer, out, round } = pieces[k].placement;
+    if (!layer && !out) return shell;
+    const wider = (layer ?? 0) * LAYER_GAP + (out ?? 0);
+    // A layered ring keeps its length round: rounder instead of longer, or its ends start apart and it draws in open, off the body.
+    const straight = round === "ring" && layer ? Math.max(0, shell.straight - (Math.PI * wider) / 2) : shell.straight;
+    return { ...shell, radius: shell.radius + wider, straight };
   });
   // A generated part is laid out from the seam it hangs from (`placeParts`): its shell only stands in, and widens no other's.
   let k = 0;

@@ -2,9 +2,7 @@ import "server-only";
 import { z } from "zod";
 import { AiError } from "./AiError";
 import { AI_SETTINGS } from "./aiSettings";
-import type { EncodedPhoto } from "./readImageField";
-import { teePhotoReadingSchema } from "./schema/teePhotoReadingSchema";
-import { TEE_PHOTO_PROMPT } from "./teePhotoPrompt";
+import type { ReaderAsk } from "@/types/ai";
 
 type GeminiResponse = { candidates?: { content?: { parts?: { text?: string }[] } }[] };
 
@@ -21,17 +19,17 @@ async function postWithRetry(url: string, apiKey: string, body: string, signal: 
 }
 
 /**
- * Reads the garment with a Google Gemini vision model on its free tier (`GEMINI_API_KEY`; model `GEMINI_VISION_MODEL`,
- * default `gemini-3.5-flash-lite`, free with image input as of 2026-12-15). Ported from the Uran codebase.
+ * Asks a Google Gemini vision model on its free tier (`GEMINI_API_KEY`; model `GEMINI_VISION_MODEL`, default
+ * `gemini-3.5-flash-lite`, free with image input as of 2026-12-15) about a garment photo or a part described in words. Ported from the Uran codebase.
  */
-export async function readWithGemini(photo: EncodedPhoto, apiKey: string, signal?: AbortSignal): Promise<unknown> {
+export async function readWithGemini({ system, text: asked, schema: wanted, photo }: ReaderAsk, apiKey: string, signal?: AbortSignal): Promise<unknown> {
   const model = process.env.GEMINI_VISION_MODEL?.trim() || "gemini-3.5-flash-lite";
-  const schema: Record<string, unknown> = { ...z.toJSONSchema(teePhotoReadingSchema) };
+  const schema: Record<string, unknown> = { ...z.toJSONSchema(wanted) };
   delete schema.$schema;
   const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
   const body = JSON.stringify({
-    systemInstruction: { parts: [{ text: TEE_PHOTO_PROMPT }] },
-    contents: [{ role: "user", parts: [{ inlineData: { mimeType: photo.mediaType, data: photo.data } }, { text: "Read this garment." }] }],
+    systemInstruction: { parts: [{ text: system }] },
+    contents: [{ role: "user", parts: [...(photo ? [{ inlineData: { mimeType: photo.mediaType, data: photo.data } }] : []), { text: asked }] }],
     generationConfig: { temperature: 0, responseMimeType: "application/json", responseJsonSchema: schema },
   });
   const deadline = AbortSignal.timeout(AI_SETTINGS.hostedTimeoutMs);

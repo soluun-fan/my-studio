@@ -1,0 +1,41 @@
+import { it } from "vitest";
+import { appendFileSync } from "node:fs";
+import { DEFAULT_SPEC } from "@/lib/constants";
+import { DRAPE_SECONDS, DRAPE_SUBSTEP } from "@/lib/constants";
+import { tunedFabric } from "@/lib/cloth/tunedFabric";
+import { stepDrape } from "@/lib/drape/stepDrape";
+import { prepareFall } from "@/lib/garment/prepareFall";
+import { sewnGarmentOf } from "@/lib/garment/sewnGarmentOf";
+import { wearerOf } from "@/lib/garment/wearerOf";
+import { applyGarmentKind } from "@/lib/pattern/applyGarmentKind";
+import type { MannequinSettings } from "@/types/garment3d";
+import type { GarmentSpec } from "@/types/pattern";
+import { garmentCrossings } from "../garment/garmentCrossings";
+
+const FORM: MannequinSettings = { kind: "form", gender: "female", display: "shoulders", pose: "relaxed" };
+const DEEL = applyGarmentKind(DEFAULT_SPEC, "deel");
+const CASES = (process.env.CASES ?? "92/76/98,92/82/98").split(",");
+
+it.each(CASES)("deel %s", (c) => {
+  const [chest, waist, hip] = c.split("/").map(Number);
+  const spec: GarmentSpec = { ...DEEL, style: { ...DEEL.style, hasSash: true }, measurements: { ...DEEL.measurements, chest, waist, hip, length: 140, sleeve: 76 } };
+  const wearer = wearerOf(spec, FORM);
+  const sewn = sewnGarmentOf(spec, wearer);
+  const { mesh, state, formAt } = prepareFall(sewn, sewn.loose, wearer, { main: tunedFabric(process.env.FABRIC ?? "poplin" as never, undefined) });
+  const timeline: string[] = [];
+  let next = 0;
+  while (state.elapsed < DRAPE_SECONDS) {
+    if (state.elapsed >= next) { timeline.push(`${state.elapsed.toFixed(1)}:${garmentCrossings(state.positions, mesh.triangles)}`); next += 0.5; }
+    stepDrape(state, formAt(state.elapsed), DRAPE_SUBSTEP);
+  }
+  appendFileSync("../deelWaist.out", `${c} ${timeline.join(" ")}\n`);
+  const r = { positions: state.positions, mesh, cut: sewn.cut, design: sewn.design };
+  const owner = new Int32Array(r.positions.length / 3).fill(-1);
+  r.cut.panels.forEach((panel, k) => panel.particleOf.forEach((v) => { owner[v] = k; }));
+  const pairs = new Map<string, { n: number; y: number[] }>();
+  const total = garmentCrossings(r.positions, r.mesh.triangles, ([a], t) => {
+    const key = `${r.design.pieces[owner[a]]?.key} x ${r.design.pieces[owner[r.mesh.triangles[t]]]?.key}`;
+    const e = pairs.get(key) ?? { n: 0, y: [] }; e.n++; e.y.push(r.positions[a * 3 + 1]); pairs.set(key, e);
+  });
+  appendFileSync("../deelWaist.out", `CASE ${c} total ${total}\n` + [...pairs].map(([k, e]) => `  ${k}: ${e.n} y ${Math.min(...e.y).toFixed(2)}-${Math.max(...e.y).toFixed(2)}`).join("\n") + "\n");
+}, 1800000);
