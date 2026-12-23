@@ -79,7 +79,7 @@ export default function StudioHeader(props: StudioHeaderProps) {
   const right = (
     <>
       <ProjectNotice notice={props.project.notice} onDismiss={props.project.dismissNotice} />
-      <PhotoImportNotice state={photo.state} onCancel={photo.cancel} onOpenClosest={photo.openClosest} />
+      <PhotoImportNotice state={photo.state} onCancel={photo.cancel} onOpenClosest={photo.openClosest} onOpenVest={photo.openVest} />
       <UndoRedoButtons history={props.history} />
       <SaveStatus status={props.saveStatus} />
       <span className="contents max-md:hidden">

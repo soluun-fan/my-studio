@@ -2,10 +2,10 @@ import { ImageUp, Loader2 } from "lucide-react";
 import { useDictionary } from "@/lib/i18n/useDictionary";
 import type { PhotoImportState } from "../_features/usePhotoImport";
 
-type PhotoImportNoticeProps = { state: PhotoImportState; onCancel: () => void; onOpenClosest: () => void };
+type PhotoImportNoticeProps = { state: PhotoImportState; onCancel: () => void; onOpenClosest: () => void; onOpenVest: () => void };
 
 /** What the studio is doing with a photo (plan P3): a drop target while one is held over it, reading, or why it stopped. */
-export default function PhotoImportNotice({ state, onCancel, onOpenClosest }: PhotoImportNoticeProps) {
+export default function PhotoImportNotice({ state, onCancel, onOpenClosest, onOpenVest }: PhotoImportNoticeProps) {
   const { photo: t } = useDictionary(), s = t.studioImport;
   if (state.step === "idle") return null;
   if (state.step === "dropping") {
@@ -21,6 +21,9 @@ export default function PhotoImportNotice({ state, onCancel, onOpenClosest }: Ph
       {state.step === "reading" && <Loader2 className="mt-0.5 size-4 shrink-0 animate-spin text-accent-strong" aria-hidden />}
       <p className={`flex-1 leading-snug ${state.step === "notDrafted" ? "basis-full" : ""}`}>{message}</p>
       <div className="ml-auto flex shrink-0 gap-1.5">
+        {state.step !== "reading" && (
+          <button type="button" onClick={onOpenVest} className="rounded-md bg-accent px-2.5 py-1 font-medium text-accent-ink hover:brightness-105">{t.openAsVest}</button>
+        )}
         {state.step === "notDrafted" && (
           <button type="button" onClick={onOpenClosest} className="rounded-md bg-accent px-2.5 py-1 font-medium text-accent-ink hover:brightness-105">{t.openAnyway}</button>
         )}

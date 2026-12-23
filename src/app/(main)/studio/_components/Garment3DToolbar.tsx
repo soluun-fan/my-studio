@@ -1,4 +1,4 @@
-import { Sparkles, Play, RotateCcw, Ruler, Square, Table2 } from "lucide-react";
+import { Sparkles, Play, RotateCcw, Ruler, SkipForward, Square, Table2, Volume2, VolumeX } from "lucide-react";
 import ToolButton from "@/components/workspace/ToolButton";
 import ToolDivider from "@/components/workspace/ToolDivider";
 import { useDictionary } from "@/lib/i18n/useDictionary";
@@ -14,6 +14,10 @@ type Garment3DToolbarProps = {
   onStop: () => void;
   /** Free mode (plan P4): the server drapes this garment finer, once asked. Left out when the server drapes anyway. */
   onFine?: () => void;
+  /** While a garment is sewn step by step: straight on to its next step. */
+  onNextStep?: () => void;
+  /** A garment sewn step by step is heard while sewn: sound on or off, kept between visits. */
+  sound?: { isOn: boolean; toggle: () => void };
   /** The tape measure (D10): girths and lengths on the finished garment. */
   tape: Pick<TapeMeasure, "isOn" | "isAvailable" | "toggle">;
 };
@@ -35,9 +39,19 @@ export default function Garment3DToolbar(props: Garment3DToolbarProps) {
           <Sparkles className="size-3.5" aria-hidden /> {t.fineDrape}
         </button>
       )}
+      {props.onNextStep && (
+        <ToolButton label={t.nextStep} text={t.nextStep} onClick={props.onNextStep}>
+          <SkipForward className="size-4" aria-hidden />
+        </ToolButton>
+      )}
       {props.isRunning && (
         <ToolButton label={t.sewAgain} onClick={props.onSimulate}>
           <RotateCcw className="size-4" aria-hidden />
+        </ToolButton>
+      )}
+      {props.sound && (
+        <ToolButton label={props.sound.isOn ? t.soundOn : t.soundOff} isActive={props.sound.isOn} onClick={props.sound.toggle}>
+          {props.sound.isOn ? <Volume2 className="size-4" aria-hidden /> : <VolumeX className="size-4" aria-hidden />}
         </ToolButton>
       )}
       <ToolDivider />

@@ -136,15 +136,15 @@ export const HEM_ROWS = [0.016, 0.022];
  */
 export const DRAPE_SUBSTEP = 1 / 720, DRAPE_SECONDS = 2;
 /** Part of every stored drape's key (server and browser): raise it whenever the drape code changes what a request drapes to. */
-export const DRAPE_CACHE_VERSION = 1;
+export const DRAPE_CACHE_VERSION = 5;
+export const LIVE_SEWING_SPEED = 0.45, VEST_STEP_SEWING = true; // «Амьдаар оёх»: sim s per real s; хантааз in 7 steps (false: all at once)
 /** First part of the drape, in which pieces are eased from their arrangement to pattern size ("sewing"); not shown. */
 export const DRAPE_SEWING_SECONDS = 0.4;
-
 /** Longest tee description a `/studio?prompt=` link may carry. */
 export const STUDIO_PROMPT_MAX_CHARS = 500;
 /** Garments the studio can draft, in the order of the picker. */
-export const GARMENT_KINDS = ["tee", "dress", "skirt", "pants", "deel", "jacket"] as const satisfies readonly GarmentKind[];
+export const GARMENT_KINDS = ["tee", "dress", "skirt", "pants", "deel", "jacket", "vest"] as const satisfies readonly GarmentKind[];
 /** Length (cm) a garment starts with when picked. */
-export const KIND_DEFAULT_LENGTH_CM: Record<GarmentKind, number> = { tee: 70, dress: 100, skirt: 60, pants: 100, deel: 120, jacket: 65 };
+export const KIND_DEFAULT_LENGTH_CM: Record<GarmentKind, number> = { tee: 70, dress: 100, skirt: 60, pants: 100, deel: 120, jacket: 65, vest: 58 };
 /** Finished waistband height (cm) of the skirt and pants; the cut band is twice this, folded. */
 export const WAISTBAND_FINISHED_CM = 4;

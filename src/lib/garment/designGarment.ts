@@ -19,6 +19,7 @@ import { arrangedPointOf } from "./arrangedPointOf";
 import { movedPlacement } from "./movedPlacement";
 import { sharedPointShifts } from "./sharedPointShifts";
 import { deelDesign } from "./deelDesign";
+import { vestDesign } from "./vestDesign";
 
 /**
  * How the drafted pattern is cut, sewn and put on the mannequin, with the pieces drawn by hand added (`freeGarmentPieces`). A new
@@ -76,6 +77,7 @@ function draftedDesign(spec: GarmentSpec, pattern: DraftedPattern, mannequin: Ma
     case "skirt": return skirtDesign(spec, pattern, mannequin);
     case "pants": return pantsDesign(spec, pattern, mannequin);
     case "jacket": return jacketDesign(spec, pattern, mannequin);
+    case "vest": return vestDesign(pattern, spec);
     default: return topDesign(spec, pattern, mannequin);
   }
 }

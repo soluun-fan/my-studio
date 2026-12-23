@@ -2,6 +2,7 @@ import { recordActivity } from "@/lib/activity/recordActivity";
 import { memberOrRefusal } from "@/lib/auth/memberOrRefusal";
 import { AiError } from "@/lib/ai/AiError";
 import { aiErrorResponse } from "@/lib/ai/aiErrorResponse";
+import { readerChain } from "@/lib/ai/readerChain";
 import { AI_SETTINGS } from "@/lib/ai/aiSettings";
 import { analyseTeePhoto } from "@/lib/ai/analyseTeePhoto";
 import { readImageField } from "@/lib/ai/readImageField";
@@ -36,7 +37,7 @@ export async function POST(request: Request) {
     record("generation_failed", "busy");
     return Response.json({ error: "busy" }, { status: 429, headers: { "Retry-After": String(day.retryAfterSeconds) } });
   }
-  const deadline = AbortSignal.timeout(AI_SETTINGS.routeDeadlineMs);
+  const deadline = AbortSignal.timeout(readerChain().length === 1 ? AI_SETTINGS.localRouteDeadlineMs : AI_SETTINGS.routeDeadlineMs);
   try {
     // Read no further than a photo can be, so an oversized upload never fills the server's memory.
     const body = await readBodyWithin(request, BODY_LIMITS.photo);

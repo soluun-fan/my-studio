@@ -70,6 +70,13 @@ export default function PhotoPatternCard({ text, examples }: PhotoPatternCardPro
         </div>
       )}
 
+      {card.vestHref && (
+        <Link href={card.vestHref} className="inline-flex items-center gap-1 text-[13px] font-semibold text-accent-strong hover:underline">
+          {text.openAsVest}
+          <ArrowRight aria-hidden className="size-4" />
+        </Link>
+      )}
+
       <ExampleChips label={text.examples} examples={examples} />
     </form>
   );

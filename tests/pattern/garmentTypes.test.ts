@@ -82,7 +82,8 @@ describe("garment types from a photo (D-93)", () => {
 
   it("lists what the made garment leaves out", () => {
     expect(undraftedDetailsOf("tee", specOf("tank_top").reading.details)).toContain("sleeveless");
-    expect(undraftedDetailsOf("jacket", specOf("vest").reading.details)).toContain("sleeveless");
+    expect(specOf("vest").reading.garment).toBe("vest");
+    expect(undraftedDetailsOf("vest", specOf("vest").reading.details)).not.toContain("sleeveless");
     expect(undraftedDetailsOf("jacket", specOf("coat").reading.details)).toContain("coat_length");
   });
 

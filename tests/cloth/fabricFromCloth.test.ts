@@ -13,8 +13,11 @@ import type { ClothField, FabricId } from "@/types/fabric";
 type Sure = "high" | "medium" | "low";
 const read = <Value>(value: Value, confidence: Sure = "high") => ({ value, confidence, source: "detected" as const });
 const FIELDS = Object.keys(CLOTH_VALUES) as ClothField[];
-/** Fabrics no photo tells apart from an everyday one (a double knit from a single, same weight, stretch and face): the everyday one is picked. */
-const LOOKALIKES: Partial<Record<FabricId, FabricId>> = { interlock: "jersey" };
+/**
+ * Fabrics no photo tells apart from an everyday one (a double knit from a single, same weight, stretch and face): the everyday one is
+ * picked. The хантааз brocade is satin's lookalike on purpose (D-99): only a vest wears it, never a photo's cloth reading.
+ */
+const LOOKALIKES: Partial<Record<FabricId, FabricId>> = { interlock: "jersey", brocade: "satin" };
 
 /** A reading of the cloth as each field's first value in a fabric's profile, all seen clearly, and the AI naming `named`. */
 function readingOf(fabric: FabricId, named: TeePhotoReading["fabric"]["value"] = "jersey", confidence: Sure = "high") {

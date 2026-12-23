@@ -52,6 +52,8 @@ export type KheeDrawing = { tileMm: number; strokes: KheeStroke[]; rects?: { x: 
 export type ClothLook = {
   spec: import("./pattern").GarmentSpec; pattern: import("./pattern").DraftedPattern; dye: import("./fabric").FabricDye;
   setSpec: import("react").Dispatch<import("react").SetStateAction<import("./pattern").GarmentSpec>>;
+  /** The garment's fabric: one woven from pictures (D-99) shows them on the 2D pieces too. */
+  fabric?: import("./fabric").FabricId;
 };
 
 /** What was cut from a photo for the studio (D-79): a tile of the garment's cloth to repeat as its print, and a badge or graphic placed on it. */

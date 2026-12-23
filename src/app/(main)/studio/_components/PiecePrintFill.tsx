@@ -1,4 +1,5 @@
 import { useId } from "react";
+import { IMAGE_FABRICS } from "@/lib/cloth/imageFabrics";
 import { FABRIC_TILE_MM } from "@/lib/constants";
 import { BORDER_STRIP } from "@/lib/prints/borderStrip";
 import { pieceDyeOf } from "@/lib/prints/pieceDyeOf";
@@ -9,6 +10,7 @@ import { PRINT_REPEATS } from "@/lib/prints/printRepeats";
 import { printPictureUrl } from "@/lib/prints/printPictureUrl";
 import type { PatternPiece } from "@/types/pattern";
 import type { PrintLayout } from "../_features/usePrintLayout";
+import PiecePictureFill from "./PiecePictureFill";
 
 type PiecePrintFillProps = { piece: PatternPiece; layout: PrintLayout };
 
@@ -29,6 +31,8 @@ export default function PiecePrintFill({ piece, layout }: PiecePrintFillProps) {
   const bands = plan?.sleeveBands && SLEEVE.test(piece.id) ? plan.sleeveBands : undefined;
   const hem = layout.hems[piece.id], border = bands ?? plan?.border, motif = layout.motif?.piece === piece.id ? layout.motif : null;
   const badge = plan?.badge ? badgePlacement(look.pattern, plan.badge) : null, badgeHere = badge?.piece === piece.id ? badge : null;
+  const pictures = look.fabric ? IMAGE_FABRICS[look.fabric] : undefined;
+  if (pictures && dye.print === "plain" && !(hem && border) && !motif && !badgeHere) return <PiecePictureFill piece={piece} fabric={pictures} />;
   if (dye.print === "plain" && dye.hex === look.dye.hex && !(hem && border) && !motif && !badgeHere) return null;
   const { minX, minY, maxX, maxY } = piece.bounds, centre = layout.anchors[piece.id]?.foldX ?? 0;
   const depth = border?.depthCm ?? 0, repeat = depth / BORDER_STRIP.heightOverWidth;

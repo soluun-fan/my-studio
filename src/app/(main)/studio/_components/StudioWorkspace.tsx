@@ -65,7 +65,7 @@ export default function StudioWorkspace({ initialSpec, initialLook, initialOutfi
   const fabric = useFabricChoice(initialLook);
   const studio = useStudioState(initialSpec, t.sewing, fabric.material, fabric.dye.print);
   const exporter = usePatternExport(studio.pattern, garmentKind(studio.spec), t.studio.customize.kinds[garmentKind(studio.spec)], t.pattern.print);
-  const theme = useTheme(), layout = useWorkspaceLayout(), guide = useStudioStep(layout.setViewMode), settings = useSettingsState();
+  const theme = useTheme(), layout = useWorkspaceLayout(showPhoto), guide = useStudioStep(layout.setViewMode), settings = useSettingsState();
   const viewMode = guide.isGuided && layout.viewMode === "split" ? "3d" : layout.viewMode, showProperties = layout.showProperties && !guide.isGuided; usePhotoStep("pattern_generated", viewMode !== "3d");
   const photo = useStudioPhoto(showPhoto), { material, setMaterial } = fabric, photoImport = usePhotoImport();
   const physics = useFabricTuning(material, initialLook);
@@ -87,8 +87,8 @@ export default function StudioWorkspace({ initialSpec, initialLook, initialOutfi
     looks: fabricLooks.looks, restoreLooks: fabricLooks.restoreLooks, mannequin, restoreMannequin, layout: pieceLayout.saved, restoreLayout: pieceLayout.restoreLayout, outfit: outfit.outfit, restoreOutfit: outfit.restore, pieceFlags: flags.flags, restoreFlags: flags.restore,
   }), project = useProjectFile(history, t.project);
   useWorkspaceCommands({ avatar: { mannequin, change: changeMannequin, reset: resetAvatar } });
-  const library = useLibraryLoader({ setKind: studio.setKind, applyPreset: studio.setSpec, changeMannequin, recent: project.recent, openRecent: project.openRecent });
-  const details = pieceDetails(studio.pattern, selection.selectedPiece), clothLook = useMemo(() => ({ spec: studio.spec, setSpec, pattern: studio.pattern, dye: { hex: fabric.dye.hex, print: fabric.dye.print, printHex: fabric.dye.printHex } }), [studio.spec, setSpec, studio.pattern, fabric.dye.hex, fabric.dye.print, fabric.dye.printHex]);
+  const library = useLibraryLoader({ setKind: studio.setKind, applyPreset: studio.setSpec, wear: (on, dye) => { setMaterial(on); fabric.changeDye(dye); }, changeMannequin, recent: project.recent, openRecent: project.openRecent });
+  const details = pieceDetails(studio.pattern, selection.selectedPiece), clothLook = useMemo(() => ({ spec: studio.spec, setSpec, pattern: studio.pattern, fabric: material, dye: { hex: fabric.dye.hex, print: fabric.dye.print, printHex: fabric.dye.printHex } }), [studio.spec, setSpec, studio.pattern, material, fabric.dye.hex, fabric.dye.print, fabric.dye.printHex]);
   const body = useBodyProfile();
   const piecePrint = <PartColoursPanel selected={selection.selectedPieces} onSelect={selection.selectAll} garment={fabric.dye} />;
   // The Property Editor and Object Browser: their own column from md up (View menu), under the Library tab on phones (3D first, sticky).

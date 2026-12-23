@@ -9,6 +9,7 @@ import { garmentKind } from "@/lib/pattern/garmentKind";
 import { sashPatternOf } from "@/lib/pattern/sashPatternOf";
 import type { FabricId, FabricPrint } from "@/types/fabric";
 import { applyDraggedLength } from "../_features/applyDraggedLength";
+import { openAsVest } from "../_features/openAsVest";
 import { photoLeftOut } from "../_features/photoLeftOut";
 import { stillLeftOut } from "../_features/stillLeftOut";
 import PhotoGarmentRow from "./PhotoGarmentRow";
@@ -22,6 +23,8 @@ import { useStudioReview } from "../_features/useStudioReview";
 import { useDecorationCopy } from "../_features/useDecorationCopy";
 import DecorationBoxDrag from "./DecorationBoxDrag";
 import DecorationCopyRow from "./DecorationCopyRow";
+import { useSewingStage } from "../_features/useSewingStage";
+import { reviewForKind } from "../_features/reviewForKind";
 import PhotoGuideLines from "./PhotoGuideLines";
 import PhotoPartsList from "./PhotoPartsList";
 import PhotoReviewList from "./PhotoReviewList";
@@ -43,7 +46,10 @@ export default function PhotoReference({ photo, details, look: { spec, fabric, p
   const dictionary = useDictionary(), t = dictionary.photo.reference;
   /** Until the user opens or folds it: open beside the garment, folded on a phone, where it would cover it. */
   const [isOpen, setIsOpen] = useState<boolean | null>(null);
-  const review = useStudioReview(true), guides = review?.guides, dragHint = dictionary.photo.review.dragHint;
+  // While «Амьдаар оёх» sews, the photo shrinks to a thumbnail so it does not hide the энгэр (owner, 2026-12-23); a click opens it again.
+  const isSewing = useSewingStage() !== null, [isSmall, setIsSmall] = useState(false), [wasSewing, setWasSewing] = useState(false);
+  if (isSewing !== wasSewing) { setWasSewing(isSewing); if (isSewing) setIsSmall(true); }
+  const review = reviewForKind(useStudioReview(true), garmentKind(spec)), guides = review?.guides, dragHint = dictionary.photo.review.dragHint;
   const copy = useDecorationCopy(photo, review?.body ?? null, spec, studio.setSpec);
   const shape = useShape(), found = usePhotoParts(review, spec.addedParts), kept = stillLeftOut(garmentKind(spec), details, review?.leftOut), missing = photoLeftOut(kept.details, kept.leftOut, dictionary);
   const current = { fit: spec.style.fit, neckline: spec.style.neckline, skirt: spec.style.skirt ?? "straight", sleeve: garmentKind(spec) === "dress" ? (spec.style.dressSleeve ?? "none") : spec.measurements.sleeve, length: spec.measurements.length, fabric, print, belt: sashChoiceOf(spec.style),
@@ -63,6 +69,12 @@ export default function PhotoReference({ photo, details, look: { spec, fabric, p
     </button>
   );
   if (isOpen === false) return folded;
+  if (isSmall) return (
+    <button type="button" onClick={() => setIsSmall(false)} aria-label={t.show} title={t.show} className="absolute bottom-3 left-3 z-20 overflow-hidden rounded-md border border-line bg-surface/95 shadow-lg max-sm:hidden">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={photo} alt={t.alt} className="block size-14 object-cover" />
+    </button>
+  );
 
   return (
     <>
@@ -90,6 +102,12 @@ export default function PhotoReference({ photo, details, look: { spec, fabric, p
           {review?.garmentType && <PhotoTypeLine type={review.garmentType} kind={garmentKind(spec)} />}
           <PhotoGarmentRow spec={spec} setSpec={studio.setSpec} hasSleeveRow={Boolean(review?.items.some(({ field }) => field === "sleeve"))} />
           {review && <PhotoReviewList review={review} current={current} kind={garmentKind(spec)} onChoose={photoChoice(studio)} />}
+          {/* A хантааз read as something else is one click away (D-98): the photo, colours and fabric stay. */}
+          {garmentKind(spec) !== "vest" && (
+            <button type="button" onClick={() => openAsVest(studio)} className="mx-2.5 my-1.5 rounded-md border border-line px-2 py-1 text-[11px] font-medium text-accent-strong hover:bg-surface-2">
+              {dictionary.photo.openAsVest}
+            </button>
+          )}
           {missing.length > 0 && (
             <p role="note" className="border-t border-line px-2.5 py-1.5 text-[11px] leading-snug text-ink-2">
               {t.undrafted.replace("{list}", missing.join(", "))}

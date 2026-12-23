@@ -19,7 +19,7 @@ describe("photo loading recovery", () => {
     vi.useFakeTimers();
     stalledFetch();
     const pending = postAiRequest("/api/analyse-tee-photo", new FormData());
-    await vi.advanceTimersByTimeAsync(120_000);
+    await vi.advanceTimersByTimeAsync(190_000);
     await expect(pending).resolves.toEqual({ ok: false, code: "busy" });
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue(Response.json({ reading: "ok" })));
     await expect(postAiRequest("/api/analyse-tee-photo", {})).resolves.toEqual({ ok: true, data: { reading: "ok" } });

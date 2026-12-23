@@ -24,8 +24,8 @@ export const GARMENT_TYPE_MAKES: Record<Exclude<GarmentType, "other_clothing" | 
   sweatshirt: { kind: "tee", sleeve: "long" },
   sweater: { kind: "tee", sleeve: "long" },
   cardigan: { kind: "jacket", details: ["buttons"] },
-  // No sleeveless jacket is drafted: it opens with sleeves, "sleeveless" listed as left out.
-  vest: { kind: "jacket", details: ["sleeveless", "buttons"] },
+  // The хантааз is drafted (sleeveless, buttoned, its энгэр lapping to one side): a vest opens as it.
+  vest: { kind: "vest" },
   jacket: { kind: "jacket" },
   // The blazer is drafted with its lapels (ALDM ch.7 ref. 8 gents collar and rever, D-68): not left out.
   blazer: { kind: "jacket", jacketCut: "blazer", details: ["buttons"], drafts: ["lapels"] },

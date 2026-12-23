@@ -90,9 +90,17 @@ export type GarmentDesign = {
   /** Below this height (world m) trunk cloth belongs between the arms and the body. */
   underarmY: number;
   /** Optional assembly order, with cumulative piece keys. Other garments use the trunk-then-sleeves sequence. */
-  sewing?: { pieces: string[]; seconds: number }[];
+  sewing?: SewingStage[];
   /** Drawn in by a belt tied over it: round `y` (world m), over `height` (m), to this `share` of its width (`drawnInShare`). */
   drawnIn?: { y: number; height: number; share: number };
   /** Its sleeves fall over the hands (a deel's), so the cloth must meet the fingers too, not just the hand. */
   coversHands?: boolean;
 };
+
+/**
+ * One step of a garment's assembly (`GarmentDesign.sewing`): the pieces it works on, for `seconds` (simulated). `seams` (indices in
+ * `seams`): only these and earlier steps' seams are drawn together; every seam between its pieces when left out. `lines` (piece key,
+ * edge name) are sewn along, shown running from start to end; a step that draws no new seam only shows them (a facing or hem, not
+ * draped) and moves no cloth.
+ */
+export type SewingStage = { pieces: string[]; seconds: number; seams?: number[]; lines?: [string, string][] };

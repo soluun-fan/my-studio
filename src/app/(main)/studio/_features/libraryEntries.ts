@@ -24,7 +24,7 @@ export type LibraryEntry = {
 type LibraryState = { spec: GarmentSpec; mannequin: MannequinSettings; colour: string; recent: ProjectFile[] };
 
 /** Garments with no picture in `public/library` yet: their card drapes its own. TODO: make their pictures. */
-const UNPICTURED: readonly GarmentKind[] = ["deel", "jacket"];
+const UNPICTURED: readonly GarmentKind[] = ["deel", "jacket", "vest"];
 
 /**
  * The cards of one Library tab. Garments are draped in jersey on a standing body of the avatar's gender, so their thumbnails

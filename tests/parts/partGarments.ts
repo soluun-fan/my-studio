@@ -3,7 +3,7 @@ import type { AddedPart, EdgePart, PatchPart } from "@/types/addedPart";
 import type { GarmentKind, GarmentSpec } from "@/types/pattern";
 
 /** Lengths (cm) the garments are tried at. */
-const LENGTH: Record<GarmentKind, number> = { tee: 62, dress: 90, skirt: 50, pants: 95, deel: 120, jacket: 62 };
+const LENGTH: Record<GarmentKind, number> = { tee: 62, dress: 90, skirt: 50, pants: 95, deel: 120, jacket: 62, vest: 58 };
 type Drawn = Omit<EdgePart, "id" | "source"> | Omit<PatchPart, "id" | "source">;
 
 /** A garment of a kind wearing generated parts, numbered in order (`part-1` …), for the tests. */

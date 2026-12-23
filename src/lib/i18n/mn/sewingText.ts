@@ -2,6 +2,7 @@ import type { Dictionary } from "@/types/i18n";
 import { blazerStepsText } from "./blazerStepsText";
 import { deelStepsText } from "./deelStepsText";
 import { jacketStepsText } from "./jacketStepsText";
+import { vestStepsText } from "./vestStepsText";
 import { partText } from "./partText";
 import { kindStepsText } from "./kindStepsText";
 import { skirtShapeStepsText } from "./skirtShapeStepsText";
@@ -17,6 +18,8 @@ export const sewingText: Dictionary["sewing"] = {
     centreFolds: { note: "хоёр захыг нь голд нь нийлүүлж нугалсан", step: "Хоёр захыг нь голд нь нийлүүлж нугална" },
   },
   yardage: "{width} см өргөн даавуу, {fold}. Агшилтын 10%-тай нийт {length} см орчим. Захны туузанд ~0.2 м судалтай сүлжмэл нэмнэ.",
+  /** Without the rib band note: a garment with no knit band (the хантааз). */
+  yardagePlain: "{width} см өргөн даавуу, {fold}. Агшилтын 10%-тай нийт {length} см орчим.",
   steps: {
     prepare: {
       title: "Бэлтгэж, зүсэх",
@@ -131,6 +134,7 @@ export const sewingText: Dictionary["sewing"] = {
     hem: { title: "Хормой", detail: "2.5 см нугалж индүүдээд хос зүүгээр оёно. Долгионтохгүй байх үүднээс уураар зөөлөн индүүднэ." },
   },
   jacketSteps: jacketStepsText,
+  vestSteps: vestStepsText,
   blazerSteps: blazerStepsText,
   deelSteps: deelStepsText,
   kindSteps: kindStepsText,
