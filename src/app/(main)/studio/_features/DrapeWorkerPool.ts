@@ -13,11 +13,11 @@ const IDLE_MS = 60_000;
 const STUCK_MS = 120_000;
 const CHECK_MS = 2_000;
 /**
- * The longest (ms) a drape may work, however often it says it is still working: past it the worker is ended and the visitor told
- * to try a coarser quality, never left waiting (2026-12-20: one tee waited 18 min). Under the route's 300 s, so the answer arrives
- * before the host cuts it off. Counted in checks too.
+ * The longest (ms) a drape may work while it keeps saying it is still working: none (owner, 2026-12-23: the person waits as long as
+ * they want and the garment is never taken away for taking long). A worker that goes silent is still replaced (`STUCK_MS`). A pool
+ * may be given a limit of its own, past which the worker is ended with `DrapeTooLongError`. Counted in checks.
  */
-const LONGEST_MS = 270_000;
+const LONGEST_MS = Number.POSITIVE_INFINITY;
 
 /** A few server threads that drape garments (or make mannequins), started when needed and closed after a minute without work. */
 export class DrapeWorkerPool<Request> {
