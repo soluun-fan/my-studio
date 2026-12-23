@@ -21,8 +21,6 @@ export type StudioCommandId =
   | "export.techPack"
   // settings
   | "settings.units" | "settings.grid" | "settings.snap" | "settings.free"
-  // workspace panels
-  | "panel.trims"
   // edit (the top bar's Undo, for a "deleted · Undo" notice)
   | "edit.undo"
   // help

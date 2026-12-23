@@ -1,8 +1,8 @@
 import type { Page } from "playwright/test";
 
 /**
- * Opens /studio as a returning English user in Pro mode (the CLO workspace, not the guided steps): the `locale` cookie, the
- * stored step with `isGuided: false`, and the first-visit body dialog skipped if it shows.
+ * Opens /studio as a returning English user on the Style step (the studio has one mode since D-102; Pro mode's tools are under
+ * each step's "Advanced"): the `locale` cookie, the stored step, and the first-visit body dialog skipped if it shows.
  */
 export async function openProStudio(page: Page, baseURL: string) {
   const base = new URL(baseURL);
@@ -10,7 +10,7 @@ export async function openProStudio(page: Page, baseURL: string) {
   await page.addInitScript(() => {
     if (!sessionStorage.getItem("e2e.opened")) {
       localStorage.clear();
-      localStorage.setItem("uran.studio.step.v1", JSON.stringify({ step: "style", isGuided: false }));
+      localStorage.setItem("uran.studio.step.v1", JSON.stringify({ step: "style" }));
       sessionStorage.setItem("e2e.opened", "1");
     }
   });

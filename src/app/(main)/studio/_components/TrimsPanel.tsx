@@ -1,4 +1,4 @@
-import { Check, Ribbon } from "lucide-react";
+import { Check } from "lucide-react";
 import { useDictionary } from "@/lib/i18n/useDictionary";
 import type { GarmentSpec } from "@/types/pattern";
 import type { TrimSelection } from "@/types/studioTrims";
@@ -11,7 +11,7 @@ import ZipperControls from "./ZipperControls";
 
 const actionClass = "flex min-h-9 w-full items-center justify-center gap-2 rounded-md border border-line px-3 py-2 text-xs font-medium transition enabled:hover:border-accent enabled:hover:bg-accent/10 focus-visible:outline-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-45";
 
-/** Discoverable, working trims with the prerequisites next to each action. */
+/** Belts, ties and zips under the Style step's «Нарийвчилсан» (D-102), with the prerequisites next to each action. */
 export default function TrimsPanel({ onViewMode, spec, selection }: {
   onViewMode: (mode: ViewMode) => void;
   spec: GarmentSpec;
@@ -21,8 +21,7 @@ export default function TrimsPanel({ onViewMode, spec, selection }: {
   const actions = useTrimActions(onViewMode);
   return (
     <section aria-label={t.title} className="space-y-5 p-3">
-      <div><h2 className="flex items-center gap-2 text-base font-semibold"><Ribbon className="size-4 text-accent-strong" aria-hidden />{t.title}</h2>
-        <p className="mt-1 text-xs leading-relaxed text-ink-2">{t.intro}</p></div>
+      <p className="text-[12px] leading-snug text-ink-3">{t.intro}</p>
       {actions.added && <div role="status" className="space-y-2 rounded-lg border border-ok/30 bg-ok/10 p-3 text-xs">
         <p className="flex items-start gap-2"><Check className="mt-0.5 size-4 shrink-0 text-ok" aria-hidden />{t.added.replace("{name}", menus.commands[actions.added])}</p>
         <button type="button" onClick={actions.showGarment} className="font-semibold text-accent-strong underline underline-offset-2">{t.showGarment}</button>

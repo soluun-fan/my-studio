@@ -6,7 +6,7 @@ import { fabricNames } from "./fabricNames";
 
 export const studioText: Dictionary["studio"] = {
   construction: constructionText,
-  header: { back: "Нүүр", light: "Цайвар", dark: "Бараан", svg: "SVG татах (1:1)", view3d: "3D", viewPattern: "Эсгүүр", viewSplit: "Хоёулаа", showLibrary: "Сангийн самбар (зүүн)", showProperties: "Объект хөтөч ба шинж чанар (баруун)", split: "3D ба 2D цонхны хооронд хуваагч" },
+  header: { back: "Нүүр", light: "Цайвар", dark: "Бараан", svg: "SVG татах (1:1)", view3d: "3D", viewPattern: "Эсгүүр", viewSplit: "Хоёулаа", split: "3D ба 2D цонхны хооронд хуваагч" },
   a11y: { patternPieces: "Оёдлын эсгүүрийн хэсгүүд: урд, ар, ханцуй, зах", tabs: "Студийн самбарууд", loading: "Ачаалж байна", viewMode: "Харагдац", menu: "Цэс", dragHem: "Захыг дээш доош чирж өөрчилнө: {name}" },
   menus: {
     view: "Харах",
@@ -16,7 +16,6 @@ export const studioText: Dictionary["studio"] = {
     printPdf: "Хуудаслан PDF хэвлэх",
   },
   status: { pieces: "{count} хэсэг", capEase: "Ханцуйн толгойн чөлөө {ease} {unit}", capEaseWoven: "Ханцуйн толгойн чөлөө {ease} {unit} (нэхмэлд {min}–{max} {unit})", neckTooSmall: "Хүзүүний нүх {opening} {unit} < толгой {head} {unit}: товчтой энгэр эсвэл цахилгаан хэрэгтэй", neckFits: "Хүзүүний нүх {opening} {unit} ≥ толгой {head} {unit}", neckZipped: "Хүзүүний нүх {opening} {unit} < толгой {head} {unit}: ар талд цахилгаан нэмэв", bandShare: "Зах {length} {unit} = хүзүүний {share}%", seamsMatch: "Урд, арын оёдол тэнцүү", seamsDiffer: "Урд, арын оёдол {gap} {unit} зөрүүтэй", fabric: "Даавуу {length} {unit} × {width} {unit}", units: "см", inches: "инч" },
-  tabs: { customize: "Загвар", measure: "Хэмжээ", avatar: "Аватар", sewing: "Оёх" },
   customize: customizeText,
   material: {
     label: "Даавууны төрөл",

@@ -2,10 +2,10 @@ import { Box, Columns2, Shapes } from "lucide-react";
 import { useDictionary } from "@/lib/i18n/useDictionary";
 import type { ViewMode } from "@/types/garment3d";
 
-/** `hasSplit` false leaves out the side-by-side choice (the guided studio shows one window at a time). */
-type ViewModeToggleProps = { value: ViewMode; onChange: (mode: ViewMode) => void; hasSplit?: boolean };
+type ViewModeToggleProps = { value: ViewMode; onChange: (mode: ViewMode) => void };
 
-export default function ViewModeToggle({ value, onChange, hasSplit = true }: ViewModeToggleProps) {
+/** 3D, the pattern, or both side by side («Хоёулаа», from lg up: a phone shows one window at a time). */
+export default function ViewModeToggle({ value, onChange }: ViewModeToggleProps) {
   const studio = useDictionary().studio;
   const t = studio.header;
   const a11yLabel = studio.a11y.viewMode;
@@ -13,7 +13,7 @@ export default function ViewModeToggle({ value, onChange, hasSplit = true }: Vie
     { mode: "3d" as const, label: t.view3d, icon: Box },
     { mode: "pattern" as const, label: t.viewPattern, icon: Shapes },
     { mode: "split" as const, label: t.viewSplit, icon: Columns2 },
-  ].filter(({ mode }) => hasSplit || mode !== "split");
+  ];
 
   return (
     <div role="radiogroup" aria-label={a11yLabel} className="flex h-7 items-center rounded-md border border-line bg-surface p-0.5">

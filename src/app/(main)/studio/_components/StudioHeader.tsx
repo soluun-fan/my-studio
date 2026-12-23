@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { CircleHelp, Moon, PanelLeft, PanelRight, Sun } from "lucide-react";
+import { CircleHelp, Moon, Sun } from "lucide-react";
 import BrandLogo from "@/components/layout/BrandLogo";
 import AccountButton from "@/components/auth/AccountButton";
 import LanguageSwitch from "@/components/i18n/LanguageSwitch";
@@ -24,7 +24,6 @@ import SaveStatus from "./SaveStatus";
 import StudioMoreMenu from "./StudioMoreMenu";
 import UndoRedoButtons from "./UndoRedoButtons";
 import ViewModeToggle from "./ViewModeToggle";
-import GuideToggle from "./GuideToggle";
 import StepBar from "./StepBar";
 import type { StudioGuide } from "../_features/useStudioStep";
 
@@ -37,20 +36,19 @@ type StudioHeaderProps = {
   project: ReturnType<typeof useProjectFile>;
   /** A photo being opened (File's Open photo now sits on the Library's Projects tab): its notice shows here. */
   photo: ReturnType<typeof usePhotoImport>;
-  /** The window layout (A7): which windows show, the side panels. */
+  /** The window layout: 3D, the pattern or both side by side. */
   layout: StudioLayout;
   onToggleTheme: () => void;
   onDownloadSvg: () => void;
   /** Left out when the garment has no tiled print: the print item is hidden. */
   onPrint?: () => void;
-  /** Guided: the four steps replace the menus; pro mode: the full menu bar. */
+  /** The four steps, in the middle of the bar. */
   guide: StudioGuide;
 };
 
 /**
- * Tee studio top bar, without text menus (owner, 2026-12-18: File went to the Library's Projects tab, the tools to the
- * windows' toolbars, Settings to the right column): the 3D · Pattern · Both switch with the two side columns, then undo/redo,
- * save state, theme, the shortcut sheet (?), language and account. Every shortcut still works.
+ * Studio top bar, without text menus (D-102, one mode): the four steps in the middle, then undo/redo, save state, theme, the
+ * shortcut sheet (?), the 3D · Pattern · Both switch (Both from lg up; phones choose in ⋯), language and account. Every shortcut still works.
  */
 export default function StudioHeader(props: StudioHeaderProps) {
   const dictionary = useDictionary(), studio = dictionary.studio;
@@ -68,14 +66,6 @@ export default function StudioHeader(props: StudioHeaderProps) {
     </Link>
   );
 
-  const center = (
-    <span className="flex items-center gap-1 max-md:hidden">
-      <ToolButton label={t.showLibrary} variant="toggle" isActive={layout.showLibrary} onClick={layout.toggleLibrary}><PanelLeft className="size-4" aria-hidden /></ToolButton>
-      <ViewModeToggle value={layout.viewMode} onChange={layout.setViewMode} />
-      <ToolButton label={t.showProperties} variant="toggle" isActive={layout.showProperties} onClick={layout.toggleProperties}><PanelRight className="size-4" aria-hidden /></ToolButton>
-    </span>
-  );
-
   const right = (
     <>
       <ProjectNotice notice={props.project.notice} onDismiss={props.project.dismissNotice} />
@@ -90,8 +80,7 @@ export default function StudioHeader(props: StudioHeaderProps) {
       <span className="contents max-md:hidden">
         <ToolButton label={dictionary.menus.commands["help.shortcuts"]} onClick={() => setIsSheetOpen(true)}><CircleHelp className="size-4" aria-hidden /></ToolButton>
       </span>
-      {guide.isGuided && <span className="contents max-md:hidden"><ViewModeToggle value={layout.viewMode} onChange={layout.setViewMode} hasSplit={false} /></span>}
-      <GuideToggle guide={guide} />
+      <span className="contents max-md:hidden"><ViewModeToggle value={layout.viewMode} onChange={layout.setViewMode} /></span>
       <StudioMoreMenu viewMode={layout.viewMode} onViewMode={layout.setViewMode} isDark={props.isDark} onToggleTheme={props.onToggleTheme} onDownloadSvg={props.onDownloadSvg} onPrint={onPrint} />
       <LanguageSwitch locale={props.locale} />
       <AccountButton label={dictionary.account.signIn} className="flex h-7 items-center rounded-md border border-ink-2/60 px-2.5 text-[12px] font-semibold text-ink transition hover:border-ink hover:bg-surface-2" />
@@ -100,8 +89,8 @@ export default function StudioHeader(props: StudioHeaderProps) {
 
   return (
     <>
-      <MenuBar brand={brand} menus={[]} label={studio.a11y.menu} center={guide.isGuided ? <span className="contents max-md:hidden"><StepBar guide={guide} /></span> : center} right={right} />
-      {guide.isGuided && <div className="flex justify-center border-b border-line bg-app px-2 py-1.5 md:hidden"><StepBar guide={guide} /></div>}
+      <MenuBar brand={brand} menus={[]} label={studio.a11y.menu} center={<span className="contents max-md:hidden"><StepBar guide={guide} /></span>} right={right} />
+      <div className="flex justify-center border-b border-line bg-app px-2 py-1.5 md:hidden"><StepBar guide={guide} /></div>
       {isSheetOpen && <ShortcutSheet states={states} onClose={() => setIsSheetOpen(false)} />}
     </>
   );
