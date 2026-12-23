@@ -3,6 +3,9 @@ export const photoText = {
   tabs: { photo: "Photo", describe: "Describe" },
   drop: "Drop a photo or a screenshot here",
   dropHint: "or click to choose · JPG, PNG or WebP · you can also paste (Ctrl/Cmd + V)",
+  /** Phones: nothing to drag or paste with a keyboard. */
+  dropTouch: "Choose a photo or tap",
+  dropHintTouch: "JPG, PNG or WebP",
   remove: "Remove photo",
   previewAlt: "The T-shirt photo you added",
   describeLabel: "Describe the garment",

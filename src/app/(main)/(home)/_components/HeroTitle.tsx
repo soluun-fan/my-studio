@@ -8,7 +8,7 @@ export default function HeroTitle({ title, accent }: HeroTitleProps) {
   const lit = accent.split(" ");
   const word = (index: number) => ({ "--d": `${250 + index * 110}ms` }) as CSSProperties;
   return (
-    <h1 className="text-[clamp(34px,9.4vw,44px)] leading-[1.02] font-semibold tracking-[-0.045em] text-balance text-white md:text-[64px] lg:text-[clamp(64px,6vw,92px)] lg:leading-[0.96]">
+    <h1 className="text-[clamp(32px,9vw,42px)] leading-[1.02] font-semibold tracking-[-0.045em] text-balance text-white md:text-[60px] lg:text-[clamp(56px,4.8vw,80px)] lg:leading-[0.98]">
       <span className="block">
         {lead.map((part, index) => (
           <span key={`${part}-${index}`} className="hero-rise inline-block pr-[0.22em]" style={word(index)}>

@@ -1,27 +1,26 @@
 import Image from "next/image";
-import { DEFAULT_SPEC, STYLE_PRESETS } from "@/lib/constants";
+import { STYLE_PRESETS } from "@/lib/constants";
 import type { Dictionary } from "@/types/i18n";
 import HowStepText from "./HowStepText";
 import PatternThumbnail from "./PatternThumbnail";
-import PhotoPatternCard from "./PhotoPatternCard";
+import PhotoToPatternExample from "./PhotoToPatternExample";
 import PrimaryCta from "./PrimaryCta";
 import Reveal from "./Reveal";
 
 type HowItWorksProps = {
   text: Dictionary["home"]["how"];
   cta: string;
-  photoText: Dictionary["photo"];
-  presetText: Dictionary["studio"]["presets"];
   patternText: Dictionary["pattern"];
 };
 
 /**
- * Create → Fit → Generate on ivory paper. Each step shows the real thing: the working photo/description form, a tee
- * sewn in 3D, and the pattern actually drafted for the default measurements.
+ * Create → Fit → Generate on ivory paper, all three with the same garment as the hero, the oversized long-sleeve tee (first-visit
+ * review, 2026-12-23: a long-sleeved tee in step 02 beside a short-sleeved pattern in 03 broke "you cut what you see"): its photo beside the
+ * pattern drafted for it (the photo card itself is in the hero, never twice), the tee sewn in 3D, and that pattern, large.
  */
-export default function HowItWorks({ text, cta, photoText, presetText, patternText }: HowItWorksProps) {
+export default function HowItWorks({ text, cta, patternText }: HowItWorksProps) {
   const [create, fit, generate] = text.steps;
-  const examples = STYLE_PRESETS.map((preset) => ({ href: `/studio?model=${preset.slug}`, label: presetText[preset.slug].label }));
+  const example = STYLE_PRESETS.find(({ slug }) => slug === "oversized-long-sleeve") ?? STYLE_PRESETS[0];
 
   return (
     <section id="how" data-section="how" className="scroll-mt-16 bg-ivory text-ink-black">
@@ -37,8 +36,8 @@ export default function HowItWorks({ text, cta, photoText, presetText, patternTe
           <Reveal className="lg:col-span-5">
             <HowStepText step={create} />
           </Reveal>
-          <Reveal className="uran light landing-accent lg:col-span-7" delayMs={120}>
-            <PhotoPatternCard text={photoText} examples={examples} />
+          <Reveal className="lg:col-span-7" delayMs={120}>
+            <PhotoToPatternExample text={text.example} photo={`/models/${example.slug}.jpg`} spec={example.spec} labels={patternText} />
           </Reveal>
         </div>
 
@@ -52,8 +51,8 @@ export default function HowItWorks({ text, cta, photoText, presetText, patternTe
             </div>
           </Reveal>
           <Reveal delayMs={120}>
-            <div className="uran light flex aspect-[4/5] items-center justify-center bg-white p-8 outline outline-1 outline-offset-[10px] outline-ink-black/15 sm:p-12">
-              <PatternThumbnail spec={DEFAULT_SPEC} label={text.patternLabel} labels={patternText} />
+            <div className="uran light flex aspect-[4/5] items-center justify-center bg-white p-3 outline outline-1 outline-offset-[10px] outline-ink-black/15 sm:p-5">
+              <PatternThumbnail spec={example.spec} label={text.patternLabel} labels={patternText} />
             </div>
             <div className="mt-10">
               <HowStepText step={generate} />

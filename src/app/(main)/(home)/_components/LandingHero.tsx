@@ -4,21 +4,22 @@ import type { Dictionary } from "@/types/i18n";
 import HeroFigure from "./HeroFigure";
 import HeroPatternSheet from "./HeroPatternSheet";
 import HeroTitle from "./HeroTitle";
-import PrimaryCta from "./PrimaryCta";
+import PhotoPatternCard from "./PhotoPatternCard";
 
-type LandingHeroProps = { text: Dictionary["home"]["landing"]["hero"]; cta: string };
+type LandingHeroProps = { text: Dictionary["home"]["landing"]["hero"]; photoText: Dictionary["photo"]; examples: { href: string; label: string }[] };
 
 const at = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
 
 /**
- * The first screen, an atelier spec sheet: the garment sewn in our 3D studio stands whole on the right with its tailor's
- * notes drawing on, the headline rises word by word on the left, and the flat pattern it came from draws itself in a
- * glass card. Phones (below md): the figure across the top fading into black, shorter copy and a full-width call to
- * action, so everything fits the first screen. Every motion is CSS (`landing-hero.css`) and stills for reduced motion.
+ * The first screen is the way in: the headline, then the photo card (choose, drop or paste a tee photo; the page's one main
+ * call to action), the trust line and a small link to the 3D showcase. The garment sewn in our 3D studio stands on the right
+ * with its tailor's notes drawing on, and the flat pattern draws itself in a glass card. Phones (below md): headline, card,
+ * then the figure under them, so the photo field is on the first screen. Every motion is CSS (`landing-hero.css`) and stills
+ * for reduced motion.
  */
-export default function LandingHero({ text, cta }: LandingHeroProps) {
+export default function LandingHero({ text, photoText, examples }: LandingHeroProps) {
   return (
-    <section data-section="hero" className="relative isolate flex h-svh min-h-[640px] w-full items-end overflow-hidden bg-black lg:items-center max-md:h-auto max-md:min-h-svh">
+    <section data-section="hero" className="relative isolate flex min-h-svh w-full items-end overflow-hidden bg-black lg:items-center max-md:flex-col max-md:items-stretch">
       <p
         aria-hidden
         className="hero-fade pointer-events-none absolute inset-x-0 top-[9%] -z-30 text-center text-[23vw] leading-none font-bold tracking-[-0.07em] text-transparent select-none [-webkit-text-stroke:1px_rgba(247,245,240,0.09)] max-md:hidden"
@@ -31,10 +32,10 @@ export default function LandingHero({ text, cta }: LandingHeroProps) {
       <div aria-hidden className="absolute inset-x-0 bottom-0 -z-10 h-2/5 bg-gradient-to-t from-black via-black/60 to-transparent max-md:hidden" />
       <div aria-hidden className="hero-grain pointer-events-none absolute inset-0 -z-10" />
 
-      <div className="mx-auto w-full max-w-[1440px] px-5 pb-14 sm:px-8 sm:pb-16 lg:pt-14 lg:pb-0 max-md:pb-[max(24px,env(safe-area-inset-bottom))]">
-        <div className="max-w-[640px] lg:max-w-[min(640px,46vw)]">
+      <div className="mx-auto w-full max-w-[1440px] px-5 pt-28 pb-14 sm:px-8 sm:pb-16 lg:py-24 max-md:order-1 max-md:pt-[72px] max-md:pb-2">
+        <div className="max-w-[600px] lg:max-w-[min(560px,44vw)]">
           <p
-            className="hero-rise inline-flex items-center gap-2.5 rounded-full border border-white/12 bg-white/[0.04] px-3.5 py-1.5 text-[11.5px] font-medium tracking-[0.22em] text-taupe uppercase backdrop-blur-md max-md:px-3 max-md:tracking-[0.16em] max-md:whitespace-nowrap"
+            className="hero-rise max-md:hidden inline-flex items-center gap-2.5 rounded-full border border-white/12 bg-white/[0.04] px-3.5 py-1.5 text-[11.5px] font-medium tracking-[0.22em] text-taupe uppercase backdrop-blur-md max-md:px-3 max-md:tracking-[0.16em] max-md:whitespace-nowrap"
             style={at(80)}
           >
             <span className="relative flex size-1.5">
@@ -43,31 +44,30 @@ export default function LandingHero({ text, cta }: LandingHeroProps) {
             </span>
             {text.eyebrow}
           </p>
-          <div className="mt-5 max-md:mt-4">
+          <div className="mt-5 max-md:mt-0">
             <HeroTitle title={text.title} accent={text.titleAccent} />
           </div>
-          <p className="hero-rise mt-6 max-w-[34rem] text-[17px] leading-relaxed text-white/70 sm:text-[18.5px] max-md:mt-3 max-md:text-[15.5px] max-md:text-white/80" style={at(950)}>
+          <p className="hero-rise mt-5 max-w-[34rem] text-[17px] leading-relaxed text-white/70 sm:text-[18px] max-md:mt-2 max-md:text-[15px] max-md:leading-snug max-md:text-white/80" style={at(800)}>
             <span className="max-md:hidden">{text.lead}</span>
             <span className="md:hidden">{text.leadShort}</span>
           </p>
-          <div className="hero-rise mt-9 flex flex-wrap items-center gap-x-6 gap-y-3 max-md:mt-6" style={at(1150)}>
-            <PrimaryCta label={cta} place="hero" className="h-14 px-8 text-[15px] shadow-[0_18px_50px_-14px_rgba(247,245,240,0.45)] max-md:h-[52px] max-md:w-full" />
-            <a href="#showcase" className="group flex min-h-11 items-center gap-3 text-[14px] font-medium text-white/80 transition hover:text-white max-md:hidden">
-              <span className="flex size-10 items-center justify-center rounded-full border border-white/25 transition group-hover:border-white group-hover:bg-white/10">
-                <Play className="size-3.5 fill-current" aria-hidden />
-              </span>
-              {text.explore}
+          <div className="hero-rise mt-7 max-md:mt-4" style={at(950)}>
+            <PhotoPatternCard text={photoText} examples={examples} />
+          </div>
+          <div className="hero-rise mt-4 flex flex-wrap items-center justify-between gap-x-5 gap-y-2 max-md:mt-3" style={at(1100)}>
+            <ul className="flex flex-wrap gap-x-5 gap-y-1 text-[13.5px] text-white/75 max-md:gap-x-3 max-md:text-[13px]">
+              {text.trust.map((item) => (
+                <li key={item} className="flex items-center gap-1.5">
+                  <Check className="size-3.5 text-taupe" aria-hidden />
+                  {item}
+                </li>
+              ))}
+            </ul>
+            <a href="#showcase" className="group flex min-h-11 items-center gap-2 text-[13px] font-medium text-white/65 transition hover:text-white">
+              <Play className="size-3 fill-current" aria-hidden />
+              <span className="underline-offset-4 group-hover:underline">{text.explore}</span>
             </a>
           </div>
-          <ul className="hero-rise mt-7 flex flex-wrap gap-x-5 gap-y-1 text-[13.5px] text-white/75 max-md:mt-4 max-md:flex-nowrap max-md:justify-center max-md:gap-3 max-md:text-[13px] max-md:whitespace-nowrap" style={at(1300)}>
-            {text.trust.map((item, index) => (
-              <li key={item} className="flex items-center gap-1.5">
-                <Check className="size-3.5 text-taupe" aria-hidden />
-                <span className="max-md:hidden">{item}</span>
-                <span className="md:hidden">{text.trustShort[index]}</span>
-              </li>
-            ))}
-          </ul>
         </div>
       </div>
 

@@ -12,7 +12,7 @@ const TABS = [
 /** Segmented switch between an uploaded photo and a written tee description. */
 export default function PhotoTabs({ tab, onChange, text }: PhotoTabsProps) {
   return (
-    <div role="tablist" className="grid grid-cols-2 gap-1 border border-line bg-surface-2 p-1">
+    <div role="tablist" className="grid grid-cols-2 gap-1 rounded-lg border border-line bg-surface-2 p-1">
       {TABS.map(({ id, Icon }) => (
         <button
           key={id}
@@ -20,7 +20,7 @@ export default function PhotoTabs({ tab, onChange, text }: PhotoTabsProps) {
           role="tab"
           aria-selected={tab === id}
           onClick={() => onChange(id)}
-          className="flex h-10 items-center max-md:h-11 justify-center gap-2 text-[13.5px] font-medium text-ink-2 transition hover:text-ink aria-selected:bg-surface aria-selected:font-semibold aria-selected:text-ink aria-selected:shadow-sm"
+          className="flex h-10 items-center max-md:h-11 justify-center gap-2 rounded-md text-[13.5px] font-medium text-ink-2 transition hover:text-ink aria-selected:bg-surface aria-selected:font-semibold aria-selected:text-ink aria-selected:shadow-sm"
         >
           <Icon aria-hidden className="size-4 shrink-0" />
           <span className="truncate">{text[id]}</span>

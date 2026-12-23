@@ -3,14 +3,14 @@ import type { CSSProperties } from "react";
 
 type HeroPatternSheetProps = { title: string; caption: string };
 
-/** The flat pieces behind the 3D top, simplified: bodice front and back, a flared sleeve and the gathered strip, with grainlines. */
+/** The flat pieces behind the 3D tee, simplified: front and back (a deeper neck in front), the long sleeve and the neckband, with grainlines. */
 const PIECES = [
-  "M10 18 L46 14 Q52 30 50 44 L52 70 L12 72 Q8 44 10 18 Z",
-  "M60 14 L96 18 Q98 44 94 72 L58 70 L60 44 Q58 30 60 14 Z",
-  "M108 70 Q114 30 132 14 Q150 30 156 70 Q132 78 108 70 Z",
-  "M166 12 Q178 40 166 70 L188 72 Q200 40 188 10 Z",
+  "M8 16 L20 12 Q29 22 38 12 L50 16 L52 74 L6 74 Z",
+  "M60 16 L72 12 Q81 15 90 12 L102 16 L104 74 L58 74 Z",
+  "M112 22 Q133 6 154 22 L147 76 L119 76 Z",
+  "M164 38 H196 V48 H164 Z",
 ];
-const GRAINLINES = ["M31 26 V60", "M78 26 V60", "M132 28 V62", "M177 24 V60"];
+const GRAINLINES = ["M29 28 V64", "M81 26 V64", "M133 26 V68", "M169 43 H191"];
 
 /** A small glass card: the pattern sheet drawing itself, "Pattern ready · A4 · true scale". Pieces are a picture, not the real draft. */
 export default function HeroPatternSheet({ title, caption }: HeroPatternSheetProps) {
