@@ -1,6 +1,6 @@
 export const patternText = {
-  pieces: { front: "FRONT", back: "BACK", sleeve: "SLEEVE", neckband: "NECKBAND", skirtFront: "SKIRT FRONT", skirtBack: "SKIRT BACK", pantsFront: "TROUSER FRONT", pantsBack: "TROUSER BACK", waistband: "WAISTBAND", sash: "SASH", topBand: "TOP BAND", armholeBand: "ARMHOLE BAND", collar: "COLLAR", collarStand: "COLLAR STAND", placket: "PLACKET", pocket: "POCKET", cuff: "CUFF", hood: "HOOD", deelBody: "DEEL · ¼, CLOTH FOLDED IN FOUR", deelBack: "DEEL BACK", deelOuterFront: "OUTER FRONT", deelInnerFront: "INNER FRONT", deelSleeve: "SLEEVE", deelCollar: "STAND COLLAR", facing: "FACING", hemBand: "HEM BAND", deelCuff: "POINTED CUFF (ЦОМБОН)",
-    deelCollarEdging: "COLLAR EDGING (BIAS)", deelOpeningEdging: "OPENING EDGING (BIAS)", deelHemEdging: "HEM EDGING (BIAS)", deelSleeveEdging: "SLEEVE EDGING (BIAS)", deelOpeningFacing: "OPENING FACING", deelHemFacing: "HEM FACING · BACK, FRONT", deelInnerHemFacing: "INNER FRONT HEM FACING", deelSleeveFacing: "SLEEVE FACING", deelButtonStrip: "KNOT BUTTON STRIP (BIAS)", deelLoopStrip: "LOOP STRIP (BIAS)",
+  pieces: { front: "FRONT", back: "BACK", sleeve: "SLEEVE", neckband: "NECKBAND", skirtFront: "SKIRT FRONT", skirtBack: "SKIRT BACK", pantsFront: "TROUSER FRONT", pantsBack: "TROUSER BACK", waistband: "WAISTBAND", sash: "SASH", topBand: "TOP BAND", armholeBand: "ARMHOLE BAND", collar: "COLLAR", collarStand: "COLLAR STAND", placket: "PLACKET", pocket: "POCKET", cuff: "CUFF", hood: "HOOD", deelBody: "DEEL · ¼ CUT ON CLOTH FOLDED IN FOUR: BACK, FRONTS, SLEEVES", deelBack: "DEEL BACK", deelOuterFront: "OUTER FRONT", deelInnerFront: "INNER FRONT", deelSleeve: "SLEEVE", deelCollar: "STAND COLLAR", facing: "FACING", hemBand: "HEM BAND", deelCuff: "POINTED CUFF (ЦОМБОН)",
+    deelCollarEdging: "COLLAR EDGING (BIAS)", deelOpeningEdging: "OPENING EDGING (BIAS)", deelHemEdging: "HEM EDGING (BIAS)", deelSleeveEdging: "SLEEVE EDGING (BIAS)", deelOpeningFacing: "OPENING FACING", deelHemFacing: "HEM FACING · BACK, FRONT", deelInnerHemFacing: "INNER FRONT HEM FACING", deelInnerEnger: "INNER ЭНГЭР (UNDER THE LAP)", deelSleeveFacing: "SLEEVE FACING", deelButtonStrip: "KNOT BUTTON STRIP (BIAS)", deelLoopStrip: "LOOP STRIP (BIAS)",
     topSleeve: "TOP SLEEVE", underSleeve: "UNDER SLEEVE", underCollar: "UNDER COLLAR", topCollar: "TOP COLLAR", liningBack: "LINING · BACK", liningFront: "LINING · FRONT", liningTopSleeve: "LINING · TOP SLEEVE", liningUnderSleeve: "LINING · UNDER SLEEVE",
     ruffle: "RUFFLE", tier: "TIER", peplum: "PEPLUM", flounce: "FLOUNCE", capeCollar: "CAPE COLLAR", bellCuff: "BELL CUFF", band: "BAND", patch: "PATCH",
     frill: "FRILL", peterPanCollar: "PETER PAN COLLAR", sailorCollar: "SAILOR COLLAR", flutterSleeve: "FLUTTER SLEEVE", capSleeve: "CAP SLEEVE",
@@ -11,7 +11,7 @@ export const patternText = {
   placeOnFold: "PLACE ON FOLD",
   foldLine: "fold line",
   guideMarks: { button: "knot button / loop", place: "place here" },
-  marks: { enger: "opening (энгэр)", backNeck: "back neck: cut the back on this line" },
+  marks: { enger: "энгэр: cut the right front layer only on this line", backNeck: "back neck: cut the back on this line", collarJoin: "ends joined to here (knot)" },
   grainline: "GRAINLINE",
   units: { cm: "cm", in: "in" },
   dims: {

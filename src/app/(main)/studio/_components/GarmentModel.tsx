@@ -3,6 +3,7 @@ import type { PieceFlags } from "@/types/pieceFlags";
 import type { DrapedGarment } from "@/types/drape";
 import type { FabricLooks, FabricTextures } from "@/types/fabric";
 import type { FitMap, FitReading } from "@/types/garment3d";
+import { isShownSelected } from "@/lib/colourParts/isShownSelected";
 import { fabricLookOf } from "../_features/fabricLookOf";
 import { useGarmentParts } from "../_features/useGarmentParts";
 import GarmentPartMesh from "./GarmentPartMesh";
@@ -34,7 +35,7 @@ export default function GarmentModel({ garment, cloth, rib, pieceTextures, looks
     <group>
       {parts.filter((part) => !flags?.[part.pieceId]?.hidden).map((part) => (
         <group key={part.key}>
-          <GarmentPartMesh {...fabricLookOf(pieceTextures[part.pieceId] ?? (part.finish === "band" ? rib : cloth), looks)} part={part} fitMap={fitMap} isSelected={selectedPieces.includes(part.pieceId)} onPick={onPick} onRead={onRead} />
+          <GarmentPartMesh {...fabricLookOf(pieceTextures[part.pieceId] ?? (part.finish === "band" ? rib : cloth), looks)} part={part} fitMap={fitMap} isSelected={isShownSelected(part.pieceId, selectedPieces)} onPick={onPick} onRead={onRead} />
         </group>
       ))}
       {seamPick && <SeamThreads3D garment={garment} isExploded={false} picked={seamPick.picked} onPick={seamPick.onPick} flags={flags} />}
