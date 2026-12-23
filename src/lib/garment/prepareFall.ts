@@ -17,9 +17,9 @@ const POSING_SECONDS = 0.8;
 
 /**
  * A sewn garment ready to fall: its cloth, and what it meets at each moment. The arms (and a walking or leg-posed body's legs) move into
- * their pose inside it (`armsAt`); after that it meets the mannequin as it stands (`form`).
+ * their pose inside it (`armsAt`); after that it meets the mannequin as it stands (`form`). `wornAt`: sleeves worn underneath as the arms move (D-83).
  */
-export function prepareFall({ mannequin, field, trunk, stride, spread, pattern, design, cut, worn, arranged }: ReturnType<typeof layOutGarment>, loose: Float64Array, wearer: MannequinRequest, fabric: FabricId | FabricPreset | GarmentFabrics) {
+export function prepareFall({ mannequin, field, trunk, stride, spread, pattern, design, cut, worn, wornSkin, arranged }: ReturnType<typeof layOutGarment>, loose: Float64Array, wearer: MannequinRequest, fabric: FabricId | FabricPreset | GarmentFabrics) {
   const { main, pieces, contacts, trims } = garmentFabricsOf(fabric);
   // A piece switched off (D2, CLO's Deactivate) keeps its points but is not cloth while the garment drapes.
   const mesh = { ...clothOf(design, cut, loose, true, (piece) => contacts?.[piece.pieceId]?.state !== "off"), worn, ...pieceSlots(design, cut, main, pieces, contacts) };
@@ -47,5 +47,7 @@ export function prepareFall({ mannequin, field, trunk, stride, spread, pattern, 
     else if (isBareTorso) form.limbs = sleeveSupport(limbs, elapsed);
     return elapsed < POSING_SECONDS ? posing : form;
   };
-  return { mesh, state, form, formAt, armsAt };
+  // Sleeves worn underneath move with the arms into their pose (D-83): where they are at each moment, until posed.
+  const wornAt = wornSkin && ((elapsed: number) => (elapsed < POSING_SECONDS ? wornSkin(armsAt(elapsed)) : null));
+  return { mesh, state, form, formAt, armsAt, wornAt };
 }

@@ -15,9 +15,17 @@ import { requestWearer } from "./requestWearer";
 export function settleGarment(request: DrapeRequest, watch?: (positions: Float64Array, elapsed: number) => void, worn?: WornCloth, wearer: MannequinRequest = requestWearer(request)) {
   const { spec, fabric, tuning, pieceFabrics, pieceContacts, construction, trims } = request;
   const sewn = sewnGarmentOf(spec, wearer, construction, worn, watch);
-  const { mesh, state, form, formAt } = prepareFall(sewn, sewn.loose, wearer, { main: tunedFabric(fabric, tuning), pieces: pieceFabrics, contacts: pieceContacts, trims });
+  const { mesh, state, form, formAt, wornAt } = prepareFall(sewn, sewn.loose, wearer, { main: tunedFabric(fabric, tuning), pieces: pieceFabrics, contacts: pieceContacts, trims });
+  let isPosed = !wornAt;
   while (state.elapsed < DRAPE_SECONDS) {
     watch?.(state.positions, state.elapsed);
+    // Sleeves worn underneath follow the arms into their pose, then rest exactly as they were draped (D-83).
+    if (!isPosed && wornAt && sewn.worn) {
+      const worn = wornAt(state.elapsed) ?? sewn.worn.positions, at = state.contact.own * 3;
+      state.positions.set(worn, at);
+      state.previous.set(worn, at);
+      isPosed = worn === sewn.worn.positions;
+    }
     stepDrape(state, formAt(state.elapsed), DRAPE_SUBSTEP);
   }
   const { design, cut, arranged, mannequin, field } = sewn;

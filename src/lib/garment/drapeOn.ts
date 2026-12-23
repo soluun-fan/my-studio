@@ -6,6 +6,7 @@ import { contactPressure } from "@/lib/drape/contactPressure";
 import { grainStretch } from "@/lib/drape/grainStretch";
 import type { DrapedPart, DrapeRequest, WornCloth } from "@/types/drape";
 import type { MannequinRequest } from "@/types/mannequin";
+import { armParticles } from "./armParticles";
 import { drapedParts } from "./drapedParts";
 import { settleGarment } from "./settleGarment";
 import { qualitySpacing } from "./qualitySpacing";
@@ -16,7 +17,7 @@ import { sewnGarmentOf } from "./sewnGarmentOf";
 /** Sent to 0.01 mm: far finer than the eye, and a third of the size of full numbers. */
 const STEPS_PER_METRE = 1e5;
 const rounded = (values: number[]) => values.map((value) => Math.round(value * STEPS_PER_METRE) / STEPS_PER_METRE);
-/** The garment draped on its wearer over `worn` (cloth already on it): sewn, let fall on the coarse cloth, then cut finer and settled. */
+/** The garment draped on its wearer over `worn` (cloth already on it): sewn, let fall on the coarse cloth, then cut finer and settled. `onArm`: its sleeves' particles (D-83). */
 export function drapeOn(request: DrapeRequest, wearer: MannequinRequest, worn?: WornCloth, beat?: () => void) {
   const { design, positions: coarse } = settleGarment(request, beat, worn, wearer);
   const sewn = sewnGarmentOf(request.spec, wearer, request.construction, worn);
@@ -41,5 +42,5 @@ export function drapeOn(request: DrapeRequest, wearer: MannequinRequest, worn?: 
     stitches: part.stitches.map(rounded),
     patternLines: part.patternLines.map((line) => ({ ...line, points: rounded(line.points) })),
   }));
-  return { parts, state, threads: seamThreadPairs(sewn.design, cut) };
+  return { parts, state, threads: seamThreadPairs(sewn.design, cut), onArm: armParticles(design, cut, state.contact.own) };
 }
