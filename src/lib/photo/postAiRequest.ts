@@ -11,7 +11,8 @@ export async function postAiRequest<Data>(url: string, body: FormData | object, 
   const cancel = () => controller.abort(signal?.reason);
   if (signal?.aborted) cancel();
   else signal?.addEventListener("abort", cancel, { once: true });
-  const timeout = setTimeout(() => controller.abort(), 120_000);
+  // Past the slowest reading the server allows: 180 s with only the local model (`localRouteDeadlineMs`).
+  const timeout = setTimeout(() => controller.abort(), 190_000);
   try {
     const isForm = body instanceof FormData;
     const response = await fetch(url, {

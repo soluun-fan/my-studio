@@ -44,6 +44,8 @@ export function useLiveCloth(spec: GarmentSpec, fabric: FabricId, mannequin: Man
   const [run, setRun] = useState(0);
   const [link, setLink] = useState<LiveClothLink | null>(null);
   const [phase, setPhase] = useState<LivePhase | null>(null);
+  // The assembly step being sewn (from 0), for a garment sewn step by step.
+  const [stage, setStage] = useState<number | null>(null);
   // A server garment already there (draped ahead, or kept) wins over a preview not yet a garment: it would only flash the pieces
   // being sewn, white and skin-tight, for seconds (2026-12-21). Cloth already falling still hands back once it comes to rest.
   const isUnformed = phase === null || phase === "sewing";
@@ -55,7 +57,7 @@ export function useLiveCloth(spec: GarmentSpec, fabric: FabricId, mannequin: Man
   const isFresh = useRef(true);
   // The cloth on screen: through a pattern edit it stays there until the edited cloth is ready to take its place.
   const shown = useRef<LiveClothLink | null>(null);
-  const dropShown = () => { shown.current?.stop(); shown.current = null; setLink(null); setPhase(null); };
+  const dropShown = () => { shown.current?.stop(); shown.current = null; setLink(null); setPhase(null); setStage(null); };
 
   useEffect(() => {
     newest.current = { fabric, tuning, pieceFabrics, pieceContacts, trims };
@@ -68,7 +70,7 @@ export function useLiveCloth(spec: GarmentSpec, fabric: FabricId, mannequin: Man
     if (!isOn) {
       shown.current?.stop();
       shown.current = null;
-      const clear = setTimeout(() => { setLink(null); setPhase(null); });
+      const clear = setTimeout(() => { setLink(null); setPhase(null); setStage(null); });
       return () => clearTimeout(clear);
     }
     // Cloth cut at another quality (D1) has other points, and pieces put on other arrangement points (C6) must start there: neither is carried over.
@@ -93,6 +95,7 @@ export function useLiveCloth(spec: GarmentSpec, fabric: FabricId, mannequin: Man
           onReady: () => { if (!isPartBeingSewn(made)) show(made); },
           onPhase: (next) => { if (shown.current !== made && !isPartBeingSewn(made)) show(made); setPhase(next); if (next === "still") rest(false); },
           onFail: fail,
+          onStage: (next) => { if (shown.current === made || !shown.current) setStage(next); },
         });
         current = made;
       } catch {
@@ -115,5 +118,6 @@ export function useLiveCloth(spec: GarmentSpec, fabric: FabricId, mannequin: Man
   const start = () => { setHasFailed(false); isFresh.current = true; setIsManual(true); setRun((count) => count + 1); };
   const stop = () => { if (auto.isFinal && isOn) return setIsManual(false); dropShown(); setIsManual(false); setResting({ spec, mannequin, construction, byUser: true }); };
   // While the cloth is not on, nothing of it is drawn, whatever a late frame left behind.
-  return { isOn, isManual, link: isOn ? link : null, phase: isOn ? phase : null, hasFailed, start, stop };
+  const nextStage = () => shown.current?.nextStage();
+  return { isOn, isManual, link: isOn ? link : null, phase: isOn ? phase : null, stage: isOn ? stage : null, hasFailed, start, stop, nextStage };
 }

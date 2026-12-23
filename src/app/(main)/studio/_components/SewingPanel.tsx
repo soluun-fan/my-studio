@@ -17,7 +17,7 @@ export default function SewingPanel({ kind, steps, yardage }: SewingPanelProps) 
       <PanelSection title={t.fabricTitle}>
         <YardageCard
           yardage={yardage}
-          note={fillTemplate(kind === "skirt" || kind === "pants" ? t.yardageWaistband : t.yardage, { width: yardage.fabricWidthCm, fold: t.folds[yardage.layout].note, length: yardage.lengthCm.toFixed(0) })}
+          note={fillTemplate(kind === "skirt" || kind === "pants" ? t.yardageWaistband : kind === "vest" ? t.yardagePlain : t.yardage, { width: yardage.fabricWidthCm, fold: t.folds[yardage.layout].note, length: yardage.lengthCm.toFixed(0) })}
         />
         {yardage.printExtraCm && <p className="mt-2 text-[12px] text-ink-2" data-print-extra="true">{fillTemplate(prints.extraFabric, { length: yardage.printExtraCm.toFixed(0) })}</p>}
         {yardage.contrast && <ContrastClothList cloths={yardage.contrast} />}

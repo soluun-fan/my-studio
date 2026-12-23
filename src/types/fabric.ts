@@ -3,7 +3,7 @@ import type { Texture } from "three";
 export type FabricId =
   | "jersey" | "poplin" | "linen" | "denim" | "wool" | "silk" | "satin"
   | "ribKnit" | "interlock" | "fleece" | "mesh" | "chiffon" | "georgette" | "organza" | "tulle" | "charmeuse"
-  | "suiting" | "denimHeavy" | "corduroy" | "velvet" | "suede" | "fauxLeather";
+  | "suiting" | "denimHeavy" | "corduroy" | "velvet" | "suede" | "fauxLeather" | "brocade";
 
 /** How a cloth is made: knitted loops (stretch), woven yarns, an open net or lace, or a sheet that is neither (coated, bonded). */
 export type FabricConstruction = "knit" | "woven" | "net" | "nonwoven";
@@ -66,7 +66,9 @@ export type FabricPixels = Record<"color" | "height" | "roughness", Uint8Clamped
 export type FabricMipmaps = Record<keyof FabricPixels, Uint8ClampedArray<ArrayBuffer>[]>;
 
 /** A fabric's maps ready to render, and the weave, dye and fabric they show (null: no fabric of the library, the rib bands). */
-export type FabricTextures = Record<"color" | "height" | "roughness", Texture> & { weave: FabricWeave; hex: string; fabric: FabricId | null };
+export type FabricTextures = Record<"color" | "height" | "roughness", Texture> & { weave: FabricWeave; hex: string; fabric: FabricId | null;
+  /** A fabric woven from pictures (`IMAGE_FABRICS`): its normal and anisotropy maps (the height map is then unused) and its dye over the picture's ground. */
+  normal?: Texture; anisotropy?: Texture; tint?: readonly [number, number, number] };
 
 /**
  * How a garment read from a photo is made up: its fabric, and its colours where they could be seen (null: the fabric's own), and a

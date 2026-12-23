@@ -38,8 +38,13 @@ describe("tee pattern checks", () => {
     expect(patternChecks({ ...pattern, neckbandLength: 60, necklineLength: 62 }, "denim").isNeckOpeningOk).toBe(true);
   });
 
-  it("asks of a neck whether the head passes only when the garment goes on over it: not a jacket (D-60) or a deel", () => {
+  it("asks of a neck whether the head passes only when the garment goes on over it: not a jacket (D-60), a deel or a хантааз (D-99)", () => {
     const over = (kind: GarmentKind) => patternChecks(draftPattern(applyGarmentKind(DEFAULT_SPEC, kind)), "denim").goesOverHead;
-    expect((["tee", "dress", "jacket", "deel"] as const).map(over)).toEqual([true, true, false, false]);
+    expect((["tee", "dress", "jacket", "deel", "vest"] as const).map(over)).toEqual([true, true, false, false, false]);
+  });
+
+  it("passes a хантааз's neck, whose энгэр buttons open, in the brocade as in any woven (D-99)", () => {
+    const vest = patternChecks(draftPattern(applyGarmentKind(DEFAULT_SPEC, "vest")), "brocade");
+    expect(vest.isNeckOpeningOk).toBe(true);
   });
 });

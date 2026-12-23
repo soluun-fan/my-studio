@@ -7,6 +7,7 @@ import type { FabricDye, FabricId, FabricTextures } from "@/types/fabric";
 import type { ClothPieceId } from "@/types/freePiece";
 import type { PieceDye } from "@/types/prints";
 import { fabricTexture } from "./fabricTexture";
+import { imageFabricTextures } from "./imageFabricTextures";
 import { requestFabric } from "./requestFabric";
 
 type Cloth = { fabric: FabricId; dye: FabricDye };
@@ -34,12 +35,14 @@ export function usePieceTextures(pieceFabrics: PieceFabrics | undefined, garment
     let isCurrent = true;
     const unique = [...new Map(cloths.map(([, cloth]) => [keyOf(cloth), cloth])).values()];
     void Promise.all(unique.map(async (cloth) => {
-      const weave = FABRIC_PRESETS[cloth.fabric].weave, maps = await requestFabric(weave, cloth.dye);
+      const weave = FABRIC_PRESETS[cloth.fabric].weave, pictured = await imageFabricTextures(cloth.fabric, weave, cloth.dye).catch(() => null);
+      if (pictured) return [keyOf(cloth), pictured] as const;
+      const maps = await requestFabric(weave, cloth.dye);
       return [keyOf(cloth), { weave, hex: cloth.dye.hex, fabric: cloth.fabric, color: fabricTexture(maps.color, true), height: fabricTexture(maps.height, false), roughness: fabricTexture(maps.roughness, false) }] as const;
     })).then((sets) => { if (isCurrent) setDrawn({ byKey: Object.fromEntries(sets) }); });
     return () => { isCurrent = false; };
   }, [cloths]);
-  useEffect(() => () => Object.values(drawn.byKey).forEach((set) => { set?.color.dispose(); set?.height.dispose(); set?.roughness.dispose(); }), [drawn]);
+  useEffect(() => () => Object.values(drawn.byKey).forEach((set) => { if (set?.normal) return; set?.color.dispose(); set?.height.dispose(); set?.roughness.dispose(); }), [drawn]);
   const byPiece: Partial<Record<ClothPieceId, FabricTextures>> = {};
   for (const [piece, cloth] of cloths) {
     const set = drawn.byKey[keyOf(cloth)];

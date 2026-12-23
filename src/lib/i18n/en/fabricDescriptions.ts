@@ -14,6 +14,7 @@ export const fabricDescriptions = {
   organza: "Sheer and crisp: holds puffs and stands away in stiff folds.",
   tulle: "Fine net: very light, gathered into volume.",
   charmeuse: "Liquid silk with a glossy face and a matte back.",
+  brocade: "Jacquard silk with woven dragon medallions, a firm hand and a soft gleam (the хантааз cloth).",
   suiting: "Fine worsted wool: smooth, firm and clean in its folds.",
   denimHeavy: "Jeans-weight twill: stiff, heavy and slow to fold.",
   corduroy: "Cotton with soft raised ribs (wales) of cut pile.",

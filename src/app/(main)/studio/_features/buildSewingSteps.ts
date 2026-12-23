@@ -25,6 +25,7 @@ export function buildSewingSteps(spec: GarmentSpec, text: Dictionary["sewing"], 
   }
   // The deel's order is DT11 p.112's (D-94); its ornaments (D-73) come after it and its бүс (D-91) last of its own.
   if (kind === "deel") return withParts(deelSewingSteps(spec, text), {});
+  if (kind === "vest") return text.vestSteps.map(withSa);
   if (kind === "jacket") return (style.jacketCut === "blazer" ? text.blazerSteps : jacketSewingSteps(style, text)).map(withSa);
   // The waistband's own step is the third or fourth; the hem's the last.
   if (kind !== "tee") {

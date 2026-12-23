@@ -11,8 +11,9 @@ export const photoText = {
   reading: "Reading your garment…",
   opening: "Opening your pattern…",
   examples: "Try an example:",
-  notTee: "We couldn’t find a garment in this photo. Try a photo where one garment is clearly visible, or open the closest tee.",
+  notTee: "We couldn’t find a garment in this photo. Try a photo where one garment is clearly visible, or open the closest tee, or the vest if it is one.",
   openAnyway: "Open the closest tee",
+  openAsVest: "Open as a vest (khantaaz)",
   reference: {
     title: "Your photo",
     alt: "The photo the garment was read from",

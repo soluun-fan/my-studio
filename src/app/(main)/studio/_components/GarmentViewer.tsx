@@ -4,7 +4,7 @@ import type { ClothPieceId } from "@/types/freePiece"; import type { PieceFlags 
 import type { FabricDye, FabricId, FabricLooks } from "@/types/fabric";
 import { ContactShadows, OrbitControls } from "@react-three/drei";
 import { Canvas } from "@react-three/fiber";
-import { type ComponentRef, useContext, useMemo, useRef } from "react";
+import { type ComponentRef, Suspense, useContext, useMemo, useRef } from "react";
 import { NeutralToneMapping } from "three";
 import { FABRIC_PRESETS } from "@/lib/cloth/fabricPresets";
 import { VIEWER } from "@/lib/constants";
@@ -27,7 +27,8 @@ import { outfitColour } from "../_features/outfitColour";
 import { sceneWearer } from "../_features/sceneWearer";
 import { underLook } from "../_features/underLook";
 import ClayGarment from "./ClayGarment"; import StudioFloor from "./StudioFloor"; import ShapeLayer3D from "./ShapeLayer3D"; import { useShape } from "../_features/useShape"; import { useShownFlags } from "../_features/useShownFlags";
-import StudioLights from "./StudioLights";
+import StudioLights from "./StudioLights"; import VestTrims from "./VestTrims"; import LiveVestTrims from "./LiveVestTrims"; import LiveStageLines from "./LiveStageLines"; import { garmentKind } from "@/lib/pattern/garmentKind";
+import SewingCamera from "./SewingCamera"; import ButtonSparkles from "./ButtonSparkles"; import { usePrefersReducedMotion } from "../_features/usePrefersReducedMotion";
 import TapeTool from "./TapeTool"; import ArrangementPoints from "./ArrangementPoints"; import type { ArrangeTool } from "@/types/arrangement";
 
 type GarmentViewerProps = {
@@ -71,7 +72,7 @@ export default function GarmentViewer(props: GarmentViewerProps) {
   const plannedDyes = useContext(ClothLookContext)?.spec.prints?.pieces, partDyes = useMemo(() => partDyesOf(plannedDyes), [plannedDyes]);
   const pieceTextures = usePieceTextures(props.pieceFabrics, { material, dye }, props.pieceColours, partDyes);
   const shape = useShape(), pieceFlags = useShownFlags(props.pieceFlags, spec, Boolean(props.isShaping));
-  const controls = useRef<ComponentRef<typeof OrbitControls>>(null);
+  const controls = useRef<ComponentRef<typeof OrbitControls>>(null), isStill = usePrefersReducedMotion();
   const centerY = (frame.topY + frame.bottomY) / 2;
   // A body mid-stride keeps its hips where they were, so its feet are lifted, and a body of its own height stands where its feet
   // reach: the floor goes to them.
@@ -97,6 +98,9 @@ export default function GarmentViewer(props: GarmentViewerProps) {
             fitMap={props.fitMap} onRead={props.onRead} selectedPieces={props.selectedPieces} flags={pieceFlags} onPick={props.onPick} seamPick={props.seamPick} />
         </ClayGarment>
       )}
+      {!live && garment && garmentKind(scene.spec) === "vest" && <Suspense fallback={null}><VestTrims parts={garment.parts} spec={scene.spec} /></Suspense>}
+      {live && garmentKind(scene.spec) === "vest" && <Suspense fallback={null}><LiveVestTrims link={live} spec={scene.spec} /></Suspense>}
+      {live && <LiveStageLines link={live} />}
       {props.isShaping && body && <ShapeLayer3D spec={scene.spec} garment={garment} live={live} waistY={body.landmarks.waistY} />}
       <TapeTool tape={props.tape} />
       {props.arrange.isOn && body && <ArrangementPoints arrange={props.arrange} body={body} />}
@@ -118,6 +122,8 @@ export default function GarmentViewer(props: GarmentViewerProps) {
         maxPolarAngle={Math.PI / 2 + 0.05}
       />
       <CameraRig view={view} request={viewRequest} frame={frame} controls={controls} />
+      {live && <SewingCamera link={live} controls={controls} isStill={isStill} />}
+      {live && !isStill && <ButtonSparkles link={live} />}
     </Canvas>
   );
 }

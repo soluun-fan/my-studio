@@ -1,3 +1,4 @@
+import { lookForKind } from "@/lib/cloth/lookForKind";
 import { readingToLook } from "@/lib/cloth/readingToLook";
 import { DEFAULT_SPEC } from "@/lib/constants";
 import { currentPhotoRun } from "@/lib/journey/currentPhotoRun";
@@ -34,8 +35,11 @@ import { lowerOfReading } from "./lowerOfReading";
 import { withLowerHref } from "./withLowerHref";
 import { withLowerReview } from "./withLowerReview";
 
-/** The studio link a photo opens, and whether the photo shows a garment Uran drafts (else the link is the closest tee). */
-export type PhotoToStudio = { ok: true; href: string; isDrafted: boolean } | { ok: false; code: AiErrorCode | "cancelled" };
+/**
+ * The studio link a photo opens, and whether the photo shows a garment Uran drafts (else the link is the closest tee, and
+ * `vestHref` the same photo opened as a хантааз, offered in one click, D-98).
+ */
+export type PhotoToStudio = { ok: true; href: string; isDrafted: boolean; vestHref?: string } | { ok: false; code: AiErrorCode | "cancelled" };
 
 /**
  * A garment photo read for the studio (home card and the studio's Open photo, plan P3): the server's reader names the style,
@@ -85,7 +89,7 @@ async function readPicture(picture: Blob, signal: AbortSignal): Promise<PhotoToS
   const guides = found && scan && measures ? photoGuides(found, hemY, measures.sleeveAt) : null;
   if (signal.aborted) return { ok: false, code: "cancelled" };
   // The server read the photo twice: a choice the two readings disagree on is asked in the studio, not guessed (`splitReview`).
-  const read3d = readingToLook(reading, colours), placed = reading.placedMotif?.value ?? "none";
+  const read3d = lookForKind(kind, readingToLook(reading, colours)), placed = reading.placedMotif?.value ?? "none";
   // A tile of the printed cloth and a badge cut from the photo itself, and a placed ornament's colour (D-79); "photo" needs its tile.
   const cut = found ? await photoCrops(picture, found.pose, { placed, wantsTile: read3d.print !== "plain", hemY }) : { crops: {}, motifHex: null };
   // Decorations seen on it, cut from the photo and found on the body (D-82); the body is kept so one can be boxed by hand too.
@@ -94,7 +98,7 @@ async function readPicture(picture: Blob, signal: AbortSignal): Promise<PhotoToS
   keepStudioCrops(decorations.length ? { ...cut.crops, decorations } : cut.crops);
   const placedSpec = withPlacedMotif(spec, placed, cut.motifHex ?? read3d.printHex);
   const look = read3d.print === "photo" && !cut.crops.tile ? { ...read3d, print: "meander" as const } : read3d, other = second && { ...second, garment: reading.garment };
-  const split = other && { spec: withPhotoTrims(readingToSpec({ ...other, garment: kind }, DEFAULT_SPEC), other, scan || null), look: readingToLook(other, colours) };
+  const split = other && { spec: withPhotoTrims(readingToSpec({ ...other, garment: kind }, DEFAULT_SPEC), other, scan || null), look: lookForKind(kind, readingToLook(other, colours)) };
   // An edging the reader saw but whose colour the pixels could not find opens in the deel's own colour: it is asked about.
   const isTrimUnseen = reading.trimColour.value === "contrast" && !spec.prints?.pieces?.deelCollarEdging;
   const cuffDye = spec.prints?.pieces?.deelSleeveFacing ?? spec.prints?.pieces?.deelCuff, isCuffUnseen = reading.cuff.value === "contrast" && !cuffDye;
@@ -109,5 +113,7 @@ async function readPicture(picture: Blob, signal: AbortSignal): Promise<PhotoToS
   const details = kind === "deel" && cuffDye ? reading.details.filter((detail) => detail !== "cuffs") : reading.details;
   const href = withLowerHref(studioSpecHref(placedSpec, look, isKept, undraftedDetailsOf(kind, kind === "deel" && reading.deelSleeveEnd.value === "hoof_cuff" ? [...details, "cuffs"] : details, detailsOfParts(spec.addedParts)), measures), lower);
   // Only a photo of no garment, or one an older reader could not name, asks first: any clothing opens (D-93).
-  return { ok: true, href, isDrafted: type ? type !== "not_clothing" : read0.garment !== "other" };
+  if (type ? type !== "not_clothing" : read0.garment !== "other") return { ok: true, href, isDrafted: true };
+  // The same photo opened as a хантааз, offered in one click (D-98).
+  return { ok: true, href, isDrafted: false, vestHref: studioSpecHref(readingToSpec({ ...reading, garment: "vest" }, DEFAULT_SPEC), lookForKind("vest", look), isKept, []) };
 }

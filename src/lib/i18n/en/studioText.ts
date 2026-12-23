@@ -53,7 +53,7 @@ export const studioText = {
     fit: { slim: "Slim", regular: "Relaxed", oversized: "Oversized" },
     neck: { crew: "crew-neck", vneck: "V-neck", scoop: "scoop-neck", square: "square-neck", boat: "boat-neck", offShoulder: "off-shoulder" },
     garment: { short: "tee", long: "long-sleeve tee" },
-    kind: { dress: "dress", skirt: "skirt", pants: "trousers", deel: "deel", jacket: "jacket" },
+    kind: { dress: "dress", skirt: "skirt", pants: "trousers", deel: "deel", jacket: "jacket", vest: "vest" },
   },
   tags: { fit: "Fit", neckline: "Neckline", sleeve: "Sleeve", length: "Length", knit: "Knit jersey" },
   canvas: {
@@ -75,8 +75,9 @@ export const studioText = {
     hint: "Click a piece to select it. Drag the garment to shape it, beside it to rotate.",
     selected: "Selected:",
     wornUnder: "Underneath", wornNothing: "Nothing",
-    liveRefining: "Live preview. The finer drape replaces it when ready.", liveFree: "Free mode: draped in this browser. Fine drape asks the server for a finer one.", liveStarting: "Laying out the pieces…", liveSewing: "The threads are pulling the pieces together", liveHint: "Simulating. Drag to rotate.",
+    liveRefining: "Live preview. The finer drape replaces it when ready.", liveFree: "Free mode: draped in this browser. Fine drape asks the server for a finer one.", liveStarting: "Laying out the pieces…", liveSewing: "The threads are pulling the pieces together", liveStage: "{step}/{count} · {title}", liveHint: "Simulating. Drag to rotate.",
     liveFailed: "Could not simulate the cloth. Try again.",
+    readyModel: { show: "Ready-made model", back: "Back to the sewn garment", note: "A ready-made 3D model: not the simulation's result, not sewn from the pattern." },
     fitting: "Fitting the garment…", fittingFailed: "Could not fit the garment.", fittingTooLong: "This garment took too long to drape.", useFast: "Use Fast quality", deelCloths: "A deel drapes in 3D in cotton jersey, poplin, linen, denim, wool, silk or satin for now: pick one of those.", retry: "Try again",
     front: "Front", side: "Side", back: "Back", reset: "Reset view" },
   save: {

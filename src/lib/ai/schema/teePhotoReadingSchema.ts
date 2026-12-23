@@ -20,7 +20,7 @@ const NOT_SEEN = { value: "none", confidence: "low", source: "guessed" } as cons
  * photo's pixels instead (`photoColours`). The studio turns the named lengths into centimetres; the AI never returns measurements or geometry.
  */
 export const teePhotoReadingSchema = z.object({
-  garment: z.enum(["tee", "dress", "skirt", "pants", "deel", "jacket", "other"]),
+  garment: z.enum(["tee", "dress", "skirt", "pants", "deel", "jacket", "vest", "other"]),
   /** The garment in everyday words (D-93), made as the nearest drafted garment (`readingOfType`); asked with the extras (`EXTRA_READING_FIELDS`). Left out or unreadable: `garment` alone, as before. */
   garmentType: z.enum(GARMENT_TYPES).optional().catch(undefined),
   fit: readingField(z.enum(["slim", "regular", "oversized"])),

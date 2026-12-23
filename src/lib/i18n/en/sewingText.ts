@@ -1,6 +1,7 @@
 import { blazerStepsText } from "./blazerStepsText";
 import { deelStepsText } from "./deelStepsText";
 import { jacketStepsText } from "./jacketStepsText";
+import { vestStepsText } from "./vestStepsText";
 import { partText } from "./partText";
 import { kindStepsText } from "./kindStepsText";
 import { skirtShapeStepsText } from "./skirtShapeStepsText";
@@ -16,6 +17,8 @@ export const sewingText = {
     centreFolds: { note: "both selvedges folded to the centre", step: "Fold both selvedges to the centre" },
   },
   yardage: "{width} cm wide fabric, {fold}. About {length} cm incl. 10% for shrinkage. Add ~0.2 m rib for the neckband.",
+  /** Without the rib band note: a garment with no knit band (the хантааз). */
+  yardagePlain: "{width} cm wide fabric, {fold}. About {length} cm incl. 10% for shrinkage.",
   steps: {
     prepare: {
       title: "Prepare and cut",
@@ -130,6 +133,7 @@ export const sewingText = {
     hem: { title: "Hem the dress", detail: "Press up the 2.5 cm hem and twin-needle. Steam lightly so it does not ripple." },
   },
   jacketSteps: jacketStepsText,
+  vestSteps: vestStepsText,
   blazerSteps: blazerStepsText,
   deelSteps: deelStepsText,
   kindSteps: kindStepsText,

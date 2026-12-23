@@ -2,7 +2,7 @@ import type { ClothPieceId } from "./freePiece";
 import type { StyleOptions } from "./style";
 
 /** What the studio drafts. A spec without `kind` is a tee. */
-export type GarmentKind = "tee" | "dress" | "skirt" | "pants" | "deel" | "jacket";
+export type GarmentKind = "tee" | "dress" | "skirt" | "pants" | "deel" | "jacket" | "vest";
 export type { DressSkirt, DressSleeve, Fit, Neckline, SeamAllowance, SleeveStyle, StyleOptions } from "./style";
 export type MeasurementKey = "chest" | "waist" | "hip" | "length" | "sleeve"; export type Measurements = Record<MeasurementKey, number>;
 
@@ -57,7 +57,7 @@ export type PieceId =
   | "facing" | "hemBand" | "deelCuff"
   | "topSleeve" | "underSleeve" | "underCollar" | "topCollar" | "liningBack" | "liningFront" | "liningTopSleeve" | "liningUnderSleeve"
   | "deelCollarEdging" | "deelOpeningEdging" | "deelHemEdging" | "deelSleeveEdging" | "deelOpeningFacing" | "deelHemFacing" | "deelInnerHemFacing" | "deelSleeveFacing"
-  | "deelButtonStrip" | "deelLoopStrip" | "deelInnerEnger";
+  | "deelButtonStrip" | "deelLoopStrip" | "deelInnerEnger" | "vestOuterFront" | "vestInnerFront" | "vestBackNeckFacing" | "vestOuterFacing" | "vestInnerFacing" | "vestBackArmholeFacing" | "vestFrontArmholeFacing";
 
 export type PieceDraft = {
   id: ClothPieceId;

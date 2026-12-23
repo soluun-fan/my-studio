@@ -1,26 +1,29 @@
-import type { LiveCommand, LiveFabric, LiveFrame, LiveMessage, LivePart, LivePhase, LiveRequest, LiveThreads } from "@/types/live";
+import type { LiveCommand, LiveFabric, LiveFrame, LiveMessage, LivePart, LivePhase, LiveRequest, LiveStage, LiveThreads } from "@/types/live";
 
-/** `onRecut`: the pattern was cut again in place (`recut`), so the parts drawn have changed. */
-type Listener = { onReady: () => void; onPhase: (phase: LivePhase) => void; onFail: () => void; onRecut?: () => void };
+/** `onRecut`: the pattern was cut again in place (`recut`), so the parts drawn have changed. `onStage`: another assembly step began (null: none). */
+type Listener = { onReady: () => void; onPhase: (phase: LivePhase) => void; onFail: () => void; onRecut?: () => void; onStage?: (stage: number | null) => void };
 
 /** The page's end of the live cloth: talks to its worker and holds the newest frame for the 3D view to draw. React only hears of changes of phase. */
 export class LiveClothLink {
   parts: LivePart[] = [];
   threads: LiveThreads | null = null;
+  /** The garment's own assembly steps, when it has them (`design.sewing`). */
+  stages: LiveStage[] | undefined;
   frame: LiveFrame | null = null;
   /** The mannequin's points when its arms last moved. */
   body: Float32Array | null = null;
   private readonly worker = new Worker(new URL("./liveClothWorker.ts", import.meta.url), { type: "module" });
 
-  constructor(readonly request: LiveRequest, { onReady, onPhase, onFail, onRecut }: Listener) {
+  constructor(readonly request: LiveRequest, { onReady, onPhase, onFail, onRecut, onStage }: Listener) {
     this.worker.onmessage = ({ data }: MessageEvent<LiveMessage>) => {
       if (data.type === "failed") { onFail(); return; }
-      if (data.type === "ready") { this.parts = data.parts; this.threads = data.threads; if (this.frame) onRecut?.(); return; }
+      if (data.type === "ready") { this.parts = data.parts; this.threads = data.threads; this.stages = data.stages; if (this.frame) onRecut?.(); return; }
       const before = this.frame;
       this.frame = data;
       this.body = data.body ?? this.body;
       if (!before) onReady();
       if (before?.phase !== data.phase) onPhase(data.phase);
+      if (before?.stage?.index !== data.stage?.index) onStage?.(data.stage?.index ?? null);
     };
     this.worker.onerror = onFail;
     this.tell({ type: "start", request });
@@ -34,6 +37,8 @@ export class LiveClothLink {
   /** Lets go; `pin` leaves the cloth pinned there. */
   release(pin = false) { this.tell({ type: "release", pin }); }
   unpin() { this.tell({ type: "unpin" }); }
+  /** On to the next assembly step at once. */
+  nextStage() { this.tell({ type: "nextStage" }); }
   stop() { this.worker.terminate(); }
 
   private tell(command: LiveCommand) { this.worker.postMessage(command); }

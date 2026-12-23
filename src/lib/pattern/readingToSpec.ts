@@ -1,4 +1,5 @@
 import { DEEL_DEMO_INPUT } from "@/lib/deel/deelDemoInput";
+import { KIND_DEFAULT_LENGTH_CM } from "@/lib/constants";
 import { KIND_PHOTO_LENGTHS_CM } from "@/lib/pattern/kindPhotoLengths";
 import { TEE_PHOTO_LENGTHS_CM } from "@/lib/pattern/teePhotoLengths";
 import { jacketFromReading } from "@/lib/pattern/jacketFromReading";
@@ -78,7 +79,9 @@ export function readingToSpec(reading: TeePhotoReading, spec: GarmentSpec): Garm
   if (kind === "jacket") return jacketFromReading(reading, spec);
 
   if (kind !== "tee") {
-    const length = KIND_PHOTO_LENGTHS_CM[kind][reading.lengthClass.value];
+    // A хантааз on a hanger has no body to measure its length against: a guessed length keeps its usual one (D-98).
+    const isGuessedVest = kind === "vest" && reading.lengthClass.source === "guessed";
+    const length = isGuessedVest ? KIND_DEFAULT_LENGTH_CM.vest : KIND_PHOTO_LENGTHS_CM[kind][reading.lengthClass.value];
     return {
       kind,
       style: kind === "dress" ? { ...style, ...dressStyle(reading) } : kind === "pants" ? legStyle(style, reading) : kind === "skirt" ? skirtStyle(style, reading) : style,
