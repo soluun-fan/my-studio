@@ -20,6 +20,7 @@ const READ: TeePhotoReading = {
   clothDrape: seen("soft"), clothSheen: seen("matt"), clothStretch: seen("none"), clothSurface: seen("smooth"), print: seen("plain"),
   garmentBox: { left: 200, top: 100, right: 800, bottom: 800 }, details: [],
 };
+// The shirt and the trench coat open collarless (D-93): the jacket's shirt collar tangled at the neck in poplin (29) and in wool at 95 cm (43).
 const CASES: [GarmentType, FabricId, number?][] = [["shirt", "poplin"], ["cardigan", "jersey"], ["trench_coat", "wool", 95]];
 
 describe.each(CASES)("a photo of a %s, made in %s", (type, fabric, length) => {

@@ -22,6 +22,8 @@ export type GarmentTypeMake = {
   part?: "cape_collar";
   hasLegsUnder?: true;
   jacketCut?: "blazer";
+  /** Made without a collar whatever was read: the casual jacket's shirt collar does not drape clean yet (D-93 probe). */
+  isCollarless?: true;
   /** Details its draft makes though its garment alone does not (a blazer's lapels): never listed as left out. */
   drafts?: readonly UndraftedDetail[];
 };

@@ -16,8 +16,9 @@ export const GARMENT_TYPE_MAKES: Record<Exclude<GarmentType, "other_clothing" | 
   crop_top: { kind: "tee", bodyLength: "cropped" },
   tunic: { kind: "tee", bodyLength: "longline" },
   blouse: { kind: "tee" },
-  // A shirt buttons down its whole front: the casual jacket's front, with its shirt collar and buttons (D-60), in the cloth read.
-  shirt: { kind: "jacket", collar: "shirt", details: ["buttons"] },
+  // A shirt buttons down its whole front: the casual jacket's buttoned front (D-60), in the cloth read. Without its collar: the jacket's
+  // shirt collar tangles at the neck in shirting (29 crossings in poplin; D-93), so it is named on the card as not made.
+  shirt: { kind: "jacket", details: ["buttons"], isCollarless: true },
   hoodie: { kind: "tee", details: ["hood"] },
   zip_hoodie: { kind: "jacket", details: ["hood", "zip"] },
   sweatshirt: { kind: "tee", sleeve: "long" },
@@ -29,7 +30,7 @@ export const GARMENT_TYPE_MAKES: Record<Exclude<GarmentType, "other_clothing" | 
   // The blazer is drafted with its lapels (ALDM ch.7 ref. 8 gents collar and rever, D-68): not left out.
   blazer: { kind: "jacket", jacketCut: "blazer", details: ["buttons"], drafts: ["lapels"] },
   coat: { kind: "jacket", lengthClass: "long", details: ["coat_length"] },
-  trench_coat: { kind: "jacket", lengthClass: "long", collar: "shirt", details: ["coat_length", "buttons", "belt"] },
+  trench_coat: { kind: "jacket", lengthClass: "long", details: ["coat_length", "buttons", "belt"], isCollarless: true },
   // A cape or poncho's whole width is not drafted: the deepest cape collar a tee takes (`ADDED_PART_LIMITS.on.neckline`).
   poncho: { kind: "tee", part: "cape_collar" },
   cape: { kind: "tee", part: "cape_collar" },
