@@ -77,7 +77,7 @@ function draftedDesign(spec: GarmentSpec, pattern: DraftedPattern, mannequin: Ma
     case "skirt": return skirtDesign(spec, pattern, mannequin);
     case "pants": return pantsDesign(spec, pattern, mannequin);
     case "jacket": return jacketDesign(spec, pattern, mannequin);
-    case "vest": return vestDesign(pattern);
+    case "vest": return vestDesign(pattern, spec);
     default: return topDesign(spec, pattern, mannequin);
   }
 }

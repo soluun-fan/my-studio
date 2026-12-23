@@ -4,10 +4,9 @@ import { useGLTF } from "@react-three/drei";
 import { useMemo } from "react";
 import type { DrapedPart } from "@/types/drape";
 import type { GarmentSpec } from "@/types/pattern";
+import { VEST_MODEL_URL } from "../_features/vestModelUrl";
 import { vestTrimAnchors } from "../_features/vestTrimAnchors";
 import { vestTrimMeshes } from "../_features/vestTrimMeshes";
-
-const MODEL = "/models/khantaaz.glb";
 
 /**
  * The хантааз's fastenings on the draped garment (D-77), taken from the owner's model: the black knot button and its cords with
@@ -15,7 +14,7 @@ const MODEL = "/models/khantaaz.glb";
  * lies on the draped outer front; drawn only, never draped.
  */
 export default function VestTrims({ parts, spec }: { parts: DrapedPart[]; spec: GarmentSpec }) {
-  const { scene } = useGLTF(MODEL);
+  const { scene } = useGLTF(VEST_MODEL_URL);
   const groups = useMemo(() => vestTrimMeshes(scene), [scene]);
   const anchors = useMemo(() => vestTrimAnchors(parts, spec), [parts, spec]);
   if (!anchors) return null;
