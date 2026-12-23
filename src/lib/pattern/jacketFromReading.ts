@@ -19,7 +19,8 @@ function jacketCollarOf({ collar, details }: TeePhotoReading): Collar | undefine
  * its named length and sleeve. A coat opens as the closest of these; a photo read as a blazer (`garmentType`, D-93) as the blazer (D-68).
  */
 export function jacketFromReading(reading: TeePhotoReading, spec: GarmentSpec): GarmentSpec {
-  const { details, sleeve, lengthClass, fit } = reading, collar = jacketCollarOf(reading);
+  // A shirt or trench coat (D-93) opens collarless: the casual jacket's shirt collar does not drape clean in their cloths yet.
+  const { details, sleeve, lengthClass, fit } = reading, collar = garmentTypeMakeOf(reading.garmentType)?.isCollarless ? undefined : jacketCollarOf(reading);
   const { seamAllowance } = spec.style;
   const style: StyleOptions = {
     fit: fit.value, neckline: "crew", seamAllowance,

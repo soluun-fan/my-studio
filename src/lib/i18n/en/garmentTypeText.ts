@@ -16,11 +16,11 @@ export const garmentTypeText = {
   madeAs: {
     tshirt: "a T-shirt", long_sleeve_tee: "a T-shirt with long sleeves", polo: "a T-shirt with a polo collar",
     tank_top: "a T-shirt with short sleeves (no sleeveless top is drafted yet)", crop_top: "a cropped T-shirt", tunic: "a long T-shirt",
-    blouse: "a T-shirt in the blouse’s cloth", shirt: "a jacket with a shirt collar and buttons, in the shirt’s cloth", hoodie: "a T-shirt with a hood",
+    blouse: "a T-shirt in the blouse’s cloth", shirt: "a buttoned jacket in the shirt’s cloth, without its collar (the jacket’s shirt collar does not drape cleanly yet)", hoodie: "a T-shirt with a hood",
     zip_hoodie: "a jacket with a hood and a zip", sweatshirt: "a long-sleeved T-shirt in the sweatshirt’s cloth",
     sweater: "a long-sleeved T-shirt in the sweater’s cloth", cardigan: "a buttoned jacket in the cardigan’s cloth",
     vest: "a buttoned jacket with sleeves (no sleeveless jacket is drafted yet)", jacket: "the jacket", blazer: "the tailored blazer",
-    coat: "a long jacket", trench_coat: "a long jacket with a shirt collar", poncho: "a T-shirt with a cape collar", cape: "a T-shirt with a cape collar",
+    coat: "a long jacket", trench_coat: "a long buttoned jacket, without its collar (the jacket’s shirt collar does not drape cleanly yet)", poncho: "a T-shirt with a cape collar", cape: "a T-shirt with a cape collar",
     dress: "the dress", jumpsuit: "a T-shirt with trousers of the same cloth under it, not joined at the waist",
     overalls: "trousers, without the bib and straps", skirt: "the skirt", trousers: "trousers", jeans: "trousers in the jeans’ cloth",
     shorts: "short trousers", leggings: "slim tapered trousers", deel: "the deel", kimono: "a deel (a wrapped front, sleeves cut in one)",

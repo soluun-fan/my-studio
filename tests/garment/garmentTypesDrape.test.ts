@@ -20,20 +20,15 @@ const READ: TeePhotoReading = {
   clothDrape: seen("soft"), clothSheen: seen("matt"), clothStretch: seen("none"), clothSurface: seen("smooth"), print: seen("plain"),
   garmentBox: { left: 200, top: 100, right: 800, bottom: 800 }, details: [],
 };
-/**
- * `crosses`: a known defect, not of the mapping: the casual jacket's shirt collar (D-60) tangles its fall through its stand, the back and
- * the front at the neck in poplin (29), linen and denim without a pocket (2), wool at 65 cm (30) and 95 cm (43), clean only in denim with
- * a pocket (jacketDrape) and wool at 80 cm (probe, 2026-12-23). Any jacket photo with a collar, or the collar picked by hand, meets it.
- * Marked failing so the test turns red, to be flipped, once the collar drapes clean.
- */
-const CASES: [GarmentType, FabricId, number | undefined, boolean][] = [["shirt", "poplin", undefined, true], ["cardigan", "jersey", undefined, false], ["trench_coat", "wool", 95, true]];
+// The shirt and the trench coat open collarless (D-93): the jacket's shirt collar tangled at the neck in poplin (29) and in wool at 95 cm (43).
+const CASES: [GarmentType, FabricId, number?][] = [["shirt", "poplin"], ["cardigan", "jersey"], ["trench_coat", "wool", 95]];
 
-describe.each(CASES)("a photo of a %s, made in %s", (type, fabric, length, crosses) => {
+describe.each(CASES)("a photo of a %s, made in %s", (type, fabric, length) => {
   const read = readingToSpec(readingOfType({ ...READ, garmentType: type }), DEFAULT_SPEC);
   const spec = length ? { ...read, measurements: { ...read.measurements, length } } : read;
   const { positions, mesh } = settleGarment({ spec, fabric, mannequin: FORM });
 
-  (crosses ? it.fails : it)("settles with no cloth through cloth", () => {
+  it("settles with no cloth through cloth", () => {
     expect(spec.kind).toBe("jacket");
     expect(positions.every(Number.isFinite)).toBe(true);
     expect(garmentCrossings(positions, mesh.triangles)).toBe(0);
