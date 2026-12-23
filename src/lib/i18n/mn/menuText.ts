@@ -8,7 +8,6 @@ export const menuText: Dictionary["menus"] = {
   submenus: { quality: "Симуляцын чанар", belt: "Бүс" },
   commands: {
     "edit.undo": "Буцаах",
-    "panel.trims": "Бүс, уяа, цахилгаан",
     "tool.select": "Хэсэг сонгох", "tool.edit": "Эсгүүр засах (цэг)", "points.reset": "Зөөсөн цэгүүдийг буцаах", "pattern.drawnOnly": "Хоосноос эхлэх (зөвхөн зурсан эсгүүр)",
     "pattern.dimensions": "Хэмжээ харуулах", "pattern.zoomIn": "Томруулах", "pattern.zoomOut": "Жижигрүүлэх", "pattern.zoomFit": "Цонхонд багтаах",
     "tool.transform": "Эсгүүр хувиргах", "tool.curvePoint": "Муруйн цэг засах", "tool.addPoint": "Цэг нэмэх / шугам хуваах",

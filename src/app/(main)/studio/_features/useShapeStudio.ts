@@ -26,7 +26,7 @@ const sameShape = (a: GarmentSpec, b: GarmentSpec) => JSON.stringify([a.measurem
  * it. A drag only changes `draft`, which the 3D window previews; letting go puts it into the studio's own spec once, so one drag
  * is one undo step and one drape. Undoing a part away lets go of it.
  */
-export function useShapeStudio(spec: GarmentSpec, setSpec: Dispatch<SetStateAction<GarmentSpec>>, isGuided: boolean) {
+export function useShapeStudio(spec: GarmentSpec, setSpec: Dispatch<SetStateAction<GarmentSpec>>) {
   const [picked, select] = useState<ShapeTarget | null>(null);
   const [draft, setDraft] = useState<GarmentSpec | null>(null);
   const isThere = picked && (picked.kind === "part" ? spec.addedParts?.some(({ id }) => id === picked.id) : shapeRange(spec, picked, "long"));
@@ -34,7 +34,7 @@ export function useShapeStudio(spec: GarmentSpec, setSpec: Dispatch<SetStateActi
   useEscape(target !== null, () => select(null));
 
   return {
-    spec, target, draft, select, isGuided,
+    spec, target, draft, select,
     /** A drag in progress: the garment as it would be, shown but not yet draped. */
     preview: (key: ShapeKey, value: number) => { if (target) setDraft(withShape(spec, target, key, value)); },
     previewPart: (id: AddedPartId, change: PartChange) => setDraft(withPartChanged(spec, id, change)),

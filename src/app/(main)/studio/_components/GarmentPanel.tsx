@@ -17,7 +17,7 @@ import { useTapeMeasure } from "../_features/useTapeMeasure";
 import { useArrangement } from "../_features/useArrangement";
 import EaseWindow from "./EaseWindow";
 import FittingStatus from "./FittingStatus";
-import Garment3DToolbar from "./Garment3DToolbar";
+import LiveSewControls from "./LiveSewControls";
 import FitMapPicker from "./FitMapPicker";
 import ViewerLoading from "./ViewerLoading";
 import ViewerToolStrip from "./ViewerToolStrip"; import PieceMovePanel from "./PieceMovePanel"; import { usePieceMover } from "../_features/usePieceMover";
@@ -85,7 +85,6 @@ export default function GarmentPanel({ spec: design, dye, material, mannequin, s
 
   return (
     <section aria-label={t.studio.viewer.stageLabel} aria-busy={isFitting || (live.isOn && !live.isManual && !free.isFinal)} className="studio-stage flex min-h-[60vh] min-w-0 flex-1 flex-col max-md:min-h-0 lg:min-h-0">
-      <Garment3DToolbar isLive={free.isFinal ? live.isManual : live.isOn} isRunning={live.isManual} onSimulate={simulate} onStop={live.stop} onFine={free.isFinal ? free.askFine : undefined} tape={tape} onNextStep={stage ? () => { sound.skip(); live.nextStage(); } : undefined} sound={isVest ? soundSetting : undefined} />
       <div className="@container relative min-h-0 flex-1">
       <div className="absolute inset-0">
         <GarmentViewer pieceFlags={pieceFlags}
@@ -112,6 +111,7 @@ export default function GarmentPanel({ spec: design, dye, material, mannequin, s
       {underneath.isPicker && !live.isManual && <UnderGarmentPicker value={underneath.value} onChange={underneath.pick} />}
       {mover.isOn && <PieceMovePanel hasPiece={mover.hasPiece} isMoved={mover.isMoved} step={mover.step} onNudge={mover.nudge} onReset={mover.reset} />}
       <ShapeBar isSewing={isSewing} />
+      <LiveSewControls isRunning={live.isManual} onSimulate={simulate} onStop={live.stop} onFine={free.isFinal ? free.askFine : undefined} onNextStep={stage ? () => { sound.skip(); live.nextStage(); } : undefined} sound={isVest ? soundSetting : undefined} />
       <FitMapPicker map={fitMap} reading={reading} isLive={live.isOn} onChange={setFitMap} />
       <EaseWindow spec={spec} mannequin={mannequin} garment={garment} body={scene.body} />
       {isVest && <ReadyModelView />}

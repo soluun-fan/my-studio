@@ -5,7 +5,7 @@ import { fabricNames } from "./fabricNames";
 
 export const studioText = {
   construction: constructionText,
-  header: { back: "Home", light: "Light", dark: "Dark", svg: "Download SVG (1:1)", view3d: "3D", viewPattern: "Pattern", viewSplit: "Both", showLibrary: "Library panel (left)", showProperties: "Object Browser and Property Editor (right)", split: "Divider between the 3D and 2D windows" },
+  header: { back: "Home", light: "Light", dark: "Dark", svg: "Download SVG (1:1)", view3d: "3D", viewPattern: "Pattern", viewSplit: "Both", split: "Divider between the 3D and 2D windows" },
   a11y: { patternPieces: "Sewing pattern pieces: front, back, sleeve and neckband", tabs: "Studio panels", loading: "Loading", viewMode: "View", menu: "Menu", dragHem: "Drag the hem up or down to change: {name}" },
   menus: {
     view: "View",
@@ -15,7 +15,6 @@ export const studioText = {
     printPdf: "Print tiled PDF",
   },
   status: { pieces: "{count} pieces", capEase: "Sleeve cap ease {ease} {unit}", capEaseWoven: "Sleeve cap ease {ease} {unit} (woven needs {min}–{max} {unit})", neckTooSmall: "Neck opening {opening} {unit} < head {head} {unit}: needs a placket or zip", neckFits: "Neck opening {opening} {unit} ≥ head {head} {unit}", neckZipped: "Neck opening {opening} {unit} < head {head} {unit}: a back zip was added", bandShare: "Neckband {length} {unit} = {share}% of neckline", seamsMatch: "Front and back seams match", seamsDiffer: "Front and back seams differ by {gap} {unit}", fabric: "Fabric {length} {unit} × {width} {unit}", units: "cm", inches: "in" },
-  tabs: { customize: "Style", measure: "Size", avatar: "Avatar", sewing: "Sewing" },
   customize: customizeText,
   material: {
     label: "Material",

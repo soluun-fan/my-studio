@@ -1,23 +1,28 @@
-import { useId } from "react";
-import PanelSection from "@/components/workspace/PanelSection";
-import { FABRIC_PRESETS } from "@/lib/cloth/fabricPresets";
 import { useDictionary } from "@/lib/i18n/useDictionary";
-import type { FabricId } from "@/types/fabric";
+import type { FabricDye, FabricId } from "@/types/fabric";
+import AdvancedNote from "./AdvancedNote";
+import FabricLibrary from "./FabricLibrary";
+import PanelSection from "./PanelSection";
 
-type PieceFabricSectionProps = { label: string; material: FabricId; fabric?: FabricId; onFabric: (fabric: FabricId | null) => void };
+type PieceFabricSectionProps = {
+  /** The selected drafted piece's name, or null when none is selected. */
+  label: string | null;
+  material: FabricId; fabric?: FabricId; dye: FabricDye; onFabric: (fabric: FabricId | null) => void;
+};
 
-/** The selected pattern piece in the Property Editor: which fabric it is cut from, the garment's or one of its own. */
-export default function PieceFabricSection({ label, material, fabric, onFabric }: PieceFabricSectionProps) {
-  const t = useDictionary(), p = t.properties, names = t.studio.material.names;
-  const id = useId();
+/** A fabric for one piece (CLO's fabric per pattern piece), under the Fabric step's «Нарийвчилсан»: the garment's own, or another as a picture card. */
+export default function PieceFabricSection({ label, material, fabric, dye, onFabric }: PieceFabricSectionProps) {
+  const t = useDictionary(), m = t.steps.more, p = t.properties, names = t.studio.material.names;
+  const chip = (isActive: boolean) => `h-8 rounded border px-3 text-[12.5px] font-medium transition ${isActive ? "border-accent bg-accent-soft text-ink" : "border-line bg-surface-2 text-ink-2 hover:border-line-strong hover:text-ink"}`;
   return (
-    <PanelSection title={p.piece} meta={label} hint={p.pieceHint}>
-      <label htmlFor={id} className="mb-1 block text-[11px] text-ink-3">{p.pieceFabric}</label>
-      <select id={id} value={fabric ?? ""} onChange={(event) => onFabric((event.target.value || null) as FabricId | null)}
-        className="w-full rounded-md border border-line-strong bg-surface-2 px-3 py-2 text-[13px] text-ink outline-none focus-visible:ring-2 focus-visible:ring-accent">
-        <option value="">{p.garmentFabric.replace("{name}", names[material])}</option>
-        {(Object.keys(FABRIC_PRESETS) as FabricId[]).filter((other) => other !== material).map((other) => <option key={other} value={other}>{names[other]}</option>)}
-      </select>
+    <PanelSection title={m.pieceFabric}>
+      {!label ? <AdvancedNote>{m.pieceFabricHint}</AdvancedNote> : (
+        <>
+          <p className="text-[13px] text-ink-2">{p.piece}: <span className="font-semibold text-ink">{label}</span></p>
+          <button type="button" aria-pressed={!fabric} onClick={() => onFabric(null)} className={chip(!fabric)}>{p.garmentFabric.replace("{name}", names[material])}</button>
+          <FabricLibrary value={fabric ?? material} dye={dye} onChange={(next) => onFabric(next === material ? null : next)} hasNames />
+        </>
+      )}
     </PanelSection>
   );
 }

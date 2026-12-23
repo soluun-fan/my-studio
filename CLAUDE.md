@@ -24,8 +24,8 @@ without the owner's say; they are wanted, and moved to "Look and trims". Never r
 
 Test for anything new: *does it change, check or export the pattern a person will cut, or how the made garment looks?* If not, it is Cut. One control per
 job: a second control doing the same job is Cut, except a command offered both as a toolbar button and by its shortcut.
-The studio has no text menus (owner, 2026-12-18): every control sits in the left column, the 3D and 2D windows' toolbars
-or the right column. The cut on 2026-12-18 kept the engine code that only rendering or
+The studio has no text menus (owner, 2026-12-18) and one mode (D-102): every control sits in the step's one panel
+(its «Нарийвчилсан» for the rarer ones), on the 3D view («Амьдаар оёх») or on the pattern view («Эсгүүр засах»). The cut on 2026-12-18 kept the engine code that only rendering or
 saved projects still read (arm poses in the drape, colourway and fabric-look state in the project file, `lib/flatten`,
 the `construction` request field), so old projects still open.
 
@@ -55,10 +55,14 @@ The engine has automated tests in `tests/drape`, `tests/garment` and `tests/clot
 - **Pattern:** `src/lib/pattern/` drafts the flat pattern from `GarmentSpec`; `src/lib/dress/` remains the separate Aldrich engine.
   Outline corners dragged in 2D (Edit, Z) are `spec.pointMoves`, offsets applied after drafting (`editedPattern`), so 2D and 3D share them.
 - **Studio:** `StudioWorkspace` composes hooks under `studio/_features/`, the pattern canvas and garment viewer. UI is in `_components/`.
-  Left column tabs (owner, 2026-12-18): Library, Style, Size, Avatar, Sewing. No Describe tab (a `?prompt=` link still opens its
-  garment) and no garment picker on Style: the garment is chosen in the Library.
-  It opens guided (`useStudioStep`): four steps (Style, Size, Fabric, Print) in the header, one panel each (`StepPanel`),
-  no menus or window toolbars (`.guided`), except the хантааз's sewing tools: «Амьдаар оёх» with its sound (D-101). "Pro mode" (`GuideToggle`) gives the full CLO-style workspace; both share every hook.
+  One mode (D-102, owner 2026-12-23: the guided look, Pro mode's functions): four steps (Style, Size, Fabric, Print) in the
+  header (`useStudioStep`), one panel each (`StepPanel`, opened at its top on every step change), Back/Next at its foot; the one
+  pink button per screen is Next, or «Эсгүүр хэвлэх» on Print. Under each step a closed «Нарийвчилсан» (`StepAdvanced`) holds
+  what Pro's tabs and columns did: Style ▸ garments worn with it and belts/ties/zips (`StyleAdvanced`); Size ▸ tape, ease table,
+  inches, ready figures, avatar (`SizeAdvanced`); Fabric ▸ physics in plain words, a fabric per piece, free mode (`FabricAdvanced`);
+  Print ▸ pattern checks, marker, selected piece, pieces, seams, project file and recent projects (`PrintAdvanced`). «Хувцас солих»
+  shows garment cards in the panel (`GarmentPicker`). Top bar: 3D / Эсгүүр / Хоёулаа (Both from lg up). No Describe tab (a
+  `?prompt=` link still opens its garment). New controls go into a step or its «Нарийвчилсан», drawn in the steps' style.
 - **3D pipeline:** `designGarment` → `cutGarment` → `arrangePieces` → `sewOnMannequin` → `clothOf` → `settleGarment` → `refineDrape` (10 mm) → `drapedParts`.
   Tee, dress, skirt, trousers, casual jacket (D-60) and deel share the same solver (the deel only in `DEEL_DRAPE_FABRICS`). External seams weld; internal dart stitches retain the folded intake.
 - **Stage 3:** `construction.ts` describes internal darts, signed folds and band stays; unequal seams match arc fractions.
@@ -87,8 +91,8 @@ The engine has automated tests in `tests/drape`, `tests/garment` and `tests/clot
   a fresh visit's garments ahead of visitors (`warmDrapes` from `src/instrumentation.ts`). See `docs/handoff-3d.md`.
 - **Live cloth (Simulate button):** the same solver in a browser worker, coarser: `useLiveCloth` → `LiveClothLink` → `liveClothWorker` →
   `LiveCloth`. Server and browser share `layOutGarment`, `sewingSteps` and `prepareFall`: change those, never one side only. The
-  3D toolbar has only Simulate, the tape measure and the ease table (owner, 2026-12-18: no move/pin hand, tack, Display
-  or full-screen; saved tacks still drape). Stopping returns to the server's garment, which stays the one to judge.
+  3D view has only «Амьдаар оёх» (`LiveSewControls`, secondary; next step, sew again and sound while sewing; «Fine drape» in free
+  mode); tape and ease are under Size ▸ «Нарийвчилсан» (owner, 2026-12-18: no move/pin hand, tack, Display or full-screen; saved tacks still drape). Stopping returns to the server's garment, which stays the one to judge.
 - **Light:** `StudioLights` turns with the viewer; `DepthShading` adds shade in folds from depth, never on the cloth, and not on flat pieces or the map.
 - **Hanging length:** `drapeTethers` removes the solver's false stretch; without it cloth stands off the body instead of folding.
 - **Cloth on cloth:** `settleContact` (points on triangles, edges on edges, taking turns with the body) looks only at what `near` lists.
@@ -102,9 +106,9 @@ The engine has automated tests in `tests/drape`, `tests/garment` and `tests/clot
 - **Undo and project file** (CLO plan A1–A2): `useStudioHistory` keeps one undo history over `StudioSnapshot` (everything
   the user edits; one step per pointer press or key burst, `currentGesture`). New editable state goes into `StudioSnapshot`, its
   restore, and `projectFileSchema`/`projectFileOf`/`snapshotOfProject` (raise `PROJECT_FILE.version` if the file's shape changes).
-- **Commands and shortcuts** (A3): the top bar has no text menus (owner, 2026-12-18). File is on the Library's Projects
-  tab (`ProjectActions`), the tools on the windows' toolbars (`Garment3DToolbar`, `Pattern2DToolbar`), Settings at the foot
-  of the right column (`StudioSettingsSection`), the side columns and the shortcut sheet (?) in the top bar. `STUDIO_MENUS`
+- **Commands and shortcuts** (A3): the top bar has no text menus (owner, 2026-12-18). File is under Print ▸
+  «Нарийвчилсан» (`ProjectActions`), the 2D tools in «Эсгүүр засах» (`Pattern2DToolbar`, with grid and snap; a tool's single-key
+  shortcut opens it), inches under Size and free mode under Fabric, the shortcut sheet (?) in the top bar. `STUDIO_MENUS`
   stays as the command catalogue (ids in `types/studioCommands.ts`, labels in `menuText.ts`): it holds the shortcuts and the
   shortcut sheet. A window offers a command with `useRegisterCommands` (see `useGarmentCommands`, `usePatternCommands`,
   `useWorkspaceCommands`); a control can run one with `useCommandStore().run(id)`. Commands still to be built are in
@@ -125,16 +129,16 @@ The engine has automated tests in `tests/drape`, `tests/garment` and `tests/clot
   live in `src/lib/i18n/{mn,en}/`, typed by `Dictionary` in `src/types/i18n.ts`. Server components use
   `getLocale`/`getDictionary`; client components use `useDictionary` under `DictionaryProvider`. Add every new UI
   string to both languages. `constants.ts` holds numbers only, no labels.
-- **Property Editor** (right column, as CLO's Object Browser + Property Editor): the fabric's physical properties
+- **Fabric properties** (Fabric ▸ «Нарийвчилсан», D-102; CLO's Property Editor, in plain words): the fabric's physical properties
   (`FabricTuning` over its preset, `tunedFabric`, limits in `FABRIC_TUNING_RANGES`) go to the server drape (`DrapeRequest.tuning`,
   checked by `drapeRequestSchema`) and the live cloth alike. Edits belong to the preset they were made on (`useFabricTuning`).
   A piece can be cut from another fabric (`pieceFabrics`, CLO's fabric per pattern piece): `pieceFabricSlots` gives each particle
   a fabric (`DrapeMesh.fabrics`/`cloth`, read through `fabricAt`); with one fabric the solver is unchanged to the bit.
-  Not in the right column (owner, 2026-12-18): a fabric colour picker and a piece's simulation properties (shrinkage, pressure,
+  Not offered (owner, 2026-12-18): a fabric colour picker and a piece's simulation properties (shrinkage, pressure,
   elastic, glue, freeze/deactivate/solidify, layer). Those saved in a design or project still drape. Layers (owner, 2026-12-23,
-  D-83): the Object Browser's Garments list adds, orders, colours and takes off garments worn with the edited one; the 3D
+  D-83): Style ▸ «Нарийвчилсан» ▸ «Хамт өмсөх» adds, orders, colours and takes off garments worn with the edited one; the 3D
   Underneath picker puts trousers or a skirt into that same list; `?layers=jacket` opens a linked garment with layers.
-  The 3D and 2D windows have CLO-style toolbars (`Garment3DToolbar`, `Pattern2DToolbar`; Space simulates, `useShortcuts`).
+  Space simulates (`useShortcuts`).
 - **Theming**: one pro-CAD palette for every page: colour tokens are CSS variables on `.uran.light` (bright) /
   `.uran` alone (dark graphite, the default since 2026-12-14; the choice is kept in browser storage, `useTheme`) in `src/app/globals.css` (`--app`, `--surface`/`-2`/`-3`, `--ink`, logo-pink `--accent` (dark plum `--accent-ink` text on it, deeper rose `--accent-strong` for pink text),
   `--select`, `--ok`/`--warn`/`--bad`, `--piece-1..5`). Use them (e.g. `bg-accent`, `var(--ink)`) rather than raw
