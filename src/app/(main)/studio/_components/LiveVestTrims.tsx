@@ -13,7 +13,8 @@ import { vestTrimPoints } from "../_features/vestTrimPoints";
 
 /**
  * The хантааз's knot button, cords and side buttons on the live cloth (D-77), as on the finished drape: each follows its button
- * place on the outer front every frame, so they move with the garment while it is sewn and falls. Drawn only, never simulated.
+ * place on the outer front every frame, so they move with the garment while it is sewn and falls. Drawn only, never simulated. Sewn
+ * step by step, they go on at the last step (the buttons), not before.
  */
 export default function LiveVestTrims({ link, spec }: { link: LiveClothLink; spec: GarmentSpec }) {
   const { scene } = useGLTF(VEST_MODEL_URL);
@@ -22,7 +23,8 @@ export default function LiveVestTrims({ link, spec }: { link: LiveClothLink; spe
   const found = useRef<{ part: LivePart; points: number[] } | null>(null);
 
   useFrame(() => {
-    const outer = link.parts.find(({ pieceId }) => pieceId === "vestOuterFront"), positions = link.frame?.positions;
+    const outer = link.parts.find(({ pieceId }) => pieceId === "vestOuterFront"), stage = link.frame?.stage;
+    const positions = stage && link.stages && stage.index < link.stages.length - 1 ? undefined : link.frame?.positions;
     if (outer && found.current?.part !== outer) found.current = { part: outer, points: vestTrimPoints(outer.uv, spec) };
     groups.forEach(({ button }, k) => {
       const holder = holders.current[k];

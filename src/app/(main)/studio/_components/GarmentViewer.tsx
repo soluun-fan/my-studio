@@ -27,7 +27,7 @@ import { outfitColour } from "../_features/outfitColour";
 import { sceneWearer } from "../_features/sceneWearer";
 import { underLook } from "../_features/underLook";
 import ClayGarment from "./ClayGarment"; import StudioFloor from "./StudioFloor"; import ShapeLayer3D from "./ShapeLayer3D"; import { useShape } from "../_features/useShape"; import { useShownFlags } from "../_features/useShownFlags";
-import StudioLights from "./StudioLights"; import VestTrims from "./VestTrims"; import LiveVestTrims from "./LiveVestTrims"; import { garmentKind } from "@/lib/pattern/garmentKind";
+import StudioLights from "./StudioLights"; import VestTrims from "./VestTrims"; import LiveVestTrims from "./LiveVestTrims"; import LiveStageLines from "./LiveStageLines"; import { garmentKind } from "@/lib/pattern/garmentKind";
 import TapeTool from "./TapeTool"; import ArrangementPoints from "./ArrangementPoints"; import type { ArrangeTool } from "@/types/arrangement";
 
 type GarmentViewerProps = {
@@ -97,6 +97,7 @@ export default function GarmentViewer(props: GarmentViewerProps) {
       )}
       {!live && garment && garmentKind(scene.spec) === "vest" && <Suspense fallback={null}><VestTrims parts={garment.parts} spec={scene.spec} /></Suspense>}
       {live && garmentKind(scene.spec) === "vest" && <Suspense fallback={null}><LiveVestTrims link={live} spec={scene.spec} /></Suspense>}
+      {live && <LiveStageLines link={live} />}
       {props.isShaping && body && <ShapeLayer3D spec={scene.spec} garment={garment} live={live} waistY={body.landmarks.waistY} />}
       <TapeTool tape={props.tape} />
       {props.arrange.isOn && body && <ArrangementPoints arrange={props.arrange} body={body} />}

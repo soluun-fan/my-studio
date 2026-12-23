@@ -136,10 +136,10 @@ export const HEM_ROWS = [0.016, 0.022];
  */
 export const DRAPE_SUBSTEP = 1 / 720, DRAPE_SECONDS = 2;
 /** Part of every stored drape's key (server and browser): raise it whenever the drape code changes what a request drapes to. */
-export const DRAPE_CACHE_VERSION = 4;
+export const DRAPE_CACHE_VERSION = 5;
+export const LIVE_SEWING_SPEED = 0.45, VEST_STEP_SEWING = true; // «Амьдаар оёх»: sim s per real s; хантааз in 7 steps (false: all at once)
 /** First part of the drape, in which pieces are eased from their arrangement to pattern size ("sewing"); not shown. */
 export const DRAPE_SEWING_SECONDS = 0.4;
-
 /** Longest tee description a `/studio?prompt=` link may carry. */
 export const STUDIO_PROMPT_MAX_CHARS = 500;
 /** Garments the studio can draft, in the order of the picker. */

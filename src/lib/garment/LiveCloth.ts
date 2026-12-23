@@ -7,7 +7,7 @@ import { mannequinOfMesh } from "@/lib/mannequin/mannequinOfMesh";
 import type { DrapeMesh } from "@/types/drape";
 import type { ArmRig } from "@/types/garment3d";
 import type { GarmentFabrics } from "@/types/drape";
-import type { LiveFabric, LiveFrame, LivePart, LivePhase, LiveRequest, LiveThreads } from "@/types/live";
+import type { LiveFabric, LiveFrame, LivePart, LivePhase, LiveRequest, LiveStage, LiveThreads } from "@/types/live";
 import { bentBody } from "./bentBody";
 import { carryCloth } from "./carryCloth";
 import { cutLiveGarment } from "./cutLiveGarment";
@@ -34,7 +34,7 @@ const CARRIED_AT = 1;
  * An edited pattern starts from the cloth before the edit (`carried`, or `recut` in place) and settles to its new shape. */
 export class LiveCloth {
   static readonly substep = SUBSTEP;
-  parts!: LivePart[]; threads!: LiveThreads;
+  parts!: LivePart[]; threads!: LiveThreads; stages?: LiveStage[];
   phase: LivePhase = "sewing";
   private laid!: LiveCut["laid"]; private sewing!: LiveCut["sewing"]; private loose!: Float64Array;
   private readonly form: Parameters<typeof cutLiveGarment>[1];
@@ -105,6 +105,8 @@ export class LiveCloth {
   }
 
   clearPins(): void { this.pins?.clear(); this.wake(); }
+  /** On to the garment's next assembly step at once, while it is sewn. */
+  nextStage(): void { this.sewing.skip(); }
 
   /** The cloth as it is now; the mannequin's points too when its arms have moved since the last frame. */
   frame(): LiveFrame {
@@ -113,11 +115,10 @@ export class LiveCloth {
     const arms = this.fall?.armsAt(this.fall.state.elapsed) ?? spread;
     const body = arms !== this.shownArms ? bentBody(mannequin, arms) : null;
     this.shownArms = arms;
-    return { phase: this.phase, ...view, body, pins: this.pins?.positions() ?? new Float32Array(0) };
+    return { phase: this.phase, ...view, body, pins: this.pins?.positions() ?? new Float32Array(0), stage: this.fall ? undefined : this.sewing.stage };
   }
 
   private view() { return liveViewOf(this.laid.cut, this.fall, this.loose); }
-
   /** Cuts the request's pattern on the form; with cloth `carried` in, it falls from there (`elapsed` s into the fall), else it is sewn. */
   private cutOut(carried: LiveRequest["carried"], elapsed: number): void {
     Object.assign(this, cutLiveGarment(this.request, this.form));
@@ -136,7 +137,6 @@ export class LiveCloth {
   }
 
   private steadyBands(mesh: DrapeMesh): void { if (this.fall) this.fall.state.grip = elasticGrip(mesh, this.fall.state.grain, this.fall.state.inverseMass, SUBSTEP); }
-
   private letGo(): void { this.hand?.letGo(); this.hand = null; }
   private wake(): void { if (this.phase === "still") this.phase = "falling"; this.lookedAt = null; }
 

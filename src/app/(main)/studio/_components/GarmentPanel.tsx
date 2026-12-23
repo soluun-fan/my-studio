@@ -28,6 +28,7 @@ import ViewerNotices from "./ViewerNotices";
 import ShapeBar from "./ShapeBar";
 import { usePickToShape } from "../_features/usePickToShape";
 import { viewerHint } from "../_features/viewerHint";
+import { usePublishSewingStage } from "../_features/usePublishSewingStage";
 import { useClothSpec } from "../_features/useClothSpec";
 import { useWornOutfit } from "../_features/useWornOutfit";
 
@@ -78,11 +79,14 @@ export default function GarmentPanel({ spec: design, dye, material, mannequin, s
   });
   // The server is sewing the finer cloth: a minute in which the live cloth and the previews go on taking changes.
   const isSewing = isFitting && !live.isManual && picking.canShape;
-  const hint = viewerHint(t, { live, isFree: free.isFinal, isTaping: tape.isOn, isArranging: arrange.isOn, isSewing, isPicked: picking.isPicked, isTapToShape: picking.isTapToShape });
+  usePublishSewingStage(live.stage);
+  const stageTitle = live.stage !== null && live.link?.stages ? t.sewing.vestSteps[live.stage]?.title : undefined;
+  const stage = stageTitle ? { step: live.stage! + 1, count: live.link!.stages!.length, title: stageTitle } : undefined;
+  const hint = viewerHint(t, { live, stage, isFree: free.isFinal, isTaping: tape.isOn, isArranging: arrange.isOn, isSewing, isPicked: picking.isPicked, isTapToShape: picking.isTapToShape });
 
   return (
     <section aria-label={t.studio.viewer.stageLabel} aria-busy={isFitting || (live.isOn && !live.isManual && !free.isFinal)} className="studio-stage flex min-h-[60vh] min-w-0 flex-1 flex-col max-md:min-h-0 lg:min-h-0">
-      <Garment3DToolbar isLive={free.isFinal ? live.isManual : live.isOn} isRunning={live.isManual} onSimulate={simulate} onStop={live.stop} onFine={free.isFinal ? free.askFine : undefined} tape={tape} />
+      <Garment3DToolbar isLive={free.isFinal ? live.isManual : live.isOn} isRunning={live.isManual} onSimulate={simulate} onStop={live.stop} onFine={free.isFinal ? free.askFine : undefined} tape={tape} onNextStep={stage ? live.nextStage : undefined} />
       <div className="@container relative min-h-0 flex-1">
       <div className="absolute inset-0">
         <GarmentViewer pieceFlags={pieceFlags}

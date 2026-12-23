@@ -1,4 +1,4 @@
-import { VIEWER } from "@/lib/constants";
+import { VEST_STEP_SEWING, VIEWER } from "@/lib/constants";
 import { LAYER_GAP } from "./layerGap";
 import type { GarmentDesign, GarmentPiece, GarmentSeam } from "@/types/garment";
 import type { DraftedPattern, GarmentSpec, PatternPiece, PieceId } from "@/types/pattern";
@@ -6,6 +6,7 @@ import { flatLines } from "./flatLines";
 import { patternPieceOf } from "./patternPieceOf";
 import { pieceEdges } from "./pieceEdges";
 import { taggedEdgeNames } from "./taggedEdgeNames";
+import { vestSewingStages } from "./vestSewingStages";
 import { vestSideTacks } from "./vestSideTacks";
 
 /** Front edges drawn against the way the back's matching edge runs (the inner front and the flap's side are walked upwards). */
@@ -52,5 +53,5 @@ export function vestDesign(pattern: DraftedPattern, spec: GarmentSpec): GarmentD
     ...tacks.map(({ name }) => seam([O, `mark:${name}`], [I, `mark:${name}`])),
   ];
   const underarm = piece("back").dimensions.find(({ kind }) => kind === "quarterChest")!.from.y / 100;
-  return { pieces: [back, outer, inner], seams, underarmY: VIEWER.neckY - underarm };
+  return { pieces: [back, outer, inner], seams, underarmY: VIEWER.neckY - underarm, ...(VEST_STEP_SEWING ? { sewing: vestSewingStages() } : {}) };
 }

@@ -10,6 +10,7 @@ export const toolbarText: Dictionary["toolbar"] = {
   stop: "Зогсоох",
   fineDrape: "Нарийн унжуулалт", fineDrapeHint: "Энэ хувцсыг сервер дээр илүү нарийн унжуулах",
   sewAgain: "Дахин оёх",
+  nextStep: "Дараагийн алхам",
   select: "Хэсэг сонгох",
   edit: "Эсгүүр засах: цэгийг чирж хэлбэрийг, захыг чирж уртыг өөрчилнө",
   dimensions: "Хэмжээсүүд",

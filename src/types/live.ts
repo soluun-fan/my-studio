@@ -28,7 +28,13 @@ export type LivePhase = "sewing" | "falling" | "still";
 
 /** A moment of live cloth: every piece's points (x, y, z), how tight the cloth is there (0 … 1), and the mannequin's points when its arms have moved. */
 /** `pins`: where each pin is (x y z per pin, world m). */
-export type LiveFrame = { phase: LivePhase; positions: Float32Array; tightness: Float32Array; body: Float32Array | null; pins: Float32Array };
+export type LiveFrame = { phase: LivePhase; positions: Float32Array; tightness: Float32Array; body: Float32Array | null; pins: Float32Array; /** While a garment with its own assembly steps is sewn. */ stage?: LiveStageAt };
+
+/** Which assembly step is being sewn (from 0), and how far along it is (0 … 1). */
+export type LiveStageAt = { index: number; share: number };
+
+/** An assembly step as the page draws it: the edges it sews along, each as streamed point indices in sewing order. */
+export type LiveStage = { lines: number[][] };
 
 /** What the page tells the cloth. Points are indices into a frame's points; places are world metres. */
 export type LiveCommand =
@@ -39,7 +45,9 @@ export type LiveCommand =
   | { type: "grab"; point: number }
   | { type: "drag"; to: [number, number, number] }
   | { type: "release"; pin?: boolean }
-  | { type: "unpin" };
+  | { type: "unpin" }
+  /** On to the next assembly step at once. */
+  | { type: "nextStage" };
 
 /** What the cloth tells the page. */
-export type LiveMessage = { type: "ready"; parts: LivePart[]; threads: LiveThreads } | ({ type: "frame" } & LiveFrame) | { type: "failed" };
+export type LiveMessage = { type: "ready"; parts: LivePart[]; threads: LiveThreads; stages?: LiveStage[] } | ({ type: "frame" } & LiveFrame) | { type: "failed" };
