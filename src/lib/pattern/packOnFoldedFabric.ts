@@ -1,10 +1,15 @@
 import { FABRIC_WIDTH_CM } from "@/lib/constants";
 import type { PatternPiece } from "@/types/pattern";
 
+type Size = { width: number; height: number };
+type Row = Size & { room: number };
+
 /**
- * Fabric length (cm, before shrinkage) to cut a garment with no sleeve: the fabric is folded lengthwise; pieces cut on
- * the fold stack one after another along it, and the other pieces fill the strip beside them in rows (a piece wider
- * than that strip turns 90° if it can).
+ * Fabric length (cm, before shrinkage) to cut a garment with no sleeve: the fabric is folded lengthwise; pieces cut on the fold
+ * stack one after another along it, and the other pieces go in rows in the strip beside them, then, past the fold pieces, in rows
+ * across the whole folded width. Tallest first, each into the first row it fits (2026-12-23: only the newest row was tried, so the
+ * хантааз's inner front facing took a 60 cm row of its own and its 58 cm vest asked for 3.0 m). A piece wider than its strip turns 90°
+ * if it can.
  */
 export function packOnFoldedFabric(pieces: PatternPiece[]): number {
   const foldedWidth = FABRIC_WIDTH_CM / 2;
@@ -12,24 +17,23 @@ export function packOnFoldedFabric(pieces: PatternPiece[]): number {
   const folded = sizes.filter((size) => size.fold);
   const foldedHeight = folded.reduce((sum, size) => sum + size.height, 0);
   const strip = foldedWidth - Math.max(0, ...folded.map((size) => size.width));
+  const beside: Row[] = [], below: Row[] = [];
+  const turned = (size: Size, room: number): Size => (size.width > room && size.height <= room ? { width: size.height, height: size.width } : size);
+  const heightOf = (rows: Row[]) => rows.reduce((sum, row) => sum + row.height, 0);
 
-  const others = sizes
-    .filter((size) => !size.fold)
-    .map((size) => (size.width > strip && size.height <= strip ? { ...size, width: size.height, height: size.width } : size))
-    .sort((a, b) => b.height - a.height);
-
-  let stripHeight = 0;
-  let rowWidth = 0;
-  let rowHeight = 0;
-  for (const size of others) {
-    if (rowWidth > 0 && rowWidth + size.width > strip) {
-      stripHeight += rowHeight;
-      rowWidth = 0;
-      rowHeight = 0;
+  for (const size of sizes.filter((other) => !other.fold).sort((a, b) => b.height - a.height)) {
+    const besideSize = turned(size, strip), belowSize = turned(size, foldedWidth);
+    const open = beside.find((row) => row.room >= besideSize.width) ?? below.find((row) => row.room >= belowSize.width);
+    if (open) {
+      const placed = beside.includes(open) ? besideSize : belowSize;
+      open.room -= placed.width;
+      open.height = Math.max(open.height, placed.height);
+      continue;
     }
-    rowWidth += size.width;
-    rowHeight = Math.max(rowHeight, size.height);
+    // A new row beside the fold pieces while they still run alongside and it fits there; else across the whole width below them.
+    if (besideSize.width <= strip && heightOf(beside) < foldedHeight) beside.push({ ...besideSize, room: strip - besideSize.width });
+    else if (foldedHeight === 0 || besideSize.width <= strip && belowSize.width > foldedWidth) beside.push({ ...besideSize, room: strip - besideSize.width });
+    else below.push({ ...belowSize, room: foldedWidth - belowSize.width });
   }
-  stripHeight += rowHeight;
-  return Math.max(foldedHeight, stripHeight);
+  return Math.max(foldedHeight, heightOf(beside)) + heightOf(below);
 }

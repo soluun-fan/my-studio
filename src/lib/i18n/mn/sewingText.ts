@@ -15,6 +15,8 @@ export const sewingText: Dictionary["sewing"] = {
     centreFolds: { note: "хоёр захыг нь голд нь нийлүүлж нугалсан", step: "Хоёр захыг нь голд нь нийлүүлж нугална" },
   },
   yardage: "{width} см өргөн даавуу, {fold}. Агшилтын 10%-тай нийт {length} см орчим. Захны туузанд ~0.2 м судалтай сүлжмэл нэмнэ.",
+  /** Without the rib band note: a garment with no knit band (the хантааз). */
+  yardagePlain: "{width} см өргөн даавуу, {fold}. Агшилтын 10%-тай нийт {length} см орчим.",
   steps: {
     prepare: {
       title: "Бэлтгэж, зүсэх",

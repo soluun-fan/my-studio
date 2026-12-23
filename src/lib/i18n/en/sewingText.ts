@@ -14,6 +14,8 @@ export const sewingText = {
     centreFolds: { note: "both selvedges folded to the centre", step: "Fold both selvedges to the centre" },
   },
   yardage: "{width} cm wide fabric, {fold}. About {length} cm incl. 10% for shrinkage. Add ~0.2 m rib for the neckband.",
+  /** Without the rib band note: a garment with no knit band (the хантааз). */
+  yardagePlain: "{width} cm wide fabric, {fold}. About {length} cm incl. 10% for shrinkage.",
   steps: {
     prepare: {
       title: "Prepare and cut",

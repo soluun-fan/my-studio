@@ -1,3 +1,4 @@
+import { labelLines } from "@/lib/pattern/labelLines";
 import { cutLabelOf } from "@/lib/pattern/cutLabelOf";
 import { pieceLabel } from "@/lib/pattern/pieceLabel";
 import { fillTemplate } from "@/lib/i18n/fillTemplate";
@@ -8,6 +9,9 @@ import FoldMarker from "./FoldMarker";
 import GrainlineArrow from "./GrainlineArrow";
 import NotchMark from "./NotchMark";
 import PieceGuides from "./PieceGuides";
+
+/** Between the lines of a piece's name (cm). */
+const NAME_LINE_CM = 2.2;
 
 type PatternPieceSvgProps = {
   piece: PatternPiece;
@@ -25,6 +29,8 @@ const steady = (cm: number) => Math.round(cm * 1e4) / 1e4;
 
 export default function PatternPieceSvg({ piece, showDimensions, labels, isSelected = false, onSelect, underlay }: PatternPieceSvgProps) {
   const { origin, bounds, labelAt } = piece;
+  // A narrow piece's name goes on more lines, so it stays on the piece and clear of the next one.
+  const nameLines = labelLines(pieceLabel(piece, labels.pieces), (bounds.maxX - bounds.minX) * 0.92, 2), below = (nameLines.length - 1) * NAME_LINE_CM;
   const pieceHeight = bounds.maxY - bounds.minY;
   const interactive = onSelect
     ? {
@@ -60,12 +66,12 @@ export default function PatternPieceSvg({ piece, showDimensions, labels, isSelec
 
       <g fill="currentColor" textAnchor="middle">
         <text x={labelAt.x} y={labelAt.y} fontSize={2} fontWeight={700} letterSpacing={0.08}>
-          {pieceLabel(piece, labels.pieces)}
+          {nameLines.map((line, k) => <tspan key={k} x={labelAt.x} dy={k === 0 ? 0 : NAME_LINE_CM}>{line}</tspan>)}
         </text>
-        <text x={labelAt.x} y={labelAt.y + 1.5} fontSize={0.95} fontWeight={600}>
+        <text x={labelAt.x} y={labelAt.y + below + 1.5} fontSize={0.95} fontWeight={600}>
           {cutLabelOf(piece, labels.cut)}
         </text>
-        <text x={labelAt.x} y={labelAt.y + 2.6} fontSize={0.7} opacity={0.75}>
+        <text x={labelAt.x} y={labelAt.y + below + 2.6} fontSize={0.7} opacity={0.75}>
           {fillTemplate(labels.allowance, { sa: piece.allowance })}
         </text>
       </g>
