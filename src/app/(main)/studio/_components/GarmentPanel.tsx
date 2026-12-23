@@ -29,6 +29,7 @@ import ShapeBar from "./ShapeBar";
 import { usePickToShape } from "../_features/usePickToShape";
 import { viewerHint } from "../_features/viewerHint";
 import { usePublishSewingStage } from "../_features/usePublishSewingStage";
+import { useSewingSound } from "../_features/useSewingSound"; import { useSoundSetting } from "../_features/useSoundSetting";
 import { useClothSpec } from "../_features/useClothSpec";
 import { useWornOutfit } from "../_features/useWornOutfit";
 
@@ -67,8 +68,9 @@ export default function GarmentPanel({ spec: design, dye, material, mannequin, s
   // A reading belongs to the garment it was taken on.
   const [read, setRead] = useState<{ on: unknown; reading: FitReading } | null>(null);
   const reading = fitMap && read?.on === scene.garment ? read.reading : null;
+  const isVest = garmentKind(spec) === "vest", soundSetting = useSoundSetting(), sound = useSewingSound(live.link, live.isManual, soundSetting.isOn, isVest);
   const simulate = () => { if (outfit?.length && !worn) return; // over an outfit, once its finished cloth is there to sew over; never under a garment (D-65)
-    live.start(); };
+    sound.unlock(); live.start(); };
   const garment = !live.isOn ? scene.garment : null;
   const tape = useTapeMeasure(scene.garment, scene.body, !live.isOn);
   const parts = scene.garment?.parts ?? live.link?.parts ?? null, canPlace = !live.isManual;
@@ -86,7 +88,7 @@ export default function GarmentPanel({ spec: design, dye, material, mannequin, s
 
   return (
     <section aria-label={t.studio.viewer.stageLabel} aria-busy={isFitting || (live.isOn && !live.isManual && !free.isFinal)} className="studio-stage flex min-h-[60vh] min-w-0 flex-1 flex-col max-md:min-h-0 lg:min-h-0">
-      <Garment3DToolbar isLive={free.isFinal ? live.isManual : live.isOn} isRunning={live.isManual} onSimulate={simulate} onStop={live.stop} onFine={free.isFinal ? free.askFine : undefined} tape={tape} onNextStep={stage ? live.nextStage : undefined} />
+      <Garment3DToolbar isLive={free.isFinal ? live.isManual : live.isOn} isRunning={live.isManual} onSimulate={simulate} onStop={live.stop} onFine={free.isFinal ? free.askFine : undefined} tape={tape} onNextStep={stage ? () => { sound.skip(); live.nextStage(); } : undefined} sound={isVest ? soundSetting : undefined} />
       <div className="@container relative min-h-0 flex-1">
       <div className="absolute inset-0">
         <GarmentViewer pieceFlags={pieceFlags}
@@ -116,7 +118,7 @@ export default function GarmentPanel({ spec: design, dye, material, mannequin, s
       <ShapeBar isSewing={isSewing} />
       <FitMapPicker map={fitMap} reading={reading} isLive={live.isOn} onChange={setFitMap} />
       <EaseWindow spec={spec} mannequin={mannequin} garment={garment} body={scene.body} />
-      {garmentKind(spec) === "vest" && <ReadyModelView />}
+      {isVest && <ReadyModelView />}
       </div>
     </section>
   );

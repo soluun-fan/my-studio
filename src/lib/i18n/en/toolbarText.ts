@@ -8,6 +8,8 @@ export const toolbarText = {
   stop: "Stop",
   fineDrape: "Fine drape", fineDrapeHint: "Drape this garment finer on the server",
   sewAgain: "Sew again",
+  soundOn: "Sound on: click to mute",
+  soundOff: "Sound off: click to hear the sewing",
   nextStep: "Next step",
   select: "Select piece",
   edit: "Edit pattern: drag a point to reshape, a hem to change length",
