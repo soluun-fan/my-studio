@@ -26,6 +26,6 @@ describe("the deel's paper", () => {
   it("carries every guide into the DXF as internal lines (layer 8)", () => {
     const guides = deel.pieces.reduce((sum, { guides: lines }) => sum + (lines?.length ?? 0), 0);
     expect(patternDxf(deel, "deel").match(/0\nLINE\n8\n8\n/g)).toHaveLength(guides);
-    expect(patternDxf(deel, "deel").match(/0\nPOLYLINE\n8\n8\n/g)).toHaveLength(2);
+    expect(patternDxf(deel, "deel").match(/0\nPOLYLINE\n8\n8\n/g)).toHaveLength(3); // энгэр, back neck, the collar's knot join (D-97)
   });
 });
