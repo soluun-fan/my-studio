@@ -5,6 +5,8 @@ export const photoText: Dictionary["photo"] = {
   tabs: { photo: "Зураг", describe: "Тайлбарлах" },
   drop: "Зураг эсвэл дэлгэцийн агшнаа энд чирж оруулна уу",
   dropHint: "эсвэл дарж сонгоно · JPG, PNG, WebP · хуулж буулгаж ч болно (Ctrl/Cmd + V)",
+  dropTouch: "Зураг сонгох эсвэл дарах",
+  dropHintTouch: "JPG, PNG, WebP",
   remove: "Зургийг устгах",
   previewAlt: "Таны оруулсан подволкны зураг",
   describeLabel: "Хувцсаа тайлбарлана уу",

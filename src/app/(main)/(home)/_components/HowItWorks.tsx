@@ -3,25 +3,23 @@ import { DEFAULT_SPEC, STYLE_PRESETS } from "@/lib/constants";
 import type { Dictionary } from "@/types/i18n";
 import HowStepText from "./HowStepText";
 import PatternThumbnail from "./PatternThumbnail";
-import PhotoPatternCard from "./PhotoPatternCard";
+import PhotoToPatternExample from "./PhotoToPatternExample";
 import PrimaryCta from "./PrimaryCta";
 import Reveal from "./Reveal";
 
 type HowItWorksProps = {
   text: Dictionary["home"]["how"];
   cta: string;
-  photoText: Dictionary["photo"];
-  presetText: Dictionary["studio"]["presets"];
   patternText: Dictionary["pattern"];
 };
 
 /**
- * Create → Fit → Generate on ivory paper. Each step shows the real thing: the working photo/description form, a tee
- * sewn in 3D, and the pattern actually drafted for the default measurements.
+ * Create → Fit → Generate on ivory paper. Each step shows the real thing: a tee photo beside the pattern drafted for that
+ * design (the photo card itself is in the hero, never twice), a tee sewn in 3D, and the pattern drafted for the default measurements.
  */
-export default function HowItWorks({ text, cta, photoText, presetText, patternText }: HowItWorksProps) {
+export default function HowItWorks({ text, cta, patternText }: HowItWorksProps) {
   const [create, fit, generate] = text.steps;
-  const examples = STYLE_PRESETS.map((preset) => ({ href: `/studio?model=${preset.slug}`, label: presetText[preset.slug].label }));
+  const [example] = STYLE_PRESETS;
 
   return (
     <section id="how" data-section="how" className="scroll-mt-16 bg-ivory text-ink-black">
@@ -37,8 +35,8 @@ export default function HowItWorks({ text, cta, photoText, presetText, patternTe
           <Reveal className="lg:col-span-5">
             <HowStepText step={create} />
           </Reveal>
-          <Reveal className="uran light landing-accent lg:col-span-7" delayMs={120}>
-            <PhotoPatternCard text={photoText} examples={examples} />
+          <Reveal className="lg:col-span-7" delayMs={120}>
+            <PhotoToPatternExample text={text.example} photo={`/models/${example.slug}.jpg`} spec={example.spec} labels={patternText} />
           </Reveal>
         </div>
 

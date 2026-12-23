@@ -10,17 +10,16 @@ export const homeText = {
   landing: {
     hero: {
       eyebrow: "3D sewing-pattern studio",
-      title: "From idea",
-      titleAccent: "to real pattern.",
+      title: "Upload your photo.",
+      titleAccent: "Get your pattern.",
       live: "Truly sewn in 3D",
       marks: [{ label: "Gathers", note: "Sewn by one solver" }, { label: "Flared sleeve", note: "Real drape" }],
       fit: "To your measurements",
       sheet: { title: "Pattern ready", caption: "A4 · true scale" },
-      lead: "Get a pattern for a T-shirt, dress, skirt, trousers, jacket or deel that fits your measurements, in minutes. Pick a style, fit it in 3D, print on A4.",
-      /** Phones: the lead and trust line, short enough for the first screen. */
-      leadShort: "A pattern that fits you, in minutes.",
+      lead: "Upload a photo of your tee, fit it in 3D and print it on A4.",
+      /** Phones: the lead, short enough for the first screen. */
+      leadShort: "Upload a photo of your tee, fit it in 3D and print it on A4.",
       trust: ["Free", "No sign-up", "Prints on A4"],
-      trustShort: ["Free", "No sign-up", "A4"],
       explore: "See it in 3D",
       scroll: "Scroll",
       imageAlt: "Close-up of a ruffle top sewn in Uran's 3D studio",
@@ -76,6 +75,8 @@ export const homeText = {
     ],
     fitImageAlt: "A tee fitted on a 3D dress form",
     patternLabel: "The drafted pattern pieces of a crew-neck tee",
+    /** Step 01 shows a photo becoming its pattern (the upload card itself is in the hero). */
+    example: { photo: "Photo", pattern: "Pattern", photoAlt: "Photo of a relaxed crew-neck tee", patternAlt: "The pattern pieces drafted from this tee photo" },
   },
   /** "Sewn with Uran": real garments beside their 3D render (shown once there are any). */
   /** Answers only from what the site already says; "TODO: answer" where the owner has to decide. */

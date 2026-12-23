@@ -12,12 +12,13 @@ const MARKS = [
   { x: 63, y: 56 },
   { x: 70.5, y: 82 },
 ];
+// Phones: in the page's flow under the headline and the photo card (`order-2`); from md up laid over the section, right of the copy.
 const BOX =
-  "absolute inset-x-0 top-0 h-[64%] md:inset-x-auto md:left-1/2 md:h-full md:aspect-[2600/1482] md:-translate-x-1/2 lg:left-[62%]";
+  "relative order-2 h-[68svh] w-full md:absolute md:order-none md:inset-x-auto md:top-0 md:left-1/2 md:h-full md:w-auto md:aspect-[2600/1482] md:-translate-x-1/2 lg:left-[62%]";
 const FIT = { from: 39.5, to: 60, y: 84 };
 
 /**
- * The garment sewn in our 3D studio. Phones: the figure across the top, fading into black under the copy. From md up:
+ * The garment sewn in our 3D studio. Phones: the figure under the headline and photo card, fading into black at both ends. From md up:
  * the whole picture at its own shape (so nothing is cut and the marks stay on the garment), its grey wall melting into
  * the page; centred on tablets, right of the copy from lg. A warm glow from the fabric sits behind it; from xl the
  * tailor's notes and a dimension line draw themselves on.
@@ -42,9 +43,10 @@ export default function HeroFigure({ text }: HeroFigureProps) {
             className="object-cover max-md:object-[50%_30%]"
           />
         </div>
+        <div aria-hidden className="absolute inset-x-0 -top-px h-1/4 bg-gradient-to-b from-black to-transparent md:hidden" />
         <div
           aria-hidden
-          className="absolute inset-x-0 -bottom-px h-1/2 bg-gradient-to-t from-black via-black/80 to-transparent md:hidden"
+          className="absolute inset-x-0 -bottom-px h-1/3 bg-gradient-to-t from-black via-black/80 to-transparent md:hidden"
         />
       </div>
       {/* The notes sit above the page's fades (the picture sits under them), on a box laid out exactly like the picture's. */}
