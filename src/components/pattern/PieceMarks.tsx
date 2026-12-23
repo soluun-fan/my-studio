@@ -12,7 +12,7 @@ export default function PieceMarks({ marks, labels }: PieceMarksProps) {
         return (
           <g key={mark.label}>
             <polyline points={mark.points.map(({ x, y }) => `${x},${y}`).join(" ")} />
-            <text x={middle.x + 0.5} y={middle.y - 0.3} fontSize={0.8} style={{ fill: "var(--ink, #1e293b)", stroke: "none" }}>
+            <text x={middle.x + (mark.isCaptionLeft ? -0.5 : 0.5)} y={middle.y - 0.3} fontSize={0.8} textAnchor={mark.isCaptionLeft ? "end" : undefined} style={{ fill: "var(--ink, #1e293b)", stroke: "none" }}>
               {labels[mark.label]}
             </text>
           </g>

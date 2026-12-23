@@ -19,7 +19,8 @@ const pieceOf = (id: string) => deel.pieces.find((piece) => piece.id === id)!;
 
 // What every deel piece is cut as: docs/drafting/deel-sewing.md (DT11 p.112's list), DT9 p.28 (6 knots and 6 loops).
 const COUNTS: Record<string, number> = {
-  deelBody: 1, deelCollar: 2, deelCollarEdging: 1, deelOpeningEdging: 1, deelHemEdging: 1, deelSleeveEdging: 2,
+  // D-97: the inner энгэр, cut once from the underarm leftovers (DT11 p.109).
+  deelBody: 1, deelCollar: 2, deelInnerEnger: 1, deelCollarEdging: 1, deelOpeningEdging: 1, deelHemEdging: 1, deelSleeveEdging: 2,
   deelOpeningFacing: 1, deelHemFacing: 2, deelInnerHemFacing: 1, deelSleeveFacing: 2, deelButtonStrip: 6, deelLoopStrip: 6,
 };
 

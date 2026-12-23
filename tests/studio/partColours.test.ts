@@ -42,7 +42,7 @@ describe("Parts & colours rows", () => {
     expect(regions).toEqual(expect.arrayContaining(["body", "collar", "cuffs", "edging", "knots"]));
     expect(regions).not.toContain("sleeves");
     const body = rows.find(({ region }) => region === "body");
-    expect(body?.cut).toEqual(["deelBody"]);
+    expect(body?.cut).toEqual(["deelBody", "deelInnerEnger"]);
     expect(body?.shown).toEqual(expect.arrayContaining(["deelBack", "deelOuterFront", "deelInnerFront", "deelSleeve"]));
     expect(regionOfPiece(rows, "deelInnerFront")?.region).toBe("body");
     expect(rows.find(({ region }) => region === "edging")?.cut).toHaveLength(4);

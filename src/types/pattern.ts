@@ -57,7 +57,7 @@ export type PieceId =
   | "facing" | "hemBand" | "deelCuff"
   | "topSleeve" | "underSleeve" | "underCollar" | "topCollar" | "liningBack" | "liningFront" | "liningTopSleeve" | "liningUnderSleeve"
   | "deelCollarEdging" | "deelOpeningEdging" | "deelHemEdging" | "deelSleeveEdging" | "deelOpeningFacing" | "deelHemFacing" | "deelInnerHemFacing" | "deelSleeveFacing"
-  | "deelButtonStrip" | "deelLoopStrip";
+  | "deelButtonStrip" | "deelLoopStrip" | "deelInnerEnger";
 
 export type PieceDraft = {
   id: ClothPieceId;
