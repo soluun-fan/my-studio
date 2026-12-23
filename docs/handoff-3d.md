@@ -32,8 +32,8 @@ one file per `drapeKeyOf` (sha256), written whole (temporary file, then renamed)
 (`DrapeDiskCache`, `storedDrapes`). Folder: `DRAPE_DISK_CACHE_DIR` (unset or empty: `.cache/drapes` in the project, production only;
 `off`: none). Drapes of another Next build are never served (each build has its own folder, older ones cleared), so a deploy starts
 empty even on a persistent disk; raise `DRAPE_CACHE_VERSION` as before when drape code changes what a request drapes to. Any disk
-error is a miss and the garment is draped. On server start (`src/instrumentation.ts`, production or `DRAPE_WARM_UP=on`;
-`DRAPE_WARM_UP=off` stops it) `warmDrapes` drapes ahead, one at a time and giving way to every visitor, what a fresh visit asks for
+error is a miss and the garment is draped. On server start (`src/instrumentation.ts`, only with `DRAPE_WARM_UP=on`: off by default since a small Render host gave 502;
+workers sized to memory, `DRAPE_WORKERS` sets the count) `warmDrapes` drapes ahead, one at a time and giving way to every visitor, what a fresh visit asks for
 (`freshVisitRequests`: the first garment on the start mannequin `START_MANNEQUIN` in jersey, then the Library's garments and presets),
 skipping those on disk. `tests/drape/drapeWarmUp.test.ts` checks its first key equals the browser's first request's.
 Render: a web service's filesystem is ephemeral unless a persistent disk is attached (lost on every deploy and restart), so there the

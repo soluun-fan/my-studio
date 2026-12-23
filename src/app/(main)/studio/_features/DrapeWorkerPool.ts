@@ -1,9 +1,18 @@
-import { availableParallelism } from "node:os";
+import { availableParallelism, totalmem } from "node:os";
 import type { Worker } from "node:worker_threads";
 import { DrapeTooLongError } from "./DrapeTooLongError";
 
 /** Workers at most, leaving the machine a couple of cores for everything else. */
 const MOST_WORKERS = 4;
+/** Memory (bytes) a draping worker may take, and what the server itself keeps: a small host (Render's 512 MB–2 GB) runs one worker. */
+const WORKER_BYTES = 700 * 2 ** 20, SERVER_BYTES = 600 * 2 ** 20;
+/** Workers the machine has cores and memory for; `DRAPE_WORKERS` sets it outright. */
+const poolSize = () => {
+  const set = Number(process.env.DRAPE_WORKERS);
+  if (Number.isInteger(set) && set > 0) return set;
+  const byMemory = Math.floor((totalmem() - SERVER_BYTES) / WORKER_BYTES);
+  return Math.max(1, Math.min(MOST_WORKERS, availableParallelism() - 2, byMemory));
+};
 /** An idle worker is kept this long (ms): a warm one drapes faster, but holds memory. */
 const IDLE_MS = 60_000;
 /**
@@ -21,7 +30,7 @@ const LONGEST_MS = 270_000;
 
 /** A few server threads that drape garments (or make mannequins), started when needed and closed after a minute without work. */
 export class DrapeWorkerPool<Request> {
-  readonly size = Math.max(2, Math.min(MOST_WORKERS, availableParallelism() - 2));
+  readonly size = poolSize();
   private readonly idle: { worker: Worker; timer: NodeJS.Timeout }[] = [];
   private busy = 0;
 
