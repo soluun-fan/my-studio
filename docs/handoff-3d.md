@@ -454,3 +454,23 @@ The owner: folds, density and above all the look are not like real garments. Com
 - Still failing, and failing on main 759b1e14 by itself (worse there): **the belted deel** in every cloth (wool: 188 crossings here,
   274 on main; sash off the waist line), from the `belt-outside-wip` merge (#58, 6af8d990 "WIP belt over the garment"). Needs its owner.
 - Also failing: stylePairs "dropShoulder · polo · straight" and "setIn · shirt · straight · pocket" (from main's side; not yet traced).
+
+## The tied bow passes through the front: cause found, not fixed (2026-12-23)
+
+`tests/ornaments/ornamentsDrape.test.ts` "a bow at a tee's neckline" fails with 12 crossings, all between the bow (`part-1`) and the
+front. Probes (fine-stage crossings listed by piece) show where they come from:
+- **Cause.** `patchOnMark` stitches the bow down all round, and `weldPanels` welds its sewn edge to the mark on the front. At the coarse
+  15 mm the bow's loops and 1.6 cm tails get no lattice points (`meshPolygon` keeps them 0.6 spacing off the edge): 34 points, every one
+  on the outline, so all of them are front particles. The bow is a flat skin of chords between welded points, and the curved front's own
+  points inside the mark bulge through it. Neither contact nor the crossing check can see this: every bow triangle lies in those points'
+  one-ring, which both leave out. The coarse drape therefore reads 0 crossings, firm contact starts, and the tangle is real but hidden.
+- **Where it shows.** `refineDrape` cuts the bow again at 7.5 mm, now with points inside, and `carryOver` lays them on the coarse chords.
+  The front's fine points inside the mark then cross them: 6 crossings at the first fine step, all front-only edges through bow-only
+  triangles or bow-only edges through the front. Firm contact never starts, and 12 crossings are left at the end.
+- **Tried and failed: cutting the bow finer** (`pieceFinenessOf`, a bow at 0.5 of the distance). It first needs a fix in `constructionLines`:
+  a mark is resampled at its own piece's spacing, not at the count its seam settled on in `cutGarment`, so a piece cut finer than the
+  piece it is sewn to throws "Seam sewn ↔ mark:… is sampled unevenly". With that fixed, the coarse drape already has 5 visible
+  crossings and the fine drape is worse (19 left). The patch is kept outside the repo (`bow-fineness-attempt.patch`, see the lane talk).
+- **Next to try:** sew the bow only at its knot (an inner mark welded to the front, loops and tails free as on a real bow), or keep the
+  front's own points out from under a patch stitched all round (no lattice points inside a mark loop). Either changes only garments with a
+  shaped patch, so the fingerprint should stay identical.
