@@ -1,16 +1,20 @@
 "use client";
 
 import { useState, useTransition } from "react";
+import type { z } from "zod";
 import type { OnboardingDraft } from "@/types/onboarding";
+import type { onboardingSchema } from "./onboardingSchema";
 import { readOnboardingDraft } from "./readOnboardingDraft";
-import { saveOnboarding } from "./saveOnboarding";
 import { writeOnboardingDraft } from "./writeOnboardingDraft";
+
+type Keep = (answers: z.infer<typeof onboardingSchema>) => Promise<{ ok: boolean }>;
 
 /**
  * The two questions, one at a time: the answers so far (kept in this browser through a refresh), going forward and back, and
- * saving both at the end. `isDone` only once the server kept them.
+ * keeping both at the end: a member's on the server, a visitor's in this browser until they sign in (D-100). `isDone` only once
+ * they are kept.
  */
-export function useOnboardingForm(userId: string) {
+export function useOnboardingForm(userId: string, keep: Keep) {
   const [draft, setDraft] = useState<OnboardingDraft>(() => readOnboardingDraft(userId));
   const [isDone, setIsDone] = useState(false);
   const [hasFailed, setHasFailed] = useState(false);
@@ -28,7 +32,8 @@ export function useOnboardingForm(userId: string) {
   const complete = () => {
     setHasFailed(false);
     startSaving(async () => {
-      const { ok } = await saveOnboarding(answers).catch(() => ({ ok: false }));
+      const { role, source } = answers;
+      const { ok } = role && source ? await keep({ ...answers, role, source }).catch(() => ({ ok: false })) : { ok: false };
       if (ok) writeOnboardingDraft(userId, null);
       setIsDone(ok);
       setHasFailed(!ok);

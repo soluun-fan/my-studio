@@ -1,4 +1,4 @@
-/** The two questions a member is asked once, on any page, after first signing in. */
+/** The two first questions, asked once: of a visitor before signing in (kept until they do, D-100), or of a member after. */
 export const onboardingText = {
   progress: "Question {step} of {count}",
   roleQuestion: "What best describes you?",
@@ -27,4 +27,7 @@ export const onboardingText = {
   later: "Later",
   doneTitle: "Thank you",
   doneNote: "You're all set.",
+  guestComplete: "Continue to sign in",
+  guestDoneNote: "Sign in, and your answers go with you.",
+  haveAccount: "Have an account? Sign in",
 };

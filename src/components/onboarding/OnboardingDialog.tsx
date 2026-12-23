@@ -5,7 +5,9 @@ import { fillTemplate } from "@/lib/i18n/fillTemplate";
 import { MEMBER_ROLES } from "@/lib/onboarding/memberRoles";
 import { MEMBER_SOURCES } from "@/lib/onboarding/memberSources";
 import { useOnboardingDialog } from "@/lib/onboarding/useOnboardingDialog";
+import { saveOnboarding } from "@/lib/onboarding/saveOnboarding";
 import { useOnboardingForm } from "@/lib/onboarding/useOnboardingForm";
+import { writeGuestAnswers } from "@/lib/onboarding/writeGuestAnswers";
 import type { Dictionary } from "@/types/i18n";
 import OnboardingProgress from "./OnboardingProgress";
 import OnboardingStep from "./OnboardingStep";
@@ -13,14 +15,18 @@ import OnboardingSuccess from "./OnboardingSuccess";
 import RoleIcon from "./RoleIcon";
 import SourceIcon from "./SourceIcon";
 
-type OnboardingDialogProps = { userId: string; text: Dictionary["onboarding"]; onDone: () => void };
+/** `onSignIn` only for a visitor (D-100): asked before signing in, they may go and sign in to an account they already have. */
+type OnboardingDialogProps = { userId: string; text: Dictionary["onboarding"]; onDone: () => void; onSignIn?: () => void };
+
+/** A visitor's answers wait in this browser until they sign in (D-100). */
+const keepInBrowser = async (answers: Parameters<typeof writeGuestAnswers>[0]) => { writeGuestAnswers(answers); return { ok: true }; };
 
 /**
- * A new member's two questions, one at a time, asked once. A native modal over the page they were going to: when it leaves,
+ * The two first questions, one at a time, asked once: of a visitor before they sign in, or of a member who never answered. A native modal over the page they were going to: when it leaves,
  * they are there. Both answers are needed, so neither Esc nor a click outside closes it; only a failed save offers a way out.
  */
-export default function OnboardingDialog({ userId, text, onDone }: OnboardingDialogProps) {
-  const form = useOnboardingForm(userId);
+export default function OnboardingDialog({ userId, text, onDone, onSignIn }: OnboardingDialogProps) {
+  const form = useOnboardingForm(userId, onSignIn ? keepInBrowser : saveOnboarding);
   const dialog = useOnboardingDialog(form.step, form.isDone, onDone);
   const isLast = form.step === 1;
   return (
@@ -57,12 +63,17 @@ export default function OnboardingDialog({ userId, text, onDone }: OnboardingDia
             type="submit" disabled={!form.canContinue}
             className="flex h-12 min-w-32 items-center justify-center gap-2 rounded-full bg-accent px-7 text-[15px] font-semibold text-accent-ink transition duration-200 hover:brightness-110 active:scale-[0.98] disabled:bg-surface-3 disabled:text-ink-3 disabled:hover:brightness-100"
           >
-            {isLast ? text.complete : text.next}
+            {isLast ? (onSignIn ? text.guestComplete : text.complete) : text.next}
             {form.isSaving ? <LoaderCircle className="size-4 animate-spin" aria-hidden /> : !isLast && <ArrowRight className="size-4" aria-hidden />}
           </button>
         </footer>
+        {onSignIn && (
+          <button type="button" onClick={onSignIn} disabled={form.isSaving || form.isDone} className="-mt-3 self-center text-[13px] text-ink-2 underline-offset-4 hover:text-ink hover:underline">
+            {text.haveAccount}
+          </button>
+        )}
       </form>
-      {form.isDone && <OnboardingSuccess title={text.doneTitle} note={text.doneNote} />}
+      {form.isDone && <OnboardingSuccess title={text.doneTitle} note={onSignIn ? text.guestDoneNote : text.doneNote} />}
     </dialog>
   );
 }
