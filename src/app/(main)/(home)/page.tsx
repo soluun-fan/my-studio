@@ -17,7 +17,10 @@ import HomeTracking from "./_components/HomeTracking";
 import StickyCta from "./_components/StickyCta";
 import UranMadeGallery from "./_components/UranMadeGallery";
 
-/** The serif of the page's headings (a classic tailoring house look); Cyrillic for Mongolian. Used through `font-serif`. */
+/**
+ * The serif of the page's headings (a classic tailoring house look); Cyrillic for Mongolian. Used through `font-serif`. Its figures are
+ * set lining (the page root): old-style ones drop the 3 below the line, so "3D" read as "зD" (first-visit review, 2026-12-23).
+ */
 const serif = Cormorant_Garamond({ subsets: ["latin", "cyrillic", "cyrillic-ext"], weight: ["400", "500", "600"], style: ["normal", "italic"], variable: "--font-cormorant" });
 
 /** Title, description, canonical link and share tags (og:image comes from `opengraph-image.tsx` beside this page). */
@@ -42,7 +45,7 @@ export default async function HomePage() {
   const examples = STYLE_PRESETS.map((preset) => ({ href: `/studio?model=${preset.slug}`, label: t.studio.presets[preset.slug].label }));
 
   return (
-    <div className={`uran isolate min-h-screen bg-charcoal font-sans text-ink ${serif.variable}`}>
+    <div className={`uran isolate min-h-screen bg-charcoal font-sans text-ink [font-variant-numeric:lining-nums] ${serif.variable}`}>
       <HomeNav text={t.home.nav} locale={locale} signIn={t.account.signIn} />
       <main>
         <LandingHero text={t.home.landing.hero} photoText={t.photo} examples={examples} />

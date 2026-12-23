@@ -7,15 +7,16 @@ import HeroMark from "./HeroMark";
 
 type HeroFigureProps = { text: Dictionary["home"]["landing"]["hero"] };
 
-/** Where the notes point on the ruffle render (% of the whole picture, which the box always shows uncropped from md up). */
+/** Where the notes point on the tee render (% of the whole picture, which the box always shows uncropped from md up): the crew neck, the dropped shoulder. */
 const MARKS = [
-  { x: 63, y: 56 },
-  { x: 70.5, y: 82 },
+  { x: 55, y: 33 },
+  { x: 62.5, y: 41 },
 ];
 // Phones: in the page's flow under the headline and the photo card (`order-2`); from md up laid over the section, right of the copy.
 const BOX =
-  "relative order-2 h-[68svh] w-full md:absolute md:order-none md:inset-x-auto md:top-0 md:left-1/2 md:h-full md:w-auto md:aspect-[2600/1482] md:-translate-x-1/2 lg:left-[62%]";
-const FIT = { from: 39.5, to: 60, y: 84 };
+  "relative order-2 h-[68svh] w-full md:absolute md:order-none md:inset-x-auto md:top-0 md:left-1/2 md:h-full md:w-auto md:aspect-[1800/1481] md:-translate-x-1/2 lg:left-[66%]";
+// Across the chest of the tee.
+const FIT = { from: 38.5, to: 61.5, y: 56 };
 
 /**
  * The garment sewn in our 3D studio. Phones: the figure under the headline and photo card, fading into black at both ends. From md up:

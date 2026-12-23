@@ -13,7 +13,7 @@ export const homeText = {
       title: "Upload your photo.",
       titleAccent: "Get your pattern.",
       live: "Truly sewn in 3D",
-      marks: [{ label: "Gathers", note: "Sewn by one solver" }, { label: "Flared sleeve", note: "Real drape" }],
+      marks: [{ label: "Crew neck", note: "In the pattern" }, { label: "Dropped shoulder", note: "Real drape" }],
       fit: "To your measurements",
       sheet: { title: "Pattern ready", caption: "A4 · true scale" },
       lead: "Upload a photo of your tee, fit it in 3D and print it on A4.",
@@ -22,7 +22,7 @@ export const homeText = {
       trust: ["Free", "No sign-up", "Prints on A4"],
       explore: "See it in 3D",
       scroll: "Scroll",
-      imageAlt: "Close-up of a ruffle top sewn in Uran's 3D studio",
+      imageAlt: "An oversized long-sleeve tee sewn on a form in Uran's 3D studio",
     },
     showcase: {
       eyebrow: "The 3D experience",
@@ -52,7 +52,7 @@ export const homeText = {
       ],
     },
   },
-  nav: { menuOpen: "Open menu", menuClose: "Close menu", menu: "Menu", showcase: "3D", how: "How it works", models: "Designs", },
+  nav: { menuOpen: "Open menu", menuClose: "Close menu", menu: "Menu", showcase: "3D showcase", how: "How it works", models: "Designs", },
   how: {
     eyebrow: "How Uran works",
     title: "Create. Fit. Generate.",
@@ -70,13 +70,13 @@ export const homeText = {
       {
         tag: "03 · Generate",
         title: "A pattern you can print",
-        text: "Tiled A4 at true scale with a test square, or a 1:1 SVG for a plotter. Free, no account.",
+        text: "Tiled A4 at true scale with a test square, or a 1:1 SVG for a plotter. With how much fabric to buy and the sewing steps in order.",
       },
     ],
-    fitImageAlt: "A tee fitted on a 3D dress form",
-    patternLabel: "The drafted pattern pieces of a crew-neck tee",
+    fitImageAlt: "An oversized long-sleeve tee fitted on a 3D dress form",
+    patternLabel: "The drafted pattern pieces of an oversized long-sleeve tee",
     /** Step 01 shows a photo becoming its pattern (the upload card itself is in the hero). */
-    example: { photo: "Photo", pattern: "Pattern", photoAlt: "Photo of a relaxed crew-neck tee", patternAlt: "The pattern pieces drafted from this tee photo" },
+    example: { photo: "Photo", pattern: "Pattern", photoAlt: "Photo of an oversized long-sleeve tee", patternAlt: "The pattern pieces drafted from this tee photo" },
   },
   /** "Sewn with Uran": real garments beside their 3D render (shown once there are any). */
   /** Answers only from what the site already says; "TODO: answer" where the owner has to decide. */
@@ -86,6 +86,8 @@ export const homeText = {
       { question: "What printer do I need?", answer: "An ordinary A4 printer: the pattern prints as tiled A4 pages at true scale. For a plotter, download the 1:1 SVG." },
       { question: "Which measurements do I take?", answer: "Chest, waist, hip and the garment length (and sleeve length for sleeves), in cm." },
       { question: "How do I check the printed size is right?", answer: "Print at 100% / Actual size, not “fit to page”. Every pattern has a 5 × 5 cm test square: measure it with a ruler before you tape the pages together." },
+      { question: "Which garments does it support?", answer: "T-shirts, dresses, skirts, trousers, jackets, the deel and the khantaaz vest. A photo of anything else opens as the nearest of these, and what it could not draft is listed apart." },
+      { question: "Is my photo kept?", answer: "No. The photo is only sent, for a moment, to an AI service that reads the garment's style; Uran's server does not keep it. The photo shown in the studio stays in this browser tab only and is gone when you close it." },
       { question: "Will it stay free?", answer: "TODO: answer" },
     ],
   },
@@ -100,13 +102,11 @@ export const homeText = {
   made: { title: "Sewn with Uran", render: "3D", photo: "Sewn" },
   models: {
     title: "Start from a design",
-    previous: "Previous designs",
-    next: "Next designs",
     open: "Explore design",
-    /** Each ready-made model's link: "Start with …" (written out per model, since Mongolian suffixes follow the name). */
-    startWith: { "relaxed-crew-tee": "Start with the relaxed crew tee", "slim-v-neck": "Start with the slim V-neck", "oversized-long-sleeve": "Start with the oversized long sleeve" },
+    /** Each ready-made design's link into the studio. */
+    start: "Start with this design",
     study: {
-      tag: "Construction study",
+      tag: "Experimental design",
       title: "Ruffle top",
       href: "/studio?construction=ruffle",
       image: "/models/cutout/ruffle.webp",
@@ -123,7 +123,7 @@ export const homeText = {
     tee: "Tee studio",
     dress: "Dresses — coming soon",
     models: "Designs",
-    showcase: "3D",
+    showcase: "3D showcase",
     how: "How it works",
     note: "Uran · Beta — your feedback matters to us",
     feedback: "Send feedback",

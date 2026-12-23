@@ -15,9 +15,11 @@ const viewOf = (step: StudioStep): ViewMode => (step === "print" ? "pattern" : "
 
 /**
  * The guided studio: four steps (style, size, fabric, print) with one panel each, or the full CLO-style workspace (pro mode).
- * New visitors start guided on the first step; the choice and the step are kept in this browser.
+ * New visitors start guided on the first step; the choice and the step are kept in this browser. A link that opens a garment
+ * (`isLinked`: a ready-made design, a photo or a description) starts on the size step whatever step was kept: its style is chosen,
+ * and a visitor must not land on print before giving their measurements (first-visit review, 2026-12-23).
  */
-export function useStudioStep(onView: (mode: ViewMode) => void) {
+export function useStudioStep(onView: (mode: ViewMode) => void, isLinked = false) {
   const [saved, setSaved] = useState<Saved>({ step: "style", isGuided: true });
   const hasRestored = useRef(false);
   useEffect(() => {
@@ -25,11 +27,12 @@ export function useStudioStep(onView: (mode: ViewMode) => void) {
     hasRestored.current = true;
     try {
       const found = savedSchema.safeParse(JSON.parse(window.localStorage.getItem(SAVED_DESIGN.stepKey) ?? "null"));
-      if (found.success) window.setTimeout(() => setSaved(found.data));
+      if (isLinked) window.setTimeout(() => { setSaved({ isGuided: found.success ? found.data.isGuided : true, step: "size" }); onView(viewOf("size")); });
+      else if (found.success) window.setTimeout(() => setSaved(found.data));
     } catch {
       // Unreadable storage: the first step, guided.
     }
-  }, []);
+  }, [isLinked, onView]);
   useEffect(() => {
     try { window.localStorage.setItem(SAVED_DESIGN.stepKey, JSON.stringify(saved)); } catch { /* storage full or blocked */ }
   }, [saved]);

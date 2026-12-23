@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { DEFAULT_SPEC, STYLE_PRESETS } from "@/lib/constants";
+import { STYLE_PRESETS } from "@/lib/constants";
 import type { Dictionary } from "@/types/i18n";
 import HowStepText from "./HowStepText";
 import PatternThumbnail from "./PatternThumbnail";
@@ -14,12 +14,13 @@ type HowItWorksProps = {
 };
 
 /**
- * Create → Fit → Generate on ivory paper. Each step shows the real thing: a tee photo beside the pattern drafted for that
- * design (the photo card itself is in the hero, never twice), a tee sewn in 3D, and the pattern drafted for the default measurements.
+ * Create → Fit → Generate on ivory paper, all three with the same garment as the hero, the oversized long-sleeve tee (first-visit
+ * review, 2026-12-23: a long-sleeved tee in step 02 beside a short-sleeved pattern in 03 broke "you cut what you see"): its photo beside the
+ * pattern drafted for it (the photo card itself is in the hero, never twice), the tee sewn in 3D, and that pattern, large.
  */
 export default function HowItWorks({ text, cta, patternText }: HowItWorksProps) {
   const [create, fit, generate] = text.steps;
-  const [example] = STYLE_PRESETS;
+  const example = STYLE_PRESETS.find(({ slug }) => slug === "oversized-long-sleeve") ?? STYLE_PRESETS[0];
 
   return (
     <section id="how" data-section="how" className="scroll-mt-16 bg-ivory text-ink-black">
@@ -50,8 +51,8 @@ export default function HowItWorks({ text, cta, patternText }: HowItWorksProps) 
             </div>
           </Reveal>
           <Reveal delayMs={120}>
-            <div className="uran light flex aspect-[4/5] items-center justify-center bg-white p-8 outline outline-1 outline-offset-[10px] outline-ink-black/15 sm:p-12">
-              <PatternThumbnail spec={DEFAULT_SPEC} label={text.patternLabel} labels={patternText} />
+            <div className="uran light flex aspect-[4/5] items-center justify-center bg-white p-3 outline outline-1 outline-offset-[10px] outline-ink-black/15 sm:p-5">
+              <PatternThumbnail spec={example.spec} label={text.patternLabel} labels={patternText} />
             </div>
             <div className="mt-10">
               <HowStepText step={generate} />
