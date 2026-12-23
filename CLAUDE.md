@@ -25,7 +25,7 @@ without the owner's say; they are wanted, and moved to "Look and trims". Never r
 Test for anything new: *does it change, check or export the pattern a person will cut, or how the made garment looks?* If not, it is Cut. One control per
 job: a second control doing the same job is Cut, except a command offered both as a toolbar button and by its shortcut.
 The studio has no text menus (owner, 2026-12-18) and one mode (D-102): every control sits in the step's one panel
-(its «Нарийвчилсан» for the rarer ones), on the 3D view («Амьдаар оёх») or on the pattern view («Эсгүүр засах»). The cut on 2026-12-18 kept the engine code that only rendering or
+(its «Нарийвчилсан» for the rarer ones), on the 3D view («Оёж үзэх») or on the pattern view («Эсгүүр засах»). The cut on 2026-12-18 kept the engine code that only rendering or
 saved projects still read (arm poses in the drape, colourway and fabric-look state in the project file, `lib/flatten`,
 the `construction` request field), so old projects still open.
 
@@ -91,7 +91,7 @@ The engine has automated tests in `tests/drape`, `tests/garment` and `tests/clot
   a fresh visit's garments ahead of visitors (`warmDrapes` from `src/instrumentation.ts`). See `docs/handoff-3d.md`.
 - **Live cloth (Simulate button):** the same solver in a browser worker, coarser: `useLiveCloth` → `LiveClothLink` → `liveClothWorker` →
   `LiveCloth`. Server and browser share `layOutGarment`, `sewingSteps` and `prepareFall`: change those, never one side only. The
-  3D view has only «Амьдаар оёх» (`LiveSewControls`, secondary; next step, sew again and sound while sewing; «Fine drape» in free
+  3D view has only «Оёж үзэх» (`LiveSewControls`, secondary, named so by the owner 2026-12-23, earlier «Амьдаар оёх»; next step, sew again and sound while sewing; «Fine drape» in free
   mode); tape and ease are under Size ▸ «Нарийвчилсан» (owner, 2026-12-18: no move/pin hand, tack, Display or full-screen; saved tacks still drape). Stopping returns to the server's garment, which stays the one to judge.
 - **Light:** `StudioLights` turns with the viewer; `DepthShading` adds shade in folds from depth, never on the cloth, and not on flat pieces or the map.
 - **Hanging length:** `drapeTethers` removes the solver's false stretch; without it cloth stands off the body instead of folding.

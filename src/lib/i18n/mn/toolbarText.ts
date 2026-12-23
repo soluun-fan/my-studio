@@ -7,7 +7,7 @@ export const toolbarText: Dictionary["toolbar"] = {
   window2d: "2D эсгүүр",
   tools3d: "3D хэрэгсэл",
   tools2d: "2D хэрэгсэл",
-  simulate: "Амьдаар оёх",
+  simulate: "Оёж үзэх",
   stop: "Зогсоох",
   fineDrape: "Нарийн унжуулалт", fineDrapeHint: "Энэ хувцсыг сервер дээр илүү нарийн унжуулах",
   sewAgain: "Дахин оёх",

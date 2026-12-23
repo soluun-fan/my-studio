@@ -60,7 +60,7 @@ export const stepsText = {
     editPatternHint: "Shows the pattern tools: move points, draw pieces, sew.",
     grid: "Grid",
     snap: "Snap",
-    liveSew: "Sew live",
+    liveSew: "Try sewing",
     liveSewHint: "Watch the pieces sewn together and fall on the body.",
     stopSew: "Stop",
   },

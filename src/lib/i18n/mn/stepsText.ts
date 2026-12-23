@@ -62,7 +62,7 @@ export const stepsText: typeof english = {
     editPatternHint: "Эсгүүрийн хэрэгслийг харуулна: цэг зөөх, хэсэг зурах, оёх.",
     grid: "Тор",
     snap: "Наалдах",
-    liveSew: "Амьдаар оёх",
+    liveSew: "Оёж үзэх",
     liveSewHint: "Хэсгүүд оёгдож, бие дээр унжихыг харна.",
     stopSew: "Зогсоох",
   },
