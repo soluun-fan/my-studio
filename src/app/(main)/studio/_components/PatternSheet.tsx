@@ -1,3 +1,4 @@
+import { paperPiecesOf } from "@/lib/colourParts/paperPiecesOf";
 import { pieceLabel } from "@/lib/pattern/pieceLabel";
 import type { ComponentProps, RefObject } from "react";
 import { CANVAS_GAP_CM } from "@/lib/constants";
@@ -80,6 +81,8 @@ export default function PatternSheet(props: PatternSheetProps) {
   const drafted = sheetBoxOf(pattern, layout);
   // While drawing, the sheet gets room beside and below the pieces to draw new ones in.
   const box = props.draw ? { ...drafted, width: drafted.width + DRAW_ROOM_CM, height: drafted.height + DRAW_ROOM_CM } : drafted;
+  // A 3D part selected shows the pieces it is cut from (a deel's back: its body quarter, D-80, D-97).
+  const onPaper = paperPiecesOf(props.selectedPieces, new Set(pattern.pieces.map(({ id }) => id)));
   const selected = tool === "transform" ? editable.pieces.find((piece) => piece.id === selectedPiece) : undefined;
   return (
     <svg
@@ -101,7 +104,7 @@ export default function PatternSheet(props: PatternSheetProps) {
           isMovable={tool === "transform" && !flags?.[piece.id]?.locked}
           scale={scale}
           showDimensions={showDimensions}
-          isSelected={props.selectedPieces.includes(piece.id)}
+          isSelected={onPaper.has(piece.id)}
           isLinked={linked.has(piece.id)}
           onSelect={(isAdding) => onSelectPiece(piece.id, isAdding)}
           onPlace={(next) => onPlace(piece.id, next)} underlay={prints && <PiecePrintFill piece={piece} layout={prints} />}
