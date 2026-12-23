@@ -79,7 +79,7 @@ export type DrapeMesh = {
 };
 
 /** Finished cloth of garments worn underneath (m), held still while another garment is put on over it. */
-export type WornCloth = { key: string; positions: Float64Array; triangles: Uint32Array; /** Outfits (D12): cloth put on over this stays outside it, as a higher layer (D3). */ isBelow?: boolean };
+export type WornCloth = { key: string; positions: Float64Array; triangles: Uint32Array; /** Outfits (D12): cloth put on over this stays outside it, as a higher layer (D3). */ isBelow?: boolean; /** Outfits (D-83): 1 for each point of a sleeve, carried with the arms while the garment over it is dressed (`wornArmSkin`); absent = none moves. */ onArm?: Uint8Array };
 
 /** A hinge: two triangles sharing the edge (a, b), with opposite corners c and d. */
 export type DrapeHinges = { a: Uint32Array; b: Uint32Array; c: Uint32Array; d: Uint32Array; compliance: Float64Array; restAngle?: Float64Array; /** Stiffness kept once buckled (J3), per hinge. */ buckle?: Float32Array };

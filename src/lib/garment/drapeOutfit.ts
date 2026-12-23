@@ -22,9 +22,10 @@ export function drapeOutfit(request: DrapeRequest, beat?: () => void, store?: Un
   const under = outfit.filter((garment) => !garment.isOver), over = outfit.filter((garment) => garment.isOver);
   const wearer = outfitWearer(request);
   const putOn = (garment: OutfitGarment | DrapeRequest, worn: WornCloth | undefined, key: string) => {
-    const { parts, state } = drapeOn({ ...garment, mannequin: wearer.mannequin, quality: request.quality }, wearer, worn, beat);
+    const { parts, state, onArm } = drapeOn({ ...garment, mannequin: wearer.mannequin, quality: request.quality }, wearer, worn, beat);
     const own = state.contact.own;
-    return { parts, worn: joinWornCloth(worn, key, state.positions.subarray(0, own * 3), state.grain.triangles) };
+    // Its sleeves go with the arms while the next garment is dressed over it (D-83).
+    return { parts, worn: joinWornCloth(worn, key, state.positions.subarray(0, own * 3), state.grain.triangles, onArm) };
   };
   const key = JSON.stringify([under, wearer, request.quality]);
   let below = remembered.get(key) ?? store?.read(key) ?? undefined;
