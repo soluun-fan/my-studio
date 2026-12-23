@@ -58,7 +58,7 @@ The engine has automated tests in `tests/drape`, `tests/garment` and `tests/clot
   Left column tabs (owner, 2026-12-18): Library, Style, Size, Avatar, Sewing. No Describe tab (a `?prompt=` link still opens its
   garment) and no garment picker on Style: the garment is chosen in the Library.
   It opens guided (`useStudioStep`): four steps (Style, Size, Fabric, Print) in the header, one panel each (`StepPanel`),
-  no menus or window toolbars (`.guided`). "Pro mode" (`GuideToggle`) gives the full CLO-style workspace; both share every hook.
+  no menus or window toolbars (`.guided`), except the хантааз's sewing tools: «Амьдаар оёх» with its sound (D-101). "Pro mode" (`GuideToggle`) gives the full CLO-style workspace; both share every hook.
 - **3D pipeline:** `designGarment` → `cutGarment` → `arrangePieces` → `sewOnMannequin` → `clothOf` → `settleGarment` → `refineDrape` (10 mm) → `drapedParts`.
   Tee, dress, skirt, trousers, casual jacket (D-60) and deel share the same solver (the deel only in `DEEL_DRAPE_FABRICS`). External seams weld; internal dart stitches retain the folded intake.
 - **Stage 3:** `construction.ts` describes internal darts, signed folds and band stays; unequal seams match arc fractions.
