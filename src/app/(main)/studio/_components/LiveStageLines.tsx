@@ -2,59 +2,83 @@
 
 import { useFrame } from "@react-three/fiber";
 import { useEffect, useMemo, useRef } from "react";
-import { BufferAttribute, BufferGeometry } from "three";
+import { AdditiveBlending, BufferAttribute, BufferGeometry } from "three";
 import type { LineSegments, Mesh } from "three";
 import type { LiveClothLink } from "../_features/LiveClothLink";
+import { stageStitches } from "../_features/stageStitches";
 
-/** The stitching line's glow and the needle at its head (logo pink, bright: not shaded). */
-const GLOW = "#ff3d8b";
-const NEEDLE_M = 0.006;
+/** The edge being sewn glows logo pink; the thread left behind the needle and the needle's light are gold (owner, 2026-12-23). */
+const GLOW = "#ff3d8b", THREAD = "#ffc94d", NEEDLE = "#ffe08a";
+const NEEDLE_M = 0.0035, HALO_M = 0.008;
 /** Most edges one assembly step sews along at once. */
 const MOST_LINES = 10;
 
+const linesOf = (count: number) => {
+  const geometry = new BufferGeometry();
+  geometry.setAttribute("position", new BufferAttribute(new Float32Array(count * 6), 3));
+  return geometry;
+};
+
 /**
- * The assembly step being sewn in «Амьдаар оёх» (a garment sewn step by step, `design.sewing`): each of its edges lit up from its start
- * to its end as the step goes on, a needle running at the head of the stitching.
+ * The assembly step being sewn in «Амьдаар оёх» (a garment sewn step by step, `design.sewing`): each of its edges glows, and a gold
+ * needle light runs along it from its start to its end, leaving the thread behind it. The needle follows `stageStitches`, as the
+ * machine heard does, so both start and stop together.
  */
 export default function LiveStageLines({ link }: { link: LiveClothLink }) {
-  const lines = useRef<LineSegments>(null);
+  const glow = useRef<LineSegments>(null), thread = useRef<LineSegments>(null);
   const needles = useRef<(Mesh | null)[]>([]);
   const most = useMemo(() => Math.max(1, ...(link.stages ?? []).flatMap(({ lines: edges }) => edges.map((edge) => edge.length))), [link.stages]);
-  const geometry = useMemo(() => {
-    const built = new BufferGeometry();
-    built.setAttribute("position", new BufferAttribute(new Float32Array(MOST_LINES * most * 6), 3));
-    return built;
-  }, [most]);
-  useEffect(() => () => geometry.dispose(), [geometry]);
+  const [edgeGeometry, threadGeometry] = useMemo(() => [linesOf(MOST_LINES * most), linesOf(MOST_LINES * most)], [most]);
+  useEffect(() => () => { edgeGeometry.dispose(); threadGeometry.dispose(); }, [edgeGeometry, threadGeometry]);
 
   useFrame(() => {
-    const frame = link.frame, stage = frame?.stage, edges = (stage && link.stages?.[stage.index]?.lines) || [];
-    if (lines.current) lines.current.visible = edges.length > 0;
-    needles.current.forEach((needle, k) => { if (needle) needle.visible = k < edges.length; });
-    if (!frame || !stage || edges.length === 0) return;
-    const position = geometry.getAttribute("position") as BufferAttribute;
+    const frame = link.frame, stage = frame?.stage, edges = ((stage && link.stages?.[stage.index]?.lines) || []).slice(0, MOST_LINES);
+    const isShown = edges.length > 0;
+    if (glow.current) glow.current.visible = isShown;
+    if (thread.current) thread.current.visible = isShown;
+    needles.current.forEach((needle) => { if (needle) needle.visible = false; });
+    if (!frame || !stage || !isShown) return;
+    const edgeLines = edgeGeometry.getAttribute("position") as BufferAttribute, threadLines = threadGeometry.getAttribute("position") as BufferAttribute;
     const at = (v: number) => [frame.positions[v * 3], frame.positions[v * 3 + 1], frame.positions[v * 3 + 2]] as const;
-    position.array.fill(0);
-    edges.slice(0, MOST_LINES).forEach((edge, k) => {
-      const reached = Math.max(1, Math.round(stage.share * (edge.length - 1)));
-      for (let i = 0; i < Math.min(reached, edge.length - 1); i++) {
-        position.setXYZ((k * most + i) * 2, ...at(edge[i]));
-        position.setXYZ((k * most + i) * 2 + 1, ...at(edge[i + 1]));
+    edgeLines.array.fill(0);
+    threadLines.array.fill(0);
+    stageStitches(link, stage).forEach((along, k) => {
+      const edge = edges[k], reach = along * (edge.length - 1), whole = Math.floor(reach);
+      for (let i = 0; i < edge.length - 1; i++) {
+        edgeLines.setXYZ((k * most + i) * 2, ...at(edge[i]));
+        edgeLines.setXYZ((k * most + i) * 2 + 1, ...at(edge[i + 1]));
+        if (i < whole) {
+          threadLines.setXYZ((k * most + i) * 2, ...at(edge[i]));
+          threadLines.setXYZ((k * most + i) * 2 + 1, ...at(edge[i + 1]));
+        }
       }
-      needles.current[k]?.position.set(...at(edge[Math.min(reached, edge.length - 1)]));
+      // The needle between two points, so it runs smoothly; shown only while it is sewing that edge.
+      const needle = needles.current[k], from = at(edge[whole]), to = at(edge[Math.min(whole + 1, edge.length - 1)]), part = reach - whole;
+      if (needle && along > 0 && along < 1) {
+        needle.visible = true;
+        needle.position.set(from[0] + (to[0] - from[0]) * part, from[1] + (to[1] - from[1]) * part, from[2] + (to[2] - from[2]) * part);
+      }
     });
-    position.needsUpdate = true;
+    edgeLines.needsUpdate = true;
+    threadLines.needsUpdate = true;
   });
 
   return (
     <>
-      <lineSegments ref={lines} geometry={geometry} frustumCulled={false} renderOrder={2}>
-        <lineBasicMaterial color={GLOW} toneMapped={false} depthTest={false} transparent opacity={0.95} />
+      <lineSegments ref={glow} geometry={edgeGeometry} frustumCulled={false} renderOrder={2}>
+        <lineBasicMaterial color={GLOW} toneMapped={false} depthTest={false} transparent opacity={0.45} />
+      </lineSegments>
+      <lineSegments ref={thread} geometry={threadGeometry} frustumCulled={false} renderOrder={3}>
+        <lineBasicMaterial color={THREAD} toneMapped={false} depthTest={false} transparent opacity={0.95} />
       </lineSegments>
       {Array.from({ length: MOST_LINES }, (_, k) => (
-        <mesh key={k} ref={(needle) => { needles.current[k] = needle; }} visible={false} renderOrder={3}>
+        <mesh key={k} ref={(needle) => { needles.current[k] = needle; }} visible={false} renderOrder={4}>
           <sphereGeometry args={[NEEDLE_M, 12, 8]} />
-          <meshBasicMaterial color={GLOW} toneMapped={false} depthTest={false} />
+          <meshBasicMaterial color={NEEDLE} toneMapped={false} depthTest={false} />
+          <mesh renderOrder={4}>
+            <sphereGeometry args={[HALO_M, 16, 10]} />
+            <meshBasicMaterial color={THREAD} toneMapped={false} depthTest={false} transparent opacity={0.35} blending={AdditiveBlending} depthWrite={false} />
+          </mesh>
         </mesh>
       ))}
     </>

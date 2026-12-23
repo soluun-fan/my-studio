@@ -15,6 +15,7 @@ import { useShape } from "../_features/useShape";
 import { photoChoice } from "../_features/photoChoice";
 import { sashChoiceOf } from "../_features/sashChoiceOf";
 import { useStudioReview } from "../_features/useStudioReview";
+import { useSewingStage } from "../_features/useSewingStage";
 import { reviewForKind } from "../_features/reviewForKind";
 import PhotoGuideLines from "./PhotoGuideLines";
 import PhotoPartsList from "./PhotoPartsList";
@@ -37,6 +38,9 @@ export default function PhotoReference({ photo, details, look: { spec, fabric, p
   const dictionary = useDictionary(), t = dictionary.photo.reference;
   /** Until the user opens or folds it: open beside the garment, folded on a phone, where it would cover it. */
   const [isOpen, setIsOpen] = useState<boolean | null>(null);
+  // While «Амьдаар оёх» sews, the photo shrinks to a thumbnail so it does not hide the энгэр (owner, 2026-12-23); a click opens it again.
+  const isSewing = useSewingStage() !== null, [isSmall, setIsSmall] = useState(false), [wasSewing, setWasSewing] = useState(false);
+  if (isSewing !== wasSewing) { setWasSewing(isSewing); if (isSewing) setIsSmall(true); }
   const review = reviewForKind(useStudioReview(true), garmentKind(spec)), guides = review?.guides, dragHint = dictionary.photo.review.dragHint;
   const shape = useShape(), found = usePhotoParts(review, spec.addedParts), missing = photoLeftOut(details, review?.leftOut, dictionary);
   const current = { fit: spec.style.fit, neckline: spec.style.neckline, skirt: spec.style.skirt ?? "straight", sleeve: garmentKind(spec) === "dress" ? (spec.style.dressSleeve ?? "none") : spec.measurements.sleeve, length: spec.measurements.length, fabric, print, belt: sashChoiceOf(spec.style),
@@ -54,6 +58,12 @@ export default function PhotoReference({ photo, details, look: { spec, fabric, p
     </button>
   );
   if (isOpen === false) return folded;
+  if (isSmall) return (
+    <button type="button" onClick={() => setIsSmall(false)} aria-label={t.show} title={t.show} className="absolute bottom-3 left-3 z-20 overflow-hidden rounded-md border border-line bg-surface/95 shadow-lg max-sm:hidden">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={photo} alt={t.alt} className="block size-14 object-cover" />
+    </button>
+  );
 
   return (
     <>
