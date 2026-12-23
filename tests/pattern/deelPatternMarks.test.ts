@@ -32,6 +32,7 @@ describe("the deel's body piece carries the block's энгэр and back neck (DT
 
   it("goes into the DXF as internal lines (layer 8)", () => {
     const dxf = patternDxf(draftDeelPattern(deelSpecOf(DEEL_DEMO_INPUT, 76)), "deel");
-    expect(dxf.match(/POLYLINE\n8\n8\n/g)).toHaveLength(2);
+    // The body's энгэр and back neck, and the collar's knot join (D-97).
+    expect(dxf.match(/POLYLINE\n8\n8\n/g)).toHaveLength(3);
   });
 });
