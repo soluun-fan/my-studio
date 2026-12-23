@@ -1,4 +1,5 @@
 import type { DrapedGarment, DrapeRequest } from "@/types/drape";
+import type { UnderLayerStore } from "@/types/outfit";
 import type { GarmentSpec } from "@/types/pattern";
 import { drapeOn } from "./drapeOn";
 import { drapeOutfit } from "./drapeOutfit";
@@ -10,11 +11,11 @@ import { outfitWearer } from "./outfitWearer";
  * its finished cloth, which they meet but do not move (as an outfit's garments, D12), on one body. Both come back as one garment's
  * parts. Trims (G1, G2) hold the inner garment only. Under an outfit, the inner garment is the outfit's outermost layer.
  */
-export function drapeDressedLast(request: DrapeRequest, { inner, outer }: { inner: GarmentSpec; outer: GarmentSpec }, beat?: () => void): DrapedGarment {
+export function drapeDressedLast(request: DrapeRequest, { inner, outer }: { inner: GarmentSpec; outer: GarmentSpec }, beat?: () => void, store?: UnderLayerStore): DrapedGarment {
   const { fabric, tuning, pieceFabrics, pieceContacts, quality } = request;
   const outerRequest = { ...request, spec: outer, trims: undefined };
   if (request.outfit?.length) {
-    const dressed = drapeOutfit({ ...outerRequest, outfit: [...request.outfit, { spec: inner, fabric, tuning, pieceFabrics, pieceContacts }] }, beat);
+    const dressed = drapeOutfit({ ...outerRequest, outfit: [...request.outfit, { spec: inner, fabric, tuning, pieceFabrics, pieceContacts }] }, beat, store);
     const layers = dressed.outfit ?? [];
     return { parts: [...(layers.at(-1) ?? []), ...dressed.parts], outfit: layers.slice(0, -1) };
   }
