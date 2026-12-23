@@ -1,21 +1,23 @@
 import type { DrapedGarment, DrapedPart, DrapeRequest, WornCloth } from "@/types/drape";
-import type { OutfitGarment } from "@/types/outfit";
+import type { OutfitGarment, UnderLayers, UnderLayerStore } from "@/types/outfit";
 import { drapeOn } from "./drapeOn";
 import { joinWornCloth } from "./joinWornCloth";
 import { outfitWearer } from "./outfitWearer";
 
 /** Outfits underneath kept while the garment over them is tried in one fabric after another: the last few, by what they are. */
 const REMEMBERED = 3;
-const remembered = new Map<string, { layers: DrapedPart[][]; worn: WornCloth | undefined }>();
+const remembered = new Map<string, UnderLayers>();
 
 /**
  * An outfit draped (plan D12): every garment of `request.outfit` worn under the request's own (no `isOver`) in turn from the body
  * out, each put on over the finished cloth of those inside it (which it meets but does not move), then the request's own garment
  * over them all, then those flagged `isOver` over that (D-65: a dress over the tee being edited), on one body (`outfitWearer`).
  * The order is the layering: an outer garment stays outside an inner one. The garments underneath are remembered, so changing
- * only a garment over them drapes only it (and those over it) again. `outfit` comes back in the request's order.
+ * only a garment over them drapes only it (and those over it) again; `store` keeps them between requests too (a server's disk, so
+ * another worker, a restarted server or a repeat skips draping them: a jacket over a tee spent 45 of its 173 s on the tee). Kept
+ * layers are exactly as draped, so the garment over them is the same to the bit. `outfit` comes back in the request's order.
  */
-export function drapeOutfit(request: DrapeRequest, beat?: () => void): DrapedGarment {
+export function drapeOutfit(request: DrapeRequest, beat?: () => void, store?: UnderLayerStore): DrapedGarment {
   const outfit = request.outfit ?? [];
   const under = outfit.filter((garment) => !garment.isOver), over = outfit.filter((garment) => garment.isOver);
   const wearer = outfitWearer(request);
@@ -26,7 +28,7 @@ export function drapeOutfit(request: DrapeRequest, beat?: () => void): DrapedGar
     return { parts, worn: joinWornCloth(worn, key, state.positions.subarray(0, own * 3), state.grain.triangles, onArm) };
   };
   const key = JSON.stringify([under, wearer, request.quality]);
-  let below = remembered.get(key);
+  let below = remembered.get(key) ?? store?.read(key) ?? undefined;
   if (!below) {
     const layers: DrapedPart[][] = [];
     let worn: WornCloth | undefined;
@@ -36,6 +38,9 @@ export function drapeOutfit(request: DrapeRequest, beat?: () => void): DrapedGar
       worn = dressed.worn;
     });
     below = { layers, worn };
+    if (under.length) store?.write(key, below);
+  }
+  if (!remembered.has(key)) {
     for (const oldest of remembered.keys()) { if (remembered.size < REMEMBERED) break; remembered.delete(oldest); }
     remembered.set(key, below);
   }

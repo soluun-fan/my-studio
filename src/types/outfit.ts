@@ -1,4 +1,4 @@
-import type { DrapeRequest } from "./drape";
+import type { DrapedPart, DrapeRequest, WornCloth } from "./drape";
 
 /**
  * One garment of an outfit worn with the request's own (plan D12, D-65): its pattern, fabric (tuned, per piece) and pieces' layers,
@@ -8,3 +8,12 @@ import type { DrapeRequest } from "./drape";
  * `hex`: the colour it is shown in (#rrggbb), as a photo showed it; its kind's own colour when missing (`outfitColour`). Render only.
  */
 export type OutfitGarment = Pick<DrapeRequest, "spec" | "fabric" | "tuning" | "pieceFabrics" | "pieceContacts" | "construction"> & { isOver?: true; isHidden?: true; hex?: string };
+
+/** An outfit's garments worn under the edited one, draped: each one's parts (innermost first) and their finished cloth joined, which the next is put on over. */
+export type UnderLayers = { layers: DrapedPart[][]; worn: WornCloth | undefined };
+
+/**
+ * Where draped under-layers are kept between requests (a server's disk): `read` gives those kept under `key` (exactly as draped) or
+ * null; `write` keeps them. Neither throws: a failed read is a miss, a failed write is skipped.
+ */
+export type UnderLayerStore = { read: (key: string) => UnderLayers | null; write: (key: string, below: UnderLayers) => void };
