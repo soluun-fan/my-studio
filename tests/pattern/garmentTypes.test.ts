@@ -56,7 +56,9 @@ describe("garment types from a photo (D-93)", () => {
 
   it("gives each type what its name says", () => {
     expect(specOf("hoodie").spec.style.collar).toBe("hood");
-    expect(specOf("shirt").spec).toMatchObject({ kind: "jacket", style: { collar: "shirt" } });
+    expect(specOf("shirt").spec.kind).toBe("jacket");
+    expect(specOf("shirt", { collar: seen("shirt"), details: ["collar"] }).spec.style.collar).toBeUndefined();
+    expect(specOf("trench_coat", { details: ["lapels"] }).spec.style.collar).toBeUndefined();
     expect(specOf("shirt").spec.style.closure).toBeUndefined();
     expect(specOf("cardigan").spec.style.closure).toBeUndefined();
     expect(specOf("zip_hoodie").spec.style).toMatchObject({ collar: "hood", closure: "zip" });
