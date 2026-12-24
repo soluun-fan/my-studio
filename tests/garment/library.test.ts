@@ -1,3 +1,5 @@
+import { existsSync } from "node:fs";
+import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { libraryEntries, type LibraryTab } from "@/app/(main)/studio/_features/libraryEntries";
 import { libraryItemSchema } from "@/app/(main)/studio/_features/libraryItemSchema";
@@ -23,10 +25,10 @@ describe("the Library (A4)", () => {
     expect(libraryEntries("avatars", state, t).find((entry) => entry.isCurrent)?.id).toBe("avatar-body-female");
   });
 
-  it("offers a deel and a jacket too (P1, D-60), their cards draped until they have a shipped picture", () => {
+  it("offers a deel, jacket and vest too, every garment card a shipped picture, never a server drape (D-103)", () => {
     const entries = libraryEntries("garments", state, getDictionary("en"));
-    for (const kind of ["deel", "jacket"]) expect(entries.find(({ id }) => id === `garment-${kind}`)?.still).toBeUndefined();
-    expect(entries.map(({ id }) => id)).toEqual(expect.arrayContaining(["garment-deel", "garment-jacket"]));
+    for (const { still } of entries) expect(still && existsSync(path.join("public", still))).toBe(true);
+    expect(entries.map(({ id }) => id)).toEqual(expect.arrayContaining(["garment-deel", "garment-jacket", "garment-vest"]));
     expect(entries.find(({ id }) => id === "garment-tee")?.still).toBe("/library/garment-tee-female.png");
   });
 

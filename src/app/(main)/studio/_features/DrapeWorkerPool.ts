@@ -4,8 +4,11 @@ import { DrapeTooLongError } from "./DrapeTooLongError";
 
 /** Workers at most, leaving the machine a couple of cores for everything else. */
 const MOST_WORKERS = 4;
-/** An idle worker is kept this long (ms): a warm one drapes faster, but holds memory. */
-const IDLE_MS = 60_000;
+/**
+ * An idle worker is kept this long (ms): a warm one drapes faster (it remembers the mannequin and the sewn garment, about 5 s of a
+ * tee's drape), but holds memory. A minute lost them whenever someone paused to look (2026-12-24).
+ */
+const IDLE_MS = 10 * 60_000;
 /**
  * A worker silent for this long (ms) is stuck and is replaced: a drape says now and then that it is still working (any message but its
  * answer, which is a string), so a long garment is not mistaken for a stuck one. Counted in checks, so the time a computer sleeps is not.
