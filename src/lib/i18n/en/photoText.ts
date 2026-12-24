@@ -13,7 +13,6 @@ export const photoText = {
   submit: "Make my pattern",
   reading: "Reading your garment…",
   opening: "Opening your pattern…",
-  examples: "Try an example:",
   notTee: "We couldn’t find a garment in this photo. Try a photo where one garment is clearly visible, or open the closest tee, or the vest if it is one.",
   openAnyway: "Open the closest tee",
   openAsVest: "Open as a vest (khantaaz)",

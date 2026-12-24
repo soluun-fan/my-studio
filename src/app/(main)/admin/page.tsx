@@ -4,6 +4,7 @@ import AdminNotice from "@/components/admin/AdminNotice";
 import { getDictionary } from "@/lib/i18n/getDictionary";
 import { getLocale } from "@/lib/i18n/getLocale";
 import AnalyticsSection from "./_components/AnalyticsSection";
+import FeedbackSection from "./_components/FeedbackSection";
 import FunnelSection from "./_components/FunnelSection";
 import MembersSection from "./_components/MembersSection";
 import OverviewSection from "./_components/OverviewSection";
@@ -41,6 +42,7 @@ export default async function AdminPage({ searchParams }: AdminPageProps) {
           <>
             {!dashboard.isSynced && <AdminNotice text={t.admin.syncFailed} tone="warn" />}
             <OverviewSection overview={dashboard.overview} text={t.admin} />
+            <FeedbackSection messages={dashboard.feedback} text={t.admin} locale={locale} />
             <FunnelSection funnel={dashboard.funnel} text={t.admin} />
             <AnalyticsSection journey={dashboard.journey} audience={dashboard.audience} registered={dashboard.registered} query={query} text={t.analytics} questions={t.onboarding} locale={locale} />
             <MembersSection members={dashboard.members} query={query} text={t.admin} locale={locale} />

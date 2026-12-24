@@ -1,17 +1,13 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond } from "next/font/google";
 import { SITE } from "@/config/site";
-import { STYLE_PRESETS } from "@/lib/constants";
 import { getDictionary } from "@/lib/i18n/getDictionary";
 import { getLocale } from "@/lib/i18n/getLocale";
-import HomeCta from "./_components/HomeCta";
+import ContactSection from "./_components/ContactSection";
 import HomeFooter from "./_components/HomeFooter";
 import HomeNav from "./_components/HomeNav";
-import HowItWorks from "./_components/HowItWorks";
 import LandingHero from "./_components/LandingHero";
 import ModelGrid from "./_components/ModelGrid";
-import ShowcaseSection from "./_components/ShowcaseSection";
-import DressWaitlist from "./_components/DressWaitlist";
 import HomeFaq from "./_components/HomeFaq";
 import HomeTracking from "./_components/HomeTracking";
 import StickyCta from "./_components/StickyCta";
@@ -41,21 +37,20 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function HomePage() {
   const locale = await getLocale();
   const t = getDictionary(locale);
-  // "Try an example" under the hero's photo card: the ready-made designs, straight into the studio.
-  const examples = STYLE_PRESETS.map((preset) => ({ href: `/studio?model=${preset.slug}`, label: t.studio.presets[preset.slug].label }));
 
   return (
-    <div className={`uran isolate min-h-screen bg-charcoal font-sans text-ink [font-variant-numeric:lining-nums] ${serif.variable}`}>
+    <div className={`uran isolate min-h-screen bg-onyx font-sans text-ink [font-variant-numeric:lining-nums] ${serif.variable}`}>
       <HomeNav text={t.home.nav} locale={locale} signIn={t.account.signIn} />
       <main>
-        <LandingHero text={t.home.landing.hero} photoText={t.photo} examples={examples} />
+        <LandingHero text={t.home.landing.hero} photoText={t.photo} patternText={t.pattern} />
         <ModelGrid text={t.home.models} studioText={t.studio} />
-        <HowItWorks text={t.home.how} cta={t.home.primaryCta} patternText={t.pattern} />
         <UranMadeGallery text={t.home.made} />
-        <ShowcaseSection text={t.home.landing.showcase} />
-        <HomeCta text={t.home.cta} cta={t.home.primaryCta} />
-        <DressWaitlist text={t.home.waitlist} />
-        <HomeFaq text={t.home.faq} />
+        <div className="bg-fog text-onyx">
+          <div className="mx-auto grid max-w-[1440px] gap-20 px-5 py-20 sm:px-8 sm:py-28 lg:grid-cols-2 lg:gap-24">
+            <ContactSection text={t.home.contact} />
+            <HomeFaq text={t.home.faq} />
+          </div>
+        </div>
       </main>
       <HomeFooter text={t.home.footer} />
       <StickyCta label={t.home.primaryCta} />

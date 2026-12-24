@@ -10,24 +10,25 @@ export type ModelCardProps = {
   tag: string;
   title: string;
   startLabel: string;
+  /** The flat colour behind the figure (a background class). */
+  ground: string;
 };
 
 /**
- * One ready-made design: the figure alone, straight on the page, then its name and the way into the studio. The picture is the 3D studio's
- * own, with nothing behind it (`public/models/cutout/<slug>.webp`, transparent, its shadow kept); re-make it when the 3D or the design changes.
+ * One ready-made design as a lookbook plate: the figure on its own flat colour, then its name and the way into the studio. The picture is
+ * the 3D studio's own (`public/models/cutout/<slug>.webp`, transparent, its shadow kept); re-make it when the 3D or the design changes.
  */
-export default function ModelCard({ slug, href, image, imageAlt, tag, title, startLabel }: ModelCardProps) {
+export default function ModelCard({ slug, href, image, imageAlt, tag, title, startLabel, ground }: ModelCardProps) {
   return (
-    <li>
-      <Link href={href} data-cta={`models-${slug}`}
-        className="group block text-center focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-burgundy">
-        <div className="relative aspect-[8/9]">
-          <Image src={image} alt={imageAlt} fill sizes="(min-width: 1024px) 23vw, 46vw"
-            className="object-contain transition duration-[1400ms] ease-out group-hover:scale-[1.035] motion-reduce:transition-none" />
+    <li className="group/card first:col-span-2">
+      <Link href={href} data-cta={`models-${slug}`} className="group flex h-full flex-col items-start text-onyx focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-onyx">
+        <div className={`relative aspect-[6/7] w-full group-first/card:max-lg:aspect-square lg:group-first/card:aspect-auto lg:group-first/card:flex-1 overflow-hidden ${ground}`}>
+          <Image src={image} alt={imageAlt} fill sizes="(min-width: 1024px) 24vw, 48vw"
+            className="object-contain object-bottom px-2 pt-5 transition duration-700 ease-out group-hover:scale-[1.04] motion-reduce:transition-none" />
         </div>
-        <p className="mt-5 text-[10.5px] tracking-[0.16em] text-ink-black/60 uppercase max-sm:tracking-[0.1em]">{tag}</p>
-        <h3 className="mt-2 font-serif text-[22px] leading-tight font-normal text-ink-black sm:text-[28px]">{title}</h3>
-        <span className="mt-4 inline-block border border-ink-black/30 px-4 py-2.5 text-[11px] font-medium tracking-[0.16em] text-ink-black/85 uppercase max-sm:px-3 max-sm:tracking-[0.08em] transition group-hover:border-ink-black group-hover:bg-ink-black group-hover:text-ivory">{startLabel}</span>
+        <h3 className="mt-5 font-serif text-[26px] leading-none sm:text-[30px] font-medium">{title}</h3>
+        <p className="mt-2 text-[14px] text-onyx/75">{tag}</p>
+        <span className="mt-3 inline-block border-b border-onyx/40 pb-0.5 text-[14px] font-medium transition group-hover:border-onyx">{startLabel}</span>
       </Link>
     </li>
   );

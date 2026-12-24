@@ -1,53 +1,13 @@
-/*
- * Home, first screen: the figure settles in, the words rise out of a blur one by one, the tailor's marks draw
- * themselves onto the garment and the pattern sheet draws its pieces. Everyone who asks for less motion sees it all still.
- */
-@keyframes hero-rise { from { opacity: 0; transform: translateY(0.45em); filter: blur(10px); } to { opacity: 1; transform: none; filter: none; } }
-.hero-rise { animation: hero-rise 1s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms) both; }
+/* Home, first screen: the words rise into place one after another and the figure settles in. Still for reduced motion. */
+@keyframes hero-rise { from { opacity: 0; transform: translateY(0.45em); } to { opacity: 1; transform: none; } }
+.hero-rise { animation: hero-rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms) both; }
 
-@keyframes hero-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes hero-fade { from { opacity: 0; } }
 .hero-fade { animation: hero-fade 1.2s ease var(--d, 0ms) both; }
 
-/* The picture: a slow settle from slightly closer (scale, so Tailwind's own `translate` keeps it centred). */
-@keyframes hero-figure { from { opacity: 0; transform: scale(1.07); } to { opacity: 1; transform: none; } }
-.hero-figure { animation: hero-figure 2.6s cubic-bezier(0.2, 0.6, 0.2, 1) both; transform-origin: 50% 45%; }
-/* Tablets and up: the picture's grey studio wall melts into the black page around the figure. */
-@media (width >= 48rem) {
-  .hero-mask {
-    mask-image: radial-gradient(ellipse 50% 60% at 50% 46%, #000 58%, transparent 100%);
-    -webkit-mask-image: radial-gradient(ellipse 50% 60% at 50% 46%, #000 58%, transparent 100%);
-  }
-}
-
-/* The second line of the headline: ivory into taupe with a slow light passing over it. */
-@keyframes hero-shine { from { background-position: 100% 0; } to { background-position: -100% 0; } }
-.hero-accent {
-  background: linear-gradient(100deg, #b8a58a 0%, #f7f5f0 35%, #e9c9a8 50%, #f7f5f0 65%, #b8a58a 100%) 0 0 / 200% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: hero-shine 9s linear 1.4s infinite;
-}
-
-/* Tailor's marks: leader lines grow out of their dot, the dimension line opens from its middle. */
-@keyframes hero-grow-x { from { transform: scaleX(0); } to { transform: none; } }
-.hero-leader { transform-origin: left center; animation: hero-grow-x 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms) both; }
-.hero-span { transform-origin: center; animation: hero-grow-x 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms) both; }
-@keyframes hero-ping { 0% { transform: scale(1); opacity: 0.7; } 80%, 100% { transform: scale(3.2); opacity: 0; } }
-.hero-ping { animation: hero-ping 2.4s cubic-bezier(0, 0, 0.2, 1) infinite; }
-
-/* Pattern pieces drawn with the pen (`pathLength="1"` on each path). */
-@keyframes hero-stroke { to { stroke-dashoffset: 0; } }
-.hero-stroke { stroke-dasharray: 1; stroke-dashoffset: 1; animation: hero-stroke 1.8s cubic-bezier(0.4, 0, 0.2, 1) var(--d, 0ms) forwards; }
-
-/* Film grain over the whole screen, so the black has a surface. */
-.hero-grain {
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
-  opacity: 0.07;
-  mix-blend-mode: overlay;
-}
+@keyframes hero-figure { from { opacity: 0; transform: translateY(3%); } to { opacity: 1; transform: none; } }
+.hero-figure { animation: hero-figure 1.4s cubic-bezier(0.2, 0.6, 0.2, 1) both; }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-rise, .hero-fade, .hero-figure, .hero-leader, .hero-span, .hero-accent, .hero-ping { animation: none; }
-  .hero-stroke { animation: none; stroke-dashoffset: 0; }
+  .hero-rise, .hero-fade, .hero-figure { animation: none; }
 }

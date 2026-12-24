@@ -40,6 +40,9 @@
   --color-stone: #b8aea2;
   --color-burgundy: #763b43;
   --color-taupe: #b8a58a;
+  /* The home page's two grounds (owner, 2026-12-24: grey, black and white): black for type and dark sections, a mid grey. The clothes carry the colour. */
+  --color-onyx: #161616;
+  --color-fog: #d2d2d2;
   /* The bright paper the ready-made designs stand on, and the warm near-black of the dark sections. */
   --color-paper: #fbfaf7;
   --color-charcoal: #1a1917;
@@ -188,8 +191,8 @@
 @media (scripting: none) { .reveal { opacity: 1; transform: none; } }
 
 /* Home: a studio widget shown on the ivory page takes the page's burgundy as its accent instead of the studio's pink. */
-/* The home hero's photo card (dark glass on the hero's black): neutral surfaces and an ivory accent, no pink. */
-.uran.hero-card { --surface: rgb(255 255 255 / 0.07); --surface-2: rgb(255 255 255 / 0.04); --surface-3: rgb(255 255 255 / 0.12); --line: rgb(255 255 255 / 0.12); --line-strong: rgb(255 255 255 / 0.24); --ink: #f7f5f0; --ink-2: rgb(247 245 240 / 0.72); --ink-3: rgb(247 245 240 / 0.45); --accent: #f7f5f0; --accent-strong: #f7f5f0; --accent-ink: #141414; --accent-soft: rgb(247 245 240 / 0.1); }
+/* The home header and the hero's photo card: white paper on the grey, with black for its lines, words and button. */
+.uran.light.hero-card { --surface: #ffffff; --surface-2: #f1f1f1; --surface-3: #e4e4e4; --line: rgb(22 22 22 / 0.16); --line-strong: rgb(22 22 22 / 0.36); --ink: #161616; --ink-2: rgb(22 22 22 / 0.82); --ink-3: rgb(22 22 22 / 0.68); --accent: #161616; --accent-strong: #161616; --accent-ink: #ffffff; --accent-soft: rgb(22 22 22 / 0.08); }
 .uran.light.landing-accent { --accent: #763b43; --accent-strong: #763b43; --accent-ink: #f7f5f0; --accent-soft: color-mix(in srgb, #763b43 10%, transparent); }
 
 /*

@@ -4,6 +4,7 @@
  * Visits and photo runs are kept apart, for people who may never sign in: `journey_visitors` is one browser (a random id from
  * a cookie), `journey_events` what it did (`dedupe_key` is unique, so a repeated call never counts twice), and
  * `member_onboarding` one row per member with their two first answers. Their `member_key` is a hash of the account id.
+ * `feedback` holds the messages left on the home page, tied to nobody unless they wrote a contact.
  * Row level security is on with no policies, so a host that serves tables over a public API (Supabase) shows them to nobody.
  * Idempotent: applied once per server process.
  */
@@ -66,6 +67,14 @@ create table if not exists member_onboarding (
   source_other text,
   created_at timestamptz not null default now()
 );
+create table if not exists feedback (
+  id bigint generated always as identity primary key,
+  message text not null,
+  contact text,
+  created_at timestamptz not null default now()
+);
+create index if not exists feedback_created_at on feedback (created_at desc);
+alter table feedback enable row level security;
 alter table journey_visitors enable row level security;
 alter table journey_events enable row level security;
 alter table member_onboarding enable row level security;

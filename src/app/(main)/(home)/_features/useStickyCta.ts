@@ -4,12 +4,12 @@ import { useEffect, useState } from "react";
 
 /**
  * Whether the phone's sticky "Get your free pattern" bar shows: once the hero's button has scrolled off the top, and until the
- * closing call to action (`#get-started`) comes into view (it stays hidden from there down).
+ * contact form (`#contact`) comes into view (it stays hidden from there down).
  */
 export function useStickyCta(): boolean {
   const [isShown, setIsShown] = useState(false);
   useEffect(() => {
-    const hero = document.querySelector('[data-cta="hero"]'), closing = document.getElementById("get-started");
+    const hero = document.querySelector('[data-cta="hero"]'), closing = document.getElementById("contact");
     if (!hero || !closing) return;
     const place = { isPastHero: false, isBeforeClosing: true };
     const observer = new IntersectionObserver((entries) => {

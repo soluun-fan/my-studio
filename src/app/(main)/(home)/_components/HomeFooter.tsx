@@ -4,8 +4,8 @@ import { SITE } from "@/config/site";
 import type { Dictionary } from "@/types/i18n";
 
 /**
- * Dark footer: the logo, the link columns (contact links only for those filled in `src/config/site.ts`), the beta note with a
- * feedback link, and the name set across the full width at the very bottom.
+ * Black footer: the logo, the link columns (contact links only for those filled in `src/config/site.ts`), the beta note,
+ * and the name set across the full width at the very bottom.
  */
 export default function HomeFooter({ text }: { text: Dictionary["home"]["footer"] }) {
   const columns = [
@@ -20,8 +20,7 @@ export default function HomeFooter({ text }: { text: Dictionary["home"]["footer"
     {
       title: text.learnTitle,
       links: [
-        { href: "#showcase", label: text.showcase },
-        { href: "#how", label: text.how },
+        { href: "#contact", label: text.feedback },
       ],
     },
     {
@@ -33,15 +32,14 @@ export default function HomeFooter({ text }: { text: Dictionary["home"]["footer"
       ].filter((link) => link.href),
     },
   ].filter((column) => column.links.length > 0);
-  const feedbackEmail = SITE.feedbackEmail || SITE.email;
 
   return (
-    <footer className="overflow-hidden border-t border-white/10 bg-charcoal">
+    <footer className="overflow-hidden bg-onyx">
       <div className="mx-auto grid max-w-[1440px] gap-12 px-5 pt-16 pb-10 sm:px-8 md:grid-cols-[2fr_repeat(3,1fr)]">
         <div>
           <Link href="/" className="flex items-center gap-2.5 max-md:min-h-11">
             <BrandLogo className="size-8" />
-            <span className="font-serif text-[22px] font-medium tracking-[0.32em] text-ivory uppercase">Uran</span>
+            <span className="font-serif text-[22px] font-medium tracking-[0.32em] text-white uppercase">Uran</span>
           </Link>
         </div>
         {columns.map((column) => (
@@ -62,16 +60,11 @@ export default function HomeFooter({ text }: { text: Dictionary["home"]["footer"
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8">
         <p className="flex flex-wrap items-center gap-x-4 border-t border-white/10 py-5 text-[13px] text-white/60">
           {text.note}
-          {feedbackEmail && (
-            <a href={`mailto:${feedbackEmail}`} className="text-white/80 underline underline-offset-4 hover:text-white max-md:inline-flex max-md:min-h-11 max-md:min-w-11 max-md:items-center">
-              {text.feedback}
-            </a>
-          )}
         </p>
       </div>
       <p
         aria-hidden
-        className="pointer-events-none -mb-[4vw] text-center font-serif text-[27vw] leading-[0.8] font-normal tracking-[0.04em] text-white/[0.05] select-none"
+        className="pointer-events-none -mb-[4vw] text-center font-serif text-[27vw] leading-[0.8] font-normal tracking-[0.04em] text-fog/15 select-none"
       >
         URAN
       </p>

@@ -10,6 +10,4 @@ export const SITE = {
   instagram: "",
   /** Contact address, shown in the footer. */
   email: "",
-  /** Where "Send feedback" writes to (mailto). */
-  feedbackEmail: "",
 };
