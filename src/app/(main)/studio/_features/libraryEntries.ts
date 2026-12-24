@@ -4,7 +4,7 @@ import { garmentKind } from "@/lib/pattern/garmentKind";
 import type { DrapeRequest } from "@/types/drape";
 import type { MannequinSettings } from "@/types/garment3d";
 import type { Dictionary } from "@/types/i18n";
-import type { GarmentKind, GarmentSpec } from "@/types/pattern";
+import type { GarmentSpec } from "@/types/pattern";
 import type { LibraryItem } from "./libraryItemSchema";
 import type { ProjectFile } from "./projectFileSchema";
 
@@ -23,9 +23,6 @@ export type LibraryEntry = {
 
 type LibraryState = { spec: GarmentSpec; mannequin: MannequinSettings; colour: string; recent: ProjectFile[] };
 
-/** Garments with no picture in `public/library` yet: their card drapes its own. TODO: make their pictures. */
-const UNPICTURED: readonly GarmentKind[] = ["deel", "jacket", "vest"];
-
 /**
  * The cards of one Library tab. Garments are draped in jersey on a standing body of the avatar's gender, so their thumbnails
  * do not change (and drape again) with every edit; only the colour follows the garment's.
@@ -38,7 +35,7 @@ export function libraryEntries(tab: LibraryTab, state: LibraryState, t: Dictiona
   const still = <Entry extends { id: string }>(entry: Entry, byGender: boolean) => ({ ...entry, still: `/library/${entry.id}${byGender ? `-${mannequin.gender}` : ""}.png` });
   if (tab === "garments") return [
     ...GARMENT_KINDS.map((kind) => ({ id: `garment-${kind}`, item: { type: "garment" as const, garment: kind }, label: t.studio.customize.kinds[kind],
-      isCurrent: garmentKind(state.spec) === kind, thumbnail: dressed(applyGarmentKind(DEFAULT_SPEC, kind)) })).map((entry) => (UNPICTURED.includes(entry.item.garment) ? entry : still(entry, true))),
+      isCurrent: garmentKind(state.spec) === kind, thumbnail: dressed(applyGarmentKind(DEFAULT_SPEC, kind)) })).map((entry) => still(entry, true)),
     ...STYLE_PRESETS.map((preset) => ({ id: `preset-${preset.slug}`, item: { type: "preset" as const, slug: preset.slug }, label: t.studio.presets[preset.slug].label,
       isCurrent: false, thumbnail: dressed(preset.spec) })).map((entry) => still(entry, true)),
   ];
