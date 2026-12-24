@@ -4,6 +4,7 @@ import type { UndraftedDetail } from "@/types/ai";
 import type { PhotoMeasures } from "@/types/photo";
 import { garmentKind } from "./garmentKind";
 import { sashPatternOf } from "./sashPatternOf";
+import { hasSleeveLength } from "./hasSleeveLength";
 
 /**
  * Studio link that opens with this garment's kind, style and length (read back by the studio's `readSpecParams`), and with a
@@ -19,7 +20,8 @@ export function studioSpecHref(
   const params = new URLSearchParams({ garment });
   params.set("fit", spec.style.fit);
   params.set("neckline", spec.style.neckline);
-  params.set("sleeve", String(spec.measurements.sleeve));
+  // A sleeve length only for a garment whose draft takes one (D-105): never on a хантааз, a skirt, trousers or a dress.
+  if (hasSleeveLength(garment)) params.set("sleeve", String(spec.measurements.sleeve));
   params.set("length", String(spec.measurements.length));
   if (spec.style.skirt) params.set("skirt", spec.style.skirt);
   if (spec.style.hasSash) params.set("sash", spec.style.sashWidth ?? "1");
@@ -76,6 +78,8 @@ export function studioSpecHref(
     params.set("topRung", measures.top.rung);
     params.set("topShare", measures.top.share.toFixed(3));
   }
-  if (typeof measures?.sleeveAt === "number") params.set("sleeveAt", measures.sleeveAt.toFixed(3));
+  // Where the sleeves end on the arm: a sleeve length, or a dress's sleeve style (D-81); a garment with no sleeves has neither.
+  const isSleevedDress = garment === "dress" && spec.style.dressSleeve !== undefined && spec.style.dressSleeve !== "none";
+  if (typeof measures?.sleeveAt === "number" && (hasSleeveLength(garment) || isSleevedDress)) params.set("sleeveAt", measures.sleeveAt.toFixed(3));
   return `/studio?${params.toString()}`;
 }

@@ -1,6 +1,7 @@
 import { ADDED_PART_LIMITS } from "@/lib/pattern/addedPartLimits";
 import { garmentKind } from "@/lib/pattern/garmentKind";
 import { KIND_MEASUREMENT_FIELDS } from "@/lib/pattern/kindMeasurementFields";
+import { measurementOf } from "@/lib/pattern/measurementOf";
 import type { GarmentSpec } from "@/types/pattern";
 import type { ShapeKey, ShapeRange, ShapeTarget } from "@/types/shaping";
 import { fullnessKey } from "./fullnessKey";
@@ -13,7 +14,7 @@ export function shapeRange(spec: GarmentSpec, target: ShapeTarget, key: ShapeKey
   if (target.kind !== "part") {
     if (key !== "long") return null;
     const field = KIND_MEASUREMENT_FIELDS[garmentKind(spec)].find((one) => one.key === target.kind);
-    return field ? { value: spec.measurements[field.key], min: field.min, max: field.max, step: CM } : null;
+    return field ? { value: measurementOf(spec.measurements, field.key), min: field.min, max: field.max, step: CM } : null;
   }
   const part = spec.addedParts?.find(({ id }) => id === target.id);
   if (!part) return null;

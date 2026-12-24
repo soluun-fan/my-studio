@@ -14,7 +14,7 @@ type ViewerDoing = {
 /** What the 3D window says over the garment about what is going on, or what the hand does now; nothing at rest. */
 export function viewerHint(t: Dictionary, { live, stage, isFree, isTaping, isArranging, isSewing, isPicked, isTapToShape }: ViewerDoing): string | undefined {
   const viewer = t.studio.viewer;
-  if (!live.isOn) return isTaping ? t.toolbar.tapeHint : isArranging ? t.arrangement.hint : isPicked ? undefined : isTapToShape ? t.shaping.tapHint : viewer.hint;
+  if (!live.isOn) return isTaping ? t.toolbar.tapeHint : isArranging ? t.arrangement.hint : isPicked || isTapToShape ? undefined : viewer.hint;
   if (isSewing) return isPicked ? undefined : t.shaping.working;
   if (live.phase === null) return viewer.liveStarting;
   if (live.phase === "sewing") return stage ? fillTemplate(viewer.liveStage, stage) : viewer.liveSewing;

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import type { ViewMode, AvatarGirths, MannequinSettings } from "@/types/garment3d";
 import type { TrimSelection } from "@/types/studioTrims";
+import type { ClothPieceId } from "@/types/freePiece";
 import type { FabricDye, FabricId, FabricTuning } from "@/types/fabric";
 import { garmentKind } from "@/lib/pattern/garmentKind";
 import { DEEL_DRAPE_FABRICS } from "@/lib/deel/deelDrapeFabrics";
@@ -11,14 +12,15 @@ import type { DraftedPattern, GarmentSpec, MeasurementKey, SewingStep, StyleOpti
 import CustomizePanel from "./CustomizePanel";
 import MeasurePanel from "./MeasurePanel";
 import FabricLibrary from "./FabricLibrary";
-import FabricDyeSection from "./FabricDyeSection";
-import PrintLayoutSection from "./PrintLayoutSection";
+import PanelSection from "./PanelSection";
+import PatternStepBody from "./PatternStepBody";
 import PrintStep, { type PatternSavers } from "./PrintStep";
+import SewStepBody from "./SewStepBody";
 import StepPanel from "./StepPanel";
 import GarmentPicker from "./GarmentPicker";
 import StyleAdvanced from "./StyleAdvanced";
 import SizeAdvanced from "./SizeAdvanced";
-import FabricAdvanced from "./FabricAdvanced";
+import FabricSections from "./FabricSections";
 import PrintAdvanced from "./PrintAdvanced";
 import RecentProjects from "./RecentProjects";
 import type { StudioGuide } from "../_features/useStudioStep";
@@ -36,7 +38,7 @@ type StudioSidebarProps = {
   onOpenMeasureDialog: () => void;
   onStyle: <K extends keyof StyleOptions>(key: K, value: StyleOptions[K]) => void;
   onDye: (change: Partial<FabricDye>) => void;
-  /** The selected piece's own colour and print (D-72), shown in the Fabric step. */
+  /** The selected piece's own colour and print (D-72), shown in the Try sewing step. */
   piecePrint?: React.ReactNode;
   onMaterial: (value: FabricId) => void;
   onMannequin: (change: Partial<MannequinSettings>) => void;
@@ -54,10 +56,14 @@ type StudioSidebarProps = {
   guide: StudioGuide;
   savers: PatternSavers;
   onViewMode: (mode: ViewMode) => void;
+  piecePick: { selected: ClothPieceId | null; onSelect: (piece: ClothPieceId) => void };
   trimSelection: TrimSelection;
 };
 
-/** The studio's one panel (D-102): the current step's controls, then its «Нарийвчилсан», closed until asked for. */
+/**
+ * The studio's one panel (D-102): the current step's controls, then its «Нарийвчилсан», closed until asked for. Five steps (D-103):
+ * the fabric type sits on Style, its colour and print on Try sewing, the checks on Pattern; Print only prints and downloads.
+ */
 export default function StudioSidebar(props: StudioSidebarProps) {
   const { spec, guide, advanced } = props;
   const kind = garmentKind(spec);
@@ -66,7 +72,7 @@ export default function StudioSidebar(props: StudioSidebarProps) {
   // Only the girths the garment is drafted from count: a skirt has no chest.
   const fitsAvatar = (kind === "skirt" || kind === "pants" || chest === girths.bust) && waist === girths.waist && hip === girths.hip;
   const [isPicking, setIsPicking] = useState(false);
-  const kindNames = useDictionary().studio.customize.kinds;
+  const dictionary = useDictionary(), kindNames = dictionary.studio.customize.kinds;
   const isPickingGarment = isPicking && guide.step === "style";
 
   return (
@@ -74,21 +80,19 @@ export default function StudioSidebar(props: StudioSidebarProps) {
       {isPickingGarment && <GarmentPicker spec={spec} mannequin={props.mannequin} dye={props.dye} library={props.library} onDone={() => setIsPicking(false)} />}
       {guide.step === "style" && !isPickingGarment && <>
         <CustomizePanel kind={kind} style={spec.style} onChange={props.onStyle} />
-        <StyleAdvanced key="style" layers={advanced.layers} spec={spec} trimSelection={props.trimSelection} onViewMode={props.onViewMode} />
+        <PanelSection title={dictionary.steps.fabricType}><FabricLibrary value={props.material} dye={props.dye} onChange={props.onMaterial} hasNames deelIn3d={kind === "deel" ? DEEL_DRAPE_FABRICS : undefined} /></PanelSection>
+        <StyleAdvanced key="style" layers={advanced.layers} spec={spec} trimSelection={props.trimSelection} onViewMode={props.onViewMode}
+          fabric={<FabricSections material={props.material} dye={props.dye} tuning={advanced.tuning} onProperty={advanced.onProperty} onReset={advanced.onResetTuning} piece={advanced.piece} />} />
       </>}
       {guide.step === "size" && <>
         <MeasurePanel kind={kind} measurements={spec.measurements} wearer={props.wearer} onChange={props.onMeasurement} onOpenDialog={props.onOpenMeasureDialog} onSizeToAvatar={fitsAvatar ? undefined : () => props.onSizeToAvatar(girths)} />
         <SizeAdvanced key="size" spec={spec} needsLegs={kind === "pants"} mannequin={props.mannequin} girths={girths} dye={props.dye} onMannequin={props.onMannequin} onResetAvatar={props.onResetAvatar} onLoad={props.library.load} />
       </>}
-      {guide.step === "fabric" && <>
-        <div className="space-y-4 p-4"><FabricLibrary value={props.material} dye={props.dye} onChange={props.onMaterial} hasNames deelIn3d={kind === "deel" ? DEEL_DRAPE_FABRICS : undefined} /><FabricDyeSection dye={props.dye} onDye={props.onDye} /></div>
-        {props.piecePrint}
-        <div className="p-4"><PrintLayoutSection /></div>
-        <FabricAdvanced key="fabric" material={props.material} dye={props.dye} tuning={advanced.tuning} onProperty={advanced.onProperty} onReset={advanced.onResetTuning} piece={advanced.piece} />
-      </>}
+      {guide.step === "pattern" && <PatternStepBody kind={kind} pattern={props.pattern} yardage={props.yardage} material={props.material} objects={advanced.objects} pick={props.piecePick} />}
+      {guide.step === "sew" && <SewStepBody dye={props.dye} onDye={props.onDye} piecePrint={props.piecePrint} steps={props.steps} />}
       {guide.step === "print" && <>
-        <PrintStep savers={props.savers} kind={kind} steps={props.steps} yardage={props.yardage} />
-        <PrintAdvanced key="print" pattern={props.pattern} yardage={props.yardage} material={props.material} objects={advanced.objects} projectActions={<>{advanced.projectActions}<RecentProjects spec={spec} mannequin={props.mannequin} dye={props.dye} library={props.library} /></>} />
+        <PrintStep savers={props.savers} />
+        <PrintAdvanced key="print" projectActions={<>{advanced.projectActions}<RecentProjects spec={spec} mannequin={props.mannequin} dye={props.dye} library={props.library} /></>} />
       </>}
     </StepPanel>
   );

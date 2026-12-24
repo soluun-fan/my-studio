@@ -25,7 +25,7 @@ describe("the Library (A4)", () => {
     expect(libraryEntries("avatars", state, t).find((entry) => entry.isCurrent)?.id).toBe("avatar-body-female");
   });
 
-  it("offers a deel, jacket and vest too, every garment card a shipped picture, never a server drape (D-103)", () => {
+  it("offers a deel, jacket and vest too, every garment card a shipped picture, never a server drape (D-109)", () => {
     const entries = libraryEntries("garments", state, getDictionary("en"));
     for (const { still } of entries) expect(still && existsSync(path.join("public", still))).toBe(true);
     expect(entries.map(({ id }) => id)).toEqual(expect.arrayContaining(["garment-deel", "garment-jacket", "garment-vest"]));

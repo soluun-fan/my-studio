@@ -43,6 +43,7 @@ export const savedDesignSchema = z.object({
       hip: measurement("hip"),
       length: measurement("length"),
       sleeve: measurement("sleeve"),
+      shoulder: measurement("shoulder").optional(),
     }),
     style: styleSchema,
     // Points moved by hand; a save whose moves no longer read opens as drafted.

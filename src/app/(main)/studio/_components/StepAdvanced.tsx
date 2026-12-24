@@ -9,10 +9,9 @@ type StepAdvancedProps = { title: string; hint: string; children: React.ReactNod
 export default function StepAdvanced({ title, hint, children }: StepAdvancedProps) {
   return (
     <details className="group border-t border-line">
-      <summary className="flex min-h-12 cursor-pointer list-none items-center gap-3 px-4 py-3 select-none hover:bg-surface-2 [&::-webkit-details-marker]:hidden">
+      <summary title={hint} className="flex min-h-12 cursor-pointer list-none items-center gap-3 px-4 py-3 select-none hover:bg-surface-2 [&::-webkit-details-marker]:hidden">
         <span className="flex-1">
           <span className="block text-[13px] font-semibold text-ink">{title}</span>
-          <span className="block text-[12px] leading-snug text-ink-3">{hint}</span>
         </span>
         <ChevronDown className="size-4 text-ink-3 transition group-open:rotate-180" aria-hidden />
       </summary>

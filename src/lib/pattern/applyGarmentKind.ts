@@ -7,7 +7,9 @@ import { KIND_MEASUREMENT_FIELDS } from "./kindMeasurementFields";
 
 /** Each of the garment's own measurements brought inside its range (a deel's 76 cm sleeve is no tee's). */
 const withinKind = (measurements: Measurements, kind: GarmentKind): Measurements =>
-  KIND_MEASUREMENT_FIELDS[kind].reduce((all, { key, min, max }) => ({ ...all, [key]: Math.min(max, Math.max(min, all[key])) }), measurements);
+  KIND_MEASUREMENT_FIELDS[kind].reduce((all, { key, min, max }) => { const value = all[key]; return value === undefined ? all : { ...all, [key]: Math.min(max, Math.max(min, value)) }; },
+    // Only a хантааз keeps a shoulder width (D-106): a jacket on the same block takes the chart's.
+    measurements.shoulder === undefined || KIND_MEASUREMENT_FIELDS[kind].some(({ key }) => key === "shoulder") ? measurements : { ...measurements, shoulder: undefined });
 
 /**
  * Switches the spec to another garment; the length restarts at that garment's usual length (a tee's 70 cm is no skirt), and a

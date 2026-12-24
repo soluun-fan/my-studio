@@ -18,7 +18,7 @@ export const menuText: Dictionary["menus"] = {
     "pattern.marker": "Маркер / эсгэх байрлал…",
     "select.all": "Бүх хэсгийг сонгох", "select.none": "Сонголтыг цуцлах", "piece.copy": "Хэсгийг хуулах", "piece.paste": "Хэсгийг буулгах",
     "piece.pasteMirror": "Толин тусгалаар буулгах", "piece.duplicate": "Хэсгийг давхардуулах", "piece.delete": "Зурсан хэсгийг устгах",
-    "sim.toggle": "Амьдаар оёх / зогсоох", "view.front": "Урдаас", "view.side": "Хажуугаас", "view.back": "Арааас",
+    "sim.toggle": "Оёж үзэх / зогсоох", "view.front": "Урдаас", "view.side": "Хажуугаас", "view.back": "Арааас",
     "quality.fast": "Хурдан (туршихад)", "quality.normal": "Энгийн", "quality.fitting": "Нарийн (эцсийн харагдац)",
     "piece.strengthen": "Бэхжүүлэх", "piece.hide": "Хэсэг нуух", "tool.foldArrange": "Нугалж байрлуулах", "garment.measure": "Хэмжих тууз (3D)", "garment.ease": "Чөлөөний хүснэгт…", "tool.arrange": "Байрлуулах цэгүүдийг харуулах", "tool.movePiece": "Эсгүүр зөөх (3D)", "piece.resetPlace": "Эсгүүрийн байрлалыг буцаах", "arrange.reset": "3D байрлалыг буцаах", "avatar.reset": "Аватарыг ердийн хэмжээнд",
     "avatar.form": "Манекен", "avatar.body": "Бие",

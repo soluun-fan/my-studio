@@ -39,7 +39,7 @@ export default function SegmentPanel({ piece, index, offsets, shapes, onPointMov
   const box = "absolute top-3 left-3 z-10 w-56 rounded-lg border border-line bg-surface/95 p-3 text-[12px] shadow-lg backdrop-blur";
   const segments = piece ? outlineSegments(piece) : [];
   const at = segments[index];
-  if (!piece || !at) return <p className={box}>{text.pickSegment}</p>;
+  if (!piece || !at) return null;
   const title = fillTemplate(text.panel, { edge: segmentName(segments.map((each) => each.segment), index, text), piece: pieceLabel(piece, t.pattern.pieces) });
   const typeLength = (target: number) => {
     const move = segmentLengthMove(piece, index, target);

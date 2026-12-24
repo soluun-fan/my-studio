@@ -7,10 +7,17 @@ import PanelSection from "./PanelSection";
 import StepAdvanced from "./StepAdvanced";
 import TrimsPanel from "./TrimsPanel";
 
-type StyleAdvancedProps = { layers: React.ReactNode; spec: GarmentSpec; trimSelection: TrimSelection; onViewMode: (mode: ViewMode) => void };
+type StyleAdvancedProps = {
+  layers: React.ReactNode; spec: GarmentSpec; trimSelection: TrimSelection; onViewMode: (mode: ViewMode) => void;
+  /** How the fabric behaves, a fabric for one piece, free mode (the Fabric step's until D-103). */
+  fabric: React.ReactNode;
+};
 
-/** The Style step's «Нарийвчилсан» (D-102): garments worn with this one (Pro's Object Browser), and belts, ties and zips (Pro's Trims tab). */
-export default function StyleAdvanced({ layers, spec, trimSelection, onViewMode }: StyleAdvancedProps) {
+/**
+ * The Style step's «Нарийвчилсан» (D-102): garments worn with this one (Pro's Object Browser), belts, ties and zips (Pro's Trims
+ * tab), and since D-103 the fabric's rarer choices (`FabricSections`).
+ */
+export default function StyleAdvanced({ layers, spec, trimSelection, onViewMode, fabric }: StyleAdvancedProps) {
   const s = useDictionary().steps, m = s.more;
   return (
     <StepAdvanced title={s.advanced} hint={s.advancedHints.style}>
@@ -21,6 +28,7 @@ export default function StyleAdvanced({ layers, spec, trimSelection, onViewMode 
       <PanelSection title={m.trims}>
         <div className="-mx-3 -my-3"><TrimsPanel onViewMode={onViewMode} spec={spec} selection={trimSelection} /></div>
       </PanelSection>
+      {fabric}
     </StepAdvanced>
   );
 }

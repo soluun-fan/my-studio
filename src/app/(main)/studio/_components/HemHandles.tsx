@@ -2,6 +2,7 @@ import { useDictionary } from "@/lib/i18n/useDictionary";
 import { garmentKind } from "@/lib/pattern/garmentKind";
 import { hemHandle } from "@/lib/pattern/hemHandle";
 import { KIND_MEASUREMENT_FIELDS } from "@/lib/pattern/kindMeasurementFields";
+import { measurementOf } from "@/lib/pattern/measurementOf";
 import type { DraftedPattern, PieceLayout, GarmentSpec, MeasurementKey } from "@/types/pattern";
 import HemHandle from "./HemHandle";
 
@@ -30,7 +31,7 @@ export default function HemHandles({ pattern, spec, scale, onMeasurement, layout
         placement={layout[piece.id]}
         piece={piece}
         at={handle.at}
-        value={spec.measurements[handle.key]}
+        value={measurementOf(spec.measurements, handle.key)}
         min={field.min}
         max={field.max}
         scale={scale}

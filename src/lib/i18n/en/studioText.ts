@@ -45,7 +45,7 @@ export const studioText = {
     noShoulders: "Garment only",
   },
   measure: { title: "Garment size", hint: "The body size the pattern is drafted for, in cm; ease for the fit is added. The avatar has its own size.", decrease: "Decrease", increase: "Increase", unit: "cm" },
-  measurements: { bust: "Bust", chest: "Chest", waist: "Waist", hip: "Hip", length: "Garment length", sleeve: "Sleeve length" },
+  measurements: { bust: "Bust", chest: "Chest", waist: "Waist", hip: "Hip", length: "Garment length", sleeve: "Sleeve length", shoulder: "Shoulder width" },
   fitNames: { slim: "Slim", regular: "Regular", oversized: "Oversized" },
   necklineNames: { crew: "Crew", vneck: "V-neck", scoop: "Scoop", square: "Square", boat: "Boat", offShoulder: "Off-shoulder" },
   title: {

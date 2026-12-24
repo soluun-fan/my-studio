@@ -1,5 +1,6 @@
 import { PersonStanding, UserRoundPen } from "lucide-react";
 import { KIND_MEASUREMENT_FIELDS } from "@/lib/pattern/kindMeasurementFields";
+import { measurementOf } from "@/lib/pattern/measurementOf";
 import { useDictionary } from "@/lib/i18n/useDictionary";
 import type { GarmentKind, MeasurementKey, Measurements, Wearer } from "@/types/pattern";
 import MeasurementSlider from "./MeasurementSlider";
@@ -37,7 +38,7 @@ export default function MeasurePanel({ kind, measurements, wearer, onChange, onO
           key={field.key}
           id={`measure-${field.key}`}
           label={field.key === "chest" && wearer === "woman" ? labels.bust : labels[field.key]}
-          value={measurements[field.key]}
+          value={measurementOf(measurements, field.key)}
           min={field.min}
           max={field.max}
           decreaseLabel={t.decrease}

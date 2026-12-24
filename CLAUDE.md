@@ -25,7 +25,7 @@ without the owner's say; they are wanted, and moved to "Look and trims". Never r
 Test for anything new: *does it change, check or export the pattern a person will cut, or how the made garment looks?* If not, it is Cut. One control per
 job: a second control doing the same job is Cut, except a command offered both as a toolbar button and by its shortcut.
 The studio has no text menus (owner, 2026-12-18) and one mode (D-102): every control sits in the step's one panel
-(its «Нарийвчилсан» for the rarer ones), on the 3D view («Амьдаар оёх») or on the pattern view («Эсгүүр засах»). The cut on 2026-12-18 kept the engine code that only rendering or
+(its «Нарийвчилсан» for the rarer ones), on the 3D view («Оёж үзэх») or on the pattern view («Эсгүүр засах»). The cut on 2026-12-18 kept the engine code that only rendering or
 saved projects still read (arm poses in the drape, colourway and fabric-look state in the project file, `lib/flatten`,
 the `construction` request field), so old projects still open.
 
@@ -55,12 +55,19 @@ The engine has automated tests in `tests/drape`, `tests/garment` and `tests/clot
 - **Pattern:** `src/lib/pattern/` drafts the flat pattern from `GarmentSpec`; `src/lib/dress/` remains the separate Aldrich engine.
   Outline corners dragged in 2D (Edit, Z) are `spec.pointMoves`, offsets applied after drafting (`editedPattern`), so 2D and 3D share them.
 - **Studio:** `StudioWorkspace` composes hooks under `studio/_features/`, the pattern canvas and garment viewer. UI is in `_components/`.
-  One mode (D-102, owner 2026-12-23: the guided look, Pro mode's functions): four steps (Style, Size, Fabric, Print) in the
-  header (`useStudioStep`), one panel each (`StepPanel`, opened at its top on every step change), Back/Next at its foot; the one
-  pink button per screen is Next, or «Эсгүүр хэвлэх» on Print. Under each step a closed «Нарийвчилсан» (`StepAdvanced`) holds
-  what Pro's tabs and columns did: Style ▸ garments worn with it and belts/ties/zips (`StyleAdvanced`); Size ▸ tape, ease table,
-  inches, ready figures, avatar (`SizeAdvanced`); Fabric ▸ physics in plain words, a fabric per piece, free mode (`FabricAdvanced`);
-  Print ▸ pattern checks, marker, selected piece, pieces, seams, project file and recent projects (`PrintAdvanced`). «Хувцас солих»
+  One mode (D-102, owner 2026-12-23: the guided look, Pro mode's functions). Five steps (D-103, owner 2026-12-24): Загвар → Хэмжээ
+  → Эсгүүр → Оёж үзэх → Хэвлэх (`STUDIO_STEPS`, `useStudioStep`), each opening on its own view (`stepViewOf`: Эсгүүр and Хэвлэх the
+  pattern, the rest 3D; the 3D / Эсгүүр / Хоёулаа switch still changes it), kept in `?step=` and in this browser (an old `fabric`
+  opens Style, `readStepParam`). One panel each (`StepPanel`, opened at its top on every step change), Back and the step's one pink
+  button at its foot (`steps.primary`: «Эсгүүр гаргах» on Size, «Оёж үзэх» on Эсгүүр, «Эсгүүр хэвлэх» in Print's panel). Under
+  each step a closed «Нарийвчилсан» (`StepAdvanced`). Style: fit, details and the fabric type; ▸ garments worn with it,
+  belts/ties/zips, physics in plain words, a fabric per piece, free mode (`StyleAdvanced` + `FabricSections`). Size ▸ tape, ease
+  table, inches, ready figures, avatar (`SizeAdvanced`). Эсгүүр: pattern checks and fabric needed (`PatternStepBody`); ▸ marker,
+  selected piece, pieces, seams (`PatternAdvanced`). Оёж үзэх: sews when «Оёдлыг эхлэх» is pressed (D-108) and stops on leaving (`useStopSewOnLeave`), the
+  fit map only here, colour and print, piece colours, print layout, sewing order (`SewStepBody`).
+  Хэвлэх: print/SVG/DXF only, no 2D tools (`isReadOnly`); ▸ project
+  file and recent projects (`PrintAdvanced`). A size or fabric change that redrafts a pattern with hand edits asks first
+  (`useRedraftGuard`, `RedraftWarning`). «Хувцас солих»
   shows garment cards in the panel (`GarmentPicker`). Top bar: 3D / Эсгүүр / Хоёулаа (Both from lg up). No Describe tab (a
   `?prompt=` link still opens its garment). New controls go into a step or its «Нарийвчилсан», drawn in the steps' style.
 - **3D pipeline:** `designGarment` → `cutGarment` → `arrangePieces` → `sewOnMannequin` → `clothOf` → `settleGarment` → `refineDrape` (10 mm) → `drapedParts`.
@@ -91,16 +98,17 @@ The engine has automated tests in `tests/drape`, `tests/garment` and `tests/clot
   a fresh visit's garments ahead of visitors (`warmDrapes` from `src/instrumentation.ts`). See `docs/handoff-3d.md`.
 - **Live cloth (Simulate button):** the same solver in a browser worker, coarser: `useLiveCloth` → `LiveClothLink` → `liveClothWorker` →
   `LiveCloth`. Server and browser share `layOutGarment`, `sewingSteps` and `prepareFall`: change those, never one side only. The
-  3D view has only «Амьдаар оёх» (`LiveSewControls`, secondary; next step, sew again and sound while sewing; «Fine drape» in free
-  mode); tape and ease are under Size ▸ «Нарийвчилсан» (owner, 2026-12-18: no move/pin hand, tack, Display or full-screen; saved tacks still drape). Stopping returns to the server's garment, which stays the one to judge.
+  start button is only on step 4: the step «Оёж үзэх» waits for «Оёдлыг эхлэх» (`LiveSewControls`, D-108; stop, next step and sound while sewing; «Fine drape» in free mode; Space still starts and stops it anywhere); tape and ease are under Size ▸ «Нарийвчилсан» (owner, 2026-12-18: no move/pin hand, tack, Display or full-screen; saved tacks still drape). Stopping returns to the server's garment, which stays the one to judge.
 - **Light:** `StudioLights` turns with the viewer; `DepthShading` adds shade in folds from depth, never on the cloth, and not on flat pieces or the map.
 - **Hanging length:** `drapeTethers` removes the solver's false stretch; without it cloth stands off the body instead of folding.
 - **Cloth on cloth:** `settleContact` (points on triangles, edges on edges, taking turns with the body) looks only at what `near` lists.
   Edges are held only once the cloth has been free of crossings (`startFirmContact`); earlier, they lock a tangle in place.
 - **Tightness map:** `clothTightness` shows stretch across the grain only (round the body), never along it: see `docs/handoff-3d.md`.
 - **Autosave**: the tee design (spec + fabric colours and pattern picked by hand) is kept in browser storage (`useDesignAutosave`, checked
-  with `savedDesignSchema` on load); a `?model=`, `?fit=…` or `?prompt=` link wins over the saved design. Who the tee is for
-  is kept apart (`useBodyProfile`); with nothing saved, the measurement dialog opens by itself. The fabric choices (fabric,
+  with `savedDesignSchema` on load); a `?model=`, `?fit=…` or `?prompt=` link wins over the saved design. Who the garment is for
+  is kept apart (`useBodyProfile`); the measurement dialog opens by itself on the Size step of a design not yet answered (finished or
+  skipped), the last answers chosen, kept per design (`useDesignRun`, D-104), never read from the wearer saved. It asks the garment's own measurements
+  (`KIND_MEASURE_QUESTIONS`, D-105; the хантааз's optional shoulder width, `Measurements.shoulder`, D-106). The fabric choices (fabric,
   Property Editor tuning, fabric per piece, their colours) are kept apart too (`useFabricsAutosave`, `savedFabricsSchema`); the
   avatar with its arm pose in `useMannequinSettings`.
 - **Undo and project file** (CLO plan A1–A2): `useStudioHistory` keeps one undo history over `StudioSnapshot` (everything

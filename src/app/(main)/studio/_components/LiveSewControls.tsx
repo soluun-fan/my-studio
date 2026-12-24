@@ -2,10 +2,12 @@ import { Play, RotateCcw, SkipForward, Sparkles, Square, Volume2, VolumeX } from
 import { useDictionary } from "@/lib/i18n/useDictionary";
 
 type LiveSewControlsProps = {
-  /** The user started the live cloth («Амьдаар оёх»); the preview while the server drapes does not count. */
+  /** The user's live cloth is running ; the preview while the server drapes does not count. */
   isRunning: boolean;
   onSimulate: () => void;
   onStop: () => void;
+  /** Step 4: «Оёдлыг эхлэх» stands here until the sewing runs; `canSew` false while an outfit under it is not ready. */
+  isSewStep: boolean; canSew: boolean;
   /** Free mode: the server drapes this garment finer, once asked. Left out when the server drapes anyway. */
   onFine?: () => void;
   /** While a garment is sewn step by step: straight on to its next step. */
@@ -18,17 +20,16 @@ const quiet = "flex h-9 items-center gap-1.5 rounded-md border border-line-stron
 const icon = "flex size-9 items-center justify-center rounded-md border border-line-strong bg-surface/95 text-ink-2 shadow backdrop-blur transition hover:bg-surface-2 hover:text-ink";
 
 /**
- * «Амьдаар оёх» on the 3D view (D-102): a secondary button (the step's Next stays the one pink button), Space too. Next step, sew
- * again and the sound show only while sewing; «Fine drape» only in free mode. The tape and ease table are under Size ▸ «Нарийвчилсан».
+ * The sewing tools on the 3D view. On step 4 nothing sews by itself (D-108): «Оёдлыг эхлэх» starts it (Space still starts and
+ * stops it anywhere); while sewing: stop, next step, sew again and the sound; «Fine drape» only in free mode.
  */
-export default function LiveSewControls({ isRunning, onSimulate, onStop, onFine, onNextStep, sound }: LiveSewControlsProps) {
+export default function LiveSewControls({ isRunning, onSimulate, onStop, isSewStep, canSew, onFine, onNextStep, sound }: LiveSewControlsProps) {
   const { toolbar: t, steps } = useDictionary(), m = steps.more;
+  if (!isSewStep && !isRunning && !onFine) return null;
   return (
     <div role="toolbar" aria-label={t.tools3d} className="absolute bottom-3 left-1/2 z-10 flex -translate-x-1/2 flex-wrap items-center justify-center gap-1.5 max-md:top-2 max-md:bottom-auto max-md:left-14 max-md:translate-x-0">
-      <button type="button" onClick={isRunning ? onStop : onSimulate} aria-pressed={isRunning} aria-keyshortcuts="Space" title={m.liveSewHint} className={quiet}>
-        {isRunning ? <Square className="size-3.5" aria-hidden /> : <Play className="size-3.5" aria-hidden />}
-        {isRunning ? m.stopSew : m.liveSew}
-      </button>
+      {isSewStep && !isRunning && <button type="button" onClick={onSimulate} disabled={!canSew} title={m.liveSewHint} aria-keyshortcuts="Space" className="flex h-11 items-center gap-2 rounded-md bg-accent px-6 text-[15px] font-semibold text-accent-ink shadow-lg transition hover:brightness-105 disabled:opacity-40"><Play className="size-4" aria-hidden />{m.liveSew}</button>}
+      {isRunning && <button type="button" onClick={onStop} aria-keyshortcuts="Space" className={quiet}><Square className="size-3.5" aria-hidden />{m.stopSew}</button>}
       {onFine && !isRunning && <button type="button" onClick={onFine} title={t.fineDrapeHint} className={quiet}><Sparkles className="size-3.5" aria-hidden />{m.fineDrape}</button>}
       {isRunning && onNextStep && <button type="button" onClick={onNextStep} className={quiet}><SkipForward className="size-3.5" aria-hidden />{t.nextStep}</button>}
       {isRunning && <button type="button" onClick={onSimulate} aria-label={t.sewAgain} title={t.sewAgain} className={icon}><RotateCcw className="size-4" aria-hidden /></button>}

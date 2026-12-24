@@ -5,6 +5,7 @@ import { hemLengthCm } from "@/lib/pattern/hemLengthCm";
 import { sleeveLengthCm } from "@/lib/pattern/sleeveLengthCm";
 import type { GarmentSpec, StyleOptions } from "@/types/pattern";
 import type { HemPosition } from "@/types/photo";
+import { hasSleeveLength } from "@/lib/pattern/hasSleeveLength";
 
 /**
  * The spec with the lengths a photo measured: the hem and the sleeve end placed on the studio's starting figure (the woman's
@@ -18,7 +19,8 @@ export function measuredSpec(spec: GarmentSpec, hem: HemPosition | null, sleeveA
     const ladder = figureLadder(spec.measurements, "female");
     // What the photo shows is the whole garment, a hem ruffle or a bell cuff included.
     const hemmed = hem ? withWholeLength(spec, "length", hemLengthCm(kind, hem, ladder, top, spec.style.fit)) : spec;
-    const measured = sleeveAt === null ? hemmed : withWholeLength(hemmed, "sleeve", sleeveLengthCm(sleeveAt, ladder));
+    // Only a garment whose draft takes a sleeve length gets one (D-105): a хантааз's photo never gives it a sleeve.
+    const measured = sleeveAt === null || !hasSleeveLength(kind) ? hemmed : withWholeLength(hemmed, "sleeve", sleeveLengthCm(sleeveAt, ladder));
     const { dressSleeve } = spec.style;
     // Past the elbow is a long sleeve, unless read by name as three-quarter (D-81). A dress opened sleeveless stays so.
     const isSleevedDress = kind === "dress" && sleeveAt !== null && dressSleeve !== undefined && dressSleeve !== "none";

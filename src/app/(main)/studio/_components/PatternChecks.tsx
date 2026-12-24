@@ -2,19 +2,19 @@ import { HEAD_GIRTH_CM } from "@/lib/constants";
 import { fillTemplate } from "@/lib/i18n/fillTemplate";
 import { useDictionary } from "@/lib/i18n/useDictionary";
 import type { FabricId } from "@/types/fabric";
-import type { DraftedPattern, YardageEstimate } from "@/types/pattern";
+import type { DraftedPattern } from "@/types/pattern";
 import { lengthValue } from "../_features/lengthValue";
 import { patternChecks } from "../_features/patternChecks";
 import { useStudioSettings } from "../_features/useStudioSettings";
 import StatusCheck from "./StatusCheck";
 
-type PatternChecksProps = { pattern: DraftedPattern; yardage: YardageEstimate; material: FabricId };
+type PatternChecksProps = { pattern: DraftedPattern; material: FabricId };
 
 /**
- * The checks Pro mode's status bar held, as a list under the Print step's «Нарийвчилсан» (D-102): piece count, cap ease for the
- * chosen fabric, the rib band's share (knits) or the neck opening over the head (wovens), seams that match, and fabric needed.
+ * The checks Pro mode's status bar held, as a list under the Pattern step's «Нарийвчилсан», in the open when one is not green: piece count, cap ease for the
+ * chosen fabric, the rib band's share (knits) or the neck opening over the head (wovens), and seams that match.
  */
-export default function PatternChecks({ pattern, yardage, material }: PatternChecksProps) {
+export default function PatternChecks({ pattern, material }: PatternChecksProps) {
   const t = useDictionary().studio.status, { units } = useStudioSettings();
   const checks = patternChecks(pattern, material);
   const unit = units === "in" ? t.inches : t.units, length = (cm: number, digits = 1) => lengthValue(cm, units, digits);
@@ -40,7 +40,6 @@ export default function PatternChecks({ pattern, yardage, material }: PatternChe
       {hasNeck && (
         <li><StatusCheck level={checks.isSeamOk ? "ok" : "warn"}>{checks.isSeamOk ? t.seamsMatch : fillTemplate(t.seamsDiffer, { gap: length(checks.seamGap), unit })}</StatusCheck></li>
       )}
-      <li className="text-ink">{fillTemplate(t.fabric, { length: length(Math.ceil(yardage.lengthCm), 0), width: length(yardage.fabricWidthCm, 0), unit })}</li>
     </ul>
   );
 }
