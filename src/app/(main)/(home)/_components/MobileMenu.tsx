@@ -20,11 +20,11 @@ export default function MobileMenu({ links, locale, text }: MobileMenuProps) {
   return (
     <div className="lg:hidden">
       <button type="button" onClick={() => setIsOpen(true)} aria-expanded={isOpen} aria-controls="home-menu" aria-label={text.open}
-        className="flex size-11 items-center justify-center rounded-full text-ivory transition hover:bg-white/10">
+        className="flex size-11 items-center justify-center rounded-full text-onyx transition hover:bg-onyx/10">
         <Menu className="size-5" aria-hidden />
       </button>
       {isOpen && (
-        <div id="home-menu" ref={panelRef} role="dialog" aria-modal="true" aria-label={text.label} className="fixed inset-0 z-50 flex flex-col bg-ivory text-ink-black px-5 pt-[env(safe-area-inset-top)]">
+        <div id="home-menu" ref={panelRef} role="dialog" aria-modal="true" aria-label={text.label} className="fixed inset-0 z-50 flex flex-col bg-white text-ink-black px-5 pt-[env(safe-area-inset-top)]">
           <div className="flex h-14 items-center justify-between">
             <span className="md:invisible">
               <LanguageSwitch locale={locale} isLarge />

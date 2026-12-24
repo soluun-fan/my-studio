@@ -11,6 +11,8 @@ export const BODY_LIMITS = {
   mannequin: 64_000,
   /** `/api/journey`: one step of a visit. */
   journey: 4_000,
+  /** `/api/feedback`: one message (Cyrillic takes two bytes a letter, more when escaped). */
+  feedback: 16_000,
   /** `/api/analyse-tee-photo`: the photo (`AI_SETTINGS.maxImageBytes`) and the multipart wrapping round it. */
   photo: 5_100_000,
 } as const;
