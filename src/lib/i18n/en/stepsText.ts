@@ -75,6 +75,7 @@ export const stepsText = {
     liveSew: "Start sewing",
     liveSewHint: "Watch the pieces sewn together and fall on the body.",
     stopSew: "Stop",
+    preparingSew: "Getting ready…",
   },
   /** Asked before a size or fabric change redrafts a pattern with hand edits (D-103). */
   redraft: {

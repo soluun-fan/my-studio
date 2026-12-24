@@ -5,6 +5,9 @@ type Listener = { onReady: () => void; onPhase: (phase: LivePhase) => void; onFa
 
 /** The page's end of the live cloth: talks to its worker and holds the newest frame for the 3D view to draw. React only hears of changes of phase. */
 export class LiveClothLink {
+  private static made = 0;
+  /** Which run this is: the mannequin it moves is drawn afresh for each. */
+  readonly id = ++LiveClothLink.made;
   parts: LivePart[] = [];
   threads: LiveThreads | null = null;
   /** The garment's own assembly steps, when it has them (`design.sewing`). */
@@ -14,7 +17,8 @@ export class LiveClothLink {
   body: Float32Array | null = null;
   private readonly worker = new Worker(new URL("./liveClothWorker.ts", import.meta.url), { type: "module" });
 
-  constructor(readonly request: LiveRequest, { onReady, onPhase, onFail, onRecut, onStage }: Listener) {
+  /** `isQuick`: worked out out of sight, as fast as it goes (the same substeps, so the same cloth), until still. */
+  constructor(readonly request: LiveRequest, { onReady, onPhase, onFail, onRecut, onStage }: Listener, isQuick = false) {
     this.worker.onmessage = ({ data }: MessageEvent<LiveMessage>) => {
       if (data.type === "failed") { onFail(); return; }
       if (data.type === "ready") { this.parts = data.parts; this.threads = data.threads; this.stages = data.stages; if (this.frame) onRecut?.(); return; }
@@ -26,7 +30,7 @@ export class LiveClothLink {
       if (before?.stage?.index !== data.stage?.index) onStage?.(data.stage?.index ?? null);
     };
     this.worker.onerror = onFail;
-    this.tell({ type: "start", request });
+    this.tell({ type: "start", request, isQuick });
   }
 
   changeFabric(fabric: LiveFabric) { this.tell({ type: "fabric", ...fabric }); }

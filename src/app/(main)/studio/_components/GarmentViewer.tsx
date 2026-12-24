@@ -42,7 +42,7 @@ type GarmentViewerProps = {
   fabricLooks: FabricLooks;
   dye: FabricDye;
   material: FabricId;
-  view: CameraView; viewRequest: number;
+  view: CameraView; viewRequest: number; /** The camera stays where it is when the garment changes size (Size, Try sewing). */ isFrameHeld?: boolean;
   /** The fit map shown, if any. Live cloth shows its stretch on any map. */
   fitMap: FitMap | null;
   onRead: (reading: FitReading) => void;
@@ -90,7 +90,7 @@ export default function GarmentViewer(props: GarmentViewerProps) {
         {/* The tightness map must show its own colours only. */}
         {!props.fitMap && <DepthShading />}
 
-      {body && display !== "none" && <MannequinModel key={live ? "live" : "still"} mesh={body} live={live} />}
+      {body && display !== "none" && <MannequinModel key={live ? `live-${live.id}` : "still"} mesh={body} live={live} />}
       {live && cloth && rib && <LiveGarment link={live} cloth={cloth} rib={rib} pieceTextures={pieceTextures} onTap={props.isShaping ? props.onPick : undefined} looks={props.fabricLooks} isTightnessShown={props.fitMap !== null} flags={pieceFlags} />}
       {!live && garment && cloth && rib && (
         <ClayGarment body={body} isOn={Boolean(props.isShaping) && !props.fitMap}>
@@ -99,7 +99,7 @@ export default function GarmentViewer(props: GarmentViewerProps) {
         </ClayGarment>
       )}
       {!live && garment && garmentKind(scene.spec) === "vest" && <Suspense fallback={null}><VestTrims parts={garment.parts} spec={scene.spec} /></Suspense>}
-      {live && garmentKind(scene.spec) === "vest" && <Suspense fallback={null}><LiveVestTrims link={live} spec={scene.spec} /></Suspense>}
+      {live && garmentKind(spec) === "vest" && <Suspense fallback={null}><LiveVestTrims link={live} spec={spec} /></Suspense>}
       {live && <LiveStageLines link={live} />}
       {props.isShaping && body && <ShapeLayer3D spec={scene.spec} garment={garment} live={live} waistY={body.landmarks.waistY} />}
       <TapeTool tape={props.tape} />
@@ -121,7 +121,7 @@ export default function GarmentViewer(props: GarmentViewerProps) {
         minPolarAngle={0.35}
         maxPolarAngle={Math.PI / 2 + 0.05}
       />
-      <CameraRig view={view} request={viewRequest} frame={frame} controls={controls} />
+      <CameraRig view={view} request={viewRequest} frame={frame} controls={controls} isHeld={props.isFrameHeld} />
       {live && <SewingCamera link={live} controls={controls} isStill={isStill} />}
       {live && !isStill && <ButtonSparkles link={live} />}
     </Canvas>

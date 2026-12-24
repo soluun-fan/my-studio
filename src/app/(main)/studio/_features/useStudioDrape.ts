@@ -14,7 +14,7 @@ import { useDrapedGarment } from "./useDrapedGarment";
 import { useLiveCloth } from "./useLiveCloth";
 import { useStudioSettings } from "./useStudioSettings";
 
-type Drape = { spec: GarmentSpec; fabric: FabricId; mannequin: MannequinSettings; construction?: "ruffle"; under?: DrapeRequest["under"]; tuning?: FabricTuning; pieceFabrics?: PieceFabrics; pieceContacts?: PieceContacts; outfit?: OutfitGarment[] };
+type Drape = { spec: GarmentSpec; fabric: FabricId; mannequin: MannequinSettings; construction?: "ruffle"; under?: DrapeRequest["under"]; tuning?: FabricTuning; pieceFabrics?: PieceFabrics; pieceContacts?: PieceContacts; outfit?: OutfitGarment[]; /** Size and Try sewing: changes are worked out out of sight (`useLiveCloth`). */ isQuiet?: boolean };
 
 /**
  * The 3D window's garment: the server's drape and the live cloth in this browser, which shows every change at once. Garments
@@ -24,7 +24,7 @@ type Drape = { spec: GarmentSpec; fabric: FabricId; mannequin: MannequinSettings
  * Free mode (plan P4, Settings): wherever the live cloth can run, it is the final garment and the server drapes nothing until
  * `free.askFine` (Fine drape). `saved` is the garment the Save menu writes: the server's, or in free mode the live cloth once still.
  */
-export function useStudioDrape({ spec, fabric, mannequin, construction, under, tuning, pieceFabrics, pieceContacts, outfit }: Drape) {
+export function useStudioDrape({ spec, fabric, mannequin, construction, under, tuning, pieceFabrics, pieceContacts, outfit, isQuiet }: Drape) {
   // Started from nothing with no piece drawn yet: nothing to drape, so no live preview.
   // A deel in a cloth it does not yet drape in (P1, `DEEL_DRAPE_FABRICS`) is not draped at all: shown on the bare mannequin, and said.
   const isDeelClothOut = spec.kind === "deel" && [fabric, ...Object.values(pieceFabrics ?? {})].some((each) => each && !DEEL_DRAPE_FABRICS.includes(each));
@@ -44,7 +44,7 @@ export function useStudioDrape({ spec, fabric, mannequin, construction, under, t
   // The server could not drape it: the live cloth stays on screen as the garment, for as long as the person likes (owner, 2026-12-23),
   // instead of handing back to nothing. Try again hands it to the server's garment once that is ready.
   const isKept = isFinal || drape.hasFailed;
-  const live = useLiveCloth(spec, fabric, mannequin, construction, { isFitting: drape.isFitting, isAllowed: isLiveAllowed, isFinal: isKept }, tuning, pieceFabrics, pieceContacts, worn, asked, trims);
+  const live = useLiveCloth(spec, fabric, mannequin, construction, { isFitting: drape.isFitting, isAllowed: isLiveAllowed, isFinal: isKept, isQuiet }, tuning, pieceFabrics, pieceContacts, worn, asked, trims);
   const liveSaved = useMemo(() => (isFinal && live.phase === "still" && live.link ? liveGarmentOf(live.link) : null), [isFinal, live.phase, live.link]);
   const garment = live.isOn ? liveSaved : scene.garment;
   return { ...drape, worn, live, saved: garment, free: { isFinal, askFine: drape.askFine }, isDeelClothOut };

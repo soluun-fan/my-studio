@@ -38,7 +38,8 @@ export type LiveStage = { lines: number[][] };
 
 /** What the page tells the cloth. Points are indices into a frame's points; places are world metres. */
 export type LiveCommand =
-  | { type: "start"; request: LiveRequest }
+  /** `isQuick`: worked out out of sight, as fast as the solver goes, the same substeps, until the cloth is still. */
+  | { type: "start"; request: LiveRequest; isQuick?: boolean }
   /** The pattern edited in 2D: cut again in place, the cloth carried over from where it hangs (no restart). */
   | { type: "recut"; spec: LiveRequest["spec"] }
   | ({ type: "fabric" } & LiveFabric)
