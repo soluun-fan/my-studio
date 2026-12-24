@@ -4,7 +4,8 @@ import type { StyleOptions } from "./style";
 /** What the studio drafts. A spec without `kind` is a tee. */
 export type GarmentKind = "tee" | "dress" | "skirt" | "pants" | "deel" | "jacket" | "vest";
 export type { DressSkirt, DressSleeve, Fit, Neckline, SeamAllowance, SleeveStyle, StyleOptions } from "./style";
-export type MeasurementKey = "chest" | "waist" | "hip" | "length" | "sleeve"; export type Measurements = Record<MeasurementKey, number>;
+/** Then the хантааз's shoulder width across the back, asked of it alone (D-106): absent, its block takes the size chart's. */
+export type MeasurementKey = "chest" | "waist" | "hip" | "length" | "sleeve" | "shoulder"; export type Measurements = Record<Exclude<MeasurementKey, "shoulder">, number> & { shoulder?: number };
 
 export type GarmentSpec = {
   kind?: GarmentKind;
@@ -118,7 +119,6 @@ export type DraftedPattern = {
   /** Largest length difference (cm) between front and back seams sewn together (shoulders, sides). */ seamMismatch: number;
 };
 export type SewingStep = { title: string; detail: string };
-
 export type PromptTag = { field: "fit" | "neckline" | "sleeve" | "length" | "knit" | MeasurementKey; value?: string | number };
 
 export type YardageEstimate = {
@@ -146,5 +146,5 @@ export type Wearer = "woman" | "man";
 export type BodyProfile = { wearer: Wearer | null };
 
 /** One question in the measurement dialog; `id` picks its label and "where to measure" text. */
-export type WizardFieldId = "bust" | "chest" | "waistWoman" | "waistMan" | "hip" | "seat" | "length" | "sleeveShort" | "sleeveLong";
+export type WizardFieldId = "bust" | "chest" | "waistWoman" | "waistMan" | "hip" | "seat" | "length" | "sleeveShort" | "sleeveLong" | "sleeveDeel" | "shoulderWidth";
 export type WizardField = { id: WizardFieldId; key: MeasurementKey; min: number; max: number };

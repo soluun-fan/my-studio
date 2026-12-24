@@ -1,4 +1,4 @@
-/** Text of the studio's "who is it for, then measure" dialog. Kept short: the figure does the explaining. */
+/** Text of the studio's "who is it for, then measure" dialog. Kept short: the figure does the explaining. Lengths and tips are the garment's (D-105). */
 export const wizardText = {
   title: "Your measurements",
   stepOf: "Step {step} of {count}",
@@ -12,7 +12,30 @@ export const wizardText = {
   invalid: "{min}–{max} cm",
   wearer: { title: "Who is it for?", woman: "Woman", man: "Man" },
   body: { title: "Measure round the body: the avatar is built to it" },
-  lengths: { title: "Lengths", tip: "Tip: measure a tee that fits you well." },
+  lengths: {
+    title: "Lengths",
+    /** The last page's title when a width is asked too (a vest's shoulders, D-106). */
+    titleWithShoulder: "Shoulders and length",
+    tips: {
+      tee: "Tip: measure a tee that fits you well.",
+      dress: "Tip: measure a dress that fits you well.",
+      skirt: "Tip: measure a skirt that fits you well.",
+      pants: "Tip: measure trousers that fit you well.",
+      deel: "Tip: measure a deel that fits you well.",
+      jacket: "Tip: measure a jacket that fits you well.",
+      vest: "Tip: measure a vest that fits you well.",
+    },
+  },
+  /** The garment's length question: what it is called and where it runs. */
+  garmentLength: {
+    tee: { label: "Tee length", where: "From the side of the neck down to the hem" },
+    dress: { label: "Dress length", where: "From the side of the neck down to the hem" },
+    skirt: { label: "Skirt length", where: "From the waist down to the hem" },
+    pants: { label: "Trouser length", where: "From the waist down to the hem, along the outside of the leg" },
+    deel: { label: "Deel length", where: "From the centre back of the neck down to the hem" },
+    jacket: { label: "Jacket length", where: "From the side of the neck down to the hem" },
+    vest: { label: "Vest length", where: "From the side of the neck down to the hem" },
+  },
   fields: {
     bust: { label: "Bust", where: "Round the fullest part of the bust" },
     chest: { label: "Chest", where: "Under the arms, round the widest part" },
@@ -20,8 +43,9 @@ export const wizardText = {
     waistMan: { label: "Waist", where: "Round the body at the belly button" },
     hip: { label: "Hip", where: "Round the fullest part of the hips" },
     seat: { label: "Seat", where: "Round the fullest part of the seat" },
-    length: { label: "Tee length", where: "From the side of the neck down to the hem" },
     sleeveShort: { label: "Sleeve", where: "From the shoulder tip to the sleeve end" },
     sleeveLong: { label: "Sleeve", where: "From the shoulder tip to the wrist" },
+    shoulderWidth: { label: "Shoulder width", where: "Across the back, from one shoulder tip to the other" },
+    sleeveDeel: { label: "Sleeve", where: "From the centre back of the neck, over the shoulder, to the wrist" },
   },
 };

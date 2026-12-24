@@ -37,4 +37,5 @@ export const specSchema: z.ZodType<GarmentSpec> = z.object({
   internalLines: internalLinesSchema.optional(),
   arrangement: arrangementSchema.optional(),
 })
-  .refine((spec) => KIND_MEASUREMENT_FIELDS[garmentKind(spec)].every(({ key, min, max }) => spec.measurements[key] >= min && spec.measurements[key] <= max));
+  // An unmeasured хантааз shoulder (D-106) is the chart's, so it passes.
+  .refine((spec) => KIND_MEASUREMENT_FIELDS[garmentKind(spec)].every(({ key, min, max }) => { const value = spec.measurements[key]; return value === undefined || (value >= min && value <= max); }));

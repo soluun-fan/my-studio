@@ -11,9 +11,8 @@ import FabricContactSection from "./FabricContactSection";
 import FabricPropertySlider from "./FabricPropertySlider";
 import PanelSection from "./PanelSection";
 import PieceFabricSection from "./PieceFabricSection";
-import StepAdvanced from "./StepAdvanced";
 
-type FabricAdvancedProps = {
+type FabricSectionsProps = {
   material: FabricId; dye: FabricDye; tuning?: FabricTuning;
   onProperty: (key: keyof FabricTuning, value: number) => void; onReset: () => void;
   /** The selected drafted piece (null: none), the fabric it is cut from and the way to change it. */
@@ -23,14 +22,15 @@ type FabricAdvancedProps = {
 const PROPERTIES = Object.keys(FABRIC_TUNING_RANGES) as (keyof FabricPhysics)[];
 
 /**
- * The Fabric step's «Нарийвчилсан» (D-102): how the fabric behaves (Pro's Property Editor physics and friction, in plain words),
- * a fabric for one piece, and free mode, whose «Fine drape» then sits on the 3D view.
+ * The fabric's rarer choices, under Style ▸ «Нарийвчилсан» since the Fabric step was folded into Style (D-103; before, the Fabric
+ * step's own, D-102): how the fabric behaves (Pro's Property Editor physics and friction, in plain words), a fabric for one
+ * piece, and free mode, whose «Fine drape» then sits on the 3D view.
  */
-export default function FabricAdvanced({ material, dye, tuning, onProperty, onReset, piece }: FabricAdvancedProps) {
-  const t = useDictionary(), s = t.steps, m = s.more, p = t.properties;
+export default function FabricSections({ material, dye, tuning, onProperty, onReset, piece }: FabricSectionsProps) {
+  const t = useDictionary(), m = t.steps.more, p = t.properties;
   const preset = FABRIC_PRESETS[material], states = useCommandStates(), store = useCommandStore();
   return (
-    <StepAdvanced title={s.advanced} hint={s.advancedHints.fabric}>
+    <>
       <PanelSection title={m.physics}>
         <AdvancedNote>{m.physicsHint}</AdvancedNote>
         <div className="space-y-4">
@@ -48,6 +48,6 @@ export default function FabricAdvanced({ material, dye, tuning, onProperty, onRe
           <span className="text-[12px] leading-snug text-ink-2">{m.freeModeHint}</span>
         </label>
       </PanelSection>
-    </StepAdvanced>
+    </>
   );
 }

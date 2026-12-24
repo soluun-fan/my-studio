@@ -7,7 +7,7 @@ export const photoText = {
   dropTouch: "Choose a photo or tap",
   dropHintTouch: "JPG, PNG or WebP",
   remove: "Remove photo",
-  previewAlt: "The T-shirt photo you added",
+  previewAlt: "The garment photo you added",
   describeLabel: "Describe the garment",
   describePlaceholder: "e.g. oversized long-sleeve crew-neck tee · A-line midi skirt · straight trousers",
   submit: "Make my pattern",

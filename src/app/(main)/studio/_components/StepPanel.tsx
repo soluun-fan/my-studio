@@ -13,12 +13,12 @@ type StepPanelProps = {
 };
 
 /**
- * The studio's one panel: which step this is and what to do in it, the step's own controls, then Back and Next. A new step
+ * The studio's one panel: which step this is and what to do in it, the step's own controls, then Back and the step's one pink
+ * button (D-103: «Эсгүүр гаргах» on Size, «Оёж үзэх» on Pattern; the last step's is its print button). A new step
  * opens at its top (on a phone the page scrolls back to the panel's head), never where the last one was left scrolled.
  */
 export default function StepPanel({ guide, garment, children }: StepPanelProps) {
   const t = useDictionary().steps;
-  const isLast = guide.index === STUDIO_STEPS.length - 1;
   const scroller = useRef<HTMLDivElement>(null), head = useRef<HTMLElement>(null), shownStep = useRef(guide.step);
   useEffect(() => {
     if (shownStep.current === guide.step) return;
@@ -30,10 +30,9 @@ export default function StepPanel({ guide, garment, children }: StepPanelProps) 
   }, [guide.step]);
   return (
     <aside className="flex flex-col border-line bg-surface lg:order-last lg:min-h-0 lg:w-[360px] lg:border-l">
-      <header ref={head} className="scroll-mt-[var(--stage-h,0px)] border-b border-line px-4 pt-4 pb-3">
-        <p className="text-[11px] font-semibold tracking-[0.08em] text-ink-3 uppercase">{fillTemplate(t.of, { n: guide.index + 1, count: STUDIO_STEPS.length })}</p>
-        <h2 className="mt-0.5 text-[18px] font-semibold text-ink">{t.names[guide.step]}</h2>
-        <p className="mt-1 text-[13px] leading-snug text-ink-2">{t.intros[guide.step]}</p>
+      <header ref={head} className="scroll-mt-[var(--stage-h,0px)] border-b border-line px-4 py-3">
+        <p className="sr-only">{fillTemplate(t.of, { n: guide.index + 1, count: STUDIO_STEPS.length })}. {t.intros[guide.step]}</p>
+        <h2 className="text-[18px] font-semibold text-ink">{t.names[guide.step]}</h2>
         {guide.step === "style" && (
           <p className="mt-2 flex items-center gap-2 text-[13px] text-ink-2">
             <Shirt className="size-4 text-ink-3" aria-hidden />{t.garment}: <span className="font-semibold text-ink">{garment.name}</span>
@@ -51,9 +50,9 @@ export default function StepPanel({ guide, garment, children }: StepPanelProps) 
             <ArrowLeft className="size-4" aria-hidden />{t.back}
           </button>
         )}
-        {!isLast && (
+        {guide.step !== "print" && (
           <button type="button" onClick={guide.next} className="ml-auto flex h-10 items-center gap-2 rounded-md bg-accent px-5 text-[14px] font-semibold text-accent-ink transition hover:brightness-105">
-            {t.next}: {t.names[STUDIO_STEPS[guide.index + 1]]}<ArrowRight className="size-4" aria-hidden />
+            {t.primary[guide.step]}<ArrowRight className="size-4" aria-hidden />
           </button>
         )}
       </footer>

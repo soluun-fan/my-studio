@@ -5,6 +5,7 @@ import { styleSchema } from "@/lib/pattern/styleSchema";
 import { withSashLook } from "@/lib/pattern/withSashLook";
 import { withTrimDyes } from "@/lib/pattern/withTrimDyes";
 import { KIND_MEASUREMENT_FIELDS } from "@/lib/pattern/kindMeasurementFields";
+import { hasSleeveLength } from "@/lib/pattern/hasSleeveLength";
 import { printPlanSchema } from "@/lib/prints/printPlanSchema";
 import type { GarmentSpec, MeasurementKey } from "@/types/pattern";
 import type { PrintPlan } from "@/types/prints";
@@ -37,7 +38,8 @@ const specParamsSchema = z.object({
   pocket: z.literal("1").optional(),
   cuffs: z.literal("1").optional(),
   leg: styleSchema.shape.legShape,
-  sleeve: z.coerce.number(),
+  /** Left out of a link for a garment without a sleeve length (D-105). */
+  sleeve: z.coerce.number().optional(),
   length: z.coerce.number(),
   parts: z.string().max(4000).optional(),
   ornaments: z.string().max(600).optional(),
@@ -79,9 +81,9 @@ export function readSpecParams(params: Record<string, string | string[] | undefi
     const field = KIND_MEASUREMENT_FIELDS[garment].find((candidate) => candidate.key === key);
     return !field || (value >= field.min && value <= field.max);
   };
-  // A tee, a deel and a jacket take their sleeve from the link; the other garments have none.
-  const hasSleeve = garment === "tee" || garment === "deel" || garment === "jacket", isTop = garment === "tee" || garment === "jacket";
-  if (!isInRange("length", length) || (hasSleeve && !isInRange("sleeve", sleeve))) return undefined;
+  // A tee, a deel and a jacket take their sleeve from the link; the other garments have none (D-105), and ignore one given.
+  const hasSleeve = hasSleeveLength(garment), isTop = garment === "tee" || garment === "jacket";
+  if (!isInRange("length", length) || (hasSleeve && sleeve !== undefined && !isInRange("sleeve", sleeve))) return undefined;
   const spec: GarmentSpec = {
     kind: garment,
     style: {
@@ -102,7 +104,7 @@ export function readSpecParams(params: Record<string, string | string[] | undefi
       ...(isTop && cuffs && { hasCuffs: true }),
       ...(garment === "pants" && leg && leg !== "straight" && { legShape: leg }),
     },
-    measurements: { ...DEFAULT_SPEC.measurements, sleeve: hasSleeve ? sleeve : DEFAULT_SPEC.measurements.sleeve, length },
+    measurements: { ...DEFAULT_SPEC.measurements, sleeve: hasSleeve && sleeve !== undefined ? sleeve : DEFAULT_SPEC.measurements.sleeve, length },
     ...partsOf(parts),
     ...ornamentsOf(ornaments),
   };

@@ -21,9 +21,10 @@ type History = { snapshot: StudioSnapshot; apply: (snapshot: StudioSnapshot, par
 
 /**
  * The studio's project file (CLO's File menu): New, Open, Save, Save As and the recent projects. Opening or starting a project
- * is one undoable step; a file that cannot be read leaves the studio as it was and says so in plain words (`notice`).
+ * is one undoable step; a file that cannot be read leaves the studio as it was and says so in plain words (`notice`). Each starts
+ * a design (`onDesign`, D-104): a new project not yet asked who it is for, an opened one already answered.
  */
-export function useProjectFile(history: History, text: Dictionary["project"]) {
+export function useProjectFile(history: History, text: Dictionary["project"], onDesign: (isAnswered: boolean) => void = () => undefined) {
   const [project, setProject] = useState<{ name: string | null; handle: FileHandle | null }>({ name: null, handle: null });
   const [notice, setNotice] = useState<{ text: string; isError: boolean } | null>(null);
   const { recent, remember } = useRecentProjects();
@@ -33,6 +34,7 @@ export function useProjectFile(history: History, text: Dictionary["project"]) {
 
   const show = (opened: ProjectFile, handle: FileHandle | null) => {
     history.apply(snapshotOfProject(opened), "project");
+    onDesign(true);
     setProject({ name: opened.name, handle });
     remember(opened);
     tell(fillTemplate(text.opened, { name: opened.name }));
@@ -63,6 +65,7 @@ export function useProjectFile(history: History, text: Dictionary["project"]) {
   };
   const startNew = () => {
     history.apply(newProjectSnapshot(history.snapshot.mannequin), "project");
+    onDesign(false);
     setProject({ name: null, handle: null });
     tell(text.started);
   };

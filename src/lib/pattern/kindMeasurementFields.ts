@@ -34,9 +34,11 @@ export const KIND_MEASUREMENT_FIELDS: Record<GarmentKind, { key: MeasurementKey;
     { key: "length", min: 48, max: 95 },
     { key: "sleeve", min: 40, max: 72 },
   ],
-  // The хантааз (D-98) on the same block: bust and the finished length from the neck point; no sleeves.
+  // The хантааз (D-98) on the same block: bust and the finished length from the neck point; no sleeves. Its shoulder width across
+  // the back (D-106) is optional: unmeasured, the block takes the chart's (`measurementOf`).
   vest: [
     { key: "chest", min: 70, max: 150 },
+    { key: "shoulder", min: 32, max: 52 },
     { key: "length", min: 40, max: 90 },
   ],
 };

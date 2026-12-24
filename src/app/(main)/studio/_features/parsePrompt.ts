@@ -11,6 +11,7 @@ const MEASUREMENT_WORDS: Record<MeasurementKey, string> = {
   hip: "hip|ташаа",
   length: "length|урт",
   sleeve: "sleeve|ханцуй",
+  shoulder: "shoulder|мөрний өргөн",
 };
 
 /** Mock "AI" analyzer: reads style keywords (EN + MN) and explicit numbers, returns the new spec and what it found. */

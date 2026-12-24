@@ -117,7 +117,7 @@ export default function PatternSheet(props: PatternSheetProps) {
         <CurveHandles piece={picked} index={segment.picked.index} scale={scale} placement={layout[picked.id]} onShape={(key, shape) => props.onShape(picked.id, key, shape)}
           edge={segmentName(outlineSegments(picked).map((at) => at.segment), segment.picked.index, t.segments)} />
       )}
-      {tool === "edit" && <PointHandles pattern={outlined} layout={layout} spec={spec} scale={scale} onPointMove={onPointMove} />}
+      {tool === "edit" && <PointHandles pattern={outlined} layout={layout} spec={spec} scale={scale} onPointMove={onPointMove} selected={props.selectedPiece} />}
       {tool === "edit" && <HemHandles pattern={outlined} layout={layout} spec={spec} scale={scale} onMeasurement={onMeasurement} />}
       {selected && (
         <PieceTurnHandle

@@ -3,7 +3,7 @@
 import { X } from "lucide-react";
 import { fillTemplate } from "@/lib/i18n/fillTemplate";
 import { useDictionary } from "@/lib/i18n/useDictionary";
-import type { BodyProfile, Measurements } from "@/types/pattern";
+import type { BodyProfile, GarmentKind, Measurements } from "@/types/pattern";
 import { useFocusOnMount } from "../_features/useFocusOnMount";
 import { useMeasureWizard } from "../_features/useMeasureWizard";
 import MeasureFieldList from "./MeasureFieldList";
@@ -12,16 +12,19 @@ import WearerStep from "./WearerStep";
 type MeasureDialogProps = {
   profile: BodyProfile | null;
   measurements: Measurements;
+  /** The garment being made: its questions, names, tip and picture (D-105). */
+  kind: GarmentKind;
   onFinish: (result: { profile: BodyProfile; measurements: Measurements }) => void;
   onSkip: () => void;
 };
 
 /** "Who is it for, then measure" dialog shown when entering the studio: wearer → body girths → garment lengths. */
-export default function MeasureDialog({ profile, measurements, onFinish, onSkip }: MeasureDialogProps) {
+export default function MeasureDialog({ profile, measurements, kind, onFinish, onSkip }: MeasureDialogProps) {
   const t = useDictionary().wizard;
-  const wizard = useMeasureWizard({ profile, measurements }, onFinish);
+  const wizard = useMeasureWizard({ profile, measurements, kind }, onFinish);
   const focusPanel = useFocusOnMount<HTMLDivElement>();
-  const title = wizard.step === "wearer" ? t.wearer.title : wizard.step === "body" ? t.body.title : t.lengths.title;
+  const lengthsTitle = wizard.fields.some(({ id }) => id === "shoulderWidth") ? t.lengths.titleWithShoulder : t.lengths.title;
+  const title = wizard.step === "wearer" ? t.wearer.title : wizard.step === "body" ? t.body.title : lengthsTitle;
   const stepLabel = fillTemplate(t.stepOf, { step: wizard.stepIndex + 1, count: wizard.stepCount });
 
   return (
@@ -58,7 +61,8 @@ export default function MeasureDialog({ profile, measurements, onFinish, onSkip 
               answers={wizard.answers}
               activeId={wizard.activeId}
               errorIds={wizard.errorIds}
-              tip={wizard.step === "lengths" ? t.lengths.tip : null}
+              tip={wizard.step === "lengths" ? t.lengths.tips[kind] : null}
+              kind={kind}
               text={t}
               onAnswer={wizard.setAnswer}
               onFocusField={wizard.focusField}

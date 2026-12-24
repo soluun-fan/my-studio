@@ -64,6 +64,8 @@ type PatternCanvasProps = {
   isHidden: boolean;
   /** Phones show one window at a time: the pattern only when it is picked alone. */
   isHiddenOnPhone?: boolean;
+  /** Counts the asks to open the 2D tools from step 4 (D-103). `isReadOnly`: the Print step, which only prints (no 2D tools). */
+  editRequest?: number; onEditing?: () => void; isReadOnly?: boolean;
   selectedPiece: ClothPieceId | null;
   onSelectPiece: (piece: ClothPieceId, isAdding?: boolean) => void;
   selectedPieces: ClothPieceId[];
@@ -88,7 +90,11 @@ export default function PatternCanvas(props: PatternCanvasProps) {
   // As in CLO, a piece's shape is changed only with the edit tool: its outline points and hem handles show then.
   // «Эсгүүр засах» (D-102): the tools show while editing; choosing a tool (its shortcut too) opens them, «Болсон» folds them away.
   const [tool, pickTool] = useState<PatternTool>("select"), [isEditing, setIsEditing] = useState(false);
-  const setTool = (next: PatternTool) => { pickTool(next); if (next !== "select") setIsEditing(true); };
+  const shownTool: PatternTool = props.isReadOnly ? "select" : tool; // the Print step only prints
+  const setTool = (next: PatternTool) => { pickTool(next); if (next !== "select") { setIsEditing(true); props.onEditing?.(); } };
+  // Step 4's «Эсгүүр засах» (D-103) opens step 3 with the tools showing: each new ask opens them once.
+  const [seenEditRequest, setSeenEditRequest] = useState(props.editRequest ?? 0);
+  if ((props.editRequest ?? 0) !== seenEditRequest) { setSeenEditRequest(props.editRequest ?? 0); setIsEditing(true); }
   const [showToolPanel, setShowToolPanel] = useState(true);
   const { picked: segment, onPick: setSegment } = props.edge;
   const drawTool = tool === "polygon" || tool === "rectangle" ? tool : null;
@@ -107,16 +113,16 @@ export default function PatternCanvas(props: PatternCanvasProps) {
   return (
     <InternalLinesContext value={props.internalLines}><GraphicStudioContext value={props.graphics}>
     <section aria-label={t.studio.header.viewPattern} className={`relative min-h-[70vh] min-w-0 flex-1 flex-col max-md:min-h-0 lg:min-h-0 ${isHidden ? "hidden" : "flex"} ${isHiddenOnPhone ? "max-md:hidden" : ""}`}>
-      {isEditing && <Pattern2DToolbar tool={tool} onTool={setTool} showDimensions={view.showDimensions} onToggleDimensions={view.toggleDimensions} onDone={() => { pickTool("select"); setIsEditing(false); }}
+      {isEditing && !props.isReadOnly && <Pattern2DToolbar tool={tool} onTool={setTool} showDimensions={view.showDimensions} onToggleDimensions={view.toggleDimensions} onDone={() => { pickTool("select"); setIsEditing(false); }}
         showToolPanel={showToolPanel} onToggleToolPanel={() => setShowToolPanel(!showToolPanel)} hasMovedPoints={hasMovedPoints} onResetPoints={props.points.onReset} />}
       <div className="relative flex min-h-0 flex-1 flex-col">
         <GraphicPanel />
       <FitNote pattern={pattern} material={props.material} />
-      {showToolPanel && <PatternToolPanels tool={tool} pattern={pattern} spec={props.spec} selectedPiece={selectedPiece} segment={segment} layout={props.layout} points={props.points}
+      {showToolPanel && <PatternToolPanels tool={shownTool} pattern={pattern} spec={props.spec} selectedPiece={selectedPiece} segment={segment} layout={props.layout} points={props.points}
         drawn={props.drawn} seamTool={{ making: sewing.making, selected: sewing.selected, onFlip: props.sewing.flip, onType: props.sewing.setType, onUnpick: (id) => { props.sewing.remove(id); sewing.select(null); } }} sizing={{ isOpen: Boolean(draw.sizeAt), onPlace: draw.placeSized, onCancel: draw.closeSize }} />}
       <div ref={setViewport} className="dot-grid flex-1 overflow-auto">
         <div className="flex min-h-full w-max min-w-full items-center px-6 pt-16 pb-20">
-          <PatternSheet pattern={pattern} spec={props.spec} layout={props.layout.pieces} tool={tool} scale={scale} showDimensions={view.showDimensions}
+          <PatternSheet pattern={pattern} spec={props.spec} layout={props.layout.pieces} tool={shownTool} scale={scale} showDimensions={view.showDimensions}
             svgRef={svgRef} selectedPiece={selectedPiece} selectedPieces={props.selectedPieces} onPickPieces={props.onPickPieces} onSelectPiece={onSelectPiece} onPlace={props.layout.onPlace}
             onPointMove={props.points.onMove} onAddPoint={props.points.onAdd} onShape={props.points.onShape} onMeasurement={props.onMeasurement} segment={{ picked: segment, onPick: setSegment }} draw={drawTool ? { tool: drawTool, ...draw } : null}
             sewing={tool === "sewSegment" || tool === "sewFree" ? { pending: sewing.pending, clicks: sewing.clicks, onPick: sewing.pick, selected: sewing.selected, onSelect: sewing.select } : null} showSeams={props.seamPick.isShown !== false} flags={props.flags} />
@@ -132,16 +138,9 @@ export default function PatternCanvas(props: PatternCanvasProps) {
       )}
       {(() => { const picked = pattern.pieces.find(({ id }) => id === selectedPiece); return <PieceSelectionBar frame={viewport?.parentElement ?? null} onPlace={props.layout.onPlace} isOff={Boolean(drawTool) || ["sewSegment", "sewFree", "internalLine"].includes(tool)}
         piece={picked ? { id: picked.id, label: pieceLabel(picked, t.pattern.pieces), placement: props.layout.pieces[picked.id], canPlace: !props.flags?.[picked.id]?.locked } : null} />; })()}
-      {!isEditing && <EditPatternButton onEdit={() => setIsEditing(true)} />}
+      {!isEditing && !props.isReadOnly && <EditPatternButton onEdit={() => setIsEditing(true)} />}
       <CanvasLegend />
-      <ZoomControls
-        zoom={view.zoom}
-        canZoomIn={view.canZoomIn}
-        canZoomOut={view.canZoomOut}
-        onZoomIn={view.zoomIn}
-        onZoomOut={view.zoomOut}
-        onReset={view.resetZoom}
-      />
+      <ZoomControls zoom={view.zoom} canZoomIn={view.canZoomIn} canZoomOut={view.canZoomOut} onZoomIn={view.zoomIn} onZoomOut={view.zoomOut} onReset={view.resetZoom} />
       </div>
     </section>
     </GraphicStudioContext></InternalLinesContext>

@@ -8,7 +8,7 @@ export const photoText: Dictionary["photo"] = {
   dropTouch: "Зураг сонгох эсвэл дарах",
   dropHintTouch: "JPG, PNG, WebP",
   remove: "Зургийг устгах",
-  previewAlt: "Таны оруулсан подволкны зураг",
+  previewAlt: "Таны оруулсан хувцасны зураг",
   describeLabel: "Хувцсаа тайлбарлана уу",
   describePlaceholder: "ж: сул, урт ханцуйтай, дугуй захтай подволк · өргөн юбка · шулуун өмд",
   submit: "Эсгүүрээ гаргах",

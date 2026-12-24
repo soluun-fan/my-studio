@@ -9,4 +9,4 @@ const range = (key: MeasurementKey) => {
 };
 
 /** Measurements within some garment's slider ranges. `specSchema` then holds each garment to its own ranges. */
-export const measurementsSchema = z.object({ chest: range("chest"), waist: range("waist"), hip: range("hip"), length: range("length"), sleeve: range("sleeve") });
+export const measurementsSchema = z.object({ chest: range("chest"), waist: range("waist"), hip: range("hip"), length: range("length"), sleeve: range("sleeve"), shoulder: range("shoulder").optional() });

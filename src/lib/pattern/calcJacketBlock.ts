@@ -2,6 +2,7 @@ import type { JacketBlock } from "@/types/jacket";
 import type { GarmentSpec } from "@/types/pattern";
 import { aldChartFor } from "./aldChartFor";
 import { RIB_CUFF } from "./ribCuff";
+import { chartShoulderWidth } from "./chartShoulderWidth";
 
 /**
  * ALD p.142's two fittings: the flat jacket block, and in the book's brackets the roomier overgarment block. A slim or regular
@@ -13,6 +14,17 @@ const FITTINGS = {
 };
 /** A jacket keeps at least this much (cm) of side seam under its armhole. */
 const LEAST_SIDE_CM = 12;
+
+/** How far (cm) a measured shoulder width may move the shoulder point either way: further and the armscye folds back on itself. */
+const MOST_SHOULDER_SHIFT_CM = 2.5;
+
+/**
+ * The хантааз's measured shoulder width across the back (D-106) moves the block's shoulder point 15 out or in by half its
+ * difference from the chart's width at this bust (`chartShoulderWidth`), so a chart-sized shoulder draws the book's block; none
+ * measured, none moved, and every other garment drafts as before. VERIFY(pattern-maker): moving 15 alone, the back width (13) kept.
+ */
+const shoulderShift = (m: GarmentSpec["measurements"]) =>
+  m.shoulder === undefined ? 0 : Math.max(-MOST_SHOULDER_SHIFT_CM, Math.min(MOST_SHOULDER_SHIFT_CM, (m.shoulder - chartShoulderWidth(m.chest)) / 2));
 
 /**
  * The flat overgarment block's points (ALD p.142, `docs/drafting/flat-woven-blocks.md`), cm, book numbers kept: x from the
@@ -32,7 +44,7 @@ export function calcJacketBlock({ measurements: m, style }: GarmentSpec): Jacket
   const p11 = { x: chart.neck / 5 + add.neck, y: 0 }; // 0–11 = neck/5 + 0.4 (0.7)
   const width = chart.backWidth / 2 + add.backWidth; // 7–12 = back width/2 + 2.5 (4.5), up to 13 and 14
   const p13 = { x: width, y: p6.y + nine };
-  const p15 = { x: width + 1.5, y: p6.y + ten }; // 14–15 = 1.5; back shoulder 11–15
+  const p15 = { x: width + 1.5 + shoulderShift(m), y: p6.y + ten }; // 14–15 = 1.5; back shoulder 11–15
   const p16 = { x: 0, y: chart.neck / 5 + add.neck }; // front: 0–16 = neck/5 + 0.4 (0.7)
   const p17 = { x: width - add.frontIn, y: p13.y }; // 13–17 = 0.75 (1)
   const shoulder = Math.hypot(p15.x - p11.x, p15.y - p11.y), frontY = p15.y + 0.75;

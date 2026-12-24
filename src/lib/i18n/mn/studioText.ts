@@ -46,7 +46,7 @@ export const studioText: Dictionary["studio"] = {
     noShoulders: "Зөвхөн хувцас",
   },
   measure: { title: "Хувцасны хэмжээ", hint: "Эсгүүрийг зурах биеийн хэмжээ, см-ээр; тохирцын чөлөөг автоматаар нэмнэ. Аватар өөрийн хэмжээтэй.", decrease: "Багасгах", increase: "Нэмэх", unit: "см" },
-  measurements: { bust: "Хөхний тойрог", chest: "Цээж", waist: "Бэлхүүс", hip: "Ташаа", length: "Хувцасны урт", sleeve: "Ханцуйн урт" },
+  measurements: { bust: "Хөхний тойрог", chest: "Цээж", waist: "Бэлхүүс", hip: "Ташаа", length: "Хувцасны урт", sleeve: "Ханцуйн урт", shoulder: "Мөрний өргөн" },
   fitNames: { slim: "Бариу", regular: "Энгийн", oversized: "Том" },
   necklineNames: { crew: "Дугуй", vneck: "V зах", scoop: "Гүн дугуй", square: "Дөрвөлжин", boat: "Завин", offShoulder: "Мөр ил" },
   title: {
