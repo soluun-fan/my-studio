@@ -14,6 +14,8 @@ let cloth: LiveCloth | LiveDressedCloth | null = null;
 // The request it started from, and the parts last told to the page (dressed-last pieces add theirs later).
 let started: LiveRequest | null = null, toldParts = -1;
 let isRunning = false;
+// A run out of sight (`isQuick`) is not kept to the clock: every slice is spent on the cloth until it is still.
+let isQuick = false;
 let lastRun = 0, owed = 0, lastFrame = 0;
 
 const tell = (message: LiveMessage, transfer: Transferable[] = []) => self.postMessage(message, { transfer });
@@ -33,11 +35,12 @@ function run() {
   // Time the solver could not keep up with is dropped: slow motion, never a growing backlog.
   owed = Math.min(owed + ((started - lastRun) / 1000) * (cloth.phase === "sewing" ? LIVE_SEWING_SPEED : 1), 0.05);
   lastRun = started;
-  while (owed >= LiveCloth.substep && cloth.phase !== "still" && performance.now() - started < SLICE) {
+  while ((isQuick || owed >= LiveCloth.substep) && cloth.phase !== "still" && performance.now() - started < SLICE) {
     cloth.step();
-    owed -= LiveCloth.substep;
+    owed = Math.max(0, owed - LiveCloth.substep);
   }
   const isStill = cloth.phase === "still";
+  if (isStill) isQuick = false;
   if (isStill || started - lastFrame >= FRAME) { show(cloth); lastFrame = started; }
   isRunning = !isStill;
   if (isRunning) setTimeout(guarded, 1);
@@ -64,6 +67,7 @@ self.onmessage = ({ data }: MessageEvent<LiveCommand>) => {
   try {
     if (data.type === "start") {
       started = data.request;
+      isQuick = Boolean(data.isQuick);
       cloth = liveClothOf(data.request);
       ready(cloth);
       show(cloth);

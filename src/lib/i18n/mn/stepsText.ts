@@ -76,6 +76,7 @@ export const stepsText: typeof english = {
     liveSew: "Оёдлыг эхлэх",
     liveSewHint: "Хэсгүүд оёгдож, бие дээр унжихыг харна.",
     stopSew: "Зогсоох",
+    preparingSew: "Бэлдэж байна…",
   },
   redraft: {
     title: "Эсгүүр дахин зурагдана",
