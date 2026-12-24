@@ -30,3 +30,8 @@ tests/fixtures/dxf/_local/
 
 # drape disk cache
 /.cache
+
+# Clerk CLI migration runs and the id pairs of scripts/remap-clerk-ids.mjs (user data)
+.clerk/
+# Database backups before the Clerk move
+backups/
