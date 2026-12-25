@@ -60,12 +60,13 @@ uran.work нь **Render** дээр байрладаг (`my-studio-amra.onrender.
 1. Render → uran.work-ийн service → Environment:
    `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=pk_live_…`, `CLERK_SECRET_KEY=sk_live_…`. Pull-request preview байгаа бол тэр нь
    `pk_test_…`/`sk_test_…`-ээ хэвээр хадгална (Render preview-д `IS_PULL_REQUEST=true` байдаг).
-2. «Save, rebuild and deploy» дарна. Түлхүүр буруу байвал build зогсоно (`clerkKeyProblem`: `RENDER=true` бөгөөд preview биш
-   бол `pk_live_`/`sk_live_` шаардана). ⚠ Энэ шалгалттай код main-д орсон цагаас эхлэн dev түлхүүртэй deploy зогсоно: кодыг
-   live түлхүүр тавьсны дараа эсвэл түүнтэй хамт main-д оруулна.
-3. Deploy дууссаны дараа 4-р алхмын `--apply`-г **дахин** ажиллуулна. Энэ нь хуучин сайтын хоорондох хугацаанд хуучин ID-аар
+2. Тэр өдөр `src/lib/auth/clerkKeyProblem.ts`-ийн `LIVE_KEYS_REQUIRED`-ийг `true` болгосон PR-ийг main-д оруулна. Түүнээс
+   өмнө production build dev түлхүүрийг ч хүлээн авдаг (зөвхөн хоёр түлхүүр хоёулаа байх, нэг instance-ийнх байх ёстой).
+3. «Save, rebuild and deploy» дарна. `true` болсны дараа түлхүүр буруу байвал build зогсоно (`clerkKeyProblem`:
+   `RENDER=true` бөгөөд preview биш бол `pk_live_`/`sk_live_` шаардана).
+4. Deploy дууссаны дараа 4-р алхмын `--apply`-г **дахин** ажиллуулна. Энэ нь хуучин сайтын хоорондох хугацаанд хуучин ID-аар
    бичсэн мөрүүдийг нэгтгэнэ.
-4. Admin эрх шилжээгүй бол: `node --env-file=<prod файл> scripts/grant-admin.mjs <имэйл>`.
+5. Admin эрх шилжээгүй бол: `node --env-file=<prod файл> scripts/grant-admin.mjs <имэйл>`.
 
 ## 6. Тест (production дээр)
 - [ ] Шинэ хүн Google-ээр бүртгүүлнэ (Chrome, Safari)
@@ -76,8 +77,8 @@ uran.work нь **Render** дээр байрладаг (`my-studio-amra.onrender.
 - [ ] Хуудасны HTML-д `pk_test_` болон `accounts.dev` байхгүй байна
 
 ## Буцаах
-1. Render → Environment-д dev түлхүүрийг буцааж тавина, Render → Deploys-оос өмнөх deploy-г **Rollback** хийнэ. Шалгалттай
-   код main-д орсон бол dev түлхүүртэй build зогсоно: rollback нь өмнөх build-ийг ашигладаг тул энэ нь саад болохгүй.
+1. Render → Environment-д dev түлхүүрийг буцааж тавина, Render → Deploys-оос өмнөх deploy-г **Rollback** хийнэ. `LIVE_KEYS_REQUIRED`-ийг
+   `false` болгож буцаана, эс бөгөөс dev түлхүүртэй шинэ build зогсоно.
 2. `node --env-file=<файл> scripts/remap-clerk-ids.mjs --reverse .clerk/remap/<цаг>.json` → dry run-аар шалгаад `--apply`.
    Эсвэл `pg_restore`-оор 2-р алхмын нөөцөөс сэргээнэ.
 3. Шаардлагатай бол импортыг устгана: `clerk migrate undo <import-run-id> --app … --instance prod`.

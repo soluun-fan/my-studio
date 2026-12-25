@@ -21,12 +21,20 @@ function buildOf(env: ClerkKeyEnv): { target: "production" | "preview"; host: "R
 }
 
 /**
+ * Whether the production build must already carry the production instance's keys. False until the move (D-110,
+ * `docs/clerk-production-move.md` step 5): until then uran.work runs on the development instance, so its keys are right
+ * there. Turn it to true in the same change that puts the live keys on Render.
+ */
+const LIVE_KEYS_REQUIRED = false;
+
+/**
  * Why this build must stop, or null. The production build (uran.work, on Render) must carry Clerk's production instance keys
  * (`pk_live_` and `sk_live_`): a development instance there holds at most 100 accounts and sends every first visit through
  * `accounts.dev`. Preview builds (Render's pull-request previews, Vercel's previews) run on the host's own domain, where production keys do
  * not work, so they must carry the development instance's keys. A local build is not checked. Called from `next.config.ts` while building.
+ * Before the move (`liveKeysRequired` false) production takes either instance's keys, as long as both keys are there and match.
  */
-export function clerkKeyProblem(env: ClerkKeyEnv): string | null {
+export function clerkKeyProblem(env: ClerkKeyEnv, liveKeysRequired = LIVE_KEYS_REQUIRED): string | null {
   const build = buildOf(env);
   if (!build) return null;
   const { target, host } = build;
@@ -35,6 +43,7 @@ export function clerkKeyProblem(env: ClerkKeyEnv): string | null {
   const wanted = target === "production" ? "live" : "test";
   if (target === "preview" && publishable === "missing" && secret === "missing") return null;
   if (publishable === wanted && secret === wanted) return null;
+  if (target === "production" && !liveKeysRequired && publishable === "test" && secret === "test") return null;
   const prefixes = wanted === "live" ? "pk_live_ / sk_live_" : "pk_test_ / sk_test_";
   return (
     `Clerk keys do not fit this ${target} build: the publishable key is ${publishable}, the secret key is ${secret}; ` +
