@@ -8,12 +8,17 @@ uran.work одоо Clerk-ийн **development** instance-ийг ашиглаж �
 Нууц түлхүүрийг чат, лог, git-д бичихгүй.
 
 ## 1. Production instance (Clerk Dashboard)
-1. `uran-studio` → **Create production instance** → «Clone development settings» сонголтоор үүсгэнэ. Домэйн нь `uran.work`.
-2. Dashboard-ын жагсаасан DNS бичлэгүүдийг uran.work-ийн DNS-д нэмнэ: `clerk.`, `accounts.`, `clkmail.`, `clk._domainkey.`,
-   `clk2._domainkey.`. Домэйн ногоон болж, SSL олгогдтол хүлээнэ.
+1. ✅ 2026-12-25-нд үүсгэсэн: `ins_3Nwjkcv4sdQihbD2tncjEAkyCyo`, домэйн `uran.work`, тохиргоог dev-ээс хуулсан. Үнэгүй
+   багцад ордоггүй хоёр тохиргоог dev instance дээр урьдчилан унтраасан: бүртгэлийн үед утасны дугаар асуух, "Secured by
+   Clerk" лого нуух.
+2. DNS (GoDaddy, `ns19/ns20.domaincontrol.com`) дээр CNAME бичлэгүүд: `clerk` → `frontend-api.clerk.services`,
+   `accounts` → `accounts.clerk.services`, `clkmail` → `mail.dzo1izq9pfje.clerk.services`,
+   `clk._domainkey` → `dkim1.dzo1izq9pfje.clerk.services`, `clk2._domainkey` → `dkim2.dzo1izq9pfje.clerk.services`.
+   `_dmarc` бичлэг аль хэдийн байгаа тул хоёр дахийг нэмэхгүй, Clerk үүнийг хүлээн зөвшөөрсөн. Домэйн ногоон болж, SSL
+   олгогдтол хүлээнэ.
 3. **Google:** Google Cloud Console → OAuth client (Web application):
    - Authorized JavaScript origin: `https://uran.work`
-   - Redirect URI: Clerk Dashboard → SSO → Google хэсэгт заасан хаяг
+   - Redirect URI: `https://clerk.uran.work/v1/oauth_callback`
    - OAuth consent screen-ийг **In production** төлөвт оруулна. Тэгэхгүй бол зөвхөн test хэрэглэгчид нэвтэрч чадна.
    - Client ID болон secret-ийг Clerk production instance → SSO → Google хэсэгт оруулна.
 4. Тохиргоо dev-тэй ижил байгааг шалгана: зөвхөн Google, нууц үг унтраалттай.
@@ -51,10 +56,13 @@ node --env-file=<файл> scripts/remap-clerk-ids.mjs --apply     # ⚠ шил�
 - Давтан ажиллуулахад аюулгүй.
 
 ## 5. Шинэ түлхүүрээр deploy хийх ⚠
-1. Vercel → Settings → Environment Variables:
-   - **Production:** `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=pk_live_…`, `CLERK_SECRET_KEY=sk_live_…`
-   - **Preview:** `pk_test_…`/`sk_test_…` хэвээр
-2. Production-ийг redeploy хийнэ. Түлхүүр буруу байвал build зогсоно (`clerkKeyProblem`).
+uran.work нь **Render** дээр байрладаг (`my-studio-amra.onrender.com`).
+1. Render → uran.work-ийн service → Environment:
+   `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=pk_live_…`, `CLERK_SECRET_KEY=sk_live_…`. Pull-request preview байгаа бол тэр нь
+   `pk_test_…`/`sk_test_…`-ээ хэвээр хадгална (Render preview-д `IS_PULL_REQUEST=true` байдаг).
+2. «Save, rebuild and deploy» дарна. Түлхүүр буруу байвал build зогсоно (`clerkKeyProblem`: `RENDER=true` бөгөөд preview биш
+   бол `pk_live_`/`sk_live_` шаардана). ⚠ Энэ шалгалттай код main-д орсон цагаас эхлэн dev түлхүүртэй deploy зогсоно: кодыг
+   live түлхүүр тавьсны дараа эсвэл түүнтэй хамт main-д оруулна.
 3. Deploy дууссаны дараа 4-р алхмын `--apply`-г **дахин** ажиллуулна. Энэ нь хуучин сайтын хоорондох хугацаанд хуучин ID-аар
    бичсэн мөрүүдийг нэгтгэнэ.
 4. Admin эрх шилжээгүй бол: `node --env-file=<prod файл> scripts/grant-admin.mjs <имэйл>`.
@@ -68,7 +76,8 @@ node --env-file=<файл> scripts/remap-clerk-ids.mjs --apply     # ⚠ шил�
 - [ ] Хуудасны HTML-д `pk_test_` болон `accounts.dev` байхгүй байна
 
 ## Буцаах
-1. Vercel-ийн өмнөх deploy-г **Promote to Production** хийнэ. Production-ий env-д dev түлхүүрийг буцааж тавина.
+1. Render → Environment-д dev түлхүүрийг буцааж тавина, Render → Deploys-оос өмнөх deploy-г **Rollback** хийнэ. Шалгалттай
+   код main-д орсон бол dev түлхүүртэй build зогсоно: rollback нь өмнөх build-ийг ашигладаг тул энэ нь саад болохгүй.
 2. `node --env-file=<файл> scripts/remap-clerk-ids.mjs --reverse .clerk/remap/<цаг>.json` → dry run-аар шалгаад `--apply`.
    Эсвэл `pg_restore`-оор 2-р алхмын нөөцөөс сэргээнэ.
 3. Шаардлагатай бол импортыг устгана: `clerk migrate undo <import-run-id> --app … --instance prod`.
