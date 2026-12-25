@@ -2,6 +2,8 @@ import { clerkMiddleware, createRouteMatcher } from "@clerk/nextjs/server";
 import { NextResponse, type NextRequest } from "next/server";
 import { AUTH_PATHS } from "@/lib/auth/authPaths";
 import { isClerkConfigured } from "@/lib/auth/isClerkConfigured";
+import { accountText as enAccount } from "@/lib/i18n/en/accountText";
+import { accountText as mnAccount } from "@/lib/i18n/mn/accountText";
 
 /**
  * Clerk reads the visitor's session on every request (Next 16 calls this file `proxy`). Only the landing page (with its
@@ -34,7 +36,10 @@ export default isClerkConfigured
   : (request: NextRequest) =>
       process.env.NODE_ENV !== "production" || isOpenRoute(request)
         ? NextResponse.next()
-        : new NextResponse("Sign-in is not available right now.", { status: 503 });
+        : new NextResponse(request.cookies.get("locale")?.value === "en" ? enAccount.signInUnavailable : mnAccount.signInUnavailable, {
+            status: 503,
+            headers: { "Content-Type": "text/plain; charset=utf-8" },
+          });
 
 export const config = {
   matcher: [
